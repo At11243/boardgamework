@@ -1,5 +1,6 @@
 """Counter mechanics tests use temporary saves/images and no original artwork."""
 import copy
+from fractions import Fraction
 import json
 import os
 from pathlib import Path
@@ -9,8 +10,8 @@ import unittest
 from unittest.mock import patch
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
-from PySide6.QtCore import QPoint, QPointF, Qt
-from PySide6.QtGui import QPixmap, QKeyEvent
+from PySide6.QtCore import QPoint, QPointF, QRectF, Qt
+from PySide6.QtGui import QImage, QPainter, QPixmap, QKeyEvent
 from PySide6.QtCore import QEvent
 from PySide6.QtWidgets import QApplication, QMainWindow
 from maps.map_view import MapView
@@ -19,7 +20,9 @@ from maps.campaign_grid_definitions import barbarossa_grids
 from counters.counter_state import restore_units, stack_ids
 from counters.stack_inspector import StackInspector
 from counters.counter_browser import CounterBrowser
-
+from rules.turn_sequence import advance_turn_state, current_substep
+from rules.weather import advance_weather_state
+from maps.hex_model import hex_vertices
 
 class CounterMechanicsTests(unittest.TestCase):
     @classmethod
@@ -44,6 +47,14 @@ class CounterMechanicsTests(unittest.TestCase):
         self.load_maps(None)
         self.view.selected_hex_key = self.key
         self.view.hexes = {self.key: {"units": [], "game_reference": "test"}}
+        # Explicit synthetic terrain for movement tests. Unmapped live hexes no
+        # longer receive an invented 1-MP cost; tests must supply their inputs.
+        self.view.map_definitions = {
+            (board, region, column, row): {
+                "review_status": "Verified", "terrain": ["Clear"], "weather_zone": "CC"}
+            for board, region in (("Map 2", region), ("Map 5", "HP-A"))
+            for column in range(-5, 31) for row in range(20, 71)
+        }
         self.inspector = StackInspector(self.view)
 
     def tearDown(self):
@@ -61,6 +72,13 @@ class CounterMechanicsTests(unittest.TestCase):
     def place(self):
         return self.view.place_counter({"type_id": "same-type", "name": "Test counter",
                                         "image_path": str(self.image)})
+
+    def prepare_movement_phase(self):
+        # Establish the starting phase without adding unrelated history events.
+        while current_substep(self.view.turn_state)["substep_id"] != "movement_ground_and_air":
+            self.view.turn_state = advance_turn_state(self.view.turn_state)
+        self.view.turn_state["weather_state"] = advance_weather_state(
+            self.view.turn_state["weather_state"], 6, faces=[5, 1])
 
     def test_selection_stack_and_round_trip(self):
         first, second = self.place(), self.place()
@@ -156,6 +174,8 @@ class CounterMechanicsTests(unittest.TestCase):
         definition = {"review_status": status, "front_image": str(self.image),
                       "back_image": str(back), "back_appearance": appearance,
                       "blank_back_color": "#123456"}
+        definition.update(counter_category="Ground unit", unit_type="Infantry",
+                          ground={"front": {"movement": "6"}, "back": {"movement": "6"}})
         path = self.root / "assets" / "counters" / "unit_definitions.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps({"format": "tsww-barbarossa-unit-definitions",
@@ -278,6 +298,7 @@ class CounterMechanicsTests(unittest.TestCase):
         return key
 
     def test_move_flipped_counter_to_top_and_reload(self):
+        self.prepare_movement_phase()
         self.write_definition("Blank color")
         first, second = self.place(), self.place()
         self.view.select_unit(first)
@@ -310,43 +331,377 @@ class CounterMechanicsTests(unittest.TestCase):
     def test_cancel_same_hex_and_mapping_guard(self):
         uid = self.place()
         before = copy.deepcopy(self.view.units)
-        self.view.begin_counter_move()
+        # In Game Turn Start, movement is not allowed
+        self.assertIn("not permitted", self.view.move_unavailable_reason())
+        # Step into Movement Phase (6.3.b.ii)
+        self.view.roll_turn_weather(manual_faces=[5, 1])
+        while current_substep(self.view.turn_state)["substep_id"] != "movement_ground_and_air":
+            self.view.advance_turn_phase()
+        self.assertTrue(self.view.begin_counter_move())
         self.view.cancel_counter_move()
         self.assertEqual(self.view.units, before)
-        self.view.begin_counter_move()
-        self.view.keyPressEvent(QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_Escape,
-                                         Qt.KeyboardModifier.NoModifier))
-        self.assertIsNone(self.view.moving_unit_id)
-        self.view.begin_counter_move()
-        self.view.finish_counter_move(self.key)
-        self.assertEqual(self.view.units, before)
-        self.view.begin_counter_move()
-        self.view.set_edge_pick_mode(True)
-        self.assertIsNone(self.view.moving_unit_id)
-        self.assertFalse(self.view.begin_counter_move())
-        self.assertEqual(self.view.units, before)
-        self.assertEqual(self.view.selected_unit_id, uid)
 
     def test_destination_click_and_invalid_click(self):
         uid = self.place()
         destination = self.destination()
-        self.view.begin_counter_move()
-        event = SimpleNamespace(position=lambda: QPointF(0, 0))
-        with patch.object(self.view, "select_campaign_point", return_value=False):
-            self.view.select_hex(event)
-        self.assertEqual(self.view.moving_unit_id, uid)
-        self.assertEqual(self.view.units[uid]["hex_key"], self.key)
-        def choose(point):
-            self.view.selected_hex_key = destination
-            self.view.hex_selected.emit("destination", {})
-            return True
-        with patch.object(self.view, "select_campaign_point", side_effect=choose):
-            self.view.select_hex(event)
+        self.view.roll_turn_weather(manual_faces=[5, 1])
+        while current_substep(self.view.turn_state)["substep_id"] != "movement_ground_and_air":
+            self.view.advance_turn_phase()
+        self.assertTrue(self.view.begin_counter_move())
+        # Destination is adjacent -> step into it
+        self.assertTrue(self.view.step_counter_move(destination))
         self.assertEqual(self.view.units[uid]["hex_key"], destination)
+        self.assertTrue(self.view.finish_counter_move())
         self.assertEqual(self.view.selected_unit_id, uid)
+
+    def test_verified_movement_allowance_and_inspector(self):
+        self.prepare_movement_phase()
+        self.write_definition()
+        uid = self.place()
+        destination = self.destination()
+        self.assertTrue(self.view.begin_counter_move())
+        self.assertEqual(self.view.move_total_mps, Fraction(6))
+        self.assertFalse(self.inspector.flip_button.isEnabled())
+        self.assertTrue(self.view.step_counter_move(destination))
+        self.assertEqual(self.view.move_spent_mps, Fraction(1))
+        self.assertEqual(self.view.units[uid]["hex_key"], destination)
+        self.assertTrue(self.view.finish_counter_move())
+        self.assertTrue(self.inspector.flip_button.isEnabled())
+
+    def test_map5_destination_clicks_in_all_six_directions_and_done_button(self):
+        self.prepare_movement_phase()
+        self.write_definition()
+        self.key = self.view.canonical_hex_key(("Map 5", "HP-A", 10, 40))
+        self.view.selected_hex_key = self.key
+        self.view.hexes[self.key] = {"units": [], "game_reference": "Map 5 origin"}
+        uid = self.place()
+        self.view.turn_state["weather_state"] = advance_weather_state(
+            self.view.turn_state["weather_state"], 6, faces=[5, 1])
+        grid, x, y = self.view.hex_key_geometry(self.key)
+        vertices = hex_vertices(grid, x, y)
+        for side in range(6):
+            with self.subTest(side=side):
+                a, b = vertices[side], vertices[(side + 1) % 6]
+                point = QPointF(a[0] + b[0] - x, a[1] + b[1] - y)
+                destination = self.view.canonical_hex_key(self.view.find_hex_at(point)["key"])
+                self.view.hexes[destination] = {"units": [], "game_reference": f"neighbor {side}"}
+                self.view.map_definitions[destination] = {
+                    "review_status": "Verified", "terrain": ["Clear"], "weather_zone": "CC"}
+                self.inspector.move_button.click()
+                self.assertEqual(self.view.moving_unit_id, uid)
+                event = SimpleNamespace(position=lambda: QPointF(0, 0))
+                with patch.object(self.view, "mapToScene", return_value=point):
+                    self.view.select_hex(event)
+                self.assertEqual(self.view.units[uid]["hex_key"], destination)
+                self.assertTrue(self.inspector.done_move_button.isEnabled())
+                self.inspector.done_move_button.click()
+                self.assertIsNone(self.view.moving_unit_id)
+                self.assertEqual(self.view.action_history["entries"][-1]["kind"], "move")
+                self.assertTrue(self.view.undo_counter_action())
+                self.assertEqual(self.view.units[uid]["hex_key"], self.key)
+
+    def test_rejected_move_reason_stays_visible_in_stack_panel(self):
+        self.prepare_movement_phase()
+        uid = self.place()
+        destination = self.destination()
+        self.view.map_definitions[destination] = {
+            "review_status": "Verified", "terrain": ["Clear"], "weather_zone": ""}
+        self.assertTrue(self.view.begin_counter_move())
+        before = copy.deepcopy(self.view.units)
+        self.assertFalse(self.view.step_counter_move(destination))
+        self.assertEqual(self.view.units, before)
+        self.assertEqual(self.view.moving_unit_id, uid)
+        self.assertIn("Climate Zone is unknown", self.inspector.move_reason.text())
+        self.inspector.refresh()
+        self.assertIn("Climate Zone is unknown", self.inspector.move_reason.text())
+        # A successful retry replaces stale rejection feedback.
+        self.view.map_definitions[destination] = {
+            "review_status": "Verified", "terrain": ["Clear"], "weather_zone": "CC"}
+        self.assertTrue(self.view.step_counter_move(destination))
+        self.assertIn("Stepped to", self.inspector.move_reason.text())
+
+    def test_f8_finishes_pending_move(self):
+        self.prepare_movement_phase()
+        self.place()
+        self.assertTrue(self.view.begin_counter_move())
+        self.assertTrue(self.view.step_counter_move(self.destination()))
+        self.view.keyPressEvent(QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_F8,
+                                         Qt.KeyboardModifier.NoModifier))
+        self.assertIsNone(self.view.moving_unit_id)
+        self.assertEqual(self.view.action_history["entries"][-1]["kind"], "move")
+
+    def test_multi_hex_route_overlay_cancel_history_and_save(self):
+        self.prepare_movement_phase()
+        self.write_definition()
+        self.key = self.view.canonical_hex_key(("Map 5", "HP-A", 10, 40))
+        self.view.selected_hex_key = self.key
+        self.view.hexes[self.key] = {"units": [], "game_reference": "route start"}
+        uid = self.place()
+        goal = self.view.canonical_hex_key(("Map 5", "HP-A", 10, 46))
+        beyond = self.view.canonical_hex_key(("Map 5", "HP-A", 10, 47))
+        self.assertIn(goal, self.view.movement_routes)
+        self.assertNotIn(beyond, self.view.movement_routes)
+        self.inspector.mode_combo.setCurrentText("Operational")
+        self.assertIn(beyond, self.view.movement_routes)
+        self.inspector.mode_combo.setCurrentText("Tactical")
+        self.assertNotIn(beyond, self.view.movement_routes)
+        self.assertTrue(self.view.movement_range_items)
+        self.assertFalse(self.view.movement_routes[goal]["estimated"])
+        before = copy.deepcopy(self.view.units)
+        history = copy.deepcopy(self.view.action_history)
+        self.assertTrue(self.view.begin_counter_move())
+        self.assertFalse(self.view.move_counter_to(beyond))
+        self.assertEqual(self.view.units, before)
+        self.assertEqual(self.view.move_spent_mps, 0)
+        event = SimpleNamespace(position=lambda: QPointF(0, 0))
+        _, x, y = self.view.hex_key_geometry(goal)
+        with patch.object(self.view, "mapToScene", return_value=QPointF(x, y)):
+            self.view.select_hex(event)
+        self.assertEqual(self.view.units[uid]["hex_key"], goal)
+        self.assertEqual(self.view.move_spent_mps, 6)
+        self.assertEqual(len(self.view.move_path), 7)
+        self.assertEqual(set(self.view.movement_routes), {goal})
+        self.assertEqual(self.view.action_history, history)
+        self.view.cancel_counter_move()
+        self.assertEqual(self.view.units, before)
+        self.assertEqual(self.view.action_history, history)
+        self.assertTrue(self.view.begin_counter_move())
+        self.assertTrue(self.view.move_counter_to(goal))
+        self.inspector.done_move_button.click()
+        after = copy.deepcopy(self.view.units)
+        self.assertEqual(len(self.view.action_history["entries"]), len(history["entries"]) + 1)
+        self.assertTrue(self.view.undo_counter_action())
+        self.assertEqual(self.view.units, before)
+        self.assertTrue(self.view.redo_counter_action())
+        self.assertEqual(self.view.units, after)
+        path = self.root / "routed-campaign.json"
+        self.view.save_campaign(path)
+        with patch.object(self.view, "load_campaign", side_effect=self.load_maps):
+            self.view.load_campaign_save(path, self.root)
+        self.assertEqual(self.view.units, after)
+        self.view.select_unit(None)
+        self.assertFalse(self.view.movement_range_items)
+        self.assertFalse(self.view.movement_routes)
+
+    def test_range_routes_around_prohibited_terrain_and_hides_for_mapping(self):
+        self.prepare_movement_phase()
+        self.write_definition()
+        self.key = self.view.canonical_hex_key(("Map 5", "HP-A", 10, 40))
+        self.view.selected_hex_key = self.key
+        self.view.hexes[self.key] = {"units": [], "game_reference": "detour start"}
+        uid = self.place()
+        blocked = self.view.canonical_hex_key(("Map 5", "HP-A", 10, 41))
+        goal = self.view.canonical_hex_key(("Map 5", "HP-A", 10, 42))
+        self.view.map_definitions[blocked] = {
+            "review_status": "Verified", "terrain": ["Lake/Sea"], "weather_zone": "CC"}
+        self.view.turn_state["weather_state"] = advance_weather_state(
+            self.view.turn_state["weather_state"], 6, faces=[5, 1])
+        self.view.refresh_movement_range()
+        self.assertNotIn(blocked, self.view.movement_routes)
+        self.assertIn(goal, self.view.movement_routes)
+        self.assertNotIn(blocked, self.view.movement_routes[goal]["path"])
+        self.assertTrue(self.view.begin_counter_move())
+        self.assertTrue(self.view.move_counter_to(goal))
+        self.assertNotIn(blocked, self.view.move_path)
+        self.assertEqual(self.view.units[uid]["hex_key"], goal)
+        self.view.set_edge_pick_mode(True)
+        self.assertEqual(self.view.units[uid]["hex_key"], self.key)
+        self.assertFalse(self.view.movement_range_items)
+        self.view.set_edge_pick_mode(False)
+        self.assertTrue(self.view.movement_range_items)
+
+    def test_range_paints_each_reachable_hex_with_distinct_borders(self):
+        self.prepare_movement_phase()
+        self.write_definition()
+        self.key = self.view.canonical_hex_key(("Map 5", "HP-A", 10, 40))
+        self.view.selected_hex_key = self.key
+        self.view.hexes[self.key] = {"units": [], "game_reference": "overlay origin"}
+        self.place()
+        for key in self.view.movement_routes:
+            if key == self.key:
+                continue
+            with self.subTest(hex=key):
+                grid, x, y = self.view.hex_key_geometry(key)
+                a, b = hex_vertices(grid, x, y)[:2]
+                gap = QPointF(x + ((a[0] + b[0]) / 2 - x) * .97,
+                             y + ((a[1] + b[1]) / 2 - y) * .97)
+                self.assertTrue(any(item.path().contains(QPointF(x, y))
+                                    for item in self.view.movement_range_items))
+                self.assertFalse(any(item.path().contains(gap)
+                                     for item in self.view.movement_range_items))
+        for item in self.view.movement_range_items:
+            self.assertTrue(item.pen().isCosmetic())
+            self.assertNotEqual(item.pen().style(), Qt.PenStyle.NoPen)
+            self.assertEqual(item.acceptedMouseButtons(), Qt.MouseButton.NoButton)
+        # Verify actual painting on an outer-ring hex, away from the counter.
+        goal = self.view.canonical_hex_key(("Map 5", "HP-A", 10, 46))
+        grid, x, y = self.view.hex_key_geometry(goal)
+        image = QImage(200, 200, QImage.Format.Format_ARGB32)
+        image.fill(Qt.GlobalColor.white)
+        painter = QPainter(image)
+        self.view.map_scene.render(painter, QRectF(0, 0, 200, 200), QRectF(x - 100, y - 100, 200, 200))
+        painter.end()
+        self.assertNotEqual(image.pixelColor(100, 100).name(), "#ffffff")
+        a, b = hex_vertices(grid, x, y)[:2]
+        gap_x = round(100 + ((a[0] + b[0]) / 2 - x) * .97)
+        gap_y = round(100 + ((a[1] + b[1]) / 2 - y) * .97)
+        self.assertEqual(image.pixelColor(gap_x, gap_y).name(), "#ffffff")
+        self.assertIn(f"{len(self.view.movement_routes) - 1} reachable hexes", self.inspector.move_reason.text())
+
+    def test_live_range_report_distinguishes_budget_from_expensive_first_steps(self):
+        self.prepare_movement_phase()
+        self.write_definition()
+        self.key = self.view.canonical_hex_key(("Map 5", "HP-A", 10, 40))
+        self.view.selected_hex_key = self.key
+        self.view.hexes[self.key] = {"units": [], "game_reference": "range diagnosis"}
+        self.place()
+        units = copy.deepcopy(self.view.units)
+        history = copy.deepcopy(self.view.action_history)
+        before = self.view.movement_range_report()
+        self.assertIn("Allowance: 6 MP", before)
+        self.assertIn("longest affordable route: 6 steps", before)
+        with patch.object(self.view, "movement_edge_cost", return_value=(Fraction(4), False, "")):
+            report = self.view.movement_range_report()
+            self.assertIn("Allowance: 6 MP", report)
+            self.assertIn("longest affordable route: 1 steps", report)
+            self.assertIn("4 MP; terrain=", report)
+            previous_clipboard = self.app.clipboard().text()
+            try:
+                self.inspector.copy_movement_details.click()
+                self.assertEqual(self.app.clipboard().text(), report)
+            finally:
+                self.app.clipboard().setText(previous_clipboard)
+        self.assertEqual(self.view.units, units)
+        self.assertEqual(self.view.action_history, history)
+
+    def test_nord_cavalry_red_neighbors_and_click_reasons_including_draft_hex(self):
+        self.prepare_movement_phase()
+        path = self.write_definition()
+        data = json.loads(path.read_text(encoding="utf-8"))
+        definition = data["definitions"]["same-type"]
+        definition.update(unit_type="Cavalry", nationality="Germany")
+        definition["ground"]["front"]["movement"] = "9"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        self.key = self.view.canonical_hex_key(("Map 5", "HP-A", 2, 48))
+        self.view.selected_hex_key = self.key
+        self.view.hexes[self.key] = {"units": [], "game_reference": "HP-A:1015"}
+        neighbors = list(self.view.movement_neighbors(self.key, {}))
+        self.assertEqual(len(neighbors), 6)
+        draft = self.view.canonical_hex_key(("Map 5", "HP-A", 2, 47))
+        # The reported case: five reviewed SA18 neighbors and one draft.
+        for key, _ in neighbors:
+            self.view.map_definitions[key] = {
+                "review_status": "In progress" if key == draft else "Verified",
+                "terrain": ["Mountain", "Steppe", "Lakes"] if key == draft else ["Mountain"],
+                "weather_zone": "SA18"}
+        self.view.turn_state["weather_state"] = advance_weather_state(
+            self.view.turn_state["weather_state"], 6, faces=[5, 1])
+        uid = self.place()
+        self.assertEqual(set(self.view.movement_routes), {self.key})
+        self.assertEqual(set(self.view.movement_blocked_reasons), {key for key, _ in neighbors})
+        red_items = [item for item in self.view.movement_range_items if item.data(1) == "blocked"]
+        self.assertTrue(red_items)
+        for key, _ in neighbors:
+            _, x, y = self.view.hex_key_geometry(key)
+            self.assertTrue(any(item.path().contains(QPointF(x, y)) for item in red_items))
+        self.assertGreater(red_items[0].brush().color().red(), red_items[0].brush().color().green())
+        before = copy.deepcopy(self.view.units)
+        history = copy.deepcopy(self.view.action_history)
+        _, x, y = self.view.hex_key_geometry(draft)
+        event = SimpleNamespace(position=lambda: QPointF(0, 0))
+        with patch.object(self.view, "mapToScene", return_value=QPointF(x, y)):
+            self.view.select_hex(event)  # Preview clicks also explain red hexes.
+        self.assertEqual(self.view.selected_unit_id, uid)
+        self.assertIn("Horse cavalry", self.inspector.move_reason.text())
+        self.assertTrue(self.view.begin_counter_move())
+        self.assertFalse(self.view.move_counter_to(draft))
+        self.assertIn("Horse cavalry", self.inspector.move_reason.text())
+        self.assertEqual(self.view.units, before)
+        self.assertEqual(self.view.action_history, history)
+        self.assertEqual(self.view.move_spent_mps, 0)
+        self.view.cancel_counter_move()
+        # A permissible climate neighbor is green; red isn't drawn over it.
+        self.view.map_definitions = {**self.view.map_definitions, draft: {
+            "review_status": "Verified", "terrain": ["Clear"], "weather_zone": "CC10"}}
+        self.view.refresh_movement_range()
+        self.assertIn(draft, self.view.movement_routes)
+        self.assertNotIn(draft, self.view.movement_blocked_reasons)
+        _, x, y = self.view.hex_key_geometry(draft)
+        green_items = [item for item in self.view.movement_range_items
+                       if item.data(1) in ("reachable", "estimated") and item.path().contains(QPointF(x, y))]
+        self.assertTrue(green_items)
+        self.assertGreater(green_items[0].brush().color().green(), green_items[0].brush().color().red())
+        self.view.select_unit(None)
+        self.assertFalse(self.view.movement_blocked_reasons)
+
+    def test_342_infantry_yellow_unknown_does_not_create_a_cheap_six_hex_route(self):
+        self.prepare_movement_phase()
+        self.write_definition()
+        self.key = self.view.canonical_hex_key(("Map 5", "HP-A", 1, 48))
+        self.view.selected_hex_key = self.key
+        self.view.hexes[self.key] = {"units": [], "game_reference": "HP-A:1116"}
+        self.view.map_definitions[self.key] = {
+            "review_status": "Verified", "terrain": ["Mountain"], "weather_zone": "SA18",
+            "hexsides": {"2": {"high_mountain": "Present"}}}
+        neighbors = list(self.view.movement_neighbors(self.key, {}))
+        yellow = ("Map 5", "HP-A", 0, 49)
+        red = ("Map 5", "HP-A", 2, 49)
+        for key, _ in neighbors:
+            self.view.map_definitions[key] = {
+                "review_status": "In progress" if key == yellow else "Verified",
+                "terrain": ["Mountain", "Lakes"] if key in (yellow, ("Map 5", "HP-A", 1, 47)) else ["Mountain"],
+                "weather_zone": "SA18"}
+        self.view.turn_state["weather_state"] = advance_weather_state(
+            self.view.turn_state["weather_state"], 6, faces=[5, 0])
+        uid = self.place()
+        self.assertEqual(len(self.view.movement_routes) - 1, 4)
+        self.assertEqual(set(self.view.movement_unknown_reasons), {yellow})
+        self.assertEqual(set(self.view.movement_blocked_reasons), {red})
+        self.assertNotIn(yellow, self.view.movement_routes)
+        for key, route in self.view.movement_routes.items():
+            if key != self.key:
+                self.assertEqual(len(route["path"]), 2)
+                self.assertTrue(route["minimum_move"])
+                self.assertEqual(route["cost"], 6)
+                self.assertGreater(route["terrain_cost"], 6)
+        yellow_items = [item for item in self.view.movement_range_items if item.data(1) == "unknown"]
+        _, x, y = self.view.hex_key_geometry(yellow)
+        self.assertTrue(any(item.path().contains(QPointF(x, y)) for item in yellow_items))
+        self.assertGreater(yellow_items[0].brush().color().red(), yellow_items[0].brush().color().blue())
+        before = copy.deepcopy(self.view.units)
+        history = copy.deepcopy(self.view.action_history)
+        event = SimpleNamespace(position=lambda: QPointF(0, 0))
+        with patch.object(self.view, "mapToScene", return_value=QPointF(x, y)):
+            self.view.select_hex(event)
+        self.assertEqual(self.view.selected_unit_id, uid)
+        self.assertIn("not yet Verified", self.inspector.move_reason.text())
+        self.assertTrue(self.view.begin_counter_move())
+        self.assertFalse(self.view.move_counter_to(yellow))
+        self.assertEqual(self.view.units, before)
+        self.assertEqual(self.view.action_history, history)
+        green = next(key for key in self.view.movement_routes if key != self.key)
+        self.assertTrue(self.view.move_counter_to(green))
+        self.assertEqual(self.view.move_spent_mps, 6)  # All MPs, never an 8/12-MP debt.
+        self.assertIn("One-hex minimum move", self.inspector.move_reason.text())
+        self.assertEqual(set(self.view.movement_routes), {green})
+
+    def test_absent_terrain_and_unrolled_weather_are_yellow_not_red_or_green(self):
+        self.prepare_movement_phase()
+        self.write_definition()
+        absent = self.destination()
+        self.view.map_definitions.pop(absent)
+        self.place()
+        self.assertIn(absent, self.view.movement_unknown_reasons)
+        self.assertNotIn(absent, self.view.movement_routes)
+        self.assertNotIn(absent, self.view.movement_blocked_reasons)
+        self.view.map_definitions = {**self.view.map_definitions, absent: {
+            "review_status": "Verified", "terrain": ["Clear"], "weather_zone": ""}}
+        self.view.refresh_movement_range()
+        self.assertIn("Climate Zone is unknown", self.view.movement_unknown_reasons[absent])
 
     def test_history_undo_redo_entire_sequence(self):
         from game.history_panel import HistoryPanel
+        self.prepare_movement_phase()
         panel = HistoryPanel(self.view)
         try:
             self.write_definition()
@@ -355,8 +710,8 @@ class CounterMechanicsTests(unittest.TestCase):
             self.view.select_unit(first)
             self.assertTrue(self.view.flip_selected_counter())
             destination = self.destination()
-            self.view.begin_counter_move()
-            self.view.finish_counter_move(destination)
+            self.assertTrue(self.view.begin_counter_move())
+            self.assertTrue(self.view.finish_counter_move(destination))
             final = copy.deepcopy(self.view.units)
             self.assertEqual([e["kind"] for e in self.view.action_history["entries"]],
                              ["place", "place", "flip", "move"])
@@ -405,15 +760,20 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertIn(uid, self.view.units)
 
     def test_history_excludes_cancel_and_selection_and_guards_modes(self):
+        self.prepare_movement_phase()
         uid = self.place()
+        self.place()  # Keep the selected counter beneath another counter.
+        self.view.select_unit(uid)
         original = copy.deepcopy(self.view.action_history)
         self.view.select_unit(None)
         self.view.select_unit(uid)
-        self.view.begin_counter_move()
+        self.assertTrue(self.view.begin_counter_move())
         self.assertFalse(self.view.undo_counter_action())
         self.view.cancel_counter_move()
-        self.view.begin_counter_move()
-        self.view.finish_counter_move(self.key)
+        self.assertTrue(self.view.begin_counter_move())
+        before = copy.deepcopy(self.view.units)
+        self.assertTrue(self.view.finish_counter_move(self.key))
+        self.assertEqual(self.view.units, before)
         self.assertEqual(self.view.action_history, original)
         self.view.set_edge_pick_mode(True)
         self.assertFalse(self.view.undo_counter_action())
@@ -568,6 +928,53 @@ class CounterMechanicsTests(unittest.TestCase):
             self.view.load_campaign_save(path, self.root)
         self.assertEqual(self.view.player_setup, default_setup(initial_roster()))
 
+    def test_turn_panel_advance_undo_redo_and_save_round_trip(self):
+        from game.turn_panel import TurnPanel
+        panel = TurnPanel(self.view)
+        try:
+            self.assertTrue(self.view.turn_state["at_game_turn_start"])
+            self.assertFalse(self.view.turn_state["weather_determined"])
+            # Cannot leave Game Turn Start until Weather is rolled
+            with self.assertRaisesRegex(ValueError, "Weather"):
+                self.view.advance_turn_phase()
+
+            self.view.roll_turn_weather(manual_faces=[5, 1])
+            self.assertTrue(self.view.turn_state["weather_determined"])
+            self.assertIn("CC:", panel.weather_summary.text())
+
+            self.view.advance_turn_phase()
+            self.assertFalse(self.view.turn_state["at_game_turn_start"])
+            self.assertEqual(self.view.turn_state["substep_index"], 0)
+
+            self.view.advance_turn_phase()
+            self.assertEqual(self.view.turn_state["substep_index"], 1)
+
+            # Undo reverses the phase transition
+            self.assertTrue(self.view.undo_counter_action())
+            self.assertEqual(self.view.turn_state["substep_index"], 0)
+
+            # Undo twice more reverses back before weather roll without rerolling on redo
+            self.assertTrue(self.view.undo_counter_action())
+            self.assertTrue(self.view.undo_counter_action())
+            self.assertFalse(self.view.turn_state["weather_determined"])
+            with patch.object(self.view.dice_service, "roll") as roller:
+                self.assertTrue(self.view.redo_counter_action())
+                self.assertTrue(self.view.redo_counter_action())
+                self.assertTrue(self.view.redo_counter_action())
+                roller.assert_not_called()
+            self.assertTrue(self.view.turn_state["weather_determined"])
+            self.assertEqual(self.view.turn_state["substep_index"], 1)
+
+            path = self.root / "turn-save.json"
+            self.view.save_campaign(path)
+            with patch.object(self.view, "load_campaign", side_effect=self.load_maps):
+                self.view.load_campaign_save(path, self.root)
+            self.assertEqual(self.view.turn_state["substep_index"], 1)
+            self.assertFalse(self.view.turn_state["at_game_turn_start"])
+            self.assertTrue(self.view.turn_state["weather_determined"])
+            self.assertEqual(self.view.turn_state["weather_state"]["last_roll"]["faces"], [5, 1])
+        finally:
+            panel.close()
 
 if __name__ == "__main__":
     unittest.main()

@@ -7,11 +7,11 @@ from zipfile import ZipFile, ZIP_DEFLATED
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QAction, QKeySequence
 from PySide6.QtWidgets import (
-    QApplication, 
+    QApplication,
     QMainWindow,
     QFileDialog,
     QMessageBox,
-    QDockWidget
+    QDockWidget,
 )
 
 from maps.terrain_editor import TerrainEditor
@@ -22,10 +22,10 @@ from counters.stack_inspector import StackInspector
 from game.history_panel import HistoryPanel
 from game.dice_dialog import DiceDialog
 from game.player_setup_dialog import PlayerSetupDialog
+from game.turn_panel import TurnPanel, OptionalRulesDialog
 
 project_dir = Path(__file__).resolve().parent
 maps_dir = project_dir / "assets" / "maps"
-
 
 
 class MainWindow(QMainWindow):
@@ -33,7 +33,7 @@ class MainWindow(QMainWindow):
         super().__init__()
 
         self.setWindowTitle("TSWW Barbarossa")
-        self.resize(1200,800)
+        self.resize(1200, 800)
 
         self.map_view = MapView(self)
         self.setCentralWidget(self.map_view)
@@ -48,7 +48,7 @@ class MainWindow(QMainWindow):
 
         self.addDockWidget(
             Qt.DockWidgetArea.RightDockWidgetArea,
-            terrain_dock
+            terrain_dock,
         )
 
         self.map_view.hex_selected.connect(
@@ -87,24 +87,35 @@ class MainWindow(QMainWindow):
 
         self.terrain_storage_ready = True
 
-        try: 
+        try:
             self.map_view.load_map_definitions(self.terrain_path)
         except (OSError, ValueError) as error:
             self.terrain_storage_ready = False
             QMessageBox.critical(
                 self,
-                "Terrain loading failed", 
-                str(error)
+                "Terrain loading failed",
+                str(error),
             )
         self.board_records = {}
 
-        self.map_view.terrain_brush_path = self.terrain_path 
+        self.map_view.terrain_brush_path = self.terrain_path
 
         self.terrain_editor.terrain_brush_changed.connect(
             self.change_terrain_brush
         )
         self.terrain_editor.terrain_brush_undo_requested.connect(
             self.map_view.undo_terrain_brush
+        )
+
+        self.terrain_editor.weather_brush_changed.connect(
+            self.change_weather_brush
+        )
+        self.terrain_editor.weather_brush_undo_requested.connect(
+            self.map_view.undo_terrain_brush
+        )
+
+        self.terrain_editor.weather_fill_changed.connect(
+            self.change_weather_fill
         )
 
         self.counter_browser = CounterBrowser(project_dir, self, show_review_controls=True)
@@ -114,7 +125,7 @@ class MainWindow(QMainWindow):
 
         self.addDockWidget(
             Qt.DockWidgetArea.LeftDockWidgetArea,
-            self.counter_dock
+            self.counter_dock,
         )
 
         self.counter_browser.place_requested.connect(
@@ -148,23 +159,55 @@ class MainWindow(QMainWindow):
         self.history_dock.setWidget(self.history_panel)
         self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.history_dock)
         self.tabifyDockWidget(self.stack_dock, self.history_dock)
+
+        self.turn_panel = TurnPanel(self.map_view, self)
+        self.turn_dock = QDockWidget("Turn Sequence", self)
+        self.turn_dock.setWidget(self.turn_panel)
+        self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.turn_dock)
+        self.tabifyDockWidget(self.history_dock, self.turn_dock)
         self.stack_dock.raise_()
 
         self.create_menus()
         self.statusBar().setVisible(True)
         self.statusBar().showMessage("Status bar ready- click the map")
 
-    def change_terrain_brush(self, enabled, properties): 
+    def change_terrain_brush(self, enabled, properties):
         if enabled and not self.terrain_storage_ready:
             self.terrain_editor.brush_button.setChecked(False)
             QMessageBox.warning(
                 self,
                 "Terrain brush unavailable",
-                "Resolve the terrain loading error before painting."
+                "Resolve the terrain loading error before painting.",
             )
-            return 
+            return
 
         self.map_view.set_terrain_brush(enabled, properties)
+
+    def change_weather_brush(self, enabled, zone_code):
+        if enabled and not self.terrain_storage_ready:
+            self.terrain_editor.weather_brush_button.setChecked(False)
+            QMessageBox.warning(
+                self,
+                "Weather brush unavailable",
+                "Resolve the terrain loading error before painting.",
+            )
+            return
+
+        self.map_view.set_weather_brush(enabled, zone_code)
+
+    def change_weather_fill(self, enabled, zone_code):
+        if enabled and not self.terrain_storage_ready:
+            self.terrain_editor.weather_fill_button.setChecked(False)
+            QMessageBox.warning(
+                self,
+                "Weather fill unavailable",
+                "Resolve the terrain loading error before editing.",
+            )
+            return
+
+        self.map_view.set_weather_fill(enabled, zone_code)
+
+        
 
     def place_counter(self, counter):
         try:
@@ -173,7 +216,7 @@ class MainWindow(QMainWindow):
             QMessageBox.warning(
                 self,
                 "Counter Placement Failed",
-                str(error)
+                str(error),
             )
 
     def create_menus(self):
@@ -184,6 +227,14 @@ class MainWindow(QMainWindow):
         dice_action = QAction("Roll Dice...", self)
         dice_action.triggered.connect(self.open_dice_dialog)
         game_menu.addAction(dice_action)
+        optional_rules_action = QAction("Optional Rules...", self)
+        optional_rules_action.triggered.connect(self.open_optional_rules)
+        game_menu.addAction(optional_rules_action)
+        advance_action = QAction("Advance Substep", self)
+        advance_action.setShortcut("F9")
+        advance_action.triggered.connect(self.turn_panel.advance_clicked)
+        game_menu.addAction(advance_action)
+
         file_menu = self.menuBar().addMenu("File")
         backup_action = QAction("Export Mapping Backup...", self)
         backup_action.triggered.connect(self.export_mapping_backup)
@@ -200,10 +251,10 @@ class MainWindow(QMainWindow):
         campaign_action.triggered.connect(self.open_campaign)
         file_menu.addAction(campaign_action)
 
-
         view_menu = self.menuBar().addMenu("View")
         view_menu.addAction(self.stack_dock.toggleViewAction())
         view_menu.addAction(self.history_dock.toggleViewAction())
+        view_menu.addAction(self.turn_dock.toggleViewAction())
         view_menu.addSeparator()
 
         audit_action = QAction("Audit Shared Hexsides...", self)
@@ -251,6 +302,21 @@ class MainWindow(QMainWindow):
         )
         view_menu.addAction(transport_overlay_action)
 
+        transport_lines_action = QAction("Show Transport Lines", self)
+        transport_lines_action.setCheckable(True)
+        transport_lines_action.setChecked(True)
+        transport_lines_action.toggled.connect(
+            self.map_view.set_transport_lines_visible
+        )
+        view_menu.addAction(transport_lines_action)
+
+        weather_overlay_action = QAction("Weather Zone Overlay", self)
+        weather_overlay_action.setCheckable(True)
+        weather_overlay_action.toggled.connect(
+            self.map_view.set_weather_overlay
+        )
+        view_menu.addAction(weather_overlay_action)
+
     def open_dice_dialog(self):
         if not self.map_view.board_records or self.map_view.history_blocked():
             QMessageBox.information(self, "Dice", "Load a campaign and finish movement/mapping first.")
@@ -263,6 +329,12 @@ class MainWindow(QMainWindow):
             return
         PlayerSetupDialog(self.map_view, self).exec()
 
+    def open_optional_rules(self):
+        if not self.map_view.board_records or self.map_view.history_blocked():
+            QMessageBox.information(self, "Optional Rules", "Load a campaign and finish movement/mapping first.")
+            return
+        OptionalRulesDialog(self.map_view, self).exec()
+
     def open_map(self):
         filename, _ = QFileDialog.getOpenFileName(
             self,
@@ -273,7 +345,7 @@ class MainWindow(QMainWindow):
 
         if not filename:
             return
-        
+
         self.statusBar().showMessage("Loading map...")
 
         try:
@@ -282,7 +354,7 @@ class MainWindow(QMainWindow):
             QMessageBox.critical(self, "Map loading failed", str(error))
             self.statusBar().showMessage("Map loading failed")
             return
-        
+
         size = self.map_view.original_size
         name = Path(filename).name
 
@@ -294,7 +366,6 @@ class MainWindow(QMainWindow):
 
     def open_campaign(self):
         self.statusBar().showMessage("loading Campaign Maps...")
-
 
         try:
             count = self.map_view.load_campaign(maps_dir)
@@ -320,31 +391,31 @@ class MainWindow(QMainWindow):
                 "Save Campaign",
                 "Load the campaign before saving.",
             )
-            return 
+            return
 
         filename, _ = QFileDialog.getSaveFileName(
             self,
             "Save Barbarossa campaign",
-            str(project_dir / "barbarossa_campaign.json"), 
+            str(project_dir / "barbarossa_campaign.json"),
             "Campaign saves (*.json)",
         )
 
         if not filename:
-            return 
+            return
 
         path = Path(filename)
 
         if path.suffix.lower() != ".json":
             path = Path(str(path) + ".json")
 
-        try: 
+        try:
             self.map_view.save_campaign(path)
 
         except (OSError, ValueError, TypeError) as error:
             QMessageBox.critical(
                 self,
                 "Campaign saving failed",
-                str(error)
+                str(error),
             )
             return
 
@@ -355,14 +426,14 @@ class MainWindow(QMainWindow):
 
     def load_campaign_save(self):
         filename, _ = QFileDialog.getOpenFileName(
-            self, 
+            self,
             "Load barbarossa campaign save",
             str(project_dir),
             "Campaign saves (*.json)",
         )
 
         if not filename:
-            return 
+            return
 
         self.statusBar().showMessage("Loading campaign save...")
 
@@ -377,7 +448,7 @@ class MainWindow(QMainWindow):
                 str(error),
             )
             self.statusBar().showMessage("Campaign loading failed")
-            return 
+            return
 
         self.setWindowTitle(
             f"TSWW Barbarossa - {Path(filename).name}"
@@ -395,19 +466,19 @@ class MainWindow(QMainWindow):
                 "The existing terrain file could not be loaded."
                 "Resolve that error and restart before saving edits.",
             )
-            return 
+            return
 
         try:
             self.map_view.save_map_definition(
-                self.terrain_path, properties 
+                self.terrain_path, properties
             )
         except (OSError, ValueError, TypeError) as error:
             QMessageBox.critical(
                 self,
                 "Terrain saving failed",
-                str(error)
+                str(error),
             )
-            return 
+            return
 
         key = self.map_view.selected_hex_key
         reference = self.map_view.hexes[key]["game_reference"]
@@ -417,7 +488,7 @@ class MainWindow(QMainWindow):
         )
 
     def export_mapping_backup(self):
-        print("Backup export clicked", flush = True)
+        print("Backup export clicked", flush=True)
         if self.map_view.brush_before is not None:
             QMessageBox.information(
                 self,
@@ -425,7 +496,7 @@ class MainWindow(QMainWindow):
                 "Release the mouse to save the brush stroke "
                 "before exporting.",
             )
-            return 
+            return
 
         source_paths = [
             self.terrain_path,
@@ -436,16 +507,16 @@ class MainWindow(QMainWindow):
 
         if not self.terrain_path.is_file():
             QMessageBox.information(
-                self, 
+                self,
                 "No saved terrain",
                 "Save some terrain information before exporting.",
             )
-            return 
+            return
 
         timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-S")
 
         filename, _ = QFileDialog.getSaveFileName(
-            self, 
+            self,
             "Export saved mapping information",
             str(project_dir / f"barbarossa_mapping_{timestamp}.zip"),
             "Mapping backups (*.zip)",
@@ -457,22 +528,21 @@ class MainWindow(QMainWindow):
         destination = Path(filename)
 
         if destination.suffix.lower() != ".zip":
-            destionation = Path(str(destionation) + ".zip")
+            destination = Path(str(destination) + ".zip")
 
         temporary_path = None
 
         try:
-            #Read saved files without changing the working data. 
             contents = {
-                path.name : path.read_bytes()
-                for path in source_paths 
+                path.name: path.read_bytes()
+                for path in source_paths
                 if path.is_file()
             }
 
             missing = [
                 path.name
-                for path in source_paths 
-                if not path.is_file() 
+                for path in source_paths
+                if not path.is_file()
             ]
 
             notes = (
@@ -487,17 +557,16 @@ class MainWindow(QMainWindow):
                 + "\n"
             )
 
-            #Create the complete archive before replacing the destionation.
             with NamedTemporaryFile(
-                dir = destination.parent,
-                prefix = "barbarossa_backup_",
-                suffix = ".tmp",
-                delete = False ,
+                dir=destination.parent,
+                prefix="barbarossa_backup_",
+                suffix=".tmp",
+                delete=False,
             ) as temporary:
                 temporary_path = Path(temporary.name)
 
             with ZipFile(
-                temporary_path, "w", compression = ZIP_DEFLATED
+                temporary_path, "w", compression=ZIP_DEFLATED
             ) as archive:
                 for name, content in contents.items():
                     archive.writestr(name, content)
@@ -516,9 +585,9 @@ class MainWindow(QMainWindow):
 
         except (OSError, ValueError) as error:
             QMessageBox.critical(
-                self, 
+                self,
                 "Backup Export Failed",
-                str(error)
+                str(error),
             )
             return
 
@@ -532,7 +601,6 @@ class MainWindow(QMainWindow):
         )
 
 
-        
 def main():
     app = QApplication(sys.argv)
 
@@ -542,8 +610,5 @@ def main():
     return app.exec()
 
 
-
-
 if __name__ == "__main__":
     sys.exit(main())
-

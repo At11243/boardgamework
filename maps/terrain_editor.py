@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (
     QPushButton,
     QScrollArea,
     QGroupBox,
+    QSpinBox,
 )
 from PySide6.QtGui import QShortcut, QKeySequence
 from maps.mapping_fields import (
@@ -91,6 +92,19 @@ navigation_types = [
     "Navigable",
 ]
 
+weather_zone_choices = [
+    ("A — Arctic", "A"),
+    ("SA — Sub Arctic", "SA"),
+    ("CC — Continental Cold", "CC"),
+    ("GP — German Plain", "GP"),
+    ("ST — Steppe", "ST"),
+    ("HC — High Continental", "HC"),
+    ("CD — Cold Desert", "CD"),
+    ("MW — Mediterranean Wet", "MW"),
+    ("NW — North Africa Wet", "NW"),
+    ("(Blank / Unset)", ""),
+]
+
 class TerrainEditor(QWidget):
     applied = Signal(dict)
     edge_mode_changed = Signal(bool)
@@ -99,6 +113,10 @@ class TerrainEditor(QWidget):
     transport_erase_changed = Signal(bool)
     terrain_brush_changed = Signal(bool, dict)
     terrain_brush_undo_requested = Signal()
+    weather_brush_changed = Signal(bool, str)
+    weather_brush_undo_requested = Signal()
+    weather_fill_changed = Signal(bool, str)
+
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -185,6 +203,47 @@ class TerrainEditor(QWidget):
         )
         self.brush_undo_button.clicked.connect(
             self.request_terrain_brush_undo 
+        )
+
+        self.weather_brush_group = QGroupBox("Weather Zone Brush")
+        weather_brush_layout = QVBoxLayout(self.weather_brush_group)
+
+        weather_brush_layout.addWidget(QLabel("Climate zone to paint"))
+        self.weather_brush_zone = QComboBox()
+        for label, code in weather_zone_choices:
+            self.weather_brush_zone.addItem(label, code)
+        self.weather_brush_zone.setCurrentIndex(2)  # Continental Cold (CC) default
+        weather_brush_layout.addWidget(self.weather_brush_zone)
+
+        weather_brush_layout.addWidget(QLabel("Subzone number (0 = parent zone only)"))
+        self.weather_brush_subzone = QSpinBox()
+        self.weather_brush_subzone.setRange(0, 99)
+        self.weather_brush_subzone.setSpecialValueText("0 (Parent zone)")
+        weather_brush_layout.addWidget(self.weather_brush_subzone)
+
+        self.weather_brush_button = QPushButton("Paint Weather Zone")
+        self.weather_brush_button.setCheckable(True)
+        weather_brush_layout.addWidget(self.weather_brush_button)
+
+        self.weather_fill_button = QPushButton("Fill Blank Weather Region")
+        self.weather_fill_button.setCheckable(True)
+        weather_brush_layout.addWidget(self.weather_fill_button)
+
+        self.weather_brush_undo_button = QPushButton("Undo Last Weather Stroke")
+        weather_brush_layout.addWidget(self.weather_brush_undo_button)
+
+        weather_brush_layout.addWidget(QLabel(
+            "Sets weather_zone only; preserves existing terrain, "
+            "surface, hexsides, and review status."
+        ))
+        layout.addWidget(self.weather_brush_group)
+
+        self.weather_fill_button.toggled.connect(self.change_weather_fill)
+        self.weather_brush_button.toggled.connect(self.change_weather_brush)
+        self.weather_brush_zone.currentIndexChanged.connect(self.refresh_weather_brush)
+        self.weather_brush_subzone.valueChanged.connect(self.refresh_weather_brush)
+        self.weather_brush_undo_button.clicked.connect(
+            self.weather_brush_undo_requested.emit
         )
 
 
@@ -488,6 +547,8 @@ class TerrainEditor(QWidget):
         if enabled:
             self.edge_button.setChecked(False)
             self.brush_button.setChecked(False)
+            self.weather_brush_button.setChecked(False)
+            self.weather_fill_button.setChecked(False)
 
         self.transport_mode_changed.emit(
             enabled, self.transport_type.currentText()
@@ -496,6 +557,8 @@ class TerrainEditor(QWidget):
     def change_edge_mode(self, enabled):
         if enabled:
             self.brush_button.setChecked(False)
+            self.weather_brush_button.setChecked(False)
+            self.weather_fill_button.setChecked(False)
             self.transport_button.setChecked(False)
 
         self.edge_mode_changed.emit(enabled)
@@ -524,6 +587,8 @@ class TerrainEditor(QWidget):
         if enabled:
             self.edge_button.setChecked(False)
             self.transport_button.setChecked(False)
+            self.weather_brush_button.setChecked(False)
+            self.weather_fill_button.setChecked(False)
 
         self.terrain_brush_changed.emit(
             enabled,
@@ -559,9 +624,12 @@ class TerrainEditor(QWidget):
 
         developer_enabled = self.developer_mode.isChecked()
         self.brush_group.setEnabled(developer_enabled)
+        self.weather_brush_group.setEnabled(developer_enabled)
 
         if not developer_enabled:
             self.brush_button.setChecked(False)
+            self.weather_brush_button.setChecked(False)
+            self.weather_fill_button.setChecked(False)
 
     def show_hex(self, reference, properties):
         self.has_selection = bool(reference)
@@ -791,3 +859,42 @@ class TerrainEditor(QWidget):
         widget = self.hexside_controls[str(side)]["waterway"]
         widget.setFocus()
         self.scroll_area.ensureWidgetVisible(widget, 20, 40)
+
+    def change_weather_brush(self, enabled):
+        if enabled:
+            self.edge_button.setChecked(False)
+            self.transport_button.setChecked(False)
+            self.brush_button.setChecked(False)
+            self.weather_fill_button.setChecked(False)
+
+        self.weather_brush_changed.emit(
+            enabled,
+            self.selected_weather_zone_code(),
+        )
+
+    def refresh_weather_brush(self, *_):
+        self.weather_brush_subzone.setEnabled(bool(self.weather_brush_zone.currentData()))
+        code = self.selected_weather_zone_code()
+        if self.weather_brush_button.isChecked():
+            self.weather_brush_changed.emit(True, code)
+        elif self.weather_fill_button.isChecked():
+            self.weather_fill_changed.emit(True, code)
+
+    def change_weather_fill(self, enabled):
+        if enabled:
+            self.edge_button.setChecked(False)
+            self.transport_button.setChecked(False)
+            self.brush_button.setChecked(False)
+            self.weather_brush_button.setChecked(False)
+
+        self.weather_fill_changed.emit(
+            enabled,
+            self.selected_weather_zone_code(),
+        )
+    
+    def selected_weather_zone_code(self):
+        base = self.weather_brush_zone.currentData() or ""
+        if not base:
+            return ""
+        sub = self.weather_brush_subzone.value()
+        return f"{base}{sub}" if sub > 0 else base

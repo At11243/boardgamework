@@ -1,5 +1,6 @@
 """Simple chronological counter history; entries after the cursor are redoable."""
 from PySide6.QtWidgets import QWidget, QVBoxLayout, QHBoxLayout, QPushButton, QLabel, QListWidget, QListWidgetItem
+from rules.turn_sequence import current_substep, turn_label
 
 
 class HistoryPanel(QWidget):
@@ -53,6 +54,22 @@ class HistoryPanel(QWidget):
             return (f"Dice: {payload['faces']} | Result: {payload['value']}\n"
                     f"Controller: {payload['controller']} | {payload['method']}\n"
                     "v1.6a Rule 2.C.1, printed p8 / PDF p10")
+        if entry["kind"] == "turn_advance":
+            before = payload["before_turn"]
+            after = payload["after_turn"]
+            return (f"From: {turn_label(before)} — {current_substep(before)['title']}\n"
+                    f"To: {turn_label(after)} — {current_substep(after)['title']}\n"
+                    "v1.6a Rule 6, printed pp34-35 / PDF pp36-37")
+        if entry["kind"] == "weather_roll":
+            roll = payload["roll"]
+            after = payload["after_turn"]
+            cc = after["weather_state"]["zones"].get("CC", {})
+            return (
+                f"Turn: {turn_label(after)}\n"
+                f"Dice [Temp, Weather]: {roll['faces']} ({roll['method']})\n"
+                f"Continental Cold (CC): {cc.get('weather', '?')}/{cc.get('temperature', '?')}\n"
+                "v1.6a Rule 3.A.4, printed p13 / PDF p15"
+            )
         return (f"Attack: {payload['attack_id']}\nAttackers: {', '.join(payload['attacker_ids'])}\n"
                 f"Defenders: {', '.join(payload['defender_ids'])}\n"
                 f"Rolls: {', '.join(str(roll['value']) for roll in payload['rolls'])}\n"

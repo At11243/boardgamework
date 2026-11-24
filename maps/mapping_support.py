@@ -21,7 +21,7 @@ shared_fields = (
     "coastal_cliff",
     "high_mountain", 
     "reflief",
-    "navigable_strait",
+    "navigable_straight",
     "higher_ground",
 )
 

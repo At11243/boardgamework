@@ -1,7 +1,12 @@
 import json 
 from copy import deepcopy
-
+from collections import deque
+from fractions import Fraction
 from pathlib import Path
+from uuid import uuid4
+
+from rules.movement_range import reachable_routes
+from rules.movement import evaluate_unit_climate_entry
 
 from PySide6.QtCore import Qt, QRectF, QPointF, Signal
 from PySide6.QtGui import (
@@ -15,15 +20,15 @@ from PySide6.QtGui import (
     QColor,
     QShortcut,
     QPainterPath,
+    QFont,
 )
 from PySide6.QtWidgets import (
     QGraphicsScene, 
     QGraphicsView, 
     QApplication,
-    QMessageBox 
+    QMessageBox,
 )
 from maps.campaign_layout import barbarossa_boards
-
 from maps.campaign_grid_definitions import barbarossa_grids
 from maps.hex_model import (
     hex_center, 
@@ -33,21 +38,48 @@ from maps.hex_model import (
     hex_vertices,
     is_playable_hex,
 )
-
-from maps.mapping_support import(
+from maps.mapping_support import (
     merge_records,
     normalize_campaign,
     synchronize_sides,
     audit_sides,
 )
 from maps.mapping_fields import validate_extra_fields
-from uuid import uuid4
 from counters.counter_state import restore_units, stack_ids
 from counters.counter_faces import face_pixmap, flipped_instance
 from game.action_history import empty_history, append_action, append_event, restore_history, EVENT_ACTIONS
-from rules import DiceService, validate_attack_result
+
+from rules import (
+    DiceService,
+    validate_attack_result,
+    default_turn_state,
+    validate_turn_state,
+    advance_turn_state,
+    current_substep,
+    turn_label,
+    phasing_side,
+    non_phasing_side,
+    unit_stacking_points,
+    evaluate_hex_stacking,
+    check_turn_advance_legality,
+    advance_weather_state,
+    hex_weather_status,
+    parse_climate_zone_parts,
+    to_fraction,
+    format_fraction,
+    floor_whole,
+    pursuit_movement_allowance,
+    MOVEMENT_MODES,
+    classify_ground_unit_movement,
+    evaluate_ground_step_cost,
+    movement_allowance_for_mode,
+    unit_projected_zoi,
+    modify_zoi_across_hexside,
+    evaluate_zoi_movement_cost,
+)
 from rules.sides import default_setup, validate_setup
 from game.nation_roster import initial_roster
+from collections import deque
 
 class MapView(QGraphicsView):
     hex_selected = Signal(str, dict)
@@ -55,6 +87,7 @@ class MapView(QGraphicsView):
     transport_summary_changed = Signal(str)
     stack_changed = Signal()
     history_changed = Signal()
+    turn_changed = Signal()
 
     def __init__(self, parent = None):
         super().__init__(parent)
@@ -74,6 +107,21 @@ class MapView(QGraphicsView):
         self.unit_items = {} #Store graphic objects separately from units
         self.selected_unit_id = None
         self.moving_unit_id = None
+        self.move_feedback = ""
+        self.movement_mode = "Tactical"
+        self.move_origin_hex = None
+        self.move_path = []
+        self.move_total_mps = Fraction(0)
+        self.move_spent_mps = Fraction(0)
+        self.move_path_items = []
+        self.movement_range_items = []
+        self.movement_range_signature = None
+        self.movement_routes = {}
+        self.movement_blocked_reasons = {}
+        self.movement_unknown_reasons = {}
+        self.stack_changed.connect(self.refresh_movement_range)
+        self.turn_changed.connect(self.refresh_movement_range)
+
         self.cancel_move_shortcut = QShortcut("Escape", self)
         self.cancel_move_shortcut.setEnabled(False)
         self.cancel_move_shortcut.activated.connect(self.cancel_counter_move)
@@ -93,11 +141,16 @@ class MapView(QGraphicsView):
         self.brush_before = None 
         self.brush_touched = set()
         self.brush_undo = None 
+        self.brush_undo_stack = []
         self.edge_pick_mode = False
         self.edge_highlight = None
         self.review_overlay_enabled = False
+        self.weather_brush_enabled = False
+        self.weather_fill_enabled = False
+        self.weather_brush_zone = ""
+        self.weather_overlay_enabled = False
         self.transport_review_overlay_enabled = False
-        self.transport_review_overlay_enabled = False
+        self.transport_lines_visible = True
         self.join_markers = []
         self.transport_draw_mode = False 
         self.transport_draw_type = "Tarmac Road"
@@ -105,6 +158,8 @@ class MapView(QGraphicsView):
         self.transport_segments = {} 
         self.excluded_transport_connections = []
         self.transport_erase_mode = False 
+        self.turn_state = default_turn_state()
+        self.unit_definitions_cache = None
 
         self.transport_path = Path(__file__).resolve().parents[1] / "map_transport.json"
 
@@ -363,6 +418,9 @@ class MapView(QGraphicsView):
         self.centerOn(self.debug_marker)
         self.load_transport_connections()
 
+        self.turn_changed.emit()
+        self.stack_changed.emit()
+
         return len(self.board_records)
 
     def place_counter(self, counter):
@@ -376,12 +434,17 @@ class MapView(QGraphicsView):
                 "Load the campaign and select a hex first."
             )
 
-        if self.terrain_brush_enabled or self.transport_draw_mode:
+        if (
+            self.terrain_brush_enabled 
+            or self.weather_brush_enabled 
+            or self.transport_draw_mode
+            or self.weather_fill_enabled
+            ):
             raise ValueError(
                 "Turn off terrain painting and transport drawing "
                 "before placing counters."
             )
-
+    
         key = self.canonical_hex_key(self.selected_hex_key)
 
         project_dir = Path(__file__).resolve().parents[1]
@@ -459,6 +522,7 @@ class MapView(QGraphicsView):
             self.unit_items[uid].setZValue(200 + index * 0.001)
 
     def reset_counter_selection(self):
+        self.clear_movement_range()
         self.moving_unit_id = None
         self.cancel_move_shortcut.setEnabled(False)
         if self.unit_highlight is not None:
@@ -470,6 +534,9 @@ class MapView(QGraphicsView):
         self.unit_items = {}
         self.action_history = empty_history()
         self.player_setup = default_setup(initial_roster())
+        self.turn_state = default_turn_state()
+        self.unit_definitions_cache = None
+        self.turn_changed.emit()
         self.history_changed.emit()
         self.stack_changed.emit()
 
@@ -482,6 +549,8 @@ class MapView(QGraphicsView):
     def select_unit(self, unit_id):
         if unit_id is not None and unit_id not in self.units:
             return
+        if unit_id != self.selected_unit_id:
+            self.move_feedback = ""
         if self.unit_highlight is not None:
             self.map_scene.removeItem(self.unit_highlight)
             self.unit_highlight = None
@@ -536,68 +605,181 @@ class MapView(QGraphicsView):
 
     def move_unavailable_reason(self):
         if self.moving_unit_id is not None:
-            return "Click a destination hex. Cancel Move or press Escape to cancel."
+            return self.move_feedback or "Click a highlighted destination. Press Escape to cancel, or click Done Move."
         if self.selected_unit_id not in self.units:
             return "Select a counter to move."
-        if self.terrain_brush_enabled or self.transport_draw_mode or self.edge_pick_mode:
-            return "Turn off mapping modes before moving counters."
+        if (
+            self.terrain_brush_enabled
+            or self.weather_brush_enabled
+            or self.weather_fill_enabled
+            or self.transport_draw_mode
+            or self.edge_pick_mode
+        ):
+            return "Turn off mapping tools before moving counters."
+
+        defs = self.load_unit_definitions_lookup()
+        unit = self.units[self.selected_unit_id]
+        udef = defs.get(unit["type_id"])
+
+        # Enforce Rule 6 phase and side restrictions when campaign boards are active
+        if self.board_records:
+            sub = current_substep(self.turn_state)
+            sub_id = sub["substep_id"]
+            valid_phases = ("movement_ground_and_air", "reaction_movement", "pursuit_movement")
+            if sub_id not in valid_phases:
+                return f"Ground movement is not permitted during {sub['title']} (R16a 6.3)."
+
+            if udef and udef.get("review_status") == "Verified":
+                cat = udef.get("counter_category", "Ground unit")
+                if cat == "Ground unit":
+                    u_info = classify_ground_unit_movement(udef, active_face=self.effective_unit_face(unit))
+                    if u_info["status"] != "allowed":
+                        return u_info["explanation"]
+
+                p_side = phasing_side(self.turn_state)
+                np_side = non_phasing_side(self.turn_state)
+                u_nat = udef.get("nationality", "")
+                nat_entry = next(
+                    (n for n in self.player_setup.get("nations", []) if u_nat in n.get("aliases", [n["name"]])),
+                    None,
+                )
+                u_side = nat_entry.get("allegiance") if nat_entry else "unknown"
+
+                if sub_id in ("movement_ground_and_air", "pursuit_movement") and u_side != p_side and u_side in ("axis", "allied"):
+                    return f"Only {p_side.title()} units may move during {sub['phase']} (R16a 6.3)."
+                if sub_id == "reaction_movement" and u_side != np_side and u_side in ("axis", "allied"):
+                    return f"Only non-phasing ({np_side.title()}) units may move during Reaction Phase (R16a 6.3.d)."
         return ""
+
+    def counter_movement_allowance(self, unit):
+        mode = self.movement_mode if self.movement_mode in ("Tactical", "Operational", "Administrative") else "Tactical"
+        defs = self.load_unit_definitions_lookup()
+        udef = defs.get(unit["type_id"])
+
+        u_info_dict = None
+        if udef and udef.get("review_status") == "Verified":
+            u_res = classify_ground_unit_movement(udef, active_face=self.effective_unit_face(unit))
+            if u_res["status"] == "allowed":
+                u_info_dict = u_res["value"]
+
+        if u_info_dict:
+            sub_id = current_substep(self.turn_state)["substep_id"]
+            if sub_id == "pursuit_movement":
+                res = pursuit_movement_allowance(
+                    u_info_dict["printed_ma"],
+                    "General",
+                    is_cavalry_or_motorised=u_info_dict["is_cavalry"] or u_info_dict["is_motorised"],
+                )
+                allowance = Fraction(res["value"]["movement_points"])
+                mode = "Pursuit"
+            elif sub_id == "reaction_movement":
+                allowance = Fraction(
+                    floor_whole(to_fraction(u_info_dict["effective_base_ma"]) * Fraction(1, 2))
+                )
+                mode = "Reaction"
+            else:
+                allow_res = movement_allowance_for_mode(u_info_dict["effective_base_ma"], mode)
+                allowance = to_fraction(allow_res["value"])
+        else:
+            allowance = Fraction(10)
+            mode = "Tactical"
+
+        return allowance, mode
 
     def begin_counter_move(self, *_):
         reason = self.move_unavailable_reason()
         if reason:
             self.window().statusBar().showMessage(reason)
             return False
-        self.moving_unit_id = self.selected_unit_id
+
+        uid = self.selected_unit_id
+        unit = self.units[uid]
+        self.move_total_mps, self.movement_mode = self.counter_movement_allowance(unit)
+
+        self.moving_unit_id = uid
+        self.move_feedback = ""
+        self.move_origin_hex = unit["hex_key"]
+        self.move_path = [unit["hex_key"]]
+        self.move_spent_mps = Fraction(0)
+        self.clear_move_path_graphics()
         self.cancel_move_shortcut.setEnabled(True)
         self.setFocus()
         self.stack_changed.emit()
         self.window().statusBar().showMessage(
-            "Click a destination hex | Escape to cancel | Movement costs and legality are manual"
+            f"Moving {unit['name']} ({self.movement_mode} mode): "
+            f"{format_fraction(self.move_total_mps)} MP available. Click a highlighted destination to move."
         )
         return True
 
     def cancel_counter_move(self, *_):
         if self.moving_unit_id is None:
             return
-        self.moving_unit_id = None
-        self.cancel_move_shortcut.setEnabled(False)
-        self.stack_changed.emit()
-        self.window().statusBar().showMessage("Counter move cancelled.")
-
-    def finish_counter_move(self, destination):
         uid = self.moving_unit_id
-        if uid not in self.units:
-            return False
-        if self.terrain_brush_enabled or self.transport_draw_mode or self.edge_pick_mode:
-            self.cancel_counter_move()
-            return False
-        destination = self.canonical_hex_key(destination)
-        if destination not in self.hexes:
-            raise ValueError("Select a campaign hex before moving.")
         unit = self.units[uid]
+        origin = self.move_origin_hex
+        curr = unit["hex_key"]
+        if curr != origin:
+            unit["hex_key"] = origin
+            self.layout_stack(curr)
+            self.layout_stack(origin)
+        self.clear_move_path_graphics()
+        self.moving_unit_id = None
+        self.move_feedback = ""
+        self.move_origin_hex = None
+        self.move_path = []
+        self.cancel_move_shortcut.setEnabled(False)
+        self.selected_hex_key = origin
+        self.select_unit(uid)
+        self.stack_changed.emit()
+        self.window().statusBar().showMessage("Counter move cancelled; returned to starting hex.")
+
+    def finish_counter_move(self, destination=None):
+        """Finalize the completed route and commit to Action History."""
+        if self.moving_unit_id is None:
+            return False
+        uid = self.moving_unit_id
+        unit = self.units[uid]
+        origin = self.move_origin_hex
+
+        # If a destination argument is provided directly (e.g. from tests or teleport fallback):
+        if destination is not None:
+            dest = self.canonical_hex_key(destination)
+            if dest != unit["hex_key"]:
+                unit["hex_key"] = dest
+                self.layout_stack(origin)
+                self.layout_stack(dest)
+                if dest not in self.move_path:
+                    self.move_path.append(dest)
+        else:
+            dest = unit["hex_key"]
+
         before = deepcopy(unit)
-        source = unit["hex_key"]
-        if source != destination:
+        before["hex_key"] = origin
+
+        # Finishing in the starting hex must not reorder its stack or add history.
+        if dest != origin:
             unit["stack_order"] = max(
-                (u["stack_order"] for u in self.units.values() if u["hex_key"] == destination),
+                (u["stack_order"] for u in self.units.values() if u["hex_key"] == dest and u["unit_id"] != uid),
                 default=-1,
             ) + 1
-            unit["hex_key"] = destination
-            self.layout_stack(source)
-            self.layout_stack(destination)
+
+        self.clear_move_path_graphics()
         self.moving_unit_id = None
+        self.move_feedback = ""
         self.cancel_move_shortcut.setEnabled(False)
-        self.selected_hex_key = destination
+        self.selected_hex_key = dest
         self.select_unit(uid)
-        self.record_counter_action(
-            "move", before, unit,
-            f"Moved {unit['name']} from {self.hex_reference(source)} to {self.hex_reference(destination)}"
+
+        desc = (
+            f"Moved {unit['name']} ({self.movement_mode}): {len(self.move_path) - 1} hex(es) "
+            f"from {self.hex_reference(origin)} to {self.hex_reference(dest)} "
+            f"({format_fraction(self.move_spent_mps)} MP spent)"
         )
-        self.window().statusBar().showMessage(
-            f"Moved {unit['name']} to {self.hexes[destination]['game_reference']}"
-            " | Movement costs and legality are manual"
-        )
+        self.record_counter_action("move", before, unit, desc)
+        self.move_origin_hex = None
+        self.move_path = []
+        self.stack_changed.emit()
+        self.window().statusBar().showMessage(f"Finished move: {desc}.")
         return True
 
     def hex_reference(self, key):
@@ -608,8 +790,14 @@ class MapView(QGraphicsView):
         self.history_changed.emit()
 
     def history_blocked(self):
-        return bool(self.moving_unit_id is not None or self.terrain_brush_enabled
-                    or self.transport_draw_mode or self.edge_pick_mode)
+        return bool(
+            self.moving_unit_id is not None
+            or self.terrain_brush_enabled
+            or self.weather_brush_enabled
+            or self.weather_fill_enabled
+            or self.transport_draw_mode
+            or self.edge_pick_mode
+        )
 
     def record_dice_roll(self, roll_type, *, controller="human", manual_faces=None, purpose="", rng=None):
         if not self.board_records or self.history_blocked():
@@ -638,6 +826,134 @@ class MapView(QGraphicsView):
         self.history_changed.emit()
         return record
 
+    def load_unit_definitions_lookup(self):
+        path = self.counter_project_dir / "assets" / "counters" / "unit_definitions.json"
+        if not path.is_file():
+            self.unit_definitions_cache = None
+            return {}
+        try:
+            stat = path.stat()
+            stamp = (str(path), stat.st_mtime_ns, stat.st_size)
+            if self.unit_definitions_cache is not None and self.unit_definitions_cache[0] == stamp:
+                return self.unit_definitions_cache[1]
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return {}
+        if not isinstance(data, dict) or not isinstance(data.get("definitions"), dict):
+            return {}
+        self.unit_definitions_cache = (stamp, data["definitions"])
+        return data["definitions"]
+
+    def effective_unit_face(self, unit):
+        face = unit.get("active_face", "front")
+        return "back" if face == "back" else "front"
+
+    def evaluate_unit_stacking(self, unit):
+        definitions = self.load_unit_definitions_lookup()
+        definition = definitions.get(unit["type_id"])
+        return unit_stacking_points(definition, active_face=self.effective_unit_face(unit))
+
+    def evaluate_selected_hex_stacking(self, key=None):
+        target = self.canonical_hex_key(key or self.selected_hex_key)
+        props = self.map_definitions.get(target)
+        definitions = self.load_unit_definitions_lookup()
+        ids = stack_ids(self.units, target)
+        entries = [
+            {
+                "definition": definitions.get(self.units[uid]["type_id"]),
+                "active_face": self.effective_unit_face(self.units[uid]),
+            }
+            for uid in ids
+        ]
+        return evaluate_hex_stacking(props, entries)
+
+    def audit_campaign_stacking(self):
+        occupied_keys = sorted({u["hex_key"] for u in self.units.values()})
+        overstacked = []
+        unknown = []
+        for key in occupied_keys:
+            res = self.evaluate_selected_hex_stacking(key)
+            ref = self.hex_reference(key)
+            if res["status"] == "prohibited":
+                overstacked.append(ref)
+            elif res["status"] == "insufficient_information":
+                unknown.append(ref)
+        return overstacked, unknown
+
+    def roll_turn_weather(self, *, controller="human", manual_faces=None):
+        if not self.board_records or self.history_blocked():
+            raise ValueError("Load a campaign and finish movement/mapping before rolling weather.")
+        if not self.turn_state.get("at_game_turn_start") or self.turn_state.get("weather_determined"):
+            raise ValueError("Weather has already been determined for this Game Turn.")
+        before = deepcopy(self.turn_state)
+        roll = self.dice_service.roll(
+            "percentile",
+            controller=controller,
+            manual_faces=manual_faces,
+            purpose=f"Weather determination: {turn_label(before)}",
+        )
+        after = deepcopy(before)
+        after["weather_state"] = advance_weather_state(
+            before["weather_state"],
+            before["month"],
+            faces=roll["faces"],
+            roll_id=roll["roll_id"],
+        )
+        after["weather_determined"] = True
+        after = validate_turn_state(after)
+        self.turn_state = after
+        append_event(
+            self.action_history,
+            "weather_roll",
+            {"roll": roll, "before_turn": before, "after_turn": after},
+            f"Weather rolled for {turn_label(after)}: [{roll['faces'][0]}, {roll['faces'][1]}] ({roll['method']})",
+        )
+        self.turn_changed.emit()
+        self.history_changed.emit()
+        if self.window() and self.window().statusBar():
+            self.window().statusBar().showMessage(
+                f"Weather rolled for {turn_label(after)}: "
+                f"Temp die {roll['faces'][0] or 10}, Weather die {roll['faces'][1] or 10}"
+            )
+        return roll
+
+    def evaluate_hex_weather(self, key=None):
+        target_key = key or self.selected_hex_key
+        if target_key is None:
+            return hex_weather_status(None, self.turn_state["weather_state"])
+        target = self.canonical_hex_key(target_key)
+        props = self.map_definitions.get(target)
+        return hex_weather_status(props, self.turn_state["weather_state"])
+
+    def advance_turn_phase(self):
+        if not self.board_records or self.history_blocked():
+            raise ValueError("Load a campaign and finish movement/mapping before advancing the phase.")
+        before = deepcopy(self.turn_state)
+        overstacked, _ = self.audit_campaign_stacking()
+        legality = check_turn_advance_legality(
+            before,
+            overstacked_refs=overstacked,
+            require_weather=True,
+        )
+        if legality["status"] == "prohibited":
+            raise ValueError(legality["explanation"])
+        after = advance_turn_state(before)
+        self.turn_state = after
+        sub = current_substep(after)
+        append_event(
+            self.action_history,
+            "turn_advance",
+            {"before_turn": before, "after_turn": after},
+            f"Turn/Phase -> {turn_label(after)} | {phasing_side(after).title()} | {sub['phase']}: {sub['substep_id']}",
+        )
+        self.turn_changed.emit()
+        self.history_changed.emit()
+        if self.window() and self.window().statusBar():
+            self.window().statusBar().showMessage(
+                f"{turn_label(after)} | {phasing_side(after).title()} | {sub['title']}"
+            )
+        return after
+
     def can_undo_counter_action(self):
         return not self.history_blocked() and self.action_history["cursor"] > 0
 
@@ -658,6 +974,10 @@ class MapView(QGraphicsView):
         cursor = self.action_history["cursor"]
         entry = self.action_history["entries"][cursor if redo else cursor - 1]
         if entry["kind"] in EVENT_ACTIONS:
+            if entry["kind"] in ("turn_advance", "weather_roll"):
+                target_turn = entry["payload"]["after_turn" if redo else "before_turn"]
+                self.turn_state = validate_turn_state(target_turn)
+                self.turn_changed.emit()
             # Results are stored facts: redo reactivates the record, never rerolls.
             self.action_history["cursor"] += 1 if redo else -1
             self.history_changed.emit()
@@ -732,6 +1052,7 @@ class MapView(QGraphicsView):
                 if self.selected_hex_key is not None
                 else None
             ),
+            "turn_state" : validate_turn_state(self.turn_state)
         }
 
         path = Path(path)
@@ -910,6 +1231,14 @@ class MapView(QGraphicsView):
 
         restored_setup = (validate_setup(data["player_setup"]) if "player_setup" in data
                           else default_setup(initial_roster()))
+
+        restored_turn = (
+            validate_turn_state(data["turn_state"])
+            if "turn_state" in data
+            else default_turn_state()
+        )
+
+
         self.load_campaign(maps_dir)
 
         self.hexes = restored_hexes
@@ -917,10 +1246,12 @@ class MapView(QGraphicsView):
         self.campaign_metadata = {key: value for key, value in data.items()
                                   if key not in ("format", "version", "boards", "hexes",
                                                  "units", "selected_hex_key", "selected_unit_id",
-                                                 "action_history", "player_setup")}
+                                                 "action_history", "player_setup", "turn_state")}
         self.units = restored_units
         self.player_setup = restored_setup
         self.action_history = restored_history
+        self.turn_state = restored_turn 
+        self.turn_changed.emit()
         self.history_changed.emit()
         for uid, pixmap in restored_pixmaps.items():
             self.render_counter(uid, pixmap)
@@ -965,18 +1296,21 @@ class MapView(QGraphicsView):
         point = self.mapToScene(event.position().toPoint())
 
         if self.moving_unit_id is not None:
-            # Normal hex picking handles canonical joins and creates an unrecorded hex.
-            if self.select_campaign_point(point):
-                self.finish_counter_move(self.selected_hex_key)
+            target_rec = self.find_hex_at(point)
+            if target_rec:
+                self.move_counter_to(target_rec["key"])
             else:
-                self.window().statusBar().showMessage(
-                    "Choose a playable destination hex, or press Escape to cancel."
-                )
+                self.report_move_feedback("Click an adjacent playable hex to step.")
             return
+
+        if self.weather_fill_enabled:
+            self.flood_fill_weather_zone(point)
+            return 
 
         if self.transport_draw_mode:
             self.draw_transport_to(point)
             return 
+
         
         if self.edge_pick_mode:
             if self.selected_hex_key is None:
@@ -1069,24 +1403,33 @@ class MapView(QGraphicsView):
                 self.select_campaign_point(QPointF(x, y))
                 self.select_unit(uid)
                 return
+        if self.movement_blocked_reasons or self.movement_unknown_reasons:
+            target = self.find_hex_at(point)
+            if target:
+                key = self.canonical_hex_key(target["key"])
+                reason = self.movement_blocked_reasons.get(key) or self.movement_unknown_reasons.get(key)
+                if reason:
+                    self.report_move_feedback(reason)
+                    return
         self.select_unit(None)
         self.select_campaign_point(point)
 
     def set_terrain_brush(self, enabled, properties):
         if enabled:
             self.cancel_counter_move()
+            self.weather_brush_enabled = False
         self.terrain_brush_enabled = enabled
         self.stack_changed.emit()
         self.terrain_brush_properties = {
-            "terrain" : list(properties["terrain"]),
-            "surface" : properties["surface"],
-            "review_status" : "Verified",
+            "terrain": list(properties["terrain"]),
+            "surface": properties["surface"],
+            "review_status": "Verified",
         }
 
         self.setDragMode(
-            QGraphicsView.DragMode.NoDrag 
-            if enabled 
-            else QGraphicsView.DragMode.ScrollHandDrag 
+            QGraphicsView.DragMode.NoDrag
+            if (self.terrain_brush_enabled or self.weather_brush_enabled)
+            else QGraphicsView.DragMode.ScrollHandDrag
         )
 
         self.window().statusBar().showMessage(
@@ -1095,21 +1438,145 @@ class MapView(QGraphicsView):
             else "Terrain brush off."
         )
 
+    def set_weather_brush(self, enabled, zone_code):
+        if enabled:
+            self.cancel_counter_move()
+            self.terrain_brush_enabled = False
+        self.weather_brush_enabled = enabled
+        self.weather_brush_zone = zone_code
+        self.stack_changed.emit()
+
+        self.setDragMode(
+            QGraphicsView.DragMode.NoDrag
+            if (self.terrain_brush_enabled or self.weather_brush_enabled)
+            else QGraphicsView.DragMode.ScrollHandDrag
+        )
+
+        label = zone_code or "(Blank)"
+        self.window().statusBar().showMessage(
+            f"Weather Zone brush ({label}): drag to paint; release to save."
+            if enabled
+            else "Weather Zone brush off."
+        )
+
+    def set_weather_fill(self, enabled, zone_code):
+        if enabled:
+            self.cancel_counter_move()
+            self.terrain_brush_enabled = False
+            self.weather_brush_enabled = False
+        self.weather_fill_enabled = enabled
+        self.weather_brush_zone = zone_code
+        self.stack_changed.emit()
+
+        self.setDragMode(
+            QGraphicsView.DragMode.NoDrag
+            if (self.terrain_brush_enabled or self.weather_brush_enabled)
+            else QGraphicsView.DragMode.ScrollHandDrag
+        )
+
+        label = zone_code or "(Blank)"
+        self.window().statusBar().showMessage(
+            f"Weather Zone fill ({label}): click an unassigned hex inside an enclosed boundary."
+            if enabled
+            else "Weather Zone fill off."
+        )
+
+    def flood_fill_weather_zone(self, point):
+        zone_code = self.weather_brush_zone
+        if not zone_code:
+            self.window().statusBar().showMessage(
+                "Select a Climate Zone (not Blank) before filling."
+            )
+            return
+
+        start_rec = self.find_hex_at(point)
+        if start_rec is None:
+            return
+        start_key = self.canonical_hex_key(start_rec["key"])
+        if self.map_definitions.get(start_key, {}).get("weather_zone", "").strip():
+            self.window().statusBar().showMessage(
+                "Click an unassigned (blank) hex inside the enclosed boundary to fill."
+            )
+            return
+
+        queue = deque([start_key])
+        visited = {start_key}
+        point_to_key = {}
+
+        while queue:
+            key = queue.popleft()
+            grid, cx, cy = self.hex_key_geometry(key)
+            vertices = hex_vertices(grid, cx, cy)
+            for idx in range(6):
+                v1 = vertices[idx]
+                v2 = vertices[(idx + 1) % 6]
+                nx = v1[0] + v2[0] - cx
+                ny = v1[1] + v2[1] - cy
+                bucket = (round(nx / 16), round(ny / 16))
+                if bucket in point_to_key:
+                    nkey = point_to_key[bucket]
+                else:
+                    rec = self.find_hex_at(QPointF(nx, ny))
+                    nkey = self.canonical_hex_key(rec["key"]) if rec is not None else None
+                    point_to_key[bucket] = nkey
+                if nkey is None or nkey in visited:
+                    continue
+                if self.map_definitions.get(nkey, {}).get("weather_zone", "").strip():
+                    continue
+                visited.add(nkey)
+                queue.append(nkey)
+
+        reply = QMessageBox.question(
+            self,
+            "Fill Weather Zone Region",
+            f"Fill {len(visited)} unassigned hex(es) with Climate Zone '{zone_code}'?",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.Yes,
+        )
+        if reply != QMessageBox.StandardButton.Yes:
+            return
+
+        before = self.map_definitions.copy()
+        for key in visited:
+            updated = self.map_definitions.get(key, {}).copy()
+            updated["weather_zone"] = zone_code
+            self.map_definitions[key] = updated
+
+        try:
+            self.write_terrain_records(self.map_definitions)
+        except (OSError, ValueError, TypeError) as error:
+            self.map_definitions = before
+            QMessageBox.critical(self, "Weather fill saving failed", str(error))
+        else:
+            self.brush_undo_stack.append(before)
+            if len(self.brush_undo_stack) > 20:
+                self.brush_undo_stack.pop(0)
+            self.brush_undo = self.brush_undo_stack[-1]
+            self.window().statusBar().showMessage(
+                f"Filled {len(visited)} hexes with weather zone '{zone_code}' and saved."
+            )
+
+        self.refresh_selected_terrain()
+        self.viewport().update()
+
     def paint_terrain_point(self, point):
         record = self.find_hex_at(point)
 
         if record is None:
-            return 
+            return
 
         key = self.canonical_hex_key(record["key"])
 
-        if key in self.brush_touched: 
-            return 
+        if key in self.brush_touched:
+            return
 
         self.brush_touched.add(key)
 
         updated = self.map_definitions.get(key, {}).copy()
-        updated.update(self.terrain_brush_properties)
+        if self.weather_brush_enabled:
+            updated["weather_zone"] = self.weather_brush_zone
+        else:
+            updated.update(self.terrain_brush_properties)
         self.map_definitions[key] = updated
 
         self.viewport().update()
@@ -1168,9 +1635,9 @@ class MapView(QGraphicsView):
         self.brush_touched = set()
 
         if before is None or count == 0:
-            return 
+            return
 
-        try: 
+        try:
             self.write_terrain_records(self.map_definitions)
         except (OSError, ValueError, TypeError) as error:
             self.map_definitions = before
@@ -1180,46 +1647,59 @@ class MapView(QGraphicsView):
                 str(error),
             )
         else:
-            self.brush_undo = before
-            self.window().statusBar().showMessage(
-                f"Painted, verified, and saved {count} hexes."
-            )
+            self.brush_undo_stack.append(before)
+            if len(self.brush_undo_stack) > 20:
+                self.brush_undo_stack.pop(0)
+            self.brush_undo = self.brush_undo_stack[-1]
+            if self.weather_brush_enabled:
+                label = self.weather_brush_zone or "(Blank)"
+                self.window().statusBar().showMessage(
+                    f"Set weather zone '{label}' on {count} hexes and saved."
+                )
+            else:
+                self.window().statusBar().showMessage(
+                    f"Painted, verified, and saved {count} hexes."
+                )
 
         self.refresh_selected_terrain()
         self.viewport().update()
 
     def undo_terrain_brush(self):
         if self.brush_before is not None:
-            return 
+            return
 
-        if self.brush_undo is None:
+        if not self.brush_undo_stack:
             self.window().statusBar().showMessage(
-                "No brush stroke to undo."
+                "No brush stroke or fill to undo."
             )
-            return 
+            return
 
-        try: 
-            self.write_terrain_records(self.brush_undo)
+        previous = self.brush_undo_stack[-1]
+        try:
+            self.write_terrain_records(previous)
         except (OSError, ValueError, TypeError) as error:
             QMessageBox.critical(
                 self,
                 "Brush undo failed",
                 str(error),
             )
-            return 
+            return
 
-        self.map_definitions = self.brush_undo
-        self.brush_undo = None 
+        self.brush_undo_stack.pop()
+        self.brush_undo = (
+            self.brush_undo_stack[-1] if self.brush_undo_stack else None
+        )
+        self.map_definitions = previous
         self.refresh_selected_terrain()
         self.viewport().update()
 
         self.window().statusBar().showMessage(
-            "Last brush stroke undone and saved."
+            f"Last stroke/fill undone and saved ({len(self.brush_undo_stack)} undo steps left)."
         )
 
     def mousePressEvent(self, event):
         if (
-            self.terrain_brush_enabled
+            (self.terrain_brush_enabled or self.weather_brush_enabled)
             and event.button() == Qt.MouseButton.LeftButton
         ):
             if not self.board_records:
@@ -1227,7 +1707,7 @@ class MapView(QGraphicsView):
                     "Load the campaign before painting."
                 )
                 event.accept()
-                return 
+                return
 
             self.setFocus()
             self.brush_before = self.map_definitions.copy()
@@ -1237,15 +1717,15 @@ class MapView(QGraphicsView):
                 self.mapToScene(event.position().toPoint())
             )
             event.accept()
-            return 
-        
+            return
+
         if event.button() == Qt.MouseButton.LeftButton:
             self.setFocus()
             self.press_position = event.position().toPoint()
             self.drag_started = False
 
         super().mousePressEvent(event)
-
+    
     def mouseMoveEvent(self, event):
         if self.brush_before is not None:
             self.paint_terrain_point(
@@ -1492,6 +1972,7 @@ class MapView(QGraphicsView):
         #Update memory only after the file is saved.
         self.map_definitions = definitions
         self.brush_undo = None
+        self.brush_undo_stack.clear()
         self.refresh_selected_terrain()
         self.viewport().update()
 
@@ -1932,6 +2413,7 @@ class MapView(QGraphicsView):
             )
             item.setZValue(92 if is_railway else 90)
             item.setAcceptedMouseButtons(Qt.MouseButton.NoButton)
+            item.setVisible(self.transport_lines_visible)
 
             segment["item"] = item
             self.transport_segments[segment_key] = segment
@@ -2091,6 +2573,7 @@ class MapView(QGraphicsView):
             item.setAcceptedMouseButtons(
                 Qt.MouseButton.NoButton
             )
+            item.setVisible(self.transport_lines_visible)
 
             self.transport_segments[segment_key] = {
                 "source_key" : source["key"],
@@ -2266,12 +2749,16 @@ class MapView(QGraphicsView):
         if self.moving_unit_id is not None:
             if event.key() == Qt.Key.Key_Escape:
                 self.cancel_counter_move()
+            elif event.key() == Qt.Key.Key_F8:
+                self.finish_counter_move()
             elif event.key() not in (Qt.Key.Key_Up, Qt.Key.Key_Down,
                                      Qt.Key.Key_Left, Qt.Key.Key_Right):
                 super().keyPressEvent(event)
                 return
             event.accept()
             return
+
+        
         if event.key() == Qt.Key.Key_F8:
             self.check_selected_hex_joins()
             event.accept()
@@ -2359,6 +2846,13 @@ class MapView(QGraphicsView):
         self.transport_review_overlay_enabled = enabled
         self.viewport().update()
 
+    def set_transport_lines_visible(self, visible):
+        self.transport_lines_visible = bool(visible)
+        for segment in self.transport_segments.values():
+            item = segment.get("item")
+            if item is not None:
+                item.setVisible(self.transport_lines_visible)
+
     def draw_transport_review(self, painter, rect):
         if not self.transport_review_overlay_enabled:
             return 
@@ -2445,10 +2939,13 @@ class MapView(QGraphicsView):
 
         super().drawForeground(painter, rect)
 
+        if self.weather_overlay_enabled:
+            self.draw_weather_overlay(painter, rect)
+            return
 
         if self.transport_review_overlay_enabled:
             self.draw_transport_review(painter, rect)
-            return 
+            return
         
         if not self.review_overlay_enabled:
             return
@@ -2612,7 +3109,6 @@ class MapView(QGraphicsView):
         dialog.setDetailedText("\n".join(messages))
         dialog.exec()
 
-
     def check_selected_hex_joins(self):
         if self.selected_hex_key is None:
             self.window().statusBar().showMessage(
@@ -2742,3 +3238,510 @@ class MapView(QGraphicsView):
                 f"Join check: {warnings} alignment warnigns"
                 " | Details in terminal"
             )
+
+    def set_weather_overlay(self, enabled):
+        self.weather_overlay_enabled = enabled
+        self.viewport().update()
+
+    def draw_weather_overlay(self, painter, rect):
+        zone_colors = {
+            "A": QColor(120, 220, 255, 95),
+            "SA": QColor(70, 140, 255, 95),
+            "CC": QColor(150, 90, 235, 95),
+            "GP": QColor(60, 200, 100, 95),
+            "ST": QColor(245, 195, 50, 95),
+            "HC": QColor(40, 175, 165, 95),
+            "CD": QColor(245, 130, 50, 95),
+            "MW": QColor(240, 80, 120, 95),
+            "NW": QColor(210, 60, 200, 95),
+        }
+
+        painter.save()
+        painter.setPen(Qt.PenStyle.NoPen)
+        painter.setBrush(QColor(220, 65, 65, 35))
+
+        for board_id, record in self.board_records.items():
+            definition = barbarossa_grids.get(board_id)
+            if definition is None:
+                continue
+            origin_x, origin_y = record["origin"]
+            for region in definition["regions"]:
+                polygon = QPolygonF([
+                    QPointF(origin_x + x, origin_y + y)
+                    for x, y in region["boundary"]
+                ])
+                if polygon.boundingRect().intersects(rect):
+                    painter.drawPolygon(polygon)
+
+        draw_labels = self.transform().m11() >= 0.12
+        if draw_labels:
+            painter.setFont(QFont("Arial", 22, QFont.Weight.Bold))
+
+        for key, properties in self.map_definitions.items():
+            zone = properties.get("weather_zone", "").strip()
+            if not zone:
+                continue
+            board_id, region_name, column, row = key
+            record = self.board_records.get(board_id)
+            if record is None or not is_playable_hex(board_id, region_name, column, row):
+                continue
+            region = next(
+                (r for r in barbarossa_grids[board_id]["regions"] if r["name"] == region_name),
+                None,
+            )
+            if region is None:
+                continue
+            local_x, local_y = hex_center(region["grid"], column, row)
+            origin_x, origin_y = record["origin"]
+            cx, cy = origin_x + local_x, origin_y + local_y
+            polygon = QPolygonF([
+                QPointF(x, y)
+                for x, y in hex_vertices(region["grid"], cx, cy)
+            ])
+            if not polygon.boundingRect().intersects(rect):
+                continue
+            painter.setPen(Qt.PenStyle.NoPen)
+            parent_code, sub_code = parse_climate_zone_parts(zone)
+            base_color = zone_colors.get(parent_code or zone, QColor(200, 200, 200, 95))
+            fill_color = QColor(base_color)
+            if sub_code and parent_code and base_color.hsvHue() >= 0:
+                sub_num = int(sub_code[len(parent_code):])
+                hue = (base_color.hsvHue() + (sub_num % 5) * 14) % 360
+                fill_color = QColor.fromHsv(hue, base_color.hsvSaturation(), base_color.value(), 105)
+            painter.setPen(Qt.PenStyle.NoPen)
+            painter.setBrush(fill_color)
+            painter.drawPolygon(polygon)
+            painter.drawPolygon(polygon)
+            if draw_labels:
+                painter.setPen(QColor(15, 15, 15, 220))
+                painter.drawText(
+                    QRectF(cx - 45, cy - 25, 90, 50),
+                    Qt.AlignmentFlag.AlignCenter,
+                    zone,
+                )
+
+        painter.restore()
+
+    def get_hex_ezoi_level(self, key, moving_side):
+        """Calculate highest EZOI level (Full, Reduced, None) exerted into key by enemy units."""
+        target = self.canonical_hex_key(key)
+        grid, cx, cy = self.hex_key_geometry(target)
+        verts = hex_vertices(grid, cx, cy)
+        defs = self.load_unit_definitions_lookup()
+        target_props = self.map_definitions.get(target, {})
+        is_target_mtn = "Mountain" in (target_props.get("terrain") or [])
+
+        highest = "None"
+        for side_idx in range(6):
+            v1, v2 = verts[side_idx], verts[(side_idx + 1) % 6]
+            nx, ny = v1[0] + v2[0] - cx, v1[1] + v2[1] - cy
+            nrec = self.find_hex_at(QPointF(nx, ny))
+            if not nrec:
+                continue
+            nkey = self.canonical_hex_key(nrec["key"])
+            n_ids = stack_ids(self.units, nkey)
+            if not n_ids:
+                continue
+
+            for uid in n_ids:
+                u = self.units[uid]
+                udef = defs.get(u["type_id"])
+                if not udef:
+                    continue
+                u_nat = udef.get("nationality", "")
+                # Enemy check: Axis vs Allied from player_setup
+                nat_entry = next((n for n in self.player_setup.get("nations", []) if u_nat in n.get("aliases", [n["name"]])), None)
+                if not nat_entry or nat_entry.get("allegiance") == moving_side:
+                    continue
+
+                u_info = classify_ground_unit_movement(udef, active_face=self.effective_unit_face(u))
+                if u_info["status"] != "allowed":
+                    continue
+                wz = self.map_definitions.get(nkey, {}).get("weather_zone", "")
+                is_arc = wz.startswith("A") or wz.startswith("SA")
+                zoi = unit_projected_zoi(u_info["value"], is_mountain_hex=is_target_mtn, is_arctic_zone=is_arc)
+                # Check Major River degradation
+                hs = target_props.get("hexsides", {}).get(str(side_idx), {})
+                zoi = modify_zoi_across_hexside(zoi, hexside_waterway=hs.get("waterway", "None"))
+
+                if zoi == "Full":
+                    return "Full"
+                if zoi == "Reduced":
+                    highest = "Reduced"
+
+        return highest
+
+    def clear_move_path_graphics(self):
+        for item in self.move_path_items:
+            self.map_scene.removeItem(item)
+        self.move_path_items = []
+
+    def clear_movement_range(self):
+        for item in self.movement_range_items:
+            self.map_scene.removeItem(item)
+        self.movement_range_items = []
+        self.movement_routes = {}
+        self.movement_blocked_reasons = {}
+        self.movement_unknown_reasons = {}
+        self.movement_range_signature = None
+
+    def movement_neighbors(self, key, canonical_cache):
+        grid, x, y = self.hex_key_geometry(key)
+        vertices = hex_vertices(grid, x, y)
+        for side in range(6):
+            a, b = vertices[side], vertices[(side + 1) % 6]
+            nx, ny = a[0] + b[0] - x, a[1] + b[1] - y
+            record = self.find_hex_at(QPointF(nx, ny))
+            if record is None:
+                continue
+            raw = record["key"]
+            if raw not in canonical_cache:
+                canonical_cache[raw] = self.canonical_hex_key(raw)
+            neighbor = canonical_cache[raw]
+            _, dx, dy = self.hex_key_geometry(neighbor)
+            # Retain calibrated joins without accepting jumps to a second ring.
+            if neighbor != key and ((dx - nx) ** 2 + (dy - ny) ** 2) ** .5 <= min(grid["dx"], grid["dy"]) * .15:
+                yield neighbor, side
+
+    def calculate_movement_routes(self, unit, blocked=None, unknown=None):
+        active = self.moving_unit_id == unit["unit_id"]
+        if active:
+            budget, mode = self.move_total_mps - self.move_spent_mps, self.movement_mode
+        else:
+            budget, mode = self.counter_movement_allowance(unit)
+        context = {"definitions": self.load_unit_definitions_lookup(), "ezoi": {}, "mode": mode}
+        canonical_cache = {}
+        prohibited, uncalculated, passable = {}, {}, set()
+
+        def cost(source, destination, side):
+            mp, estimated, reason = self.movement_edge_cost(unit, source, destination, side, context)
+            if reason.startswith("Cannot enter hex:"):
+                prohibited[destination] = reason
+            elif reason:
+                uncalculated[destination] = reason
+            elif not reason:
+                passable.add(destination)
+            return None if reason else (mp, estimated)
+
+        routes = reachable_routes(
+            unit["hex_key"], budget,
+            lambda key: self.movement_neighbors(key, canonical_cache), cost,
+            allow_first_hex=not active or len(self.move_path) == 1,
+        )
+        if blocked is not None:
+            blocked.update({key: reason for key, reason in prohibited.items()
+                            if key not in routes and key not in passable})
+        if unknown is not None:
+            unknown.update({key: reason for key, reason in uncalculated.items()
+                            if key not in routes and key not in prohibited and key not in passable})
+        return routes
+
+    def movement_range_report(self):
+        """Describe the live range inputs without saving or changing campaign data."""
+        unit = self.units.get(self.selected_unit_id)
+        if unit is None:
+            return "Select a counter to inspect its movement range."
+        allowance, mode = self.counter_movement_allowance(unit)
+        spent = Fraction(0)
+        if self.moving_unit_id == unit["unit_id"]:
+            allowance, mode, spent = self.move_total_mps, self.movement_mode, self.move_spent_mps
+        definition = self.load_unit_definitions_lookup().get(unit["type_id"])
+        classification = classify_ground_unit_movement(definition, active_face=self.effective_unit_face(unit))
+        reason = self.move_unavailable_reason() if self.moving_unit_id is None else ""
+        blocked, unknown = {}, {}
+        routes = {} if reason else self.calculate_movement_routes(unit, blocked, unknown)
+        max_steps = max((len(route["path"]) - 1 for route in routes.values()), default=0)
+        lines = [
+            "TSWW movement range details",
+            f"Counter: {unit['name']} | type_id: {unit['type_id']}",
+            f"Hex: {self.hex_reference(unit['hex_key'])} | key: {unit['hex_key']}",
+            f"Phase: {current_substep(self.turn_state)['title']} | phasing side: {phasing_side(self.turn_state)}",
+            f"Mode: {mode} | face: {unit.get('active_face', 'unassigned')}",
+            f"Unit classification: {classification['explanation']}",
+            f"Allowance: {format_fraction(allowance)} MP | spent: {format_fraction(spent)} MP | remaining: {format_fraction(max(Fraction(0), allowance - spent))} MP",
+            f"Range: {max(0, len(routes) - 1)} destination hexes; longest affordable route: {max_steps} steps",
+            f"Overlay: {sum(bool(r.get('minimum_move')) for r in routes.values())} one-hex minimum moves; "
+            f"{len(unknown)} yellow (missing information); {len(blocked)} red (prohibited)",
+            f"Weather at origin: {hex_weather_status(self.map_definitions.get(unit['hex_key'], {}), self.turn_state['weather_state'])['explanation']}",
+        ]
+        if reason:
+            lines.append(f"Movement unavailable: {reason}")
+        lines.append("Direct neighbors (a costly first hex may be allowed by the minimum-move exception):")
+        context = {"definitions": self.load_unit_definitions_lookup(), "ezoi": {}, "mode": mode}
+        for neighbor, side in self.movement_neighbors(unit["hex_key"], {}):
+            cost, estimated, error = self.movement_edge_cost(unit, unit["hex_key"], neighbor, side, context)
+            properties = self.map_definitions.get(neighbor, {})
+            result = error or f"{format_fraction(cost)} MP" + (" (estimated)" if estimated else "")
+            lines.append(f"  {neighbor}: {result}; terrain={properties.get('terrain')}; climate={properties.get('weather_zone', 'blank')}")
+        return "\n".join(lines)
+
+    def refresh_movement_range(self, *_):
+        unit = self.units.get(self.selected_unit_id)
+        mapping = (self.terrain_brush_enabled or self.weather_brush_enabled or self.weather_fill_enabled
+                   or self.transport_draw_mode or self.edge_pick_mode)
+        if not unit or not self.board_records or mapping or (self.moving_unit_id is None and self.move_unavailable_reason()):
+            self.clear_movement_range()
+            return
+        self.load_unit_definitions_lookup()
+        signature = (
+            repr(unit), self.moving_unit_id, self.movement_mode, self.move_total_mps, self.move_spent_mps,
+            len(self.move_path), repr(self.turn_state), repr(self.player_setup),
+            tuple((uid, repr(value)) for uid, value in self.units.items()),
+            id(self.map_definitions), len(self.map_definitions), id(self.transport_segments), len(self.transport_segments),
+            self.unit_definitions_cache[0] if self.unit_definitions_cache else None,
+        )
+        if signature == self.movement_range_signature:
+            return
+        self.clear_movement_range()
+        self.movement_routes = self.calculate_movement_routes(
+            unit, self.movement_blocked_reasons, self.movement_unknown_reasons)
+        paths = {status: QPainterPath() for status in ("reachable", "estimated", "minimum", "blocked", "unknown")}
+        tiles = [(key, "estimated" if route["estimated"] else "reachable")
+                 for key, route in self.movement_routes.items()]
+        tiles = [(key, "minimum" if self.movement_routes[key].get("minimum_move") else status)
+                 for key, status in tiles]
+        tiles.extend((key, "blocked") for key in self.movement_blocked_reasons)
+        tiles.extend((key, "unknown") for key in self.movement_unknown_reasons)
+        for key, status in tiles:
+            if key == unit["hex_key"]:
+                continue
+            grid, x, y = self.hex_key_geometry(key)
+            # Leave a narrow gap along printed hexsides so each reachable hex
+            # remains distinct instead of becoming one continuous color wash.
+            paths[status].addPolygon(QPolygonF([
+                QPointF(x + (px - x) * .92, y + (py - y) * .92)
+                for px, py in hex_vertices(grid, x, y)
+            ]))
+            paths[status].closeSubpath()
+        for status, path in paths.items():
+            if path.isEmpty():
+                continue
+            color = QColor(210, 55, 55, 65) if status == "blocked" else QColor(45, 180, 80, 55)
+            outline = QColor(165, 30, 30, 190) if status == "blocked" else QColor(25, 125, 50, 170)
+            if status == "unknown":
+                color, outline = QColor(245, 215, 45, 85), QColor(170, 135, 0, 220)
+            pen = QPen(outline, 1)
+            if status in ("estimated", "unknown"):
+                pen.setStyle(Qt.PenStyle.DashLine)
+            if status == "minimum":
+                pen.setStyle(Qt.PenStyle.DotLine)
+            pen.setCosmetic(True)  # Keep individual hex borders visible when zoomed out.
+            item = self.map_scene.addPath(path, pen, QBrush(color))
+            item.setZValue(95)
+            item.setAcceptedMouseButtons(Qt.MouseButton.NoButton)
+            item.setData(1, status)
+            self.movement_range_items.append(item)
+        self.movement_range_signature = signature
+
+    def move_counter_to(self, destination):
+        """Move along a complete affordable route, leaving Done/Cancel available."""
+        uid = self.moving_unit_id
+        if uid not in self.units:
+            return False
+        destination = self.canonical_hex_key(destination)
+        unit = self.units[uid]
+        origin = unit["hex_key"]
+        if destination == origin:
+            self.report_move_feedback("This is the current hex. Click a highlighted destination.")
+            return False
+        blocked, unknown = {}, {}
+        routes = self.calculate_movement_routes(unit, blocked, unknown)
+        route = routes.get(destination)
+        if route is None:
+            if destination in blocked:
+                self.report_move_feedback(blocked[destination])
+                return False
+            if destination in unknown:
+                self.report_move_feedback(unknown[destination])
+                return False
+            # For an adjacent rejection retain its specific terrain/weather reason.
+            if any(key == destination for key, _ in self.movement_neighbors(origin, {})):
+                return self.step_counter_move(destination)
+            self.report_move_feedback("No affordable route to this hex. Choose a highlighted destination or change movement mode.")
+            return False
+        # Validate the complete route before changing any instance state.
+        for key in route["path"][1:]:
+            if key not in self.hexes:
+                board, region, column, row = key
+                grid, x, y = self.hex_key_geometry(key)
+                region_def = next(r for r in barbarossa_grids[board]["regions"] if r["name"] == region)
+                number = printed_hex_number(region_def, column, row)
+                self.hexes[key] = {"board_id": board, "region": region, "column": column, "row": row,
+                                   "printed_number": number, "game_reference": f"{region}:{number}",
+                                   "center": (x, y), "terrain": None, "units": []}
+        for source, target in zip(route["path"], route["path"][1:]):
+            _, x, y = self.hex_key_geometry(source)
+            _, nx, ny = self.hex_key_geometry(target)
+            item = self.map_scene.addLine(x, y, nx, ny, QPen(QColor(0, 255, 120), 4, Qt.PenStyle.DashLine))
+            item.setZValue(199)
+            item.setAcceptedMouseButtons(Qt.MouseButton.NoButton)
+            self.move_path_items.append(item)
+        self.move_path.extend(route["path"][1:])
+        self.move_spent_mps += route["cost"]
+        unit["hex_key"] = destination
+        self.layout_stack(origin)
+        self.layout_stack(destination)
+        self.selected_hex_key = destination
+        self.select_unit(uid)
+        remaining = max(Fraction(0), self.move_total_mps - self.move_spent_mps)
+        estimate = " Estimated costs on unverified data; check manually." if route["estimated"] else ""
+        if route.get("minimum_move"):
+            estimate += (f" One-hex minimum move: terrain costs {format_fraction(route['terrain_cost'])} MP; "
+                         "all remaining MPs spent (R16a 7.C.2.a).")
+        self.report_move_feedback(
+            f"Moved {len(route['path']) - 1} hex(es), spent {format_fraction(route['cost'])} MP; "
+            f"{format_fraction(remaining)} MP remaining. Done Move (F8) confirms; Escape cancels.{estimate}")
+        return True
+
+    def report_move_feedback(self, message):
+        """Keep movement feedback visible in Hex Stack as well as the status bar."""
+        self.move_feedback = message
+        self.window().statusBar().showMessage(message)
+        self.stack_changed.emit()
+
+    def movement_edge_cost(self, unit, curr, destination, step_side, context):
+        """Evaluate an edge without changing position, history or UI."""
+        defs = context["definitions"]
+        udef = defs.get(unit["type_id"])
+        if udef:
+            u_res = classify_ground_unit_movement(udef, active_face=self.effective_unit_face(unit))
+            u_info = u_res["value"] if u_res["status"] == "allowed" else {
+                "tec_class": "Others", "is_motorised": False, "is_cavalry": False,
+                "is_special_forces": False, "is_ski_unit": False, "is_mountain_unit": False,
+                "is_light_infantry": False,
+            }
+        else:
+            u_info = {
+                "tec_class": "Others", "is_motorised": False, "is_cavalry": False,
+                "is_special_forces": False, "is_ski_unit": False, "is_mountain_unit": False,
+                "is_light_infantry": False,
+            }
+
+        dest_props = self.map_definitions.get(destination, {})
+        entry = evaluate_unit_climate_entry(u_info, dest_props)
+        if entry["status"] == "prohibited":
+            return None, False, f"Cannot enter hex: {entry['explanation']}"
+        curr_props = self.map_definitions.get(curr, {})
+        hs = curr_props.get("hexsides", {}).get(str(step_side), {})
+
+        # Transport along edge
+        conns = [s["type"] for s in self.transport_segments.values()
+                 if (s["source_key"] == curr and s["target_key"] == destination)
+                 or (s["target_key"] == curr and s["source_key"] == destination)]
+
+        if hs.get("high_mountain") == "Present":
+            return None, False, "Cannot enter hex: High Mountain hexsides are prohibited to ground units (C16 p8)."
+        # Unreviewed terrain stays unknown for calculated range. Never replace
+        # missing movement information with an invented 1-MP cost.
+        if dest_props.get("terrain"):
+            weather_cache = context.setdefault("weather", {})
+            zone = dest_props.get("weather_zone", "")
+            if zone not in weather_cache:
+                weather_cache[zone] = hex_weather_status(dest_props, self.turn_state["weather_state"])
+            cost_res = evaluate_ground_step_cost(
+                u_info,
+                dest_props,
+                self.turn_state["weather_state"],
+                hexside_properties=hs,
+                crossed_transports=conns,
+                weather_result=weather_cache[zone],
+            )
+            if cost_res["status"] == "prohibited":
+                return None, False, f"Cannot enter hex: {cost_res['explanation']}"
+            if cost_res["status"] == "insufficient_information":
+                return None, False, f"Cannot calculate movement cost: {cost_res['explanation']}"
+            step_mp = to_fraction(cost_res["value"]["total_mp"])
+        else:
+            return None, False, "Cannot calculate movement cost: destination terrain is unknown."
+
+        # ZOI evaluation
+        u_nat = udef.get("nationality", "") if udef else ""
+        nat_entry = next((n for n in self.player_setup.get("nations", []) if u_nat and u_nat in n.get("aliases", [n["name"]])), None)
+        u_side = nat_entry.get("allegiance") if nat_entry else "unknown"
+        def ezoi(key):
+            if len(self.units) <= 1:
+                return "None"
+            if key not in context["ezoi"]:
+                context["ezoi"][key] = self.get_hex_ezoi_level(key, u_side)
+            return context["ezoi"][key]
+        curr_ezoi = ezoi(curr)
+        dest_ezoi = ezoi(destination)
+
+        if context["mode"] == "Administrative" and dest_ezoi in ("Full", "Reduced"):
+            return None, False, "Cannot enter hex: Units using Administrative Movement may not enter an EZOI (R16a 7.D.2.c.i)."
+
+        zoi_action = "ezoi_to_ezoi" if (curr_ezoi != "None" and dest_ezoi != "None") else ("leave_ezoi" if curr_ezoi != "None" else None)
+        zoi_mp = Fraction(0)
+        if zoi_action:
+            zoi_level = dest_ezoi if (curr_ezoi == "Reduced" and dest_ezoi == "Reduced") else curr_ezoi
+            zoi_res = evaluate_zoi_movement_cost(zoi_action, zoi_level, is_special_forces=u_info["is_special_forces"])
+            zoi_mp = to_fraction(zoi_res["value"])
+
+        estimated = not udef or udef.get("review_status") != "Verified" or dest_props.get("review_status") != "Verified"
+        return step_mp + zoi_mp, estimated, ""
+
+    def step_counter_move(self, destination):
+        """Step moving counter into an adjacent hex, deducting exact MP cost."""
+        uid = self.moving_unit_id
+        if uid not in self.units:
+            return False
+
+        destination = self.canonical_hex_key(destination)
+        unit = self.units[uid]
+        curr = unit["hex_key"]
+        if destination == curr:
+            self.report_move_feedback("This is the current hex. Click a neighboring hex to step.")
+            return False
+
+        # Adjacency check
+        grid, cx, cy = self.hex_key_geometry(curr)
+        verts = hex_vertices(grid, cx, cy)
+        d_grid, dx, dy = self.hex_key_geometry(destination)
+        step_side, _, _ = nearest_hexside(grid, cx, cy, dx, dy)
+        v1, v2 = verts[step_side], verts[(step_side + 1) % 6]
+        expected_nx, expected_ny = v1[0] + v2[0] - cx, v1[1] + v2[1] - cy
+        tol = min(grid["dx"], grid["dy"]) * 0.15
+        if ((dx - expected_nx) ** 2 + (dy - expected_ny) ** 2) ** 0.5 > tol:
+            self.report_move_feedback("Must move to an immediately adjacent hex (step by step).")
+            return False
+
+        context = {"definitions": self.load_unit_definitions_lookup(), "ezoi": {}, "mode": self.movement_mode}
+        total_step_cost, estimated, reason = self.movement_edge_cost(unit, curr, destination, step_side, context)
+        if reason:
+            self.report_move_feedback(reason)
+            return False
+        rem_mps = self.move_total_mps - self.move_spent_mps
+
+        # R16a 7.C.2.a Minimum Movement: can always move 1 hex into permitted terrain if it lacks MPs
+        is_first_step = len(self.move_path) == 1
+        if rem_mps < total_step_cost and not is_first_step:
+            self.report_move_feedback(
+                f"Insufficient MPs: step costs {format_fraction(total_step_cost)} MP, but only {format_fraction(rem_mps)} MP remain."
+            )
+            return False
+        if rem_mps < total_step_cost:
+            total_step_cost = max(Fraction(0), rem_mps)
+
+        # Apply step
+        self.move_spent_mps += total_step_cost
+        unit["hex_key"] = destination
+        self.layout_stack(curr)
+        self.layout_stack(destination)
+        self.move_path.append(destination)
+
+        # Draw path trail
+        path_item = self.map_scene.addLine(cx, cy, dx, dy, QPen(QColor(0, 255, 120), 4, Qt.PenStyle.DashLine))
+        path_item.setZValue(199)
+        self.move_path_items.append(path_item)
+
+        self.selected_hex_key = destination
+        self.select_unit(uid)
+        self.stack_changed.emit()
+
+        rem_now = max(Fraction(0), self.move_total_mps - self.move_spent_mps)
+        self.report_move_feedback(
+            f"Stepped to {self.hex_reference(destination)} (-{format_fraction(total_step_cost)} MP). "
+            f"Remaining: {format_fraction(rem_now)} / {format_fraction(self.move_total_mps)} MP. "
+            "Click a highlighted destination to continue, or click Done Move (F8) to finish."
+        )
+        return True

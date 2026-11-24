@@ -3,10 +3,33 @@ from copy import deepcopy
 from datetime import datetime, timezone
 from uuid import uuid4
 from counters.counter_state import restore_units
-from rules import validate_roll, validate_attack_result
+from rules import validate_roll, validate_attack_result, validate_turn_state
 
 COUNTER_ACTIONS = ("place", "flip", "move")
-EVENT_ACTIONS = ("dice_roll", "attack_result")
+EVENT_ACTIONS = ("dice_roll", "attack_result", "turn_advance", "weather_roll")
+
+
+def validate_turn_transition(payload):
+    if not isinstance(payload, dict):
+        raise ValueError("Invalid turn transition payload.")
+    before = validate_turn_state(payload.get("before_turn"))
+    after = validate_turn_state(payload.get("after_turn"))
+    if before == after:
+        raise ValueError("Turn transition before and after states cannot be identical.")
+    return {"before_turn": before, "after_turn": after}
+
+
+def validate_weather_roll_event(payload):
+    if not isinstance(payload, dict):
+        raise ValueError("Invalid weather roll payload.")
+    roll = validate_roll(payload.get("roll"))
+    if roll.get("roll_type") != "percentile":
+        raise ValueError("Weather determination must use a 2D10 (tens/ones) roll.")
+    before = validate_turn_state(payload.get("before_turn"))
+    after = validate_turn_state(payload.get("after_turn"))
+    if before == after:
+        raise ValueError("Weather roll before and after turn states cannot be identical.")
+    return {"roll": roll, "before_turn": before, "after_turn": after}
 
 
 def empty_history():
@@ -25,7 +48,12 @@ def append_action(history, kind, before, after, description):
 
 
 def append_event(history, kind, payload, description):
-    validator = {"dice_roll": validate_roll, "attack_result": validate_attack_result}.get(kind)
+    validator = {
+        "dice_roll": validate_roll,
+        "attack_result": validate_attack_result,
+        "turn_advance": validate_turn_transition,
+        "weather_roll": validate_weather_roll_event,
+    }.get(kind)
     if validator is None:
         raise ValueError("Unsupported history event.")
     entry = {"action_id": uuid4().hex, "timestamp": datetime.now(timezone.utc).isoformat(),
@@ -57,7 +85,12 @@ def restore_history(saved, units, canonical_key, hexes):
         if entry["kind"] in EVENT_ACTIONS:
             if entry.get("before", "missing") is not None or entry.get("after", "missing") is not None:
                 raise ValueError("Result-only history events cannot change counters.")
-            validator = validate_roll if entry["kind"] == "dice_roll" else validate_attack_result
+            validator = {
+                "dice_roll": validate_roll,
+                "attack_result": validate_attack_result,
+                "turn_advance": validate_turn_transition,
+                "weather_roll": validate_weather_roll_event,
+            }[entry["kind"]]
             entry["payload"] = validator(entry.get("payload"))
             if entry["kind"] == "attack_result":
                 key = canonical_key(entry["payload"]["target_hex"])
