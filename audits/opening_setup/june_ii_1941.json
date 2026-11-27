@@ -1,0 +1,22 @@
+{
+  "status": "draft",
+  "opening": "Barbarossa June II 1941",
+  "scope": "Opening placements only. The full campaign variant and counter assignments still need review.",
+  "sources": {
+    "axis": {"file": "Axis OB PRINT.pdf", "opening_printed_page": 6},
+    "soviet": {"file": "Soviet OB Print v1.7.pdf", "opening_printed_page": 9},
+    "western_allied": {"file": "Western Allied OB PRINT.pdf", "opening_printed_page": 5},
+    "minor_axis": {"file": "Axis Minor Nations PRINT.pdf", "scope": "Nation-specific opening dates"},
+    "setup_sequence": {"file": "FB AT STARTS PRINT.pdf", "printed_page": 1}
+  },
+  "placements": [
+    {"id": "soviet-14-rifle", "source": "soviet", "printed_page": 10, "pdf_page": 11, "place": "Klipyavr", "printed_hex": "PF:2524", "unit": "14 Rifle Division"},
+    {"id": "soviet-52-rifle", "source": "soviet", "printed_page": 10, "pdf_page": 11, "place": "Pyayve", "printed_hex": "PH:2423", "unit": "52 Rifle Division"},
+    {"id": "soviet-104-rifle", "source": "soviet", "printed_page": 10, "pdf_page": 11, "place": "Murmansk", "printed_hex": "PH:2623", "unit": "104 Rifle Division"},
+    {"id": "soviet-122-rifle", "source": "soviet", "printed_page": 10, "pdf_page": 11, "printed_hex": "PH:2112", "unit": "122 Rifle Division"},
+    {"id": "soviet-northern-fleet-hq", "source": "soviet", "printed_page": 10, "pdf_page": 11, "place": "Polyarny", "printed_hex": "PH:2724", "unit": "Northern Fleet HQ"},
+    {"id": "soviet-54-rifle", "source": "soviet", "printed_page": 10, "pdf_page": 11, "place": "Sofporog", "printed_hex": "PH:2406", "unit": "54 Rifle Division"},
+    {"id": "axis-brummer-ii", "source": "axis", "printed_page": 6, "pdf_page": 7, "place": "Alon", "printed_hex": "PG:2326", "unit": "Brummer II"},
+    {"id": "axis-schwabenland", "source": "axis", "printed_page": 6, "pdf_page": 7, "place": "Gdynia", "printed_hex": "OFx:0649", "placement_choice": "Kiel in the Germany Holding Box or Gdynia on-map", "unit": "Schwabenland"}
+  ]
+}

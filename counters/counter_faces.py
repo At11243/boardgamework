@@ -45,6 +45,21 @@ def validate_assignment(assignment):
         raise ValueError("Back appearance has not been reviewed.")
 
 
+def identified_face(unit, assignment, root):
+    """Identify an assigned face or match a placed image to reviewed artwork."""
+    face = unit.get("active_face", "unassigned")
+    if face != "unassigned":
+        return face
+    current = (root / unit["image_path"]).resolve()
+    matches = [name for name in ("front", "back")
+               if isinstance(assignment.get(f"{name}_image"), str)
+               and (name != "back" or assignment.get("back_appearance") == "Printed image")
+               and (root / assignment[f"{name}_image"]).resolve() == current]
+    if len(matches) != 1:
+        raise ValueError("The placed image does not identify one reviewed face; review its assignment.")
+    return matches[0]
+
+
 def flipped_instance(unit, root):
     """Return a new record and pixmap; leave the current instance untouched on failure."""
     assignment = unit.get("face_assignment")
@@ -69,16 +84,7 @@ def flipped_instance(unit, root):
     read_image(root, assignment["front_image"])
     if assignment["back_appearance"] == "Printed image":
         read_image(root, assignment["back_image"])
-    face = unit.get("active_face", "unassigned")
-    if face == "unassigned":
-        current = (root / unit["image_path"]).resolve()
-        matches = [name for name in ("front", "back")
-                   if isinstance(assignment.get(f"{name}_image"), str)
-                   and (name != "back" or assignment["back_appearance"] == "Printed image")
-                   and (root / assignment[f"{name}_image"]).resolve() == current]
-        if len(matches) != 1:
-            raise ValueError("The placed image does not identify one reviewed face; review its assignment.")
-        face = matches[0]
+    face = identified_face(unit, assignment, root)
     updated = unit.copy()
     updated["face_assignment"] = assignment.copy()
     updated["active_face"] = "back" if face == "front" else "front"

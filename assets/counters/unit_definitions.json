@@ -381392,62 +381392,47 @@
       }
     },
     "vassal:133:238354": {
-      "designation": "",
+      "designation": "MC (Monte Cervino)",
       "counter_category": "Ground unit",
-      "nationality": "Unknown",
-      "service": "Unknown",
-      "unit_type": "Unknown",
-      "unit_size": "Unknown",
-      "front_image": null,
-      "back_image": null,
-      "back_appearance": "Not yet reviewed",
-      "notes": "Imported name: IT Mtn Ski II MC.FB\nREVIEW QUEUE ONLY: artwork lookup completed; no available image for visual transcription.\nNo linked artwork and no matching local file for direct original-image references (comma lists were split and hashed using the importer naming convention); cannot visually transcribe identity or ratings.\nPhysical third-1,000 review: Supplied-photo search: No readable assigned front artwork to establish physical identity.\nPhysical second pass (2026-10-30): No readable assigned front artwork to establish physical identity.\nBatch review issues: Missing/unresolved artwork. Remains an untranscribed queue record; requires source-module/prototype image recovery or a physical-counter reference.; front: no assigned image; back: no assigned image; identity: artwork review incomplete; identity: confidence must be greater than 95%; front: artwork review incomplete; front: confidence must be greater than 95%; back: artwork review incomplete; back: confidence must be greater than 95%; Unit designation: missing or unknown (use N/A if not applicable).; Nationality: missing or unknown (use N/A if not applicable).; Service / branch: missing or unknown (use N/A if not applicable).; Unit type: missing or unknown (use N/A if not applicable).; Back appearance: not yet reviewed.; Front image: not assigned.; Front unit size: missing or unknown (use N/A if not applicable).; Front ground ratings: select a rating format.; Back unit size: missing or unknown (use N/A if not applicable).; Back ground ratings: select a rating format.; No readable assigned front artwork to establish physical identity.",
-      "source_images": [],
+      "nationality": "Italy",
+      "service": "Italian Army",
+      "unit_type": "Infantry",
+      "unit_size": "Battalion",
+      "front_image": "assets/counters/images/8b5c0301afb4c581168d.png",
+      "back_image": "assets/counters/images/55db060e3bf07a2be1fc.png",
+      "back_appearance": "Printed image",
+      "notes": "Barbarossa v1.73b FB-C:2869 explicitly pairs the mountain base face and ski alternate with its Flip Ski/Mtn trait. Axis Minor Nations OB PDF pp23, 30 and 34 corroborates designation or profile. Both faces print 1-6. Configuration changes are limited by the module notes to the owning player's Initial Phase and currently require player enforcement.\nNo linked artwork and no matching local file for direct original-image references (comma lists were split and hashed using the importer naming convention); cannot visually transcribe identity or ratings.\nPhysical third-1,000 review: Supplied-photo search: No readable assigned front artwork to establish physical identity.\nPhysical second pass (2026-10-30): No readable assigned front artwork to establish physical identity.",
+      "source_images": [
+        "assets/counters/images/8b5c0301afb4c581168d.png",
+        "assets/counters/images/55db060e3bf07a2be1fc.png"
+      ],
       "source_catalog_name": "IT Mtn Ski II MC.FB",
-      "review_status": "In progress",
+      "review_status": "Verified",
       "batch_review": {
         "version": 1,
-        "reviewed_by": "Assistant direct visual inspection of remaining catalog queue, 2026-10-25. UICFB PDF pp1-3; production rules 1.6a 5.C printed pp31-33 for naval layouts; ratings copied literally, no gameplay implementation.",
+        "reviewed_by": "Direct artwork review of Barbarossa v1.73b, 2026-11-27.",
         "review": {
           "identity": {
-            "checked": false,
-            "confidence": 0,
-            "evidence": "No linked artwork and no matching local file for direct original-image references (comma lists were split and hashed using the importer naming convention); cannot visually transcribe identity or ratings. / missing-artwork inventory"
+            "checked": true,
+            "confidence": 0.99,
+            "evidence": "Barbarossa v1.73b FB-C:2869 explicitly pairs the mountain base face and ski alternate with its Flip Ski/Mtn trait. Axis Minor Nations OB PDF pp23, 30 and 34 corroborates designation or profile."
           },
           "front": {
-            "checked": false,
-            "confidence": 0,
-            "evidence": "No linked artwork and no matching local file for direct original-image references (comma lists were split and hashed using the importer naming convention); cannot visually transcribe identity or ratings. / missing-artwork inventory"
+            "checked": true,
+            "confidence": 0.99,
+            "evidence": "Visually checked IT Mtn II MC.FB.png at native resolution: II, 1-6, Mountain."
           },
           "back": {
-            "checked": false,
-            "confidence": 0,
-            "evidence": "Supplied-photo search: No readable assigned front artwork to establish physical identity."
+            "checked": true,
+            "confidence": 0.99,
+            "evidence": "Visually checked IT Ski II MC.FB.png at native resolution: II, 1-6, Ski."
           }
         },
-        "image_sha256": {},
-        "issues": [
-          "Missing/unresolved artwork. Remains an untranscribed queue record; requires source-module/prototype image recovery or a physical-counter reference.",
-          "front: no assigned image",
-          "back: no assigned image",
-          "identity: artwork review incomplete",
-          "identity: confidence must be greater than 95%",
-          "front: artwork review incomplete",
-          "front: confidence must be greater than 95%",
-          "back: artwork review incomplete",
-          "back: confidence must be greater than 95%",
-          "Unit designation: missing or unknown (use N/A if not applicable).",
-          "Nationality: missing or unknown (use N/A if not applicable).",
-          "Service / branch: missing or unknown (use N/A if not applicable).",
-          "Unit type: missing or unknown (use N/A if not applicable).",
-          "Back appearance: not yet reviewed.",
-          "Front image: not assigned.",
-          "Front unit size: missing or unknown (use N/A if not applicable).",
-          "Front ground ratings: select a rating format.",
-          "Back unit size: missing or unknown (use N/A if not applicable).",
-          "Back ground ratings: select a rating format.",
-          "No readable assigned front artwork to establish physical identity."
-        ]
+        "image_sha256": {
+          "assets/counters/images/8b5c0301afb4c581168d.png": "4f2c7fd65c63c2c1114e496aaac0658b05399ab7d55ba500cbad5e8db8d59e92",
+          "assets/counters/images/55db060e3bf07a2be1fc.png": "9a8c8950b71a5f8ec4dd84529648918ca85b0c1ba6614b2e73f12d7310ba2cf3"
+        },
+        "issues": []
       },
       "physical_back_review": {
         "result": "Missing front artwork",
@@ -381623,6 +381608,36 @@
           },
           "scope": "Candidate search and visual matching attempt only; not an exhaustive cell-by-cell search for each profile. No physical reverse inferred.",
           "explanation": "No readable assigned front artwork to establish physical identity."
+        }
+      },
+      "faces": {
+        "front": {
+          "status": "Full strength",
+          "printed_size_status": "II",
+          "descriptors": [
+            "Mountain"
+          ]
+        },
+        "back": {
+          "status": "Full strength",
+          "printed_size_status": "II",
+          "descriptors": [
+            "Ski"
+          ]
+        }
+      },
+      "ground": {
+        "front": {
+          "format": "Combined combat strength / movement",
+          "combat_strength": "1",
+          "movement": "6",
+          "printed_rating": "1-6"
+        },
+        "back": {
+          "format": "Combined combat strength / movement",
+          "combat_strength": "1",
+          "movement": "6",
+          "printed_rating": "1-6"
         }
       }
     },
@@ -407413,62 +407428,47 @@
       }
     },
     "vassal:133:238666": {
-      "designation": "",
+      "designation": "Rotta",
       "counter_category": "Ground unit",
-      "nationality": "Unknown",
-      "service": "Unknown",
-      "unit_type": "Unknown",
-      "unit_size": "Unknown",
-      "front_image": null,
-      "back_image": null,
-      "back_appearance": "Not yet reviewed",
-      "notes": "Imported name: RO Mtn Ski III Rotta.FB\nREVIEW QUEUE ONLY: artwork lookup completed; no available image for visual transcription.\nNo linked artwork and no matching local file for direct original-image references (comma lists were split and hashed using the importer naming convention); cannot visually transcribe identity or ratings.\nPhysical third-1,000 review: Supplied-photo search: No readable assigned front artwork to establish physical identity.\nPhysical second pass (2026-10-30): No readable assigned front artwork to establish physical identity.\nBatch review issues: Missing/unresolved artwork. Remains an untranscribed queue record; requires source-module/prototype image recovery or a physical-counter reference.; front: no assigned image; back: no assigned image; identity: artwork review incomplete; identity: confidence must be greater than 95%; front: artwork review incomplete; front: confidence must be greater than 95%; back: artwork review incomplete; back: confidence must be greater than 95%; Unit designation: missing or unknown (use N/A if not applicable).; Nationality: missing or unknown (use N/A if not applicable).; Service / branch: missing or unknown (use N/A if not applicable).; Unit type: missing or unknown (use N/A if not applicable).; Back appearance: not yet reviewed.; Front image: not assigned.; Front unit size: missing or unknown (use N/A if not applicable).; Front ground ratings: select a rating format.; Back unit size: missing or unknown (use N/A if not applicable).; Back ground ratings: select a rating format.; No readable assigned front artwork to establish physical identity.",
-      "source_images": [],
+      "nationality": "Romania",
+      "service": "Romanian Army",
+      "unit_type": "Infantry",
+      "unit_size": "Regiment",
+      "front_image": "assets/counters/images/91483f355b0433c4d782.png",
+      "back_image": "assets/counters/images/f9b5455562bb0c6d5c01.png",
+      "back_appearance": "Printed image",
+      "notes": "Barbarossa v1.73b FB-C:3182 explicitly pairs the mountain base face and ski alternate with its Flip Ski/Mtn trait. Axis Minor Nations OB PDF pp23, 30 and 34 corroborates designation or profile. Both faces print 1-6. Configuration changes are limited by the module notes to the owning player's Initial Phase and currently require player enforcement.\nNo linked artwork and no matching local file for direct original-image references (comma lists were split and hashed using the importer naming convention); cannot visually transcribe identity or ratings.\nPhysical third-1,000 review: Supplied-photo search: No readable assigned front artwork to establish physical identity.\nPhysical second pass (2026-10-30): No readable assigned front artwork to establish physical identity.",
+      "source_images": [
+        "assets/counters/images/91483f355b0433c4d782.png",
+        "assets/counters/images/f9b5455562bb0c6d5c01.png"
+      ],
       "source_catalog_name": "RO Mtn Ski III Rotta.FB",
-      "review_status": "In progress",
+      "review_status": "Verified",
       "batch_review": {
         "version": 1,
-        "reviewed_by": "Assistant direct visual inspection of remaining catalog queue, 2026-10-25. UICFB PDF pp1-3; production rules 1.6a 5.C printed pp31-33 for naval layouts; ratings copied literally, no gameplay implementation.",
+        "reviewed_by": "Direct artwork review of Barbarossa v1.73b, 2026-11-27.",
         "review": {
           "identity": {
-            "checked": false,
-            "confidence": 0,
-            "evidence": "No linked artwork and no matching local file for direct original-image references (comma lists were split and hashed using the importer naming convention); cannot visually transcribe identity or ratings. / missing-artwork inventory"
+            "checked": true,
+            "confidence": 0.99,
+            "evidence": "Barbarossa v1.73b FB-C:3182 explicitly pairs the mountain base face and ski alternate with its Flip Ski/Mtn trait. Axis Minor Nations OB PDF pp23, 30 and 34 corroborates designation or profile."
           },
           "front": {
-            "checked": false,
-            "confidence": 0,
-            "evidence": "No linked artwork and no matching local file for direct original-image references (comma lists were split and hashed using the importer naming convention); cannot visually transcribe identity or ratings. / missing-artwork inventory"
+            "checked": true,
+            "confidence": 0.99,
+            "evidence": "Visually checked RO Mtn III Rotta.FB.png at native resolution: [III], 1-6, Mountain."
           },
           "back": {
-            "checked": false,
-            "confidence": 0,
-            "evidence": "Supplied-photo search: No readable assigned front artwork to establish physical identity."
+            "checked": true,
+            "confidence": 0.99,
+            "evidence": "Visually checked RO Ski III Rotta.FB.png at native resolution: [III], 1-6, Ski."
           }
         },
-        "image_sha256": {},
-        "issues": [
-          "Missing/unresolved artwork. Remains an untranscribed queue record; requires source-module/prototype image recovery or a physical-counter reference.",
-          "front: no assigned image",
-          "back: no assigned image",
-          "identity: artwork review incomplete",
-          "identity: confidence must be greater than 95%",
-          "front: artwork review incomplete",
-          "front: confidence must be greater than 95%",
-          "back: artwork review incomplete",
-          "back: confidence must be greater than 95%",
-          "Unit designation: missing or unknown (use N/A if not applicable).",
-          "Nationality: missing or unknown (use N/A if not applicable).",
-          "Service / branch: missing or unknown (use N/A if not applicable).",
-          "Unit type: missing or unknown (use N/A if not applicable).",
-          "Back appearance: not yet reviewed.",
-          "Front image: not assigned.",
-          "Front unit size: missing or unknown (use N/A if not applicable).",
-          "Front ground ratings: select a rating format.",
-          "Back unit size: missing or unknown (use N/A if not applicable).",
-          "Back ground ratings: select a rating format.",
-          "No readable assigned front artwork to establish physical identity."
-        ]
+        "image_sha256": {
+          "assets/counters/images/91483f355b0433c4d782.png": "49822e3fdf9bbaf4e8025ac64562b4323ccdf1a59117fc07223bcf0c953cc4e1",
+          "assets/counters/images/f9b5455562bb0c6d5c01.png": "ea391771c69fad22583ff87f2b458a313a614ef118f673feef2a5ab6a7f39227"
+        },
+        "issues": []
       },
       "physical_back_review": {
         "result": "Missing front artwork",
@@ -407644,6 +407644,36 @@
           },
           "scope": "Candidate search and visual matching attempt only; not an exhaustive cell-by-cell search for each profile. No physical reverse inferred.",
           "explanation": "No readable assigned front artwork to establish physical identity."
+        }
+      },
+      "faces": {
+        "front": {
+          "status": "Full strength",
+          "printed_size_status": "[III]",
+          "descriptors": [
+            "Mountain"
+          ]
+        },
+        "back": {
+          "status": "Full strength",
+          "printed_size_status": "[III]",
+          "descriptors": [
+            "Ski"
+          ]
+        }
+      },
+      "ground": {
+        "front": {
+          "format": "Combined combat strength / movement",
+          "combat_strength": "1",
+          "movement": "6",
+          "printed_rating": "1-6"
+        },
+        "back": {
+          "format": "Combined combat strength / movement",
+          "combat_strength": "1",
+          "movement": "6",
+          "printed_rating": "1-6"
         }
       }
     },

@@ -95,6 +95,8 @@ The remaining-queue pass assessed 2,637 entries: seven aircraft-factory markers 
 
 ## Counter movement
 
+**File → Open Kerch Movement Demo** loads a three-counter practice setup in the Ground Movement phase. Select **Move Counter**, click QE:1023 and then Proyozerne (QE:1123), and press **F8**. The route starts at Lenine (QE:0923). Open the demo again to reset it. Hex Stack shows the movement points and the starting ownership. Use **View → Hex Information** to reopen the map editor.
+
 In Movement Phase, selecting a movable counter shows its reachable hexes. Choose a movement mode, click **Move Counter**, then click any highlighted destination; the counter follows the cheapest affordable route. You can use remaining points with another destination click. **Done Move** or **F8** confirms the whole route; **Escape** cancels it. Undo/Redo applies to the completed move.
 
 Each reachable hex has a faint inset fill and outline, with a total count in Hex Stack. Green marks calculated reachable hexes. Dotted green identifies the one-hex minimum-movement exception, which spends all remaining MPs. Yellow indicates missing or unreviewed movement information; clicking it explains what needs completing, and automatic routing does not continue through it. Red marks prohibited hexes along the reachable boundary; clicking red explains the unit-type or terrain restriction without moving the counter. Hex Stack displays movement feedback and rejection reasons. The range reflects implemented checks rather than a guarantee of complete rules legality.

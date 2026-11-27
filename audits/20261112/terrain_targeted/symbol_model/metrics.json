@@ -1,0 +1,320 @@
+{
+  "selected_using_training_only": "centroid",
+  "spatial_validation": [
+    {
+      "kind": "centroid",
+      "spatial_validation_count": 48,
+      "balanced_recall": 0.9629629629629629
+    },
+    {
+      "kind": "knn3",
+      "spatial_validation_count": 48,
+      "balanced_recall": 0.9629629629629629
+    },
+    {
+      "kind": "knn5",
+      "spatial_validation_count": 48,
+      "balanced_recall": 0.9629629629629629
+    }
+  ],
+  "training_count": 48,
+  "development_evaluation_count": 24,
+  "baseline_correct": 14,
+  "symbol_correct": 23,
+  "per_class": {
+    "Clear": {
+      "count": 1,
+      "correct": 1,
+      "recall": 1.0
+    },
+    "Steppe": {
+      "count": 21,
+      "correct": 20,
+      "recall": 0.9523809523809523
+    },
+    "Swamp": {
+      "count": 2,
+      "correct": 2,
+      "recall": 1.0
+    }
+  },
+  "confusion": {
+    "Clear": {
+      "Clear": 1
+    },
+    "Steppe": {
+      "Steppe": 20,
+      "Clear": 1
+    },
+    "Swamp": {
+      "Swamp": 2
+    }
+  },
+  "records": [
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        49,
+        69
+      ],
+      "actual": "Steppe",
+      "baseline": "Steppe",
+      "symbol": "Steppe"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        25,
+        49
+      ],
+      "actual": "Steppe",
+      "baseline": "Swamp",
+      "symbol": "Steppe"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        29,
+        41
+      ],
+      "actual": "Clear",
+      "baseline": "Steppe",
+      "symbol": "Clear"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        17,
+        21
+      ],
+      "actual": "Steppe",
+      "baseline": "Swamp",
+      "symbol": "Steppe"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        13,
+        41
+      ],
+      "actual": "Steppe",
+      "baseline": "Swamp",
+      "symbol": "Steppe"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        33,
+        5
+      ],
+      "actual": "Steppe",
+      "baseline": "Swamp",
+      "symbol": "Steppe"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        13,
+        57
+      ],
+      "actual": "Steppe",
+      "baseline": "Swamp",
+      "symbol": "Steppe"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        29,
+        53
+      ],
+      "actual": "Steppe",
+      "baseline": "Steppe",
+      "symbol": "Steppe"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        25,
+        37
+      ],
+      "actual": "Steppe",
+      "baseline": "Steppe",
+      "symbol": "Steppe"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        45,
+        25
+      ],
+      "actual": "Steppe",
+      "baseline": "Steppe",
+      "symbol": "Steppe"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        15,
+        57
+      ],
+      "actual": "Steppe",
+      "baseline": "Steppe",
+      "symbol": "Steppe"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        31,
+        47
+      ],
+      "actual": "Steppe",
+      "baseline": "Steppe",
+      "symbol": "Steppe"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        27,
+        51
+      ],
+      "actual": "Steppe",
+      "baseline": "Steppe",
+      "symbol": "Steppe"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        21,
+        47
+      ],
+      "actual": "Steppe",
+      "baseline": "Steppe",
+      "symbol": "Steppe"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        27,
+        47
+      ],
+      "actual": "Steppe",
+      "baseline": "Steppe",
+      "symbol": "Steppe"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        29,
+        49
+      ],
+      "actual": "Steppe",
+      "baseline": "Steppe",
+      "symbol": "Steppe"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        15,
+        59
+      ],
+      "actual": "Steppe",
+      "baseline": "Steppe",
+      "symbol": "Steppe"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        45,
+        13
+      ],
+      "actual": "Steppe",
+      "baseline": "Steppe",
+      "symbol": "Steppe"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        43,
+        31
+      ],
+      "actual": "Swamp",
+      "baseline": "Swamp",
+      "symbol": "Swamp"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        43,
+        67
+      ],
+      "actual": "Swamp",
+      "baseline": "Swamp",
+      "symbol": "Swamp"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        7,
+        41
+      ],
+      "actual": "Steppe",
+      "baseline": "Swamp",
+      "symbol": "Steppe"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        13,
+        17
+      ],
+      "actual": "Steppe",
+      "baseline": "Swamp",
+      "symbol": "Clear"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        13,
+        21
+      ],
+      "actual": "Steppe",
+      "baseline": "Swamp",
+      "symbol": "Steppe"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        29,
+        15
+      ],
+      "actual": "Steppe",
+      "baseline": "Swamp",
+      "symbol": "Steppe"
+    }
+  ],
+  "limits": "Map 9 is a previously observed development benchmark, not a fresh final test. Only three confirmed target classes evaluated; Other/Mixed/Unsure and background excluded. No calibrated probabilities."
+}

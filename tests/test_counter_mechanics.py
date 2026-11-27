@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 from PySide6.QtCore import QPoint, QPointF, QRectF, Qt
-from PySide6.QtGui import QImage, QPainter, QPixmap, QKeyEvent
+from PySide6.QtGui import QImage, QPainter, QPixmap, QKeyEvent, QMouseEvent
 from PySide6.QtCore import QEvent
 from PySide6.QtWidgets import QApplication, QMainWindow
 from maps.map_view import MapView
@@ -20,7 +20,13 @@ from maps.campaign_grid_definitions import barbarossa_grids
 from counters.counter_state import restore_units, stack_ids
 from counters.stack_inspector import StackInspector
 from counters.counter_browser import CounterBrowser
-from rules.turn_sequence import advance_turn_state, current_substep
+from game.turn_panel import GroundCombatLossDialog, GroundCombatOddsDialog, GroundCombatRetreatDialog, TurnPanel
+from game.combat_retreat import CombatRetreatPlan
+from game.supply_review import CollapseDialog, SupplyReviewDialog
+from game.logistics_dialog import LogisticsDialog
+from game.history_panel import HistoryPanel
+from rules.turn_sequence import advance_turn_state, current_substep, declare_ground_attack, pending_ground_attacks
+from rules.supply import ContinentalSupplyTrace
 from rules.weather import advance_weather_state
 from maps.hex_model import hex_vertices
 
@@ -110,6 +116,448 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertEqual(after["selected_unit_id"], before["selected_unit_id"])
         self.assertEqual(after["future_header"], before["future_header"])
         self.assertFalse(path.with_suffix(".json.tmp").exists())
+
+    def test_ah_losses_apply_to_counters_and_survive_save_undo_redo(self):
+        target = self.view.canonical_hex_key(("Map 8", "FB-QE", 53, 93))
+        origin, _ = next(iter(self.view.movement_neighbors(target, {})))
+        self.view.hexes = {key: {"game_reference": name, "units": []} for key, name in
+                           ((origin, "Attacker hex"), (target, "Defender hex"))}
+        back = self.root / "reduced.png"
+        pixmap = QPixmap(24, 24)
+        pixmap.fill(Qt.GlobalColor.red)
+        self.assertTrue(pixmap.save(str(back)))
+        definitions = {}
+
+        def place_ground(key, name, nation, size, *, reduce=False):
+            self.view.selected_hex_key = key
+            definition = {
+                "type_id": name, "name": name, "counter_category": "Ground unit",
+                "review_status": "Verified", "nation": nation, "nationality": nation,
+                "unit_type": "Infantry", "unit_size": size,
+                "front_image": str(self.image),
+                "back_image": str(back) if reduce else None,
+                "back_appearance": "Printed image" if reduce else "Blank color",
+                "blank_back_color": "#ffffff",
+                "faces": {
+                    "front": {"status": "Full strength"},
+                    "back": {"status": "Reduced", "printed_size_status": "Reduced"} if reduce
+                            else {"status": "Not applicable"},
+                },
+            }
+            definitions[name] = definition
+            return self.view.place_counter({"type_id": name, "name": name, "image_path": str(self.image)})
+
+        division = place_ground(origin, "Axis division", "Germany", "Division", reduce=True)
+        regiment = place_ground(origin, "Axis regiment", "Germany", "Regiment")
+        place_ground(target, "Defending division", "Soviet Union", "Division")
+        place_ground(target, "Defending brigade", "Soviet Union", "Brigade")
+
+        catalog = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalog.parent.mkdir(parents=True)
+        catalog.write_text(json.dumps({
+            "format": "tsww-barbarossa-unit-definitions", "version": 1, "definitions": definitions,
+        }), encoding="utf-8")
+        while current_substep(self.view.turn_state)["substep_id"] != "combat_declare_all_attacks":
+            self.view.turn_state = advance_turn_state(self.view.turn_state)
+        for uid in (division, regiment):
+            self.view.select_unit(uid)
+            self.view.declare_selected_ground_attack(target)
+        while current_substep(self.view.turn_state)["substep_id"] != "combat_resolution":
+            self.view.turn_state = advance_turn_state(self.view.turn_state)
+        attack = pending_ground_attacks(self.view.turn_state)[0]
+        attack_id = attack["attack_id"]
+        original = copy.deepcopy(self.view.units)
+        cursor = self.view.action_history["cursor"]
+
+        _, _, defending, options = self.view.combat_attacker_loss_context(attack_id)
+        self.assertEqual(defending, 6)
+        self.assertEqual([(o.full_loss, o.reduction_loss) for o in options], [(4, 2), (1, None)])
+        with self.assertRaisesRegex(ValueError, "fall short"):
+            self.view.apply_combat_attacker_losses(attack_id, "AH", 0, {division: "reduce"})
+        with self.assertRaisesRegex(ValueError, "exact loss"):
+            self.view.apply_combat_attacker_losses(attack_id, "AH", 0, {division: "eliminate"})
+        with patch("maps.map_view.face_pixmap", side_effect=ValueError("Missing casualty artwork")):
+            with self.assertRaisesRegex(ValueError, "Missing casualty artwork"):
+                self.view.apply_combat_attacker_losses(attack_id, "AH", 0, {division: "reduce", regiment: "eliminate"})
+        self.assertEqual(self.view.units, original)
+        self.assertEqual(self.view.action_history["cursor"], cursor)
+        self.assertEqual(pending_ground_attacks(self.view.turn_state), [attack])
+
+        def choose_losses(dialog):
+            self.assertFalse(dialog.apply_button.isEnabled())
+            for uid, loss in ((division, "reduce"), (regiment, "eliminate")):
+                combo = dialog.choices[uid]
+                combo.setCurrentIndex(combo.findData(loss))
+            self.assertFalse(dialog.apply_button.isEnabled())
+            dialog.confirmed.setChecked(True)
+            self.assertTrue(dialog.apply_button.isEnabled())
+            dialog.apply_button.click()
+            return dialog.result()
+
+        panel = TurnPanel(self.view, self.window)
+        self.assertTrue(panel.apply_ah_button.isEnabled())
+        with patch.object(GroundCombatLossDialog, "exec", choose_losses):
+            panel.apply_ah_button.click()
+        self.assertFalse(panel.apply_ah_button.isEnabled())
+        self.assertEqual(self.view.action_history["cursor"], cursor + 1)
+        payload = self.view.action_history["entries"][cursor]["payload"]
+        self.assertEqual((payload["defending_sp"], payload["retreated_sp"], payload["required_sp"]), ("6", "0", "3"))
+        self.assertEqual(self.view.units[division]["active_face"], "back")
+        self.assertNotIn(regiment, self.view.units)
+        self.assertNotIn(regiment, self.view.unit_items)
+        self.assertEqual(pending_ground_attacks(self.view.turn_state), [])
+
+        applied = copy.deepcopy(self.view.units)
+
+        path = self.root / "ah-combat.json"
+        self.view.save_campaign(path)
+        with patch.object(self.view, "load_campaign", side_effect=self.load_maps):
+            self.view.load_campaign_save(path, self.root)
+        self.assertEqual(self.view.units, applied)
+        with patch("maps.map_view.face_pixmap", side_effect=ValueError("Missing casualty artwork")):
+            self.assertFalse(self.view.undo_counter_action())
+        self.assertEqual(self.view.units, applied)
+        self.assertEqual(self.view.action_history["cursor"], cursor + 1)
+        self.assertTrue(self.view.undo_counter_action())
+        self.assertEqual(self.view.units, original)
+        self.assertIn(regiment, self.view.unit_items)
+        self.assertEqual(pending_ground_attacks(self.view.turn_state), [attack])
+        self.view.save_campaign(path)
+        with patch.object(self.view, "load_campaign", side_effect=self.load_maps):
+            self.view.load_campaign_save(path, self.root)
+        self.assertTrue(self.view.redo_counter_action())
+        self.assertEqual(self.view.units, applied)
+        self.assertNotIn(regiment, self.view.unit_items)
+        self.assertEqual(pending_ground_attacks(self.view.turn_state), [])
+
+        self.assertTrue(self.view.undo_counter_action())
+        def choose_quarter_losses(dialog):
+            self.assertEqual(dialog.result_code, "AQ")
+            self.assertIn("Required 1.5 SP", dialog.summary.text())
+            combo = dialog.choices[division]
+            combo.setCurrentIndex(combo.findData("reduce"))
+            dialog.confirmed.setChecked(True)
+            self.assertTrue(dialog.apply_button.isEnabled())
+            dialog.apply_button.click()
+            return dialog.result()
+        with patch.object(GroundCombatLossDialog, "exec", choose_quarter_losses):
+            panel.apply_aq_button.click()
+        self.assertEqual(self.view.action_history["entries"][cursor]["payload"]["result"], "AQ")
+        self.assertEqual(self.view.units[division]["active_face"], "back")
+        self.assertIn(regiment, self.view.units)
+
+    def test_dr_moves_defender_and_restores_attack_across_save_undo_redo(self):
+        view = self.view
+        target = view.canonical_hex_key(("Map 8", "FB-QE", 53, 93))
+        neighbors = dict((side, key) for key, side in view.movement_neighbors(target, {}))
+        origin, destination = neighbors[0], neighbors[3]
+        view.hexes = {key: view.movement_hex_record(key) for key in (origin, target)}
+        view.hexes[target]["owner_side"] = "allied"
+        view.map_definitions.update({
+            key: {"review_status": "Verified", "terrain": ["Clear"], "surface": "Land", "weather_zone": "CC"}
+            for key in (target, *neighbors.values())
+        })
+        definitions = {}
+        reduced_image = self.root / "reduced-advance.png"
+        reduced_pixmap = QPixmap(22, 22)
+        reduced_pixmap.fill(Qt.GlobalColor.red)
+        self.assertTrue(reduced_pixmap.save(str(reduced_image)))
+        for name, key, nationality in (("Axis division", origin, "Germany"), ("Soviet division", target, "Soviet Union")):
+            view.selected_hex_key = key
+            definitions[name] = {
+                "counter_category": "Ground unit", "review_status": "Verified", "nationality": nationality,
+                "unit_type": "Infantry", "unit_size": "Division", "front_image": str(self.image),
+                "ground": {"front": {"movement": "5", "format": "Separate attack / defense / movement"}},
+                "faces": {"front": {"status": "Full strength", "printed_size_status": "XX"}},
+            }
+            uid = view.place_counter({"type_id": name, "name": name, "image_path": str(self.image)})
+            if key == origin:
+                attacker = uid
+                definitions[name].update(back_image=str(reduced_image), back_appearance="Printed image")
+                definitions[name]["faces"]["back"] = {"status": "Reduced"}
+                definitions[name]["ground"]["back"] = {"movement": "5", "format": "Separate attack / defense / movement"}
+                view.units[uid]["face_assignment"] = {
+                    "front_image": str(self.image), "back_image": str(reduced_image), "back_appearance": "Printed image",
+                }
+                view.action_history["entries"][-1]["after"]["face_assignment"] = view.units[uid]["face_assignment"].copy()
+            else:
+                defender = uid
+        original = copy.deepcopy(view.units)
+        view.load_unit_definitions_lookup = lambda: definitions
+        while current_substep(view.turn_state)["substep_id"] != "combat_declare_all_attacks":
+            view.turn_state = advance_turn_state(view.turn_state)
+        view.turn_state["weather_state"] = advance_weather_state(view.turn_state["weather_state"], 6, faces=[5, 1])
+        view.select_unit(attacker)
+        view.declare_selected_ground_attack(target)
+        while current_substep(view.turn_state)["substep_id"] != "combat_resolution":
+            view.turn_state = advance_turn_state(view.turn_state)
+        attack_id = pending_ground_attacks(view.turn_state)[0]["attack_id"]
+
+        def choose_route(dialog):
+            self.assertFalse(dialog.apply_button.isEnabled())
+            dialog.confirmed.setChecked(True)
+            index = next(i for i in range(dialog.destination.count())
+                         if dialog.destination.itemData(i).destination == destination)
+            dialog.destination.setCurrentIndex(index)
+            dialog.stage.click()
+            self.assertEqual(view.units, original)
+            self.assertTrue(dialog.apply_button.isEnabled())
+            self.assertEqual(dialog.advance.selected_ids(), [])
+            candidate = dialog.advance.choices.item(0)
+            self.assertEqual(candidate.data(Qt.ItemDataRole.UserRole), attacker)
+            candidate.setCheckState(Qt.CheckState.Checked)
+            self.assertTrue(dialog.apply_button.isEnabled(), dialog.advance.note.text())
+            dialog.apply_button.click()
+            return dialog.result()
+
+        panel = TurnPanel(view, self.window)
+        with patch.object(GroundCombatRetreatDialog, "exec", choose_route):
+            panel.apply_dr_button.click()
+        self.assertEqual(view.units[defender]["hex_key"], destination)
+        self.assertEqual(view.units[attacker]["hex_key"], target)
+        self.assertEqual(view.hexes[target]["owner_side"], "axis")
+        self.assertEqual(view.recorded_retreat_sp(destination), 4)
+        self.assertEqual(pending_ground_attacks(view.turn_state), [])
+        path = self.root / "dr-combat.json"
+        view.save_campaign(path)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(path, self.root)
+        self.assertEqual(view.units[defender]["hex_key"], destination)
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.units, original)
+        self.assertEqual(view.hexes[target]["owner_side"], "allied")
+        self.assertEqual(pending_ground_attacks(view.turn_state)[0]["attack_id"], attack_id)
+        self.assertEqual(view.recorded_retreat_sp(destination), 0)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[defender]["hex_key"], destination)
+        self.assertEqual(view.units[attacker]["hex_key"], target)
+        self.assertEqual(view.hexes[target]["owner_side"], "axis")
+
+        self.assertTrue(view.undo_counter_action())
+        with self.assertRaisesRegex(ValueError, "not clear"):
+            view.prepare_combat_advance(attack_id, [attacker])
+        plan = view.plan_combat_retreat(attack_id)
+        choice = next(option for option in plan.choices(defender) if option.destination == destination)
+        plan.choose(defender, choice)
+        # A full division needs 4 SP of space. For this fixture, an extra
+        # friendly regiment in a Limited Land Mass hex takes it over the cap.
+        view.map_definitions[target]["limited_land_mass"] = True
+        definitions["Friendly regiment"] = {**definitions["Axis division"], "unit_size": "Regiment"}
+        plan.units["extra"] = {**plan.units[attacker], "unit_id": "extra", "type_id": "Friendly regiment",
+                               "hex_key": target}
+        with self.assertRaisesRegex(ValueError, "stacking"):
+            view.prepare_combat_advance(attack_id, [attacker], units=plan.units)
+        del plan.units["extra"]
+        self.assertEqual(view.prepare_combat_advance(attack_id, [], units=plan.units), ([], []))
+        view.apply_combat_retreat(plan)
+        self.assertEqual(view.units[attacker]["hex_key"], origin)
+        self.assertEqual(view.hexes[target]["owner_side"], "allied")
+
+        for result, button, required in (("QR", panel.apply_qr_button, 1), ("HR", panel.apply_hr_button, 2)):
+            with self.subTest(result=result):
+                self.assertTrue(view.undo_counter_action())
+                cursor = view.action_history["cursor"]
+
+                def choose_losses(dialog):
+                    self.assertEqual(dialog.result_code, result)
+                    self.assertIn(f"Required {required} SP", dialog.summary.text())
+                    self.assertFalse(dialog.apply_button.isEnabled())
+                    combo = dialog.choices[attacker]
+                    combo.setCurrentIndex(combo.findData("reduce"))
+                    dialog.confirmed.setChecked(True)
+                    self.assertTrue(dialog.apply_button.isEnabled(), dialog.summary.text())
+                    dialog.apply_button.click()
+                    return dialog.result()
+
+                def choose_retreat_after_losses(dialog):
+                    self.assertEqual(dialog.plan.units[attacker]["active_face"], "back")
+                    self.assertEqual(view.units, original)
+                    return choose_route(dialog)
+
+                with patch.object(GroundCombatLossDialog, "exec", choose_losses):
+                    with patch.object(GroundCombatRetreatDialog, "exec", return_value=0):
+                        button.click()
+                    self.assertEqual(view.units, original)
+                    self.assertEqual(view.action_history["cursor"], cursor)
+                    with patch.object(GroundCombatRetreatDialog, "exec", choose_retreat_after_losses):
+                        button.click()
+                self.assertEqual(view.action_history["cursor"], cursor + 1)
+                self.assertEqual(view.units[attacker]["hex_key"], target)
+                self.assertEqual(view.units[attacker]["active_face"], "back")
+                self.assertEqual(view.units[defender]["hex_key"], destination)
+                self.assertEqual(view.hexes[target]["owner_side"], "axis")
+                payload = view.action_history["entries"][cursor]["payload"]
+                self.assertEqual(payload["attacker_losses"]["required_sp"], str(required))
+                self.assertEqual(payload["attacker_losses"]["counter_changes"][0]["sp"], "2")
+                view.save_campaign(path)
+                with patch.object(view, "load_campaign", side_effect=self.load_maps):
+                    view.load_campaign_save(path, self.root)
+                self.assertTrue(view.undo_counter_action())
+                self.assertEqual(view.units, original)
+                self.assertEqual(view.hexes[target]["owner_side"], "allied")
+                self.assertTrue(view.redo_counter_action())
+                self.assertEqual(view.units[attacker]["active_face"], "back")
+                self.assertEqual(view.units[attacker]["hex_key"], target)
+
+    def test_dr_destination_priority_and_forced_second_ezoi_loss(self):
+        unit = {"unit_id": "d", "type_id": "div", "name": "Defender", "hex_key": "origin",
+                "active_face": "front", "image_path": "front.png", "stack_order": 0}
+        resident = {"unit_id": "b", "type_id": "bde", "name": "Friendly brigade", "hex_key": "crowded",
+                    "active_face": "front", "image_path": "front.png", "stack_order": 0}
+        definition = {"review_status": "Verified", "counter_category": "Ground unit", "unit_type": "Infantry",
+                      "unit_size": "Division", "back_appearance": "Printed image",
+                      "faces": {"front": {"status": "Full strength"}, "back": {"status": "Reduced"}}}
+        definitions = {"div": definition, "bde": {**definition, "unit_size": "Brigade"}}
+        edges = {"origin": ("clear", "crowded", "danger"), "crowded": ("origin", "second"),
+                 "danger": ("origin",), "clear": ("origin",)}
+        status = {"clear": "None", "crowded": "None", "danger": "Reduced", "second": "Full"}
+        view = SimpleNamespace(
+            turn_state=self.view.turn_state, units={"d": unit, "b": resident},
+            counter_project_dir=self.root,
+            movement_neighbors=lambda key, cache: enumerate_edges(edges.get(key, ())),
+            movement_edge_cost=lambda *args: (1, False, ""),
+            get_hex_ezoi_level=lambda key, side: status[key],
+            campaign_unit_side=lambda definition: "allied",
+            map_definitions={key: {"review_status": "Verified", "terrain": ["Clear"],
+                                   "limited_land_mass": key == "crowded"} for key in status},
+        )
+
+        def enumerate_edges(keys):
+            return [(key, i) for i, key in enumerate(keys)]
+
+        plan = CombatRetreatPlan(view, "test", "origin", "allied", definitions, ["d"])
+        self.assertEqual([choice.destination for choice in plan.choices("d", allow_ezoi=True)], ["clear"])
+        edges["origin"] = ("crowded", "danger")
+        choices = plan.choices("d", allow_ezoi=True)
+        self.assertEqual([(c.destination, c.effect, c.continues) for c in choices],
+                         [("crowded", "retreat", True), ("crowded", "stacking reduction", False)])
+
+        status["crowded"] = "Reduced"
+        resident["type_id"] = "div"  # Reduction still leaves the destination overstacked.
+        edges["origin"] = ("crowded",)
+        plan = CombatRetreatPlan(view, "test", "origin", "allied", definitions, ["d"])
+        self.assertEqual(plan.choices("d")[0].effect, "no legal retreat")
+        step = plan.choices("d", allow_ezoi=True)[0]
+        self.assertEqual((step.effect, step.continues), ("enemy ZOI reduction", True))
+        with patch("game.combat_retreat.flipped_instance",
+                   side_effect=lambda u, root: ({**u, "active_face": "back"}, None)):
+            plan.choose("d", step, allow_ezoi=True)
+        step = plan.choices("d", allow_ezoi=True)[0]
+        self.assertEqual((step.destination, step.effect), ("second", "enemy ZOI elimination"))
+        plan.choose("d", step, allow_ezoi=True)
+        self.assertFalse(plan.pending)
+        self.assertIn("d", view.units)
+        self.assertNotIn("d", plan.units)
+
+    def test_manual_cleared_result_can_record_advance_without_spending_movement(self):
+        view = self.view
+        origin = self.key
+        target, edge = next(iter(view.movement_neighbors(origin, {})))
+        view.hexes[target] = {**view.movement_hex_record(target), "owner_side": "allied"}
+        view.map_definitions[target] = {"review_status": "Verified", "surface": "Land",
+                                        "terrain": ["Clear"], "weather_zone": "CC"}
+        catalog = self.write_definition()
+        data = json.loads(catalog.read_text())
+        data["definitions"]["same-type"].update(nationality="Germany", unit_size="Division")
+        catalog.write_text(json.dumps(data))
+        attacker, reserve = self.place(), self.place()
+        while current_substep(view.turn_state)["substep_id"] != "combat_declare_all_attacks":
+            view.turn_state = advance_turn_state(view.turn_state)
+        view.turn_state["weather_state"] = advance_weather_state(view.turn_state["weather_state"], 6, faces=[5, 1])
+        view.turn_state = declare_ground_attack(view.turn_state, target, attacker, "cleared")
+        while current_substep(view.turn_state)["substep_id"] != "combat_resolution":
+            view.turn_state = advance_turn_state(view.turn_state)
+        with self.assertRaisesRegex(ValueError, "declared attackers"):
+            view.complete_manual_ground_combat("cleared", "Defender eliminated", advance_ids=[reserve])
+        view.map_definitions[origin].setdefault("hexsides", {})[str(edge)] = {"high_mountain": "Present"}
+        with self.assertRaisesRegex(ValueError, "High Mountain"):
+            view.complete_manual_ground_combat("cleared", "Defender eliminated", advance_ids=[attacker])
+        del view.map_definitions[origin]["hexsides"][str(edge)]
+        view.complete_manual_ground_combat("cleared", "Defender eliminated", advance_ids=[attacker])
+        self.assertEqual(view.units[attacker]["hex_key"], target)
+        self.assertNotIn("ground_movement", view.units[attacker])
+        self.assertEqual(view.units[reserve]["hex_key"], origin)
+        self.assertEqual(view.hexes[target]["owner_side"], "axis")
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.units[attacker]["hex_key"], origin)
+        self.assertEqual(view.hexes[target]["owner_side"], "allied")
+
+    def test_combat_preview_applies_factors_to_both_sides_and_uses_strongest_hexside(self):
+        view = self.view
+        target = view.canonical_hex_key(("Map 8", "FB-QE", 53, 93))
+        neighbors = {side: key for key, side in view.movement_neighbors(target, {})}
+        catalog_path = self.write_definition()
+        catalog = json.loads(catalog_path.read_text())
+        base = catalog["definitions"]["same-type"]
+        base["unit_size"] = "Division"
+        base["ground"]["front"].update(format="Separate attack / defense / movement", attack="8", defense="6")
+        catalog["definitions"]["same-type"] = {**base, "nationality": "Germany"}
+        catalog["definitions"]["allied"] = {**base, "nationality": "Soviet Union"}
+        catalog_path.write_text(json.dumps(catalog))
+        participants = []
+        for i, key in enumerate((neighbors[0], neighbors[1], target)):
+            view.hexes[key] = view.movement_hex_record(key)
+            view.selected_hex_key = key
+            participants.append(view.place_counter({
+                "type_id": "same-type" if i < 2 else "allied", "name": f"Unit {i}", "image_path": str(self.image),
+            }))
+        edge = {key: "Absent" for key in ("escarpment", "coastal_cliff", "fortification", "high_mountain")}
+        view.map_definitions[target] = {
+            "review_status": "Verified", "terrain": ["Woods"], "weather_zone": "CC", "surface": "Land",
+            "hexsides": {"0": {**edge, "waterway": "Major River"}, "1": {**edge, "waterway": "Minor River"}},
+        }
+        while current_substep(view.turn_state)["substep_id"] != "combat_declare_all_attacks":
+            view.turn_state = advance_turn_state(view.turn_state)
+        for uid, status in zip(participants, ("Offensive", "E1", "U1")):
+            view.set_ground_supply(uid, status)
+        controller = TurnPanel(view, self.window)
+        _, x, y = view.hex_key_geometry(target)
+        target_point = QPointF(x, y)
+        view.select_unit(participants[0])
+        controller.declare_button.click()
+        self.assertEqual(len(view.attack_target_items), 1)
+        self.assertFalse(view.declare_attack_at(QPointF(-1000, -1000)))
+        self.assertEqual(view.turn_state["declared_attacks"], [])
+        view.keyPressEvent(QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_Escape, Qt.KeyboardModifier.NoModifier))
+        self.assertFalse(view.attack_target_items)
+        for uid in participants[:2]:
+            view.select_unit(uid)
+            controller.declare_button.click()
+            self.assertTrue(view.declare_attack_at(target_point))
+            self.assertFalse(view.attack_target_items)
+        self.assertEqual(view.turn_state["declared_attacks"][0]["attacker_ids"], participants[:2])
+        confirmed_weather = {"value": {"weather": "G", "temperature": "C", "frozen_tier": 0, "combat_drm": 0}}
+
+        def check_preview(dialog):
+            estimate = dialog.target_choice.currentData().factors
+            self.assertEqual((estimate.attack, estimate.defence), (8, 3))
+            self.assertIn(("strongest hexside", -2), estimate.modifiers)
+            self.assertEqual((dialog.attack.text(), dialog.defence.text()), ("8", "3"))
+            self.assertTrue(dialog.defending_points.text())
+            dialog.die_face.setText("5")
+            self.assertIn("CRT row 2", dialog.row_result.text())
+            return 0
+
+        with patch.object(view, "evaluate_hex_weather", return_value=confirmed_weather):
+            with patch.object(GroundCombatOddsDialog, "exec", check_preview):
+                controller.open_combat_preview()
+            def check_unrecorded(dialog):
+                factors = dialog.target_choice.currentData().factors
+                self.assertIsNotNone(factors.printed_attack)
+                self.assertIsNotNone(factors.printed_defence)
+                self.assertIn("Printed strengths", dialog.target_note.text())
+                self.assertEqual((dialog.attack.text(), dialog.defence.text()), ("", ""))
+                self.assertTrue(dialog.defending_points.text())
+                return 0
+
+            with patch.object(view, "ground_supply_status", return_value=None):
+                with patch.object(GroundCombatOddsDialog, "exec", check_unrecorded):
+                    controller.open_combat_preview()
+            del view.map_definitions[target]["hexsides"]["1"]
+            attack = pending_ground_attacks(view.turn_state)[0]
+            partial = view.ground_combat_factors(attack, edges=view.ground_attacker_edges(attack))
+            self.assertNotIn("strongest hexside", dict(partial.modifiers))
+            self.assertTrue(any("unresolved hexsides" in note for note in partial.details))
 
     def test_old_saves_and_invalid_data(self):
         uid = self.place()
@@ -368,6 +816,92 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertTrue(self.view.finish_counter_move())
         self.assertTrue(self.inspector.flip_button.isEnabled())
 
+    def test_reaction_needs_a_cleared_target_and_can_only_approach_it(self):
+        view = self.view
+        self.prepare_movement_phase()
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        catalog["definitions"]["same-type"].update(nationality="Soviet Union")
+        catalog["definitions"]["same-type"]["ground"]["front"]["movement"] = "9"
+        path.write_text(json.dumps(catalog))
+
+        def key(row):
+            return view.canonical_hex_key(("Map 5", "HP-A", 10, row))
+
+        self.key = view.selected_hex_key = key(40)
+        for row in (40, 44):
+            view.hexes[key(row)] = view.movement_hex_record(key(row))
+        uid = self.place()
+        while current_substep(view.turn_state)["substep_id"] != "reaction_movement":
+            view.turn_state = advance_turn_state(view.turn_state)
+        view.set_ground_supply(uid, "General")
+        self.assertIn("needs a resolved attack", view.move_unavailable_reason())
+        view.turn_state["declared_attacks"] = [
+            {"attack_id": "attack", "target_hex": list(key(48)), "attacker_ids": ["axis"]},
+        ]
+        view.turn_state["resolved_attack_ids"] = ["attack"]
+        self.assertIn("3–7 hexes", view.move_unavailable_reason())
+        view.turn_state["declared_attacks"][0]["target_hex"] = list(key(44))
+        view.selected_hex_key = key(44)
+        self.place()
+        view.select_unit(uid)
+        self.assertIn("needs a resolved attack", view.move_unavailable_reason())
+        self.assertTrue(view.undo_counter_action())
+        view.select_unit(uid)
+        self.assertTrue(view.begin_counter_move())
+        self.assertEqual(view.move_total_mps, 4)
+        self.assertFalse(view.move_counter_to(key(39)))
+        self.assertTrue(view.move_counter_to(key(42)))
+        self.assertTrue(view.finish_counter_move())
+        self.assertEqual(view.units[uid]["ground_movement"]["reaction_origin"], list(key(40)))
+        self.assertTrue(view.begin_counter_move())
+        self.assertTrue(view.move_counter_to(key(44)))
+        self.assertTrue(view.finish_counter_move())
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.units[uid]["hex_key"], key(42))
+
+    def test_bicycle_road_pursuit_requires_verified_road_and_good_weather(self):
+        view = self.view
+        self.prepare_movement_phase()
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        catalog["definitions"]["same-type"].update(nationality="Germany", unit_type="Bicycle Infantry")
+        path.write_text(json.dumps(catalog))
+        keys = [view.canonical_hex_key(("Map 5", "HP-A", 10, row)) for row in (39, 40, 41)]
+        self.key = view.selected_hex_key = keys[1]
+        view.hexes[self.key] = view.movement_hex_record(self.key)
+        uid = self.place()
+        for key in keys:
+            view.map_definitions[key]["transport_review_status"] = "Verified"
+        link = {"source_key": keys[1], "target_key": keys[2], "type": "Track"}
+        view.transport_segments["pursuit-road"] = link
+        while current_substep(view.turn_state)["substep_id"] != "pursuit_movement":
+            view.turn_state = advance_turn_state(view.turn_state)
+        view.set_ground_supply(uid, "General")
+        self.assertEqual(view.counter_movement_allowance(view.units[uid]), (1, "Pursuit"))
+        self.inspector.refresh()
+        self.inspector.mode_combo.setCurrentText("Road Pursuit")
+        self.assertTrue(view.begin_counter_move())
+        self.assertEqual(view.move_total_mps, 3)
+        self.assertFalse(view.move_counter_to(keys[2]))
+        link["type"] = "Tarmac Road"
+        view.map_definitions[keys[2]]["transport_review_status"] = "In progress"
+        self.assertFalse(view.move_counter_to(keys[2]))
+        view.map_definitions[keys[2]]["transport_review_status"] = "Verified"
+        with patch("maps.map_view.hex_weather_status", return_value={"value": {"weather": "S"}}):
+            self.assertFalse(view.move_counter_to(keys[2]))
+        self.assertFalse(view.move_counter_to(keys[0]))
+        self.assertTrue(view.move_counter_to(keys[2]))
+        self.assertTrue(view.finish_counter_move())
+        self.assertEqual(view.units[uid]["ground_movement"]["mode"], "Road Pursuit")
+        self.assertFalse(self.inspector.mode_combo.isEnabled())
+        save = self.root / "pursuit.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertEqual(view.counter_movement_allowance(view.units[uid]), (3, "Road Pursuit"))
+        self.assertEqual(view.movement_points_spent(view.units[uid]), 1)
+
     def test_map5_destination_clicks_in_all_six_directions_and_done_button(self):
         self.prepare_movement_phase()
         self.write_definition()
@@ -483,6 +1017,521 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertFalse(self.view.movement_range_items)
         self.assertFalse(self.view.movement_routes)
 
+    def test_committed_movement_spending_survives_reopen_and_reload(self):
+        self.prepare_movement_phase()
+        self.write_definition()
+        self.key = self.view.canonical_hex_key(("Map 5", "HP-A", 10, 40))
+        self.view.selected_hex_key = self.key
+        self.view.hexes[self.key] = {"units": [], "game_reference": "route start"}
+        uid = self.place()
+        halfway = self.view.canonical_hex_key(("Map 5", "HP-A", 10, 43))
+        goal = self.view.canonical_hex_key(("Map 5", "HP-A", 10, 46))
+        beyond = self.view.canonical_hex_key(("Map 5", "HP-A", 10, 47))
+        self.assertTrue(self.view.begin_counter_move())
+        self.assertTrue(self.view.move_counter_to(halfway))
+        self.assertTrue(self.view.finish_counter_move())
+        unit = self.view.units[uid]
+        self.assertEqual(self.view.movement_points_spent(unit), 3)
+        self.view.movement_mode = "Administrative"
+        self.assertEqual(self.view.counter_movement_allowance(unit), (6, "Tactical"))
+        self.assertNotIn(beyond, self.view.calculate_movement_routes(unit))
+        self.assertTrue(self.view.begin_counter_move())
+        self.assertEqual(self.view.move_spent_mps, 3)
+        self.assertTrue(self.view.move_counter_to(goal))
+        self.assertTrue(self.view.finish_counter_move())
+        self.assertFalse(self.view.begin_counter_move())
+        self.assertTrue(self.view.undo_counter_action())
+        self.assertEqual(self.view.movement_points_spent(self.view.units[uid]), 3)
+        self.assertTrue(self.view.redo_counter_action())
+
+        path = self.root / "movement-spending.json"
+        self.view.save_campaign(path)
+        with patch.object(self.view, "load_campaign", side_effect=self.load_maps):
+            self.view.load_campaign_save(path, self.root)
+        self.assertEqual(self.view.movement_points_spent(self.view.units[uid]), 6)
+        self.assertFalse(self.view.begin_counter_move())
+        self.view.turn_state["game_turn"] += 1
+        self.assertEqual(self.view.movement_points_spent(self.view.units[uid]), 0)
+        self.assertTrue(self.view.begin_counter_move())
+
+    def test_hex_ownership_from_movement_and_manual_assignment_round_trip(self):
+        history = HistoryPanel(self.view, self.window)
+        self.addCleanup(history.close)
+        self.assertIn("No actions", history.summary.text())
+        self.prepare_movement_phase()
+        definition_path = self.write_definition()
+        definitions = json.loads(definition_path.read_text())
+        definitions["definitions"]["same-type"].update(nationality="Germany", unit_size="Regiment")
+        definition_path.write_text(json.dumps(definitions))
+        self.key = self.view.canonical_hex_key(("Map 5", "HP-A", 10, 40))
+        target = self.view.canonical_hex_key(("Map 5", "HP-A", 10, 41))
+        goal = self.view.canonical_hex_key(("Map 5", "HP-A", 10, 42))
+        for key in (self.key, target, goal):
+            self.view.hexes[key] = {"units": [], "game_reference": str(key)}
+            self.view.map_definitions[key]["surface"] = "Land"
+        self.view.selected_hex_key = target
+        self.assertTrue(self.view.set_selected_hex_owner("allied"))
+        self.view.selected_hex_key = self.key
+        uid = self.place()
+        self.assertTrue(self.view.begin_counter_move())
+        self.assertTrue(self.view.move_counter_to(goal))
+        self.assertEqual(self.view.hexes[target]["owner_side"], "allied")
+        self.view.cancel_counter_move()
+        self.assertEqual(self.view.hexes[target]["owner_side"], "allied")
+        self.assertTrue(self.view.begin_counter_move())
+        self.assertTrue(self.view.move_counter_to(goal))
+        self.assertTrue(self.view.finish_counter_move())
+        self.assertEqual(self.view.hexes[target]["owner_side"], "axis")
+        self.assertNotIn("owner_side", self.view.hexes[goal])
+        self.assertEqual(history.detail_title.text(), "Movement · Applied")
+        self.assertIn("Allied → Axis", history.details.toPlainText())
+        self.assertIn("MP spent", history.details.toPlainText())
+        self.assertTrue(history.details.isReadOnly())
+
+        history.undo_button.click()
+        self.assertEqual(self.view.hexes[target]["owner_side"], "allied")
+        self.assertEqual(self.view.units[uid]["hex_key"], self.key)
+        self.assertTrue(history.redo_button.isEnabled())
+        history.results.setCurrentRow(2)
+        self.assertEqual(history.detail_title.text(), "Movement · Undone")
+        path = self.root / "hex-ownership.json"
+        self.view.save_campaign(path)
+        invalid = self.root / "invalid-hex-ownership.json"
+        tampered = json.loads(path.read_text(encoding="utf-8"))
+        next(row for row in tampered["hexes"] if row["key"] == list(target))["properties"]["owner_side"] = "neutral"
+        invalid.write_text(json.dumps(tampered), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "History does not match saved hex ownership"):
+            self.view.load_campaign_save(invalid, self.root)
+        self.assertEqual(self.view.hexes[target]["owner_side"], "allied")
+        with patch.object(self.view, "load_campaign", side_effect=self.load_maps):
+            self.view.load_campaign_save(path, self.root)
+        history.redo_button.click()
+        self.assertEqual(self.view.hexes[target]["owner_side"], "axis")
+        self.assertEqual(self.view.units[uid]["hex_key"], goal)
+        self.assertTrue(self.view.undo_counter_action())
+        self.assertTrue(self.view.undo_counter_action())
+        self.assertTrue(self.view.undo_counter_action())
+        self.assertNotIn("owner_side", self.view.hexes[target])
+
+    def test_battalion_control_ends_when_it_leaves(self):
+        self.prepare_movement_phase()
+        definition_path = self.write_definition()
+        definitions = json.loads(definition_path.read_text())
+        definitions["definitions"]["same-type"].update(nationality="Germany", unit_size="Battalion")
+        definition_path.write_text(json.dumps(definitions))
+        uid = self.place()
+        key = self.view.units[uid]["hex_key"]
+        self.view.map_definitions[key]["surface"] = "Land"
+        self.assertTrue(self.view.set_selected_hex_owner("allied"))
+        self.assertEqual(self.view.assess_hex_occupation(key), ("axis", None))
+        self.assertTrue(self.view.begin_counter_move())
+        destination = next(key for key in self.view.calculate_movement_routes(self.view.units[uid])
+                           if key != self.key)
+        self.assertTrue(self.view.move_counter_to(destination))
+        self.assertTrue(self.view.finish_counter_move())
+        self.assertEqual(self.view.assess_hex_occupation(key), (None, None))
+        self.assertEqual(self.view.hexes[key]["owner_side"], "allied")
+
+    def test_administrative_range_requires_friendly_ownership(self):
+        self.prepare_movement_phase()
+        definition_path = self.write_definition()
+        definitions = json.loads(definition_path.read_text())
+        definitions["definitions"]["same-type"]["nationality"] = "Germany"
+        definition_path.write_text(json.dumps(definitions))
+        self.key = self.view.canonical_hex_key(("Map 5", "HP-A", 10, 40))
+        self.view.selected_hex_key = self.key
+        target = self.view.canonical_hex_key(("Map 5", "HP-A", 10, 41))
+        self.view.hexes[self.key] = {"units": [], "game_reference": "start", "owner_side": "axis"}
+        self.view.hexes[target] = {"units": [], "game_reference": "target"}
+        uid = self.place()
+        self.inspector.mode_combo.setCurrentText("Administrative")
+        self.assertIn(target, self.view.movement_unknown_reasons)
+        self.view.selected_hex_key = target
+        self.assertTrue(self.view.set_selected_hex_owner("allied"))
+        self.view.selected_hex_key = self.key
+        self.view.select_unit(uid)
+        self.assertIn(target, self.view.movement_blocked_reasons)
+        self.view.selected_hex_key = target
+        self.assertTrue(self.view.set_selected_hex_owner("axis"))
+        self.view.selected_hex_key = self.key
+        self.view.select_unit(uid)
+        self.assertIn(target, self.view.movement_routes)
+
+    def test_direct_supply_report_uses_confirmed_loc_and_reviewed_hexes(self):
+        self.prepare_movement_phase()
+        path = self.write_definition()
+        definitions = json.loads(path.read_text())
+        definitions["definitions"]["same-type"]["nationality"] = "Germany"
+        path.write_text(json.dumps(definitions))
+        origin = self.view.canonical_hex_key(("Map 5", "HP-A", 10, 40))
+        unit_hex = self.view.canonical_hex_key(("Map 5", "HP-A", 10, 41))
+        open_edge = {"waterway": "None", "escarpment": "Absent", "high_mountain": "Absent"}
+        for key in (origin, unit_hex):
+            self.view.hexes[key] = {"units": [], "game_reference": str(key), "owner_side": "axis"}
+            self.view.map_definitions[key].update(
+                surface="Land", transport_review_status="Verified",
+                hexsides={str(i): open_edge for i in range(6)},
+            )
+        self.view.selected_hex_key = origin
+        self.assertTrue(self.view.set_msr_origin())
+        self.view.selected_hex_key = unit_hex
+        self.place()
+        history = copy.deepcopy(self.view.action_history)
+        self.assertIn("Direct Continental MSR costs", self.view.selected_msr_report())
+        self.view.selected_hex_key = origin
+        self.assertTrue(self.view.set_national_supply_origin())
+        self.assertIn("Continental LOC (0/40", self.view.selected_msr_report())
+        self.view.transport_segments["test-link"] = {
+            "source_key": origin, "target_key": unit_hex, "type": "High Capacity Railway",
+        }
+        report = self.view.selected_msr_report()
+        self.assertIn("MSR costs 0 of 6", report)
+        self.assertIn(f"{origin} → {unit_hex}", report)
+        self.assertEqual(self.view.action_history, history)
+        self.view.hexes[unit_hex].pop("owner_side")
+        self.assertIn("ownership is unknown", self.view.selected_msr_report())
+
+    def test_supply_review_carries_marker_and_recovers_with_history(self):
+        view = self.view
+        catalog = self.write_definition()
+        data = json.loads(catalog.read_text())
+        data["definitions"]["same-type"]["nationality"] = "Soviet Union"
+        catalog.write_text(json.dumps(data))
+        uid = self.place()
+        view.turn_state = advance_turn_state(view.turn_state)
+        dialog = SupplyReviewDialog(view)
+        dialog.status.setCurrentIndex(dialog.status.findData("Overextended"))
+        self.assertIn("Proposed marker: E1, red", dialog.marker_note.text())
+        dialog.record.click()
+        dialog.close()
+        unit = view.units[uid]
+        # The phase marks even the non-phasing side, and remains the age anchor.
+        self.assertEqual(unit["supply_marker"]["phase_side"], "axis")
+        self.assertEqual(view.ground_supply_status(unit), "E1")
+        while view.turn_state["player_turn_index"] == 0:
+            view.turn_state = advance_turn_state(view.turn_state)
+        self.assertEqual(view.ground_supply_status(view.units[uid]), "E1")
+        view.review_ground_supply(uid, "Isolated")
+        self.assertEqual(view.ground_supply_status(view.units[uid]), "U1")
+        while current_substep(view.turn_state)["substep_id"] != "game_turn_start_weather_and_initiative":
+            view.turn_state = advance_turn_state(view.turn_state)
+        view.turn_state = advance_turn_state(view.turn_state)
+        view.review_ground_supply(uid, "Isolated")
+        self.assertEqual(view.ground_supply_status(view.units[uid]), "U2")
+        path = self.root / "supply-marker.json"
+        view.save_campaign(path)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(path, self.root)
+        self.assertEqual(view.ground_supply_status(view.units[uid]), "U2")
+        view.review_ground_supply(uid, None)
+        self.assertEqual(view.ground_supply_status(view.units[uid]), "U2")
+        view.review_ground_supply(uid, "General")
+        self.assertNotIn("supply_marker", view.units[uid])
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.ground_supply_status(view.units[uid]), "U2")
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.ground_supply_status(view.units[uid]), "General")
+
+    def test_collapse_reduces_then_eliminates_once_per_player_turn(self):
+        view = self.view
+        catalog = self.write_definition()
+        data = json.loads(catalog.read_text())
+        data["definitions"]["same-type"].update(
+            nationality="Germany", unit_size="Division",
+            faces={"front": {"status": "Full strength"}, "back": {"status": "Reduced"}},
+        )
+        catalog.write_text(json.dumps(data))
+        uid = self.place()
+        view.turn_state = advance_turn_state(view.turn_state)
+        view.set_ground_supply(uid, "U3")
+        view.review_ground_supply(uid, "Isolated")
+        self.assertEqual(view.ground_supply_status(view.units[uid]), "U3")
+        with self.assertRaisesRegex(ValueError, "pending collapse"):
+            view.advance_turn_phase()
+        self.assertIn("survived", view.roll_ground_collapse(uid, city="none", freezing=False, manual_faces=[1]))
+        self.assertEqual(view.units[uid]["active_face"], "unassigned")
+        self.assertTrue(view.undo_counter_action())
+        review = SupplyReviewDialog(view)
+        self.assertTrue(review.collapse.isEnabled())
+
+        def choose_die(dialog):
+            dialog.city.setCurrentIndex(dialog.city.findData("none"))
+            dialog.freezing.setCurrentIndex(dialog.freezing.findData("other"))
+            dialog.die.setValue(3)
+            self.assertTrue(dialog.apply.isEnabled())
+            dialog.apply.click()
+            return dialog.result()
+
+        with patch.object(CollapseDialog, "exec", choose_die):
+            review.collapse.click()
+        self.assertIn("reduced", review.feedback.text())
+        review.close()
+        self.assertEqual(view.units[uid]["active_face"], "back")
+        self.assertEqual(view.units[uid]["collapse_check"]["u3_rolls"], 1)
+        with self.assertRaisesRegex(ValueError, "once"):
+            view.roll_ground_collapse(uid, city="none", freezing=False, manual_faces=[3])
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.units[uid]["active_face"], "unassigned")
+        self.assertTrue(view.redo_counter_action())
+        while view.turn_state["player_turn_index"] == 0:
+            view.turn_state = advance_turn_state(view.turn_state)
+        with self.assertRaisesRegex(ValueError, "Reassess carried"):
+            view.advance_turn_phase()
+        view.review_ground_supply(uid, "Isolated")
+        self.assertIn("eliminated", view.roll_ground_collapse(uid, city="none", freezing=False, manual_faces=[2]))
+        self.assertNotIn(uid, view.units)
+        path = self.root / "collapse.json"
+        view.save_campaign(path)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(path, self.root)
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.units[uid]["active_face"], "back")
+        self.assertEqual(view.ground_supply_status(view.units[uid]), "U3")
+        self.assertTrue(view.redo_counter_action())
+        self.assertNotIn(uid, view.units)
+
+    def test_confirm_traced_side_supply_preserves_unresolved_and_offensive(self):
+        view = self.view
+        catalog = self.write_definition()
+        data = json.loads(catalog.read_text())
+        data["definitions"]["same-type"]["nationality"] = "Germany"
+        catalog.write_text(json.dumps(data))
+        first, second, offensive, unknown = (self.place() for _ in range(4))
+        view.turn_state = advance_turn_state(view.turn_state)
+        view.set_ground_supply(offensive, "Offensive")
+        view.review_ground_supply(first, "Isolated")
+        # One trace per stack, even with several counters.
+        traced = ContinentalSupplyTrace("Verified direct route", found=True)
+        with patch.object(view, "trace_counter_supply", return_value=traced) as route:
+            traces = view.trace_ground_supply_side("axis", self.key)
+        self.assertEqual(route.call_count, 1)
+        traces[unknown] = ContinentalSupplyTrace("Unresolved")
+        cursor = view.action_history["cursor"]
+        self.assertEqual(view.confirm_traced_general_supply(traces), 2)
+        self.assertEqual(view.action_history["cursor"], cursor + 1)
+        self.assertEqual(view.ground_supply_status(view.units[first]), "General")
+        self.assertEqual(view.ground_supply_status(view.units[second]), "General")
+        self.assertEqual(view.ground_supply_status(view.units[offensive]), "Offensive")
+        self.assertIsNone(view.ground_supply_status(view.units[unknown]))
+        path = self.root / "supply-batch.json"
+        view.save_campaign(path)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(path, self.root)
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.ground_supply_status(view.units[first]), "U1")
+        self.assertIsNone(view.ground_supply_status(view.units[second]))
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.ground_supply_status(view.units[second]), "General")
+
+    def test_continental_hq_trace_and_stockpile_transactions_survive_save(self):
+        view = self.view
+        catalog_path = self.write_definition()
+        catalog = json.loads(catalog_path.read_text())
+        base = catalog["definitions"]["same-type"]
+        base.update(nationality="Germany", unit_size="Division", faces={"front": {"status": "Full strength"}})
+        locations = [view.canonical_hex_key(("Map 5", "HP-A", 10, row)) for row in range(39, 43)]
+        national_source, terminal, army, corps = locations
+        edge = {"waterway": "None", "escarpment": "Absent", "high_mountain": "Absent"}
+        for key in locations:
+            view.hexes[key] = {**view.movement_hex_record(key), "owner_side": "axis"}
+            view.map_definitions[key].update(
+                surface="Land", transport_review_status="Verified",
+                hexsides={str(i): edge for i in range(6)},
+            )
+        view.map_definitions[terminal].update(
+            review_status="Verified", settlement={"type": "Major City"}, port={"type": "Large Port"},
+        )
+        rail = {"source_key": national_source, "target_key": terminal, "type": "Tarmac Road"}
+        view.transport_segments["terminal route"] = rail
+        ids = {}
+        for role, key in (("Supply Terminal", terminal), ("Army HQ", army),
+                          ("Corps HQ", corps), ("Infantry", corps), ("Armour", army)):
+            catalog["definitions"][role] = {**base, "unit_type": role}
+            view.selected_hex_key = key
+            ids[role] = view.place_counter({"type_id": role, "name": role, "image_path": str(self.image)})
+        terminal_face = {"printed_rating": "ST"}
+        catalog["definitions"]["Supply Terminal"]["ground"] = {"front": terminal_face}
+        catalog_path.write_text(json.dumps(catalog))
+        view.turn_state = advance_turn_state(view.turn_state)
+        view.turn_state["weather_state"] = advance_weather_state(view.turn_state["weather_state"], 6, faces=[5, 1])
+        nation = "germany"
+        st = view.verify_continental_terminal(nation, terminal, national_source)
+        self.assertFalse(st.operational)
+        self.assertIn("faces show ST", st.report)
+        terminal_face["printed_rating"] = "OP"
+        catalog_path.write_text(json.dumps(catalog))
+        self.assertFalse(view.verify_continental_terminal(nation, terminal, national_source).operational)
+        rail["type"] = "High Capacity Railway"
+        view.map_definitions[national_source]["transport_review_status"] = "In progress"
+        draft = view.verify_continental_terminal(nation, terminal, national_source)
+        self.assertFalse(draft.operational)
+        self.assertIn("unresolved transport", draft.report)
+        view.map_definitions[national_source]["transport_review_status"] = "Verified"
+        valid = view.verify_continental_terminal(nation, terminal, national_source)
+        self.assertEqual(valid.rail_path, (national_source, terminal))
+        self.assertIn("Large or Great Port", valid.report)
+        view.map_definitions[terminal]["port"] = {"type": "None"}
+        existing = view.verify_continental_terminal(nation, terminal, national_source)
+        self.assertTrue(existing.operational)
+        self.assertIn("eligibility remains unconfirmed", existing.report)
+        terminal_id, army_trace, corps_traces = view.trace_continental_hq(
+            nation, terminal, ids["Army HQ"], national_source=national_source,
+        )
+        self.assertEqual(terminal_id, ids["Supply Terminal"])
+        self.assertTrue(army_trace.found)
+        self.assertTrue(corps_traces[ids["Corps HQ"]].found)
+        view.selected_hex_key = terminal
+        view.select_unit(None)
+        dialog = LogisticsDialog(view)
+        dialog.nation.setCurrentIndex(dialog.nation.findData(nation))
+        self.assertTrue(dialog.form.isRowVisible(dialog.lp))
+        self.assertFalse(dialog.form.isRowVisible(dialog.national_source))
+        dialog.lp.setText("1")
+        dialog.record.click()
+        self.assertIn("Recorded 1 LP", dialog.report.toPlainText())
+        dialog.operation.setCurrentIndex(dialog.operation.findData("army_lp"))
+        self.assertTrue(dialog.form.isRowVisible(dialog.national_source))
+        self.assertTrue(dialog.form.isRowVisible(dialog.target))
+        self.assertFalse(dialog.form.isRowVisible(dialog.lp))
+        dialog.national_source.setCurrentIndex(dialog.national_source.findData(national_source))
+        dialog.verify_terminal.click()
+        self.assertIn("rail-only LOC verified", dialog.report.toPlainText())
+        dialog.close()
+        view.record_supply_logistics(nation, terminal, "convert", lp_thirds=1)
+        view.record_supply_logistics(nation, terminal, "gsp_general", unit_id=ids["Armour"])
+        self.assertEqual(view.ground_supply_status(view.units[ids["Armour"]]), "General")
+        self.assertEqual(view.supply_stock(nation, terminal), (2, 3))
+        with self.assertRaisesRegex(ValueError, "adjacent"):
+            view.record_supply_logistics(nation, terminal, "gsp_general", unit_id=ids["Infantry"])
+        with self.assertRaisesRegex(ValueError, "Confirm"):
+            view.record_supply_logistics(nation, terminal, "army_lp", unit_id=ids["Army HQ"])
+        with self.assertRaisesRegex(ValueError, "Select the nation's confirmed"):
+            view.record_supply_logistics(nation, terminal, "army_lp", unit_id=ids["Army HQ"], terminal_confirmed=True)
+        view.record_supply_logistics(nation, terminal, "army_lp", unit_id=ids["Army HQ"],
+                                     terminal_confirmed=True, national_source=national_source)
+        with self.assertRaisesRegex(ValueError, "already"):
+            view.record_supply_logistics(nation, terminal, "army_lp", unit_id=ids["Army HQ"],
+                                         terminal_confirmed=True, national_source=national_source)
+        infantry = ids["Infantry"]
+        view.review_ground_supply(infantry, "General")
+        while current_substep(view.turn_state)["substep_id"] != "combat_declare_all_attacks":
+            view.turn_state = advance_turn_state(view.turn_state)
+        view.record_supply_logistics(
+            nation, terminal, "hq_offensive", unit_id=infantry, terminal_confirmed=True,
+            army_id=ids["Army HQ"], corps_id=ids["Corps HQ"], national_source=national_source,
+        )
+        self.assertEqual(view.ground_supply_status(view.units[infantry]), "Offensive")
+        self.assertEqual(view.supply_stock(nation, terminal), (1, 3))
+        path = self.root / "stockpiles.json"
+        view.save_campaign(path)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(path, self.root)
+        self.assertEqual(view.supply_stock(nation, terminal), (1, 3))
+        self.assertIn(list(national_source), [event["payload"].get("national_source")
+                      for event in view.action_history["entries"] if event["kind"] == "supply_logistics"])
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.ground_supply_status(view.units[infantry]), "General")
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.ground_supply_status(view.units[infantry]), "Offensive")
+
+    def test_initial_supply_review_traces_both_sides_and_records_only_on_confirmation(self):
+        view = self.view
+        view.turn_state = advance_turn_state(view.turn_state)
+        view.turn_state["weather_state"] = advance_weather_state(view.turn_state["weather_state"], 6, faces=[5, 1])
+        self.assertEqual(current_substep(view.turn_state)["substep_id"], "initial_supply_and_events")
+        catalog = self.write_definition()
+        catalog_data = json.loads(catalog.read_text())
+        axis_def = catalog_data["definitions"]["same-type"]
+        axis_def["nationality"] = "Germany"
+        catalog_data["definitions"]["allied"] = {**axis_def, "nationality": "Soviet Union"}
+        catalog.write_text(json.dumps(catalog_data))
+        axis_keys = [view.canonical_hex_key(("Map 5", "HP-A", 10, row)) for row in range(40, 44)]
+        allied_key = view.canonical_hex_key(("Map 5", "HP-A", 10, 45))
+        edge = {"waterway": "None", "escarpment": "Absent", "high_mountain": "Absent"}
+        for key in axis_keys + [allied_key]:
+            view.hexes[key] = {**view.movement_hex_record(key), "owner_side": "axis" if key in axis_keys else "allied"}
+            view.map_definitions[key] = {
+                "surface": "Land", "review_status": "None", "terrain_review_status": "Verified",
+                "transport_review_status": "Verified", "weather_zone": "CC",
+                "terrain": ["Mountain"], "hexsides": {str(i): edge for i in range(6)},
+            }
+        view.selected_hex_key = axis_keys[-1]
+        axis = self.place()
+        view.selected_hex_key = allied_key
+        allied = view.place_counter({"type_id": "allied", "name": "Allied counter", "image_path": str(self.image)})
+        view.select_unit(axis)
+        result = view.trace_counter_supply(axis, axis_keys[0])
+        self.assertFalse(result.found)
+        self.assertIn("Supply status remains unresolved", result.report)
+        self.assertIn("Edges with no saved link", result.report)
+        self.assertIsNone(view.ground_supply_status(view.units[axis]))
+        for key in axis_keys:
+            view.map_definitions[key].update(terrain=["Hills"], transport_review_status="In progress")
+        los_only = view.trace_counter_supply(axis, axis_keys[0], national_source=True)
+        self.assertFalse(los_only.found)
+        self.assertIn("Direct overland LOS found", los_only.report)
+        self.assertIn("before recording Overextended", los_only.report)
+        for key in axis_keys:
+            view.map_definitions[key].update(terrain=["Mountain"], transport_review_status="Verified")
+        view.map_definitions[axis_keys[0]]["hexsides"] = {}
+        no_crossing = view.trace_counter_supply(axis, axis_keys[0])
+        self.assertFalse(no_crossing.found)
+        self.assertIn("Edges with unverified crossing details", no_crossing.report)
+        view.map_definitions[axis_keys[0]]["hexsides"] = {str(i): edge for i in range(6)}
+        view.transport_segments["test"] = {
+            "source_key": axis_keys[0], "target_key": axis_keys[1], "type": "High Capacity Railway",
+        }
+        view.map_definitions[axis_keys[1]]["transport_review_status"] = "In progress"
+        draft = view.trace_counter_supply(axis, axis_keys[0], national_source=True)
+        self.assertFalse(draft.found)
+        self.assertIn("LOC transport review is incomplete", draft.report)
+        view.map_definitions[axis_keys[1]]["transport_review_status"] = "Verified"
+        panel = TurnPanel(view, self.window)
+        cursor = view.action_history["cursor"]
+
+        def check_dialog(dialog):
+            self.assertEqual(dialog.units.count(), 2)
+            self.assertFalse(dialog.trace.isEnabled())
+            dialog.source.setCurrentIndex(dialog.source.findData(axis_keys[0]))
+            dialog.trace.click()
+            self.assertIn("unknown", dialog.report.toPlainText().lower())
+            self.assertIsNone(dialog.status.currentData())
+            dialog.source_kind.setCurrentIndex(1)
+            dialog.trace.click()
+            self.assertIn("Direct Continental MSR costs 6 of 6", dialog.report.toPlainText())
+            self.assertIn("off-road steps", dialog.report.toPlainText())
+            self.assertEqual(dialog.status.currentData(), "General")
+            self.assertIsNone(view.ground_supply_status(view.units[axis]))
+            dialog.source_kind.setCurrentIndex(0)
+            self.assertIsNone(dialog.status.currentData())
+            dialog.source_kind.setCurrentIndex(1)
+            dialog.trace.click()
+            dialog.record.click()
+            self.assertEqual(view.ground_supply_status(view.units[axis]), "General")
+            dialog.units.setCurrentItem(dialog.rows[allied])
+            self.assertGreaterEqual(dialog.source.findData(allied_key), 0)
+            self.assertEqual(dialog.source.findData(axis_keys[0]), -1)
+            self.assertIsNone(view.ground_supply_status(view.units[allied]))
+            dialog.units.setCurrentItem(dialog.rows[axis])
+            self.assertEqual(dialog.source.currentData(), axis_keys[0])
+            self.assertTrue(dialog.source_kind.currentData())
+            self.assertEqual(view.action_history["cursor"], cursor + 1)
+            return 0
+
+        with patch.object(SupplyReviewDialog, "exec", check_dialog):
+            self.assertTrue(panel.supply_review_button.isEnabled())
+            panel.supply_review_button.click()
+        view.select_unit(None)
+        path = self.root / "supply-review.json"
+        view.save_campaign(path)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(path, self.root)
+        self.assertEqual(view.ground_supply_status(view.units[axis]), "General")
+        self.assertTrue(view.undo_counter_action())
+        self.assertIsNone(view.ground_supply_status(view.units[axis]))
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.ground_supply_status(view.units[axis]), "General")
+
     def test_range_routes_around_prohibited_terrain_and_hides_for_mapping(self):
         self.prepare_movement_phase()
         self.write_definition()
@@ -547,6 +1596,42 @@ class CounterMechanicsTests(unittest.TestCase):
         gap_y = round(100 + ((a[1] + b[1]) / 2 - y) * .97)
         self.assertEqual(image.pixelColor(gap_x, gap_y).name(), "#ffffff")
         self.assertIn(f"{len(self.view.movement_routes) - 1} reachable hexes", self.inspector.move_reason.text())
+
+    def test_hover_previews_route_without_spending_and_clears_after_move(self):
+        view = self.view
+        self.prepare_movement_phase()
+        self.write_definition()
+        self.key = view.selected_hex_key = view.canonical_hex_key(("Map 5", "HP-A", 10, 40))
+        view.hexes[self.key] = view.movement_hex_record(self.key)
+        uid = self.place()
+        goal = view.canonical_hex_key(("Map 5", "HP-A", 10, 42))
+        _, x, y = view.hex_key_geometry(goal)
+        self.assertTrue(view.begin_counter_move())
+        cursor = view.action_history["cursor"]
+        with patch.object(view, "calculate_movement_routes", side_effect=AssertionError("Hover must use the cached range")):
+            view.setSceneRect(x - 300, y - 300, 600, 600)
+            view.centerOn(x, y)
+            pixel = view.mapFromScene(x, y)
+            event = QMouseEvent(QEvent.Type.MouseMove, QPointF(pixel), QPointF(view.viewport().mapToGlobal(pixel)),
+                                Qt.MouseButton.NoButton, Qt.MouseButton.NoButton, Qt.KeyboardModifier.NoModifier)
+            QApplication.sendEvent(view.viewport(), event)
+            preview = view.move_preview_item
+            self.assertIsNotNone(preview)
+            self.assertIn("2 MP", view.move_hint.text())
+            self.assertEqual(preview.pen().style(), Qt.PenStyle.DashLine)
+            view.preview_move_at(QPointF(x + 1, y + 1))
+            self.assertIs(view.move_preview_item, preview)
+        self.assertEqual(view.units[uid]["hex_key"], self.key)
+        self.assertEqual(view.move_spent_mps, 0)
+        self.assertEqual(view.action_history["cursor"], cursor)
+        self.assertTrue(view.move_counter_to(goal))
+        self.assertIsNone(preview.scene())
+        self.assertIsNone(view.move_preview_item)
+        self.assertEqual(view.highlighted_hex_key, goal)
+        self.assertEqual(view.move_path_items[0].pen().style(), Qt.PenStyle.SolidLine)
+        view.cancel_counter_move()
+        self.assertEqual(view.highlighted_hex_key, self.key)
+        self.assertEqual(view.move_path_items, [])
 
     def test_live_range_report_distinguishes_budget_from_expensive_first_steps(self):
         self.prepare_movement_phase()
@@ -934,6 +2019,9 @@ class CounterMechanicsTests(unittest.TestCase):
         try:
             self.assertTrue(self.view.turn_state["at_game_turn_start"])
             self.assertFalse(self.view.turn_state["weather_determined"])
+            self.assertIs(panel.active_primary, panel.roll_weather_button)
+            self.assertEqual(panel.phase_title.text(), "Game Turn Start")
+            self.assertIn("Special Events", panel.next_label.text())
             # Cannot leave Game Turn Start until Weather is rolled
             with self.assertRaisesRegex(ValueError, "Weather"):
                 self.view.advance_turn_phase()
@@ -941,13 +2029,26 @@ class CounterMechanicsTests(unittest.TestCase):
             self.view.roll_turn_weather(manual_faces=[5, 1])
             self.assertTrue(self.view.turn_state["weather_determined"])
             self.assertIn("CC:", panel.weather_summary.text())
+            self.assertIs(panel.active_primary, panel.advance_button)
+            self.assertTrue(panel.weather_summary.isHidden())
+            panel.weather_toggle.click()
+            self.assertFalse(panel.weather_summary.isHidden())
 
             self.view.advance_turn_phase()
             self.assertFalse(self.view.turn_state["at_game_turn_start"])
             self.assertEqual(self.view.turn_state["substep_index"], 0)
+            self.assertIs(panel.active_primary, panel.supply_review_button)
+            self.assertIn("Both Players", panel.acting_label.text())
+            self.assertIn("Administration", panel.next_label.text())
+            reminder = panel.reminders_list.item(0)
+            reminder.setCheckState(Qt.CheckState.Checked)
+            panel.refresh()
+            self.assertEqual(panel.reminders_list.item(0).checkState(), Qt.CheckState.Checked)
 
             self.view.advance_turn_phase()
             self.assertEqual(self.view.turn_state["substep_index"], 1)
+            self.assertIs(panel.active_primary, panel.advance_button)
+            self.assertEqual(panel.reminders_list.item(0).checkState(), Qt.CheckState.Unchecked)
 
             # Undo reverses the phase transition
             self.assertTrue(self.view.undo_counter_action())

@@ -1,0 +1,27 @@
+{
+  "board": "Map 8",
+  "seed": 2026111208,
+  "candidate_count": 332,
+  "random_frame_count": 24,
+  "challenge_count": 12,
+  "minimum_center_spacing": 450,
+  "frozen_sha256": {
+    "frozen_symbol_model.npz": "0526f274b7644d634c9893e6629a13f7b049c3d2118c7e316a7b941b8c46871a",
+    "frozen_gate.npz": "219ca17a03e94bf25adecd18c89c3561f79a4d311f9fa23310135a65e56161a9",
+    "frozen_terrain.py": "f9955072059a5aeeb669b39037dfa503bcef6fc62b2f7b1b4cc22d7378c0b9dd",
+    "frozen_terrain_symbols.py": "ec2815e3aefd609e80a63a92759238b5d10b67a25b30c50da6a972939f1e3f18",
+    "frozen_terrain_rejection.py": "7eaf3e8973a2abc73a3ee61e8a29ec4d52cbaa7268be68012c82063ff53d5453",
+    "frozen_pipeline_validation_batch.py": "a1dbe2284946d36eb2bf04fd0fa86fbd94574d21ef02c2dd8bfeb42636b7f77f",
+    "frozen_predictions.json": "6a5bd6c6c97fb9c295cbbeed17474c39237a5be589e9488475ea7ef544e5b6d1"
+  },
+  "protected_sha256": {
+    "map_terrain.json": "35a61d4c6aebae9d76868894642c29d6a3e20c3fb919b8b61d2d029003ed0e7e",
+    "audits\\20261109\\terrain\\human_labels.json": "1d3a8ff20bdd4d617084a77e830291a31aa700d361880d996982377ba1486c83",
+    "audits\\20261112\\terrain_targeted\\human_labels.json": "ca523501cea455de8c0ca17b60deb5367b46b962bf58287cf2711c9a9bb68e10",
+    "audits\\20261112\\terrain_fresh_map12\\human_labels.json": "acf052160d995eb4f517e70f2d94fd1ec3e449b7bf98214cf1edb3bde17a4d97"
+  },
+  "board_sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003",
+  "calibration_sha256": "915e655f91349525de974fdc306cc4e0d6002c30f2d3229e897ab8701b9d8779",
+  "labels_hidden": true,
+  "rules": "Score frozen random and challenge subsets separately before any model fitting/tuning; Other should be rejected, Mixed/Unsure reported separately. Salt Marsh is not Swamp. This is a spatially thinned eligible-grid sample, not uniform all-hex coverage."
+}

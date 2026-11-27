@@ -1,0 +1,69 @@
+{
+  "preview_sha256": "fbc82eabf138e1bf35d3a3438a15598e208533e4abfea79ebfa5b143f3c9c0fb",
+  "input_fingerprints": {
+    "terrain_sha256": "88f446e3bc5fa12749df6fce597e975bf3d8d431ad6b03f2106c29457a526d87",
+    "transport_sha256": "e8a8c37203ffef5ea55a7412afed9664215b878904501fae8fb01418dbe446a9",
+    "queue_sha256": "4fa449d0ffcbc9c577de6c12ddf84c5ed4d2bf93328f8d1c9e25456f10aa9b87"
+  },
+  "output_terrain_sha256": "a5456f123401496b497a343ad0c231738bece3aec1b106cbdfd25763a0036d0f",
+  "screened": 1174,
+  "counts": {
+    "unexplained ink near or inside hex": 1115,
+    "other ink color": 18,
+    "clean grid": 1,
+    "thick or incomplete printed grid": 37,
+    "aligned grid": 3
+  },
+  "known_crossings_rejected": 118,
+  "accepted": [
+    {
+      "key": [
+        "Map 2",
+        "HP-ZF",
+        35,
+        71
+      ],
+      "result": "aligned grid",
+      "printed": "3420",
+      "sheet": "aligned-grid-1.png",
+      "panel": 1
+    },
+    {
+      "key": [
+        "Map 2",
+        "HP-ZF",
+        34,
+        72
+      ],
+      "result": "aligned grid",
+      "printed": "3421",
+      "sheet": "aligned-grid-1.png",
+      "panel": 2
+    },
+    {
+      "key": [
+        "Map 2",
+        "HP-ZF",
+        44,
+        81
+      ],
+      "result": "aligned grid",
+      "printed": "4311",
+      "sheet": "aligned-grid-1.png",
+      "panel": 3
+    }
+  ],
+  "deferred": [
+    {
+      "key": [
+        "Map 2",
+        "FB-PH",
+        68,
+        81
+      ],
+      "result": "clean grid",
+      "printed": "2929",
+      "reason": "Artwork at upper corner requires review."
+    }
+  ]
+}

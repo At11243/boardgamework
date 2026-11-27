@@ -1,0 +1,3963 @@
+{
+  "scope": "Fresh visual samples from locations outside the prior visual audit manifests. Retrieval was stratified by old hints and ferry candidates, so results are descriptive. A reciprocal pair is one physical side. Join interiors were visually compared but do not establish continuity across the seam.",
+  "transport_summary": {
+    "negative_No crossing": 17,
+    "positive_Deferred": 11,
+    "positive_Crossing": 6,
+    "negative_Deferred": 8,
+    "type_exact": 2,
+    "type_unresolved": 1,
+    "type_broad_only": 1,
+    "ferry_hints": 7
+  },
+  "transport_edges": [
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        37,
+        93
+      ],
+      "side": 1,
+      "stratum": "detector-positive",
+      "label": "No crossing",
+      "sheet_index": 1,
+      "sheet": "edges.json",
+      "proposal": {
+        "side": 1,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 1.1564745957556237
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        45,
+        77
+      ],
+      "side": 4,
+      "stratum": "detector-positive",
+      "label": "Crossing",
+      "sheet_index": 2,
+      "sheet": "edges.json",
+      "proposal": {
+        "side": 4,
+        "suggestion": "Deferred",
+        "vote_margin": 0.604109918248758,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 10.283810802074772,
+        "review_reason": "Crossing models disagree"
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        45,
+        82
+      ],
+      "side": 1,
+      "stratum": "ordinary-negative",
+      "label": "No crossing",
+      "sheet_index": 3,
+      "sheet": "edges.json",
+      "proposal": {
+        "side": 1,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 9.816782166820708
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        25,
+        73
+      ],
+      "side": 1,
+      "stratum": "ordinary-negative",
+      "label": "No crossing",
+      "sheet_index": 4,
+      "sheet": "edges.json",
+      "proposal": {
+        "side": 1,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 3.2966294383171078
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        1,
+        27
+      ],
+      "side": 4,
+      "stratum": "detector-positive",
+      "label": "Track",
+      "sheet_index": 5,
+      "sheet": "edges.json",
+      "proposal": {
+        "side": 4,
+        "suggestion": "Deferred",
+        "vote_margin": 0.27805657207954054,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 2.443061304126459,
+        "review_reason": "Possible dashed crossing"
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        17,
+        66
+      ],
+      "side": 2,
+      "stratum": "ordinary-negative",
+      "label": "No crossing",
+      "sheet_index": 7,
+      "sheet": "edges.json",
+      "proposal": {
+        "side": 2,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.9721729160412655
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        4,
+        60
+      ],
+      "side": 4,
+      "stratum": "ordinary-negative",
+      "label": "No crossing",
+      "sheet_index": 8,
+      "sheet": "edges.json",
+      "proposal": {
+        "side": 4,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.8740502289913694
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "FB-PH",
+        72,
+        74
+      ],
+      "side": 0,
+      "stratum": "detector-positive",
+      "label": "Crossing",
+      "sheet_index": 9,
+      "sheet": "edges.json",
+      "proposal": {
+        "side": 0,
+        "suggestion": "Crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 7.372385774753886,
+        "type_suggestion": "Broad Gauge Low Cap RR",
+        "broad_cnn_type": "Rail",
+        "broad_cnn_margin": 1.1758716380974616
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "FB-PH",
+        68,
+        59
+      ],
+      "side": 4,
+      "stratum": "detector-positive",
+      "label": "Ferry",
+      "sheet_index": 10,
+      "sheet": "edges.json",
+      "proposal": {
+        "side": 4,
+        "suggestion": "Deferred",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 0.7273202794788078,
+        "review_reason": "Crossing models disagree"
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "FB-PH",
+        73,
+        53
+      ],
+      "side": 5,
+      "stratum": "ordinary-negative",
+      "label": "No crossing",
+      "sheet_index": 11,
+      "sheet": "edges.json",
+      "proposal": {
+        "side": 5,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 3.151558997540013
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "HP-ZF",
+        20,
+        58
+      ],
+      "side": 0,
+      "stratum": "ordinary-negative",
+      "label": "No crossing",
+      "sheet_index": 12,
+      "sheet": "edges.json",
+      "proposal": {
+        "side": 0,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.600938072801018
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        61,
+        47
+      ],
+      "side": 3,
+      "stratum": "detector-positive",
+      "label": "No crossing",
+      "sheet_index": 13,
+      "sheet": "edges.json",
+      "proposal": {
+        "side": 3,
+        "suggestion": "Deferred",
+        "vote_margin": 0.6439476743252066,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 0.8514192311315106,
+        "review_reason": "Crossing models disagree"
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        61,
+        40
+      ],
+      "side": 5,
+      "stratum": "detector-positive",
+      "label": "No crossing",
+      "sheet_index": 14,
+      "sheet": "edges.json",
+      "proposal": {
+        "side": 5,
+        "suggestion": "Deferred",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 5.5468313483352745,
+        "review_reason": "Crossing models disagree"
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        57,
+        45
+      ],
+      "side": 4,
+      "stratum": "ordinary-negative",
+      "label": "No crossing",
+      "sheet_index": 15,
+      "sheet": "edges.json",
+      "proposal": {
+        "side": 4,
+        "suggestion": "Deferred",
+        "vote_margin": 0.6019029894948907,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.626527710924268,
+        "review_reason": "Crossing models disagree"
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        64,
+        34
+      ],
+      "side": 1,
+      "stratum": "ordinary-negative",
+      "label": "No crossing",
+      "sheet_index": 16,
+      "sheet": "edges.json",
+      "proposal": {
+        "side": 1,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 0.010874627119873692
+      }
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-PG",
+        59,
+        66
+      ],
+      "side": 0,
+      "stratum": "detector-positive",
+      "label": "High Capacity Railway",
+      "sheet_index": 17,
+      "sheet": "edges.json",
+      "proposal": {
+        "side": 0,
+        "suggestion": "Crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 26.53537039675359,
+        "type_suggestion": "High Capacity Railway",
+        "broad_cnn_type": "Rail",
+        "broad_cnn_margin": 4.462148621789007
+      }
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-PG",
+        70,
+        73
+      ],
+      "side": 3,
+      "stratum": "detector-positive",
+      "label": "Broad Gauge Low Cap RR",
+      "sheet_index": 18,
+      "sheet": "edges.json",
+      "proposal": {
+        "side": 3,
+        "suggestion": "Crossing",
+        "vote_margin": 0.06802189540001195,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 5.774760948305721,
+        "type_suggestion": null,
+        "broad_cnn_type": "Road/track",
+        "broad_cnn_margin": 4.811544346424964,
+        "review_reason": "Road and rail models disagree"
+      }
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-PG",
+        71,
+        69
+      ],
+      "side": 1,
+      "stratum": "ordinary-negative",
+      "label": "No crossing",
+      "sheet_index": 19,
+      "sheet": "edges.json",
+      "proposal": {
+        "side": 1,
+        "suggestion": "No crossing",
+        "vote_margin": 0.6350088515443061,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 7.695923005065227
+      }
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-PH",
+        19,
+        72
+      ],
+      "side": 0,
+      "stratum": "ordinary-negative",
+      "label": "No crossing",
+      "sheet_index": 20,
+      "sheet": "edges.json",
+      "proposal": {
+        "side": 0,
+        "suggestion": "No crossing",
+        "vote_margin": 0.6408980250339046,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 5.350061976831381
+      }
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        39,
+        61
+      ],
+      "side": 5,
+      "stratum": "detector-positive",
+      "label": "Track",
+      "sheet_index": 21,
+      "sheet": "edges.json",
+      "proposal": {
+        "side": 5,
+        "suggestion": "Deferred",
+        "vote_margin": 0.11901913287682682,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.6417397549333352,
+        "review_reason": "Possible dashed crossing"
+      }
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        56,
+        24
+      ],
+      "side": 0,
+      "stratum": "detector-positive",
+      "label": "No crossing",
+      "sheet_index": 22,
+      "sheet": "edges.json",
+      "proposal": {
+        "side": 0,
+        "suggestion": "No crossing",
+        "vote_margin": 0.6520397369422972,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 3.4572859496627246
+      }
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        26,
+        63
+      ],
+      "side": 0,
+      "stratum": "ordinary-negative",
+      "label": "No crossing",
+      "sheet_index": 23,
+      "sheet": "edges.json",
+      "proposal": {
+        "side": 0,
+        "suggestion": "No crossing",
+        "vote_margin": 0.21582447815621467,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 1.9526496444167996
+      }
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SH",
+        16,
+        60
+      ],
+      "side": 5,
+      "stratum": "ordinary-negative",
+      "label": "No crossing",
+      "sheet_index": 24,
+      "sheet": "edges.json",
+      "proposal": {
+        "side": 5,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 8.963060091258798
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        41,
+        35
+      ],
+      "side": 4,
+      "stratum": "detector-positive",
+      "label": "Low Capacity Railway",
+      "sheet_index": 25,
+      "sheet": "edges.json",
+      "proposal": {
+        "side": 4,
+        "suggestion": "Crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 10.754210041835261,
+        "type_suggestion": "Low Capacity Railway",
+        "broad_cnn_type": "Rail",
+        "broad_cnn_margin": 2.00358680195871
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        8,
+        50
+      ],
+      "side": 0,
+      "stratum": "detector-positive",
+      "label": "No crossing",
+      "sheet_index": 26,
+      "sheet": "edges.json",
+      "proposal": {
+        "side": 0,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.158957891835059
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        21,
+        75
+      ],
+      "side": 4,
+      "stratum": "ordinary-negative",
+      "label": "No crossing",
+      "sheet_index": 27,
+      "sheet": "edges.json",
+      "proposal": {
+        "side": 4,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.7492720256729015
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        38,
+        80
+      ],
+      "side": 1,
+      "stratum": "ordinary-negative",
+      "label": "Track",
+      "sheet_index": 28,
+      "sheet": "edges.json",
+      "proposal": {
+        "side": 1,
+        "suggestion": "Crossing",
+        "vote_margin": 0.11571726342749887,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 3.817652853791561,
+        "type_suggestion": "Road/track",
+        "broad_cnn_type": "Road/track",
+        "broad_cnn_margin": 4.775309183995132
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        46,
+        61
+      ],
+      "side": 5,
+      "stratum": "detector-positive",
+      "label": "Crossing",
+      "sheet_index": 29,
+      "sheet": "edges.json",
+      "proposal": {
+        "side": 5,
+        "suggestion": "Crossing",
+        "vote_margin": 0.20794171036824743,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 6.493150533677547,
+        "type_suggestion": "Broad Gauge Low Cap RR",
+        "broad_cnn_type": "Rail",
+        "broad_cnn_margin": 16.17503287526145
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        49,
+        4
+      ],
+      "side": 4,
+      "stratum": "detector-positive",
+      "label": "No crossing",
+      "sheet_index": 30,
+      "sheet": "edges.json",
+      "proposal": {
+        "side": 4,
+        "suggestion": "Deferred",
+        "vote_margin": 0.0657892242481593,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.544321818148547,
+        "review_reason": "Possible crossing with a bend"
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        49,
+        11
+      ],
+      "side": 3,
+      "stratum": "ordinary-negative",
+      "label": "No crossing",
+      "sheet_index": 31,
+      "sheet": "edges.json",
+      "proposal": {
+        "side": 3,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 1.0549825704717883
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        44,
+        70
+      ],
+      "side": 2,
+      "stratum": "ordinary-negative",
+      "label": "No crossing",
+      "sheet_index": 32,
+      "sheet": "edges.json",
+      "proposal": {
+        "side": 2,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 3.216787793868327
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        59,
+        24
+      ],
+      "side": 1,
+      "stratum": "water dash",
+      "label": "Ferry",
+      "sheet_index": 1,
+      "sheet": "ferry_extra.json",
+      "proposal": {
+        "side": 1,
+        "suggestion": "Deferred",
+        "vote_margin": 0.02194489372184838,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 3.2097176960214657,
+        "review_reason": "Possible ferry"
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-QH",
+        56,
+        7
+      ],
+      "side": 3,
+      "stratum": "water dash",
+      "label": "Ferry",
+      "sheet_index": 2,
+      "sheet": "ferry_extra.json",
+      "proposal": {
+        "side": 3,
+        "suggestion": "Deferred",
+        "vote_margin": 1.0,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 1.4885472898513574,
+        "review_reason": "Possible ferry"
+      }
+    },
+    {
+      "key": [
+        "Map 5",
+        "BK-TH",
+        63,
+        16
+      ],
+      "side": 5,
+      "stratum": "water dash",
+      "label": "No crossing",
+      "sheet_index": 3,
+      "sheet": "ferry_extra.json",
+      "proposal": {
+        "side": 5,
+        "suggestion": "Deferred",
+        "vote_margin": 0.6281721927902391,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.232716970051438,
+        "review_reason": "Possible ferry"
+      }
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-OG",
+        61,
+        38
+      ],
+      "side": 1,
+      "stratum": "water dash",
+      "label": "Ferry",
+      "sheet_index": 4,
+      "sheet": "ferry_extra.json",
+      "proposal": {
+        "side": 1,
+        "suggestion": "Deferred",
+        "vote_margin": 1.0,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.3294126789648875,
+        "review_reason": "Possible ferry"
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        50,
+        72
+      ],
+      "side": 3,
+      "stratum": "water dash",
+      "label": "No crossing",
+      "sheet_index": 5,
+      "sheet": "ferry_extra.json",
+      "proposal": {
+        "side": 3,
+        "suggestion": "Deferred",
+        "vote_margin": 0.6201008219515993,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 6.929160163501763,
+        "review_reason": "Possible ferry"
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        47,
+        77
+      ],
+      "side": 1,
+      "stratum": "water dash",
+      "label": "No crossing",
+      "sheet_index": 6,
+      "sheet": "ferry_extra.json",
+      "proposal": {
+        "side": 1,
+        "suggestion": "Deferred",
+        "vote_margin": 0.5265861527661293,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 4.990909790468968,
+        "review_reason": "Possible ferry"
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RE",
+        53,
+        36
+      ],
+      "side": 5,
+      "stratum": "water dash",
+      "label": "Ferry",
+      "sheet_index": 7,
+      "sheet": "ferry_extra.json",
+      "proposal": {
+        "side": 5,
+        "suggestion": "Deferred",
+        "vote_margin": 1.0,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 1.5817152586162346,
+        "review_reason": "Possible ferry"
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PD",
+        47,
+        54
+      ],
+      "side": 0,
+      "stratum": "water dash",
+      "label": "Ferry",
+      "sheet_index": 8,
+      "sheet": "ferry_extra.json",
+      "proposal": {
+        "side": 0,
+        "suggestion": "Deferred",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.718137805449425,
+        "review_reason": "Possible ferry"
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        2,
+        68
+      ],
+      "side": 0,
+      "stratum": "water dash",
+      "label": "No crossing",
+      "sheet_index": 9,
+      "sheet": "ferry_extra.json",
+      "proposal": {
+        "side": 0,
+        "suggestion": "Deferred",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 8.635072693478886,
+        "review_reason": "Possible ferry"
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        6,
+        40
+      ],
+      "side": 2,
+      "stratum": "water dash",
+      "label": "Ferry",
+      "sheet_index": 10,
+      "sheet": "ferry_extra.json",
+      "proposal": {
+        "side": 2,
+        "suggestion": "Deferred",
+        "vote_margin": 1.0,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.9096079508364534,
+        "review_reason": "Possible ferry"
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        9,
+        41
+      ],
+      "side": 2,
+      "stratum": "water dash",
+      "label": "Ferry",
+      "sheet_index": 11,
+      "sheet": "ferry_extra.json",
+      "proposal": {
+        "side": 2,
+        "suggestion": "Deferred",
+        "vote_margin": 1.0,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.1625951267149865,
+        "review_reason": "Possible ferry"
+      }
+    }
+  ],
+  "reciprocal_summary": {
+    "status_and_type_agreed": 38,
+    "type_disagreed": 1
+  },
+  "reciprocal_unmatched": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        38,
+        80
+      ],
+      "side": 1
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        50,
+        72
+      ],
+      "side": 3
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        9,
+        41
+      ],
+      "side": 2
+    }
+  ],
+  "reciprocal": [
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        37,
+        93
+      ],
+      "side": 1,
+      "counterpart": [
+        [
+          "Map 11",
+          "MN-QE",
+          37,
+          94
+        ],
+        4
+      ],
+      "first": {
+        "side": 1,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 1.1564745957556237
+      },
+      "counterpart_proposal": {
+        "side": 4,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 1.1564745957556237
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        45,
+        77
+      ],
+      "side": 4,
+      "counterpart": [
+        [
+          "Map 11",
+          "MN-PE",
+          45,
+          76
+        ],
+        1
+      ],
+      "first": {
+        "side": 4,
+        "suggestion": "Deferred",
+        "vote_margin": 0.604109918248758,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 10.283810802074772,
+        "review_reason": "Crossing models disagree"
+      },
+      "counterpart_proposal": {
+        "side": 1,
+        "suggestion": "Deferred",
+        "vote_margin": 0.604109918248758,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 10.283810802074772,
+        "review_reason": "Crossing models disagree"
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        45,
+        82
+      ],
+      "side": 1,
+      "counterpart": [
+        [
+          "Map 11",
+          "MN-QE",
+          45,
+          83
+        ],
+        4
+      ],
+      "first": {
+        "side": 1,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 9.816782166820708
+      },
+      "counterpart_proposal": {
+        "side": 4,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 9.816782166820708
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        25,
+        73
+      ],
+      "side": 1,
+      "counterpart": [
+        [
+          "Map 11",
+          "MN-PE",
+          25,
+          74
+        ],
+        4
+      ],
+      "first": {
+        "side": 1,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 3.2966294383171078
+      },
+      "counterpart_proposal": {
+        "side": 4,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 3.2966294383171078
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        1,
+        27
+      ],
+      "side": 4,
+      "counterpart": [
+        [
+          "Map 12",
+          "FB-RE",
+          1,
+          26
+        ],
+        1
+      ],
+      "first": {
+        "side": 4,
+        "suggestion": "Deferred",
+        "vote_margin": 0.27805657207954054,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 2.443061304126459,
+        "review_reason": "Possible dashed crossing"
+      },
+      "counterpart_proposal": {
+        "side": 1,
+        "suggestion": "Deferred",
+        "vote_margin": 0.27805657207954054,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 2.443061304126459,
+        "review_reason": "Possible dashed crossing"
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        17,
+        66
+      ],
+      "side": 2,
+      "counterpart": [
+        [
+          "Map 12",
+          "FB-SE",
+          18,
+          67
+        ],
+        5
+      ],
+      "first": {
+        "side": 2,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.9721729160412655
+      },
+      "counterpart_proposal": {
+        "side": 5,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.9721729160412655
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        4,
+        60
+      ],
+      "side": 4,
+      "counterpart": [
+        [
+          "Map 12",
+          "FB-SE",
+          4,
+          59
+        ],
+        1
+      ],
+      "first": {
+        "side": 4,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.8740502289913694
+      },
+      "counterpart_proposal": {
+        "side": 1,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.8740502289913694
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "FB-PH",
+        72,
+        74
+      ],
+      "side": 0,
+      "counterpart": [
+        [
+          "Map 2",
+          "FB-PH",
+          71,
+          74
+        ],
+        3
+      ],
+      "first": {
+        "side": 0,
+        "suggestion": "Crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 7.372385774753886,
+        "type_suggestion": "Broad Gauge Low Cap RR",
+        "broad_cnn_type": "Rail",
+        "broad_cnn_margin": 1.1758716380974616
+      },
+      "counterpart_proposal": {
+        "side": 3,
+        "suggestion": "Crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 7.372385774753886,
+        "type_suggestion": "Broad Gauge Low Cap RR",
+        "broad_cnn_type": "Rail",
+        "broad_cnn_margin": 0.5137117186357057
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "FB-PH",
+        68,
+        59
+      ],
+      "side": 4,
+      "counterpart": [
+        [
+          "Map 2",
+          "FB-PH",
+          68,
+          58
+        ],
+        1
+      ],
+      "first": {
+        "side": 4,
+        "suggestion": "Deferred",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 0.7273202794788078,
+        "review_reason": "Crossing models disagree"
+      },
+      "counterpart_proposal": {
+        "side": 1,
+        "suggestion": "Deferred",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 0.7273202794788078,
+        "review_reason": "Crossing models disagree"
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "FB-PH",
+        73,
+        53
+      ],
+      "side": 5,
+      "counterpart": [
+        [
+          "Map 2",
+          "FB-PH",
+          72,
+          53
+        ],
+        2
+      ],
+      "first": {
+        "side": 5,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 3.151558997540013
+      },
+      "counterpart_proposal": {
+        "side": 2,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 3.151558997540013
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "HP-ZF",
+        20,
+        58
+      ],
+      "side": 0,
+      "counterpart": [
+        [
+          "Map 2",
+          "HP-ZF",
+          19,
+          58
+        ],
+        3
+      ],
+      "first": {
+        "side": 0,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.600938072801018
+      },
+      "counterpart_proposal": {
+        "side": 3,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.600938072801018
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        61,
+        47
+      ],
+      "side": 3,
+      "counterpart": [
+        [
+          "Map 3",
+          "FB-SH",
+          62,
+          47
+        ],
+        0
+      ],
+      "first": {
+        "side": 3,
+        "suggestion": "Deferred",
+        "vote_margin": 0.6439476743252066,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 0.8514192311315106,
+        "review_reason": "Crossing models disagree"
+      },
+      "counterpart_proposal": {
+        "side": 0,
+        "suggestion": "Deferred",
+        "vote_margin": 0.6439476743252066,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 0.8514192311315106,
+        "review_reason": "Crossing models disagree"
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        61,
+        40
+      ],
+      "side": 5,
+      "counterpart": [
+        [
+          "Map 3",
+          "FB-RH",
+          60,
+          40
+        ],
+        2
+      ],
+      "first": {
+        "side": 5,
+        "suggestion": "Deferred",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 5.5468313483352745,
+        "review_reason": "Crossing models disagree"
+      },
+      "counterpart_proposal": {
+        "side": 2,
+        "suggestion": "Deferred",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 5.5468313483352745,
+        "review_reason": "Crossing models disagree"
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        57,
+        45
+      ],
+      "side": 4,
+      "counterpart": [
+        [
+          "Map 3",
+          "FB-SH",
+          57,
+          44
+        ],
+        1
+      ],
+      "first": {
+        "side": 4,
+        "suggestion": "Deferred",
+        "vote_margin": 0.6019029894948907,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.626527710924268,
+        "review_reason": "Crossing models disagree"
+      },
+      "counterpart_proposal": {
+        "side": 1,
+        "suggestion": "Deferred",
+        "vote_margin": 0.6019029894948907,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.626527710924268,
+        "review_reason": "Crossing models disagree"
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        64,
+        34
+      ],
+      "side": 1,
+      "counterpart": [
+        [
+          "Map 3",
+          "FB-RH",
+          64,
+          35
+        ],
+        4
+      ],
+      "first": {
+        "side": 1,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 0.010874627119873692
+      },
+      "counterpart_proposal": {
+        "side": 4,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 0.010874627119873692
+      }
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-PG",
+        59,
+        66
+      ],
+      "side": 0,
+      "counterpart": [
+        [
+          "Map 5",
+          "FB-PG",
+          58,
+          67
+        ],
+        3
+      ],
+      "first": {
+        "side": 0,
+        "suggestion": "Crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 26.53537039675359,
+        "type_suggestion": "High Capacity Railway",
+        "broad_cnn_type": "Rail",
+        "broad_cnn_margin": 4.462148621789007
+      },
+      "counterpart_proposal": {
+        "side": 3,
+        "suggestion": "Crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 26.53537039675359,
+        "type_suggestion": "High Capacity Railway",
+        "broad_cnn_type": "Rail",
+        "broad_cnn_margin": 8.080536224889235
+      }
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-PG",
+        70,
+        73
+      ],
+      "side": 3,
+      "counterpart": [
+        [
+          "Map 5",
+          "FB-PG",
+          71,
+          72
+        ],
+        0
+      ],
+      "first": {
+        "side": 3,
+        "suggestion": "Crossing",
+        "vote_margin": 0.06802189540001195,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 5.774760948305721,
+        "type_suggestion": null,
+        "broad_cnn_type": "Road/track",
+        "broad_cnn_margin": 4.811544346424964,
+        "review_reason": "Road and rail models disagree"
+      },
+      "counterpart_proposal": {
+        "side": 0,
+        "suggestion": "Crossing",
+        "vote_margin": 0.06802189540001195,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 5.774760948305721,
+        "type_suggestion": null,
+        "broad_cnn_type": "Road/track",
+        "broad_cnn_margin": 2.272386811617298,
+        "review_reason": "Road and rail models disagree"
+      }
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-PG",
+        71,
+        69
+      ],
+      "side": 1,
+      "counterpart": [
+        [
+          "Map 5",
+          "FB-PG",
+          71,
+          70
+        ],
+        4
+      ],
+      "first": {
+        "side": 1,
+        "suggestion": "No crossing",
+        "vote_margin": 0.6350088515443061,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 7.695923005065227
+      },
+      "counterpart_proposal": {
+        "side": 4,
+        "suggestion": "No crossing",
+        "vote_margin": 0.6350088515443061,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 7.695923005065227
+      }
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-PH",
+        19,
+        72
+      ],
+      "side": 0,
+      "counterpart": [
+        [
+          "Map 5",
+          "FB-PH",
+          18,
+          73
+        ],
+        3
+      ],
+      "first": {
+        "side": 0,
+        "suggestion": "No crossing",
+        "vote_margin": 0.6408980250339046,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 5.350061976831381
+      },
+      "counterpart_proposal": {
+        "side": 3,
+        "suggestion": "No crossing",
+        "vote_margin": 0.6408980250339046,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 5.350061976831381
+      }
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        39,
+        61
+      ],
+      "side": 5,
+      "counterpart": [
+        [
+          "Map 6",
+          "FB-SG",
+          38,
+          61
+        ],
+        2
+      ],
+      "first": {
+        "side": 5,
+        "suggestion": "Deferred",
+        "vote_margin": 0.11901913287682682,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.6417397549333352,
+        "review_reason": "Possible dashed crossing"
+      },
+      "counterpart_proposal": {
+        "side": 2,
+        "suggestion": "Deferred",
+        "vote_margin": 0.11901913287682682,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.6417397549333352,
+        "review_reason": "Possible dashed crossing"
+      }
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        56,
+        24
+      ],
+      "side": 0,
+      "counterpart": [
+        [
+          "Map 6",
+          "FB-RG",
+          55,
+          24
+        ],
+        3
+      ],
+      "first": {
+        "side": 0,
+        "suggestion": "No crossing",
+        "vote_margin": 0.6520397369422972,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 3.4572859496627246
+      },
+      "counterpart_proposal": {
+        "side": 3,
+        "suggestion": "No crossing",
+        "vote_margin": 0.6520397369422972,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 3.4572859496627246
+      }
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        26,
+        63
+      ],
+      "side": 0,
+      "counterpart": [
+        [
+          "Map 6",
+          "FB-SG",
+          25,
+          63
+        ],
+        3
+      ],
+      "first": {
+        "side": 0,
+        "suggestion": "No crossing",
+        "vote_margin": 0.21582447815621467,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 1.9526496444167996
+      },
+      "counterpart_proposal": {
+        "side": 3,
+        "suggestion": "No crossing",
+        "vote_margin": 0.21582447815621467,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 1.9526496444167996
+      }
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SH",
+        16,
+        60
+      ],
+      "side": 5,
+      "counterpart": [
+        [
+          "Map 6",
+          "FB-SH",
+          15,
+          59
+        ],
+        2
+      ],
+      "first": {
+        "side": 5,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 8.963060091258798
+      },
+      "counterpart_proposal": {
+        "side": 2,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 8.963060091258798
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        41,
+        35
+      ],
+      "side": 4,
+      "counterpart": [
+        [
+          "Map 8",
+          "FB-OF",
+          41,
+          34
+        ],
+        1
+      ],
+      "first": {
+        "side": 4,
+        "suggestion": "Crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 10.754210041835261,
+        "type_suggestion": "Low Capacity Railway",
+        "broad_cnn_type": "Rail",
+        "broad_cnn_margin": 2.00358680195871
+      },
+      "counterpart_proposal": {
+        "side": 1,
+        "suggestion": "Crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 10.754210041835261,
+        "type_suggestion": null,
+        "broad_cnn_type": "Road/track",
+        "broad_cnn_margin": 1.0666507808043921,
+        "review_reason": "Road and rail models disagree"
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        8,
+        50
+      ],
+      "side": 0,
+      "counterpart": [
+        [
+          "Map 8",
+          "FB-OF",
+          7,
+          50
+        ],
+        3
+      ],
+      "first": {
+        "side": 0,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.158957891835059
+      },
+      "counterpart_proposal": {
+        "side": 3,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.158957891835059
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        21,
+        75
+      ],
+      "side": 4,
+      "counterpart": [
+        [
+          "Map 8",
+          "FB-PF",
+          21,
+          74
+        ],
+        1
+      ],
+      "first": {
+        "side": 4,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.7492720256729015
+      },
+      "counterpart_proposal": {
+        "side": 1,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.7492720256729015
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        46,
+        61
+      ],
+      "side": 5,
+      "counterpart": [
+        [
+          "Map 9",
+          "FB-SF",
+          45,
+          60
+        ],
+        2
+      ],
+      "first": {
+        "side": 5,
+        "suggestion": "Crossing",
+        "vote_margin": 0.20794171036824743,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 6.493150533677547,
+        "type_suggestion": "Broad Gauge Low Cap RR",
+        "broad_cnn_type": "Rail",
+        "broad_cnn_margin": 16.17503287526145
+      },
+      "counterpart_proposal": {
+        "side": 2,
+        "suggestion": "Crossing",
+        "vote_margin": 0.20794171036824743,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "Crossing",
+        "cnn_margin": 6.493150533677547,
+        "type_suggestion": "Broad Gauge Low Cap RR",
+        "broad_cnn_type": "Rail",
+        "broad_cnn_margin": 19.34698343074863
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        49,
+        4
+      ],
+      "side": 4,
+      "counterpart": [
+        [
+          "Map 9",
+          "FB-QF",
+          49,
+          3
+        ],
+        1
+      ],
+      "first": {
+        "side": 4,
+        "suggestion": "Deferred",
+        "vote_margin": 0.0657892242481593,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.544321818148547,
+        "review_reason": "Possible crossing with a bend"
+      },
+      "counterpart_proposal": {
+        "side": 1,
+        "suggestion": "Deferred",
+        "vote_margin": 0.0657892242481593,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.544321818148547,
+        "review_reason": "Possible crossing with a bend"
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        49,
+        11
+      ],
+      "side": 3,
+      "counterpart": [
+        [
+          "Map 9",
+          "FB-QF",
+          50,
+          11
+        ],
+        0
+      ],
+      "first": {
+        "side": 3,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 1.0549825704717883
+      },
+      "counterpart_proposal": {
+        "side": 0,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 1.0549825704717883
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        44,
+        70
+      ],
+      "side": 2,
+      "counterpart": [
+        [
+          "Map 9",
+          "FB-SF",
+          45,
+          70
+        ],
+        5
+      ],
+      "first": {
+        "side": 2,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 3.216787793868327
+      },
+      "counterpart_proposal": {
+        "side": 5,
+        "suggestion": "No crossing",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 3.216787793868327
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        59,
+        24
+      ],
+      "side": 1,
+      "counterpart": [
+        [
+          "Map 3",
+          "FB-RH",
+          59,
+          25
+        ],
+        4
+      ],
+      "first": {
+        "side": 1,
+        "suggestion": "Deferred",
+        "vote_margin": 0.02194489372184838,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 3.2097176960214657,
+        "review_reason": "Possible ferry"
+      },
+      "counterpart_proposal": {
+        "side": 4,
+        "suggestion": "Deferred",
+        "vote_margin": 0.02194489372184838,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 3.2097176960214657,
+        "review_reason": "Possible ferry"
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-QH",
+        56,
+        7
+      ],
+      "side": 3,
+      "counterpart": [
+        [
+          "Map 3",
+          "FB-QH",
+          57,
+          6
+        ],
+        0
+      ],
+      "first": {
+        "side": 3,
+        "suggestion": "Deferred",
+        "vote_margin": 1.0,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 1.4885472898513574,
+        "review_reason": "Possible ferry"
+      },
+      "counterpart_proposal": {
+        "side": 0,
+        "suggestion": "Deferred",
+        "vote_margin": 1.0,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 1.4885472898513574,
+        "review_reason": "Possible ferry"
+      }
+    },
+    {
+      "key": [
+        "Map 5",
+        "BK-TH",
+        63,
+        16
+      ],
+      "side": 5,
+      "counterpart": [
+        [
+          "Map 5",
+          "BK-TH",
+          62,
+          16
+        ],
+        2
+      ],
+      "first": {
+        "side": 5,
+        "suggestion": "Deferred",
+        "vote_margin": 0.6281721927902391,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.232716970051438,
+        "review_reason": "Possible ferry"
+      },
+      "counterpart_proposal": {
+        "side": 2,
+        "suggestion": "Deferred",
+        "vote_margin": 0.6281721927902391,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.232716970051438,
+        "review_reason": "Possible ferry"
+      }
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-OG",
+        61,
+        38
+      ],
+      "side": 1,
+      "counterpart": [
+        [
+          "Map 5",
+          "FB-OG",
+          61,
+          39
+        ],
+        4
+      ],
+      "first": {
+        "side": 1,
+        "suggestion": "Deferred",
+        "vote_margin": 1.0,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.3294126789648875,
+        "review_reason": "Possible ferry"
+      },
+      "counterpart_proposal": {
+        "side": 4,
+        "suggestion": "Deferred",
+        "vote_margin": 1.0,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.3294126789648875,
+        "review_reason": "Possible ferry"
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        47,
+        77
+      ],
+      "side": 1,
+      "counterpart": [
+        [
+          "Map 8",
+          "FB-PF",
+          47,
+          78
+        ],
+        4
+      ],
+      "first": {
+        "side": 1,
+        "suggestion": "Deferred",
+        "vote_margin": 0.5265861527661293,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 4.990909790468968,
+        "review_reason": "Possible ferry"
+      },
+      "counterpart_proposal": {
+        "side": 4,
+        "suggestion": "Deferred",
+        "vote_margin": 0.5265861527661293,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 4.990909790468968,
+        "review_reason": "Possible ferry"
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RE",
+        53,
+        36
+      ],
+      "side": 5,
+      "counterpart": [
+        [
+          "Map 9",
+          "FB-RE",
+          52,
+          36
+        ],
+        2
+      ],
+      "first": {
+        "side": 5,
+        "suggestion": "Deferred",
+        "vote_margin": 1.0,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 1.5817152586162346,
+        "review_reason": "Possible ferry"
+      },
+      "counterpart_proposal": {
+        "side": 2,
+        "suggestion": "Deferred",
+        "vote_margin": 1.0,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 1.5817152586162346,
+        "review_reason": "Possible ferry"
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PD",
+        47,
+        54
+      ],
+      "side": 0,
+      "counterpart": [
+        [
+          "Map 11",
+          "MN-PD",
+          46,
+          55
+        ],
+        3
+      ],
+      "first": {
+        "side": 0,
+        "suggestion": "Deferred",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.718137805449425,
+        "review_reason": "Possible ferry"
+      },
+      "counterpart_proposal": {
+        "side": 3,
+        "suggestion": "Deferred",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.718137805449425,
+        "review_reason": "Possible ferry"
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        2,
+        68
+      ],
+      "side": 0,
+      "counterpart": [
+        [
+          "Map 11",
+          "FB-PE",
+          1,
+          68
+        ],
+        3
+      ],
+      "first": {
+        "side": 0,
+        "suggestion": "Deferred",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 8.635072693478886,
+        "review_reason": "Possible ferry"
+      },
+      "counterpart_proposal": {
+        "side": 3,
+        "suggestion": "Deferred",
+        "vote_margin": 1.0,
+        "baseline_crossing": "No crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 8.635072693478886,
+        "review_reason": "Possible ferry"
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        6,
+        40
+      ],
+      "side": 2,
+      "counterpart": [
+        [
+          "Map 12",
+          "FB-RE",
+          7,
+          40
+        ],
+        5
+      ],
+      "first": {
+        "side": 2,
+        "suggestion": "Deferred",
+        "vote_margin": 1.0,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.9096079508364534,
+        "review_reason": "Possible ferry"
+      },
+      "counterpart_proposal": {
+        "side": 5,
+        "suggestion": "Deferred",
+        "vote_margin": 1.0,
+        "baseline_crossing": "Crossing",
+        "cnn_crossing": "No crossing",
+        "cnn_margin": 2.9096079508364534,
+        "review_reason": "Possible ferry"
+      }
+    }
+  ],
+  "join_approaches": [
+    [
+      [
+        "Map 11",
+        "FB-QE",
+        10,
+        99
+      ],
+      1,
+      [
+        "Map 12",
+        "FB-QE",
+        10,
+        1
+      ],
+      4,
+      0.97
+    ],
+    [
+      [
+        "Map 5",
+        "FB-QH",
+        9,
+        99
+      ],
+      1,
+      [
+        "Map 6",
+        "FB-QH",
+        10,
+        1
+      ],
+      4,
+      1.01
+    ],
+    [
+      [
+        "Map 2",
+        "FB-QH",
+        61,
+        99
+      ],
+      1,
+      [
+        "Map 3",
+        "FB-QH",
+        61,
+        0
+      ],
+      4,
+      2.08
+    ],
+    [
+      [
+        "Map 8",
+        "FB-QF",
+        19,
+        99
+      ],
+      1,
+      [
+        "Map 9",
+        "FB-QF",
+        19,
+        1
+      ],
+      4,
+      0.97
+    ]
+  ],
+  "terrain_summary": [
+    {
+      "terrain": "Steppe",
+      "metric": "exact",
+      "count": 12
+    },
+    {
+      "terrain": "Steppe",
+      "metric": "required_components",
+      "count": 12
+    },
+    {
+      "terrain": "Steppe",
+      "metric": "samples",
+      "count": 15
+    },
+    {
+      "terrain": "Swamp",
+      "metric": "exact",
+      "count": 2
+    },
+    {
+      "terrain": "Swamp",
+      "metric": "required_components",
+      "count": 2
+    },
+    {
+      "terrain": "Swamp",
+      "metric": "samples",
+      "count": 2
+    },
+    {
+      "terrain": "Woods",
+      "metric": "exact",
+      "count": 8
+    },
+    {
+      "terrain": "Woods",
+      "metric": "required_components",
+      "count": 11
+    },
+    {
+      "terrain": "Woods",
+      "metric": "samples",
+      "count": 11
+    },
+    {
+      "terrain": "Woods+Lakes",
+      "metric": "exact",
+      "count": 8
+    },
+    {
+      "terrain": "Woods+Lakes",
+      "metric": "required_components",
+      "count": 11
+    },
+    {
+      "terrain": "Woods+Lakes",
+      "metric": "samples",
+      "count": 12
+    }
+  ],
+  "terrain_samples": [
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        11,
+        47
+      ],
+      "sheet": "steppe",
+      "index": 3,
+      "visual_terrain": [
+        "Steppe"
+      ],
+      "model_terrain": []
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        30,
+        75
+      ],
+      "sheet": "steppe",
+      "index": 1,
+      "visual_terrain": [
+        "Steppe"
+      ],
+      "model_terrain": [
+        "Steppe"
+      ]
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        34,
+        75
+      ],
+      "sheet": "steppe",
+      "index": 2,
+      "visual_terrain": [
+        "Steppe"
+      ],
+      "model_terrain": [
+        "Steppe"
+      ]
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        5,
+        21
+      ],
+      "sheet": "steppe",
+      "index": 4,
+      "visual_terrain": [
+        "Steppe"
+      ],
+      "model_terrain": [
+        "Steppe"
+      ]
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        20,
+        38
+      ],
+      "sheet": "steppe",
+      "index": 5,
+      "visual_terrain": [
+        "Steppe"
+      ],
+      "model_terrain": [
+        "Steppe"
+      ]
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-SD",
+        47,
+        49
+      ],
+      "sheet": "steppe",
+      "index": 6,
+      "visual_terrain": [
+        "Steppe"
+      ],
+      "model_terrain": [
+        "Steppe"
+      ]
+    },
+    {
+      "key": [
+        "Map 2",
+        "FB-PH",
+        72,
+        67
+      ],
+      "sheet": "steppe",
+      "index": 8,
+      "visual_terrain": [
+        "Swamp"
+      ],
+      "model_terrain": [
+        "Swamp"
+      ]
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        73,
+        31
+      ],
+      "sheet": "woodland-lake-extra",
+      "index": 1,
+      "visual_terrain": [
+        "Woods",
+        "Lakes"
+      ],
+      "model_terrain": [
+        "Woods",
+        "Lakes"
+      ]
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        55,
+        70
+      ],
+      "sheet": "steppe",
+      "index": 11,
+      "visual_terrain": [
+        "Steppe"
+      ],
+      "model_terrain": [
+        "Steppe"
+      ]
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        67,
+        45
+      ],
+      "sheet": "steppe",
+      "index": 12,
+      "visual_terrain": [
+        "Swamp"
+      ],
+      "model_terrain": [
+        "Swamp"
+      ]
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        72,
+        66
+      ],
+      "sheet": "steppe",
+      "index": 10,
+      "visual_terrain": [
+        "Woods"
+      ],
+      "model_terrain": [
+        "Woods"
+      ]
+    },
+    {
+      "key": [
+        "Map 5",
+        "BK-TI",
+        43,
+        15
+      ],
+      "sheet": "steppe",
+      "index": 15,
+      "visual_terrain": [
+        "Steppe"
+      ],
+      "model_terrain": []
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-OG",
+        30,
+        39
+      ],
+      "sheet": "woodland-lake-extra",
+      "index": 3,
+      "visual_terrain": [
+        "Woods",
+        "Lakes"
+      ],
+      "model_terrain": [
+        "Woods",
+        "Lakes"
+      ]
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-OG",
+        43,
+        45
+      ],
+      "sheet": "steppe",
+      "index": 14,
+      "visual_terrain": [
+        "Woods"
+      ],
+      "model_terrain": [
+        "Woods",
+        "Swamp"
+      ]
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-PG",
+        59,
+        79
+      ],
+      "sheet": "steppe",
+      "index": 13,
+      "visual_terrain": [
+        "Woods",
+        "Lakes"
+      ],
+      "model_terrain": [
+        "Woods"
+      ]
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-PH",
+        4,
+        74
+      ],
+      "sheet": "woods-lakes",
+      "index": 1,
+      "visual_terrain": [
+        "Woods",
+        "Lakes"
+      ],
+      "model_terrain": [
+        "Hills",
+        "Woods",
+        "Lakes"
+      ]
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-PH",
+        5,
+        51
+      ],
+      "sheet": "woods-lakes",
+      "index": 2,
+      "visual_terrain": [
+        "Woods",
+        "Lakes"
+      ],
+      "model_terrain": [
+        "Hills",
+        "Woods",
+        "Lakes"
+      ]
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-PH",
+        6,
+        78
+      ],
+      "sheet": "woods",
+      "index": 7,
+      "visual_terrain": [
+        "Woods"
+      ],
+      "model_terrain": [
+        "Woods"
+      ]
+    },
+    {
+      "key": [
+        "Map 5",
+        "HP-A",
+        7,
+        49
+      ],
+      "sheet": "woods-lakes",
+      "index": 3,
+      "visual_terrain": [
+        "Woods",
+        "Lakes"
+      ],
+      "model_terrain": [
+        "Hills",
+        "Woods",
+        "Lakes"
+      ]
+    },
+    {
+      "key": [
+        "Map 5",
+        "HP-B",
+        17,
+        46
+      ],
+      "sheet": "woods",
+      "index": 6,
+      "visual_terrain": [
+        "Woods"
+      ],
+      "model_terrain": [
+        "Woods"
+      ]
+    },
+    {
+      "key": [
+        "Map 5",
+        "HP-B",
+        20,
+        47
+      ],
+      "sheet": "woodland-lake-extra",
+      "index": 4,
+      "visual_terrain": [
+        "Woods",
+        "Lakes"
+      ],
+      "model_terrain": [
+        "Woods",
+        "Lakes"
+      ]
+    },
+    {
+      "key": [
+        "Map 5",
+        "HP-C",
+        58,
+        35
+      ],
+      "sheet": "woodland-lake-extra",
+      "index": 2,
+      "visual_terrain": [
+        "Woods",
+        "Lakes"
+      ],
+      "model_terrain": [
+        "Woods",
+        "Lakes"
+      ]
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-QG",
+        35,
+        9
+      ],
+      "sheet": "steppe",
+      "index": 16,
+      "visual_terrain": [
+        "Steppe"
+      ],
+      "model_terrain": [
+        "Steppe"
+      ]
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-QG",
+        56,
+        4
+      ],
+      "sheet": "steppe",
+      "index": 18,
+      "visual_terrain": [
+        "Steppe"
+      ],
+      "model_terrain": [
+        "Steppe"
+      ]
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        22,
+        53
+      ],
+      "sheet": "woodland-lake-extra",
+      "index": 5,
+      "visual_terrain": [
+        "Woods",
+        "Lakes"
+      ],
+      "model_terrain": [
+        "Woods",
+        "Lakes"
+      ]
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        25,
+        45
+      ],
+      "sheet": "steppe",
+      "index": 17,
+      "visual_terrain": [
+        "Woods"
+      ],
+      "model_terrain": [
+        "Woods"
+      ]
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        32,
+        54
+      ],
+      "sheet": "woodland-lake-extra",
+      "index": 7,
+      "visual_terrain": [
+        "Woods",
+        "Lakes"
+      ],
+      "model_terrain": [
+        "Woods",
+        "Lakes"
+      ]
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SH",
+        10,
+        63
+      ],
+      "sheet": "woodland-lake-extra",
+      "index": 6,
+      "visual_terrain": [
+        "Woods",
+        "Lakes"
+      ],
+      "model_terrain": [
+        "Woods",
+        "Lakes"
+      ]
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        7,
+        49
+      ],
+      "sheet": "woodland-lake-extra",
+      "index": 8,
+      "visual_terrain": [
+        "Woods",
+        "Lakes"
+      ],
+      "model_terrain": [
+        "Woods",
+        "Lakes"
+      ]
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        6,
+        79
+      ],
+      "sheet": "woods",
+      "index": 12,
+      "visual_terrain": [
+        "Woods"
+      ],
+      "model_terrain": [
+        "Woods"
+      ]
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        9,
+        51
+      ],
+      "sheet": "steppe",
+      "index": 19,
+      "visual_terrain": [
+        "Woods"
+      ],
+      "model_terrain": [
+        "Woods",
+        "Swamp"
+      ]
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        13,
+        72
+      ],
+      "sheet": "steppe",
+      "index": 24,
+      "visual_terrain": [
+        "Steppe"
+      ],
+      "model_terrain": [
+        "Steppe"
+      ]
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        33,
+        57
+      ],
+      "sheet": "woodland-lake-extra",
+      "index": 9,
+      "visual_terrain": [
+        "Woods"
+      ],
+      "model_terrain": [
+        "Woods",
+        "Lakes"
+      ]
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        49,
+        63
+      ],
+      "sheet": "steppe",
+      "index": 23,
+      "visual_terrain": [
+        "Steppe"
+      ],
+      "model_terrain": [
+        "Steppe"
+      ]
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        6,
+        96
+      ],
+      "sheet": "steppe",
+      "index": 26,
+      "visual_terrain": [
+        "Steppe"
+      ],
+      "model_terrain": []
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        7,
+        86
+      ],
+      "sheet": "steppe",
+      "index": 28,
+      "visual_terrain": [
+        "Woods"
+      ],
+      "model_terrain": [
+        "Woods"
+      ]
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        17,
+        89
+      ],
+      "sheet": "steppe",
+      "index": 25,
+      "visual_terrain": [
+        "Steppe"
+      ],
+      "model_terrain": [
+        "Steppe"
+      ]
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        33,
+        88
+      ],
+      "sheet": "steppe",
+      "index": 30,
+      "visual_terrain": [
+        "Woods"
+      ],
+      "model_terrain": [
+        "Woods"
+      ]
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        47,
+        84
+      ],
+      "sheet": "steppe",
+      "index": 21,
+      "visual_terrain": [
+        "Steppe"
+      ],
+      "model_terrain": [
+        "Steppe"
+      ]
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        10,
+        39
+      ],
+      "sheet": "woods",
+      "index": 13,
+      "visual_terrain": [
+        "Woods"
+      ],
+      "model_terrain": [
+        "Woods"
+      ]
+    }
+  ],
+  "pilot_plan": {
+    "terrain_sha256": "4d06057e2862d8855095745a7552cf1e6c806488313e01252128ece39e8d8ad9",
+    "transport_sha256": "616f52fff1ece5733137b392ae49630be611544f85e51ae8a48fcb1598be3672",
+    "board": "Map 8",
+    "terrain_verified": 12,
+    "transport_verified": 6,
+    "changes": [
+      {
+        "key": [
+          "Map 8",
+          "FB-OF",
+          7,
+          49
+        ],
+        "updates": {
+          "surface": "Land",
+          "terrain": [
+            "Woods",
+            "Lakes"
+          ],
+          "terrain_review_status": "Verified",
+          "terrain_component_verification_source": "map8_visual_component_pilot_v1"
+        }
+      },
+      {
+        "key": [
+          "Map 8",
+          "FB-PF",
+          6,
+          79
+        ],
+        "updates": {
+          "surface": "Land",
+          "terrain": [
+            "Woods"
+          ],
+          "terrain_review_status": "Verified",
+          "terrain_component_verification_source": "map8_visual_component_pilot_v1"
+        }
+      },
+      {
+        "key": [
+          "Map 8",
+          "FB-PF",
+          13,
+          77
+        ],
+        "updates": {
+          "surface": "Land",
+          "terrain": [
+            "Steppe"
+          ],
+          "terrain_review_status": "Verified",
+          "terrain_component_verification_source": "map8_visual_component_pilot_v1"
+        }
+      },
+      {
+        "key": [
+          "Map 8",
+          "FB-PF",
+          17,
+          73
+        ],
+        "updates": {
+          "surface": "Land",
+          "terrain": [
+            "Steppe"
+          ],
+          "terrain_review_status": "Verified",
+          "terrain_component_verification_source": "map8_visual_component_pilot_v1",
+          "transport_review_status": "Verified",
+          "transport_verification_source": "map8_visual_component_pilot_v1"
+        }
+      },
+      {
+        "key": [
+          "Map 8",
+          "FB-PF",
+          25,
+          63
+        ],
+        "updates": {
+          "surface": "Land",
+          "terrain": [
+            "Steppe"
+          ],
+          "terrain_review_status": "Verified",
+          "terrain_component_verification_source": "map8_visual_component_pilot_v1"
+        }
+      },
+      {
+        "key": [
+          "Map 8",
+          "FB-PF",
+          31,
+          61
+        ],
+        "updates": {
+          "surface": "Land",
+          "terrain": [
+            "Steppe"
+          ],
+          "terrain_review_status": "Verified",
+          "terrain_component_verification_source": "map8_visual_component_pilot_v1",
+          "transport_review_status": "Verified",
+          "transport_verification_source": "map8_visual_component_pilot_v1"
+        }
+      },
+      {
+        "key": [
+          "Map 8",
+          "FB-QF",
+          13,
+          89
+        ],
+        "updates": {
+          "surface": "Land",
+          "terrain": [
+            "Steppe"
+          ],
+          "terrain_review_status": "Verified",
+          "terrain_component_verification_source": "map8_visual_component_pilot_v1",
+          "transport_review_status": "Verified",
+          "transport_verification_source": "map8_visual_component_pilot_v1"
+        }
+      },
+      {
+        "key": [
+          "Map 8",
+          "FB-QF",
+          18,
+          93
+        ],
+        "updates": {
+          "surface": "Land",
+          "terrain": [
+            "Steppe"
+          ],
+          "terrain_review_status": "Verified",
+          "terrain_component_verification_source": "map8_visual_component_pilot_v1"
+        }
+      },
+      {
+        "key": [
+          "Map 8",
+          "FB-QF",
+          19,
+          96
+        ],
+        "updates": {
+          "surface": "Land",
+          "terrain": [
+            "Steppe"
+          ],
+          "terrain_review_status": "Verified",
+          "terrain_component_verification_source": "map8_visual_component_pilot_v1",
+          "transport_review_status": "Verified",
+          "transport_verification_source": "map8_visual_component_pilot_v1"
+        }
+      },
+      {
+        "key": [
+          "Map 8",
+          "FB-QF",
+          21,
+          90
+        ],
+        "updates": {
+          "surface": "Land",
+          "terrain": [
+            "Steppe"
+          ],
+          "terrain_review_status": "Verified",
+          "terrain_component_verification_source": "map8_visual_component_pilot_v1",
+          "transport_review_status": "Verified",
+          "transport_verification_source": "map8_visual_component_pilot_v1"
+        }
+      },
+      {
+        "key": [
+          "Map 8",
+          "FB-QF",
+          28,
+          90
+        ],
+        "updates": {
+          "surface": "Land",
+          "terrain": [
+            "Steppe"
+          ],
+          "terrain_review_status": "Verified",
+          "terrain_component_verification_source": "map8_visual_component_pilot_v1"
+        }
+      },
+      {
+        "key": [
+          "Map 8",
+          "FB-QF",
+          30,
+          97
+        ],
+        "updates": {
+          "surface": "Land",
+          "terrain": [
+            "Steppe"
+          ],
+          "terrain_review_status": "Verified",
+          "terrain_component_verification_source": "map8_visual_component_pilot_v1",
+          "transport_review_status": "Verified",
+          "transport_verification_source": "map8_visual_component_pilot_v1"
+        }
+      }
+    ],
+    "transport_evidence": [
+      {
+        "key": [
+          "Map 8",
+          "FB-PF",
+          17,
+          73
+        ],
+        "hexsides": [
+          {
+            "side": 0,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-PF",
+                16,
+                74
+              ],
+              3
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          },
+          {
+            "side": 1,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-PF",
+                17,
+                74
+              ],
+              4
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          },
+          {
+            "side": 2,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-PF",
+                18,
+                74
+              ],
+              5
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          },
+          {
+            "side": 3,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-PF",
+                18,
+                73
+              ],
+              0
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          },
+          {
+            "side": 4,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-PF",
+                17,
+                72
+              ],
+              1
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          },
+          {
+            "side": 5,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-PF",
+                16,
+                73
+              ],
+              2
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          }
+        ]
+      },
+      {
+        "key": [
+          "Map 8",
+          "FB-PF",
+          31,
+          61
+        ],
+        "hexsides": [
+          {
+            "side": 0,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-PF",
+                30,
+                62
+              ],
+              3
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          },
+          {
+            "side": 1,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-PF",
+                31,
+                62
+              ],
+              4
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          },
+          {
+            "side": 2,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-PF",
+                32,
+                62
+              ],
+              5
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          },
+          {
+            "side": 3,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-PF",
+                32,
+                61
+              ],
+              0
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          },
+          {
+            "side": 4,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-PF",
+                31,
+                60
+              ],
+              1
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          },
+          {
+            "side": 5,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-PF",
+                30,
+                61
+              ],
+              2
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          }
+        ]
+      },
+      {
+        "key": [
+          "Map 8",
+          "FB-QF",
+          13,
+          89
+        ],
+        "hexsides": [
+          {
+            "side": 0,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-QF",
+                12,
+                90
+              ],
+              3
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          },
+          {
+            "side": 1,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-QF",
+                13,
+                90
+              ],
+              4
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          },
+          {
+            "side": 2,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-QF",
+                14,
+                90
+              ],
+              5
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          },
+          {
+            "side": 3,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-QF",
+                14,
+                89
+              ],
+              0
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          },
+          {
+            "side": 4,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-QF",
+                13,
+                88
+              ],
+              1
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          },
+          {
+            "side": 5,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-QF",
+                12,
+                89
+              ],
+              2
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          }
+        ]
+      },
+      {
+        "key": [
+          "Map 8",
+          "FB-QF",
+          19,
+          96
+        ],
+        "hexsides": [
+          {
+            "side": 0,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-QF",
+                18,
+                97
+              ],
+              3
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          },
+          {
+            "side": 1,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-QF",
+                19,
+                97
+              ],
+              4
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          },
+          {
+            "side": 2,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-QF",
+                20,
+                97
+              ],
+              5
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          },
+          {
+            "side": 3,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-QF",
+                20,
+                96
+              ],
+              0
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          },
+          {
+            "side": 4,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-QF",
+                19,
+                95
+              ],
+              1
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          },
+          {
+            "side": 5,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-QF",
+                18,
+                96
+              ],
+              2
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          }
+        ]
+      },
+      {
+        "key": [
+          "Map 8",
+          "FB-QF",
+          21,
+          90
+        ],
+        "hexsides": [
+          {
+            "side": 0,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-QF",
+                20,
+                91
+              ],
+              3
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          },
+          {
+            "side": 1,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-QF",
+                21,
+                91
+              ],
+              4
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          },
+          {
+            "side": 2,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-QF",
+                22,
+                91
+              ],
+              5
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          },
+          {
+            "side": 3,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-QF",
+                22,
+                90
+              ],
+              0
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          },
+          {
+            "side": 4,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-QF",
+                21,
+                89
+              ],
+              1
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          },
+          {
+            "side": 5,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-QF",
+                20,
+                90
+              ],
+              2
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          }
+        ]
+      },
+      {
+        "key": [
+          "Map 8",
+          "FB-QF",
+          30,
+          97
+        ],
+        "hexsides": [
+          {
+            "side": 0,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-QF",
+                29,
+                97
+              ],
+              3
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          },
+          {
+            "side": 1,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-QF",
+                30,
+                98
+              ],
+              4
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          },
+          {
+            "side": 2,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-QF",
+                31,
+                97
+              ],
+              5
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          },
+          {
+            "side": 3,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-QF",
+                31,
+                96
+              ],
+              0
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          },
+          {
+            "side": 4,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-QF",
+                30,
+                96
+              ],
+              1
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          },
+          {
+            "side": 5,
+            "counterpart": [
+              [
+                "Map 8",
+                "FB-QF",
+                29,
+                96
+              ],
+              2
+            ],
+            "reading": "No crossing",
+            "reciprocal_pixel_match": 1.0
+          }
+        ]
+      }
+    ]
+  },
+  "pilot_result": {
+    "terrain_verified": 12,
+    "transport_verified": 6,
+    "fully_reviewed": 0,
+    "map8_before": {
+      "terrain_remaining": 3688,
+      "any_review_remaining": 3706,
+      "transport_remaining": 3706,
+      "fully_reviewed": 9
+    },
+    "map8_after": {
+      "terrain_remaining": 3676,
+      "any_review_remaining": 3706,
+      "transport_remaining": 3700,
+      "fully_reviewed": 9
+    },
+    "campaign_after": {
+      "terrain_remaining": 24869,
+      "any_review_remaining": 29448,
+      "transport_remaining": 23356,
+      "fully_reviewed": 4854
+    }
+  }
+}

@@ -1,0 +1,580 @@
+{
+  "scenario_title": "The Crimean Campaign - Radensk supply example",
+  "scenario_source": "Barbarossa At Starts v1.12, printed p28 / PDF p29. Opening-position excerpt, September II 1941. Axis source QF:0004 and 190th Assault Gun Battalion use the published setup. Weather is a sample valid roll for the walkthrough.",
+  "format": "tsww-barbarossa-campaign",
+  "version": 1,
+  "units": [
+    {
+      "unit_id": "crimea-assault-gun-190",
+      "type_id": "vassal:133:236163",
+      "name": "190th Assault Gun Battalion",
+      "image_path": "assets/counters/images/0674d7675bbc214e156c.png",
+      "hex_key": [
+        "Map 8",
+        "FB-QF",
+        47,
+        81
+      ],
+      "active_face": "front",
+      "stack_order": 0
+    }
+  ],
+  "action_history": {
+    "version": 1,
+    "entries": [],
+    "cursor": 0
+  },
+  "player_setup": {
+    "version": 1,
+    "mode": "two_player",
+    "ai_side": "allied",
+    "nations": [
+      {
+        "nation_id": "germany",
+        "name": "Germany",
+        "allegiance": "axis",
+        "aliases": [
+          "German"
+        ],
+        "kind": "nation",
+        "source": {
+          "document": "UICFB.pdf",
+          "pdf_page": 3
+        }
+      },
+      {
+        "nation_id": "italy",
+        "name": "Italy",
+        "allegiance": "axis",
+        "aliases": [
+          "Italian"
+        ],
+        "kind": "nation",
+        "source": {
+          "document": "UICFB.pdf",
+          "pdf_page": 3
+        }
+      },
+      {
+        "nation_id": "slovakia",
+        "name": "Slovakia",
+        "allegiance": "axis",
+        "aliases": [
+          "Slovak",
+          "Slovakian"
+        ],
+        "kind": "nation",
+        "source": {
+          "document": "UICFB.pdf",
+          "pdf_page": 3
+        }
+      },
+      {
+        "nation_id": "hungary",
+        "name": "Hungary",
+        "allegiance": "axis",
+        "aliases": [
+          "Hungarian"
+        ],
+        "kind": "nation",
+        "source": {
+          "document": "UICFB.pdf",
+          "pdf_page": 3
+        }
+      },
+      {
+        "nation_id": "bulgaria",
+        "name": "Bulgaria",
+        "allegiance": "axis",
+        "aliases": [
+          "Bulgarian"
+        ],
+        "kind": "nation",
+        "source": {
+          "document": "UICFB.pdf",
+          "pdf_page": 3
+        }
+      },
+      {
+        "nation_id": "romania",
+        "name": "Romania",
+        "allegiance": "axis",
+        "aliases": [
+          "Romanian",
+          "Rumania",
+          "Rumanian"
+        ],
+        "kind": "nation",
+        "source": {
+          "document": "UICFB.pdf",
+          "pdf_page": 3
+        }
+      },
+      {
+        "nation_id": "spain",
+        "name": "Spain (chart forces)",
+        "allegiance": "axis",
+        "aliases": [
+          "Spain",
+          "Spanish"
+        ],
+        "kind": "nation",
+        "source": {
+          "document": "UICFB.pdf",
+          "pdf_page": 3
+        }
+      },
+      {
+        "nation_id": "finland",
+        "name": "Finland",
+        "allegiance": "axis",
+        "aliases": [
+          "Finnish"
+        ],
+        "kind": "nation",
+        "source": {
+          "document": "UICFB.pdf",
+          "pdf_page": 3
+        }
+      },
+      {
+        "nation_id": "uk",
+        "name": "United Kingdom",
+        "allegiance": "allied",
+        "aliases": [
+          "British",
+          "Britain",
+          "UK"
+        ],
+        "kind": "nation",
+        "source": {
+          "document": "UICFB.pdf",
+          "pdf_page": 3
+        }
+      },
+      {
+        "nation_id": "canada",
+        "name": "Canada",
+        "allegiance": "allied",
+        "aliases": [
+          "Canadian"
+        ],
+        "kind": "nation",
+        "source": {
+          "document": "UICFB.pdf",
+          "pdf_page": 3
+        }
+      },
+      {
+        "nation_id": "australia",
+        "name": "Australia",
+        "allegiance": "allied",
+        "aliases": [
+          "Australian"
+        ],
+        "kind": "nation",
+        "source": {
+          "document": "UICFB.pdf",
+          "pdf_page": 3
+        }
+      },
+      {
+        "nation_id": "new_zealand",
+        "name": "New Zealand",
+        "allegiance": "allied",
+        "aliases": [
+          "New Zealander"
+        ],
+        "kind": "nation",
+        "source": {
+          "document": "UICFB.pdf",
+          "pdf_page": 3
+        }
+      },
+      {
+        "nation_id": "poland",
+        "name": "Poland",
+        "allegiance": "allied",
+        "aliases": [
+          "Polish",
+          "Free Polish"
+        ],
+        "kind": "nation",
+        "source": {
+          "document": "UICFB.pdf",
+          "pdf_page": 3
+        }
+      },
+      {
+        "nation_id": "usa",
+        "name": "United States",
+        "allegiance": "allied",
+        "aliases": [
+          "American",
+          "United States of America",
+          "USA",
+          "US"
+        ],
+        "kind": "nation",
+        "source": {
+          "document": "UICFB.pdf",
+          "pdf_page": 3
+        }
+      },
+      {
+        "nation_id": "norway",
+        "name": "Norway",
+        "allegiance": "allied",
+        "aliases": [
+          "Norwegian",
+          "Free Norwegian"
+        ],
+        "kind": "nation",
+        "source": {
+          "document": "UICFB.pdf",
+          "pdf_page": 3
+        }
+      },
+      {
+        "nation_id": "france",
+        "name": "France (Free French)",
+        "allegiance": "allied",
+        "aliases": [
+          "France",
+          "French",
+          "Free French"
+        ],
+        "kind": "nation",
+        "source": {
+          "document": "UICFB.pdf",
+          "pdf_page": 3
+        }
+      },
+      {
+        "nation_id": "greece",
+        "name": "Greece",
+        "allegiance": "allied",
+        "aliases": [
+          "Greek",
+          "Free Greek"
+        ],
+        "kind": "nation",
+        "source": {
+          "document": "UICFB.pdf",
+          "pdf_page": 3
+        }
+      },
+      {
+        "nation_id": "ussr",
+        "name": "Soviet Union",
+        "allegiance": "allied",
+        "aliases": [
+          "Soviet",
+          "USSR",
+          "The Soviet Union"
+        ],
+        "kind": "nation",
+        "source": {
+          "document": "UICFB.pdf",
+          "pdf_page": 3
+        }
+      },
+      {
+        "nation_id": "inter_allied",
+        "name": "Inter Allied (control group)",
+        "allegiance": "allied",
+        "aliases": [
+          "Inter Allied",
+          "Inter-Allied"
+        ],
+        "kind": "control_group",
+        "source": {
+          "document": "UICFB.pdf",
+          "pdf_page": 3
+        }
+      }
+    ],
+    "players": {
+      "axis": [
+        {
+          "player_id": "axis-1",
+          "name": "Axis player 1",
+          "controller": "human"
+        }
+      ],
+      "allied": [
+        {
+          "player_id": "allied-1",
+          "name": "Allied player 1",
+          "controller": "human"
+        }
+      ]
+    },
+    "assignments": {
+      "germany": "axis-1",
+      "italy": "axis-1",
+      "slovakia": "axis-1",
+      "hungary": "axis-1",
+      "bulgaria": "axis-1",
+      "romania": "axis-1",
+      "spain": "axis-1",
+      "finland": "axis-1",
+      "uk": "allied-1",
+      "canada": "allied-1",
+      "australia": "allied-1",
+      "new_zealand": "allied-1",
+      "poland": "allied-1",
+      "usa": "allied-1",
+      "norway": "allied-1",
+      "france": "allied-1",
+      "greece": "allied-1",
+      "ussr": "allied-1",
+      "inter_allied": "allied-1"
+    }
+  },
+  "selected_unit_id": "crimea-assault-gun-190",
+  "boards": [
+    "Map 2",
+    "Map 3",
+    "Map 5",
+    "Map 6",
+    "Map 8",
+    "Map 9",
+    "Map 11",
+    "Map 12"
+  ],
+  "hexes": [
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        47,
+        81
+      ],
+      "properties": {
+        "board_id": "Map 8",
+        "region": "FB-QF",
+        "column": 47,
+        "row": 81,
+        "printed_number": "0004",
+        "game_reference": "FB-QF:0004",
+        "center": [
+          23397.22322965,
+          21641.982275718838
+        ],
+        "terrain": null,
+        "units": [],
+        "owner_side": "axis"
+      }
+    }
+  ],
+  "selected_hex_key": [
+    "Map 8",
+    "FB-QF",
+    47,
+    81
+  ],
+  "turn_state": {
+    "version": 1,
+    "game_turn": 1,
+    "year": 1941,
+    "month": 9,
+    "half": "II",
+    "side_order": [
+      "axis",
+      "allied"
+    ],
+    "player_turn_index": 0,
+    "at_game_turn_start": false,
+    "weather_determined": true,
+    "substep_index": 0,
+    "declared_attacks": [],
+    "resolved_attack_ids": [],
+    "rules_profile": {
+      "version": 1,
+      "governing_edition": "1.6a",
+      "charts_edition": "1.6",
+      "source_overrides": {
+        "combat_declaration": "declare_all_before_resolution",
+        "fraction_retention": "retain_unless_mechanic_specifies",
+        "pre_movement_air_timing": "airbase_attacks_and_spotting_before_other_movement"
+      },
+      "options": {
+        "fog_of_war": "off",
+        "fog_of_war_combat_withholding": false,
+        "five_day_variant": false,
+        "air_order_randomisation": false,
+        "tactical_rebasing": false,
+        "mid_course_interception": false,
+        "mid_course_aa": false,
+        "going": false,
+        "naval_interception": false,
+        "mines": false,
+        "fast_attack_squadrons": false,
+        "wmd": false,
+        "no_qm_overseas_supply": false
+      }
+    },
+    "weather_state": {
+      "version": 1,
+      "last_roll": {
+        "roll_id": null,
+        "month": 9,
+        "temperature_die": 5,
+        "weather_die": 1,
+        "faces": [
+          5,
+          1
+        ],
+        "subzones": {}
+      },
+      "zones": {
+        "A": {
+          "weather": "G",
+          "temperature": "F",
+          "sea_condition": "Rough",
+          "snow": false,
+          "mud": false,
+          "flooding": false,
+          "flood_turns_remaining": 0,
+          "frozen_tier": 0,
+          "consecutive_freezing": 1,
+          "consecutive_non_freezing": 0,
+          "consecutive_severe_unfrozen": 0,
+          "consecutive_wet_after_good": 0,
+          "prev_weather": null,
+          "prev_had_snow": false
+        },
+        "SA": {
+          "weather": "G",
+          "temperature": "C",
+          "sea_condition": "Calm",
+          "snow": false,
+          "mud": false,
+          "flooding": false,
+          "flood_turns_remaining": 0,
+          "frozen_tier": 0,
+          "consecutive_freezing": 0,
+          "consecutive_non_freezing": 1,
+          "consecutive_severe_unfrozen": 0,
+          "consecutive_wet_after_good": 0,
+          "prev_weather": null,
+          "prev_had_snow": false
+        },
+        "CC": {
+          "weather": "G",
+          "temperature": "C",
+          "sea_condition": "Calm",
+          "snow": false,
+          "mud": false,
+          "flooding": false,
+          "flood_turns_remaining": 0,
+          "frozen_tier": 0,
+          "consecutive_freezing": 0,
+          "consecutive_non_freezing": 1,
+          "consecutive_severe_unfrozen": 0,
+          "consecutive_wet_after_good": 0,
+          "prev_weather": null,
+          "prev_had_snow": false
+        },
+        "GP": {
+          "weather": "G",
+          "temperature": "H",
+          "sea_condition": "Calm",
+          "snow": false,
+          "mud": false,
+          "flooding": false,
+          "flood_turns_remaining": 0,
+          "frozen_tier": 0,
+          "consecutive_freezing": 0,
+          "consecutive_non_freezing": 1,
+          "consecutive_severe_unfrozen": 0,
+          "consecutive_wet_after_good": 0,
+          "prev_weather": null,
+          "prev_had_snow": false
+        },
+        "ST": {
+          "weather": "G",
+          "temperature": "C",
+          "sea_condition": "Calm",
+          "snow": false,
+          "mud": false,
+          "flooding": false,
+          "flood_turns_remaining": 0,
+          "frozen_tier": 0,
+          "consecutive_freezing": 0,
+          "consecutive_non_freezing": 1,
+          "consecutive_severe_unfrozen": 0,
+          "consecutive_wet_after_good": 0,
+          "prev_weather": null,
+          "prev_had_snow": false
+        },
+        "HC": {
+          "weather": "G",
+          "temperature": "H",
+          "sea_condition": "Calm",
+          "snow": false,
+          "mud": false,
+          "flooding": false,
+          "flood_turns_remaining": 0,
+          "frozen_tier": 0,
+          "consecutive_freezing": 0,
+          "consecutive_non_freezing": 1,
+          "consecutive_severe_unfrozen": 0,
+          "consecutive_wet_after_good": 0,
+          "prev_weather": null,
+          "prev_had_snow": false
+        },
+        "CD": {
+          "weather": "G",
+          "temperature": "C",
+          "sea_condition": "Calm",
+          "snow": false,
+          "mud": false,
+          "flooding": false,
+          "flood_turns_remaining": 0,
+          "frozen_tier": 0,
+          "consecutive_freezing": 0,
+          "consecutive_non_freezing": 1,
+          "consecutive_severe_unfrozen": 0,
+          "consecutive_wet_after_good": 0,
+          "prev_weather": null,
+          "prev_had_snow": false
+        },
+        "MW": {
+          "weather": "G",
+          "temperature": "H",
+          "sea_condition": "Calm",
+          "snow": false,
+          "mud": false,
+          "flooding": false,
+          "flood_turns_remaining": 0,
+          "frozen_tier": 0,
+          "consecutive_freezing": 0,
+          "consecutive_non_freezing": 1,
+          "consecutive_severe_unfrozen": 0,
+          "consecutive_wet_after_good": 0,
+          "prev_weather": null,
+          "prev_had_snow": false
+        },
+        "NW": {
+          "weather": "G",
+          "temperature": "H",
+          "sea_condition": "Calm",
+          "snow": false,
+          "mud": false,
+          "flooding": false,
+          "flood_turns_remaining": 0,
+          "frozen_tier": 0,
+          "consecutive_freezing": 0,
+          "consecutive_non_freezing": 1,
+          "consecutive_severe_unfrozen": 0,
+          "consecutive_wet_after_good": 0,
+          "prev_weather": null,
+          "prev_had_snow": false
+        }
+      },
+      "subzones": {}
+    }
+  }
+}

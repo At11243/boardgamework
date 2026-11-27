@@ -1,0 +1,511 @@
+{
+  "answers": 36,
+  "new_labels": {
+    "Steppe": 26,
+    "Clear": 1,
+    "Swamp": 8,
+    "Unsure": 1
+  },
+  "background_answers": {
+    "Desert": 11,
+    "Unknown": 25
+  },
+  "training_total": 48,
+  "evaluation_total": 24,
+  "correct_before": 14,
+  "correct_after": 14,
+  "accepted_suggestions": 24,
+  "per_class": {
+    "Clear": {
+      "training": 7,
+      "evaluation": 1,
+      "correct": 0,
+      "recall": 0.0,
+      "precision": null
+    },
+    "Steppe": {
+      "training": 27,
+      "evaluation": 21,
+      "correct": 12,
+      "recall": 0.5714285714285714,
+      "precision": 0.9230769230769231
+    },
+    "Swamp": {
+      "training": 14,
+      "evaluation": 2,
+      "correct": 2,
+      "recall": 1.0,
+      "precision": 0.18181818181818182
+    }
+  },
+  "targeted_per_class": {
+    "Clear": {
+      "training": 7,
+      "evaluation": 0,
+      "correct": 0,
+      "recall": null,
+      "precision": null
+    },
+    "Steppe": {
+      "training": 27,
+      "evaluation": 15,
+      "correct": 11,
+      "recall": 0.7333333333333333,
+      "precision": 1.0
+    },
+    "Swamp": {
+      "training": 14,
+      "evaluation": 2,
+      "correct": 2,
+      "recall": 1.0,
+      "precision": 0.3333333333333333
+    }
+  },
+  "confusion": {
+    "Clear": {
+      "Steppe": 1
+    },
+    "Steppe": {
+      "Steppe": 12,
+      "Swamp": 9
+    },
+    "Swamp": {
+      "Swamp": 2
+    }
+  },
+  "records": [
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        49,
+        69
+      ],
+      "actual": "Steppe",
+      "before": "Steppe",
+      "after": "Steppe",
+      "correct": true,
+      "background": "Unknown",
+      "suggestion": "Steppe",
+      "score": 0.489837549704548,
+      "crop": "audits\\20261109\\terrain\\crops\\Map_9--FB-SF--49--69.png",
+      "context": null,
+      "batch": "original"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        25,
+        49
+      ],
+      "actual": "Steppe",
+      "before": "Swamp",
+      "after": "Swamp",
+      "correct": false,
+      "background": "Unknown",
+      "suggestion": "Swamp",
+      "score": 0.41296166076872565,
+      "crop": "audits\\20261109\\terrain\\crops\\Map_9--FB-SF--25--49.png",
+      "context": null,
+      "batch": "original"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        29,
+        41
+      ],
+      "actual": "Clear",
+      "before": "Steppe",
+      "after": "Steppe",
+      "correct": false,
+      "background": "Unknown",
+      "suggestion": "Steppe",
+      "score": 0.6891338386087431,
+      "crop": "audits\\20261109\\terrain\\crops\\Map_9--FB-RF--29--41.png",
+      "context": null,
+      "batch": "original"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        17,
+        21
+      ],
+      "actual": "Steppe",
+      "before": "Swamp",
+      "after": "Swamp",
+      "correct": false,
+      "background": "Unknown",
+      "suggestion": "Swamp",
+      "score": 0.7088745530768575,
+      "crop": "audits\\20261109\\terrain\\crops\\Map_9--FB-RF--17--21.png",
+      "context": null,
+      "batch": "original"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        13,
+        41
+      ],
+      "actual": "Steppe",
+      "before": "Swamp",
+      "after": "Swamp",
+      "correct": false,
+      "background": "Unknown",
+      "suggestion": "Swamp",
+      "score": 0.3580411704818347,
+      "crop": "audits\\20261109\\terrain\\crops\\Map_9--FB-RF--13--41.png",
+      "context": null,
+      "batch": "original"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        33,
+        5
+      ],
+      "actual": "Steppe",
+      "before": "Swamp",
+      "after": "Swamp",
+      "correct": false,
+      "background": "Unknown",
+      "suggestion": "Swamp",
+      "score": 0.8664779775234632,
+      "crop": "audits\\20261109\\terrain\\crops\\Map_9--FB-QF--33--5.png",
+      "context": null,
+      "batch": "original"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        13,
+        57
+      ],
+      "actual": "Steppe",
+      "before": "Swamp",
+      "after": "Swamp",
+      "correct": false,
+      "background": "Unknown",
+      "suggestion": "Swamp",
+      "score": 0.399826755734299,
+      "crop": "audits\\20261109\\terrain\\crops\\Map_9--FB-SF--13--57.png",
+      "context": null,
+      "batch": "original"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        29,
+        53
+      ],
+      "actual": "Steppe",
+      "before": "Steppe",
+      "after": "Steppe",
+      "correct": true,
+      "background": "Unknown",
+      "suggestion": "Steppe",
+      "score": 0.6756069774400485,
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-SF--29--53.png",
+      "context": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-SF--29--53-context.png",
+      "batch": "targeted"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        25,
+        37
+      ],
+      "actual": "Steppe",
+      "before": "Steppe",
+      "after": "Steppe",
+      "correct": true,
+      "background": "Unknown",
+      "suggestion": "Steppe",
+      "score": 0.6741465201245931,
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-RF--25--37.png",
+      "context": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-RF--25--37-context.png",
+      "batch": "targeted"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        45,
+        25
+      ],
+      "actual": "Steppe",
+      "before": "Steppe",
+      "after": "Steppe",
+      "correct": true,
+      "background": "Unknown",
+      "suggestion": "Steppe",
+      "score": 0.6669912940003376,
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-RF--45--25.png",
+      "context": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-RF--45--25-context.png",
+      "batch": "targeted"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        15,
+        57
+      ],
+      "actual": "Steppe",
+      "before": "Steppe",
+      "after": "Steppe",
+      "correct": true,
+      "background": "Unknown",
+      "suggestion": "Steppe",
+      "score": 0.6730394540336245,
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-SF--15--57.png",
+      "context": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-SF--15--57-context.png",
+      "batch": "targeted"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        31,
+        47
+      ],
+      "actual": "Steppe",
+      "before": "Steppe",
+      "after": "Steppe",
+      "correct": true,
+      "background": "Unknown",
+      "suggestion": "Steppe",
+      "score": 0.6646879235565785,
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-SF--31--47.png",
+      "context": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-SF--31--47-context.png",
+      "batch": "targeted"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        27,
+        51
+      ],
+      "actual": "Steppe",
+      "before": "Steppe",
+      "after": "Steppe",
+      "correct": true,
+      "background": "Unknown",
+      "suggestion": "Steppe",
+      "score": 0.6582286577276008,
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-SF--27--51.png",
+      "context": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-SF--27--51-context.png",
+      "batch": "targeted"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        21,
+        47
+      ],
+      "actual": "Steppe",
+      "before": "Steppe",
+      "after": "Steppe",
+      "correct": true,
+      "background": "Unknown",
+      "suggestion": "Steppe",
+      "score": 0.6682424816261782,
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-SF--21--47.png",
+      "context": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-SF--21--47-context.png",
+      "batch": "targeted"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        27,
+        47
+      ],
+      "actual": "Steppe",
+      "before": "Steppe",
+      "after": "Steppe",
+      "correct": true,
+      "background": "Unknown",
+      "suggestion": "Steppe",
+      "score": 0.668504591076227,
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-SF--27--47.png",
+      "context": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-SF--27--47-context.png",
+      "batch": "targeted"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        29,
+        49
+      ],
+      "actual": "Steppe",
+      "before": "Steppe",
+      "after": "Steppe",
+      "correct": true,
+      "background": "Unknown",
+      "suggestion": "Steppe",
+      "score": 0.6681924222165072,
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-SF--29--49.png",
+      "context": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-SF--29--49-context.png",
+      "batch": "targeted"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        15,
+        59
+      ],
+      "actual": "Steppe",
+      "before": "Steppe",
+      "after": "Steppe",
+      "correct": true,
+      "background": "Unknown",
+      "suggestion": "Steppe",
+      "score": 0.6725929583581512,
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-SF--15--59.png",
+      "context": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-SF--15--59-context.png",
+      "batch": "targeted"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        45,
+        13
+      ],
+      "actual": "Steppe",
+      "before": "Steppe",
+      "after": "Steppe",
+      "correct": true,
+      "background": "Unknown",
+      "suggestion": "Steppe",
+      "score": 0.6647963567468316,
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-RF--45--13.png",
+      "context": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-RF--45--13-context.png",
+      "batch": "targeted"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        43,
+        31
+      ],
+      "actual": "Swamp",
+      "before": "Swamp",
+      "after": "Swamp",
+      "correct": true,
+      "background": "Unknown",
+      "suggestion": "Swamp",
+      "score": 0.6720291908833284,
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-RF--43--31.png",
+      "context": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-RF--43--31-context.png",
+      "batch": "targeted"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        43,
+        67
+      ],
+      "actual": "Swamp",
+      "before": "Swamp",
+      "after": "Swamp",
+      "correct": true,
+      "background": "Unknown",
+      "suggestion": "Swamp",
+      "score": 0.46142455009228217,
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-SF--43--67.png",
+      "context": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-SF--43--67-context.png",
+      "batch": "targeted"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        7,
+        41
+      ],
+      "actual": "Steppe",
+      "before": "Swamp",
+      "after": "Swamp",
+      "correct": false,
+      "background": "Unknown",
+      "suggestion": "Swamp",
+      "score": 0.6118350168057514,
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-RF--7--41.png",
+      "context": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-RF--7--41-context.png",
+      "batch": "targeted"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        13,
+        17
+      ],
+      "actual": "Steppe",
+      "before": "Swamp",
+      "after": "Swamp",
+      "correct": false,
+      "background": "Unknown",
+      "suggestion": "Swamp",
+      "score": 0.4926251111273484,
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-RF--13--17.png",
+      "context": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-RF--13--17-context.png",
+      "batch": "targeted"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        13,
+        21
+      ],
+      "actual": "Steppe",
+      "before": "Swamp",
+      "after": "Swamp",
+      "correct": false,
+      "background": "Desert",
+      "suggestion": "Swamp",
+      "score": 0.4935553835287222,
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-RF--13--21.png",
+      "context": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-RF--13--21-context.png",
+      "batch": "targeted"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        29,
+        15
+      ],
+      "actual": "Steppe",
+      "before": "Swamp",
+      "after": "Swamp",
+      "correct": false,
+      "background": "Unknown",
+      "suggestion": "Swamp",
+      "score": 0.6748384935787435,
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-RF--29--15.png",
+      "context": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-RF--29--15-context.png",
+      "batch": "targeted"
+    }
+  ],
+  "limits": "Fixed feature/centroid method; Map 9 excluded from fitting. Targeted, small, non-random evaluation. Other/Mixed/Unsure excluded from closed-set metrics; no deployment accuracy claim. Background is recorded separately, not a texture feature label."
+}

@@ -1,16 +1,19 @@
 import json 
 from copy import deepcopy
 from collections import deque
+from dataclasses import dataclass
 from fractions import Fraction
+from math import ceil, floor
 from pathlib import Path
 from uuid import uuid4
 
 from rules.movement_range import reachable_routes
-from rules.movement import evaluate_unit_climate_entry
+from rules.movement import evaluate_unit_climate_entry, resolve_terrain_tec_key
 
-from PySide6.QtCore import Qt, QRectF, QPointF, Signal
+from PySide6.QtCore import Qt, QRectF, QPoint, QPointF, Signal
 from PySide6.QtGui import (
     QImageReader, 
+    QImage,
     QPainter, 
     QPixmap, 
     QTransform, 
@@ -24,8 +27,12 @@ from PySide6.QtGui import (
 )
 from PySide6.QtWidgets import (
     QGraphicsScene, 
+    QGraphicsPixmapItem,
+    QStyleOptionGraphicsItem,
     QGraphicsView, 
     QApplication,
+    QInputDialog,
+    QLabel,
     QMessageBox,
 )
 from maps.campaign_layout import barbarossa_boards
@@ -43,11 +50,40 @@ from maps.mapping_support import (
     normalize_campaign,
     synchronize_sides,
     audit_sides,
+    neighbor_side,
 )
-from maps.mapping_fields import validate_extra_fields
+from maps.mapping_fields import invalidate_terrain_component, terrain_component_verified, validate_extra_fields
+from maps.map_layers import (
+    BORDER_COLOR, OWNERSHIP_COLORS, TERRAIN_COLORS, TERRAIN_UNREVIEWED, TRANSPORT_COLORS,
+    TRANSPORT_UNREVIEWED, WEATHER_COLORS, WEATHER_UNMAPPED, MapLegend, TransportStroke,
+    transport_pen,
+)
 from counters.counter_state import restore_units, stack_ids
-from counters.counter_faces import face_pixmap, flipped_instance
-from game.action_history import empty_history, append_action, append_event, restore_history, EVENT_ACTIONS
+from counters.counter_faces import face_pixmap, flipped_instance, identified_face
+from game.action_history import (
+    COMBAT_TURN_ACTIONS, EVENT_ACTIONS, append_action, append_event, counter_changes, empty_history,
+    ownership_changes, restore_history,
+)
+from game.combat_retreat import CombatRetreatPlan
+from rules.combat_odds import (
+    ground_combat_losses, printed_ground_strength, supply_adjusted_ground_strength, validate_combat_loss_selection,
+)
+from rules.combat_modifiers import (
+    GroundCombatFactors, CITY_ATTACK_FACTORS, TERRAIN_DRMS, hexside_combat_factors, terrain_combat_factor,
+)
+from rules.turn_sequence import (
+    GROUND_SUPPLY_STATES, apply_initiative_check, declare_ground_attack, initiative_rule,
+    pending_ground_attacks, record_ground_combat_complete,
+)
+from rules.hex_control import REGULAR_COMBAT_TYPES, SIDES, occupation_status
+from rules.supply import (
+    LOC_LINK_STAGE, SUPPLY_FINDINGS, ContinentalSupplyTrace, assess_supply_marker, collapse_modifiers,
+    continental_hq_limit, continental_loc, ground_supply_effects, loc_path, msr_step_cost, pending_collapse, supply_marker_status,
+    trace_direct_msr, trace_overland_los,
+)
+from rules.logistics import logistics_delta, supply_balances
+from rules.terminal_supply import RAIL_CAPACITY, RMY_CITIES, TerminalVerification, rmy_exit_count, terminal_rail_path
+from rules.scenario_setup import preview_national_region
 
 from rules import (
     DiceService,
@@ -77,9 +113,44 @@ from rules import (
     modify_zoi_across_hexside,
     evaluate_zoi_movement_cost,
 )
-from rules.sides import default_setup, validate_setup
+from rules.sides import default_setup, nationality_key, validate_setup
 from game.nation_roster import initial_roster
 from collections import deque
+
+
+@dataclass(frozen=True)
+class CombatCasualty:
+    unit_id: str
+    name: str
+    full_loss: Fraction
+    reduction_loss: Fraction | None
+
+    @property
+    def possible_losses(self):
+        return (self.full_loss,) if self.reduction_loss is None else (self.full_loss, self.reduction_loss)
+
+
+class CampaignArtwork(QGraphicsPixmapItem):
+    """Reuse smaller board pixmaps for campaign overview rendering."""
+
+    def __init__(self, pixmap):
+        super().__init__(pixmap)
+        self.setShapeMode(self.ShapeMode.BoundingRectShape)
+        self.previews = {}
+
+    def paint(self, painter, option, widget=None):
+        scale = QStyleOptionGraphicsItem.levelOfDetailFromTransform(painter.worldTransform())
+        divisor = 16 if scale < .10 else 4 if scale < .32 else 1
+        if divisor == 1:
+            super().paint(painter, option, widget)
+            return
+        if divisor not in self.previews:
+            pixmap = self.pixmap()
+            self.previews[divisor] = pixmap.scaledToWidth(
+                max(1, pixmap.width() // divisor), Qt.TransformationMode.SmoothTransformation)
+        preview = self.previews[divisor]
+        painter.drawPixmap(self.boundingRect(), preview, QRectF(preview.rect()))
+
 
 class MapView(QGraphicsView):
     hex_selected = Signal(str, dict)
@@ -106,25 +177,48 @@ class MapView(QGraphicsView):
         self.units = {} #Store unit information
         self.unit_items = {} #Store graphic objects separately from units
         self.selected_unit_id = None
+        self.msr_origin = None
+        self.national_supply_origin = None
         self.moving_unit_id = None
         self.move_feedback = ""
+        self.move_feedback_rejected = False
         self.movement_mode = "Tactical"
         self.move_origin_hex = None
         self.move_path = []
         self.move_total_mps = Fraction(0)
         self.move_spent_mps = Fraction(0)
         self.move_path_items = []
+        self.move_preview_item = None
+        self.move_preview_hex = None
+        self.move_hint = QLabel(self)
+        self.move_hint.setObjectName("map-move-hint")
+        self.move_hint.setTextFormat(Qt.TextFormat.PlainText)
+        self.move_hint.setWordWrap(True)
+        self.move_hint.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+        self.move_hint.setStyleSheet(
+            "background: #222a32; color: #f1ece3; border: 1px solid #7393a4; border-radius: 4px; padding: 7px 10px;"
+        )
+        self.move_hint.hide()
         self.movement_range_items = []
         self.movement_range_signature = None
         self.movement_routes = {}
         self.movement_blocked_reasons = {}
         self.movement_unknown_reasons = {}
+        self.hex_highlight = None
+        self.highlighted_hex_key = None
+        self.attack_target_items = []
+        self.stack_changed.connect(self.refresh_hex_highlight)
         self.stack_changed.connect(self.refresh_movement_range)
+        self.stack_changed.connect(self.clear_blocked_attack_selection)
         self.turn_changed.connect(self.refresh_movement_range)
+        self.turn_changed.connect(self.cancel_ground_attack_selection)
 
         self.cancel_move_shortcut = QShortcut("Escape", self)
         self.cancel_move_shortcut.setEnabled(False)
         self.cancel_move_shortcut.activated.connect(self.cancel_counter_move)
+        self.stop_border_shortcut = QShortcut("Escape", self)
+        self.stop_border_shortcut.setEnabled(False)
+        self.stop_border_shortcut.activated.connect(self.stop_border_tool)
         self.unit_highlight = None
         self.campaign_metadata = {}
         self.action_history = empty_history()
@@ -143,6 +237,10 @@ class MapView(QGraphicsView):
         self.brush_undo = None 
         self.brush_undo_stack = []
         self.edge_pick_mode = False
+        self.border_tool = None
+        self.border_overlay_enabled = False
+        self.ownership_overlay_enabled = False
+        self.overlay_cache = {}
         self.edge_highlight = None
         self.review_overlay_enabled = False
         self.weather_brush_enabled = False
@@ -167,6 +265,7 @@ class MapView(QGraphicsView):
 
         #Drag the map by holding the left mouse button.
         self.setDragMode(QGraphicsView.DragMode.ScrollHandDrag)
+        self.viewport().setMouseTracking(True)
 
         #Keep the point under the cursor steady when zooming.
         self.setTransformationAnchor(
@@ -175,6 +274,7 @@ class MapView(QGraphicsView):
 
         self.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
         self.setBackgroundBrush(Qt.GlobalColor.darkGray)
+        self.map_legend = MapLegend(self)
 
     def load_map(self, path):
         path = Path(path)
@@ -252,15 +352,13 @@ class MapView(QGraphicsView):
             )
 
     def jump_to_counter(self):
-            marker = getattr(self, "debug_marker", None)
-    
-            if marker is None or marker.scene() is not self.map_scene:
-                self.window().statusBar().showMessage(
-                    "load the campaign to create the marker."
-                )
-                return 
-    
-            self.centerOn(marker)
+        if self.selected_hex_key is not None:
+            _, x, y = self.hex_key_geometry(self.selected_hex_key)
+            self.centerOn(x, y)
+        elif self.debug_marker is not None:
+            self.centerOn(self.debug_marker)
+        else:
+            self.window().statusBar().showMessage("Load the campaign to jump to a hex.")
 
     def wheelEvent(self, event):
         if self.map_item is None:
@@ -279,6 +377,8 @@ class MapView(QGraphicsView):
         #prevent zooming indefinitely in either direction.
         if 0.005 <= proposed_scale <= 8:
             self.scale(factor,factor)
+            if self.moving_unit_id is not None:
+                self.preview_move_at(self.mapToScene(event.position().toPoint()))
 
         event.accept()
 
@@ -347,7 +447,8 @@ class MapView(QGraphicsView):
                         f"Cannot create the display image for {filename}."
                     )
 
-                item = self.map_scene.addPixmap(pixmap)
+                item = CampaignArtwork(pixmap)
+                self.map_scene.addItem(item)
                 item.setPos(x,y)
                 print(f"Displayed {filename}", flush = True)
 
@@ -408,6 +509,7 @@ class MapView(QGraphicsView):
         )
         marker.setPos(campaign_x, campaign_y)
         marker.setZValue(100)
+        marker.hide()
         self.debug_marker = marker
 
         self.fit_map()
@@ -522,7 +624,14 @@ class MapView(QGraphicsView):
             self.unit_items[uid].setZValue(200 + index * 0.001)
 
     def reset_counter_selection(self):
+        self.cancel_ground_attack_selection()
+        self.stop_border_tool()
+        self.msr_origin = None
+        self.national_supply_origin = None
         self.clear_movement_range()
+        self.clear_move_path_graphics()
+        self.clear_hex_highlight()
+        self.selected_hex_key = None
         self.moving_unit_id = None
         self.cancel_move_shortcut.setEnabled(False)
         if self.unit_highlight is not None:
@@ -546,10 +655,40 @@ class MapView(QGraphicsView):
             self.select_unit(None)
         self.stack_changed.emit()
 
-    def select_unit(self, unit_id):
+    def clear_hex_highlight(self):
+        if self.hex_highlight is not None:
+            self.map_scene.removeItem(self.hex_highlight)
+        self.hex_highlight = None
+        self.highlighted_hex_key = None
+
+    def inset_hex_path(self, key, inset):
+        grid, x, y = self.hex_key_geometry(key)
+        path = QPainterPath()
+        path.addPolygon(QPolygonF([
+            QPointF(x + (px - x) * inset, y + (py - y) * inset)
+            for px, py in hex_vertices(grid, x, y)
+        ]))
+        path.closeSubpath()
+        return path
+
+    def refresh_hex_highlight(self, *_):
+        key = self.selected_hex_key
+        if key == self.highlighted_hex_key:
+            return
+        self.clear_hex_highlight()
+        if key is not None and key[0] in self.board_records:
+            pen = QPen(QColor("#b4dced"), 2)
+            pen.setCosmetic(True)
+            self.hex_highlight = TransportStroke(self.inset_hex_path(key, .96), pen)
+            self.hex_highlight.setZValue(99)
+            self.map_scene.addItem(self.hex_highlight)
+            self.highlighted_hex_key = key
+
+    def select_unit(self, unit_id, *, emit=True):
         if unit_id is not None and unit_id not in self.units:
             return
         if unit_id != self.selected_unit_id:
+            self.cancel_ground_attack_selection()
             self.move_feedback = ""
         if self.unit_highlight is not None:
             self.map_scene.removeItem(self.unit_highlight)
@@ -558,11 +697,17 @@ class MapView(QGraphicsView):
         if unit_id is not None:
             item = self.unit_items[unit_id]
             # Draw the outline above the stack without changing stack order.
-            rect = item.sceneBoundingRect()
-            self.unit_highlight = self.map_scene.addRect(rect, QPen(QColor("yellow"), 3))
+            rect = item.sceneBoundingRect().adjusted(-2, -2, 2, 2)
+            pen = QPen(QColor("#f0d39a"), 2)
+            pen.setCosmetic(True)
+            path = QPainterPath()
+            path.addRect(rect)
+            self.unit_highlight = TransportStroke(path, pen)
+            self.map_scene.addItem(self.unit_highlight)
             self.unit_highlight.setZValue(201)
             self.unit_highlight.setAcceptedMouseButtons(Qt.MouseButton.NoButton)
-        self.stack_changed.emit()
+        if emit:
+            self.stack_changed.emit()
 
     def flip_unavailable_reason(self):
         if self.moving_unit_id is not None:
@@ -614,6 +759,7 @@ class MapView(QGraphicsView):
             or self.weather_fill_enabled
             or self.transport_draw_mode
             or self.edge_pick_mode
+            or self.border_tool
         ):
             return "Turn off mapping tools before moving counters."
 
@@ -638,23 +784,263 @@ class MapView(QGraphicsView):
 
                 p_side = phasing_side(self.turn_state)
                 np_side = non_phasing_side(self.turn_state)
-                u_nat = udef.get("nationality", "")
-                nat_entry = next(
-                    (n for n in self.player_setup.get("nations", []) if u_nat in n.get("aliases", [n["name"]])),
-                    None,
-                )
-                u_side = nat_entry.get("allegiance") if nat_entry else "unknown"
+                u_side = self.campaign_unit_side(udef)
 
                 if sub_id in ("movement_ground_and_air", "pursuit_movement") and u_side != p_side and u_side in ("axis", "allied"):
                     return f"Only {p_side.title()} units may move during {sub['phase']} (R16a 6.3)."
                 if sub_id == "reaction_movement" and u_side != np_side and u_side in ("axis", "allied"):
                     return f"Only non-phasing ({np_side.title()}) units may move during Reaction Phase (R16a 6.3.d)."
+            if sub_id == "pursuit_movement":
+                if self.campaign_unit_side(udef) != phasing_side(self.turn_state):
+                    return "Pursuit requires a verified phasing ground counter (R16a 6.3.e)."
+                _, mode = self.counter_movement_allowance(unit)
+                pursuit = self.pursuit_allowance_for_unit(unit, udef, road_only=mode == "Road Pursuit")
+                if pursuit["status"] != "allowed":
+                    return pursuit["explanation"]
+            supply = self.ground_supply_status(unit)
+            if sub_id == "reaction_movement":
+                reacting_side = non_phasing_side(self.turn_state)
+                if (not udef or udef.get("review_status") != "Verified" or udef.get("counter_category") != "Ground unit"
+                        or self.campaign_unit_side(udef) != reacting_side):
+                    return "Reaction requires a verified non-phasing ground counter (R16a 6.3.d)."
+                if not self.committed_movement(unit) and self.reaction_starts_near_enemy(unit["hex_key"], reacting_side, defs):
+                    return "Reaction must start at least three hexes from enemy ground units (R16a 7.C.2.h.ii)."
+                if not self.reaction_distances(unit, defs):
+                    return "Reaction needs a resolved attack that cleared its defending hex, 3–7 hexes from the start (R16a 7.C.2.h.ii)."
+                if supply is None:
+                    return "Record the counter's supply before Reaction Movement (R16a 7.C.2.h)."
+                if supply not in ("General", "Offensive"):
+                    return f"Units at {supply} cannot use Reaction Movement (R16a 15.I.1)."
+                if self.counter_movement_allowance(unit)[0] == 0:
+                    return "This counter has no Reaction MPs after rounding down half its allowance (R16a 7.C.2.h)."
+            if sub_id == "movement_ground_and_air" and supply == "U3":
+                return "Units at U3 have no Ground Movement allowance (R16a 15.I.1.b.iii)."
+        if self.committed_movement(unit):
+            allowance, _ = self.counter_movement_allowance(unit)
+            if self.movement_points_spent(unit) >= allowance:
+                return "This counter has spent its movement allowance for this window."
         return ""
+
+    def movement_window(self):
+        state = self.turn_state
+        return [state["game_turn"], state["player_turn_index"], current_substep(state)["substep_id"]]
+
+    def committed_movement(self, unit):
+        movement = unit.get("ground_movement")
+        return movement if movement and movement["window"] == self.movement_window() else None
+
+    def movement_points_spent(self, unit):
+        movement = self.committed_movement(unit)
+        return Fraction(movement["spent"]) if movement else Fraction(0)
+
+    def allows_minimum_move(self, unit):
+        substep = current_substep(self.turn_state)["substep_id"]
+        return (
+            not self.committed_movement(unit)
+            and substep != "reaction_movement"
+            and self.ground_supply_status(unit) != "U3"
+            and (substep != "pursuit_movement" or self.pursuit_allowance_for_unit(unit)["status"] == "allowed")
+            and (self.moving_unit_id != unit["unit_id"] or len(self.move_path) == 1)
+        )
+
+    def ground_supply_status(self, unit):
+        record = unit.get("ground_supply", {})
+        if record.get("player_turn") == self.movement_window()[:2]:
+            return record["status"]
+        marker = unit.get("supply_marker")
+        return supply_marker_status(marker) if marker else None
+
+    def set_selected_ground_supply(self, status):
+        self.set_ground_supply(self.selected_unit_id, status)
+
+    def set_ground_supply(self, unit_id, status):
+        self._record_ground_supply(unit_id, status, initial_review=False)
+
+    def review_ground_supply(self, unit_id, finding):
+        self._record_ground_supply(unit_id, finding, initial_review=True)
+
+    def _ground_supply_assessment(self, unit, status):
+        updated = unit.copy()
+        updated["ground_supply"] = {**unit.get("ground_supply", {}),
+                                    "player_turn": self.movement_window()[:2], "status": status}
+        if status in ("General", "Offensive"):
+            updated.pop("supply_marker", None)
+        check = updated.get("collapse_check")
+        if status != "U3" and check and check["u3_rolls"]:
+            updated["collapse_check"] = {**check, "u3_rolls": 0}
+        return updated
+
+    def _record_ground_supply(self, unit_id, status, *, initial_review):
+        unit = self.units.get(unit_id)
+        valid = (None, "General", "Offensive", *SUPPLY_FINDINGS) if initial_review else (None, *GROUND_SUPPLY_STATES)
+        substep = current_substep(self.turn_state)["substep_id"]
+        if (unit is None or not self.board_records or self.history_blocked()
+                or self.turn_state["at_game_turn_start"] or status not in valid
+                or (initial_review and substep != "initial_supply_and_events")):
+            raise ValueError("Select a ground counter in a Player Turn before confirming supply.")
+        definition = self.load_unit_definitions_lookup().get(unit["type_id"], {})
+        if definition.get("counter_category") != "Ground unit" or definition.get("review_status") != "Verified":
+            raise ValueError("Select a verified ground counter.")
+        if substep == "pursuit_movement" and self.committed_movement(unit):
+            raise ValueError("Supply is locked after the counter moves in Pursuit.")
+        updated = unit.copy()
+        marker = unit.get("supply_marker")
+        if initial_review and status in SUPPLY_FINDINGS:
+            marker = assess_supply_marker(marker, status, self.turn_state,
+                                          legacy_status=unit.get("ground_supply", {}).get("status"))
+            updated["supply_marker"] = marker
+            status = supply_marker_status(marker)
+        elif status is not None and (marker is None or status != supply_marker_status(marker)):
+            updated.pop("supply_marker", None)
+        if status is None:
+            updated.pop("ground_supply", None)
+        else:
+            updated = self._ground_supply_assessment(updated, status)
+        if updated == unit:
+            return
+        self.units[unit["unit_id"]] = updated
+        effective = self.ground_supply_status(updated) or "Unknown"
+        self.record_counter_action("ground_supply", unit, updated,
+                                   f"Recorded supply for {unit['name']}: {effective}")
+        self.stack_changed.emit()
+
+    def ground_collapse_context(self, uid):
+        if (not self.board_records or self.history_blocked()
+                or current_substep(self.turn_state)["substep_id"] != "initial_supply_and_events"):
+            raise ValueError("Check ground collapse in the Initial Phase after supply review.")
+        unit = self.units.get(uid)
+        details = pending_collapse(unit, self.movement_window()[:2]) if unit else None
+        if details is None:
+            raise ValueError("Confirm a U2 or U3 assessment for this phase before rolling. Each counter rolls once.")
+        definition = self.load_unit_definitions_lookup().get(unit["type_id"], {})
+        if definition.get("counter_category") != "Ground unit" or definition.get("review_status") != "Verified":
+            raise ValueError("Collapse needs a verified ground counter.")
+        key = unit["hex_key"]
+        props = self.map_definitions.get(key, {})
+        settlement = (props.get("settlement") or {}).get("type")
+        city = ("none" if props.get("review_status") == "Verified"
+                and settlement in ("None", "Small City", "Large Town", "Town", "Point of Interest") else None)
+        weather = self.evaluate_hex_weather(key).get("value") or {}
+        temperature = weather.get("temperature")
+        freezing = temperature == "F" if temperature in ("F", "C", "W", "H") else None
+        return (*details, city, freezing)
+
+    def roll_ground_collapse(self, uid, *, city, freezing, manual_faces=None):
+        status, prior, _, _ = self.ground_collapse_context(uid)
+        threshold, modifiers = collapse_modifiers(status, prior, city, freezing)
+        before = self.units[uid]
+        definition = self.load_unit_definitions_lookup()[before["type_id"]]
+        assignment = before.get("face_assignment") or definition
+        face = identified_face(before, assignment, self.counter_project_dir)
+        other = "back" if face == "front" else "front"
+        faces = definition.get("faces", {})
+        other_reduced = faces.get(other, {}).get("status") == "Reduced"
+        if other_reduced and faces.get(face, {}).get("status") not in ("Full strength", "Reduced"):
+            raise ValueError("Verify the active face before applying collapse.")
+        can_reduce = other_reduced and faces.get(face, {}).get("status") == "Full strength"
+        # Both faces must render before rolling, so a bad assignment cannot hide a roll.
+        pixmap = face_pixmap(before, self.counter_project_dir)
+        if can_reduce:
+            if assignment.get("back_appearance") != "Printed image":
+                raise ValueError("Collapse reduction requires a reviewed printed reduced face.")
+            reduced, reduced_pixmap = flipped_instance(before, self.counter_project_dir)
+        roll = self.dice_service.roll("1D10", manual_faces=manual_faces, purpose=f"Ground collapse: {before['name']}")
+        adjusted = roll["value"] + sum(modifiers.values())
+        if adjusted < threshold:
+            after, outcome = before.copy(), "survived"
+        elif can_reduce:
+            after, outcome, pixmap = reduced, "reduced", reduced_pixmap
+        else:
+            after, outcome = None, "eliminated"
+        window = self.movement_window()[:2]
+        if after is not None:
+            after["collapse_check"] = {"player_turn": window, "u3_rolls": prior + 1 if status == "U3" else 0}
+        changes = [{"unit_id": uid, "before": before, "after": after}]
+        payload = {"player_turn": window, "roll": roll, "city": city, "freezing": freezing,
+                   "modifiers": modifiers, "adjusted": adjusted, "outcome": outcome, "counter_changes": changes}
+        note = f"{before['name']} {outcome} on {status} collapse ({roll['value']} adjusted to {adjusted}, threshold {threshold})"
+        append_event(self.action_history, "supply_collapse", payload, note)
+        self.apply_combat_counter_snapshots(changes, "after", {uid: pixmap})
+        self.history_changed.emit()
+        return note
+
+    def trace_ground_supply_side(self, side, source, *, national_source=False):
+        """Check each distinct ground-counter hex once for one confirmed origin."""
+        definitions = self.load_unit_definitions_lookup()
+        traces, by_hex = {}, {}
+        for uid, unit in self.units.items():
+            definition = definitions.get(unit["type_id"], {})
+            if (definition.get("counter_category") != "Ground unit" or definition.get("review_status") != "Verified"
+                    or self.campaign_unit_side(definition) != side):
+                continue
+            key = unit["hex_key"]
+            if key not in by_hex:
+                by_hex[key] = self.trace_counter_supply(uid, source, national_source=national_source)
+            traces[uid] = by_hex[key]
+        return traces
+
+    def confirm_traced_general_supply(self, traces):
+        if (not self.board_records or self.history_blocked()
+                or current_substep(self.turn_state)["substep_id"] != "initial_supply_and_events"):
+            raise ValueError("Confirm the supply traces in the Initial Phase.")
+        changes = []
+        for uid, trace in traces.items():
+            before = self.units.get(uid)
+            if before is None or not trace.found or self.ground_supply_status(before) == "Offensive":
+                continue
+            after = self._ground_supply_assessment(before, "General")
+            if before != after:
+                changes.append({"unit_id": uid, "before": before, "after": after})
+        if changes:
+            payload = {"player_turn": self.movement_window()[:2], "counter_changes": changes}
+            append_event(self.action_history, "supply_batch", payload, f"Confirmed General Supply for {len(changes)} ground counters")
+            self.units.update((change["unit_id"], change["after"]) for change in changes)
+            self.stack_changed.emit()
+            self.history_changed.emit()
+        return len(changes)
+
+    def pursuit_allowance_for_unit(self, unit, definition=None, *, road_only=False):
+        if definition is None:
+            definition = self.load_unit_definitions_lookup().get(unit["type_id"], {})
+        face = self.effective_unit_face(unit)
+        classification = classify_ground_unit_movement(definition, active_face=face)
+        if classification["status"] != "allowed" or classification["value"].get("is_rail_only"):
+            return pursuit_movement_allowance(None, self.ground_supply_status(unit))
+        info = classification["value"]
+        kind = classification["inputs"].get("unit_type")
+        nationality = nationality_key(definition.get("nationality") or "")
+        special_semi_mot = (info["is_semi_motorised"] and kind in ("Armour", "Light Armour", "Mechanised")
+                            and (self.campaign_unit_side(definition) == "axis"
+                                 or nationality in {"soviet union", "soviet", "ussr", "the soviet union"}))
+        return pursuit_movement_allowance(
+            info["printed_ma"], self.ground_supply_status(unit),
+            is_cavalry_or_motorised=(info["is_cavalry"] or info["is_motorised"]) and not info["is_semi_motorised"],
+            is_special_semi_mot_arm_mech=special_semi_mot,
+            along_road_or_track_for_semi_mot=road_only and info["is_semi_motorised"],
+            is_bicycle_on_road_in_good_weather=road_only and kind == "Bicycle Infantry",
+        )
+
+    def pursuit_road_option(self, unit):
+        definition = self.load_unit_definitions_lookup().get(unit["type_id"], {})
+        base = self.pursuit_allowance_for_unit(unit, definition)
+        road = self.pursuit_allowance_for_unit(unit, definition, road_only=True)
+        return (base["status"] == road["status"] == "allowed"
+                and road["value"]["movement_points"] > base["value"]["movement_points"])
 
     def counter_movement_allowance(self, unit):
         mode = self.movement_mode if self.movement_mode in ("Tactical", "Operational", "Administrative") else "Tactical"
+        committed = self.committed_movement(unit)
+        if committed:
+            mode = committed["mode"]
         defs = self.load_unit_definitions_lookup()
         udef = defs.get(unit["type_id"])
+        sub_id = current_substep(self.turn_state)["substep_id"]
+        if sub_id == "pursuit_movement":
+            wants_road = committed["mode"] == "Road Pursuit" if committed else self.movement_mode == "Road Pursuit"
+            road_only = wants_road and self.pursuit_road_option(unit)
+            pursuit = self.pursuit_allowance_for_unit(unit, udef or {}, road_only=road_only)
+            allowance = pursuit["value"]["movement_points"] if pursuit["status"] == "allowed" else 0
+            return Fraction(allowance), "Road Pursuit" if road_only else "Pursuit"
 
         u_info_dict = None
         if udef and udef.get("review_status") == "Verified":
@@ -663,16 +1049,7 @@ class MapView(QGraphicsView):
                 u_info_dict = u_res["value"]
 
         if u_info_dict:
-            sub_id = current_substep(self.turn_state)["substep_id"]
-            if sub_id == "pursuit_movement":
-                res = pursuit_movement_allowance(
-                    u_info_dict["printed_ma"],
-                    "General",
-                    is_cavalry_or_motorised=u_info_dict["is_cavalry"] or u_info_dict["is_motorised"],
-                )
-                allowance = Fraction(res["value"]["movement_points"])
-                mode = "Pursuit"
-            elif sub_id == "reaction_movement":
+            if sub_id == "reaction_movement":
                 allowance = Fraction(
                     floor_whole(to_fraction(u_info_dict["effective_base_ma"]) * Fraction(1, 2))
                 )
@@ -684,7 +1061,8 @@ class MapView(QGraphicsView):
             allowance = Fraction(10)
             mode = "Tactical"
 
-        return allowance, mode
+        supply_factor, _ = ground_supply_effects(self.ground_supply_status(unit))
+        return allowance * supply_factor, mode
 
     def begin_counter_move(self, *_):
         reason = self.move_unavailable_reason()
@@ -700,16 +1078,24 @@ class MapView(QGraphicsView):
         self.move_feedback = ""
         self.move_origin_hex = unit["hex_key"]
         self.move_path = [unit["hex_key"]]
-        self.move_spent_mps = Fraction(0)
+        self.move_spent_mps = self.movement_points_spent(unit)
         self.clear_move_path_graphics()
         self.cancel_move_shortcut.setEnabled(True)
         self.setFocus()
         self.stack_changed.emit()
         self.window().statusBar().showMessage(
             f"Moving {unit['name']} ({self.movement_mode} mode): "
-            f"{format_fraction(self.move_total_mps)} MP available. Click a highlighted destination to move."
+            f"{format_fraction(self.move_total_mps - self.move_spent_mps)} MP available. Click a highlighted destination to move."
         )
         return True
+
+    def reaction_origin(self, unit):
+        if movement := self.committed_movement(unit):
+            if "reaction_origin" in movement:
+                return tuple(movement["reaction_origin"])
+        if self.moving_unit_id == unit["unit_id"]:
+            return self.move_origin_hex
+        return unit["hex_key"]
 
     def cancel_counter_move(self, *_):
         if self.moving_unit_id is None:
@@ -753,16 +1139,29 @@ class MapView(QGraphicsView):
         else:
             dest = unit["hex_key"]
 
+        reaction_origin = self.reaction_origin(unit) if self.movement_mode == "Reaction" else None
         before = deepcopy(unit)
         before["hex_key"] = origin
+        prior_spent = self.movement_points_spent(unit)
+        if len(self.move_path) > 1:
+            # R16a 7.A, 7.C.2.a and 7.D.1.d, printed pp37–39 / PDF pp39–41.
+            unit["ground_movement"] = {
+                "window": self.movement_window(),
+                "mode": self.movement_mode,
+                "spent": str(self.move_spent_mps),
+            }
+            if reaction_origin is not None:
+                unit["ground_movement"]["reaction_origin"] = list(reaction_origin)
 
-        # Finishing in the starting hex must not reorder its stack or add history.
+        # A round trip keeps its original stack position even when it spent MPs.
         if dest != origin:
             unit["stack_order"] = max(
                 (u["stack_order"] for u in self.units.values() if u["hex_key"] == dest and u["unit_id"] != uid),
                 default=-1,
             ) + 1
 
+        changes = self.route_ownership_changes(unit) if destination is None else []
+        self.apply_hex_ownership(changes, "after")
         self.clear_move_path_graphics()
         self.moving_unit_id = None
         self.move_feedback = ""
@@ -773,9 +1172,11 @@ class MapView(QGraphicsView):
         desc = (
             f"Moved {unit['name']} ({self.movement_mode}): {len(self.move_path) - 1} hex(es) "
             f"from {self.hex_reference(origin)} to {self.hex_reference(dest)} "
-            f"({format_fraction(self.move_spent_mps)} MP spent)"
+            f"({format_fraction(self.move_spent_mps - prior_spent)} MP spent)"
         )
-        self.record_counter_action("move", before, unit, desc)
+        if changes:
+            desc += f". Gained ownership of {len(changes)} hex(es)"
+        self.record_counter_action("move", before, unit, desc, ownership=changes)
         self.move_origin_hex = None
         self.move_path = []
         self.stack_changed.emit()
@@ -785,9 +1186,125 @@ class MapView(QGraphicsView):
     def hex_reference(self, key):
         return self.hexes.get(key, {}).get("game_reference", str(key))
 
-    def record_counter_action(self, kind, before, after, description):
-        append_action(self.action_history, kind, before, after, description)
+    def record_counter_action(self, kind, before, after, description, *, ownership=None):
+        append_action(self.action_history, kind, before, after, description, ownership=ownership)
         self.history_changed.emit()
+
+    def campaign_unit_side(self, definition):
+        name = (definition or {}).get("nationality")
+        if not isinstance(name, str) or not name.strip():
+            return None
+        label = nationality_key(name)
+        return next((nation["allegiance"] for nation in self.player_setup["nations"]
+                     if any(label == nationality_key(alias)
+                            for alias in (nation["name"], *nation.get("aliases", ())))), None)
+
+    def regular_occupation_face(self, unit, definition):
+        face = self.effective_unit_face(unit)
+        face_data = (definition.get("ground") or {}).get(face) or {}
+        unit_type = face_data.get("unit_type_override") or definition.get("unit_type")
+        if (definition.get("review_status") == "Verified" and definition.get("counter_category") == "Ground unit"
+                and unit_type in REGULAR_COMBAT_TYPES):
+            return face
+        return None
+
+    def assess_hex_occupation(self, key, moving_unit=None, *, units_by_id=None):
+        """Evaluate only the verified occupation cases of R16a 7.H.2.a–b."""
+        owner = self.hexes.get(key, {}).get("owner_side")
+        terrain = self.map_definitions.get(key, {})
+        if (owner not in ("axis", "allied") or not terrain_component_verified(terrain)
+                or terrain.get("surface") not in ("Land", "Mixed land/water")):
+            return None, None
+
+        units_by_id = self.units if units_by_id is None else units_by_id
+        units = [unit for unit in units_by_id.values() if unit["hex_key"] == key
+                 and (moving_unit is None or unit["unit_id"] != moving_unit["unit_id"])]
+        if moving_unit is not None:
+            units.append(moving_unit)
+        definitions = self.load_unit_definitions_lookup()
+        points_by_side = {}
+        occupying_sides = set()
+        for unit in units:
+            definition = definitions.get(unit["type_id"], {})
+            if definition.get("review_status") != "Verified":
+                return None, None
+            if definition.get("counter_category") != "Ground unit":
+                continue
+            side = self.campaign_unit_side(definition)
+            if side not in ("axis", "allied"):
+                return None, None
+            occupying_sides.add(side)
+            face = self.regular_occupation_face(unit, definition)
+            if face is None:
+                continue
+            stacking = unit_stacking_points(definition, active_face=face)
+            if stacking["status"] != "allowed":
+                return None, None
+            points_by_side[side] = points_by_side.get(side, Fraction(0)) + to_fraction(stacking["value"]["sp"])
+        if len(occupying_sides) > 1:
+            return None, None
+        return occupation_status(owner, points_by_side)
+
+    def route_ownership_changes(self, unit):
+        definition = self.load_unit_definitions_lookup().get(unit["type_id"], {})
+        if self.regular_occupation_face(unit, definition) is None:
+            return []
+        changes = []
+        for key in dict.fromkeys(self.move_path[1:]):
+            _, claimant = self.assess_hex_occupation(key, moving_unit=unit)
+            if claimant:
+                changes.append({"key": list(key), "before": self.hexes[key]["owner_side"], "after": claimant})
+        return changes
+
+    def apply_hex_ownership(self, changes, field):
+        if changes:
+            self.movement_range_signature = None
+        for change in changes:
+            properties = self.hexes[tuple(change["key"])]
+            if change[field] is None:
+                properties.pop("owner_side", None)
+            else:
+                properties["owner_side"] = change[field]
+        if changes:
+            self.overlay_cache.pop("ownership", None)
+            if self.ownership_overlay_enabled:
+                self.viewport().update()
+
+    def set_selected_hex_owner(self, side):
+        key = self.selected_hex_key
+        if key not in self.hexes or self.history_blocked() or side not in (*SIDES, None):
+            return False
+        before = self.hexes[key].get("owner_side")
+        if before == side:
+            return False
+        changes = [{"key": list(key), "before": before, "after": side}]
+        append_event(self.action_history, "hex_ownership", changes,
+                     f"Set ownership at {self.hex_reference(key)} to {(side or 'unknown').title()}")
+        self.apply_hex_ownership(changes, "after")
+        self.history_changed.emit()
+        self.stack_changed.emit()
+        return True
+
+    def starting_region(self, start):
+        cache = {}
+
+        def neighbors(key):
+            _, cx, cy = self.hex_key_geometry(key)
+            for adjacent, side in self.movement_neighbors(key, cache):
+                grid, nx, ny = self.hex_key_geometry(adjacent)
+                reverse, _, _ = nearest_hexside(grid, nx, ny, cx, cy)
+                yield adjacent, side, reverse
+
+        return preview_national_region(start, self.map_definitions, neighbors, outlined=True)
+
+    def starting_region_report(self):
+        start = self.selected_hex_key
+        if start is None or not self.board_records:
+            return "Select a land hex inside a marked starting border."
+        region, reason = self.starting_region(start)
+        if reason:
+            return reason
+        return f"The enclosed region at {self.hex_reference(start)} contains {len(region):,} land hexes."
 
     def history_blocked(self):
         return bool(
@@ -797,7 +1314,114 @@ class MapView(QGraphicsView):
             or self.weather_fill_enabled
             or self.transport_draw_mode
             or self.edge_pick_mode
+            or self.border_tool
         )
+
+    def set_border_tool(self, tool):
+        if tool:
+            if (not self.board_records or self.terrain_brush_path is None
+                    or (self.history_blocked() and not self.border_tool)):
+                self.window().statusBar().showMessage("Load a campaign and finish the active edit or move first.")
+                return False
+        self.border_tool = tool
+        self.stop_border_shortcut.setEnabled(bool(tool))
+        instructions = {
+            "mark": "Click a hexside to mark an international border. Esc exits.",
+            "erase": "Click an international border to erase it. Esc exits.",
+            "fill": "Click verified land inside the marked border. Esc exits.",
+            None: "Border editing off.",
+        }
+        self.window().statusBar().showMessage(instructions[tool])
+        self.stack_changed.emit()
+        self.viewport().update()
+        return True
+
+    def stop_border_tool(self):
+        if self.border_tool:
+            self.set_border_tool(None)
+
+    def save_border_edit(self, definitions, description):
+        self.write_terrain_records(definitions)
+        self.brush_undo_stack.append(self.map_definitions)
+        del self.brush_undo_stack[:-20]
+        self.brush_undo = self.map_definitions
+        self.map_definitions = definitions
+        self.overlay_cache.clear()
+        self.refresh_selected_terrain()
+        self.stack_changed.emit()
+        self.viewport().update()
+        self.window().statusBar().showMessage(description)
+
+    def edit_international_border(self, key, side, erase=False):
+        opposite = neighbor_side(self, key, side)
+        if not opposite or opposite[0][0] not in self.board_records:
+            raise ValueError("This hexside has no mapped neighbor.")
+        definitions = self.map_definitions.copy()
+        changed = False
+        value = "None" if erase else "International Border"
+        for target, edge in ((key, side), opposite):
+            props = definitions.get(target, {})
+            sides = props.get("hexsides", {})
+            old_side = sides.get(str(edge), {})
+            old_value = old_side.get("border")
+            if old_value not in (None, "Unknown", "None", "International Border"):
+                raise ValueError("This edge has another printed border type. Edit it in the hex editor.")
+            if old_value != value:
+                changed = True
+                updated_side = {"waterway": "Unknown", "navigation": "Unknown", **old_side, "border": value}
+                definitions[target] = {**props, "hexsides": {**sides, str(edge): updated_side}}
+        if changed and (not erase or any(
+                self.map_definitions.get(target, {}).get("hexsides", {}).get(str(edge), {}).get("border") ==
+                "International Border" for target, edge in ((key, side), opposite))):
+            self.save_border_edit(definitions, "International border removed." if erase else "International border marked.")
+
+    def apply_starting_nation(self, region, nation):
+        if not region or (nation is not None and (not isinstance(nation, str) or not nation.strip())):
+            raise ValueError("Choose a nation and an enclosed region.")
+        definitions = self.map_definitions.copy()
+        for key in region:
+            props = definitions[key].copy()
+            if nation is None:
+                props.pop("starting_nation", None)
+            else:
+                if props.get("starting_nation") not in (None, "", nation):
+                    raise ValueError("Some hexes already have a different starting nationality. Clear that assignment first.")
+                props["starting_nation"] = nation
+            definitions[key] = props
+        if definitions != self.map_definitions:
+            message = f"Assigned {len(region):,} hexes to {nation}." if nation else "Starting nationality cleared."
+            self.save_border_edit(definitions, message)
+
+    def click_border_tool(self, point):
+        record = self.find_hex_at(point)
+        if record is None:
+            return
+        key = self.canonical_hex_key(record["key"])
+        try:
+            if self.border_tool == "fill":
+                region, reason = self.starting_region(key)
+                if reason:
+                    raise ValueError(reason)
+                nations = sorted(n["name"] for n in self.player_setup["nations"] if n.get("kind") != "control_group")
+                if not nations:
+                    raise ValueError("Add a nation in player setup first.")
+                clear = "— Clear starting nationality —"
+                nation, accepted = QInputDialog.getItem(
+                    self, "Starting Nationality", f"Assign nationality to {len(region):,} verified land hexes?",
+                    [*nations, clear], editable=False,
+                )
+                if accepted:
+                    self.apply_starting_nation(region, None if nation == clear else nation)
+            else:
+                grid, x, y = self.hex_key_geometry(key)
+                side, a, b = nearest_hexside(grid, x, y, point.x(), point.y())
+                dx, dy = b[0] - a[0], b[1] - a[1]
+                distance = abs(dx * (point.y() - a[1]) - dy * (point.x() - a[0])) / (dx*dx + dy*dy)**.5
+                if distance > min(grid["dx"], grid["dy"]) * .16:
+                    raise ValueError("Click closer to the printed hexside.")
+                self.edit_international_border(key, side, erase=self.border_tool == "erase")
+        except (OSError, ValueError, TypeError) as error:
+            self.window().statusBar().showMessage(str(error))
 
     def record_dice_roll(self, roll_type, *, controller="human", manual_faces=None, purpose="", rng=None):
         if not self.board_records or self.history_blocked():
@@ -825,6 +1449,656 @@ class MapView(QGraphicsView):
                      f"Attack at {self.hex_reference(key)}: {record['result']} (manual)")
         self.history_changed.emit()
         return record
+
+    def enemy_ground_hexes(self, side, definitions, *, units=None):
+        if side not in ("axis", "allied"):
+            return set()
+        enemy = "allied" if side == "axis" else "axis"
+        locations = set()
+        for resident in (self.units if units is None else units).values():
+            definition = definitions.get(resident["type_id"], {})
+            if (definition.get("review_status") == "Verified"
+                    and definition.get("counter_category") == "Ground unit"
+                    and self.campaign_unit_side(definition) == enemy):
+                locations.add(resident["hex_key"])
+        return locations
+
+    def ground_attack_targets(self):
+        unit = self.units.get(self.selected_unit_id)
+        if (unit is None or self.history_blocked() or not self.board_records
+                or current_substep(self.turn_state)["substep_id"] != "combat_declare_all_attacks"
+                or any(unit["unit_id"] in attack["attacker_ids"] for attack in self.turn_state["declared_attacks"])):
+            return []
+        definitions = self.load_unit_definitions_lookup()
+        definition = definitions.get(unit["type_id"], {})
+        side = phasing_side(self.turn_state)
+        if (definition.get("review_status") != "Verified" or definition.get("counter_category") != "Ground unit"
+                or self.campaign_unit_side(definition) != side):
+            return []
+        enemies = self.enemy_ground_hexes(side, definitions)
+        return sorted({key for key, _ in self.movement_neighbors(unit["hex_key"], {}) if key in enemies})
+
+    def begin_ground_attack_selection(self):
+        targets = self.ground_attack_targets()
+        if not targets or self.attack_target_items:
+            return False
+        pen = QPen(QColor("#f0c984"), 2, Qt.PenStyle.DashLine)
+        pen.setCosmetic(True)
+        for key in targets:
+            item = self.map_scene.addPath(self.inset_hex_path(key, .94), pen, QBrush(QColor(240, 201, 132, 55)))
+            item.setZValue(198)
+            item.setAcceptedMouseButtons(Qt.MouseButton.NoButton)
+            self.attack_target_items.append(item)
+        self.setFocus()
+        self.window().statusBar().showMessage("Click a highlighted defending counter or hex. Esc cancels.")
+        self.stack_changed.emit()
+        return True
+
+    def cancel_ground_attack_selection(self):
+        if self.attack_target_items:
+            for item in self.attack_target_items:
+                self.map_scene.removeItem(item)
+            self.attack_target_items.clear()
+            self.stack_changed.emit()
+
+    def clear_blocked_attack_selection(self):
+        if self.attack_target_items and self.history_blocked():
+            self.cancel_ground_attack_selection()
+
+    def declare_attack_at(self, point):
+        # A fanned counter can be clicked near or outside its own hex centre.
+        unit = next((self.units[item.data(0)] for item in self.map_scene.items(point)
+                     if isinstance(item.data(0), str) and item.data(0) in self.units), None)
+        record = self.find_hex_at(point) if unit is None else None
+        target = unit["hex_key"] if unit is not None else record["key"] if record else None
+        if target is None or self.canonical_hex_key(target) not in self.ground_attack_targets():
+            self.window().statusBar().showMessage("Choose a highlighted defending hex or press Esc to cancel.")
+            return False
+        self.cancel_ground_attack_selection()
+        self.declare_selected_ground_attack(target)
+        self.window().statusBar().showMessage(f"Attack declared against {self.mapped_hex_reference(self.canonical_hex_key(target))}.")
+        return True
+
+    def declare_selected_ground_attack(self, target):
+        target = self.canonical_hex_key(target)
+        if target not in self.ground_attack_targets():
+            raise ValueError("Select an eligible phasing ground counter and an adjacent enemy ground hex.")
+        before = self.turn_state
+        after = declare_ground_attack(before, target, self.selected_unit_id, uuid4().hex)
+        unit = self.units[self.selected_unit_id]
+        self.commit_combat_turn_action("combat_declaration", before, after,
+                                       f"{unit['name']} declared an attack on {self.hex_reference(target)}")
+
+    def ground_attack_hexsides(self, attack):
+        edges = self.ground_attacker_edges(attack)
+        return set(edges.values()) if edges is not None else None
+
+    def ground_attacker_edges(self, attack):
+        """Locate all declared attackers around the target, or flag uncertain geometry."""
+        target = self.canonical_hex_key(attack["target_hex"])
+        neighbors = {}
+        for key, side in self.movement_neighbors(target, {}):
+            # A physical origin appearing on two sides is ambiguous.
+            neighbors[key] = side if key not in neighbors else None
+        sides = {}
+        for unit_id in attack["attacker_ids"]:
+            unit = self.units.get(unit_id)
+            if unit is None:
+                return None
+            side = neighbors.get(self.canonical_hex_key(unit["hex_key"]))
+            if side is None:
+                return None
+            sides[unit_id] = side
+        return sides
+
+    def ground_combat_factors(self, attack, *, edges=None, assume_full_supply=False):
+        """Calculate supported components and keep unresolved inputs visible."""
+        target = tuple(attack["target_hex"])
+        definitions = self.load_unit_definitions_lookup()
+        props = self.map_definitions.get(target, {})
+        weather_state = self.evaluate_hex_weather(target).get("value") or {}
+        weather, temperature = weather_state.get("weather"), weather_state.get("temperature")
+        terrain = None
+        if terrain_component_verified(props) and weather_state.get("frozen_tier") is not None:
+            terrain = resolve_terrain_tec_key(props.get("terrain"), frozen_tier=weather_state["frozen_tier"])
+        details, modifiers = [], []
+        freezing = weather_state.get("combat_drm")
+        if freezing is not None:
+            modifiers.append(("freezing", freezing))
+        else:
+            details.append("Temperature is unresolved. Check the freezing DRM manually.")
+        if terrain in TERRAIN_DRMS and weather in ("G", "P", "S"):
+            modifiers.append((terrain, TERRAIN_DRMS[terrain]))
+        else:
+            details.append("Check the target terrain and weather DRM manually.")
+
+        settlement = props.get("settlement", {}).get("type")
+        city = CITY_ATTACK_FACTORS.get(settlement) if terrain_component_verified(props) else None
+        city_factor = city[0] if city else Fraction(1)
+        if city:
+            modifiers.append((settlement, city[1]))
+            details.append(f"{settlement}: attack strength × {format_fraction(city_factor)}, DRM {city[1]:+d} (Charts v1.6, p9).")
+
+        def ground_rating(unit, attacking):
+            definition = definitions.get(unit["type_id"], {})
+            face = identified_face(unit, unit.get("face_assignment") or definition, self.counter_project_dir)
+            status = self.ground_supply_status(unit)
+            if status is None and assume_full_supply:
+                status = "Offensive"
+            factor = supply_adjusted_ground_strength(definition, face, status, attacking=attacking)
+            printed = printed_ground_strength(definition, face, attacking=attacking)
+            return definition, face, printed, factor
+
+        attack_values, side_modifiers = [], []
+        printed_attack, printed_defence = [], []
+        attack_adjustments_known = True
+        has_unknown_attack = False
+        for uid in attack["attacker_ids"]:
+            unit = self.units.get(uid)
+            if unit is None:
+                details.append("A declared attacker is unavailable.")
+                has_unknown_attack = True
+                printed_attack.append(None)
+                side_modifiers.append(None)
+                continue
+            name = unit["name"]
+            try:
+                definition, face, printed, supplied = ground_rating(unit, True)
+            except ValueError as error:
+                details.append(f"{name}: {error}")
+                has_unknown_attack = True
+                printed_attack.append(None)
+                side_modifiers.append(None)
+                continue
+            classification = classify_ground_unit_movement(definition, active_face=face)
+            unit_class = (classification.get("value") or {}).get("tec_class")
+            terrain_factor = terrain_combat_factor(terrain, weather, unit_class)
+            edge = props.get("hexsides", {}).get(str(edges[uid]), {}) if edges is not None else {}
+            crossing = hexside_combat_factors(edge, weather, temperature, unit_class,
+                                              frozen=(weather_state.get("frozen_tier") or 0) >= 2)
+            side_modifiers.append(crossing[1] if crossing is not None else None)
+            printed_attack.append(printed)
+            attack_adjustments_known &= terrain_factor is not None and crossing is not None
+            if supplied is None:
+                details.append(f"{name}: printed attack {format_fraction(printed)}. Review supply."
+                               if printed is not None else f"{name}: verify printed attack and supply.")
+                has_unknown_attack = True
+                continue
+            subtotal = supplied * (terrain_factor if terrain_factor is not None else 1) * (crossing[0] if crossing else 1) * city_factor
+            attack_values.append(subtotal)
+            terrain_label = format_fraction(terrain_factor) if terrain_factor is not None else "review"
+            crossing_label = format_fraction(crossing[0]) if crossing is not None else "review"
+            details.append(f"{name}: {format_fraction(supplied)} after supply × {terrain_label} terrain × "
+                           f"{crossing_label} hexside x {format_fraction(city_factor)} settlement = {format_fraction(subtotal)} so far.")
+
+        if side_modifiers and None not in side_modifiers:
+            modifiers.append(("strongest hexside", min(side_modifiers)))
+        else:
+            details.append("Check unresolved hexsides before choosing the strongest hexside DRM.")
+
+        retreated = self.recorded_retreat_ids(target)
+        defence_values = []
+        has_unknown_defence = False
+        for uid in stack_ids(self.units, target):
+            unit = self.units[uid]
+            definition = definitions.get(unit["type_id"], {})
+            category = definition.get("counter_category")
+            if uid in retreated:
+                details.append(f"{unit['name']}: previously retreated here and contributes zero defence.")
+                continue
+            if category and category not in ("Ground unit", "Unknown"):
+                continue
+            if (definition.get("review_status") == "Verified"
+                    and (definition.get("unit_type") or "").endswith("HQ")):
+                continue
+            try:
+                _, _, printed, supplied = ground_rating(unit, False)
+            except ValueError:
+                printed = supplied = None
+            defending = self.campaign_unit_side(definition) == non_phasing_side(self.turn_state)
+            printed_defence.append(printed if defending else None)
+            if supplied is None or not defending:
+                details.append(f"{unit['name']}: printed defence {format_fraction(printed)}. Review supply."
+                               if printed is not None and defending else
+                               f"{unit['name']}: verify printed defence, supply and allegiance.")
+                has_unknown_defence = True
+            else:
+                defence_values.append(supplied)
+                details.append(f"{unit['name']}: {format_fraction(supplied)} defence after supply.")
+        attack_total = sum(attack_values, Fraction(0)) if attack_values and not has_unknown_attack else None
+        defence_total = sum(defence_values, Fraction(0)) if defence_values and not has_unknown_defence else None
+        if city is None:
+            details.append("Check the target settlement class and its combat effects.")
+        details.append("Review CEV, national contingents, fortifications, special units and optional Going.")
+        return GroundCombatFactors(
+            attack_total, defence_total, tuple(modifiers), tuple(details),
+            sum(printed_attack, Fraction(0)) if printed_attack and None not in printed_attack else None,
+            sum(printed_defence, Fraction(0)) if printed_defence and None not in printed_defence else None,
+            attack_adjustments_known,
+        )
+
+    def complete_manual_ground_combat(self, attack_id, outcome, *, advance_ids=()):
+        if not self.board_records or self.history_blocked():
+            raise ValueError("Finish movement or map editing before recording combat.")
+        outcome = " ".join(outcome.split())
+        if not outcome:
+            raise ValueError("Enter the manually resolved combat outcome.")
+        before = self.turn_state
+        after = record_ground_combat_complete(before, attack_id)
+        attack = next(item for item in after["declared_attacks"] if item["attack_id"] == attack_id)
+        target = tuple(attack["target_hex"])
+        reference = self.hex_reference(target)
+        if advance_ids:
+            advances, owners = self.prepare_combat_advance(attack_id, advance_ids)
+            pixmaps = {change["unit_id"]: face_pixmap(change["after"], self.counter_project_dir) for change in advances}
+            payload = {"attack_id": attack_id, "before_turn": before, "after_turn": after,
+                       "outcome": outcome, "advances": advances, "ownership_changes": owners}
+            append_event(self.action_history, "combat_advance", payload,
+                         f"Manual result at {reference}: {outcome}, {len(advances)} advanced")
+            self.turn_state = after
+            self.apply_hex_ownership(owners, "after")
+            self.apply_combat_counter_snapshots(advances, "after", pixmaps)
+            self.turn_changed.emit()
+            self.history_changed.emit()
+            return
+        self.commit_combat_turn_action("combat_completion", before, after,
+                                       f"Manual combat result at {reference}: {outcome}")
+
+    def combat_advance_options(self, attack_id, *, units=None):
+        """Check one-hex advance eligibility under R16a 10.G.3 (p75 / PDF p77)."""
+        if self.history_blocked() or current_substep(self.turn_state)["substep_id"] != "combat_resolution":
+            raise ValueError("Resolve advance during combat resolution.")
+        attack = next((item for item in pending_ground_attacks(self.turn_state) if item["attack_id"] == attack_id), None)
+        if attack is None:
+            raise ValueError("The attack is no longer pending.")
+        if units is None:
+            units = self.units
+        target = tuple(attack["target_hex"])
+        definitions = self.load_unit_definitions_lookup()
+        side = phasing_side(self.turn_state)
+        for uid in stack_ids(units, target):
+            definition = definitions.get(units[uid]["type_id"], {})
+            if self.campaign_unit_side(definition) != side and definition.get("counter_category") != "Marker":
+                return target, {}, "The attacked hex is not clear of opposing or unidentified counters."
+        props = self.map_definitions.get(target, {})
+        if not terrain_component_verified(props) or props.get("surface") not in ("Land", "Mixed land/water"):
+            return target, {}, "The attacked hex needs verified land terrain."
+        options = {}
+        context = {"definitions": definitions, "mode": "Tactical", "unit_side": side, "ezoi": {},
+                   "enemy_ground_hexes": self.enemy_ground_hexes(side, definitions) - {target}}
+        neighbor_cache = {}
+        for uid in attack["attacker_ids"]:
+            unit = units.get(uid)
+            if unit is None:
+                continue
+            definition = definitions.get(unit["type_id"], {})
+            if definition.get("counter_category") != "Ground unit" or self.campaign_unit_side(definition) != side:
+                options[uid] = "Needs a verified friendly ground counter."
+                continue
+            try:
+                face = identified_face(unit, unit.get("face_assignment") or definition, self.counter_project_dir)
+            except ValueError as error:
+                options[uid] = str(error)
+                continue
+            movement = classify_ground_unit_movement(definition, active_face=face)
+            if movement["status"] != "allowed":
+                options[uid] = movement["explanation"]
+                continue
+            origin = unit["hex_key"]
+            edges = neighbor_cache.get(origin)
+            if edges is None:
+                edges = neighbor_cache[origin] = dict(self.movement_neighbors(origin, {}))
+            if target not in edges:
+                options[uid] = "Advance must start from an adjacent attacking hex."
+                continue
+            cost, _, reason = self.movement_edge_cost({**unit, "active_face": face}, origin, target, edges[target], context)
+            options[uid] = "" if cost is not None else reason
+        return target, options, "" if options else "No surviving declared attackers are available."
+
+    def prepare_combat_advance(self, attack_id, advance_ids, *, units=None):
+        if not advance_ids:
+            return [], []
+        if units is None:
+            units = self.units
+        target, options, issue = self.combat_advance_options(attack_id, units=units)
+        if issue:
+            raise ValueError(issue)
+        if len(set(advance_ids)) != len(advance_ids):
+            raise ValueError("Select each advancing counter only once.")
+        definitions = self.load_unit_definitions_lookup()
+        occupants = [units[uid] for uid in stack_ids(units, target)]
+        order = max((unit["stack_order"] for unit in occupants), default=-1) + 1
+        changes = []
+        for uid in advance_ids:
+            if uid not in options or options[uid]:
+                raise ValueError(options.get(uid) or "Only eligible declared attackers may advance.")
+            before = units[uid]
+            after = {**before, "hex_key": target, "stack_order": order}
+            order += 1
+            occupants.append(after)
+            changes.append({"unit_id": uid, "before": before, "after": after})
+        entries, projected = [], units.copy()
+        for unit in occupants:
+            definition = definitions.get(unit["type_id"], {})
+            face = self.effective_unit_face(unit)
+            if definition.get("counter_category") == "Ground unit":
+                face = identified_face(unit, unit.get("face_assignment") or definition, self.counter_project_dir)
+            entries.append({"definition": definition, "active_face": face})
+            projected[unit["unit_id"]] = {**unit, "active_face": face}
+        props = {**self.map_definitions[target], "review_status": "Verified"}
+        stacking = evaluate_hex_stacking(props, entries)
+        if stacking["status"] != "allowed":
+            raise ValueError(stacking["explanation"])
+        _, owner = self.assess_hex_occupation(target, units_by_id=projected)
+        owners = [{"key": target, "before": self.hexes[target]["owner_side"], "after": owner}] if owner else []
+        return changes, owners
+
+    def combat_attacker_loss_context(self, attack_id):
+        """Resolve the participants and their current stacking points for AH or AQ."""
+        if not self.board_records or self.history_blocked():
+            raise ValueError("Finish movement or map editing before resolving combat.")
+        after = record_ground_combat_complete(self.turn_state, attack_id)
+        attack = next(item for item in after["declared_attacks"] if item["attack_id"] == attack_id)
+        if self.ground_attack_hexsides(attack) is None:
+            raise ValueError("A declared attacker is missing or its attack direction is uncertain.")
+        target = tuple(attack["target_hex"])
+        definitions = self.load_unit_definitions_lookup()
+        attacker_side = phasing_side(self.turn_state)
+        defending_points = self.combat_defending_points(target)
+        if defending_points <= 0:
+            raise ValueError("This result needs a defending ground force with known, positive stacking points.")
+
+        for uid in attack["attacker_ids"]:
+            unit = self.units[uid]
+            definition = definitions.get(unit["type_id"], {})
+            if definition.get("counter_category") != "Ground unit" or self.campaign_unit_side(definition) != attacker_side:
+                raise ValueError(f"Cannot confirm {unit['name']} is an attacking ground counter.")
+        options = self.combat_casualty_options(attack["attacker_ids"], definitions)
+        return target, after, defending_points, options
+
+    def combat_casualty_options(self, unit_ids, definitions):
+        options = []
+        for uid in unit_ids:
+            unit = self.units[uid]
+            definition = definitions.get(unit["type_id"], {})
+            assignment = unit.get("face_assignment") or definition
+            face = identified_face(unit, assignment, self.counter_project_dir)
+            name = unit["name"]
+            points = self.combat_stacking_points(definition, face, name)
+            if not points:
+                continue
+            other = "back" if face == "front" else "front"
+            faces = definition.get("faces", {})
+            reduced = None
+            if (assignment.get("back_appearance") == "Printed image"
+                    and faces.get(face, {}).get("status") == "Full strength"
+                    and faces.get(other, {}).get("status") == "Reduced"):
+                remaining = self.combat_stacking_points(definition, other, name)
+                if 0 < remaining < points:
+                    reduced = points - remaining
+            options.append(CombatCasualty(uid, name, points, reduced))
+        return options
+
+    def combat_defending_points(self, target):
+        definitions = self.load_unit_definitions_lookup()
+        defender_side = non_phasing_side(self.turn_state)
+        total = Fraction(0)
+        for uid in stack_ids(self.units, target):
+            unit = self.units[uid]
+            definition = definitions.get(unit["type_id"], {})
+            category = definition.get("counter_category")
+            if not category or category == "Unknown":
+                raise ValueError(f"Confirm the counter type for {unit['name']}.")
+            if category != "Ground unit":
+                continue
+            if self.campaign_unit_side(definition) != defender_side:
+                raise ValueError(f"Cannot confirm {unit['name']} is a defending counter.")
+            face = identified_face(unit, unit.get("face_assignment") or definition, self.counter_project_dir)
+            total += self.combat_stacking_points(definition, face, unit["name"])
+        return total
+
+    @staticmethod
+    def combat_stacking_points(definition, face, name):
+        finding = unit_stacking_points(definition, active_face=face)
+        if finding["status"] != "allowed":
+            raise ValueError(f"Cannot determine stacking points for {name}.")
+        value = finding["value"]
+        return to_fraction(value["sp"] if isinstance(value, dict) else value)
+
+    def recorded_retreat_ids(self, target):
+        ids = set()
+        window = self.movement_window()[:2]
+        for entry in self.action_history["entries"][:self.action_history["cursor"]]:
+            if entry["kind"] != "combat_retreat" or entry["payload"].get("hold"):
+                continue
+            payload = entry["payload"]
+            turn = payload["before_turn"]
+            if [turn["game_turn"], turn["player_turn_index"]] != window:
+                continue
+            for change in payload["counter_changes"]:
+                if change["after"] is not None and tuple(change["after"]["hex_key"]) == target:
+                    ids.add(change["unit_id"])
+        return ids.intersection(stack_ids(self.units, target))
+
+    def recorded_retreat_sp(self, target):
+        """Retreated defenders do not contribute to later defence this combat phase (10.G.2.a.iv)."""
+        definitions = self.load_unit_definitions_lookup()
+        points = Fraction(0)
+        for uid in self.recorded_retreat_ids(target):
+            unit = self.units[uid]
+            definition = definitions.get(unit["type_id"], {})
+            face = identified_face(unit, unit.get("face_assignment") or definition, self.counter_project_dir)
+            points += self.combat_stacking_points(definition, face, unit["name"])
+        return points
+
+    def combat_retreat_context(self, attack_id):
+        if not self.board_records or self.history_blocked():
+            raise ValueError("Finish movement or map editing before resolving a retreat.")
+        after = record_ground_combat_complete(self.turn_state, attack_id)
+        attack = next(entry for entry in after["declared_attacks"] if entry["attack_id"] == attack_id)
+        target = tuple(attack["target_hex"])
+        side = non_phasing_side(self.turn_state)
+        definitions = self.load_unit_definitions_lookup()
+        defenders = []
+        for uid in stack_ids(self.units, target):
+            unit = self.units[uid]
+            definition = definitions.get(unit["type_id"], {})
+            category = definition.get("counter_category")
+            if not category or category == "Unknown":
+                raise ValueError(f"Confirm the counter type for {unit['name']} before applying a retreat.")
+            if category != "Ground unit":
+                continue
+            if definition.get("review_status") != "Verified" or self.campaign_unit_side(definition) != side:
+                raise ValueError(f"Cannot confirm {unit['name']} is a defending ground counter.")
+            defenders.append(uid)
+        if not defenders:
+            raise ValueError("A retreat needs a defending ground force.")
+        return target, side, definitions, defenders
+
+    def plan_combat_retreat(self, attack_id, *, result="DR", retreated_points=0,
+                            selections=None, defender_selections=None, hold=False):
+        if result not in ("DR", "QR", "HR", "QH", "HQ", "DQ", "DH") or (hold and result != "HQ"):
+            raise ValueError("Choose a supported result that requires a retreat.")
+        target, side, definitions, defenders = self.combat_retreat_context(attack_id)
+        losses = None
+        if result != "DR":
+            _, _, losses, _ = self.prepare_combat_attacker_losses(attack_id, result, retreated_points, selections)
+        plan = CombatRetreatPlan(self, attack_id, target, side, definitions, defenders,
+                                 result=result, losses=losses, hold=hold)
+        if result in ("QH", "HQ", "DQ", "DH"):
+            _, required, _ = ground_combat_losses(result, losses["defending_sp"], retreated_points, hold=hold)
+            options = self.combat_casualty_options(defenders, definitions)
+            casualties, _ = self.prepare_combat_casualties(required, options, defender_selections)
+            for change in casualties:
+                uid = change["unit_id"]
+                if change["after"] is None:
+                    plan.units.pop(uid)
+                    plan.pending.remove(uid)
+                    plan.effects[uid].append("combat loss elimination")
+                else:
+                    plan.units[uid] = change["after"]
+                    plan.effects[uid].append("combat loss reduction")
+            if hold:
+                plan.pending.clear()
+                plan.paths = {uid: path for uid, path in plan.paths.items() if plan.effects[uid]}
+        return plan
+
+    def hq_retreat_warning(self, attack_id, retreated_points):
+        """Preview forced losses and routes without committing any combat action."""
+        try:
+            _, _, points, attackers = self.combat_attacker_loss_context(attack_id)
+            _, _, definitions, defenders = self.combat_retreat_context(attack_id)
+            defending = self.combat_casualty_options(defenders, definitions)
+            if len(attackers) != 1 or len(defending) != 1 or len(defenders) != 1:
+                return "Retreat survival depends on casualty selection and retreat order."
+            attacker_loss, defender_loss, _ = ground_combat_losses("HQ", points, retreated_points)
+            selections = []
+            for options, required in ((attackers, attacker_loss), (defending, defender_loss)):
+                option = options[0]
+                if not required:
+                    selections.append({})
+                elif option.reduction_loss is not None and option.reduction_loss >= required:
+                    selections.append({option.unit_id: "reduce"})
+                else:
+                    selections.append({option.unit_id: "eliminate"})
+            plan = self.plan_combat_retreat(attack_id, result="HQ", retreated_points=retreated_points,
+                                            selections=selections[0], defender_selections=selections[1])
+            if not plan.pending:
+                return "The defender would be eliminated by the required losses before retreating."
+            choices = plan.choices(plan.pending[0], allow_ezoi=True)
+        except (ValueError, ZeroDivisionError):
+            return "Retreat availability needs review."
+        if all(choice.destination is None or choice.effect == "enemy ZOI elimination" for choice in choices):
+            return "No surviving retreat under the general rules after losses. Consider holding the hex."
+        return ""
+
+    def apply_combat_retreat(self, plan, *, advance_ids=()):
+        if (plan.view is not self or plan.pending or self.history_blocked()
+                or plan.turn != self.turn_state or plan.original != self.units):
+            raise ValueError("Finish all retreat choices with the current combat and counter state.")
+        after_turn = record_ground_combat_complete(self.turn_state, plan.attack_id)
+        if plan.hold and advance_ids:
+            raise ValueError("HQ hold does not allow advancement.")
+        advances, owners = self.prepare_combat_advance(plan.attack_id, advance_ids, units=plan.units)
+        changes, pixmaps, new_hexes = [], {}, {}
+        for uid, path in plan.paths.items():
+            before = self.units[uid]
+            after = plan.units.get(uid)
+            face_pixmap(before, self.counter_project_dir)
+            if after is not None:
+                pixmaps[uid] = face_pixmap(after, self.counter_project_dir)
+            for key in path:
+                if key not in self.hexes and key not in new_hexes:
+                    new_hexes[key] = self.movement_hex_record(key)
+            changes.append({"unit_id": uid, "before": before, "after": after,
+                            "path": path, "effects": plan.effects[uid]})
+        survivors = sum(change["after"] is not None for change in changes)
+        description = f"{plan.result} at {self.hex_reference(plan.target)}: {survivors} retreated, {len(changes) - survivors} eliminated"
+        if plan.hold:
+            description = f"HQ at {self.hex_reference(plan.target)}: defender held"
+        if advances:
+            description += f", {len(advances)} advanced"
+        payload = {"attack_id": plan.attack_id, "before_turn": self.turn_state, "after_turn": after_turn,
+                   "result": plan.result, "counter_changes": changes, "advances": advances, "ownership_changes": owners}
+        if plan.hold:
+            payload["hold"] = True
+        if plan.losses is not None:
+            payload["attacker_losses"] = plan.losses
+            actual = sum(to_fraction(change["sp"]) for change in plan.losses["counter_changes"])
+            description += f", attacker lost {format_fraction(actual)} SP"
+        combined = counter_changes({"kind": "combat_retreat", "payload": payload})
+        for change in combined:
+            if change["after"] is not None and change["unit_id"] not in pixmaps:
+                pixmaps[change["unit_id"]] = face_pixmap(change["after"], self.counter_project_dir)
+        append_event(self.action_history, "combat_retreat", payload, description)
+        self.hexes.update(new_hexes)
+        self.turn_state = after_turn
+        self.apply_hex_ownership(owners, "after")
+        self.apply_combat_counter_snapshots(combined, "after", pixmaps)
+        self.turn_changed.emit()
+        self.history_changed.emit()
+
+    def apply_combat_attacker_losses(self, attack_id, result, retreated_points, selections):
+        """Apply AH or AQ casualties and complete the attack as one undoable action."""
+        if result not in ("AH", "AQ"):
+            raise ValueError("Choose AH or AQ to apply attacker losses.")
+        target, after, losses, pixmaps = self.prepare_combat_attacker_losses(attack_id, result, retreated_points, selections)
+        changes = losses["counter_changes"]
+        actual = sum(to_fraction(change["sp"]) for change in changes)
+        description = f"{result} at {self.hex_reference(target)}: attacker lost {format_fraction(actual)} SP"
+        payload = {**losses, "attack_id": attack_id, "result": result,
+                   "before_turn": self.turn_state, "after_turn": after}
+        append_event(self.action_history, "combat_losses", payload, description)
+        self.turn_state = after
+        self.apply_combat_counter_snapshots(changes, "after", pixmaps)
+        self.turn_changed.emit()
+        self.history_changed.emit()
+
+    def prepare_combat_attacker_losses(self, attack_id, result, retreated_points, selections):
+        target, after, defending_points, options = self.combat_attacker_loss_context(attack_id)
+        retreated_points = to_fraction(retreated_points)
+        if retreated_points < self.recorded_retreat_sp(target):
+            raise ValueError("Previously retreated SP cannot be lower than the recorded retreat into this hex.")
+        required, _, _ = ground_combat_losses(result, defending_points, retreated_points)
+        changes, pixmaps = self.prepare_combat_casualties(required, options, selections)
+        losses = {
+            "required_sp": str(required),
+            "defending_sp": str(defending_points), "retreated_sp": str(retreated_points),
+            "counter_changes": changes,
+        }
+        return target, after, losses, pixmaps
+
+    def prepare_combat_casualties(self, required, options, selections):
+        choices = {option.unit_id: option for option in options}
+        changes, pixmaps = [], {}
+        if not isinstance(selections, dict) or selections.keys() - choices.keys():
+            raise ValueError("Choose casualties among the eligible ground counters.")
+        actual = Fraction(0)
+        for uid, selection in selections.items():
+            option = choices[uid]
+            before = self.units[uid]
+            snapshot = None
+            if selection == "reduce" and option.reduction_loss is not None:
+                points = option.reduction_loss
+                snapshot, pixmaps[uid] = flipped_instance(before, self.counter_project_dir)
+            elif selection == "eliminate":
+                points = option.full_loss
+                # Keep the original counter renderable when the casualty is undone or loaded.
+                face_pixmap(before, self.counter_project_dir)
+            else:
+                raise ValueError(f"That loss is unavailable for {option.name}.")
+            changes.append({"unit_id": uid, "before": before, "after": snapshot, "sp": str(points)})
+            actual += points
+        validate_combat_loss_selection(required, actual, (option.possible_losses for option in options))
+        return changes, pixmaps
+
+    def apply_combat_counter_snapshots(self, changes, field, pixmaps):
+        if not changes:
+            return
+        selected = self.selected_unit_id
+        self.select_unit(None, emit=False)
+        affected = set()
+        for change in changes:
+            uid = change["unit_id"]
+            affected.add(change["before"]["hex_key"])
+            item = self.unit_items.pop(uid, None)
+            if item is not None:
+                self.map_scene.removeItem(item)
+            self.units.pop(uid, None)
+            snapshot = change[field]
+            if snapshot is not None:
+                affected.add(snapshot["hex_key"])
+                self.units[uid] = deepcopy(snapshot)
+                self.render_counter(uid, pixmaps[uid])
+        for key in affected:
+            self.layout_stack(key)
+        self.select_unit(selected if selected in self.units and self.units[selected]["hex_key"] == self.selected_hex_key else None)
+
+    def commit_combat_turn_action(self, kind, before, after, description):
+        append_event(self.action_history, kind, {"before_turn": before, "after_turn": after}, description)
+        self.turn_state = after
+        self.turn_changed.emit()
+        self.history_changed.emit()
 
     def load_unit_definitions_lookup(self):
         path = self.counter_project_dir / "assets" / "counters" / "unit_definitions.json"
@@ -925,9 +2199,528 @@ class MapView(QGraphicsView):
         props = self.map_definitions.get(target)
         return hex_weather_status(props, self.turn_state["weather_state"])
 
+    def record_turn_initiative(self, *, required, manual_faces=None):
+        if not self.board_records or self.history_blocked():
+            raise ValueError("Finish movement or map editing before checking initiative.")
+        before = self.turn_state
+        if not initiative_rule(before) or not before["weather_determined"] or "initiative_check" in before:
+            raise ValueError("An initiative check is available once at an applicable Game Turn start, after weather.")
+        roll = None
+        if required:
+            roll = self.dice_service.roll("percentile", manual_faces=manual_faces, purpose=f"Initiative: {turn_label(before)}")
+        after = apply_initiative_check(before, roll["value"] if roll else None)
+        first = after["side_order"][0].title()
+        note = f"Initiative rolled {roll['value']} — {first} moves first" if roll else f"Initiative roll not required — {first} moves first"
+        append_event(self.action_history, "initiative_check", {"roll": roll, "before_turn": before, "after_turn": after}, note)
+        self.turn_state = after
+        self.turn_changed.emit()
+        self.history_changed.emit()
+        self.window().statusBar().showMessage(note)
+        return roll
+
+    def set_msr_origin(self):
+        """Set a session-only, player-confirmed Continental LOC point."""
+        key = self.selected_hex_key
+        if self.history_blocked() or self.hexes.get(key, {}).get("owner_side") not in ("axis", "allied"):
+            return False
+        self.msr_origin = key
+        self.national_supply_origin = None
+        self.stack_changed.emit()
+        return True
+
+    def set_national_supply_origin(self):
+        if not self.set_msr_origin():
+            return False
+        self.national_supply_origin = self.msr_origin
+        self.stack_changed.emit()
+        return True
+
+    def selected_msr_report(self):
+        return self.trace_counter_supply(
+            self.selected_unit_id, self.msr_origin, national_source=self.national_supply_origin is not None,
+        ).report
+
+    def trace_counter_supply(self, unit_id, source, *, national_source=False, hq_nation=None, adjacent_only=False):
+        unit = self.units.get(unit_id)
+        if source is None or unit is None or self.history_blocked():
+            return ContinentalSupplyTrace("Choose a confirmed friendly LOC hex or national source and a ground counter.")
+        definitions = self.load_unit_definitions_lookup()
+        definition = definitions.get(unit["type_id"], {})
+        side = self.campaign_unit_side(definition)
+        if (definition.get("review_status") != "Verified" or definition.get("counter_category") != "Ground unit"
+                or side not in ("axis", "allied")):
+            return ContinentalSupplyTrace("Trace needs a verified ground counter with known allegiance.")
+        target = unit["hex_key"]
+        if self.hexes.get(source, {}).get("owner_side") != side:
+            return ContinentalSupplyTrace("The confirmed source hex must be friendly owned.")
+
+        weather_cache, zoi_cache, canonical_cache = {}, {}, {}
+        occupants = {}
+        for resident in self.units.values():
+            occupants.setdefault(resident["hex_key"], []).append(definitions.get(resident["type_id"], {}))
+        corridor = {}
+        for link in self.transport_segments.values():
+            corridor.setdefault(frozenset((link["source_key"], link["target_key"])), []).append(link["type"])
+
+        def admissible(key):
+            owner = self.hexes.get(key, {}).get("owner_side")
+            if owner is None:
+                return "Some hex ownership is unknown."
+            if owner != side:
+                return "A hex is outside friendly ownership."
+            for resident in occupants.get(key, []):
+                if resident.get("review_status") != "Verified":
+                    return "Some occupying counters are unverified."
+                if resident.get("counter_category") == "Ground unit" and self.campaign_unit_side(resident) != side:
+                    return "An opposing or unresolved ground counter occupies a hex."
+            props = self.map_definitions.get(key, {})
+            if not terrain_component_verified(props) or props.get("surface") not in ("Land", "Mixed land/water"):
+                return "Verified land-bearing terrain is required."
+            return ""
+
+        reason = admissible(source) or admissible(target)
+        if reason:
+            return ContinentalSupplyTrace(f"Direct Continental MSR needs review. {reason}")
+
+        def conditions_at(end):
+            props = self.map_definitions[end]
+            zone = props.get("weather_zone")
+            if zone not in weather_cache:
+                weather_cache[zone] = self.evaluate_hex_weather(end).get("value") or {}
+            return weather_cache[zone]
+
+        limit = Fraction(6)
+        if hq_nation is not None:
+            conditions = conditions_at(source)
+            limit = continental_hq_limit(hq_nation, self.turn_state["year"], conditions.get("weather"),
+                                         conditions.get("temperature"))
+            if limit is None:
+                return ContinentalSupplyTrace("The HQ leg needs verified weather and a year covered by the MSR Chart.")
+        missing_edges = set()
+        missing_hexsides = set()
+
+        def step(start, end, edge):
+            reason = admissible(end)
+            if reason:
+                return None, reason
+            props = self.map_definitions[end]
+            conditions = conditions_at(end)
+            if end not in zoi_cache:
+                zoi_cache[end] = self.get_hex_ezoi_level(end, side) if end != target else "None"
+            start_props = self.map_definitions[start]
+            hexside = start_props.get("hexsides", {}).get(str(edge), {})
+            edge_key = tuple(sorted((start, end)))
+            if any(hexside.get(field) in (None, "Unknown")
+                   for field in ("waterway", "escarpment", "high_mountain")):
+                missing_hexsides.add(edge_key)
+            links = corridor.get(frozenset((start, end)))
+            if links is None:
+                missing_edges.add(edge_key)
+            transport_reviewed = all(
+                p.get("transport_review_status") == "Verified" for p in (start_props, props)
+            )
+            if transport_reviewed:
+                links = links or []
+            else:
+                links = None
+            return msr_step_cost(
+                props.get("terrain"), conditions.get("weather"), conditions.get("temperature"),
+                hexside, links, passing_zoi=zoi_cache[end],
+            )
+
+        def neighbors(key):
+            if adjacent_only and key != source:
+                return ()
+            return self.movement_neighbors(key, canonical_cache)
+        endpoints, previous = {}, {}
+        loc_notes = set()
+        if national_source:
+            if self.get_hex_ezoi_level(source, side) != "None":
+                return ContinentalSupplyTrace(
+                    "The marked national source is in a reported enemy ZOI. Confirm any negation manually."
+                )
+
+            def usable_links(start):
+                for end, edge in neighbors(start):
+                    kinds = corridor.get(frozenset((start, end)), ())
+                    stages = {LOC_LINK_STAGE[kind] for kind in kinds if kind in LOC_LINK_STAGE}
+                    if not stages:
+                        if not kinds and not admissible(end):
+                            missing_edges.add(tuple(sorted((start, end))))
+                        continue
+                    reason = admissible(end)
+                    if reason:
+                        loc_notes.add(reason)
+                        continue
+                    if any(self.map_definitions[key].get("transport_review_status") != "Verified" for key in (start, end)):
+                        loc_notes.add("LOC transport review is incomplete.")
+                        continue
+                    hexside = self.map_definitions[start].get("hexsides", {}).get(str(edge), {})
+                    if (hexside.get("waterway") not in ("None", "Absent")
+                            or hexside.get("escarpment") != "Absent"
+                            or hexside.get("high_mountain") != "Absent"):
+                        loc_notes.add("An LOC crossing requires confirmation of hexside or bridge conditions.")
+                        continue
+                    if self.get_hex_ezoi_level(end, side) != "None":
+                        loc_notes.add("A potential LOC link enters an enemy ZOI.")
+                        continue
+                    temperature = conditions_at(end).get("temperature")
+                    for stage in sorted(stages):
+                        if stage and temperature is None:
+                            loc_notes.add("Limited LOC link needs known temperature.")
+                            continue
+                        yield end, stage, temperature == "F"
+
+            endpoints, previous = continental_loc(source, usable_links)
+        result = trace_direct_msr(source, target, neighbors, step, origins=endpoints or None, limit=limit)
+        limit_label = format_fraction(limit)
+        rule = "R16a 15.C.2–3 (printed p115 / PDF p117), 15.G.3 and C16 p14."
+        if result["path"] is None:
+            notes = [f"No direct Continental MSR found within {limit_label} points. Supply status remains unresolved."]
+            if national_source:
+                los_zoi = {}
+
+                def los_crossing(start, end, edge):
+                    if admissible(end):
+                        return False
+                    props = self.map_definitions[end]
+                    terrain = props.get("terrain") or []
+                    if not terrain or any(item not in ("Clear", "Steppe", "Desert", "Woods", "Hills")
+                                          for item in terrain):
+                        return False
+                    crossing = self.map_definitions[start].get("hexsides", {}).get(str(edge), {})
+                    if not all(crossing.get(field) in ("None", "Absent")
+                               for field in ("waterway", "escarpment", "high_mountain")):
+                        return False
+                    if (crossing.get("relief") not in (None, "None", "Absent")
+                            or crossing.get("coastal_cliff") not in (None, "None", "Absent")):
+                        return False
+                    if end not in los_zoi:
+                        los_zoi[end] = self.get_hex_ezoi_level(end, side)
+                    return los_zoi[end] == "None"
+
+                los = trace_overland_los(source, target, neighbors, los_crossing)
+                if los is not None:
+                    route = " → ".join(self.mapped_hex_reference(key) for key in los)
+                    notes.extend([
+                        f"Direct overland LOS found (R16a 15.A.30, printed p114 / PDF p116): {route}.",
+                        "Confirm that no other supply route applies before recording Overextended.",
+                    ])
+                else:
+                    notes.append("No LOS confirmed by the supported overland trace. Check other LOS routes and exceptions before recording Isolated.")
+            notes.extend(sorted(loc_notes | set(result["unresolved"])))
+            if missing_edges or missing_hexsides:
+                nearby = {key for key, _ in neighbors(target)} | {target}
+                for edges, label in (
+                    (missing_hexsides, "Edges with unverified crossing details"),
+                    (missing_edges, "Edges with no saved link (may be valid off-road edges)"),
+                ):
+                    if edges:
+                        priority = sorted(edges, key=lambda edge: (nearby.isdisjoint(edge), edge))
+                        examples = [f"{self.mapped_hex_reference(a)} ↔ {self.mapped_hex_reference(b)}"
+                                    for a, b in priority[:4]]
+                        notes.append(f"{label}: {', '.join(examples)}.")
+                if missing_edges:
+                    notes.append("If the artwork shows a connection, review that edge before deciding supply.")
+            return ContinentalSupplyTrace("\n".join([*notes, rule]))
+        route = " → ".join(self.mapped_hex_reference(key) for key in result["path"])
+        off_road = any(frozenset((a, b)) not in corridor for a, b in zip(result["path"], result["path"][1:]))
+        transport_note = "The route includes off-road steps where there are no saved links.\n" if off_road else ""
+        loc = ""
+        if endpoints:
+            endpoint = endpoints[result["path"][0]]
+            points = endpoint[2] + 2 * endpoint[3]
+            traced = " → ".join(self.mapped_hex_reference(key) for key in loc_path(endpoint, previous))
+            loc = f"Continental LOC ({points}/40 limited-link points): {traced}\n"
+        return ContinentalSupplyTrace(
+            f"{loc}Direct Continental MSR costs {format_fraction(result['cost'])} of {limit_label}.\n{route}\n{transport_note}"
+            f"Confirm national territory, line condition and enemy ZOI before assigning General Supply.\n{rule}",
+            found=True,
+        )
+
+    def supply_stock(self, nation, key):
+        history = self.action_history
+        stock = supply_balances(history["entries"][:history["cursor"]])
+        return stock.get((phasing_side(self.turn_state), nation, key), (0, Fraction(0)))
+
+    def supply_logistics_targets(self, nation):
+        definitions = self.load_unit_definitions_lookup()
+        side = phasing_side(self.turn_state)
+        result = {}
+        for uid, unit in self.units.items():
+            definition = definitions.get(unit["type_id"], {})
+            if (definition.get("review_status") == "Verified" and definition.get("counter_category") == "Ground unit"
+                    and self.campaign_unit_side(definition) == side
+                    and nationality_key(definition.get("nationality") or "") == nation):
+                face = self.effective_unit_face(unit)
+                result[uid] = (definition.get("ground", {}).get(face, {}).get("unit_type_override")
+                               or definition.get("unit_type", "Unknown"))
+        return result
+
+    def verify_continental_terminal(self, nation, terminal_hex, national_source):
+        """Check active OP and a supported rail-only LOC. Site checks are prospective."""
+        candidates = [uid for uid, role in self.supply_logistics_targets(nation).items()
+                      if role == "Supply Terminal" and self.units[uid]["hex_key"] == terminal_hex]
+        terminal = None
+        rule = "R16a 4.D, 15.C.2 and 15.K.1 (printed pp22, 115, 121 / PDF pp24, 117, 123)."
+
+        def unresolved(message):
+            return TerminalVerification(terminal, (), f"{message}\n{rule}")
+
+        if not candidates:
+            return unresolved("Choose a verified Supply Terminal of the selected nation.")
+        definitions = self.load_unit_definitions_lookup()
+        ratings = set()
+        for uid in candidates:
+            unit = self.units[uid]
+            definition = definitions[unit["type_id"]]
+            try:
+                face = identified_face(unit, unit.get("face_assignment") or definition, self.counter_project_dir)
+            except ValueError:
+                ratings.add("")
+                continue
+            rating = (definition.get("ground", {}).get(face, {}).get("printed_rating") or "").strip().upper()
+            if rating == "OP":
+                terminal = uid
+                break
+            ratings.add(rating)
+        if terminal is None:
+            detail = "The available terminal faces show ST." if ratings == {"ST"} else "The active terminal face is unresolved."
+            return unresolved(f"{detail} This workflow requires an emplaced OP terminal.")
+        if national_source is None:
+            return unresolved("Confirmed OP face. Select the nation's confirmed national supply source.")
+        side = phasing_side(self.turn_state)
+        enemies = self.enemy_ground_hexes(side, definitions)
+        for key in (national_source, terminal_hex):
+            if self.hexes.get(key, {}).get("owner_side") != side:
+                return unresolved("Both the terminal and national source need confirmed friendly ownership.")
+        gauge = "broad" if nation in ("soviet union", "finland") else "standard"
+        rail = {}
+        for segment in self.transport_segments.values():
+            kind = segment.get("type")
+            if kind in RAIL_CAPACITY:
+                a, b = segment["source_key"], segment["target_key"]
+                stage, track_gauge = RAIL_CAPACITY[kind]
+                rail.setdefault(a, []).append((b, stage, track_gauge))
+                rail.setdefault(b, []).append((a, stage, track_gauge))
+        issues, geometry = set(), {}
+        blocked = {}
+        temperatures = {}
+
+        def can_use(key):
+            if key not in blocked:
+                if self.hexes.get(key, {}).get("owner_side") != side:
+                    blocked[key] = "Some rail hexes lack confirmed friendly ownership."
+                elif key in enemies or self.get_hex_ezoi_level(key, side) != "None":
+                    blocked[key] = "Enemy occupation or ZOI obstructs a rail hex. Review any permitted exception."
+                elif self.map_definitions.get(key, {}).get("transport_review_status") != "Verified":
+                    blocked[key] = "Some rail hexes have unresolved transport review."
+                else:
+                    blocked[key] = ""
+            if blocked[key]:
+                issues.add(blocked[key])
+            return not blocked[key]
+
+        def edges(key):
+            if key not in geometry:
+                geometry[key] = dict(self.movement_neighbors(key, {}))
+            return geometry[key]
+
+        def usable_links(key):
+            if not can_use(key):
+                return
+            for end, stage, track_gauge in rail.get(key, ()):
+                if track_gauge != gauge:
+                    issues.add("Some rail links use a different gauge. Check re-gauging or transfer rules.")
+                    continue
+                if end not in edges(key) or not can_use(end):
+                    continue
+                forward = self.map_definitions[key].get("hexsides", {}).get(str(edges(key)[end]), {})
+                reverse = self.map_definitions[end].get("hexsides", {}).get(str(edges(end).get(key, -1)), {})
+                fields = ("waterway", "escarpment", "high_mountain")
+                if (any(info.get(field) not in (None, "Unknown", "None", "Absent")
+                        for info in (forward, reverse) for field in fields)
+                        or not any(all(info.get(field) in ("None", "Absent") for field in fields)
+                                   for info in (forward, reverse))):
+                    issues.add("Some rail crossings need bridge or hexside review.")
+                    continue
+                if stage and end not in temperatures:
+                    conditions = self.evaluate_hex_weather(end).get("value") or {}
+                    temperatures[end] = conditions.get("temperature")
+                if stage and temperatures.get(end) is None:
+                    issues.add("Some low-capacity rail hexes need confirmed weather.")
+                    continue
+                yield end, stage, temperatures.get(end) == "F"
+
+        path = terminal_rail_path(national_source, terminal_hex, usable_links)
+        if not path:
+            return unresolved("\n".join(["OP face confirmed. No supported rail-only LOC was verified.",
+                                         *sorted(issues), "Review missing links or unsupported exceptions before spending LP."]))
+        props = self.map_definitions.get(terminal_hex, {})
+
+        def is_yard(key):
+            info = self.map_definitions.get(key, {})
+            return info.get("review_status") == "Verified" and (info.get("settlement") or {}).get("type") in RMY_CITIES
+
+        high_port = (is_yard(terminal_hex) and (props.get("port") or {}).get("type") in ("Large Port", "Great Port")
+                     and terminal_rail_path(national_source, terminal_hex, usable_links, high_only=True))
+        exits = rmy_exit_count(terminal_hex, lambda key: (end for end, _, _ in usable_links(key)), is_yard) if is_yard(terminal_hex) else 0
+        if high_port:
+            site = "New site criterion verified: city with a Large or Great Port on a high-capacity route."
+        elif exits >= 3:
+            site = f"New site criterion verified: {exits} distinct rail exits to other verified yards."
+        else:
+            site = f"New site eligibility remains unconfirmed ({exits} distinct rail exits to verified yards). Existing OP terminals may remain in place."
+        route = " → ".join(self.mapped_hex_reference(key) for key in path)
+        return TerminalVerification(terminal, path, f"OP face and rail-only LOC verified: {route}.\n{site}\n{rule}")
+
+    def trace_continental_hq(self, nation, source, army_id, *, corps_ids=None, national_source=None,
+                             require_terminal=False):
+        targets = self.supply_logistics_targets(nation)
+        terminal = next((uid for uid, role in targets.items()
+                         if role == "Supply Terminal" and self.units[uid]["hex_key"] == source), None)
+        if terminal is None or not targets.get(army_id, "").endswith("Army HQ"):
+            raise ValueError("Choose a verified Supply Terminal and Army HQ of the same nation.")
+        verification = None
+        if require_terminal or national_source is not None:
+            verification = self.verify_continental_terminal(nation, source, national_source)
+            if not verification.operational:
+                raise ValueError(verification.report)
+            terminal = verification.terminal_id
+        first = self.trace_counter_supply(army_id, source, hq_nation=nation)
+        if verification is not None:
+            first = ContinentalSupplyTrace(f"{verification.report}\n\n{first.report}", first.found)
+        corps = {}
+        if first.found:
+            army_hex = self.units[army_id]["hex_key"]
+            for uid, role in targets.items():
+                if (role.endswith("Corps HQ") and "Engineer" not in role
+                        and (corps_ids is None or uid in corps_ids)):
+                    corps[uid] = self.trace_counter_supply(uid, army_hex, hq_nation=nation)
+        return terminal, first, corps
+
+    def record_supply_logistics(self, nation, key, operation, *, lp_thirds=0, gsp=0, unit_id=None,
+                                terminal_confirmed=False, army_id=None, corps_id=None, national_source=None):
+        substep = current_substep(self.turn_state)["substep_id"]
+        permitted = {
+            "receipt": {"initial_supply_and_events", "initial_administration"},
+            "convert": {"initial_supply_and_events", "initial_administration"},
+            "army_lp": {"initial_supply_and_events", "initial_administration"},
+            "gsp_general": {"initial_supply_and_events"},
+            "gsp_offensive": {"combat_declare_all_attacks"},
+            "hq_offensive": {"combat_declare_all_attacks"},
+        }
+        side = phasing_side(self.turn_state)
+        nations = {nationality_key(row["name"]) for row in self.player_setup["nations"] if row["allegiance"] == side}
+        if (not self.board_records or self.history_blocked() or substep not in permitted.get(operation, ())
+                or nation not in nations or self.hexes.get(key, {}).get("owner_side") != side):
+            raise ValueError("This supply operation needs the appropriate phase and a phasing-side stockpile hex.")
+        payload = {"operation": operation, "side": side, "nation": nation, "hex_key": key,
+                   "player_turn": self.movement_window()[:2], "lp_thirds": lp_thirds, "gsp": str(gsp)}
+        changes = []
+        location = self.mapped_hex_reference(key)
+        if operation == "receipt":
+            logistics_delta(payload)
+            description = f"Recorded {format_fraction(Fraction(lp_thirds, 3))} LP and {gsp} GSP received at {location}"
+        elif operation == "convert":
+            logistics_delta(payload)
+            description = f"Converted {format_fraction(Fraction(lp_thirds, 3))} LP to {7 * lp_thirds} GSP at {location}"
+        elif operation == "army_lp":
+            if terminal_confirmed is not True:
+                raise ValueError("Confirm the national source, completed emplacement and HQ assignments before allocating LP.")
+            terminal, route, _ = self.trace_continental_hq(
+                nation, key, unit_id, corps_ids=(), national_source=national_source, require_terminal=True,
+            )
+            if not route.found:
+                raise ValueError(route.report)
+            payload.update(army_id=unit_id, terminal_id=terminal, national_source=list(national_source), route=route.report)
+            description = f"Allocated 1/3 LP at {location} to {self.units[unit_id]['name']}"
+        elif operation == "hq_offensive":
+            if terminal_confirmed is not True:
+                raise ValueError("Confirm the national source, completed emplacement and HQ assignments before distributing Offensive Supply.")
+            targets = self.supply_logistics_targets(nation)
+            recipient = self.units.get(unit_id)
+            if unit_id not in targets or self.ground_supply_status(recipient) != "General":
+                raise ValueError("Choose a ground counter of this nation already in General Supply.")
+            definition = self.load_unit_definitions_lookup()[recipient["type_id"]]
+            face = identified_face(recipient, recipient.get("face_assignment") or definition, self.counter_project_dir)
+            if self.combat_stacking_points(definition, face, recipient["name"]) <= 0:
+                raise ValueError("Choose a recipient with positive stacking points.")
+            terminal, first, corps = self.trace_continental_hq(
+                nation, key, army_id, corps_ids=(corps_id,), national_source=national_source, require_terminal=True,
+            )
+            if not first.found:
+                raise ValueError(first.report)
+            route = [first.report]
+            if corps_id is None:
+                if recipient["hex_key"] != self.units[army_id]["hex_key"]:
+                    raise ValueError("A direct Army HQ recipient must be stacked with the Army HQ.")
+            else:
+                if corps_id not in corps or not corps[corps_id].found:
+                    raise ValueError("The selected Corps HQ needs a verified supply leg from this Army HQ.")
+                corps_hex = self.units[corps_id]["hex_key"]
+                if recipient["hex_key"] != corps_hex:
+                    if not any(neighbor == recipient["hex_key"] for neighbor, _ in self.movement_neighbors(corps_hex, {})):
+                        raise ValueError("The recipient must stack with or be adjacent to the selected Corps HQ.")
+                    adjacent = self.trace_counter_supply(unit_id, corps_hex, adjacent_only=True)
+                    if not adjacent.found:
+                        raise ValueError(adjacent.report)
+                    route.append(adjacent.report)
+                route.insert(1, corps[corps_id].report)
+            payload.update(army_id=army_id, corps_id=corps_id, terminal_id=terminal,
+                           national_source=list(national_source), route="\n\n".join(route))
+            changes.append({"unit_id": unit_id, "before": recipient,
+                            "after": self._ground_supply_assessment(recipient, "Offensive")})
+            description = f"Distributed Offensive Supply through {self.units[army_id]['name']} to {recipient['name']}"
+        else:
+            definitions = self.load_unit_definitions_lookup()
+            targets = self.supply_logistics_targets(nation)
+            if unit_id not in targets:
+                raise ValueError("Choose an eligible ground counter of the stockpile's nation.")
+            before = self.units[unit_id]
+            if before["hex_key"] != key and not any(neighbor == before["hex_key"]
+                                                     for neighbor, _ in self.movement_neighbors(key, {})):
+                raise ValueError("Direct GSP spending requires the unit to stack with or be adjacent to the stockpile.")
+            current = self.ground_supply_status(before)
+            status = "General" if operation == "gsp_general" else "Offensive"
+            if (status == "General" and current in ("General", "Offensive")
+                    or status == "Offensive" and current != "General"):
+                raise ValueError("General spending requires an unsupplied or unresolved counter. Offensive spending requires General Supply.")
+            definition = definitions[before["type_id"]]
+            face = identified_face(before, before.get("face_assignment") or definition, self.counter_project_dir)
+            points = self.combat_stacking_points(definition, face, before["name"])
+            if points <= 0:
+                raise ValueError("Direct GSP spending needs a ground counter with positive stacking points.")
+            payload["gsp"] = str(points)
+            after = self._ground_supply_assessment(before, status)
+            changes.append({"unit_id": unit_id, "before": before, "after": after})
+            description = f"Spent {format_fraction(points)} GSP at {location} for {before['name']} ({status})"
+        payload["counter_changes"] = changes
+        history = self.action_history
+        supply_balances([*history["entries"][:history["cursor"]], {"kind": "supply_logistics", "payload": payload}])
+        append_event(history, "supply_logistics", payload, description)
+        self.units.update((change["unit_id"], change["after"]) for change in changes)
+        self.stack_changed.emit()
+        self.history_changed.emit()
+        return description
+
     def advance_turn_phase(self):
         if not self.board_records or self.history_blocked():
             raise ValueError("Load a campaign and finish movement/mapping before advancing the phase.")
+        if current_substep(self.turn_state)["substep_id"] == "initial_supply_and_events":
+            window = self.movement_window()[:2]
+            unreviewed, pending = [], []
+            for unit in self.units.values():
+                if self.ground_supply_status(unit) not in ("U2", "U3"):
+                    continue
+                if unit.get("ground_supply", {}).get("player_turn") != window:
+                    unreviewed.append(unit["name"])
+                elif pending_collapse(unit, window):
+                    pending.append(unit["name"])
+            for names, task in ((unreviewed, "Reassess carried U2/U3 supply"), (pending, "Resolve pending collapse checks")):
+                if names:
+                    extra = f" and {len(names) - 3} more" if len(names) > 3 else ""
+                    raise ValueError(f"{task} in Supply Review for {', '.join(names[:3])}{extra}.")
         before = deepcopy(self.turn_state)
         overstacked, _ = self.audit_campaign_stacking()
         legality = check_turn_advance_legality(
@@ -973,11 +2766,53 @@ class MapView(QGraphicsView):
             return False
         cursor = self.action_history["cursor"]
         entry = self.action_history["entries"][cursor if redo else cursor - 1]
+        changes = ownership_changes(entry)
+        expected_owner, target_owner = ("before", "after") if redo else ("after", "before")
+        if any(tuple(change["key"]) not in self.hexes
+               or self.hexes[tuple(change["key"])].get("owner_side") != change[expected_owner]
+               for change in changes):
+            self.window().statusBar().showMessage("Cannot apply history: hex ownership has changed.")
+            return False
+        if entry["kind"] in ("combat_losses", "combat_retreat", "combat_advance", "supply_collapse", "supply_batch", "supply_logistics"):
+            expected, target = ("before", "after") if redo else ("after", "before")
+            payload = entry["payload"]
+            losses = counter_changes(entry)
+            supply_action = entry["kind"] in ("supply_collapse", "supply_batch", "supply_logistics")
+            wrong_turn = (self.movement_window()[:2] != payload["player_turn"]
+                          if supply_action else self.turn_state != payload[f"{expected}_turn"])
+            if (wrong_turn
+                    or any(self.units.get(change["unit_id"]) != change[expected] for change in losses)):
+                self.window().statusBar().showMessage("Cannot apply history: turn or counter state has changed.")
+                return False
+            if entry["kind"] in ("supply_batch", "supply_logistics"):
+                self.units.update((change["unit_id"], deepcopy(change[target])) for change in losses)
+                self.action_history["cursor"] += 1 if redo else -1
+                self.stack_changed.emit()
+                self.history_changed.emit()
+                return True
+            try:
+                pixmaps = {change["unit_id"]: face_pixmap(change[target], self.counter_project_dir)
+                           for change in losses if change[target] is not None}
+            except ValueError as error:
+                self.window().statusBar().showMessage(str(error))
+                return False
+            if not supply_action:
+                self.turn_state = validate_turn_state(payload[f"{target}_turn"])
+            self.apply_hex_ownership(changes, target_owner)
+            self.action_history["cursor"] += 1 if redo else -1
+            self.apply_combat_counter_snapshots(losses, target, pixmaps)
+            self.turn_changed.emit()
+            self.history_changed.emit()
+            self.window().statusBar().showMessage(f"{'Redid' if redo else 'Undid'}: {entry['description']}")
+            return True
         if entry["kind"] in EVENT_ACTIONS:
-            if entry["kind"] in ("turn_advance", "weather_roll"):
+            if entry["kind"] in ("turn_advance", "weather_roll", "initiative_check", *COMBAT_TURN_ACTIONS):
                 target_turn = entry["payload"]["after_turn" if redo else "before_turn"]
                 self.turn_state = validate_turn_state(target_turn)
                 self.turn_changed.emit()
+            if entry["kind"] == "hex_ownership":
+                self.apply_hex_ownership(changes, target_owner)
+                self.stack_changed.emit()
             # Results are stored facts: redo reactivates the record, never rerolls.
             self.action_history["cursor"] += 1 if redo else -1
             self.history_changed.emit()
@@ -1005,6 +2840,7 @@ class MapView(QGraphicsView):
         if target is not None:
             self.units[uid] = target
             self.render_counter(uid, pixmap)
+        self.apply_hex_ownership(changes, target_owner)
         for key in affected:
             self.layout_stack(key)
         key = (target or expected)["hex_key"]
@@ -1172,6 +3008,8 @@ class MapView(QGraphicsView):
 
             if not isinstance(restored.get("units"), list):
                 raise ValueError("Invalid units list in a hex record.")
+            if restored.get("owner_side") not in (*SIDES, None):
+                raise ValueError("Invalid hex owner in the campaign save.")
 
             restored_hexes[key] = restored
 
@@ -1225,9 +3063,10 @@ class MapView(QGraphicsView):
                                            self.canonical_hex_key, restored_hexes)
         # Validate every stored face assignment before replacing the campaign.
         for entry in restored_history["entries"]:
-            for snapshot in (entry["before"], entry["after"]):
-                if snapshot is not None:
-                    face_pixmap(snapshot, self.counter_project_dir)
+            for change in counter_changes(entry):
+                for snapshot in (change["before"], change["after"]):
+                    if snapshot is not None:
+                        face_pixmap(snapshot, self.counter_project_dir)
 
         restored_setup = (validate_setup(data["player_setup"]) if "player_setup" in data
                           else default_setup(initial_roster()))
@@ -1295,12 +3134,20 @@ class MapView(QGraphicsView):
 
         point = self.mapToScene(event.position().toPoint())
 
+        if self.attack_target_items:
+            self.declare_attack_at(point)
+            return
+
+        if self.border_tool:
+            self.click_border_tool(point)
+            return
+
         if self.moving_unit_id is not None:
             target_rec = self.find_hex_at(point)
             if target_rec:
                 self.move_counter_to(target_rec["key"])
             else:
-                self.report_move_feedback("Click an adjacent playable hex to step.")
+                self.report_move_feedback("Click a playable destination hex.", rejected=True)
             return
 
         if self.weather_fill_enabled:
@@ -1400,7 +3247,7 @@ class MapView(QGraphicsView):
             uid = item.data(0)
             if isinstance(uid, str) and uid in self.units:
                 _, x, y = self.hex_key_geometry(self.units[uid]["hex_key"])
-                self.select_campaign_point(QPointF(x, y))
+                self.select_campaign_point(QPointF(x, y), center=False)
                 self.select_unit(uid)
                 return
         if self.movement_blocked_reasons or self.movement_unknown_reasons:
@@ -1409,13 +3256,14 @@ class MapView(QGraphicsView):
                 key = self.canonical_hex_key(target["key"])
                 reason = self.movement_blocked_reasons.get(key) or self.movement_unknown_reasons.get(key)
                 if reason:
-                    self.report_move_feedback(reason)
+                    self.report_move_feedback(reason, rejected=True)
                     return
         self.select_unit(None)
-        self.select_campaign_point(point)
+        self.select_campaign_point(point, center=False)
 
     def set_terrain_brush(self, enabled, properties):
         if enabled:
+            self.stop_border_tool()
             self.cancel_counter_move()
             self.weather_brush_enabled = False
         self.terrain_brush_enabled = enabled
@@ -1440,6 +3288,7 @@ class MapView(QGraphicsView):
 
     def set_weather_brush(self, enabled, zone_code):
         if enabled:
+            self.stop_border_tool()
             self.cancel_counter_move()
             self.terrain_brush_enabled = False
         self.weather_brush_enabled = enabled
@@ -1461,6 +3310,7 @@ class MapView(QGraphicsView):
 
     def set_weather_fill(self, enabled, zone_code):
         if enabled:
+            self.stop_border_tool()
             self.cancel_counter_move()
             self.terrain_brush_enabled = False
             self.weather_brush_enabled = False
@@ -1572,12 +3422,15 @@ class MapView(QGraphicsView):
 
         self.brush_touched.add(key)
 
-        updated = self.map_definitions.get(key, {}).copy()
+        previous = self.map_definitions.get(key, {})
+        updated = previous.copy()
         if self.weather_brush_enabled:
             updated["weather_zone"] = self.weather_brush_zone
         else:
             updated.update(self.terrain_brush_properties)
+            invalidate_terrain_component(previous, updated)
         self.map_definitions[key] = updated
+        self.overlay_cache.clear()
 
         self.viewport().update()
 
@@ -1723,6 +3576,7 @@ class MapView(QGraphicsView):
             self.setFocus()
             self.press_position = event.position().toPoint()
             self.drag_started = False
+            self.clear_move_preview()
 
         super().mousePressEvent(event)
     
@@ -1744,6 +3598,12 @@ class MapView(QGraphicsView):
                 self.drag_started = True
 
         super().mouseMoveEvent(event)
+        if self.moving_unit_id is not None and not event.buttons():
+            self.preview_move_at(self.mapToScene(event.position().toPoint()))
+
+    def leaveEvent(self, event):
+        self.clear_move_preview()
+        super().leaveEvent(event)
 
     def mouseReleaseEvent(self, event):
         if (
@@ -1956,6 +3816,7 @@ class MapView(QGraphicsView):
         definitions = self.map_definitions.copy()
         updated = previous.copy()
         updated.update(properties)
+        invalidate_terrain_component(previous, updated)
         definitions[key] = updated
 
         definitions = synchronize_sides(
@@ -1977,34 +3838,14 @@ class MapView(QGraphicsView):
         self.viewport().update()
 
     def transport_pen(self, transport_type):
-        styles = {
-            "Tarmac Road" : ('#FFD54F', 7, Qt.PenStyle.SolidLine),
-            "Gravel Road" : ("#FF9800", 5, Qt.PenStyle.DashLine),
-            "Track" : ("#FF9800", 3, Qt.PenStyle.DotLine),
-            "High Capacity Railway": (
-                "#00E5FF", 3 , Qt.PenStyle.SolidLine
-            ),
-            "Low Capacity Railway" : (
-                "#00E5FF", 3, Qt.PenStyle.DashLine
-            ),
-            "Broad Gauge High Cap RR" : (
-                "#E040FB", 3, Qt.PenStyle.SolidLine
-            ),
-            "Broad Gauge Low Cap RR" : (
-                "#E040FB", 3, Qt.PenStyle.DashLine
-            ),
-            "High Capacity Ferry" : (
-                "#76FF03", 5, Qt.PenStyle.DashLine
-            ),
-            "Ferry" : ("#76FF03", 3, Qt.PenStyle.DotLine),
-        }
+        return transport_pen(transport_type)
 
-        color, width, style = styles[transport_type]
-        pen = QPen(QColor(color))
-        pen.setWidthF(width)
-        pen.setStyle(style)
-        pen.setCosmetic(True)
-        return pen
+    def add_transport_stroke(self, path, pen, transport_type):
+        item = TransportStroke(path, pen)
+        item.setZValue(92 if "Railway" in transport_type or "RR" in transport_type else 90)
+        item.setVisible(self.transport_lines_visible)
+        self.map_scene.addItem(item)
+        return item
 
     def refresh_transport_summary(self, *_):
         key = self.selected_hex_key
@@ -2405,18 +4246,14 @@ class MapView(QGraphicsView):
 
         self.excluded_transport_connections = excluded_connections
 
-        for segment_key, segment, path, pen in prepared:
-            item = self.map_scene.addPath(path, pen)
-            is_railway = (
-                "Railway" in segment["type"]
-                or "RR" in segment["type"]
-            )
-            item.setZValue(92 if is_railway else 90)
-            item.setAcceptedMouseButtons(Qt.MouseButton.NoButton)
-            item.setVisible(self.transport_lines_visible)
+        for segment in self.transport_segments.values():
+            self.map_scene.removeItem(segment["item"])
+        self.transport_segments.clear()
 
-            segment["item"] = item
+        for segment_key, segment, path, pen in prepared:
+            segment["item"] = self.add_transport_stroke(path, pen, segment["type"])
             self.transport_segments[segment_key] = segment
+        self.viewport().update()
 
     def draw_transport_to(self, point):
         target = self.find_hex_at(point)
@@ -2540,6 +4377,7 @@ class MapView(QGraphicsView):
             self.map_scene.removeItem(segment["item"])
             self.transport_anchor = None 
             self.refresh_transport_summary()
+            self.viewport().update()
 
             self.window().statusBar().showMessage(
                 f"Erased {self.transport_draw_type} connection"
@@ -2562,18 +4400,7 @@ class MapView(QGraphicsView):
 
             pen = self.transport_pen(self.transport_draw_type)
 
-            item = self.map_scene.addPath(path, pen)
-
-            #Railways appear above the wider road lines.
-            is_railway = (
-                "Railway" in self.transport_draw_type
-                or "RR" in self.transport_draw_type
-            )
-            item.setZValue(92 if is_railway else 90)
-            item.setAcceptedMouseButtons(
-                Qt.MouseButton.NoButton
-            )
-            item.setVisible(self.transport_lines_visible)
+            item = self.add_transport_stroke(path, pen, self.transport_draw_type)
 
             self.transport_segments[segment_key] = {
                 "source_key" : source["key"],
@@ -2619,6 +4446,8 @@ class MapView(QGraphicsView):
 
     def set_transport_draw_mode(self, enabled, transport_type):
         if enabled:
+            self.stop_border_tool()
+        if enabled:
             self.cancel_counter_move()
         self.transport_draw_mode = enabled
         self.stack_changed.emit()
@@ -2638,6 +4467,7 @@ class MapView(QGraphicsView):
 
     def set_edge_pick_mode(self, enabled):
         if enabled:
+            self.stop_border_tool()
             self.cancel_counter_move()
         self.edge_pick_mode = enabled
         self.stack_changed.emit()
@@ -2646,7 +4476,7 @@ class MapView(QGraphicsView):
             self.map_scene.removeItem(self.edge_highlight)
             self.edge_highlight = None
     
-    def select_campaign_point(self, point):
+    def select_campaign_point(self, point, *, center=True):
         """Select the hex at a campaign position."""
 
         for board_id, record in self.board_records.items():
@@ -2729,8 +4559,10 @@ class MapView(QGraphicsView):
                     properties,
                 )
 
-                self.debug_marker.setPos(campaign_x, campaign_y)
-                self.centerOn(self.debug_marker)
+                if self.debug_marker is not None:
+                    self.debug_marker.setPos(campaign_x, campaign_y)
+                if center:
+                    self.centerOn(campaign_x, campaign_y)
 
                 self.window().statusBar().showMessage(
                     f"{board_id} | {region['name']}:{number}"
@@ -2746,6 +4578,11 @@ class MapView(QGraphicsView):
         return False 
 
     def keyPressEvent(self, event):
+        if self.attack_target_items and event.key() == Qt.Key.Key_Escape:
+            self.cancel_ground_attack_selection()
+            self.window().statusBar().showMessage("Attack selection cancelled.")
+            event.accept()
+            return
         if self.moving_unit_id is not None:
             if event.key() == Qt.Key.Key_Escape:
                 self.cancel_counter_move()
@@ -2852,177 +4689,193 @@ class MapView(QGraphicsView):
             item = segment.get("item")
             if item is not None:
                 item.setVisible(self.transport_lines_visible)
+        self.viewport().update()
+
+    def set_ownership_overlay(self, enabled):
+        self.ownership_overlay_enabled = enabled
+        self.viewport().update()
+
+    def set_border_overlay(self, enabled):
+        self.border_overlay_enabled = enabled
+        self.viewport().update()
+
+    def overlay_paths(self, mode):
+        boards = tuple((key, record["origin"]) for key, record in self.board_records.items())
+        links = tuple(self.transport_segments) if mode == "transport" else ()
+        token = (boards, links)
+        records = self.hexes if mode == "ownership" else self.map_definitions
+        cached = self.overlay_cache.get(mode)
+        if cached and cached[0] is records and cached[1] == token:
+            return cached[2]
+
+        linked = {segment[field] for segment in self.transport_segments.values()
+                  for field in ("source_key", "target_key")} if mode == "transport" else set()
+        grids = {(board, region["name"]): region["grid"]
+                 for board, _ in boards for region in barbarossa_grids[board]["regions"]}
+        origins = dict(boards)
+        tiles = {}
+        labels = {}
+        base = QPainterPath()
+        base.setFillRule(Qt.FillRule.WindingFill)
+        if mode not in ("ownership", "border"):
+            for board, (ox, oy) in boards:
+                for region in barbarossa_grids[board]["regions"]:
+                    base.addPolygon(QPolygonF([QPointF(ox + x, oy + y) for x, y in region["boundary"]]))
+                    base.closeSubpath()
+
+        for key, props in records.items():
+            grid = grids.get(key[:2])
+            if grid is None or not is_playable_hex(*key):
+                continue
+            if mode == "terrain":
+                value = "Verified" if terrain_component_verified(props) else props.get("review_status")
+                value = {"Verified": "Verified", "Suggested": "Draft", "In progress": "Draft"}.get(value)
+            elif mode == "transport":
+                value = props.get("transport_review_status")
+                value = ("Linked" if key in linked else "Empty") if value == "Verified" else (
+                    "Draft" if value == "In progress" else None)
+            elif mode == "weather":
+                value = props.get("weather_zone", "").strip()
+            elif mode == "ownership":
+                value = props.get("owner_side")
+            else:
+                value = tuple(int(side) for side, entry in props.get("hexsides", {}).items()
+                              if side in "012345" and len(side) == 1 and entry.get("border") == "International Border")
+            if not value:
+                continue
+            ox, oy = origins[key[0]]
+            x, y = hex_center(grid, *key[2:])
+            x, y = x + ox, y + oy
+            tile = int(x // 1500), int(y // 1500)
+            vertices = hex_vertices(grid, x, y)
+            style = "Border" if mode == "border" else value
+            layer_key = (*tile, style)
+            layer = tiles.get(layer_key)
+            if layer is None:
+                layer = tiles[layer_key] = QPainterPath()
+                layer.setFillRule(Qt.FillRule.WindingFill)
+            if mode == "border":
+                for side in value:
+                    layer.moveTo(*vertices[side])
+                    layer.lineTo(*vertices[(side + 1) % 6])
+            else:
+                layer.addPolygon(QPolygonF([QPointF(*vertex) for vertex in vertices]))
+                layer.closeSubpath()
+            if mode == "weather":
+                labels.setdefault(tile, []).append((x, y, value))
+
+        geometry = (base, [(style, layer.boundingRect(), layer) for (*_, style), layer in tiles.items()], labels, {})
+        self.overlay_cache[mode] = (records, token, geometry)
+        return geometry
+
+    def draw_review_layer(self, painter, rect, mode, colors, background=None):
+        base, tiles, labels, rasters = self.overlay_paths(mode)
+        scale = QStyleOptionGraphicsItem.levelOfDetailFromTransform(painter.worldTransform())
+        overview = mode != "border" and scale < .12
+        painter.save()
+        painter.setPen(Qt.PenStyle.NoPen)
+        if background is not None:
+            painter.fillPath(base, background)
+        if mode == "border":
+            pen = QPen(BORDER_COLOR, 2)
+            pen.setCosmetic(True)
+            painter.setPen(pen)
+        clip = rect.adjusted(-2, -2, 2, 2)
+        for index, (style, bounds, path) in enumerate(tiles):
+            if not clip.intersects(bounds.adjusted(-1, -1, 1, 1)):
+                continue
+            if mode == "border":
+                painter.drawPath(path)
+            elif overview:
+                if index not in rasters:
+                    rasters[index] = self.raster_overlay_path(path, bounds, colors[style])
+                target, image = rasters[index]
+                painter.drawImage(target, image, QRectF(image.rect()))
+            else:
+                painter.fillPath(path, colors[style])
+        if labels and scale >= 0.12:
+            painter.setFont(QFont("Arial", 22, QFont.Weight.Bold))
+            painter.setPen(QColor(15, 24, 35, 220))
+            for (tx, ty), entries in labels.items():
+                if not QRectF(tx * 1500 - 45, ty * 1500 - 45, 1590, 1590).intersects(rect):
+                    continue
+                for x, y, label in entries:
+                    bounds = QRectF(x - 45, y - 25, 90, 50)
+                    if bounds.intersects(rect):
+                        painter.drawText(bounds, Qt.AlignmentFlag.AlignCenter, label)
+        painter.restore()
+
+    @staticmethod
+    def raster_overlay_path(path, bounds, color):
+        # Store tiles at roughly one-eighth scale and keep scene coordinates.
+        # Align tile sample origins so smaller raster tiles have no seams.
+        step = 8
+        left, top = floor(bounds.left() / step) - 1, floor(bounds.top() / step) - 1
+        width = ceil(bounds.right() / step) + 1 - left
+        height = ceil(bounds.bottom() / step) + 1 - top
+        image = QImage(width, height, QImage.Format.Format_ARGB32_Premultiplied)
+        image.fill(Qt.GlobalColor.transparent)
+        painter = QPainter(image)
+        painter.translate(-left, -top)
+        painter.scale(1 / step, 1 / step)
+        painter.fillPath(path, color)
+        painter.end()
+        return QRectF(left * step, top * step, width * step, height * step), image
 
     def draw_transport_review(self, painter, rect):
-        if not self.transport_review_overlay_enabled:
-            return 
-
-        colors = {
-            "Unknown" : QColor(240, 70, 70, 65),
-            "In progress" : QColor(255, 185, 0, 85),
-            "Verified" : QColor(40, 210, 90, 85),
-        }
-
-        painter.save()
-        painter.setPen(Qt.PenStyle.NoPen)
-
-        #Unreviewed regions begin with a red background. 
-        painter.setBrush(colors["Unknown"])
-
-        for board_id, record in self.board_records.items():
-            origin_x, origin_y = record["origin"]
-
-            for region in barbarossa_grids[board_id]["regions"]:
-                polygon = QPolygonF([
-                    QPointF(origin_x + x, origin_y + y)
-                    for x,y in region["boundary"]
-                ])
-
-                if polygon.boundingRect().intersects(rect):
-                    painter.drawPolygon(polygon)
-        
-
-        for key, properties in self.map_definitions.items():
-            status = properties.get(
-                "transport_review_status", "Unknown"
-            )
-
-            if status not in ("In progress", "Verified"):
-                continue
-
-            board_id, region_name, column, row = key
-
-            if board_id not in self.board_records:
-                continue
-
-            if not is_playable_hex(
-                board_id, region_name, column, row
-            ):
-                continue 
-
-            region = next(
-                (
-                    entry
-                    for entry in barbarossa_grids[board_id]["regions"]
-                    if entry["name"] == region_name
-                ),
-                None,
-            )
-
-            if region is None:
-                continue 
-
-            local_x, local_y = hex_center(
-                region["grid"], column, row
-            )
-            origin_x, origin_y = (
-                self.board_records[board_id]["origin"]
-            )
-
-            polygon = QPolygonF([
-                QPointF(x,y)
-                for x,y in hex_vertices(
-                    region["grid"],
-                    origin_x + local_x,
-                    origin_y + local_y
-                )
-            ])
-
-            if polygon.boundingRect().intersects(rect):
-                painter.setBrush(colors[status])
-                painter.drawPolygon(polygon)
-
-        painter.restore()
+        if self.transport_review_overlay_enabled:
+            self.draw_review_layer(painter, rect, "transport", TRANSPORT_COLORS, TRANSPORT_UNREVIEWED)
 
     def drawForeground(self, painter, rect):
-
-
         super().drawForeground(painter, rect)
-
         if self.weather_overlay_enabled:
             self.draw_weather_overlay(painter, rect)
-            return
-
-        if self.transport_review_overlay_enabled:
+        elif self.transport_review_overlay_enabled:
             self.draw_transport_review(painter, rect)
-            return
-        
-        if not self.review_overlay_enabled:
-            return
+        elif self.review_overlay_enabled:
+            self.draw_review_layer(painter, rect, "terrain", TERRAIN_COLORS, TERRAIN_UNREVIEWED)
+        elif self.ownership_overlay_enabled:
+            self.draw_review_layer(painter, rect, "ownership", OWNERSHIP_COLORS)
+        if self.border_tool or self.border_overlay_enabled:
+            self.draw_review_layer(painter, rect, "border", {})
 
-        painter.save()
-        painter.setPen(Qt.PenStyle.NoPen)
+    def paintEvent(self, event):
+        super().paintEvent(event)
+        sections = self.map_legend_sections() if self.board_records else []
+        self.map_legend.show_sections(self.viewport().geometry(), sections)
 
-        #Wash every defined region red: unedited means unknown.
-        painter.setBrush(QColor(220, 65, 65, 45))
-
-        for board_id, record in self.board_records.items():
-            definition = barbarossa_grids.get(board_id)
-
-            if definition is None:
-                continue
-
-            origin_x, origin_y = record["origin"]
-
-            for region in definition["regions"]:
-                polygon = QPolygonF([
-                    QPointF(origin_x + x, origin_y + y)
-                    for x,y in region["boundary"]
-                ])
-
-                if polygon.boundingRect().intersects(rect):
-                    painter.drawPolygon(polygon)
-
-
-        colors = {
-            "Verified" : QColor(30, 200, 90, 110),
-            "Suggested" : QColor(255, 185, 25, 110),
-            "In progress" : QColor(255, 185, 25, 110),
-        }
-
-        for key, properties in self.map_definitions.items():
-            color = colors.get(properties.get("review_status"))
-
-            if color is None:
-                continue
-
-            board_id, region_name, column, row = key
-            record = self.board_records.get(board_id)
-
-            if record is None:
-                continue
-
-            region = next(
-                ( 
-                    region 
-                    for region in barbarossa_grids[board_id]["regions"]
-                    if region["name"] == region_name
-                ),
-                None,
+    def map_legend_sections(self):
+        sections = []
+        if self.weather_overlay_enabled:
+            sections.append(("Weather zones", [*WEATHER_COLORS.items(), ("Unmapped", WEATHER_UNMAPPED)]))
+        elif self.transport_review_overlay_enabled:
+            sections.append(("Transport review", [
+                ("Verified · saved routes", TRANSPORT_COLORS["Linked"]),
+                ("Verified · no saved routes", TRANSPORT_COLORS["Empty"]),
+                ("In progress", TRANSPORT_COLORS["Draft"]),
+                ("Unreviewed", TRANSPORT_UNREVIEWED),
+            ]))
+        elif self.review_overlay_enabled:
+            sections.append(("Terrain review", [
+                ("Terrain verified", TERRAIN_COLORS["Verified"]),
+                ("In progress", TERRAIN_COLORS["Draft"]),
+                ("Unreviewed", TERRAIN_UNREVIEWED),
+            ]))
+        elif self.ownership_overlay_enabled:
+            sections.append(("Recorded hex ownership", [
+                *((side.title(), color) for side, color in OWNERSHIP_COLORS.items()),
+                ("Unassigned", None),
+            ]))
+        if self.transport_lines_visible and self.transport_segments:
+            entries = (
+                ("Road", "Tarmac Road"), ("Track", "Track"), ("Standard-gauge rail", "High Capacity Railway"),
+                ("Broad-gauge rail", "Broad Gauge High Cap RR"), ("Ferry", "Ferry"),
+                ("Low-capacity rail", "Low Capacity Railway"),
             )
-
-            if region is None:
-                continue
-
-            local_x, local_y = hex_center(
-                region["grid"], column, row
-            )
-            origin_x, origin_y = record["origin"]
-
-            polygon = QPolygonF([
-                QPointF(x,y)
-                for x, y in hex_vertices(
-                    region["grid"],
-                    origin_x + local_x, 
-                    origin_y + local_y
-                )
-            ])
-
-            if polygon.boundingRect().intersects(rect):
-                painter.setBrush(color)
-                painter.drawPolygon(polygon)
-
-        painter.restore()
+            sections.append(("Saved transport lines", [(label, transport_pen(kind)) for label, kind in entries]))
+        if self.border_tool or self.border_overlay_enabled:
+            sections.append(("Borders", [("International border", QPen(BORDER_COLOR, 2))]))
+        return sections
 
     def find_hex_at(self, point): 
         """Look up a hex without selecting or modifying it."""
@@ -3244,90 +5097,26 @@ class MapView(QGraphicsView):
         self.viewport().update()
 
     def draw_weather_overlay(self, painter, rect):
-        zone_colors = {
-            "A": QColor(120, 220, 255, 95),
-            "SA": QColor(70, 140, 255, 95),
-            "CC": QColor(150, 90, 235, 95),
-            "GP": QColor(60, 200, 100, 95),
-            "ST": QColor(245, 195, 50, 95),
-            "HC": QColor(40, 175, 165, 95),
-            "CD": QColor(245, 130, 50, 95),
-            "MW": QColor(240, 80, 120, 95),
-            "NW": QColor(210, 60, 200, 95),
-        }
-
-        painter.save()
-        painter.setPen(Qt.PenStyle.NoPen)
-        painter.setBrush(QColor(220, 65, 65, 35))
-
-        for board_id, record in self.board_records.items():
-            definition = barbarossa_grids.get(board_id)
-            if definition is None:
+        _, tiles, _, _ = self.overlay_paths("weather")
+        colors = {}
+        for zone, _, _ in tiles:
+            if zone in colors:
                 continue
-            origin_x, origin_y = record["origin"]
-            for region in definition["regions"]:
-                polygon = QPolygonF([
-                    QPointF(origin_x + x, origin_y + y)
-                    for x, y in region["boundary"]
-                ])
-                if polygon.boundingRect().intersects(rect):
-                    painter.drawPolygon(polygon)
+            parent, subzone = parse_climate_zone_parts(zone)
+            color = QColor(WEATHER_COLORS.get(parent or zone, QColor(200, 200, 200, 95)))
+            if subzone and parent and color.hsvHue() >= 0:
+                hue = (color.hsvHue() + (int(subzone[len(parent):]) % 5) * 14) % 360
+                color.setHsv(hue, color.saturation(), color.value(), 105)
+            colors[zone] = color
+        self.draw_review_layer(painter, rect, "weather", colors, WEATHER_UNMAPPED)
 
-        draw_labels = self.transform().m11() >= 0.12
-        if draw_labels:
-            painter.setFont(QFont("Arial", 22, QFont.Weight.Bold))
-
-        for key, properties in self.map_definitions.items():
-            zone = properties.get("weather_zone", "").strip()
-            if not zone:
-                continue
-            board_id, region_name, column, row = key
-            record = self.board_records.get(board_id)
-            if record is None or not is_playable_hex(board_id, region_name, column, row):
-                continue
-            region = next(
-                (r for r in barbarossa_grids[board_id]["regions"] if r["name"] == region_name),
-                None,
-            )
-            if region is None:
-                continue
-            local_x, local_y = hex_center(region["grid"], column, row)
-            origin_x, origin_y = record["origin"]
-            cx, cy = origin_x + local_x, origin_y + local_y
-            polygon = QPolygonF([
-                QPointF(x, y)
-                for x, y in hex_vertices(region["grid"], cx, cy)
-            ])
-            if not polygon.boundingRect().intersects(rect):
-                continue
-            painter.setPen(Qt.PenStyle.NoPen)
-            parent_code, sub_code = parse_climate_zone_parts(zone)
-            base_color = zone_colors.get(parent_code or zone, QColor(200, 200, 200, 95))
-            fill_color = QColor(base_color)
-            if sub_code and parent_code and base_color.hsvHue() >= 0:
-                sub_num = int(sub_code[len(parent_code):])
-                hue = (base_color.hsvHue() + (sub_num % 5) * 14) % 360
-                fill_color = QColor.fromHsv(hue, base_color.hsvSaturation(), base_color.value(), 105)
-            painter.setPen(Qt.PenStyle.NoPen)
-            painter.setBrush(fill_color)
-            painter.drawPolygon(polygon)
-            painter.drawPolygon(polygon)
-            if draw_labels:
-                painter.setPen(QColor(15, 15, 15, 220))
-                painter.drawText(
-                    QRectF(cx - 45, cy - 25, 90, 50),
-                    Qt.AlignmentFlag.AlignCenter,
-                    zone,
-                )
-
-        painter.restore()
-
-    def get_hex_ezoi_level(self, key, moving_side):
+    def get_hex_ezoi_level(self, key, moving_side, *, units=None):
         """Calculate highest EZOI level (Full, Reduced, None) exerted into key by enemy units."""
         target = self.canonical_hex_key(key)
         grid, cx, cy = self.hex_key_geometry(target)
         verts = hex_vertices(grid, cx, cy)
         defs = self.load_unit_definitions_lookup()
+        units = self.units if units is None else units
         target_props = self.map_definitions.get(target, {})
         is_target_mtn = "Mountain" in (target_props.get("terrain") or [])
 
@@ -3339,19 +5128,16 @@ class MapView(QGraphicsView):
             if not nrec:
                 continue
             nkey = self.canonical_hex_key(nrec["key"])
-            n_ids = stack_ids(self.units, nkey)
+            n_ids = stack_ids(units, nkey)
             if not n_ids:
                 continue
 
             for uid in n_ids:
-                u = self.units[uid]
+                u = units[uid]
                 udef = defs.get(u["type_id"])
                 if not udef:
                     continue
-                u_nat = udef.get("nationality", "")
-                # Enemy check: Axis vs Allied from player_setup
-                nat_entry = next((n for n in self.player_setup.get("nations", []) if u_nat in n.get("aliases", [n["name"]])), None)
-                if not nat_entry or nat_entry.get("allegiance") == moving_side:
+                if {self.campaign_unit_side(udef), moving_side} != {"axis", "allied"}:
                     continue
 
                 u_info = classify_ground_unit_movement(udef, active_face=self.effective_unit_face(u))
@@ -3360,6 +5146,16 @@ class MapView(QGraphicsView):
                 wz = self.map_definitions.get(nkey, {}).get("weather_zone", "")
                 is_arc = wz.startswith("A") or wz.startswith("SA")
                 zoi = unit_projected_zoi(u_info["value"], is_mountain_hex=is_target_mtn, is_arctic_zone=is_arc)
+                _, supply_cap = ground_supply_effects(self.ground_supply_status(u))
+                committed = self.committed_movement(u)
+                using_administrative = (
+                    (self.moving_unit_id == uid and self.movement_mode == "Administrative")
+                    or (committed and committed["mode"] == "Administrative")
+                )
+                if using_administrative or supply_cap == "None":
+                    zoi = "None"
+                elif supply_cap == "Reduced" and zoi == "Full":
+                    zoi = "Reduced"
                 # Check Major River degradation
                 hs = target_props.get("hexsides", {}).get(str(side_idx), {})
                 zoi = modify_zoi_across_hexside(zoi, hexside_waterway=hs.get("waterway", "None"))
@@ -3372,11 +5168,13 @@ class MapView(QGraphicsView):
         return highest
 
     def clear_move_path_graphics(self):
+        self.clear_move_preview()
         for item in self.move_path_items:
             self.map_scene.removeItem(item)
         self.move_path_items = []
 
     def clear_movement_range(self):
+        self.clear_move_preview()
         for item in self.movement_range_items:
             self.map_scene.removeItem(item)
         self.movement_range_items = []
@@ -3384,6 +5182,63 @@ class MapView(QGraphicsView):
         self.movement_blocked_reasons = {}
         self.movement_unknown_reasons = {}
         self.movement_range_signature = None
+
+    def clear_move_preview(self):
+        if self.move_preview_item is not None:
+            self.map_scene.removeItem(self.move_preview_item)
+            self.move_preview_item = None
+        self.move_preview_hex = None
+        self.move_hint.hide()
+
+    def add_move_trace(self, keys, *, preview=False):
+        path = QPainterPath()
+        for index, key in enumerate(keys):
+            _, x, y = self.hex_key_geometry(key)
+            if index == 0:
+                path.moveTo(x, y)
+            else:
+                path.lineTo(x, y)
+        pen = QPen(QColor("#b8e9ff" if preview else "#f0c984"), 2.5)
+        pen.setCosmetic(True)
+        if preview:
+            pen.setStyle(Qt.PenStyle.DashLine)
+        item = TransportStroke(path, pen)
+        item.setZValue(198 if preview else 199)
+        self.map_scene.addItem(item)
+        return item
+
+    def preview_move_at(self, point):
+        unit = self.units.get(self.moving_unit_id)
+        target = self.find_hex_at(point) if unit else None
+        raw_key = target["key"] if target else None
+        if raw_key == self.move_preview_hex:
+            return
+        self.clear_move_preview()
+        self.move_preview_hex = raw_key
+        if raw_key is None:
+            return
+        key = self.canonical_hex_key(raw_key)
+        if key == unit["hex_key"]:
+            return
+        route = self.movement_routes.get(key)
+        if route is None:
+            reason = self.movement_blocked_reasons.get(key) or self.movement_unknown_reasons.get(key)
+            if reason:
+                self.show_move_hint(f"{target['reference']} · {reason}")
+            return
+        self.move_preview_item = self.add_move_trace(route["path"], preview=True)
+        steps = len(route["path"]) - 1
+        suffix = " · Minimum move" if route.get("minimum_move") else " · Estimated" if route["estimated"] else ""
+        self.show_move_hint(f"{target['reference']} · {format_fraction(route['cost'])} MP · "
+                            f"{steps} {'hex' if steps == 1 else 'hexes'}{suffix}")
+
+    def show_move_hint(self, message):
+        self.move_hint.setMaximumWidth(max(1, min(390, self.viewport().width() - 24)))
+        self.move_hint.setText(message)
+        self.move_hint.adjustSize()
+        self.move_hint.move(self.viewport().pos() + QPoint(12, 12))
+        self.move_hint.show()
+        self.move_hint.raise_()
 
     def movement_neighbors(self, key, canonical_cache):
         grid, x, y = self.hex_key_geometry(key)
@@ -3409,6 +5264,7 @@ class MapView(QGraphicsView):
             budget, mode = self.move_total_mps - self.move_spent_mps, self.movement_mode
         else:
             budget, mode = self.counter_movement_allowance(unit)
+            budget -= self.movement_points_spent(unit)
         context = {"definitions": self.load_unit_definitions_lookup(), "ezoi": {}, "mode": mode}
         canonical_cache = {}
         prohibited, uncalculated, passable = {}, {}, set()
@@ -3426,7 +5282,7 @@ class MapView(QGraphicsView):
         routes = reachable_routes(
             unit["hex_key"], budget,
             lambda key: self.movement_neighbors(key, canonical_cache), cost,
-            allow_first_hex=not active or len(self.move_path) == 1,
+            allow_first_hex=self.allows_minimum_move(unit),
         )
         if blocked is not None:
             blocked.update({key: reason for key, reason in prohibited.items()
@@ -3442,7 +5298,7 @@ class MapView(QGraphicsView):
         if unit is None:
             return "Select a counter to inspect its movement range."
         allowance, mode = self.counter_movement_allowance(unit)
-        spent = Fraction(0)
+        spent = self.movement_points_spent(unit)
         if self.moving_unit_id == unit["unit_id"]:
             allowance, mode, spent = self.move_total_mps, self.movement_mode, self.move_spent_mps
         definition = self.load_unit_definitions_lookup().get(unit["type_id"])
@@ -3478,7 +5334,7 @@ class MapView(QGraphicsView):
     def refresh_movement_range(self, *_):
         unit = self.units.get(self.selected_unit_id)
         mapping = (self.terrain_brush_enabled or self.weather_brush_enabled or self.weather_fill_enabled
-                   or self.transport_draw_mode or self.edge_pick_mode)
+                   or self.transport_draw_mode or self.edge_pick_mode or self.border_tool)
         if not unit or not self.board_records or mapping or (self.moving_unit_id is None and self.move_unavailable_reason()):
             self.clear_movement_range()
             return
@@ -3505,21 +5361,14 @@ class MapView(QGraphicsView):
         for key, status in tiles:
             if key == unit["hex_key"]:
                 continue
-            grid, x, y = self.hex_key_geometry(key)
-            # Leave a narrow gap along printed hexsides so each reachable hex
-            # remains distinct instead of becoming one continuous color wash.
-            paths[status].addPolygon(QPolygonF([
-                QPointF(x + (px - x) * .92, y + (py - y) * .92)
-                for px, py in hex_vertices(grid, x, y)
-            ]))
-            paths[status].closeSubpath()
+            paths[status].addPath(self.inset_hex_path(key, .90))
         for status, path in paths.items():
             if path.isEmpty():
                 continue
-            color = QColor(210, 55, 55, 65) if status == "blocked" else QColor(45, 180, 80, 55)
-            outline = QColor(165, 30, 30, 190) if status == "blocked" else QColor(25, 125, 50, 170)
+            color = QColor(210, 70, 70, 73) if status == "blocked" else QColor(63, 177, 109, 72)
+            outline = QColor(163, 55, 55, 205) if status == "blocked" else QColor(40, 139, 82, 205)
             if status == "unknown":
-                color, outline = QColor(245, 215, 45, 85), QColor(170, 135, 0, 220)
+                color, outline = QColor(245, 206, 69, 69), QColor(159, 120, 21, 225)
             pen = QPen(outline, 1)
             if status in ("estimated", "unknown"):
                 pen.setStyle(Qt.PenStyle.DashLine)
@@ -3538,44 +5387,34 @@ class MapView(QGraphicsView):
         uid = self.moving_unit_id
         if uid not in self.units:
             return False
+        self.clear_move_preview()
         destination = self.canonical_hex_key(destination)
         unit = self.units[uid]
         origin = unit["hex_key"]
         if destination == origin:
-            self.report_move_feedback("This is the current hex. Click a highlighted destination.")
+            self.report_move_feedback("This is the current hex. Click a highlighted destination.", rejected=True)
             return False
         blocked, unknown = {}, {}
         routes = self.calculate_movement_routes(unit, blocked, unknown)
         route = routes.get(destination)
         if route is None:
             if destination in blocked:
-                self.report_move_feedback(blocked[destination])
+                self.report_move_feedback(blocked[destination], rejected=True)
                 return False
             if destination in unknown:
-                self.report_move_feedback(unknown[destination])
+                self.report_move_feedback(unknown[destination], rejected=True)
                 return False
             # For an adjacent rejection retain its specific terrain/weather reason.
             if any(key == destination for key, _ in self.movement_neighbors(origin, {})):
                 return self.step_counter_move(destination)
-            self.report_move_feedback("No affordable route to this hex. Choose a highlighted destination or change movement mode.")
+            self.report_move_feedback("No affordable route to this hex. Choose a highlighted destination or change movement mode.",
+                                      rejected=True)
             return False
         # Validate the complete route before changing any instance state.
         for key in route["path"][1:]:
             if key not in self.hexes:
-                board, region, column, row = key
-                grid, x, y = self.hex_key_geometry(key)
-                region_def = next(r for r in barbarossa_grids[board]["regions"] if r["name"] == region)
-                number = printed_hex_number(region_def, column, row)
-                self.hexes[key] = {"board_id": board, "region": region, "column": column, "row": row,
-                                   "printed_number": number, "game_reference": f"{region}:{number}",
-                                   "center": (x, y), "terrain": None, "units": []}
-        for source, target in zip(route["path"], route["path"][1:]):
-            _, x, y = self.hex_key_geometry(source)
-            _, nx, ny = self.hex_key_geometry(target)
-            item = self.map_scene.addLine(x, y, nx, ny, QPen(QColor(0, 255, 120), 4, Qt.PenStyle.DashLine))
-            item.setZValue(199)
-            item.setAcceptedMouseButtons(Qt.MouseButton.NoButton)
-            self.move_path_items.append(item)
+                self.hexes[key] = self.movement_hex_record(key)
+        self.move_path_items.append(self.add_move_trace(route["path"]))
         self.move_path.extend(route["path"][1:])
         self.move_spent_mps += route["cost"]
         unit["hex_key"] = destination
@@ -3586,23 +5425,71 @@ class MapView(QGraphicsView):
         remaining = max(Fraction(0), self.move_total_mps - self.move_spent_mps)
         estimate = " Estimated costs on unverified data; check manually." if route["estimated"] else ""
         if route.get("minimum_move"):
-            estimate += (f" One-hex minimum move: terrain costs {format_fraction(route['terrain_cost'])} MP; "
-                         "all remaining MPs spent (R16a 7.C.2.a).")
+            if self.movement_mode == "Pursuit" and self.pursuit_allowance_for_unit(unit)["value"].get("one_hex_only"):
+                estimate += " The counter used its one permitted Pursuit hex (R16a 7.C.2.b)."
+            elif self.ground_supply_status(unit) == "U2":
+                estimate += " The counter used its one permitted Ground Movement hex at U2 (R16a 15.I.1.b.ii)."
+            else:
+                estimate += (f" One-hex minimum move: terrain costs {format_fraction(route['terrain_cost'])} MP; "
+                             "all remaining MPs spent (R16a 7.C.2.a).")
         self.report_move_feedback(
             f"Moved {len(route['path']) - 1} hex(es), spent {format_fraction(route['cost'])} MP; "
             f"{format_fraction(remaining)} MP remaining. Done Move (F8) confirms; Escape cancels.{estimate}")
         return True
 
-    def report_move_feedback(self, message):
+    def report_move_feedback(self, message, *, rejected=False):
         """Keep movement feedback visible in Hex Stack as well as the status bar."""
         self.move_feedback = message
+        self.move_feedback_rejected = rejected
         self.window().statusBar().showMessage(message)
         self.stack_changed.emit()
+
+    def movement_hex_record(self, key):
+        board, region, column, row = key
+        _, x, y = self.hex_key_geometry(key)
+        region_def = next(r for r in barbarossa_grids[board]["regions"] if r["name"] == region)
+        number = printed_hex_number(region_def, column, row)
+        return {"board_id": board, "region": region, "column": column, "row": row,
+                "printed_number": number, "game_reference": f"{region}:{number}",
+                "center": (x, y), "terrain": None, "units": []}
+
+    def mapped_hex_reference(self, key):
+        if key in self.hexes:
+            return self.hex_reference(key)
+        return self.movement_hex_record(key)["game_reference"]
 
     def movement_edge_cost(self, unit, curr, destination, step_side, context):
         """Evaluate an edge without changing position, history or UI."""
         defs = context["definitions"]
         udef = defs.get(unit["type_id"])
+        if "unit_side" not in context:
+            context["unit_side"] = self.campaign_unit_side(udef)
+        u_side = context["unit_side"]
+        if "enemy_ground_hexes" not in context:
+            context["enemy_ground_hexes"] = self.enemy_ground_hexes(u_side, defs)
+        if destination in context["enemy_ground_hexes"]:
+            # R16a 7.C.2.c, printed p38 / PDF p40. Overruns and assaults
+            # use separate procedures from the normal movement tools.
+            return None, False, "Cannot enter hex: An enemy ground force occupies it (R16a 7.C.2.c)."
+        if context["mode"] == "Reaction":
+            if "reaction_distances" not in context:
+                context["reaction_distances"] = self.reaction_distances(unit, defs)
+            distances = context["reaction_distances"]
+            if distances.get(destination, 8) >= distances.get(curr, 8):
+                return None, False, "Cannot enter hex: Reaction must move toward a qualifying attack hex (R16a 7.C.2.h)."
+        if context["mode"] == "Administrative":
+            owners = [self.hexes.get(key, {}).get("owner_side") for key in (curr, destination)]
+            if u_side in ("axis", "allied") and any(owner is not None and owner != u_side for owner in owners):
+                return None, False, "Cannot enter hex: Administrative Movement requires friendly-owned hexes (R16a 7.D.2.c.i)."
+            if u_side not in ("axis", "allied") or None in owners:
+                return None, False, "Cannot calculate movement cost: Administrative Movement needs known friendly ownership (R16a 7.D.2.c.i)."
+            # R16a 7.D.2.c.i, printed p39 / PDF p41. Even a force with no ZOI
+            # blocks Administrative Movement in its neighboring hexes.
+            proximity = [self.administrative_enemy_proximity(key, u_side, context) for key in (curr, destination)]
+            if "enemy" in proximity:
+                return None, False, "Cannot enter hex: Administrative Movement cannot start, end, or pass adjacent to enemy forces (R16a 7.D.2.c.i)."
+            if "unknown" in proximity:
+                return None, False, "Cannot calculate movement cost: Verify nearby counters and their allegiance for Administrative Movement (R16a 7.D.2.c.i)."
         if udef:
             u_res = classify_ground_unit_movement(udef, active_face=self.effective_unit_face(unit))
             u_info = u_res["value"] if u_res["status"] == "allowed" else {
@@ -3618,6 +5505,8 @@ class MapView(QGraphicsView):
             }
 
         dest_props = self.map_definitions.get(destination, {})
+        weather_cache = context.setdefault("weather", {})
+        zone = dest_props.get("weather_zone", "")
         entry = evaluate_unit_climate_entry(u_info, dest_props)
         if entry["status"] == "prohibited":
             return None, False, f"Cannot enter hex: {entry['explanation']}"
@@ -3628,14 +5517,30 @@ class MapView(QGraphicsView):
         conns = [s["type"] for s in self.transport_segments.values()
                  if (s["source_key"] == curr and s["target_key"] == destination)
                  or (s["target_key"] == curr and s["source_key"] == destination)]
+        if context["mode"] == "Road Pursuit":
+            if any(props.get("transport_review_status") != "Verified" for props in (curr_props, dest_props)):
+                return None, False, "Cannot calculate movement cost: Road Pursuit needs verified transport on both sides."
+            bicycle = (u_info.get("is_semi_motorised") is False
+                       and u_res["inputs"].get("unit_type") == "Bicycle Infantry")
+            eligible = {"Tarmac Road", "Metalled Road", "Gravel Road"}
+            if not bicycle:
+                eligible.add("Track")
+            if not eligible.intersection(conns):
+                return None, False, "Cannot enter hex: Road Pursuit requires an eligible road or track connection (R16a 5.A.3.b, 7.G.5)."
+            if bicycle:
+                if zone not in weather_cache:
+                    weather_cache[zone] = hex_weather_status(dest_props, self.turn_state["weather_state"])
+                conditions = weather_cache[zone].get("value") or {}
+                if conditions.get("weather") is None:
+                    return None, False, "Cannot calculate movement cost: Bicycle Road Pursuit needs confirmed weather."
+                if conditions["weather"] != "G":
+                    return None, False, "Cannot enter hex: Bicycle Road Pursuit requires Good weather (R16a 7.G.5)."
 
         if hs.get("high_mountain") == "Present":
             return None, False, "Cannot enter hex: High Mountain hexsides are prohibited to ground units (C16 p8)."
         # Unreviewed terrain stays unknown for calculated range. Never replace
         # missing movement information with an invented 1-MP cost.
         if dest_props.get("terrain"):
-            weather_cache = context.setdefault("weather", {})
-            zone = dest_props.get("weather_zone", "")
             if zone not in weather_cache:
                 weather_cache[zone] = hex_weather_status(dest_props, self.turn_state["weather_state"])
             cost_res = evaluate_ground_step_cost(
@@ -3655,20 +5560,22 @@ class MapView(QGraphicsView):
             return None, False, "Cannot calculate movement cost: destination terrain is unknown."
 
         # ZOI evaluation
-        u_nat = udef.get("nationality", "") if udef else ""
-        nat_entry = next((n for n in self.player_setup.get("nations", []) if u_nat and u_nat in n.get("aliases", [n["name"]])), None)
-        u_side = nat_entry.get("allegiance") if nat_entry else "unknown"
         def ezoi(key):
             if len(self.units) <= 1:
                 return "None"
             if key not in context["ezoi"]:
-                context["ezoi"][key] = self.get_hex_ezoi_level(key, u_side)
+                context["ezoi"][key] = (self.get_hex_ezoi_level(key, u_side) if "zoi_units" not in context
+                                         else self.get_hex_ezoi_level(key, u_side, units=context["zoi_units"]))
             return context["ezoi"][key]
-        curr_ezoi = ezoi(curr)
-        dest_ezoi = ezoi(destination)
-
-        if context["mode"] == "Administrative" and dest_ezoi in ("Full", "Reduced"):
-            return None, False, "Cannot enter hex: Units using Administrative Movement may not enter an EZOI (R16a 7.D.2.c.i)."
+        curr_ezoi, dest_ezoi = ("None", "None") if context["mode"] == "Administrative" else (ezoi(curr), ezoi(destination))
+        if context["mode"] == "Operational" and dest_ezoi != "None":
+            # R16a 7.D.2.b.i, printed p39 / PDF p41. The exception opens
+            # the destination to entry; normal EZOI MP charges still apply.
+            support = self.operational_entry_status(unit, destination, u_side, context)
+            if support == "blocked":
+                return None, False, "Cannot enter hex: Operational Movement into an enemy ZOI needs a friendly non-support unit of at least 1 SP (R16a 7.D.2.b.i)."
+            if support == "unknown":
+                return None, False, "Cannot calculate movement cost: Verify the friendly occupant's eligibility for Operational Movement into this enemy ZOI (R16a 7.D.2.b.i)."
 
         zoi_action = "ezoi_to_ezoi" if (curr_ezoi != "None" and dest_ezoi != "None") else ("leave_ezoi" if curr_ezoi != "None" else None)
         zoi_mp = Fraction(0)
@@ -3680,6 +5587,117 @@ class MapView(QGraphicsView):
         estimated = not udef or udef.get("review_status") != "Verified" or dest_props.get("review_status") != "Verified"
         return step_mp + zoi_mp, estimated, ""
 
+    def operational_entry_status(self, moving_unit, destination, side, context):
+        cache = context.setdefault("operational_entry", {})
+        if destination in cache:
+            return cache[destination]
+        result = "blocked"
+        for uid in stack_ids(self.units, destination):
+            if uid == moving_unit["unit_id"]:
+                continue
+            unit = self.units[uid]
+            definition = context["definitions"].get(unit["type_id"], {})
+            if definition.get("counter_category") not in (None, "", "Ground unit"):
+                continue
+            allegiance = self.campaign_unit_side(definition)
+            if allegiance and allegiance != side:
+                continue
+            if allegiance is None or definition.get("review_status") != "Verified":
+                result = "unknown"
+                continue
+            face = self.effective_unit_face(unit)
+            stacking = unit_stacking_points(definition, active_face=face)
+            if stacking["status"] != "allowed":
+                result = "unknown"
+                continue
+            points = stacking["value"]
+            if to_fraction(points["sp"] if isinstance(points, dict) else points) < 1:
+                continue
+            movement = classify_ground_unit_movement(definition, active_face=face)
+            if movement["status"] != "allowed" or "is_support_unit" not in movement["value"]:
+                result = "unknown"
+            elif not movement["value"]["is_support_unit"]:
+                result = "allowed"
+                break
+        cache[destination] = result
+        return result
+
+    def reaction_starts_near_enemy(self, origin, side, definitions):
+        # R16a 7.C.2.h.ii, printed p38 / PDF p40. Count hexes through
+        # the campaign grid, independent of movement cost or passability.
+        enemies = self.enemy_ground_hexes(side, definitions)
+        if not enemies:
+            return False
+        return bool(self.hex_distances({origin}, 2).keys() & enemies)
+
+    def hex_distances(self, origins, limit):
+        """Count campaign hexes across board joins without terrain costs."""
+        cache = {}
+        frontier = set(origins)
+        distances = dict.fromkeys(frontier, 0)
+        for distance in range(1, limit + 1):
+            if not frontier:
+                break
+            frontier = {key for source in frontier for key, _ in self.movement_neighbors(source, cache)} - distances.keys()
+            distances.update(dict.fromkeys(frontier, distance))
+        return distances
+
+    def reaction_distances(self, unit, definitions):
+        # Only resolved attacks from this Player Turn can qualify. Ignore units
+        # that entered an already cleared hex during this Reaction window.
+        resolved = set(self.turn_state["resolved_attack_ids"])
+        targets = {self.canonical_hex_key(attack["target_hex"]) for attack in self.turn_state["declared_attacks"]
+                   if attack["attack_id"] in resolved}
+        if not targets:
+            return {}
+        phasing = phasing_side(self.turn_state)
+        for resident in self.units.values():
+            key = resident["hex_key"]
+            if key not in targets or self.moving_unit_id == resident["unit_id"]:
+                continue
+            if self.committed_movement(resident):
+                continue
+            definition = definitions.get(resident["type_id"], {})
+            if (definition.get("counter_category") in (None, "", "Ground unit")
+                    and (definition.get("review_status") != "Verified" or self.campaign_unit_side(definition) != phasing)):
+                targets.discard(key)
+        from_start = self.hex_distances({self.reaction_origin(unit)}, 7)
+        eligible = {key for key in targets if 3 <= from_start.get(key, 8) <= 7}
+        return self.hex_distances(eligible, 7)
+
+    def administrative_enemy_proximity(self, key, side, context):
+        cache = context.setdefault("administrative_proximity", {})
+        if key in cache:
+            return cache[key]
+        if "administrative_units" not in context:
+            occupants = {}
+            for unit in self.units.values():
+                occupants.setdefault(unit["hex_key"], []).append(unit)
+            context["administrative_units"] = occupants
+        occupants = context["administrative_units"]
+        cache[key] = ""
+        if len(self.units) <= 1:
+            return ""
+        canonical = context.setdefault("administrative_neighbors", {})
+        near = [key, *(adjacent for adjacent, _ in self.movement_neighbors(key, canonical))]
+        for hex_key in near:
+            for unit in occupants.get(hex_key, ()):
+                definition = context["definitions"].get(unit["type_id"], {})
+                if definition and definition.get("counter_category") not in (None, "", "Ground unit", "Air unit", "Naval unit"):
+                    continue
+                allegiance = self.campaign_unit_side(definition)
+                if allegiance in (side, "neutral"):
+                    continue
+                if definition.get("review_status") != "Verified" or allegiance is None:
+                    cache[key] = "unknown"
+                    continue
+                face = (definition.get("ground") or {}).get(self.effective_unit_face(unit)) or {}
+                unit_type = face.get("unit_type_override") or definition.get("unit_type") or ""
+                if unit_type.casefold() not in ("partisan", "partisans"):
+                    cache[key] = "enemy"
+                    return "enemy"
+        return cache[key]
+
     def step_counter_move(self, destination):
         """Step moving counter into an adjacent hex, deducting exact MP cost."""
         uid = self.moving_unit_id
@@ -3690,7 +5708,7 @@ class MapView(QGraphicsView):
         unit = self.units[uid]
         curr = unit["hex_key"]
         if destination == curr:
-            self.report_move_feedback("This is the current hex. Click a neighboring hex to step.")
+            self.report_move_feedback("This is the current hex. Click a neighboring hex to step.", rejected=True)
             return False
 
         # Adjacency check
@@ -3702,21 +5720,21 @@ class MapView(QGraphicsView):
         expected_nx, expected_ny = v1[0] + v2[0] - cx, v1[1] + v2[1] - cy
         tol = min(grid["dx"], grid["dy"]) * 0.15
         if ((dx - expected_nx) ** 2 + (dy - expected_ny) ** 2) ** 0.5 > tol:
-            self.report_move_feedback("Must move to an immediately adjacent hex (step by step).")
+            self.report_move_feedback("Must move to an immediately adjacent hex (step by step).", rejected=True)
             return False
 
         context = {"definitions": self.load_unit_definitions_lookup(), "ezoi": {}, "mode": self.movement_mode}
         total_step_cost, estimated, reason = self.movement_edge_cost(unit, curr, destination, step_side, context)
         if reason:
-            self.report_move_feedback(reason)
+            self.report_move_feedback(reason, rejected=True)
             return False
         rem_mps = self.move_total_mps - self.move_spent_mps
 
         # R16a 7.C.2.a Minimum Movement: can always move 1 hex into permitted terrain if it lacks MPs
-        is_first_step = len(self.move_path) == 1
-        if rem_mps < total_step_cost and not is_first_step:
+        if rem_mps < total_step_cost and not self.allows_minimum_move(unit):
             self.report_move_feedback(
-                f"Insufficient MPs: step costs {format_fraction(total_step_cost)} MP, but only {format_fraction(rem_mps)} MP remain."
+                f"Insufficient MPs: step costs {format_fraction(total_step_cost)} MP, but only {format_fraction(rem_mps)} MP remain.",
+                rejected=True,
             )
             return False
         if rem_mps < total_step_cost:
@@ -3730,18 +5748,17 @@ class MapView(QGraphicsView):
         self.move_path.append(destination)
 
         # Draw path trail
-        path_item = self.map_scene.addLine(cx, cy, dx, dy, QPen(QColor(0, 255, 120), 4, Qt.PenStyle.DashLine))
-        path_item.setZValue(199)
-        self.move_path_items.append(path_item)
+        self.move_path_items.append(self.add_move_trace([curr, destination]))
 
         self.selected_hex_key = destination
         self.select_unit(uid)
         self.stack_changed.emit()
 
         rem_now = max(Fraction(0), self.move_total_mps - self.move_spent_mps)
+        cost_note = " Estimated from reviewed terrain and recorded hexside features." if estimated else ""
         self.report_move_feedback(
             f"Stepped to {self.hex_reference(destination)} (-{format_fraction(total_step_cost)} MP). "
-            f"Remaining: {format_fraction(rem_now)} / {format_fraction(self.move_total_mps)} MP. "
+            f"Remaining: {format_fraction(rem_now)} / {format_fraction(self.move_total_mps)} MP.{cost_note} "
             "Click a highlighted destination to continue, or click Done Move (F8) to finish."
         )
         return True

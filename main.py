@@ -1,17 +1,20 @@
 import sys
+import json
 from pathlib import Path
 from datetime import datetime
 from tempfile import NamedTemporaryFile
 from zipfile import ZipFile, ZIP_DEFLATED
 
-from PySide6.QtCore import Qt
-from PySide6.QtGui import QAction, QKeySequence
+from PySide6.QtCore import QRectF, Qt
+from PySide6.QtGui import QAction, QActionGroup, QColor, QKeySequence
 from PySide6.QtWidgets import (
     QApplication,
     QMainWindow,
     QFileDialog,
     QMessageBox,
     QDockWidget,
+    QFrame,
+    QScrollArea,
 )
 
 from maps.terrain_editor import TerrainEditor
@@ -23,6 +26,8 @@ from game.history_panel import HistoryPanel
 from game.dice_dialog import DiceDialog
 from game.player_setup_dialog import PlayerSetupDialog
 from game.turn_panel import TurnPanel, OptionalRulesDialog
+from game.opening_review_dialog import OpeningReviewDialog
+from game.window_style import apply_campaign_style
 
 project_dir = Path(__file__).resolve().parent
 maps_dir = project_dir / "assets" / "maps"
@@ -37,18 +42,19 @@ class MainWindow(QMainWindow):
 
         self.map_view = MapView(self)
         self.setCentralWidget(self.map_view)
+        self.map_view.setBackgroundBrush(QColor("#1e242a"))
 
         self.terrain_path = project_dir / "map_terrain.json"
 
         self.terrain_editor = TerrainEditor(self)
 
-        terrain_dock = QDockWidget("Hex Information", self)
-        terrain_dock.setWidget(self.terrain_editor)
-        terrain_dock.setMinimumWidth(200)
+        self.terrain_dock = QDockWidget("Hex Information", self)
+        self.terrain_dock.setWidget(self.terrain_editor)
+        self.terrain_dock.setMinimumWidth(200)
 
         self.addDockWidget(
             Qt.DockWidgetArea.RightDockWidgetArea,
-            terrain_dock,
+            self.terrain_dock,
         )
 
         self.map_view.hex_selected.connect(
@@ -158,18 +164,32 @@ class MainWindow(QMainWindow):
         self.history_dock = QDockWidget("Action History", self)
         self.history_dock.setWidget(self.history_panel)
         self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.history_dock)
-        self.tabifyDockWidget(self.stack_dock, self.history_dock)
 
         self.turn_panel = TurnPanel(self.map_view, self)
         self.turn_dock = QDockWidget("Turn Sequence", self)
-        self.turn_dock.setWidget(self.turn_panel)
+        turn_scroll = QScrollArea()
+        turn_scroll.setFrameShape(QFrame.Shape.NoFrame)
+        turn_scroll.setWidgetResizable(True)
+        turn_scroll.setWidget(self.turn_panel)
+        self.turn_dock.setWidget(turn_scroll)
         self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.turn_dock)
-        self.tabifyDockWidget(self.history_dock, self.turn_dock)
+        self.tabifyDockWidget(self.stack_dock, self.turn_dock)
+        self.tabifyDockWidget(self.turn_dock, self.history_dock)
         self.stack_dock.raise_()
 
         self.create_menus()
+        apply_campaign_style(self)
+        self.terrain_dock.hide()
+        self.counter_dock.hide()
+        self.resizeDocks([self.stack_dock], [350], Qt.Orientation.Horizontal)
         self.statusBar().setVisible(True)
-        self.statusBar().showMessage("Status bar ready- click the map")
+        self.statusBar().showMessage("Open the campaign or a Kerch scenario from File.")
+
+    def open_border_tool(self, tool):
+        if not self.terrain_storage_ready:
+            self.statusBar().showMessage("Resolve the terrain loading error before editing borders.")
+            return
+        self.map_view.set_border_tool(tool)
 
     def change_terrain_brush(self, enabled, properties):
         if enabled and not self.terrain_storage_ready:
@@ -219,11 +239,26 @@ class MainWindow(QMainWindow):
                 str(error),
             )
 
+    def open_opening_review(self):
+        draft = project_dir / "audits" / "opening_setup" / "june_ii_1941.json"
+        try:
+            opening = json.loads(draft.read_text(encoding="utf-8"))
+            records = [{"key": list(key), "properties": props}
+                       for key, props in self.map_view.map_definitions.items()]
+            dialog = OpeningReviewDialog(opening, records, self)
+        except (OSError, ValueError, KeyError) as error:
+            QMessageBox.warning(self, "Opening Setup Review", str(error))
+            return
+        dialog.exec()
+
     def create_menus(self):
         game_menu = self.menuBar().addMenu("Game")
         setup_action = QAction("Players and Nations...", self)
         setup_action.triggered.connect(self.open_player_setup)
         game_menu.addAction(setup_action)
+        opening_action = QAction("Opening Setup Review...", self)
+        opening_action.triggered.connect(self.open_opening_review)
+        game_menu.addAction(opening_action)
         dice_action = QAction("Roll Dice...", self)
         dice_action.triggered.connect(self.open_dice_dialog)
         game_menu.addAction(dice_action)
@@ -239,6 +274,10 @@ class MainWindow(QMainWindow):
         backup_action = QAction("Export Mapping Backup...", self)
         backup_action.triggered.connect(self.export_mapping_backup)
         file_menu.addAction(backup_action)
+
+        reload_mapping_action = QAction("Reload Map Data", self)
+        reload_mapping_action.triggered.connect(self.reload_map_data)
+        file_menu.addAction(reload_mapping_action)
         file_menu.addSeparator()
 
         open_action = QAction("Open Map...", self)
@@ -251,11 +290,32 @@ class MainWindow(QMainWindow):
         campaign_action.triggered.connect(self.open_campaign)
         file_menu.addAction(campaign_action)
 
+        demo_action = QAction("Open Kerch Movement Demo", self)
+        demo_action.triggered.connect(lambda _checked=False: self.open_kerch_demo())
+        file_menu.addAction(demo_action)
+        walkthrough_action = QAction("Open Kerch Turn Walkthrough", self)
+        walkthrough_action.triggered.connect(lambda _checked=False: self.open_kerch_demo(full_turn=True))
+        file_menu.addAction(walkthrough_action)
+
         view_menu = self.menuBar().addMenu("View")
+        view_menu.addAction(self.terrain_dock.toggleViewAction())
+        view_menu.addAction(self.counter_dock.toggleViewAction())
         view_menu.addAction(self.stack_dock.toggleViewAction())
-        view_menu.addAction(self.history_dock.toggleViewAction())
         view_menu.addAction(self.turn_dock.toggleViewAction())
+        view_menu.addAction(self.history_dock.toggleViewAction())
         view_menu.addSeparator()
+
+        borders_menu = self.menuBar().addMenu("Borders")
+        for label, tool in (("Mark International Border", "mark"), ("Erase International Border", "erase"),
+                            ("Fill Starting Nationality", "fill"), ("Exit Border Editing", None)):
+            action = borders_menu.addAction(label)
+            action.triggered.connect(lambda _checked=False, mode=tool: self.open_border_tool(mode))
+        borders_menu.addSeparator()
+        borders_menu.addAction("Undo Last Map Edit", self.map_view.undo_terrain_brush)
+        borders_overlay = borders_menu.addAction("Show International Borders")
+        borders_overlay.setCheckable(True)
+        borders_overlay.toggled.connect(self.map_view.set_border_overlay)
+        self.borders_overlay_action = borders_overlay
 
         audit_action = QAction("Audit Shared Hexsides...", self)
         audit_action.triggered.connect(
@@ -275,10 +335,14 @@ class MainWindow(QMainWindow):
         jump_action.triggered.connect(self.map_view.jump_to_counter)
         view_menu.addAction(jump_action)
 
-        review_action = QAction(
-            "Review Overlay -- Green / Amber/ Red", self
-        )
+        overlay_group = QActionGroup(self)
+        self.map_overlay_group = overlay_group
+        overlay_group.setExclusionPolicy(QActionGroup.ExclusionPolicy.ExclusiveOptional)
+
+        review_action = QAction("Terrain Review Overlay", self)
+        review_action.setStatusTip("Green marks verified terrain, including hexes with details or transport still pending.")
         review_action.setCheckable(True)
+        overlay_group.addAction(review_action)
         review_action.toggled.connect(
             self.map_view.set_review_overlay
         )
@@ -297,13 +361,17 @@ class MainWindow(QMainWindow):
             "Transport Review Overlay", self
         )
         transport_overlay_action.setCheckable(True)
+        transport_overlay_action.setStatusTip("Distinguish verified hexes with saved routes from verified hexes without them.")
+        overlay_group.addAction(transport_overlay_action)
         transport_overlay_action.toggled.connect(
             self.map_view.set_transport_review_overlay
         )
         view_menu.addAction(transport_overlay_action)
 
         transport_lines_action = QAction("Show Transport Lines", self)
+        transport_lines_action.setStatusTip("Draw saved road, rail, and ferry connections.")
         transport_lines_action.setCheckable(True)
+        self.transport_lines_action = transport_lines_action
         transport_lines_action.setChecked(True)
         transport_lines_action.toggled.connect(
             self.map_view.set_transport_lines_visible
@@ -312,10 +380,18 @@ class MainWindow(QMainWindow):
 
         weather_overlay_action = QAction("Weather Zone Overlay", self)
         weather_overlay_action.setCheckable(True)
+        overlay_group.addAction(weather_overlay_action)
         weather_overlay_action.toggled.connect(
             self.map_view.set_weather_overlay
         )
         view_menu.addAction(weather_overlay_action)
+
+        ownership_overlay_action = QAction("Hex Ownership Overlay", self)
+        ownership_overlay_action.setStatusTip("Show recorded campaign ownership by side.")
+        ownership_overlay_action.setCheckable(True)
+        overlay_group.addAction(ownership_overlay_action)
+        ownership_overlay_action.toggled.connect(self.map_view.set_ownership_overlay)
+        view_menu.addAction(ownership_overlay_action)
 
     def open_dice_dialog(self):
         if not self.map_view.board_records or self.map_view.history_blocked():
@@ -334,6 +410,34 @@ class MainWindow(QMainWindow):
             QMessageBox.information(self, "Optional Rules", "Load a campaign and finish movement/mapping first.")
             return
         OptionalRulesDialog(self.map_view, self).exec()
+
+    def reload_map_data(self):
+        view = self.map_view
+        if view.brush_before is not None or view.transport_anchor is not None or view.moving_unit_id is not None:
+            self.statusBar().showMessage("Finish the current map edit or move before reloading.", 5000)
+            return
+
+        previous = view.map_definitions, view.excluded_map_definitions
+        try:
+            if not self.terrain_path.is_file():
+                raise ValueError("Saved terrain data is missing.")
+            view.load_map_definitions(self.terrain_path)
+            if view.board_records:
+                if not view.transport_path.is_file():
+                    raise ValueError("Saved transport data is missing.")
+                view.load_transport_connections()
+        except (OSError, ValueError) as error:
+            view.map_definitions, view.excluded_map_definitions = previous
+            QMessageBox.critical(self, "Map data reload failed", str(error))
+            return
+
+        self.terrain_storage_ready = True
+        view.brush_undo = None
+        view.brush_undo_stack.clear()
+        view.refresh_selected_terrain()
+        view.refresh_movement_range()
+        view.viewport().update()
+        self.statusBar().showMessage("Reloaded saved map data.", 5000)
 
     def open_map(self):
         filename, _ = QFileDialog.getOpenFileName(
@@ -355,10 +459,11 @@ class MainWindow(QMainWindow):
             self.statusBar().showMessage("Map loading failed")
             return
 
+        self.stack_inspector.set_demo_mode(False)
         size = self.map_view.original_size
         name = Path(filename).name
 
-        self.setWindowTitle(f"TSWW Barbaross - {name}")
+        self.setWindowTitle(f"TSWW Barbarossa - {name}")
         self.statusBar().showMessage(
             f"{name} | Original: {size.width()} x {size.height()} pixels"
             " | Scroll to zoom | Drag to pan | f to fit"
@@ -378,11 +483,50 @@ class MainWindow(QMainWindow):
             self.statusBar().showMessage("Campaign loading failed")
             return
 
+        self.stack_inspector.set_demo_mode(False)
         self.setWindowTitle("TSWW Barbarossa -- Campaign")
         self.statusBar().showMessage(
             f"{count} campaign boards loaded"
             " | Scroll to zoom | Drag to pan | f to fit |"
         )
+
+    def open_kerch_demo(self, *, full_turn=False):
+        path = project_dir / "data" / "kerch_movement_demo.json"
+        try:
+            self.map_view.load_campaign_save(path, maps_dir)
+        except (OSError, ValueError, MemoryError) as error:
+            QMessageBox.critical(self, "Kerch demo loading failed", str(error))
+            return
+
+        self.terrain_dock.hide()
+        self.counter_dock.hide()
+        self.map_view.stop_border_tool()
+        self.borders_overlay_action.setChecked(False)
+        for action in self.map_overlay_group.actions():
+            action.setChecked(False)
+        self.transport_lines_action.setChecked(True)
+        self.stack_inspector.set_demo_mode(True)
+        self.stack_dock.show()
+        if full_turn:
+            self.map_view.turn_state["substep_index"] = 0
+            self.map_view.turn_changed.emit()
+            self.turn_dock.show()
+            self.turn_dock.raise_()
+        else:
+            self.stack_dock.raise_()
+        self.layout().activate()
+        _, x, y = self.map_view.hex_key_geometry(self.map_view.selected_hex_key)
+        self.map_view.fitInView(QRectF(x - 240, y - 270, 870, 560), Qt.AspectRatioMode.KeepAspectRatio)
+        if full_turn:
+            self.setWindowTitle("TSWW Barbarossa - Kerch Turn Walkthrough")
+            self.statusBar().showMessage(
+                "Kerch walkthrough | Start with Review Supply for Both Sides in Turn Sequence. F9 advances one substep."
+            )
+        else:
+            self.setWindowTitle("TSWW Barbarossa - Kerch Movement Demo")
+            self.statusBar().showMessage(
+                "Kerch demo | Move the selected armour from Lenine through QE:1023 to Proyozerne, then choose Done Move (F8)."
+            )
 
     def save_campaign(self):
         if not self.map_view.board_records:
@@ -450,9 +594,8 @@ class MainWindow(QMainWindow):
             self.statusBar().showMessage("Campaign loading failed")
             return
 
-        self.setWindowTitle(
-            f"TSWW Barbarossa - {Path(filename).name}"
-        )
+        self.stack_inspector.set_demo_mode(False)
+        self.setWindowTitle(f"TSWW Barbarossa - {Path(filename).name}")
         self.statusBar().showMessage(
             f"Loaded {count} hex records"
             " | J to jump to marker | F to fit map"
@@ -603,6 +746,7 @@ class MainWindow(QMainWindow):
 
 def main():
     app = QApplication(sys.argv)
+    app.setStyle("Fusion")
 
     window = MainWindow()
     window.show()

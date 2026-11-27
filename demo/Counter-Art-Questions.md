@@ -1,0 +1,63 @@
+# Counter art questions for the module maintainer
+
+## Ask first
+
+1. **German Light AA Battalion 28 (1.7g 133:235652, 1.73b FB-C:154).** Both Barbarossa extensions contain the piece slot and reference `GE Mot Lt AA II 28.FB.png`. The referenced image was not found in the searched core or counter extensions. Is this a playable battalion with a missing image, or is there a replacement or alias in the roster?
+2. **Soviet heavy artillery regiment 56 (1.7g 133:239289).** The older Barbarossa extension lists 56 and 556 as separate slots. Its 56 slot references a missing image. The newer Barbarossa extension contains 556 and its image, while the exact 56 slot is absent. Was 56 retired as a duplicate, renamed, or meant to remain separate?
+3. **Optional if time permits.** For the positional AA entries, which light, heavy, rail or static states should a digital roster expose? For NSP/RSP shipping points, should the numbered images be selectable marker values, and are there any intended reverse-face pairings?
+
+## Findings we can bring to the meeting
+
+- **Monte Cervino and Rotta are Barbarossa entries.** Both slots are present in both versions. The 1.7g extension includes exact-name artwork showing MC and Rotta, both 1–6. The 1.73b slots explicitly reference separate ski and mountain PNGs, all four present in that extension. Axis Minor Nations OB PDF p23 expands MC to Monte Cervino, and pp30 and 34 list Rotta as 1–6 Mountain Ski. Both are now Verified in the working catalog, with mountain as the base face and ski as a full-strength alternate.
+- **Shared markers can depend on the core module.** The 1.73c core includes the country-flag assets used by Seat of Government and NSS slots, and all five relevant SSF Dummy images. Cross-title appearances use shared prototypes. Those appearances are evidence of reuse and do not establish where a marker originated.
+- **Positional AA can use inherited artwork.** The shared core includes several of the relevant light, heavy, rail and static images. Some catalog slots use a prototype with no direct PNG reference. We have not reconciled all nine entries with their complete sets of selectable states.
+- **Shipping points appear on printed sheets.** KIC Document 108 PDF pp1–2 shows printed NSP and RSP counters. The 1.73b Barbarossa slots for German, Finnish, Soviet and British NSP and Soviet RSP each reference four present images numbered 1, 2, 3 and 5. This establishes the marker family and the digital variants. The scan inspection did not establish physical reverse assignments for the five saved records.
+
+## Review scope
+
+Compared the downloaded TSWW 1.7g and 1.73c bundles, including the core modules, Barbarossa counter extensions and other bundled counter extensions. Also checked Player Symbols v1.7g and v1.73. Each contains the same 20 colored player-token images and no matching unresolved counter artwork. Searched text layers of six KIC scan PDFs and visually checked shipping-point crops from KIC 108. An image-only sheet and unclear printed markings can be missed by text search. No exact scan cell was confirmed for German 28 or Soviet 56. Only the Monte Cervino and Rotta definitions were updated. The other 36 records remain In progress.
+
+## Saved review queue
+
+These 1.7g IDs are the original review queue. The two completed entries are marked Verified below.
+
+| VASSAL ID | Catalog label | Saved artwork |
+|---|---|---|
+| 133:235652 | GE Mot Lt AA II 28.FB | Neither face assigned |
+| 133:236392 | GE Seat of Governent | Neither face assigned |
+| 133:236393 | GE NSS | Neither face assigned |
+| 133:237319 | LW Positional AA | Neither face assigned |
+| 133:237380 | LW Positional AA | Neither face assigned |
+| 133:237725 | KM NSP.FB | Front only |
+| 133:237758 | KM SSF Dummy | Neither face assigned |
+| 133:237781 | BU Seat of Governent | Neither face assigned |
+| 133:237782 | BU NSS | Neither face assigned |
+| 133:237808 | FI Positional AA | Neither face assigned |
+| 133:237875 | FI Seat of Governent | Neither face assigned |
+| 133:237876 | FI NSS | Neither face assigned |
+| 133:237982 | FI NSP.FB | Front only |
+| 133:237985 | FI SSF Dummy | Neither face assigned |
+| 133:238011 | HU Positional AA Lt | Neither face assigned |
+| 133:238136 | HU Seat of Governent | Neither face assigned |
+| 133:238137 | HU NSS | Neither face assigned |
+| 133:238331 | IT NSS | Neither face assigned |
+| 133:238354 | IT Mtn Ski II MC.FB | Both faces assigned, Verified |
+| 133:238428 | RO Positional AA | Neither face assigned |
+| 133:238557 | RO Seat of Governent | Neither face assigned |
+| 133:238558 | RO NSS | Neither face assigned |
+| 133:238666 | RO Mtn Ski III Rotta.FB | Both faces assigned, Verified |
+| 133:238763 | RO SSF Dummy | Neither face assigned |
+| 133:238770 | SL Positional AA | Neither face assigned |
+| 133:238780 | SL Seat of Governent | Neither face assigned |
+| 133:238781 | SL NSS | Neither face assigned |
+| 133:238941 | SU PVO Positional AA | Neither face assigned |
+| 133:239004 | SU PVO Positional AA | Neither face assigned |
+| 133:239289 | SU SMot Hvy Art III 56.FB | Neither face assigned |
+| 133:240300 | SU Seat of Governent | Neither face assigned |
+| 133:240301 | SU NSS | Neither face assigned |
+| 133:241772 | VMF Positional AA | Neither face assigned |
+| 133:241957 | VMF NSP.FB | Front only |
+| 133:241983 | VMF RSP.FB | Front only |
+| 133:242001 | VMF SSF Dummy | Neither face assigned |
+| 133:242375 | RN NSP.FB | Front only |
+| 133:242391 | RN SSF Dummy | Neither face assigned |

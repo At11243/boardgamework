@@ -1,0 +1,188 @@
+"""Ground combat chart coordinates and loss arithmetic from player inputs."""
+
+from dataclasses import dataclass
+from fractions import Fraction
+from itertools import combinations
+
+from .dice import dice_value
+from .foundations import floor_whole, to_fraction
+
+LOWEST_ODDS = Fraction(1, 4)
+DEFENDER_FAVORED_COLUMNS = (LOWEST_ODDS, Fraction(1, 3), Fraction(1, 2), Fraction(1))
+
+# Attacker quarter-losses, defender quarter-losses, and defender retreat.
+# R16a 10.D.2-8/11-12, printed pp73-74 / PDF pp75-76. HQ depends on the choice below.
+GROUND_COMBAT_LOSS_RESULTS = {
+    "AH": (2, 0, False),
+    "AQ": (1, 0, False),
+    "HR": (2, 0, True),
+    "QR": (1, 0, True),
+    "HQ": (2, 1, True),
+    "DR": (0, 0, True),
+    "QH": (1, 2, True),
+    "DQ": (0, 1, True),
+    "DH": (0, 2, True),
+}
+
+# Attack strength only (R16a 15.I.1.a-b, printed p119 / PDF p121).
+SUPPLY_ATTACK_FACTORS = {
+    "Offensive": Fraction(1),
+    "General": Fraction(1),
+    "E1": Fraction(1, 2),
+    "E2": Fraction(1, 4),
+    "U1": Fraction(1, 2),
+    "U2": Fraction(1, 4),
+    "U3": Fraction(0),
+}
+SUPPLY_DEFENCE_FACTORS = {
+    "Offensive": Fraction(1), "General": Fraction(1), "E1": Fraction(1),
+    "E2": Fraction(1, 2), "U1": Fraction(1, 2), "U2": Fraction(1, 2), "U3": Fraction(1, 4),
+}
+
+GROUND_ATTACK_RATING_FIELDS = {
+    "Separate attack / defense / movement": "attack",
+    "Combined combat strength / movement": "combat_strength",
+}
+
+
+@dataclass(frozen=True)
+class GroundCombatOdds:
+    ratio: Fraction
+    lower: Fraction
+    upper: Fraction | None = None
+    threshold: int | None = None
+    column: Fraction | None = None
+
+
+def ground_combat_odds(attacker, defender, percentile=None, *, round_down=False):
+    """Apply R16a 10.B.3/10.C.6-7 (p73 / PDF p75) and 15.J.2.c (p120 / PDF p122).
+
+    For ratios between defender-favored columns, the book does not specify
+    the percentile conversion. Return the two chart columns for a manual ruling.
+    """
+    attack, defence = to_fraction(attacker), to_fraction(defender)
+    if attack <= 0 or defence <= 0:
+        raise ValueError("Use a manual ruling for zero or negative adjusted strengths.")
+    if percentile is not None and (type(percentile) is not int or not 1 <= percentile <= 100):
+        raise ValueError("Enter a percentile result from 1 to 100.")
+
+    ratio = attack / defence
+    if ratio <= LOWEST_ODDS:
+        return GroundCombatOdds(ratio, LOWEST_ODDS, column=LOWEST_ODDS)
+    if ratio >= 9:
+        return GroundCombatOdds(ratio, Fraction(9), column=Fraction(9))
+    if ratio < 1:
+        if ratio in DEFENDER_FAVORED_COLUMNS:
+            return GroundCombatOdds(ratio, ratio, column=ratio)
+        upper_index = next(i for i, column in enumerate(DEFENDER_FAVORED_COLUMNS) if ratio < column)
+        lower, upper = DEFENDER_FAVORED_COLUMNS[upper_index - 1:upper_index + 1]
+        if round_down:
+            return GroundCombatOdds(ratio, lower, column=lower)
+        return GroundCombatOdds(ratio, lower, upper=upper)
+    if round_down:
+        lower = Fraction(floor_whole(ratio))
+        return GroundCombatOdds(ratio, lower, column=lower)
+
+    # The text specifies nearest hundredth. Its 34/9 example instead uses 3.77.
+    whole, threshold = divmod(floor_whole(ratio * 100 + Fraction(1, 2)), 100)
+    lower = Fraction(whole)
+    if not threshold:
+        return GroundCombatOdds(ratio, lower, column=lower)
+    upper = lower + 1
+    column = None if percentile is None else (upper if percentile <= threshold else lower)
+    return GroundCombatOdds(ratio, lower, upper, threshold, column)
+
+
+def ground_combat_row(die_face, modifier=0):
+    """Apply the entered total DRM and clamp the row (R16a 10.B.4/6, 10.C.8)."""
+    if type(modifier) is not int:
+        raise ValueError("Enter an integer total die roll modifier.")
+    adjusted = dice_value("1D10", [die_face]) + modifier
+    return adjusted, max(-4, min(15, adjusted))
+
+
+def ground_combat_result(column, row):
+    """Read the Ground CRT in Barbarossa General Charts v1.6, page 3."""
+    columns = (*DEFENDER_FAVORED_COLUMNS, *range(2, 10))
+    if column not in columns or type(row) is not int or not -4 <= row <= 15:
+        raise ValueError("Choose a printed CRT column and row.")
+    diagonal = row + columns.index(column)
+    if diagonal >= 24:
+        return "DA"
+    results = ("AE", "AH", "AQ", "HR", "QR", "HQ", "DR", "QH", "EX", "HX", "DQ", "DH", "DE")
+    return results[max(0, min(diagonal - 3, len(results) - 1))]
+
+
+def supply_adjusted_attack_strength(definition, face, status):
+    """Return a verified printed attack rating after supply's strength penalty.
+
+    Context-dependent ratings such as (1) need an opponent assessment
+    (R16a 5.A.2, p25 / PDF p27). CEV and other effects are separate inputs.
+    """
+    return supply_adjusted_ground_strength(definition, face, status, attacking=True)
+
+
+def printed_ground_strength(definition, face, *, attacking):
+    if definition.get("review_status") != "Verified" or definition.get("counter_category") != "Ground unit":
+        return None
+    ratings = definition.get("ground", {}).get(face, {})
+    rating_field = GROUND_ATTACK_RATING_FIELDS.get(ratings.get("format"))
+    if rating_field is None:
+        return None
+    if rating_field == "attack" and not attacking:
+        rating_field = "defense"
+    try:
+        rating = to_fraction(ratings.get(rating_field))
+    except (ValueError, ZeroDivisionError):
+        return None
+    return rating if rating >= 0 else None
+
+
+def supply_adjusted_ground_strength(definition, face, status, *, attacking):
+    factor = (SUPPLY_ATTACK_FACTORS if attacking else SUPPLY_DEFENCE_FACTORS).get(status)
+    rating = printed_ground_strength(definition, face, attacking=attacking)
+    return rating * factor if rating is not None and factor is not None else None
+
+
+def concentric_attack_modifier(hexsides):
+    """Award one +1 for a qualifying pair (R16a 10.K.1, p75 / PDF p77)."""
+    # Any three distinct sides include a non-adjacent pair. Opposite sides
+    # qualify as well. Several qualifying pairs still apply only one modifier.
+    return int(any(2 <= (a - b) % 6 <= 4 for a, b in combinations(set(hexsides), 2)))
+
+
+def ground_combat_losses(result, defending_points, retreated_points=0, *, hold=False):
+    """Return minimum attacker/defender SP losses and whether the defender retreats.
+
+    Under 10.G.2.a.iv (p75 / PDF p77), units previously retreated here are
+    included in the defender's loss basis only. Both proportional losses
+    round down to the nearest half SP under 10.E.1 (p74 / PDF p76).
+    """
+    if result not in GROUND_COMBAT_LOSS_RESULTS:
+        raise ValueError("Choose a supported result from the Ground Combat Resolution Table.")
+    total = to_fraction(defending_points)
+    retreated = to_fraction(retreated_points)
+    if not 0 <= retreated <= total:
+        raise ValueError("Previously retreated SP must be between zero and the total defending SP.")
+    attacker_quarters, defender_quarters, retreat = GROUND_COMBAT_LOSS_RESULTS[result]
+    if result == "HQ" and hold:
+        defender_quarters, retreat = 2, False
+    attacker_loss = Fraction(floor_whole((total - retreated) * Fraction(attacker_quarters, 2)), 2)
+    defender_loss = Fraction(floor_whole(total * Fraction(defender_quarters, 2)), 2)
+    return attacker_loss, defender_loss, retreat
+
+
+def validate_combat_loss_selection(required, selected, unit_options):
+    """Check the required SP and whether an exact loss is available (10.E.6)."""
+    if selected < required:
+        raise ValueError("The selected losses fall short of the required stacking points.")
+    if selected == required:
+        return
+    reachable = {Fraction(0)}
+    for options in unit_options:
+        reachable |= {total + loss for total in reachable for loss in options
+                      if total + loss <= required}
+        if required in reachable:
+            break
+    if required in reachable:
+        raise ValueError("An exact loss is available. Use the manual outcome if a required loss prevents that selection.")
