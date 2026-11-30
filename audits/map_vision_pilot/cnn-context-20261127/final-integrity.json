@@ -1,0 +1,52 @@
+{
+  "exact_saved_document_equals_backup_plus_approved_patches": "passed",
+  "exact_backup_and_transport_bytes": "passed",
+  "existing_nonempty_terrain_and_surface_values_preserved": "passed",
+  "existing_verified_components_preserved": "passed",
+  "all_weather_zone_fields_preserved": "passed",
+  "frozen_source_artwork_and_review_image_hashes": "passed",
+  "unique_canonical_newly_complete": 1000,
+  "counts": {
+    "total": 34302,
+    "fully_verified": 11976,
+    "terrain_verified": 14967,
+    "details_verified": 12192,
+    "transport_verified": 15463
+  },
+  "by_confirmed_terrain": {
+    "Lake/Sea": 396,
+    "Desert": 225,
+    "Sandy Desert": 28,
+    "Salt Marsh": 36,
+    "Woods": 81,
+    "Hills": 49,
+    "Mountain": 23,
+    "Steppe": 154,
+    "Clear": 8
+  },
+  "future_unique_edges": 11174,
+  "future_roles": {
+    "evaluation": 2619,
+    "training": 6626,
+    "calibration": 1929
+  },
+  "checkpoints": [
+    {
+      "file": "audits\\map_vision_pilot\\cnn-context-20261127\\narrow.npz",
+      "sha256": "8b33f43203475032e4349f47f0e22084a85cb05841b31460d394a028d5f97470",
+      "finite_and_loader_checks": "passed"
+    },
+    {
+      "file": "audits\\map_vision_pilot\\cnn-context-20261127\\context.npz",
+      "sha256": "a14805ee0c3b9ec79639ce2df08b98e1fe65f56eef2ff0b0e164581e21cb7df8",
+      "finite_and_loader_checks": "passed"
+    }
+  ],
+  "focused_tests_passed": 70,
+  "grid_followup_enlarged_reviews": 59,
+  "fresh_visual_deferrals": 22,
+  "fresh_cross_set_pixel_duplicates": 1,
+  "transport_connections_unchanged": 65,
+  "live_gui_tested": false,
+  "retained_reference_checkpoint_unchanged": true
+}

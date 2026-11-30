@@ -1,0 +1,91 @@
+{
+  "explicit_transport_reviewed_hexes": 894,
+  "new_distinct_edges": 4868,
+  "merged_distinct_edges": 20476,
+  "quarantined_conflicts": 0,
+  "excluded_reopened": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        12,
+        61
+      ],
+      "batch": "map_batches\\campaign-review-20261127-target14197-broad-routes-b.json",
+      "reason": "Own visual approval subsequently reopened by saved correction"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        14,
+        60
+      ],
+      "batch": "map_batches\\campaign-review-20261127-target14197-broad-routes-b.json",
+      "reason": "Own visual approval subsequently reopened by saved correction"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        27,
+        13
+      ],
+      "batch": "map_batches\\campaign-review-20261127-target14197-prepared-poi-f.json",
+      "reason": "Own visual approval subsequently reopened by saved correction"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        23,
+        78
+      ],
+      "batch": "map_batches\\campaign-review-20261127-target14197-corridors-h.json",
+      "reason": "Own visual approval subsequently reopened by saved correction"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        1,
+        71
+      ],
+      "batch": "map_batches\\campaign-review-20261127-target14197-prepared-track-w.json",
+      "reason": "Own visual approval subsequently reopened by saved correction"
+    }
+  ],
+  "splits": {
+    "training": {
+      "No crossing": 10095,
+      "Crossing": 590
+    },
+    "calibration": {
+      "No crossing": 3556,
+      "Crossing": 497
+    },
+    "evaluation": {
+      "No crossing": 5024,
+      "Crossing": 714
+    }
+  },
+  "source_artwork_hashes": {
+    "assets\\maps\\Map 09.FB.png": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd",
+    "assets\\maps\\Map 11.FBMNMKx.png": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a",
+    "assets\\maps\\Map 08.HFB.png": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003",
+    "assets\\maps\\Map 12.FBMN.png": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7",
+    "assets\\maps\\Map 02.HAB.png": "39058285481001ea3149d47c74ec41ec034408c45bb4311796318cd4d9b52dda",
+    "assets\\maps\\Map 03.FB.png": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a",
+    "assets\\maps\\Map 06.FB.png": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f",
+    "assets\\maps\\Map 05.BHB.png": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868"
+  },
+  "checks": [
+    "All referenced original artwork and reviewed sheet hashes match",
+    "Only explicit newly approved transport components exported",
+    "Reopened approvals excluded; saved route corrections applied",
+    "Physical edges deduplicated; conflicts quarantined",
+    "Map9 calibration and Maps8/11 evaluation roles enforced"
+  ],
+  "image_duplicate_status": "Not yet screened at image level: Astra must run exact/near-duplicate leakage checks before fitting; board roles alone are insufficient",
+  "model_change": "None; no checkpoint or inference threshold changed in this pass"
+}

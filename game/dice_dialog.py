@@ -1,9 +1,80 @@
-"""Basic dice presentation; a future animation must display the recorded faces."""
-from PySide6.QtCore import Qt
+"""Dice controls and a visual reveal of an already determined roll."""
+from math import cos, pi, sin
+
+from PySide6.QtCore import QElapsedTimer, QPointF, QRectF, Qt, QTimer
+from PySide6.QtGui import QColor, QFont, QPainter, QPen, QPolygonF
 from PySide6.QtWidgets import (
     QDialog, QVBoxLayout, QFormLayout, QComboBox, QSpinBox,
-    QLabel, QLineEdit, QPushButton, QDialogButtonBox, QMessageBox,
+    QLabel, QLineEdit, QPushButton, QDialogButtonBox, QMessageBox, QWidget,
 )
+
+
+class DiceReveal(QWidget):
+    """Draw a short brass-and-enamel die reveal from fixed result digits."""
+
+    duration_ms = 740
+
+    def __init__(self, faces, parent):
+        super().__init__(parent)
+        self.faces = tuple(faces)
+        self.setMinimumSize(340, 180)
+        self.clock = QElapsedTimer()
+        self.timer = QTimer(self, interval=16)
+        self.timer.timeout.connect(self.advance)
+        self.clock.start()
+        self.timer.start()
+
+    def advance(self):
+        if self.clock.elapsed() >= self.duration_ms:
+            self.timer.stop()
+        self.update()
+
+    def paintEvent(self, event):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        p.fillRect(self.rect(), QColor("#18292c"))
+        t = min(1, self.clock.elapsed() / self.duration_ms)
+        for i, face in enumerate(self.faces):
+            x = self.width() / 2 + (i - (len(self.faces) - 1) / 2) * 118
+            lift = abs(sin(3 * pi * t)) * (1 - t) * 26
+            p.save()
+            p.translate(x - (1 - t) * 44, self.height() / 2 - lift)
+            p.rotate(360 * (1 - (1 - t)**2))
+            p.setPen(Qt.PenStyle.NoPen)
+            p.setBrush(QColor("#102022"))
+            p.drawEllipse(QRectF(-48, 25, 96, 34))
+            points = [QPointF(51 * cos(j * pi / 5), 51 * sin(j * pi / 5)) for j in range(10)]
+            p.setPen(QPen(QColor("#dab170"), 1.3))
+            for j, point in enumerate(points):
+                p.setBrush(QColor(("#315556", "#213d41", "#466a66")[j % 3]))
+                p.drawPolygon(QPolygonF([QPointF(0, 0), point, points[(j + 1) % 10]]))
+            p.setBrush(QColor("#213639"))
+            p.drawEllipse(QRectF(-23, -23, 46, 46))
+            p.setPen(QColor("#ffedc2"))
+            p.setFont(QFont("Georgia", 24, QFont.Weight.Bold))
+            digit = face if t == 1 else (i * 3 + int(t * 25)) % 10
+            p.drawText(QRectF(-24, -24, 48, 48), Qt.AlignmentFlag.AlignCenter, str(digit))
+            p.restore()
+        p.end()
+
+
+def show_dice_reveal(parent, roll):
+    dialog = QDialog(parent)
+    dialog.setWindowTitle("Combat Roll")
+    layout = QVBoxLayout(dialog)
+    reveal = DiceReveal(roll["faces"], dialog)
+    layout.addWidget(reveal)
+    button = QPushButton("Skip animation", dialog)
+    button.clicked.connect(dialog.accept)
+    layout.addWidget(button)
+
+    def show_result():
+        if dialog.isVisible():
+            button.setText(f"Continue · {roll['value']}")
+            button.setFocus()
+
+    QTimer.singleShot(reveal.duration_ms, dialog, show_result)
+    dialog.exec()
 
 
 class DiceDialog(QDialog):

@@ -1,0 +1,148 @@
+{
+  "automatic_verification_enabled": false,
+  "reviewer_defaults_changed": false,
+  "retained_transport": {
+    "file": "audits\\map_vision_pilot\\cnn-resumed-20261127\\expanded.npz",
+    "sha256": "720cf1a7654924c1d694528ebfbb748285e6eec1f52984f1a1d74bcd78aee903",
+    "status": "experimental_visual_review_suggestion_only",
+    "reason": "Selected on Map 9 calibration before fresh labels opened. Broader development accuracy remains strongest.",
+    "calibration": {
+      "n": 506,
+      "confusion": {
+        "No crossing -> Crossing": 53,
+        "No crossing -> No crossing": 368,
+        "Crossing -> Crossing": 81,
+        "Crossing -> No crossing": 4
+      },
+      "accepted_empty_correct": 223,
+      "accepted_empty_wrong": 0,
+      "deferred": 283
+    },
+    "development_evaluation": {
+      "n": 1166,
+      "confusion": {
+        "No crossing -> Crossing": 63,
+        "Crossing -> Crossing": 231,
+        "No crossing -> No crossing": 843,
+        "Crossing -> No crossing": 29
+      },
+      "accepted_empty_correct": 743,
+      "accepted_empty_wrong": 14,
+      "deferred": 409
+    },
+    "fresh_evaluation": {
+      "n": 73,
+      "confusion": {
+        "Crossing -> No crossing": 5,
+        "No crossing -> Crossing": 4,
+        "No crossing -> No crossing": 49,
+        "Crossing -> Crossing": 15
+      },
+      "accepted_empty_correct": 27,
+      "accepted_empty_wrong": 5,
+      "deferred": 41
+    }
+  },
+  "context_candidate": {
+    "file": "audits\\map_vision_pilot\\cnn-context-20261127\\context.npz",
+    "sha256": "a14805ee0c3b9ec79639ce2df08b98e1fe65f56eef2ff0b0e164581e21cb7df8",
+    "status": "experimental_not_promoted",
+    "sampling": {
+      "depth": 36,
+      "endpoint_margin": -8,
+      "native_kernel": 5,
+      "spatial_grid": [
+        3,
+        5
+      ],
+      "parameters": 1090
+    },
+    "calibration": {
+      "n": 506,
+      "confusion": {
+        "No crossing -> Crossing": 69,
+        "No crossing -> No crossing": 352,
+        "Crossing -> Crossing": 78,
+        "Crossing -> No crossing": 7
+      },
+      "accepted_empty_correct": 69,
+      "accepted_empty_wrong": 0,
+      "deferred": 437
+    },
+    "development_evaluation": {
+      "n": 1166,
+      "confusion": {
+        "No crossing -> Crossing": 138,
+        "Crossing -> Crossing": 223,
+        "Crossing -> No crossing": 37,
+        "No crossing -> No crossing": 768
+      },
+      "accepted_empty_correct": 92,
+      "accepted_empty_wrong": 1,
+      "deferred": 1073
+    },
+    "fresh_evaluation": {
+      "n": 73,
+      "confusion": {
+        "Crossing -> Crossing": 18,
+        "No crossing -> No crossing": 49,
+        "Crossing -> No crossing": 2,
+        "No crossing -> Crossing": 4
+      },
+      "accepted_empty_correct": 11,
+      "accepted_empty_wrong": 1,
+      "deferred": 61
+    },
+    "note": "Found 18/20 fresh crossings versus reference 15/20, but worse calibration and broader development performance. Fresh results do not change the predeclared selection; no automatic verification."
+  },
+  "matched_narrow_candidate": {
+    "file": "audits\\map_vision_pilot\\cnn-context-20261127\\narrow.npz",
+    "sha256": "8b33f43203475032e4349f47f0e22084a85cb05841b31460d394a028d5f97470",
+    "status": "not_promoted",
+    "development_evaluation": {
+      "n": 1166,
+      "confusion": {
+        "No crossing -> Crossing": 112,
+        "Crossing -> Crossing": 221,
+        "No crossing -> No crossing": 794,
+        "Crossing -> No crossing": 39
+      },
+      "accepted_empty_correct": 0,
+      "accepted_empty_wrong": 0,
+      "deferred": 1166
+    },
+    "fresh_evaluation": {
+      "n": 73,
+      "confusion": {
+        "Crossing -> No crossing": 5,
+        "No crossing -> Crossing": 6,
+        "No crossing -> No crossing": 47,
+        "Crossing -> Crossing": 15
+      },
+      "accepted_empty_correct": 0,
+      "accepted_empty_wrong": 0,
+      "deferred": 73
+    }
+  },
+  "selection": {
+    "selected_using_calibration_only": "reference",
+    "fresh_labels_read": false,
+    "experiment_sha256": "5c4f9509b6468e5a9d364bd9b83c9ff92d467aee238cdc0da4c7c7143a391e00",
+    "ranks": {
+      "reference": [
+        0.9135252200642727,
+        -4
+      ],
+      "narrow": [
+        0.8437892971915607,
+        -10
+      ],
+      "context": [
+        0.8768757859438312,
+        -7
+      ]
+    }
+  },
+  "evaluation_scope": "Crossing presence only. Known development: Maps 8/11 1166 edges; Map 9 calibration 506. Fresh challenge: new physical edges on Maps 8/11; 73 usable (20 Crossing, 53 No crossing), 22 visually deferred and one reflected-pixel duplicate excluded. Half near known routes, half randomly retrieved. No subtype or whole-hex accuracy claim.",
+  "no_further_tuning_after_fresh_test": true
+}

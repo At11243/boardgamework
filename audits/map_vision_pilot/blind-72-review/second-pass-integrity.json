@@ -1,0 +1,6983 @@
+{
+  "start": {
+    "total": 34302,
+    "fully_verified": 15197,
+    "terrain_verified": 16476,
+    "details_verified": 15305,
+    "transport_verified": 18637
+  },
+  "final": {
+    "total": 34302,
+    "fully_verified": 16197,
+    "terrain_verified": 17356,
+    "details_verified": 16304,
+    "transport_verified": 19683
+  },
+  "target": 16197,
+  "gain": 1000,
+  "gap": 0,
+  "queue": {
+    "terrain, details, transport": 13558,
+    "complete": 16197,
+    "details, transport": 954,
+    "terrain, details": 3388,
+    "details": 98,
+    "transport": 107
+  },
+  "records_outside_playable": 385,
+  "terrain_sha256": "fd19204429b642b9b4711b1ed4541779cccd420bf2efcd41116f23d7c1c528e0",
+  "transport_sha256": "45292eb58fca213eadc73786cfcc9697f77e8c5b8d435494dd20d7983b2923ed",
+  "frozen_packet_sha256": "a7d084973666bd7d88020946fddbc76d63632aecbe7c822f4d5e88941fdd547d",
+  "initial_connections": 2342,
+  "final_connections": 2949,
+  "batches": 37,
+  "remaining_deferrals": 107,
+  "source_references": 70,
+  "chain": [
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-woodland_single_details_a.json",
+      "backup": "mapping_backups\\before-target16197-woodland_single_details_a-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15197,
+        "terrain_verified": 16476,
+        "details_verified": 15305,
+        "transport_verified": 18637
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15204,
+        "terrain_verified": 16476,
+        "details_verified": 15312,
+        "transport_verified": 18637
+      },
+      "edited_records": 13,
+      "new_links": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 5",
+            "FB-PG",
+            66,
+            68
+          ],
+          "panel": 5,
+          "sheet": "second-single-woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 05.BHB.png",
+            "sha256": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868"
+          },
+          "sheet_sha256": "93522ac66fc2366c6dea10928883b5800b8cbac8e9a59e5411c327c231c5e932",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {
+            "0": "Internal Border",
+            "1": "Internal Border"
+          },
+          "widths": [
+            9,
+            9,
+            2,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 1: opposite has verified details but lacks the border."
+          ]
+        },
+        {
+          "key": [
+            "Map 5",
+            "FB-QG",
+            68,
+            82
+          ],
+          "panel": 9,
+          "sheet": "second-single-woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 05.BHB.png",
+            "sha256": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868"
+          },
+          "sheet_sha256": "93522ac66fc2366c6dea10928883b5800b8cbac8e9a59e5411c327c231c5e932",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {
+            "3": "Internal Border"
+          },
+          "widths": [
+            2,
+            2,
+            2,
+            9,
+            1,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 3: opposite has verified details but lacks the border."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RG",
+            32,
+            17
+          ],
+          "panel": 22,
+          "sheet": "second-single-woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "93522ac66fc2366c6dea10928883b5800b8cbac8e9a59e5411c327c231c5e932",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {
+            "4": "Internal Border",
+            "5": "Internal Border"
+          },
+          "widths": [
+            1,
+            1,
+            1,
+            2,
+            8,
+            8
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 4: opposite has verified details but lacks the border."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-single_detail_recovery_b.json",
+      "backup": "mapping_backups\\before-target16197-single_detail_recovery_b-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15204,
+        "terrain_verified": 16476,
+        "details_verified": 15312,
+        "transport_verified": 18637
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15207,
+        "terrain_verified": 16476,
+        "details_verified": 15315,
+        "transport_verified": 18637
+      },
+      "edited_records": 12,
+      "new_links": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            8,
+            37
+          ],
+          "panel": 4,
+          "sheet": "second-single-clear-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "959737efc873e855a9f0383b8df09172bb86afad0c3ade19e480011493c05fac",
+          "terrain": [
+            "Clear"
+          ],
+          "surface": "Land",
+          "borders": {
+            "0": "Internal Border"
+          },
+          "widths": [
+            9,
+            2,
+            3,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 0: ink-width check flags the artwork interpretation."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-single_transport_recovery_c.json",
+      "backup": "mapping_backups\\before-target16197-single_transport_recovery_c-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15207,
+        "terrain_verified": 16476,
+        "details_verified": 15315,
+        "transport_verified": 18637
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15208,
+        "terrain_verified": 16476,
+        "details_verified": 15315,
+        "transport_verified": 18638
+      },
+      "edited_records": 1,
+      "new_links": 1,
+      "deferred": [
+        {
+          "key": [
+            "Map 6",
+            "FB-RG",
+            30,
+            24
+          ],
+          "reasons": [
+            {
+              "side": 4,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RG",
+            54,
+            16
+          ],
+          "reasons": [
+            {
+              "side": 3,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RH",
+            14,
+            20
+          ],
+          "reasons": [
+            {
+              "side": 2,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SG",
+            56,
+            69
+          ],
+          "reasons": [
+            {
+              "side": 4,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-steppe_corridors_d.json",
+      "backup": "mapping_backups\\before-target16197-steppe_corridors_d-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15208,
+        "terrain_verified": 16476,
+        "details_verified": 15315,
+        "transport_verified": 18638
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15208,
+        "terrain_verified": 16476,
+        "details_verified": 15315,
+        "transport_verified": 18659
+      },
+      "edited_records": 21,
+      "new_links": 40,
+      "deferred": []
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-steppe_corridor_details_e.json",
+      "backup": "mapping_backups\\before-target16197-steppe_corridor_details_e-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15208,
+        "terrain_verified": 16476,
+        "details_verified": 15315,
+        "transport_verified": 18659
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15228,
+        "terrain_verified": 16496,
+        "details_verified": 15335,
+        "transport_verified": 18659
+      },
+      "edited_records": 20,
+      "new_links": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 12",
+            "FB-RE",
+            32,
+            29
+          ],
+          "panel": 27,
+          "sheet": "second-inland-steppe-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 12.FBMN.png",
+            "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+          },
+          "sheet_sha256": "e7311ec3b9d3aa8c7480fe9197c6d4963865366dba6e5a8c1a9340430d0f55bf",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            6,
+            2,
+            2,
+            2,
+            1,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Side 0: ink-width check flags the artwork interpretation."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-steppe_inland_points_f.json",
+      "backup": "mapping_backups\\before-target16197-steppe_inland_points_f-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15228,
+        "terrain_verified": 16496,
+        "details_verified": 15335,
+        "transport_verified": 18659
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15231,
+        "terrain_verified": 16499,
+        "details_verified": 15338,
+        "transport_verified": 18662
+      },
+      "edited_records": 3,
+      "new_links": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 12",
+            "FB-SE",
+            15,
+            53
+          ],
+          "panel": 36,
+          "sheet": "second-inland-steppe-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 12.FBMN.png",
+            "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+          },
+          "sheet_sha256": "e7311ec3b9d3aa8c7480fe9197c6d4963865366dba6e5a8c1a9340430d0f55bf",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            6,
+            4,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Side 2: ink-width check flags the artwork interpretation."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-steppe_corridors_g.json",
+      "backup": "mapping_backups\\before-target16197-steppe_corridors_g-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15231,
+        "terrain_verified": 16499,
+        "details_verified": 15338,
+        "transport_verified": 18662
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15231,
+        "terrain_verified": 16499,
+        "details_verified": 15338,
+        "transport_verified": 18693
+      },
+      "edited_records": 31,
+      "new_links": 60,
+      "deferred": [
+        {
+          "key": [
+            "Map 3",
+            "FB-QH",
+            75,
+            12
+          ],
+          "reasons": [
+            {
+              "side": 0,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 3",
+            "FB-RH",
+            75,
+            30
+          ],
+          "reasons": [
+            {
+              "side": 0,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            },
+            {
+              "side": 4,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RG",
+            54,
+            15
+          ],
+          "reasons": [
+            {
+              "side": 2,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            },
+            {
+              "side": 4,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-steppe_corridor_details_h.json",
+      "backup": "mapping_backups\\before-target16197-steppe_corridor_details_h-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15231,
+        "terrain_verified": 16499,
+        "details_verified": 15338,
+        "transport_verified": 18693
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15262,
+        "terrain_verified": 16526,
+        "details_verified": 15369,
+        "transport_verified": 18693
+      },
+      "edited_records": 31,
+      "new_links": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 3",
+            "FB-QH",
+            75,
+            12
+          ],
+          "panel": 21,
+          "sheet": "second-inland-steppe-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 03.FB.png",
+            "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+          },
+          "sheet_sha256": "75b4743bf62ed1d14f47a0cc2298567a1a0530e4aa54985b97689f047a7e752f",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 3",
+            "FB-RH",
+            75,
+            30
+          ],
+          "panel": 23,
+          "sheet": "second-inland-steppe-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 03.FB.png",
+            "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+          },
+          "sheet_sha256": "75b4743bf62ed1d14f47a0cc2298567a1a0530e4aa54985b97689f047a7e752f",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RG",
+            54,
+            15
+          ],
+          "panel": 45,
+          "sheet": "second-inland-steppe-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "75b4743bf62ed1d14f47a0cc2298567a1a0530e4aa54985b97689f047a7e752f",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            1,
+            4,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-wadi_corridor_details_i.json",
+      "backup": "mapping_backups\\before-target16197-wadi_corridor_details_i-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15262,
+        "terrain_verified": 16526,
+        "details_verified": 15369,
+        "transport_verified": 18693
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15300,
+        "terrain_verified": 16563,
+        "details_verified": 15407,
+        "transport_verified": 18731
+      },
+      "edited_records": 120,
+      "new_links": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 12",
+            "FB-SE",
+            37,
+            66
+          ],
+          "panel": 11,
+          "sheet": "second-wadi-desert-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 12.FBMN.png",
+            "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+          },
+          "sheet_sha256": "226cc872dbe2fe27572cabf24ef535bcb5706a8322121763699e9d74e007f319",
+          "terrain": [
+            "Desert"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            3,
+            1,
+            1,
+            1,
+            1
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "0": "Wadi",
+            "1": "Wadi"
+          },
+          "water_widths": [
+            [
+              5,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 1: a verified endpoint lacks Wadi."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-steppe_corridors_j.json",
+      "backup": "mapping_backups\\before-target16197-steppe_corridors_j-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15300,
+        "terrain_verified": 16563,
+        "details_verified": 15407,
+        "transport_verified": 18731
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15300,
+        "terrain_verified": 16563,
+        "details_verified": 15407,
+        "transport_verified": 18760
+      },
+      "edited_records": 29,
+      "new_links": 58,
+      "deferred": [
+        {
+          "key": [
+            "Map 6",
+            "FB-RG",
+            69,
+            25
+          ],
+          "reasons": [
+            {
+              "side": 4,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-steppe_corridor_details_k.json",
+      "backup": "mapping_backups\\before-target16197-steppe_corridor_details_k-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15300,
+        "terrain_verified": 16563,
+        "details_verified": 15407,
+        "transport_verified": 18760
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15324,
+        "terrain_verified": 16579,
+        "details_verified": 15431,
+        "transport_verified": 18760
+      },
+      "edited_records": 28,
+      "new_links": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 6",
+            "FB-RG",
+            69,
+            25
+          ],
+          "panel": 3,
+          "sheet": "second-inland-steppe-03.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "478c3abb13124b8b33ffd17620736fc0f5af08375cbeec3d0d31e30bced1e4a0",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SG",
+            42,
+            71
+          ],
+          "panel": 9,
+          "sheet": "second-inland-steppe-03.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "478c3abb13124b8b33ffd17620736fc0f5af08375cbeec3d0d31e30bced1e4a0",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            9,
+            2,
+            2,
+            2,
+            6,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Side 0: ink-width check flags the artwork interpretation.",
+            "Side 4: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SG",
+            51,
+            66
+          ],
+          "panel": 13,
+          "sheet": "second-inland-steppe-03.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "478c3abb13124b8b33ffd17620736fc0f5af08375cbeec3d0d31e30bced1e4a0",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            6,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Side 0: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            22,
+            58
+          ],
+          "panel": 31,
+          "sheet": "second-inland-steppe-03.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "478c3abb13124b8b33ffd17620736fc0f5af08375cbeec3d0d31e30bced1e4a0",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            7
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Side 5: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            22,
+            67
+          ],
+          "panel": 32,
+          "sheet": "second-inland-steppe-03.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "478c3abb13124b8b33ffd17620736fc0f5af08375cbeec3d0d31e30bced1e4a0",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            6,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Side 3: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-QF",
+            7,
+            9
+          ],
+          "panel": 42,
+          "sheet": "second-inland-steppe-03.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 09.FB.png",
+            "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+          },
+          "sheet_sha256": "478c3abb13124b8b33ffd17620736fc0f5af08375cbeec3d0d31e30bced1e4a0",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {
+            "0": "Internal Border",
+            "4": "Internal Border",
+            "5": "Internal Border"
+          },
+          "widths": [
+            8,
+            3,
+            2,
+            2,
+            9,
+            8
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": [
+            "Spassk",
+            "Point of Interest"
+          ],
+          "reasons": [
+            "Side 5: opposite has verified details but lacks the border."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-steppe_empty_borders_l.json",
+      "backup": "mapping_backups\\before-target16197-steppe_empty_borders_l-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15324,
+        "terrain_verified": 16579,
+        "details_verified": 15431,
+        "transport_verified": 18760
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15325,
+        "terrain_verified": 16580,
+        "details_verified": 15432,
+        "transport_verified": 18761
+      },
+      "edited_records": 3,
+      "new_links": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 9",
+            "FB-QF",
+            12,
+            9
+          ],
+          "panel": 46,
+          "sheet": "second-inland-steppe-03.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 09.FB.png",
+            "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+          },
+          "sheet_sha256": "478c3abb13124b8b33ffd17620736fc0f5af08375cbeec3d0d31e30bced1e4a0",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {
+            "0": "Internal Border",
+            "5": "Internal Border"
+          },
+          "widths": [
+            2,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Side 0: ink-width check flags the artwork interpretation.",
+            "Side 0: opposite has verified details but lacks the border.",
+            "Side 5: ink-width check flags the artwork interpretation.",
+            "Side 5: opposite has verified details but lacks the border."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-steppe_corridors_m.json",
+      "backup": "mapping_backups\\before-target16197-steppe_corridors_m-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15325,
+        "terrain_verified": 16580,
+        "details_verified": 15432,
+        "transport_verified": 18761
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15325,
+        "terrain_verified": 16580,
+        "details_verified": 15432,
+        "transport_verified": 18787
+      },
+      "edited_records": 26,
+      "new_links": 51,
+      "deferred": []
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-steppe_corridor_details_n.json",
+      "backup": "mapping_backups\\before-target16197-steppe_corridor_details_n-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15325,
+        "terrain_verified": 16580,
+        "details_verified": 15432,
+        "transport_verified": 18787
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15350,
+        "terrain_verified": 16605,
+        "details_verified": 15457,
+        "transport_verified": 18787
+      },
+      "edited_records": 28,
+      "new_links": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 9",
+            "FB-QF",
+            41,
+            2
+          ],
+          "panel": 3,
+          "sheet": "second-inland-steppe-04.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 09.FB.png",
+            "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+          },
+          "sheet_sha256": "668a40c5882ce6c11ffcab289a514d18293fe7368c12929f7fe4184e45298ca5",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            6,
+            5,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": [
+            "Glinki",
+            "Point of Interest"
+          ],
+          "reasons": [
+            "Side 2: ink-width check flags the artwork interpretation."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-wadi_road_corridors_o.json",
+      "backup": "mapping_backups\\before-target16197-wadi_road_corridors_o-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15350,
+        "terrain_verified": 16605,
+        "details_verified": 15457,
+        "transport_verified": 18787
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15350,
+        "terrain_verified": 16605,
+        "details_verified": 15457,
+        "transport_verified": 18815
+      },
+      "edited_records": 28,
+      "new_links": 44,
+      "deferred": []
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-wadi_road_details_p.json",
+      "backup": "mapping_backups\\before-target16197-wadi_road_details_p-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15350,
+        "terrain_verified": 16605,
+        "details_verified": 15457,
+        "transport_verified": 18815
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15378,
+        "terrain_verified": 16633,
+        "details_verified": 15485,
+        "transport_verified": 18815
+      },
+      "edited_records": 74,
+      "new_links": 0,
+      "deferred": []
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-woodland_corridors_q.json",
+      "backup": "mapping_backups\\before-target16197-woodland_corridors_q-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15378,
+        "terrain_verified": 16633,
+        "details_verified": 15485,
+        "transport_verified": 18815
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15378,
+        "terrain_verified": 16633,
+        "details_verified": 15485,
+        "transport_verified": 18862
+      },
+      "edited_records": 47,
+      "new_links": 91,
+      "deferred": [
+        {
+          "key": [
+            "Map 5",
+            "FB-QG",
+            37,
+            95
+          ],
+          "reasons": [
+            {
+              "side": 4,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 5",
+            "FB-QG",
+            52,
+            84
+          ],
+          "reasons": [
+            {
+              "side": 1,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-QG",
+            25,
+            1
+          ],
+          "reasons": [
+            {
+              "side": 3,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-QG",
+            26,
+            6
+          ],
+          "reasons": [
+            {
+              "side": 3,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-QG",
+            39,
+            6
+          ],
+          "reasons": [
+            {
+              "side": 0,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-QG",
+            40,
+            3
+          ],
+          "reasons": [
+            {
+              "side": 0,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-QG",
+            40,
+            7
+          ],
+          "reasons": [
+            {
+              "side": 4,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-QG",
+            55,
+            2
+          ],
+          "reasons": [
+            {
+              "side": 5,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-QG",
+            55,
+            3
+          ],
+          "reasons": [
+            {
+              "side": 0,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RG",
+            25,
+            30
+          ],
+          "reasons": [
+            {
+              "side": 3,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            },
+            {
+              "side": 5,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RG",
+            49,
+            15
+          ],
+          "reasons": [
+            {
+              "side": 1,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            },
+            {
+              "side": 4,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RG",
+            49,
+            38
+          ],
+          "reasons": [
+            {
+              "side": 0,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RG",
+            52,
+            39
+          ],
+          "reasons": [
+            {
+              "side": 2,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RG",
+            53,
+            32
+          ],
+          "reasons": [
+            {
+              "side": 1,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RG",
+            54,
+            28
+          ],
+          "reasons": [
+            {
+              "side": 4,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RG",
+            55,
+            27
+          ],
+          "reasons": [
+            {
+              "side": 4,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RG",
+            56,
+            15
+          ],
+          "reasons": [
+            {
+              "side": 0,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-woodland_corridor_details_r.json",
+      "backup": "mapping_backups\\before-target16197-woodland_corridor_details_r-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15378,
+        "terrain_verified": 16633,
+        "details_verified": 15485,
+        "transport_verified": 18862
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15424,
+        "terrain_verified": 16634,
+        "details_verified": 15531,
+        "transport_verified": 18862
+      },
+      "edited_records": 48,
+      "new_links": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 5",
+            "FB-QG",
+            37,
+            95
+          ],
+          "panel": 15,
+          "sheet": "second-inland-woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 05.BHB.png",
+            "sha256": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868"
+          },
+          "sheet_sha256": "193dbf33c5e99fc0e277e40f09500af0ea75f75eaa3b8ae9fcea3f81cb8aedc5",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 5",
+            "FB-QG",
+            52,
+            84
+          ],
+          "panel": 18,
+          "sheet": "second-inland-woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 05.BHB.png",
+            "sha256": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868"
+          },
+          "sheet_sha256": "193dbf33c5e99fc0e277e40f09500af0ea75f75eaa3b8ae9fcea3f81cb8aedc5",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-QG",
+            25,
+            1
+          ],
+          "panel": 30,
+          "sheet": "second-inland-woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "193dbf33c5e99fc0e277e40f09500af0ea75f75eaa3b8ae9fcea3f81cb8aedc5",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            1,
+            2,
+            2,
+            1,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-QG",
+            26,
+            6
+          ],
+          "panel": 32,
+          "sheet": "second-inland-woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "193dbf33c5e99fc0e277e40f09500af0ea75f75eaa3b8ae9fcea3f81cb8aedc5",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            3,
+            1,
+            2,
+            1,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-QG",
+            39,
+            6
+          ],
+          "panel": 33,
+          "sheet": "second-inland-woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "193dbf33c5e99fc0e277e40f09500af0ea75f75eaa3b8ae9fcea3f81cb8aedc5",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            1,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-QG",
+            40,
+            3
+          ],
+          "panel": 34,
+          "sheet": "second-inland-woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "193dbf33c5e99fc0e277e40f09500af0ea75f75eaa3b8ae9fcea3f81cb8aedc5",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-QG",
+            40,
+            7
+          ],
+          "panel": 35,
+          "sheet": "second-inland-woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "193dbf33c5e99fc0e277e40f09500af0ea75f75eaa3b8ae9fcea3f81cb8aedc5",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-QG",
+            55,
+            2
+          ],
+          "panel": 39,
+          "sheet": "second-inland-woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "193dbf33c5e99fc0e277e40f09500af0ea75f75eaa3b8ae9fcea3f81cb8aedc5",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": [
+            "Susanino",
+            "Point of Interest"
+          ],
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-QG",
+            55,
+            3
+          ],
+          "panel": 40,
+          "sheet": "second-inland-woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "193dbf33c5e99fc0e277e40f09500af0ea75f75eaa3b8ae9fcea3f81cb8aedc5",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            3,
+            1,
+            2,
+            2,
+            1,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RG",
+            25,
+            30
+          ],
+          "panel": 47,
+          "sheet": "second-inland-woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "193dbf33c5e99fc0e277e40f09500af0ea75f75eaa3b8ae9fcea3f81cb8aedc5",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RG",
+            49,
+            15
+          ],
+          "panel": 11,
+          "sheet": "second-inland-woods-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "7ed39ac13d338e196ba1b35bed28e8c151fb07c12f5eb9f271ffbace92707561",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            1
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": [
+            "Poldnevitsa",
+            "Point of Interest"
+          ],
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RG",
+            49,
+            38
+          ],
+          "panel": 14,
+          "sheet": "second-inland-woods-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "7ed39ac13d338e196ba1b35bed28e8c151fb07c12f5eb9f271ffbace92707561",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            1,
+            2,
+            2,
+            2,
+            1
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": [
+            "Bym",
+            "Point of Interest"
+          ],
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RG",
+            51,
+            16
+          ],
+          "panel": 19,
+          "sheet": "second-inland-woods-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "7ed39ac13d338e196ba1b35bed28e8c151fb07c12f5eb9f271ffbace92707561",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            6,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Side 3: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RG",
+            52,
+            39
+          ],
+          "panel": 25,
+          "sheet": "second-inland-woods-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "7ed39ac13d338e196ba1b35bed28e8c151fb07c12f5eb9f271ffbace92707561",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            3,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RG",
+            53,
+            32
+          ],
+          "panel": 32,
+          "sheet": "second-inland-woods-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "7ed39ac13d338e196ba1b35bed28e8c151fb07c12f5eb9f271ffbace92707561",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": [
+            "Svetloye",
+            "Point of Interest"
+          ],
+          "reasons": [
+            "Saved positive detail or route requires separate reconciliation.",
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RG",
+            54,
+            28
+          ],
+          "panel": 36,
+          "sheet": "second-inland-woods-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "7ed39ac13d338e196ba1b35bed28e8c151fb07c12f5eb9f271ffbace92707561",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": [
+            "Uva",
+            "Point of Interest"
+          ],
+          "reasons": [
+            "Saved positive detail or route requires separate reconciliation.",
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RG",
+            55,
+            27
+          ],
+          "panel": 41,
+          "sheet": "second-inland-woods-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "7ed39ac13d338e196ba1b35bed28e8c151fb07c12f5eb9f271ffbace92707561",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            1,
+            2,
+            2,
+            1
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": [
+            "Vavozh",
+            "Point of Interest"
+          ],
+          "reasons": [
+            "Saved positive detail or route requires separate reconciliation.",
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RG",
+            56,
+            15
+          ],
+          "panel": 44,
+          "sheet": "second-inland-woods-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "7ed39ac13d338e196ba1b35bed28e8c151fb07c12f5eb9f271ffbace92707561",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": [
+            "Tulaga",
+            "Point of Interest"
+          ],
+          "reasons": [
+            "Saved positive detail or route requires separate reconciliation.",
+            "Artwork transport review is still pending."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-woodland_corridors_s.json",
+      "backup": "mapping_backups\\before-target16197-woodland_corridors_s-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15424,
+        "terrain_verified": 16634,
+        "details_verified": 15531,
+        "transport_verified": 18862
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15424,
+        "terrain_verified": 16634,
+        "details_verified": 15531,
+        "transport_verified": 18895
+      },
+      "edited_records": 33,
+      "new_links": 59,
+      "deferred": [
+        {
+          "key": [
+            "Map 6",
+            "FB-RG",
+            57,
+            24
+          ],
+          "reasons": [
+            {
+              "side": 2,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RH",
+            5,
+            41
+          ],
+          "reasons": [
+            {
+              "side": 5,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RH",
+            11,
+            37
+          ],
+          "reasons": [
+            {
+              "side": 3,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RH",
+            16,
+            36
+          ],
+          "reasons": [
+            {
+              "side": 5,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SG",
+            22,
+            68
+          ],
+          "reasons": [
+            {
+              "side": 3,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SG",
+            31,
+            66
+          ],
+          "reasons": [
+            {
+              "side": 2,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SG",
+            35,
+            45
+          ],
+          "reasons": [
+            {
+              "side": 4,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SG",
+            38,
+            66
+          ],
+          "reasons": [
+            {
+              "side": 2,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SG",
+            42,
+            57
+          ],
+          "reasons": [
+            {
+              "side": 4,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SG",
+            44,
+            70
+          ],
+          "reasons": [
+            {
+              "side": 1,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SG",
+            52,
+            43
+          ],
+          "reasons": [
+            {
+              "side": 2,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SG",
+            52,
+            59
+          ],
+          "reasons": [
+            {
+              "side": 3,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SG",
+            55,
+            67
+          ],
+          "reasons": [
+            {
+              "side": 2,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SH",
+            1,
+            43
+          ],
+          "reasons": [
+            {
+              "side": 2,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SH",
+            1,
+            51
+          ],
+          "reasons": [
+            {
+              "side": 3,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SH",
+            1,
+            67
+          ],
+          "reasons": [
+            {
+              "side": 1,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SH",
+            3,
+            44
+          ],
+          "reasons": [
+            {
+              "side": 5,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SH",
+            10,
+            53
+          ],
+          "reasons": [
+            {
+              "side": 0,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            },
+            {
+              "side": 3,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SH",
+            11,
+            47
+          ],
+          "reasons": [
+            {
+              "side": 2,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SH",
+            19,
+            52
+          ],
+          "reasons": [
+            {
+              "side": 3,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-woodland_corridor_details_t.json",
+      "backup": "mapping_backups\\before-target16197-woodland_corridor_details_t-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15424,
+        "terrain_verified": 16634,
+        "details_verified": 15531,
+        "transport_verified": 18895
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15456,
+        "terrain_verified": 16637,
+        "details_verified": 15563,
+        "transport_verified": 18895
+      },
+      "edited_records": 36,
+      "new_links": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 6",
+            "FB-RG",
+            57,
+            24
+          ],
+          "panel": 1,
+          "sheet": "second-inland-woods-03.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "be7220fc7ca092efd931ff87b489043b6d2e6608bbd919d4fc4c8a3ba09a3d44",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": [
+            "Mari Turek",
+            "Point of Interest"
+          ],
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RH",
+            5,
+            41
+          ],
+          "panel": 15,
+          "sheet": "second-inland-woods-03.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "be7220fc7ca092efd931ff87b489043b6d2e6608bbd919d4fc4c8a3ba09a3d44",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            3,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Saved positive detail or route requires separate reconciliation.",
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RH",
+            11,
+            37
+          ],
+          "panel": 16,
+          "sheet": "second-inland-woods-03.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "be7220fc7ca092efd931ff87b489043b6d2e6608bbd919d4fc4c8a3ba09a3d44",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            3,
+            1,
+            1
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RH",
+            16,
+            36
+          ],
+          "panel": 18,
+          "sheet": "second-inland-woods-03.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "be7220fc7ca092efd931ff87b489043b6d2e6608bbd919d4fc4c8a3ba09a3d44",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            1,
+            2,
+            1,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SG",
+            22,
+            68
+          ],
+          "panel": 22,
+          "sheet": "second-inland-woods-03.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "be7220fc7ca092efd931ff87b489043b6d2e6608bbd919d4fc4c8a3ba09a3d44",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            1,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Saved positive detail or route requires separate reconciliation.",
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SG",
+            31,
+            66
+          ],
+          "panel": 27,
+          "sheet": "second-inland-woods-03.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "be7220fc7ca092efd931ff87b489043b6d2e6608bbd919d4fc4c8a3ba09a3d44",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            1,
+            1,
+            2,
+            2,
+            1
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SG",
+            35,
+            45
+          ],
+          "panel": 31,
+          "sheet": "second-inland-woods-03.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "be7220fc7ca092efd931ff87b489043b6d2e6608bbd919d4fc4c8a3ba09a3d44",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SG",
+            38,
+            66
+          ],
+          "panel": 41,
+          "sheet": "second-inland-woods-03.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "be7220fc7ca092efd931ff87b489043b6d2e6608bbd919d4fc4c8a3ba09a3d44",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SG",
+            42,
+            57
+          ],
+          "panel": 48,
+          "sheet": "second-inland-woods-03.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "be7220fc7ca092efd931ff87b489043b6d2e6608bbd919d4fc4c8a3ba09a3d44",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            1,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SG",
+            44,
+            70
+          ],
+          "panel": 2,
+          "sheet": "second-inland-woods-04.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "30169545e2476f5e331bd92e9bfb1fefb5e780b303df89c003f3be55bb994ec0",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": [
+            "Razhevo",
+            "Point of Interest"
+          ],
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SG",
+            52,
+            43
+          ],
+          "panel": 7,
+          "sheet": "second-inland-woods-04.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "30169545e2476f5e331bd92e9bfb1fefb5e780b303df89c003f3be55bb994ec0",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": [
+            "Sars",
+            "Point of Interest"
+          ],
+          "reasons": [
+            "Saved positive detail or route requires separate reconciliation.",
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SG",
+            52,
+            59
+          ],
+          "panel": 8,
+          "sheet": "second-inland-woods-04.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "30169545e2476f5e331bd92e9bfb1fefb5e780b303df89c003f3be55bb994ec0",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            3,
+            2,
+            1,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SG",
+            55,
+            67
+          ],
+          "panel": 10,
+          "sheet": "second-inland-woods-04.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "30169545e2476f5e331bd92e9bfb1fefb5e780b303df89c003f3be55bb994ec0",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            1,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Saved positive detail or route requires separate reconciliation.",
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SH",
+            1,
+            43
+          ],
+          "panel": 12,
+          "sheet": "second-inland-woods-04.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "30169545e2476f5e331bd92e9bfb1fefb5e780b303df89c003f3be55bb994ec0",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SH",
+            1,
+            51
+          ],
+          "panel": 13,
+          "sheet": "second-inland-woods-04.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "30169545e2476f5e331bd92e9bfb1fefb5e780b303df89c003f3be55bb994ec0",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            3,
+            2,
+            2,
+            2,
+            1,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SH",
+            1,
+            67
+          ],
+          "panel": 14,
+          "sheet": "second-inland-woods-04.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "30169545e2476f5e331bd92e9bfb1fefb5e780b303df89c003f3be55bb994ec0",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            1,
+            1,
+            2,
+            1,
+            1,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SH",
+            3,
+            44
+          ],
+          "panel": 16,
+          "sheet": "second-inland-woods-04.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "30169545e2476f5e331bd92e9bfb1fefb5e780b303df89c003f3be55bb994ec0",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SH",
+            10,
+            53
+          ],
+          "panel": 17,
+          "sheet": "second-inland-woods-04.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "30169545e2476f5e331bd92e9bfb1fefb5e780b303df89c003f3be55bb994ec0",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            1,
+            1,
+            2,
+            1
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SH",
+            11,
+            47
+          ],
+          "panel": 18,
+          "sheet": "second-inland-woods-04.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "30169545e2476f5e331bd92e9bfb1fefb5e780b303df89c003f3be55bb994ec0",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            1,
+            2,
+            2,
+            1,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SH",
+            19,
+            52
+          ],
+          "panel": 20,
+          "sheet": "second-inland-woods-04.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "30169545e2476f5e331bd92e9bfb1fefb5e780b303df89c003f3be55bb994ec0",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-QF",
+            44,
+            10
+          ],
+          "panel": 31,
+          "sheet": "second-inland-woods-04.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 09.FB.png",
+            "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+          },
+          "sheet_sha256": "30169545e2476f5e331bd92e9bfb1fefb5e780b303df89c003f3be55bb994ec0",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            9,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": [
+            "Orlovskiy",
+            "Point of Interest"
+          ],
+          "reasons": [
+            "Side 4: ink-width check flags the artwork interpretation."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-woodland_border_only_u.json",
+      "backup": "mapping_backups\\before-target16197-woodland_border_only_u-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15456,
+        "terrain_verified": 16637,
+        "details_verified": 15563,
+        "transport_verified": 18895
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15457,
+        "terrain_verified": 16638,
+        "details_verified": 15564,
+        "transport_verified": 18896
+      },
+      "edited_records": 3,
+      "new_links": 0,
+      "deferred": []
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-clear_rail_corridors_v.json",
+      "backup": "mapping_backups\\before-target16197-clear_rail_corridors_v-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15457,
+        "terrain_verified": 16638,
+        "details_verified": 15564,
+        "transport_verified": 18896
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15457,
+        "terrain_verified": 16638,
+        "details_verified": 15564,
+        "transport_verified": 18913
+      },
+      "edited_records": 17,
+      "new_links": 35,
+      "deferred": [
+        {
+          "key": [
+            "Map 8",
+            "BK-TH",
+            5,
+            7
+          ],
+          "reasons": [
+            {
+              "side": 3,
+              "reason": "No unique playable opposite endpoint from the calibrated grid.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "BK-TH",
+            5,
+            18
+          ],
+          "reasons": [
+            {
+              "side": 3,
+              "reason": "No unique playable opposite endpoint from the calibrated grid.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            14,
+            35
+          ],
+          "reasons": [
+            {
+              "side": 4,
+              "reason": "No unique playable opposite endpoint from the calibrated grid.",
+              "existing_connections": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-clear_rail_details_w.json",
+      "backup": "mapping_backups\\before-target16197-clear_rail_details_w-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15457,
+        "terrain_verified": 16638,
+        "details_verified": 15564,
+        "transport_verified": 18913
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15462,
+        "terrain_verified": 16643,
+        "details_verified": 15569,
+        "transport_verified": 18913
+      },
+      "edited_records": 8,
+      "new_links": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 8",
+            "BK-TH",
+            5,
+            7
+          ],
+          "panel": 16,
+          "sheet": "second-inland-clear-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "1540443f4ae233105d4c91b8461431a355f5d75df79dabbb93f587c5773d19b7",
+          "terrain": [
+            "Clear"
+          ],
+          "surface": "Land",
+          "borders": {
+            "4": "Internal Border",
+            "5": "Internal Border"
+          },
+          "widths": [
+            3,
+            2,
+            0,
+            0,
+            13,
+            14
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending.",
+            "Side 4: ink-width check flags the artwork interpretation.",
+            "Side 5: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "BK-TH",
+            5,
+            18
+          ],
+          "panel": 17,
+          "sheet": "second-inland-clear-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "1540443f4ae233105d4c91b8461431a355f5d75df79dabbb93f587c5773d19b7",
+          "terrain": [
+            "Clear"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            5,
+            2,
+            0,
+            0,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            14,
+            35
+          ],
+          "panel": 27,
+          "sheet": "second-inland-clear-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "1540443f4ae233105d4c91b8461431a355f5d75df79dabbb93f587c5773d19b7",
+          "terrain": [
+            "Clear"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            4,
+            2,
+            0,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Saved positive detail or route requires separate reconciliation.",
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            2,
+            52
+          ],
+          "panel": 40,
+          "sheet": "second-inland-clear-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "1540443f4ae233105d4c91b8461431a355f5d75df79dabbb93f587c5773d19b7",
+          "terrain": [
+            "Clear"
+          ],
+          "surface": "Land",
+          "borders": {
+            "0": "Internal Border",
+            "1": "Internal Border"
+          },
+          "widths": [
+            2,
+            13,
+            2,
+            2,
+            3,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Side 0: ink-width check flags the artwork interpretation.",
+            "Side 0: opposite has verified details but lacks the border.",
+            "Side 1: ink-width check flags the artwork interpretation."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-hill_route_corridors_x.json",
+      "backup": "mapping_backups\\before-target16197-hill_route_corridors_x-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15462,
+        "terrain_verified": 16643,
+        "details_verified": 15569,
+        "transport_verified": 18913
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15462,
+        "terrain_verified": 16643,
+        "details_verified": 15569,
+        "transport_verified": 18935
+      },
+      "edited_records": 22,
+      "new_links": 45,
+      "deferred": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            22,
+            51
+          ],
+          "reasons": [
+            {
+              "side": 4,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-hill_route_details_y.json",
+      "backup": "mapping_backups\\before-target16197-hill_route_details_y-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15462,
+        "terrain_verified": 16643,
+        "details_verified": 15569,
+        "transport_verified": 18935
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15477,
+        "terrain_verified": 16658,
+        "details_verified": 15584,
+        "transport_verified": 18935
+      },
+      "edited_records": 15,
+      "new_links": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 12",
+            "FB-RE",
+            40,
+            28
+          ],
+          "panel": 32,
+          "sheet": "second-inland-hills-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 12.FBMN.png",
+            "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+          },
+          "sheet_sha256": "7861ea8d03d1e22072b2daf714712c9174847f5cad6d1e9baad33ab8e9954ae3",
+          "terrain": [
+            "Hills"
+          ],
+          "surface": "Land",
+          "borders": {
+            "3": "Internal Border"
+          },
+          "widths": [
+            2,
+            1,
+            1,
+            14,
+            1,
+            3
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": [
+            "Piranshahr",
+            "Point of Interest"
+          ],
+          "reasons": [
+            "Side 3: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            20,
+            35
+          ],
+          "panel": 48,
+          "sheet": "second-inland-hills-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "7861ea8d03d1e22072b2daf714712c9174847f5cad6d1e9baad33ab8e9954ae3",
+          "terrain": [
+            "Hills"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            3,
+            2,
+            2,
+            2,
+            0,
+            6
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Side 5: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            22,
+            51
+          ],
+          "panel": 6,
+          "sheet": "second-inland-hills-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "1250ba4075ab2bdbfd32143961e5455f1cbc6d3d5ac3ba060d435bb1c65f60e4",
+          "terrain": [
+            "Hills"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            1,
+            2,
+            2,
+            1,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Saved positive detail or route requires separate reconciliation.",
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            44,
+            54
+          ],
+          "panel": 9,
+          "sheet": "second-inland-hills-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "1250ba4075ab2bdbfd32143961e5455f1cbc6d3d5ac3ba060d435bb1c65f60e4",
+          "terrain": [
+            "Hills"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            1,
+            2,
+            4,
+            2,
+            8
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": null,
+          "reasons": [
+            "Side 5: ink-width check flags the artwork interpretation."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-clear_rail_settlements_z.json",
+      "backup": "mapping_backups\\before-target16197-clear_rail_settlements_z-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15477,
+        "terrain_verified": 16658,
+        "details_verified": 15584,
+        "transport_verified": 18935
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15482,
+        "terrain_verified": 16663,
+        "details_verified": 15589,
+        "transport_verified": 18935
+      },
+      "edited_records": 5,
+      "new_links": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            37,
+            39
+          ],
+          "panel": 34,
+          "sheet": "second-inland-clear-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "1540443f4ae233105d4c91b8461431a355f5d75df79dabbb93f587c5773d19b7",
+          "terrain": [
+            "Clear"
+          ],
+          "surface": "Land",
+          "borders": {
+            "3": "Internal Border",
+            "4": "Internal Border",
+            "5": "Internal Border"
+          },
+          "widths": [
+            2,
+            2,
+            9,
+            9,
+            8,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            true,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": [
+            "Hatvan",
+            "Town"
+          ],
+          "reasons": [
+            "Side 2: ink-width check flags the artwork interpretation.",
+            "Side 3: ink-width check flags the artwork interpretation.",
+            "Side 5: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            41,
+            39
+          ],
+          "panel": 35,
+          "sheet": "second-inland-clear-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "1540443f4ae233105d4c91b8461431a355f5d75df79dabbb93f587c5773d19b7",
+          "terrain": [
+            "Clear"
+          ],
+          "surface": "Land",
+          "borders": {
+            "3": "Internal Border",
+            "4": "Internal Border"
+          },
+          "widths": [
+            2,
+            9,
+            9,
+            8,
+            8,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {},
+          "water_widths": [],
+          "settlement": [
+            "Lajosmizse",
+            "Town"
+          ],
+          "reasons": [
+            "Side 1: ink-width check flags the artwork interpretation.",
+            "Side 2: ink-width check flags the artwork interpretation."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-minor_river_corridors_aa.json",
+      "backup": "mapping_backups\\before-target16197-minor_river_corridors_aa-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15482,
+        "terrain_verified": 16663,
+        "details_verified": 15589,
+        "transport_verified": 18935
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15516,
+        "terrain_verified": 16689,
+        "details_verified": 15623,
+        "transport_verified": 18969
+      },
+      "edited_records": 91,
+      "new_links": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 11",
+            "FB-PE",
+            16,
+            59
+          ],
+          "panel": 4,
+          "sheet": "second-blue-hills-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 11.FBMNMKx.png",
+            "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+          },
+          "sheet_sha256": "ecd605a74521b9b3c71fd8d54fff392126f4784cace37e504b5deed01c6ad437",
+          "terrain": [
+            "Hills"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            4,
+            1,
+            13,
+            2,
+            2,
+            1
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "1": "Minor River"
+          },
+          "water_widths": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 2: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 11",
+            "MN-PE",
+            34,
+            69
+          ],
+          "panel": 14,
+          "sheet": "second-blue-hills-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 11.FBMNMKx.png",
+            "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+          },
+          "sheet_sha256": "ecd605a74521b9b3c71fd8d54fff392126f4784cace37e504b5deed01c6ad437",
+          "terrain": [
+            "Hills"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            1,
+            2,
+            2,
+            1,
+            1
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "4": "Minor River"
+          },
+          "water_widths": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 5: continuous water ink needs a supported artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 11",
+            "MN-QE",
+            31,
+            92
+          ],
+          "panel": 19,
+          "sheet": "second-blue-hills-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 11.FBMNMKx.png",
+            "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+          },
+          "sheet_sha256": "ecd605a74521b9b3c71fd8d54fff392126f4784cace37e504b5deed01c6ad437",
+          "terrain": [
+            "Hills"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            5,
+            1,
+            1,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "1": "Minor River",
+            "2": "Minor River",
+            "3": "Minor River"
+          },
+          "water_widths": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 2: a verified endpoint lacks Minor River."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-arid_wadi_corridors_ab.json",
+      "backup": "mapping_backups\\before-target16197-arid_wadi_corridors_ab-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15516,
+        "terrain_verified": 16689,
+        "details_verified": 15623,
+        "transport_verified": 18969
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15527,
+        "terrain_verified": 16699,
+        "details_verified": 15634,
+        "transport_verified": 18980
+      },
+      "edited_records": 29,
+      "new_links": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 12",
+            "FB-SE",
+            44,
+            70
+          ],
+          "panel": 6,
+          "sheet": "second-wadi-salt marsh-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 12.FBMN.png",
+            "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+          },
+          "sheet_sha256": "53609e0b99d7584a8739c8b864b1719794b2d772f54039a734e923168fdab942",
+          "terrain": [
+            "Salt Marsh"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            3,
+            2,
+            2,
+            2,
+            1,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "0": "Wadi",
+            "5": "Wadi"
+          },
+          "water_widths": [
+            [
+              6,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 0: a verified endpoint lacks Wadi."
+          ]
+        },
+        {
+          "key": [
+            "Map 12",
+            "FB-SE",
+            44,
+            71
+          ],
+          "panel": 7,
+          "sheet": "second-wadi-salt marsh-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 12.FBMN.png",
+            "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+          },
+          "sheet_sha256": "53609e0b99d7584a8739c8b864b1719794b2d772f54039a734e923168fdab942",
+          "terrain": [
+            "Salt Marsh"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            1,
+            1,
+            2,
+            3,
+            2,
+            1
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "2": "Wadi",
+            "3": "Wadi"
+          },
+          "water_widths": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 3: a verified endpoint lacks Wadi."
+          ]
+        },
+        {
+          "key": [
+            "Map 12",
+            "FB-SE",
+            45,
+            69
+          ],
+          "panel": 8,
+          "sheet": "second-wadi-salt marsh-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 12.FBMN.png",
+            "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+          },
+          "sheet_sha256": "53609e0b99d7584a8739c8b864b1719794b2d772f54039a734e923168fdab942",
+          "terrain": [
+            "Salt Marsh"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            3,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "3": "Wadi",
+            "4": "Wadi"
+          },
+          "water_widths": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              6,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 4: a verified endpoint lacks Wadi."
+          ]
+        },
+        {
+          "key": [
+            "Map 12",
+            "FB-SE",
+            3,
+            53
+          ],
+          "panel": 2,
+          "sheet": "second-wadi-sandy desert-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 12.FBMN.png",
+            "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+          },
+          "sheet_sha256": "342b7da99e759bde4670877d64ee05d39b53012e53547eeb167894456326fd48",
+          "terrain": [
+            "Sandy Desert"
+          ],
+          "surface": "Land",
+          "borders": {
+            "2": "Internal Border",
+            "3": "Internal Border"
+          },
+          "widths": [
+            2,
+            3,
+            9,
+            8,
+            2,
+            1
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "1": "Wadi",
+            "2": "Wadi"
+          },
+          "water_widths": [
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 2: continuous water ink needs a supported artwork interpretation.",
+            "Side 2: a verified endpoint lacks Wadi."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-river_reaches_mountain_ac.json",
+      "backup": "mapping_backups\\before-target16197-river_reaches_mountain_ac-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15527,
+        "terrain_verified": 16699,
+        "details_verified": 15634,
+        "transport_verified": 18980
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15606,
+        "terrain_verified": 16778,
+        "details_verified": 15713,
+        "transport_verified": 19059
+      },
+      "edited_records": 205,
+      "new_links": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 11",
+            "FB-QE",
+            18,
+            86
+          ],
+          "panel": 6,
+          "sheet": "second-reach-mountain-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 11.FBMNMKx.png",
+            "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+          },
+          "sheet_sha256": "e0aad7dee2e4b0b32491a5d0f0239a31b462e00265c0de69ae046302f9d374d4",
+          "terrain": [
+            "Mountain"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            5,
+            1,
+            2,
+            6
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "2": "Minor River",
+            "3": "Minor River"
+          },
+          "water_widths": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 5: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 12",
+            "FB-RE",
+            23,
+            13
+          ],
+          "panel": 21,
+          "sheet": "second-reach-mountain-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 12.FBMN.png",
+            "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+          },
+          "sheet_sha256": "be42f677c98aefe4dd3e03c71801a24d45e03abd2c505413b49e3e3fe9ffa741",
+          "terrain": [
+            "Mountain"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            1,
+            1,
+            2,
+            2,
+            8,
+            1
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "5": "Minor River"
+          },
+          "water_widths": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              6
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 4: ink-width check flags the artwork interpretation."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-river_reaches_hills_ad.json",
+      "backup": "mapping_backups\\before-target16197-river_reaches_hills_ad-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15606,
+        "terrain_verified": 16778,
+        "details_verified": 15713,
+        "transport_verified": 19059
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15697,
+        "terrain_verified": 16869,
+        "details_verified": 15804,
+        "transport_verified": 19150
+      },
+      "edited_records": 256,
+      "new_links": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 11",
+            "MN-PE",
+            29,
+            80
+          ],
+          "panel": 17,
+          "sheet": "second-reach-hills-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 11.FBMNMKx.png",
+            "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+          },
+          "sheet_sha256": "85f737096edef20d6e594c2af04cb066da68598f8adb5d3039f99b5f62dd95e9",
+          "terrain": [
+            "Hills"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            6,
+            2,
+            2,
+            2,
+            1,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "4": "Minor River"
+          },
+          "water_widths": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 0: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 11",
+            "MN-QE",
+            40,
+            94
+          ],
+          "panel": 40,
+          "sheet": "second-reach-hills-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 11.FBMNMKx.png",
+            "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+          },
+          "sheet_sha256": "85f737096edef20d6e594c2af04cb066da68598f8adb5d3039f99b5f62dd95e9",
+          "terrain": [
+            "Hills"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            1,
+            1,
+            1,
+            1,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "2": "Minor River"
+          },
+          "water_widths": [
+            [
+              6,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 0: continuous water ink needs a supported artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 12",
+            "FB-RE",
+            22,
+            22
+          ],
+          "panel": 6,
+          "sheet": "second-reach-hills-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 12.FBMN.png",
+            "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+          },
+          "sheet_sha256": "7fff1bfa9e9125ccd77ad976dacaea7d4db0dae0f0055e89bf95f0badd713a44",
+          "terrain": [
+            "Hills"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            1,
+            6,
+            2,
+            2,
+            2,
+            1
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "1": "Minor River"
+          },
+          "water_widths": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 1: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 12",
+            "FB-RE",
+            32,
+            31
+          ],
+          "panel": 17,
+          "sheet": "second-reach-hills-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 12.FBMN.png",
+            "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+          },
+          "sheet_sha256": "7fff1bfa9e9125ccd77ad976dacaea7d4db0dae0f0055e89bf95f0badd713a44",
+          "terrain": [
+            "Hills"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            1,
+            2,
+            8,
+            1,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "1": "Minor River",
+            "2": "Minor River",
+            "3": "Minor River",
+            "4": "Minor River",
+            "5": "Minor River"
+          },
+          "water_widths": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 3: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 12",
+            "FB-RE",
+            44,
+            35
+          ],
+          "panel": 29,
+          "sheet": "second-reach-hills-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 12.FBMN.png",
+            "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+          },
+          "sheet_sha256": "7fff1bfa9e9125ccd77ad976dacaea7d4db0dae0f0055e89bf95f0badd713a44",
+          "terrain": [
+            "Hills"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            7,
+            2,
+            1,
+            1,
+            1
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "0": "Minor River",
+            "3": "Minor River",
+            "4": "Minor River",
+            "5": "Minor River"
+          },
+          "water_widths": [
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 1: ink-width check flags the artwork interpretation."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-river_reaches_steppe_ae.json",
+      "backup": "mapping_backups\\before-target16197-river_reaches_steppe_ae-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15697,
+        "terrain_verified": 16869,
+        "details_verified": 15804,
+        "transport_verified": 19150
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15835,
+        "terrain_verified": 17005,
+        "details_verified": 15942,
+        "transport_verified": 19286
+      },
+      "edited_records": 395,
+      "new_links": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 12",
+            "FB-RE",
+            42,
+            38
+          ],
+          "panel": 6,
+          "sheet": "second-reach-steppe-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 12.FBMN.png",
+            "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+          },
+          "sheet_sha256": "d4e055182ee6c5352ba7006c1a73c24f617a8f869a887c98931144d4a4f7e7a8",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            0,
+            6
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "0": "Minor River",
+            "4": "Minor River",
+            "5": "Minor River"
+          },
+          "water_widths": [
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 5: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-QF",
+            14,
+            96
+          ],
+          "panel": 8,
+          "sheet": "second-reach-steppe-03.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "346c886f4a226a0cdfd59a784dc41bc4dcccc35510a260e77511d46a47611e9a",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            9,
+            2,
+            2,
+            1,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "0": "Minor River",
+            "4": "Minor River",
+            "5": "Minor River"
+          },
+          "water_widths": [
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              9
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 1: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-QF",
+            15,
+            84
+          ],
+          "panel": 9,
+          "sheet": "second-reach-steppe-03.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "346c886f4a226a0cdfd59a784dc41bc4dcccc35510a260e77511d46a47611e9a",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            1,
+            6
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "4": "Minor River",
+            "5": "Minor River"
+          },
+          "water_widths": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              6
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 5: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-QF",
+            14,
+            7
+          ],
+          "panel": 20,
+          "sheet": "second-reach-steppe-03.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 09.FB.png",
+            "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+          },
+          "sheet_sha256": "346c886f4a226a0cdfd59a784dc41bc4dcccc35510a260e77511d46a47611e9a",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            3,
+            2,
+            2,
+            1,
+            7,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "3": "Minor River",
+            "4": "Minor River"
+          },
+          "water_widths": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 4: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-SF",
+            47,
+            68
+          ],
+          "panel": 24,
+          "sheet": "second-reach-steppe-04.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 09.FB.png",
+            "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+          },
+          "sheet_sha256": "69d87870eac25313833f42a0870c3f14c20eb9127e8f5a4fd25f1b8db7a72b09",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            1,
+            1,
+            2,
+            7,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "0": "Minor River",
+            "1": "Minor River",
+            "5": "Minor River"
+          },
+          "water_widths": [
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 3: ink-width check flags the artwork interpretation."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-river_reaches_swamp_af.json",
+      "backup": "mapping_backups\\before-target16197-river_reaches_swamp_af-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15835,
+        "terrain_verified": 17005,
+        "details_verified": 15942,
+        "transport_verified": 19286
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15910,
+        "terrain_verified": 17080,
+        "details_verified": 16017,
+        "transport_verified": 19361
+      },
+      "edited_records": 168,
+      "new_links": 0,
+      "deferred": []
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-river_reaches_woods_ag.json",
+      "backup": "mapping_backups\\before-target16197-river_reaches_woods_ag-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15910,
+        "terrain_verified": 17080,
+        "details_verified": 16017,
+        "transport_verified": 19361
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 16000,
+        "terrain_verified": 17170,
+        "details_verified": 16107,
+        "transport_verified": 19451
+      },
+      "edited_records": 238,
+      "new_links": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 9",
+            "FB-QF",
+            41,
+            3
+          ],
+          "panel": 29,
+          "sheet": "second-reach-woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 09.FB.png",
+            "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+          },
+          "sheet_sha256": "49a53aa2540f9442539c956da2eaea883d1e24a3b08a061181bdba21c853cb65",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            1,
+            4,
+            6,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "0": "Minor River",
+            "1": "Minor River"
+          },
+          "water_widths": [
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 3: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-RF",
+            9,
+            35
+          ],
+          "panel": 30,
+          "sheet": "second-reach-woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 09.FB.png",
+            "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+          },
+          "sheet_sha256": "49a53aa2540f9442539c956da2eaea883d1e24a3b08a061181bdba21c853cb65",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            0,
+            1,
+            2,
+            0
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "2": "Minor River",
+            "3": "Minor River"
+          },
+          "water_widths": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 5: continuous water ink needs a supported artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 11",
+            "MN-OE",
+            5,
+            38
+          ],
+          "panel": 13,
+          "sheet": "second-reach-hills+woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 11.FBMNMKx.png",
+            "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+          },
+          "sheet_sha256": "c5f9f6ba347c2d9b428343a3d052c7ec33fbb37ea6677b7fc183dd11494a1360",
+          "terrain": [
+            "Hills",
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            1,
+            1,
+            1,
+            7,
+            2,
+            1
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "1": "Minor River",
+            "2": "Minor River"
+          },
+          "water_widths": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 3: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 12",
+            "FB-SE",
+            35,
+            44
+          ],
+          "panel": 35,
+          "sheet": "second-reach-hills+woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 12.FBMN.png",
+            "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+          },
+          "sheet_sha256": "c5f9f6ba347c2d9b428343a3d052c7ec33fbb37ea6677b7fc183dd11494a1360",
+          "terrain": [
+            "Hills",
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            1,
+            1,
+            1,
+            2,
+            3,
+            7
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "4": "Minor River",
+            "5": "Minor River"
+          },
+          "water_widths": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              6
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 5: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            29,
+            54
+          ],
+          "panel": 3,
+          "sheet": "second-reach-hills+woods-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "c2cd0fc074ab5ca1adad7b9348ebe11573af4599c222bdbbd21968d06d1c5b0b",
+          "terrain": [
+            "Hills",
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            1,
+            8
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "3": "Minor River"
+          },
+          "water_widths": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 5: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 11",
+            "MN-OE",
+            27,
+            42
+          ],
+          "panel": 4,
+          "sheet": "second-reach-clear-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 11.FBMNMKx.png",
+            "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+          },
+          "sheet_sha256": "329a6af209f557807aab30f2b70e7b5f86667935c6e9c60810411966ef3695ed",
+          "terrain": [
+            "Clear"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            1,
+            2,
+            2,
+            2,
+            6,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "0": "Minor River",
+            "1": "Minor River",
+            "5": "Minor River"
+          },
+          "water_widths": [
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              8
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 4: ink-width check flags the artwork interpretation."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-river_branches_ah.json",
+      "backup": "mapping_backups\\before-target16197-river_branches_ah-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 16000,
+        "terrain_verified": 17170,
+        "details_verified": 16107,
+        "transport_verified": 19451
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 16103,
+        "terrain_verified": 17271,
+        "details_verified": 16210,
+        "transport_verified": 19553
+      },
+      "edited_records": 323,
+      "new_links": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 11",
+            "MN-OE",
+            21,
+            48
+          ],
+          "panel": 14,
+          "sheet": "second-branch-hills-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 11.FBMNMKx.png",
+            "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+          },
+          "sheet_sha256": "7a8f786470c11afb49657129e78269296905c921d342d159e301bd09d77c4e4f",
+          "terrain": [
+            "Hills"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            1,
+            2,
+            2,
+            6,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "0": "Minor River"
+          },
+          "water_widths": [
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 3: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 11",
+            "MN-QE",
+            36,
+            95
+          ],
+          "panel": 33,
+          "sheet": "second-branch-hills-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 11.FBMNMKx.png",
+            "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+          },
+          "sheet_sha256": "7a8f786470c11afb49657129e78269296905c921d342d159e301bd09d77c4e4f",
+          "terrain": [
+            "Hills"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            4,
+            2,
+            1,
+            1,
+            1,
+            8
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "2": "Minor River"
+          },
+          "water_widths": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 5: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 3",
+            "FB-SH",
+            67,
+            51
+          ],
+          "panel": 13,
+          "sheet": "second-branch-steppe-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 03.FB.png",
+            "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+          },
+          "sheet_sha256": "e17b53a8cc9ebd51eb8fb5ca15a115d111a440a0fa9a3608cf0483ad8874e749",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            3,
+            2,
+            1,
+            7,
+            1,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "2": "Minor River",
+            "3": "Minor River",
+            "4": "Minor River"
+          },
+          "water_widths": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 3: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 11",
+            "MN-OE",
+            6,
+            38
+          ],
+          "panel": 5,
+          "sheet": "second-branch-mountain-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 11.FBMNMKx.png",
+            "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+          },
+          "sheet_sha256": "512ef75823a58c123838fbaa9ee266c21b47ff48336fc50812028200b0c59ee1",
+          "terrain": [
+            "Mountain"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            7,
+            1,
+            1,
+            2,
+            1,
+            3
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "1": "Minor River"
+          },
+          "water_widths": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 0: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            26,
+            44
+          ],
+          "panel": 12,
+          "sheet": "second-branch-hills+woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "c0dda5fe746299523e7cd53cd181736ca6bc91fefbcb36a38d5319b6edf5ad8c",
+          "terrain": [
+            "Hills",
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            1,
+            2,
+            2,
+            2,
+            9
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "1": "Minor River",
+            "2": "Minor River"
+          },
+          "water_widths": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 5: ink-width check flags the artwork interpretation."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-river_branch_borders_ai.json",
+      "backup": "mapping_backups\\before-target16197-river_branch_borders_ai-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 16103,
+        "terrain_verified": 17271,
+        "details_verified": 16210,
+        "transport_verified": 19553
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 16170,
+        "terrain_verified": 17330,
+        "details_verified": 16277,
+        "transport_verified": 19620
+      },
+      "edited_records": 245,
+      "new_links": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 11",
+            "MN-OE",
+            29,
+            40
+          ],
+          "panel": 20,
+          "sheet": "second-branch-mountain-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 11.FBMNMKx.png",
+            "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+          },
+          "sheet_sha256": "512ef75823a58c123838fbaa9ee266c21b47ff48336fc50812028200b0c59ee1",
+          "terrain": [
+            "Mountain"
+          ],
+          "surface": "Land",
+          "borders": {
+            "1": "Internal Border",
+            "2": "Internal Border",
+            "3": "Internal Border"
+          },
+          "widths": [
+            5,
+            6,
+            9,
+            8,
+            0,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            true,
+            false,
+            false,
+            false,
+            false
+          ],
+          "waterways": {
+            "3": "Minor River",
+            "4": "Minor River"
+          },
+          "water_widths": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 1: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            42,
+            60
+          ],
+          "panel": 17,
+          "sheet": "second-branch-mountain-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "e00563ccf91417cbe54797ad79be7ee98e37fe902ee361b0bf5b3ec9c30a0a05",
+          "terrain": [
+            "Mountain"
+          ],
+          "surface": "Land",
+          "borders": {
+            "3": "International Border",
+            "4": "International Border"
+          },
+          "widths": [
+            2,
+            2,
+            1,
+            13,
+            13,
+            1
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            true,
+            false,
+            false,
+            true,
+            false
+          ],
+          "waterways": {
+            "0": "Minor River"
+          },
+          "water_widths": [
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 1: ink-width check flags the artwork interpretation.",
+            "Side 4: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            45,
+            37
+          ],
+          "panel": 11,
+          "sheet": "second-branch-clear-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "d844aeae1312c77652bab756d71332f9aea507e0b4b200f9501956e185e7e85a",
+          "terrain": [
+            "Clear"
+          ],
+          "surface": "Land",
+          "borders": {
+            "2": "Future Border",
+            "3": "Future Border"
+          },
+          "widths": [
+            2,
+            2,
+            3,
+            6,
+            1,
+            6
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            true,
+            true,
+            false,
+            false
+          ],
+          "waterways": {
+            "4": "Minor River"
+          },
+          "water_widths": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 5: ink-width check flags the artwork interpretation."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-river_crossing_routes_aj.json",
+      "backup": "mapping_backups\\before-target16197-river_crossing_routes_aj-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 16170,
+        "terrain_verified": 17330,
+        "details_verified": 16277,
+        "transport_verified": 19620
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 16170,
+        "terrain_verified": 17330,
+        "details_verified": 16277,
+        "transport_verified": 19683
+      },
+      "edited_records": 63,
+      "new_links": 123,
+      "deferred": [
+        {
+          "key": [
+            "Map 9",
+            "FB-QF",
+            5,
+            6
+          ],
+          "reasons": [
+            {
+              "side": 2,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261128-target16197-river_crossing_closing_al.json",
+      "backup": "mapping_backups\\before-target16197-river_crossing_closing_al-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 16170,
+        "terrain_verified": 17330,
+        "details_verified": 16277,
+        "transport_verified": 19683
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 16197,
+        "terrain_verified": 17356,
+        "details_verified": 16304,
+        "transport_verified": 19683
+      },
+      "edited_records": 83,
+      "new_links": 0,
+      "deferred": []
+    }
+  ]
+}

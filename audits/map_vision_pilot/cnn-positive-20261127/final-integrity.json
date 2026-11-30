@@ -1,0 +1,52 @@
+{
+  "whole_document_exact_approved_patch_comparison": "passed",
+  "exact_backup_and_transport_bytes": "passed",
+  "terrain_and_manual_fields_preserved": "passed",
+  "playable_canonical_counts": {
+    "total": 34302,
+    "fully_verified": 10976,
+    "terrain_verified": 14256,
+    "details_verified": 11199,
+    "transport_verified": 14485
+  },
+  "frozen_image_hashes": "passed",
+  "frozen_and_future_split_guards": "passed",
+  "retained_model_weights_identical_to_comparison_baseline": true,
+  "checkpoints": [
+    {
+      "file": "audits\\map_vision_pilot\\cnn-positive-20261127\\baseline.npz",
+      "sha256": "720cf1a7654924c1d694528ebfbb748285e6eec1f52984f1a1d74bcd78aee903",
+      "loader_and_finite_weights": "passed"
+    },
+    {
+      "file": "audits\\map_vision_pilot\\cnn-positive-20261127\\capacity\\filters-16.npz",
+      "sha256": "ee59afab76fe439672087710b9a521de923df093d15c0b690a645df40b27d6df",
+      "loader_and_finite_weights": "passed"
+    },
+    {
+      "file": "audits\\map_vision_pilot\\cnn-positive-20261127\\capacity\\filters-32.npz",
+      "sha256": "170d2caaf9543999a92eb1e2c7dad27de49cef72d5b5727bd10e0ed7fba0adee",
+      "loader_and_finite_weights": "passed"
+    },
+    {
+      "file": "audits\\map_vision_pilot\\cnn-positive-20261127\\expanded.npz",
+      "sha256": "f1f54006006d979828fdae8f8276869dcf9f28c89e40a5404541af5729cf23ec",
+      "loader_and_finite_weights": "passed"
+    },
+    {
+      "file": "audits\\map_vision_pilot\\cnn-positive-20261127\\four-directions\\filters-8.npz",
+      "sha256": "1c7c3a5d07a75cbe338a93837d4066cd722cfc63c844ff077ab3bb40f5b577ce",
+      "loader_and_finite_weights": "passed"
+    }
+  ],
+  "future_unique_edges": 6420,
+  "future_roles": {
+    "evaluation": 1278,
+    "training": 4616,
+    "calibration": 526
+  },
+  "new_transport_observations": 1938,
+  "transport_connections_unchanged": 65,
+  "focused_tests_passed": 63,
+  "live_gui_tested": false
+}

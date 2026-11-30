@@ -10,6 +10,7 @@ Sources:
 from fractions import Fraction
 import re
 
+from maps.mapping_fields import terrain_component_verified
 from .foundations import decision_result, source_locator, to_fraction, format_fraction
 from .weather import hex_weather_status, parse_climate_zone
 
@@ -507,7 +508,7 @@ def evaluate_ground_step_cost(
             sources=sources + [SPECIAL_UNITS_SOURCE],
         )
 
-    if not isinstance(dest_hex_properties, dict) or dest_hex_properties.get("review_status") != "Verified":
+    if not isinstance(dest_hex_properties, dict) or not terrain_component_verified(dest_hex_properties):
         return decision_result(
             "insufficient_information",
             "Destination hex terrain is not yet Verified.",

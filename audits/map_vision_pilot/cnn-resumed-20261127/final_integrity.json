@@ -1,0 +1,50 @@
+{
+  "saved_counts": {
+    "total": 34302,
+    "terrain_verified": 14256,
+    "details_verified": 10932,
+    "transport_verified": 14162,
+    "fully_verified": 10653
+  },
+  "intended_patches_only": "passed",
+  "transport_byte_identical": "passed",
+  "backup_exact_bytes_and_integrity": "passed",
+  "checkpoint_finite_parameters": "passed",
+  "checkpoints": [
+    {
+      "path": "audits\\map_vision_pilot\\cnn-resumed-20261127\\baseline.npz",
+      "sha256": "10c3d74990ed8a0e896c806c8e0c0dfe81f1a5e170dc472306d42faeb3e6fa56"
+    },
+    {
+      "path": "audits\\map_vision_pilot\\cnn-resumed-20261127\\expanded-wide.npz",
+      "sha256": "3ff45801392c3318367565655e4a01e9f2973dab1d738e0b234fb1290078aaf7"
+    },
+    {
+      "path": "audits\\map_vision_pilot\\cnn-resumed-20261127\\expanded.npz",
+      "sha256": "720cf1a7654924c1d694528ebfbb748285e6eec1f52984f1a1d74bcd78aee903"
+    },
+    {
+      "path": "audits\\map_vision_pilot\\cnn-resumed-20261127\\palette-crossing.npz",
+      "sha256": "b0f7b7b5b3d0d117f82f0d39ee527281be39dadc3b4f301e788c3b77c3674e1c"
+    },
+    {
+      "path": "audits\\map_vision_pilot\\cnn-resumed-20261127\\next-training-labels-combined\\baseline.npz",
+      "sha256": "720cf1a7654924c1d694528ebfbb748285e6eec1f52984f1a1d74bcd78aee903"
+    },
+    {
+      "path": "audits\\map_vision_pilot\\cnn-resumed-20261127\\next-training-labels-combined\\expanded.npz",
+      "sha256": "ff58499cd416d2cfde3293fca44469b81e75fa6e00a5737f149f4096199eaf71"
+    },
+    {
+      "path": "audits\\map_vision_pilot\\cnn-resumed-20261127\\terrain\\baseline\\palette.npz",
+      "sha256": "b1a82222f5ebb6b49468d5c6eca84357fa5cfcbbabfeac97170163721f9297be"
+    },
+    {
+      "path": "audits\\map_vision_pilot\\cnn-resumed-20261127\\terrain\\expanded\\palette.npz",
+      "sha256": "868b27f716574da56ad155b162e87df7baefaf7fcae061a39576de06e5ec0e4b"
+    }
+  ],
+  "tests_passed": 56,
+  "saved_terrain_sha256": "7f78ab6ebb389dcffa11cb673988fcc67a454a03fe6d4694762993dfc90cca1e",
+  "transport_sha256": "d590cf639e8db06ec47e165cd4b6932de62db9ec08853322a380e519ed964b9c"
+}

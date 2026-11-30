@@ -1,5 +1,24 @@
 presence = ["Unknown", "Absent", "Present"]
 
+HEXSIDE_CHOICES = {
+    "waterway": ("Unknown", "None", "Major River", "Minor River", "Wadi", "Canal"),
+    "navigation": ("Unknown", "Not navigable", "Navigable"),
+    "border": ("Unknown", "None", "Internal Border", "International Border", "Future Border"),
+}
+
+
+def terrain_component_verified(properties):
+    return (properties.get("review_status") == "Verified"
+            or properties.get("terrain_review_status") == "Verified")
+
+
+def invalidate_terrain_component(previous, updated):
+    """Discard terrain-only evidence when the surface or terrain is edited."""
+    if (previous.get("surface") != updated.get("surface")
+            or set(previous.get("terrain") or ()) != set(updated.get("terrain") or ())):
+        updated.pop("terrain_review_status", None)
+        updated.pop("terrain_component_verification_source", None)
+
 hex_options = {
     "port_fortification" : (
         "Printed port fortification",
@@ -52,6 +71,9 @@ side_options = {
 }
 
 def validate_extra_fields(properties):
+    if not isinstance(properties.get("starting_nation", ""), str):
+        raise ValueError("Invalid starting nationality.")
+
     for field, (_, options) in hex_options.items():
         if properties.get(field, "Unknown") not in options:
             raise ValueError(f"Invalid map field: {field}")
@@ -64,4 +86,3 @@ def validate_extra_fields(properties):
         for field, (_, options) in side_options.items():
             if values.get(field, "Unknown") not in options:
                 raise ValueError(f"Invalid hexside field: {field}")
-                          

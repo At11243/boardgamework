@@ -1,0 +1,6816 @@
+{
+  "start": {
+    "total": 34302,
+    "fully_verified": 14197,
+    "terrain_verified": 15819,
+    "details_verified": 14349,
+    "transport_verified": 17633
+  },
+  "final": {
+    "total": 34302,
+    "fully_verified": 15197,
+    "terrain_verified": 16476,
+    "details_verified": 15305,
+    "transport_verified": 18637
+  },
+  "target": 15197,
+  "gap": 0,
+  "gain": 1000,
+  "records_outside_playable": 385,
+  "queue": {
+    "terrain, details, transport": 14496,
+    "details, transport": 1061,
+    "complete": 15197,
+    "terrain, details": 3330,
+    "details": 110,
+    "transport": 108
+  },
+  "chain": [
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-sample.json",
+      "backup": "mapping_backups\\before-blind-15197-sample-20261127.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14197,
+        "terrain_verified": 15819,
+        "details_verified": 14349,
+        "transport_verified": 17633
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14197,
+        "terrain_verified": 15819,
+        "details_verified": 14349,
+        "transport_verified": 17650
+      },
+      "edited_records": 17,
+      "appended_routes": 24,
+      "deferred": [
+        {
+          "key": [
+            "Map 11",
+            "MN-QE",
+            26,
+            99
+          ],
+          "reasons": [
+            {
+              "side": 0,
+              "reason": "Single gray continuous line follows both approaches. No tick is legible to distinguish a road from low-capacity broad-gauge rail.",
+              "existing_connections": []
+            },
+            {
+              "side": 3,
+              "reason": "Single gray continuous line follows both approaches. No tick is legible to distinguish a road from low-capacity broad-gauge rail.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-OG",
+            0,
+            37
+          ],
+          "reasons": [
+            {
+              "side": 2,
+              "reason": "Solid dark Darlau branch crosses southeast. Its unticked style in this view does not distinguish road from railway.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "BK-SH",
+            2,
+            0
+          ],
+          "reasons": [
+            {
+              "side": 3,
+              "reason": "West board limit removes the southwest approach and vertex beside the port/city overprint.",
+              "existing_connections": []
+            },
+            {
+              "side": 4,
+              "reason": "Entire western side and approaches are beyond the available campaign sheet.",
+              "existing_connections": []
+            },
+            {
+              "side": 5,
+              "reason": "West board limit removes much of the northwest side and its approaches near the top vertex.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-QE",
+            54,
+            82
+          ],
+          "reasons": [
+            {
+              "side": 2,
+              "reason": "No unique playable opposite endpoint from the calibrated grid.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            28,
+            35
+          ],
+          "reasons": [
+            {
+              "side": 3,
+              "reason": "Board mask covers the lower-left vertex and adjoining approach beside the border and river.",
+              "existing_connections": []
+            },
+            {
+              "side": 4,
+              "reason": "Two rails head west from Zlin but the artwork mask cuts them off before the shared side.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "HP-C",
+            0,
+            25
+          ],
+          "reasons": [
+            {
+              "side": 5,
+              "reason": "No unique playable opposite endpoint from the calibrated grid.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-OE",
+            53,
+            36
+          ],
+          "reasons": [
+            {
+              "side": 3,
+              "reason": "No unique playable opposite endpoint from the calibrated grid.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-OE",
+            51,
+            42
+          ],
+          "reasons": [
+            {
+              "side": 5,
+              "reason": "No unique playable opposite endpoint from the calibrated grid.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            1,
+            78
+          ],
+          "reasons": [
+            {
+              "side": 0,
+              "reason": "No unique playable opposite endpoint from the calibrated grid.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "BK-SH",
+            5,
+            1
+          ],
+          "reasons": [
+            {
+              "side": 2,
+              "reason": "Horizontal mask cuts the southern approach at the city symbol before the shared side.",
+              "existing_connections": []
+            },
+            {
+              "side": 3,
+              "reason": "Horizontal artwork mask removes the southwest side and adjoining branch below the city.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "BK-SH",
+            5,
+            3
+          ],
+          "reasons": [
+            {
+              "side": 2,
+              "reason": "Horizontal mask removes the southeast side and neighboring approach below the border vertex.",
+              "existing_connections": []
+            },
+            {
+              "side": 3,
+              "reason": "Gray southwest branch points toward the side but disappears into the horizontal mask before reaching it.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-OE",
+            53,
+            40
+          ],
+          "reasons": [
+            {
+              "side": 2,
+              "reason": "No unique playable opposite endpoint from the calibrated grid.",
+              "existing_connections": []
+            },
+            {
+              "side": 3,
+              "reason": "No unique playable opposite endpoint from the calibrated grid.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-QF",
+            3,
+            99
+          ],
+          "reasons": [
+            {
+              "side": 0,
+              "reason": "No unique playable opposite endpoint from the calibrated grid.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-QE",
+            54,
+            86
+          ],
+          "reasons": [
+            {
+              "side": 3,
+              "reason": "No unique playable opposite endpoint from the calibrated grid.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-QF",
+            33,
+            99
+          ],
+          "reasons": [
+            {
+              "side": 2,
+              "reason": "No unique playable opposite endpoint from the calibrated grid.",
+              "existing_connections": []
+            },
+            {
+              "side": 3,
+              "reason": "Single gray Aidar branch reaches the river. The dark stroke on the opposite bank is offset and the blue overprint obscures any continuation.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-QF",
+            7,
+            99
+          ],
+          "reasons": [
+            {
+              "side": 1,
+              "reason": "No unique playable opposite endpoint from the calibrated grid.",
+              "existing_connections": []
+            },
+            {
+              "side": 2,
+              "reason": "No unique playable opposite endpoint from the calibrated grid.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-OE",
+            53,
+            34
+          ],
+          "reasons": [
+            {
+              "side": 2,
+              "reason": "No unique playable opposite endpoint from the calibrated grid.",
+              "existing_connections": []
+            },
+            {
+              "side": 3,
+              "reason": "Blank mask removes the southwest vertex and approaches west of surviving grid.",
+              "existing_connections": []
+            },
+            {
+              "side": 4,
+              "reason": "Westward rail out of Tuzla hits the mask before the west side.",
+              "existing_connections": []
+            },
+            {
+              "side": 5,
+              "reason": "Blank mask removes the northwest vertex and western portion of the side.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            19,
+            34
+          ],
+          "reasons": [
+            {
+              "side": 3,
+              "reason": "A rail curves toward the lower-left mask, which obscures the crossing.",
+              "existing_connections": []
+            },
+            {
+              "side": 4,
+              "reason": "The artwork mask completely covers the west side and its approaches.",
+              "existing_connections": []
+            },
+            {
+              "side": 5,
+              "reason": "West mask covers the northwest edge and cuts off the adjoining approach.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-QF",
+            29,
+            99
+          ],
+          "reasons": [
+            {
+              "side": 1,
+              "reason": "No unique playable opposite endpoint from the calibrated grid.",
+              "existing_connections": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-single-a.json",
+      "backup": "mapping_backups\\before-blind-15197-single-a-20261127.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14197,
+        "terrain_verified": 15819,
+        "details_verified": 14349,
+        "transport_verified": 17650
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14211,
+        "terrain_verified": 15819,
+        "details_verified": 14352,
+        "transport_verified": 17661
+      },
+      "edited_records": 14,
+      "appended_routes": 0,
+      "deferred": []
+    },
+    {
+      "evidence": "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\blind-15197-review\\coherent-steppe-signoffs.json",
+      "backup": "mapping_backups\\before-blind-15197-steppe-c-20261127.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14211,
+        "terrain_verified": 15819,
+        "details_verified": 14352,
+        "transport_verified": 17661
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14216,
+        "terrain_verified": 15822,
+        "details_verified": 14357,
+        "transport_verified": 17666
+      },
+      "edited_records": 5,
+      "appended_routes": 0,
+      "deferred": []
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-ferries-b.json",
+      "backup": "mapping_backups\\before-blind-15197-ferries-b-20261127.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14216,
+        "terrain_verified": 15822,
+        "details_verified": 14357,
+        "transport_verified": 17666
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14224,
+        "terrain_verified": 15822,
+        "details_verified": 14357,
+        "transport_verified": 17674
+      },
+      "edited_records": 8,
+      "appended_routes": 11,
+      "deferred": [
+        {
+          "key": [
+            "Map 5",
+            "FB-PG",
+            45,
+            51
+          ],
+          "reasons": [
+            {
+              "side": 4,
+              "reason": "No unique playable opposite endpoint from the calibrated grid.",
+              "existing_connections": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-woods-borders-d.json",
+      "backup": "mapping_backups\\before-blind-15197-woods-borders-d-20261127.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14224,
+        "terrain_verified": 15822,
+        "details_verified": 14357,
+        "transport_verified": 17674
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14252,
+        "terrain_verified": 15822,
+        "details_verified": 14385,
+        "transport_verified": 17674
+      },
+      "edited_records": 76,
+      "appended_routes": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 5",
+            "FB-PG",
+            66,
+            68
+          ],
+          "sheet": "single-woods-01.png",
+          "panel": 5,
+          "sheet_sha256": "b5b029b62e0a86ae82c171af515bfea5fe71401eed269a85f28982163f128eb9",
+          "borders": {
+            "0": "Internal Border",
+            "1": "Internal Border"
+          },
+          "side_widths": [
+            9,
+            9,
+            2,
+            2,
+            2,
+            2
+          ],
+          "reasons": [
+            "Side 1: saved verified endpoint omits this border."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RG",
+            32,
+            17
+          ],
+          "sheet": "single-woods-01.png",
+          "panel": 32,
+          "sheet_sha256": "b5b029b62e0a86ae82c171af515bfea5fe71401eed269a85f28982163f128eb9",
+          "borders": {
+            "4": "Internal Border",
+            "5": "Internal Border"
+          },
+          "side_widths": [
+            1,
+            1,
+            1,
+            2,
+            8,
+            8
+          ],
+          "reasons": [
+            "Side 4: saved verified endpoint omits this border."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SG",
+            23,
+            42
+          ],
+          "sheet": "single-woods-01.png",
+          "panel": 45,
+          "sheet_sha256": "b5b029b62e0a86ae82c171af515bfea5fe71401eed269a85f28982163f128eb9",
+          "borders": {
+            "0": "Internal Border",
+            "5": "Internal Border"
+          },
+          "side_widths": [
+            9,
+            1,
+            2,
+            2,
+            2,
+            9
+          ],
+          "reasons": [
+            "Side 5: no unique playable paired endpoint."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            1,
+            52
+          ],
+          "sheet": "single-woods-02.png",
+          "panel": 10,
+          "sheet_sha256": "4bb014f607d5b578ba9acc863283b28fc34782bfc8eb95e7ec948d57b8a580fe",
+          "borders": {
+            "0": "International Border",
+            "1": "International Border",
+            "2": "International Border"
+          },
+          "side_widths": [
+            13,
+            13,
+            13,
+            2,
+            1,
+            2
+          ],
+          "reasons": [
+            "Side 0: no unique playable paired endpoint."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            9,
+            80
+          ],
+          "sheet": "single-woods-02.png",
+          "panel": 11,
+          "sheet_sha256": "4bb014f607d5b578ba9acc863283b28fc34782bfc8eb95e7ec948d57b8a580fe",
+          "borders": {
+            "1": "Internal Border",
+            "2": "Internal Border"
+          },
+          "side_widths": [
+            1,
+            9,
+            9,
+            2,
+            2,
+            2
+          ],
+          "reasons": [
+            "Side 1: no unique playable paired endpoint.",
+            "Side 2: no unique playable paired endpoint."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-land-routes-e.json",
+      "backup": "mapping_backups\\before-blind-15197-land-routes-e-20261127.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14252,
+        "terrain_verified": 15822,
+        "details_verified": 14385,
+        "transport_verified": 17674
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14260,
+        "terrain_verified": 15822,
+        "details_verified": 14385,
+        "transport_verified": 17682
+      },
+      "edited_records": 8,
+      "appended_routes": 16,
+      "deferred": [
+        {
+          "key": [
+            "Map 5",
+            "FB-PH",
+            20,
+            80
+          ],
+          "reasons": [
+            {
+              "side": 1,
+              "reason": "No unique playable opposite endpoint from the calibrated grid.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RG",
+            70,
+            26
+          ],
+          "reasons": [
+            {
+              "side": 3,
+              "reason": "No unique playable opposite endpoint from the calibrated grid.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SG",
+            56,
+            69
+          ],
+          "reasons": [
+            {
+              "side": 4,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SG",
+            64,
+            57
+          ],
+          "reasons": [
+            {
+              "side": 5,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-sample-details-f.json",
+      "backup": "mapping_backups\\before-blind-15197-sample-details-f-20261127.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14260,
+        "terrain_verified": 15822,
+        "details_verified": 14385,
+        "transport_verified": 17682
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14266,
+        "terrain_verified": 15827,
+        "details_verified": 14391,
+        "transport_verified": 17682
+      },
+      "edited_records": 6,
+      "appended_routes": 0,
+      "deferred": []
+    },
+    {
+      "evidence": "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\blind-15197-review\\geographic-steppe-signoffs.json",
+      "backup": "mapping_backups\\before-blind-15197-steppe-g-20261127.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14266,
+        "terrain_verified": 15827,
+        "details_verified": 14391,
+        "transport_verified": 17682
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14271,
+        "terrain_verified": 15832,
+        "details_verified": 14396,
+        "transport_verified": 17682
+      },
+      "edited_records": 5,
+      "appended_routes": 0,
+      "deferred": []
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-sample-seams-h.json",
+      "backup": "mapping_backups\\before-blind-15197-sample-seams-h-20261127.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14271,
+        "terrain_verified": 15832,
+        "details_verified": 14396,
+        "transport_verified": 17682
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14271,
+        "terrain_verified": 15832,
+        "details_verified": 14396,
+        "transport_verified": 17692
+      },
+      "edited_records": 10,
+      "appended_routes": 23,
+      "deferred": [
+        {
+          "key": [
+            "Map 11",
+            "MN-QE",
+            26,
+            99
+          ],
+          "reasons": [
+            {
+              "side": 0,
+              "reason": "Single gray continuous line follows both approaches. No tick is legible to distinguish a road from low-capacity broad-gauge rail.",
+              "existing_connections": []
+            },
+            {
+              "side": 3,
+              "reason": "Single gray continuous line follows both approaches. No tick is legible to distinguish a road from low-capacity broad-gauge rail.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-OG",
+            0,
+            37
+          ],
+          "reasons": [
+            {
+              "side": 2,
+              "reason": "Solid dark Darlau branch crosses southeast. Its unticked style in this view does not distinguish road from railway.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "BK-SH",
+            2,
+            0
+          ],
+          "reasons": [
+            {
+              "side": 3,
+              "reason": "West board limit removes the southwest approach and vertex beside the port/city overprint.",
+              "existing_connections": []
+            },
+            {
+              "side": 4,
+              "reason": "Entire western side and approaches are beyond the available campaign sheet.",
+              "existing_connections": []
+            },
+            {
+              "side": 5,
+              "reason": "West board limit removes much of the northwest side and its approaches near the top vertex.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            28,
+            35
+          ],
+          "reasons": [
+            {
+              "side": 3,
+              "reason": "Board mask covers the lower-left vertex and adjoining approach beside the border and river.",
+              "existing_connections": []
+            },
+            {
+              "side": 4,
+              "reason": "Two rails head west from Zlin but the artwork mask cuts them off before the shared side.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "BK-SH",
+            5,
+            1
+          ],
+          "reasons": [
+            {
+              "side": 2,
+              "reason": "Horizontal mask cuts the southern approach at the city symbol before the shared side.",
+              "existing_connections": []
+            },
+            {
+              "side": 3,
+              "reason": "Horizontal artwork mask removes the southwest side and adjoining branch below the city.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "BK-SH",
+            5,
+            3
+          ],
+          "reasons": [
+            {
+              "side": 2,
+              "reason": "Horizontal mask removes the southeast side and neighboring approach below the border vertex.",
+              "existing_connections": []
+            },
+            {
+              "side": 3,
+              "reason": "Gray southwest branch points toward the side but disappears into the horizontal mask before reaching it.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-QF",
+            33,
+            99
+          ],
+          "reasons": [
+            {
+              "side": 3,
+              "reason": "Single gray Aidar branch reaches the river. The dark stroke on the opposite bank is offset and the blue overprint obscures any continuation.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-OE",
+            53,
+            34
+          ],
+          "reasons": [
+            {
+              "side": 3,
+              "reason": "Blank mask removes the southwest vertex and approaches west of surviving grid.",
+              "existing_connections": []
+            },
+            {
+              "side": 4,
+              "reason": "Westward rail out of Tuzla hits the mask before the west side.",
+              "existing_connections": []
+            },
+            {
+              "side": 5,
+              "reason": "Blank mask removes the northwest vertex and western portion of the side.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            19,
+            34
+          ],
+          "reasons": [
+            {
+              "side": 3,
+              "reason": "A rail curves toward the lower-left mask, which obscures the crossing.",
+              "existing_connections": []
+            },
+            {
+              "side": 4,
+              "reason": "The artwork mask completely covers the west side and its approaches.",
+              "existing_connections": []
+            },
+            {
+              "side": 5,
+              "reason": "West mask covers the northwest edge and cuts off the adjoining approach.",
+              "existing_connections": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-woods-border-seams-i.json",
+      "backup": "mapping_backups\\before-blind-15197-woods-border-seams-i-20261127.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14271,
+        "terrain_verified": 15832,
+        "details_verified": 14396,
+        "transport_verified": 17692
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14274,
+        "terrain_verified": 15832,
+        "details_verified": 14399,
+        "transport_verified": 17692
+      },
+      "edited_records": 10,
+      "appended_routes": 0,
+      "deferred": []
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-route-seams-j.json",
+      "backup": "mapping_backups\\before-blind-15197-route-seams-j-20261127.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14274,
+        "terrain_verified": 15832,
+        "details_verified": 14399,
+        "transport_verified": 17692
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14277,
+        "terrain_verified": 15832,
+        "details_verified": 14399,
+        "transport_verified": 17695
+      },
+      "edited_records": 3,
+      "appended_routes": 6,
+      "deferred": []
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-ferry-links-k.json",
+      "backup": "mapping_backups\\before-blind-15197-ferry-links-k-20261127.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14277,
+        "terrain_verified": 15832,
+        "details_verified": 14399,
+        "transport_verified": 17695
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14291,
+        "terrain_verified": 15832,
+        "details_verified": 14399,
+        "transport_verified": 17709
+      },
+      "edited_records": 14,
+      "appended_routes": 19,
+      "deferred": [
+        {
+          "key": [
+            "Map 3",
+            "FB-QH",
+            75,
+            6
+          ],
+          "reasons": [
+            {
+              "side": 3,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-coherent_borders_l.json",
+      "backup": "mapping_backups\\before-blind-15197-coherent_borders_l-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14291,
+        "terrain_verified": 15832,
+        "details_verified": 14399,
+        "transport_verified": 17709
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14306,
+        "terrain_verified": 15847,
+        "details_verified": 14414,
+        "transport_verified": 17724
+      },
+      "edited_records": 33,
+      "appended_routes": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 11",
+            "MN-PE",
+            44,
+            56
+          ],
+          "panel": 29,
+          "sheet": "border-coherent--01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 11.FBMNMKx.png",
+            "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+          },
+          "sheet_sha256": "b80bdb3ce0cad7cffe6377e73735df2c645df80402e03328e0f50fe302b4bd78",
+          "terrain": [
+            "Lake/Sea"
+          ],
+          "surface": "Water",
+          "borders": {
+            "1": "International Border",
+            "2": "International Border"
+          },
+          "widths": [
+            1,
+            12,
+            13,
+            1,
+            1,
+            2
+          ],
+          "reasons": [
+            "Side 2: opposite has verified details but lacks the border."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-coherent_borders_m.json",
+      "backup": "mapping_backups\\before-blind-15197-coherent_borders_m-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14306,
+        "terrain_verified": 15847,
+        "details_verified": 14414,
+        "transport_verified": 17724
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14327,
+        "terrain_verified": 15868,
+        "details_verified": 14435,
+        "transport_verified": 17745
+      },
+      "edited_records": 59,
+      "appended_routes": 0,
+      "deferred": []
+    },
+    {
+      "evidence": "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\blind-15197-review\\nearby-water-n-signoffs.json",
+      "backup": "mapping_backups\\before-blind-15197-water-n-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14327,
+        "terrain_verified": 15868,
+        "details_verified": 14435,
+        "transport_verified": 17745
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14376,
+        "terrain_verified": 15916,
+        "details_verified": 14484,
+        "transport_verified": 17794
+      },
+      "edited_records": 49,
+      "appended_routes": 0,
+      "deferred": []
+    },
+    {
+      "evidence": "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\blind-15197-review\\nearby-water-o-signoffs.json",
+      "backup": "mapping_backups\\before-blind-15197-water-o-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14376,
+        "terrain_verified": 15916,
+        "details_verified": 14484,
+        "transport_verified": 17794
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14432,
+        "terrain_verified": 15972,
+        "details_verified": 14540,
+        "transport_verified": 17850
+      },
+      "edited_records": 56,
+      "appended_routes": 0,
+      "deferred": []
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-open-water-ferries-p.json",
+      "backup": "mapping_backups\\before-blind-15197-open-water-ferries-p-20261127.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14432,
+        "terrain_verified": 15972,
+        "details_verified": 14540,
+        "transport_verified": 17850
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14490,
+        "terrain_verified": 16030,
+        "details_verified": 14598,
+        "transport_verified": 17908
+      },
+      "edited_records": 58,
+      "appended_routes": 86,
+      "deferred": []
+    },
+    {
+      "evidence": "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\blind-15197-review\\relief-plain-q-signoffs.json",
+      "backup": "mapping_backups\\before-blind-15197-relief-q-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14490,
+        "terrain_verified": 16030,
+        "details_verified": 14598,
+        "transport_verified": 17908
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14510,
+        "terrain_verified": 16043,
+        "details_verified": 14618,
+        "transport_verified": 17928
+      },
+      "edited_records": 20,
+      "appended_routes": 0,
+      "deferred": []
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-ranked_borders_r.json",
+      "backup": "mapping_backups\\before-blind-15197-ranked_borders_r-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14510,
+        "terrain_verified": 16043,
+        "details_verified": 14618,
+        "transport_verified": 17928
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14547,
+        "terrain_verified": 16043,
+        "details_verified": 14655,
+        "transport_verified": 17965
+      },
+      "edited_records": 99,
+      "appended_routes": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 12",
+            "FB-SE",
+            6,
+            59
+          ],
+          "panel": 14,
+          "sheet": "ranked-steppe-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 12.FBMN.png",
+            "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+          },
+          "sheet_sha256": "c8471086e7809ed8bf282bb74cd4ff58fce9a09bf13b57dd7279c13b51131b86",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {
+            "2": "Internal Border",
+            "3": "Internal Border",
+            "4": "Internal Border"
+          },
+          "widths": [
+            2,
+            2,
+            8,
+            9,
+            8,
+            2
+          ],
+          "reasons": [
+            "Side 3: opposite has verified details but lacks the border."
+          ]
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-RF",
+            17,
+            29
+          ],
+          "panel": 6,
+          "sheet": "ranked-steppe-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 09.FB.png",
+            "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+          },
+          "sheet_sha256": "f09ef32c0d0cb64fd9ffad2699ec7e9a8f16a668b1696ec2da3e408aadafa09e",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {
+            "4": "Internal Border",
+            "5": "Internal Border"
+          },
+          "widths": [
+            2,
+            1,
+            2,
+            2,
+            8,
+            9
+          ],
+          "reasons": [
+            "Side 4: opposite has verified details but lacks the border."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-woodland-routes-s.json",
+      "backup": "mapping_backups\\before-blind-15197-woodland-routes-s-20261127.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14547,
+        "terrain_verified": 16043,
+        "details_verified": 14655,
+        "transport_verified": 17965
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14560,
+        "terrain_verified": 16043,
+        "details_verified": 14668,
+        "transport_verified": 17978
+      },
+      "edited_records": 13,
+      "appended_routes": 30,
+      "deferred": [
+        {
+          "key": [
+            "Map 6",
+            "FB-RG",
+            50,
+            17
+          ],
+          "reasons": [
+            {
+              "side": 5,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\blind-15197-review\\ranked-plain-t-signoffs.json",
+      "backup": "mapping_backups\\before-blind-15197-ranked-t-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14560,
+        "terrain_verified": 16043,
+        "details_verified": 14668,
+        "transport_verified": 17978
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14570,
+        "terrain_verified": 16043,
+        "details_verified": 14678,
+        "transport_verified": 17988
+      },
+      "edited_records": 10,
+      "appended_routes": 0,
+      "deferred": []
+    },
+    {
+      "evidence": "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\blind-15197-review\\lakes-plain-u-signoffs.json",
+      "backup": "mapping_backups\\before-blind-15197-lakes-u-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14570,
+        "terrain_verified": 16043,
+        "details_verified": 14678,
+        "transport_verified": 17988
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14571,
+        "terrain_verified": 16044,
+        "details_verified": 14679,
+        "transport_verified": 17989
+      },
+      "edited_records": 1,
+      "appended_routes": 0,
+      "deferred": []
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-target14197-blind-15197-wadi-v.json",
+      "backup": "mapping_backups\\before-target14197-blind-15197-wadi-v-20261127.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14571,
+        "terrain_verified": 16044,
+        "details_verified": 14679,
+        "transport_verified": 17989
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14634,
+        "terrain_verified": 16107,
+        "details_verified": 14742,
+        "transport_verified": 18052
+      },
+      "edited_records": 132,
+      "appended_routes": 0,
+      "deferred": [
+        {
+          "panel": 9,
+          "confirmed_terrain": [
+            "Desert Hills"
+          ],
+          "wadi_sides": [
+            2,
+            3,
+            4
+          ],
+          "sheet": "wadi-coherent-desert hills-01.png",
+          "key": [
+            "Map 12",
+            "FB-SE",
+            46,
+            64
+          ],
+          "clipped": false,
+          "image_sha256": "52a3cfe0b04365418dd697790ffa757b59aa3731b59a4e3e9ca88af8a70c9eea",
+          "native_edge_band_widths": [
+            2,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "native_teal_band_widths": [
+            0,
+            0,
+            6,
+            6,
+            5,
+            0
+          ],
+          "reasons": [
+            "Side 2: no unique canonical playable matching endpoint",
+            "Side 3: no unique canonical playable matching endpoint"
+          ]
+        },
+        {
+          "panel": 1,
+          "confirmed_terrain": [
+            "Desert"
+          ],
+          "wadi_sides": [
+            4,
+            5
+          ],
+          "sheet": "wadi-coherent-desert-01.png",
+          "key": [
+            "Map 12",
+            "FB-RE",
+            46,
+            12
+          ],
+          "clipped": false,
+          "image_sha256": "03905e80a58ca20f554ba5f45a6f6b496fde2e43e1e0298cb279fc61e2abdf7a",
+          "native_edge_band_widths": [
+            3,
+            1,
+            1,
+            2,
+            1,
+            4
+          ],
+          "native_teal_band_widths": [
+            0,
+            0,
+            0,
+            0,
+            3,
+            5
+          ],
+          "reasons": [
+            "Side 4: no unique canonical playable matching endpoint",
+            "Side 5: no unique canonical playable matching endpoint"
+          ]
+        },
+        {
+          "panel": 2,
+          "confirmed_terrain": [
+            "Desert"
+          ],
+          "wadi_sides": [
+            0,
+            1
+          ],
+          "sheet": "wadi-coherent-desert-01.png",
+          "key": [
+            "Map 12",
+            "FB-SE",
+            37,
+            66
+          ],
+          "clipped": false,
+          "image_sha256": "03905e80a58ca20f554ba5f45a6f6b496fde2e43e1e0298cb279fc61e2abdf7a",
+          "native_edge_band_widths": [
+            2,
+            3,
+            1,
+            1,
+            1,
+            1
+          ],
+          "native_teal_band_widths": [
+            6,
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          "reasons": [
+            "Side 1: verified neighboring details omit Wadi; preserve"
+          ]
+        },
+        {
+          "panel": 1,
+          "confirmed_terrain": [
+            "Hills"
+          ],
+          "wadi_sides": [
+            2
+          ],
+          "sheet": "wadi-coherent-hills-01.png",
+          "key": [
+            "Map 12",
+            "FB-SE",
+            46,
+            45
+          ],
+          "clipped": false,
+          "image_sha256": "e90697fabf6779f8ade0c31fc75c835e42533c15ad2d96b22a16e4310f4edecf",
+          "native_edge_band_widths": [
+            2,
+            1,
+            2,
+            2,
+            2,
+            2
+          ],
+          "native_teal_band_widths": [
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          "reasons": [
+            "Side 2: no unique canonical playable matching endpoint"
+          ]
+        },
+        {
+          "panel": 10,
+          "confirmed_terrain": [
+            "Hills"
+          ],
+          "wadi_sides": [
+            3,
+            4
+          ],
+          "sheet": "wadi-coherent-hills-01.png",
+          "key": [
+            "Map 12",
+            "FB-RE",
+            30,
+            29
+          ],
+          "clipped": false,
+          "image_sha256": "e90697fabf6779f8ade0c31fc75c835e42533c15ad2d96b22a16e4310f4edecf",
+          "native_edge_band_widths": [
+            1,
+            2,
+            2,
+            7,
+            2,
+            2
+          ],
+          "native_teal_band_widths": [
+            0,
+            0,
+            0,
+            8,
+            5,
+            0
+          ],
+          "reasons": [
+            "Side 3: broad native edge ink was not explicitly typed"
+          ]
+        },
+        {
+          "panel": 12,
+          "confirmed_terrain": [
+            "Hills"
+          ],
+          "wadi_sides": [
+            1,
+            5
+          ],
+          "sheet": "wadi-coherent-hills-01.png",
+          "key": [
+            "Map 12",
+            "FB-RE",
+            42,
+            41
+          ],
+          "clipped": false,
+          "image_sha256": "e90697fabf6779f8ade0c31fc75c835e42533c15ad2d96b22a16e4310f4edecf",
+          "native_edge_band_widths": [
+            2,
+            2,
+            2,
+            3,
+            2,
+            2
+          ],
+          "native_teal_band_widths": [
+            0,
+            7,
+            0,
+            0,
+            0,
+            6
+          ],
+          "reasons": [
+            "Side 1: no unique canonical playable matching endpoint"
+          ]
+        },
+        {
+          "panel": 28,
+          "confirmed_terrain": [
+            "Hills"
+          ],
+          "wadi_sides": [
+            0,
+            5
+          ],
+          "sheet": "wadi-coherent-hills-01.png",
+          "key": [
+            "Map 12",
+            "FB-SE",
+            42,
+            43
+          ],
+          "clipped": false,
+          "image_sha256": "e90697fabf6779f8ade0c31fc75c835e42533c15ad2d96b22a16e4310f4edecf",
+          "native_edge_band_widths": [
+            2,
+            6,
+            1,
+            2,
+            2,
+            2
+          ],
+          "native_teal_band_widths": [
+            8,
+            0,
+            0,
+            0,
+            0,
+            5
+          ],
+          "reasons": [
+            "Side 1: broad native edge ink was not explicitly typed"
+          ]
+        },
+        {
+          "panel": 39,
+          "confirmed_terrain": [
+            "Hills"
+          ],
+          "wadi_sides": [
+            2,
+            3,
+            4
+          ],
+          "sheet": "wadi-coherent-hills-01.png",
+          "key": [
+            "Map 9",
+            "FB-RF",
+            50,
+            12
+          ],
+          "clipped": false,
+          "image_sha256": "e90697fabf6779f8ade0c31fc75c835e42533c15ad2d96b22a16e4310f4edecf",
+          "native_edge_band_widths": [
+            4,
+            2,
+            2,
+            1,
+            2,
+            2
+          ],
+          "native_teal_band_widths": [
+            0,
+            0,
+            6,
+            8,
+            6,
+            0
+          ],
+          "reasons": [
+            "Side 4: no unique canonical playable matching endpoint"
+          ]
+        },
+        {
+          "panel": 1,
+          "confirmed_terrain": [
+            "Hills",
+            "Woods"
+          ],
+          "wadi_sides": [
+            3,
+            4
+          ],
+          "sheet": "wadi-coherent-hills+woods-01.png",
+          "key": [
+            "Map 11",
+            "FB-QE",
+            22,
+            90
+          ],
+          "clipped": false,
+          "image_sha256": "17253f6274b1798f5d67814f7bfe98ca450e7749e8181fb12770be9c33ad2746",
+          "native_edge_band_widths": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "native_teal_band_widths": [
+            0,
+            0,
+            0,
+            6,
+            5,
+            0
+          ],
+          "reasons": [
+            "Side 3: no unique canonical playable matching endpoint"
+          ]
+        },
+        {
+          "panel": 12,
+          "confirmed_terrain": [
+            "Mountain"
+          ],
+          "wadi_sides": [
+            0,
+            3,
+            4
+          ],
+          "sheet": "wadi-coherent-mountain-01.png",
+          "key": [
+            "Map 12",
+            "FB-SE",
+            42,
+            42
+          ],
+          "clipped": false,
+          "image_sha256": "4d4d561015672fdacbbd24b700d6b79f6011ad0525e02dd99c8890c4bc878c92",
+          "native_edge_band_widths": [
+            2,
+            2,
+            1,
+            2,
+            2,
+            2
+          ],
+          "native_teal_band_widths": [
+            8,
+            0,
+            0,
+            6,
+            7,
+            0
+          ],
+          "reasons": [
+            "Side 3: no unique canonical playable matching endpoint",
+            "Side 4: no unique canonical playable matching endpoint"
+          ]
+        },
+        {
+          "panel": 4,
+          "confirmed_terrain": [
+            "Salt Marsh"
+          ],
+          "wadi_sides": [
+            3,
+            4
+          ],
+          "sheet": "wadi-coherent-sandy desert-01.png",
+          "key": [
+            "Map 12",
+            "FB-SE",
+            45,
+            69
+          ],
+          "clipped": false,
+          "image_sha256": "2e89fcdc6ca1ccb8d50aed52447d7e06d058c91e276d828eabc90a93cd4e7786",
+          "native_edge_band_widths": [
+            1,
+            2,
+            2,
+            2,
+            3,
+            2
+          ],
+          "native_teal_band_widths": [
+            0,
+            0,
+            0,
+            6,
+            5,
+            0
+          ],
+          "reasons": [
+            "Side 4: verified neighboring details omit Wadi; preserve"
+          ]
+        },
+        {
+          "panel": 6,
+          "confirmed_terrain": [
+            "Salt Marsh"
+          ],
+          "wadi_sides": [
+            3,
+            4
+          ],
+          "sheet": "wadi-coherent-sandy desert-01.png",
+          "key": [
+            "Map 12",
+            "FB-SE",
+            46,
+            70
+          ],
+          "clipped": false,
+          "image_sha256": "2e89fcdc6ca1ccb8d50aed52447d7e06d058c91e276d828eabc90a93cd4e7786",
+          "native_edge_band_widths": [
+            2,
+            2,
+            2,
+            2,
+            1,
+            2
+          ],
+          "native_teal_band_widths": [
+            0,
+            0,
+            0,
+            5,
+            8,
+            0
+          ],
+          "reasons": [
+            "Side 3: no unique canonical playable matching endpoint"
+          ]
+        },
+        {
+          "panel": 9,
+          "confirmed_terrain": [
+            "Steppe"
+          ],
+          "wadi_sides": [
+            2
+          ],
+          "sheet": "wadi-coherent-steppe-01.png",
+          "key": [
+            "Map 12",
+            "FB-SE",
+            46,
+            49
+          ],
+          "clipped": false,
+          "image_sha256": "a4d6fa37b886abeeb8436fd4f23f193a5a7f41d2ee30aac5f09d81dd0f4de3b8",
+          "native_edge_band_widths": [
+            1,
+            2,
+            1,
+            2,
+            2,
+            2
+          ],
+          "native_teal_band_widths": [
+            0,
+            0,
+            8,
+            0,
+            0,
+            0
+          ],
+          "reasons": [
+            "Side 2: no unique canonical playable matching endpoint"
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\blind-15197-review\\marine-edges-w-signoffs.json",
+      "backup": "mapping_backups\\before-blind-15197-marine-w-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14634,
+        "terrain_verified": 16107,
+        "details_verified": 14742,
+        "transport_verified": 18052
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14720,
+        "terrain_verified": 16193,
+        "details_verified": 14828,
+        "transport_verified": 18138
+      },
+      "edited_records": 86,
+      "appended_routes": 0,
+      "deferred": []
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-marine_borders_x.json",
+      "backup": "mapping_backups\\before-blind-15197-marine_borders_x-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14720,
+        "terrain_verified": 16193,
+        "details_verified": 14828,
+        "transport_verified": 18138
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14725,
+        "terrain_verified": 16198,
+        "details_verified": 14833,
+        "transport_verified": 18143
+      },
+      "edited_records": 12,
+      "appended_routes": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 11",
+            "MN-PE",
+            45,
+            55
+          ],
+          "panel": 28,
+          "sheet": "marine-edge-lake-sea-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 11.FBMNMKx.png",
+            "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+          },
+          "sheet_sha256": "a5e3284322c7647578283b5ca2c8fd1b375ead156a7f8e3cbdd588d480a74f35",
+          "terrain": [
+            "Lake/Sea"
+          ],
+          "surface": "Water",
+          "borders": {
+            "1": "International Border",
+            "2": "International Border"
+          },
+          "widths": [
+            1,
+            13,
+            13,
+            1,
+            0,
+            1
+          ],
+          "reasons": [
+            "Side 1: opposite has verified details but lacks the border."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-target14197-blind-15197-wadi-seams-y.json",
+      "backup": "mapping_backups\\before-target14197-blind-15197-wadi-seams-y-20261127.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14725,
+        "terrain_verified": 16198,
+        "details_verified": 14833,
+        "transport_verified": 18143
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14734,
+        "terrain_verified": 16206,
+        "details_verified": 14842,
+        "transport_verified": 18152
+      },
+      "edited_records": 26,
+      "appended_routes": 0,
+      "deferred": []
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-coastal_land_z.json",
+      "backup": "mapping_backups\\before-blind-15197-coastal_land_z-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14734,
+        "terrain_verified": 16206,
+        "details_verified": 14842,
+        "transport_verified": 18152
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14831,
+        "terrain_verified": 16303,
+        "details_verified": 14939,
+        "transport_verified": 18245
+      },
+      "edited_records": 97,
+      "appended_routes": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 11",
+            "MN-PE",
+            34,
+            56
+          ],
+          "panel": 5,
+          "sheet": "coastal-clear-mountain-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 11.FBMNMKx.png",
+            "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+          },
+          "sheet_sha256": "fed27a75b53af21ffc488185831ba41586af71bb64bccae9cfe95d4239fc8dac",
+          "terrain": [
+            "Mountain"
+          ],
+          "surface": "Mixed land/water",
+          "borders": {},
+          "widths": [
+            1,
+            2,
+            6,
+            1,
+            1,
+            2
+          ],
+          "reasons": [
+            "Side 2: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            46,
+            75
+          ],
+          "panel": 9,
+          "sheet": "coastal-clear-steppe-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Mixed land/water",
+          "borders": {},
+          "widths": [
+            2,
+            1,
+            6,
+            8,
+            2,
+            2
+          ],
+          "reasons": [
+            "Side 2: ink-width check flags the artwork interpretation.",
+            "Side 3: ink-width check flags the artwork interpretation."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-coastal_rims_ac.json",
+      "backup": "mapping_backups\\before-blind-15197-coastal_rims_ac-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14831,
+        "terrain_verified": 16303,
+        "details_verified": 14939,
+        "transport_verified": 18245
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14843,
+        "terrain_verified": 16315,
+        "details_verified": 14951,
+        "transport_verified": 18257
+      },
+      "edited_records": 14,
+      "appended_routes": 0,
+      "deferred": []
+    },
+    {
+      "evidence": "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\blind-15197-review\\ranked-next-plain-ab-signoffs.json",
+      "backup": "mapping_backups\\before-blind-15197-ranked-ab-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14843,
+        "terrain_verified": 16315,
+        "details_verified": 14951,
+        "transport_verified": 18257
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14847,
+        "terrain_verified": 16315,
+        "details_verified": 14955,
+        "transport_verified": 18261
+      },
+      "edited_records": 4,
+      "appended_routes": 0,
+      "deferred": []
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-steppe-routes-aa.json",
+      "backup": "mapping_backups\\before-blind-15197-steppe-routes-aa-20261127.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14847,
+        "terrain_verified": 16315,
+        "details_verified": 14955,
+        "transport_verified": 18261
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14871,
+        "terrain_verified": 16315,
+        "details_verified": 14979,
+        "transport_verified": 18285
+      },
+      "edited_records": 24,
+      "appended_routes": 48,
+      "deferred": [
+        {
+          "key": [
+            "Map 3",
+            "FB-SH",
+            62,
+            59
+          ],
+          "reasons": [
+            {
+              "side": 2,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 5",
+            "FB-QG",
+            69,
+            98
+          ],
+          "reasons": [
+            {
+              "side": 5,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SG",
+            47,
+            69
+          ],
+          "reasons": [
+            {
+              "side": 5,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-QF",
+            29,
+            83
+          ],
+          "reasons": [
+            {
+              "side": 2,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-RF",
+            21,
+            34
+          ],
+          "reasons": [
+            {
+              "side": 4,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-prior-seam-routes-ad.json",
+      "backup": "mapping_backups\\before-blind-15197-prior-seam-routes-ad-20261127.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14871,
+        "terrain_verified": 16315,
+        "details_verified": 14979,
+        "transport_verified": 18285
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14885,
+        "terrain_verified": 16319,
+        "details_verified": 14993,
+        "transport_verified": 18299
+      },
+      "edited_records": 14,
+      "appended_routes": 25,
+      "deferred": []
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-steppe-border-routes-ae.json",
+      "backup": "mapping_backups\\before-blind-15197-steppe-border-routes-ae-20261127.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14885,
+        "terrain_verified": 16319,
+        "details_verified": 14993,
+        "transport_verified": 18299
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14885,
+        "terrain_verified": 16319,
+        "details_verified": 14993,
+        "transport_verified": 18323
+      },
+      "edited_records": 24,
+      "appended_routes": 48,
+      "deferred": []
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-steppe_road_details_af.json",
+      "backup": "mapping_backups\\before-blind-15197-steppe_road_details_af-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14885,
+        "terrain_verified": 16319,
+        "details_verified": 14993,
+        "transport_verified": 18323
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14906,
+        "terrain_verified": 16319,
+        "details_verified": 15014,
+        "transport_verified": 18323
+      },
+      "edited_records": 60,
+      "appended_routes": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 6",
+            "FB-SG",
+            62,
+            57
+          ],
+          "panel": 36,
+          "sheet": "ranked-next-steppe-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "7bdfba454da44a71bd073955ca3626933365bed0699f5aaac15283211b128530",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {
+            "0": "Internal Border",
+            "3": "Internal Border",
+            "4": "Internal Border",
+            "5": "Internal Border"
+          },
+          "widths": [
+            9,
+            2,
+            3,
+            8,
+            9,
+            8
+          ],
+          "settlement": [
+            "Ogneupornyy",
+            "Point of Interest"
+          ],
+          "reasons": [
+            "Side 4: opposite has verified details but lacks the border."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SG",
+            60,
+            60
+          ],
+          "panel": 37,
+          "sheet": "ranked-next-steppe-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "7bdfba454da44a71bd073955ca3626933365bed0699f5aaac15283211b128530",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {
+            "1": "Internal Border",
+            "2": "Internal Border",
+            "3": "Internal Border"
+          },
+          "widths": [
+            2,
+            9,
+            9,
+            9,
+            2,
+            2
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 2: opposite has verified details but lacks the border."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SG",
+            66,
+            60
+          ],
+          "panel": 39,
+          "sheet": "ranked-next-steppe-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "7bdfba454da44a71bd073955ca3626933365bed0699f5aaac15283211b128530",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {
+            "1": "Internal Border",
+            "2": "Internal Border",
+            "3": "Internal Border"
+          },
+          "widths": [
+            2,
+            9,
+            9,
+            8,
+            2,
+            3
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 2: opposite has verified details but lacks the border."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-woodland-route-next-ag.json",
+      "backup": "mapping_backups\\before-blind-15197-woodland-route-next-ag-20261127.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14906,
+        "terrain_verified": 16319,
+        "details_verified": 15014,
+        "transport_verified": 18323
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14906,
+        "terrain_verified": 16319,
+        "details_verified": 15014,
+        "transport_verified": 18361
+      },
+      "edited_records": 38,
+      "appended_routes": 70,
+      "deferred": [
+        {
+          "key": [
+            "Map 6",
+            "FB-QG",
+            38,
+            9
+          ],
+          "reasons": [
+            {
+              "side": 4,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-QG",
+            41,
+            4
+          ],
+          "reasons": [
+            {
+              "side": 1,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RG",
+            23,
+            20
+          ],
+          "reasons": [
+            {
+              "side": 0,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SG",
+            51,
+            62
+          ],
+          "reasons": [
+            {
+              "side": 4,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SH",
+            20,
+            68
+          ],
+          "reasons": [
+            {
+              "side": 0,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-woodland_details_ah.json",
+      "backup": "mapping_backups\\before-blind-15197-woodland_details_ah-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14906,
+        "terrain_verified": 16319,
+        "details_verified": 15014,
+        "transport_verified": 18361
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14943,
+        "terrain_verified": 16319,
+        "details_verified": 15051,
+        "transport_verified": 18361
+      },
+      "edited_records": 37,
+      "appended_routes": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 6",
+            "FB-QG",
+            38,
+            9
+          ],
+          "panel": 6,
+          "sheet": "ranked-next-woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "8f05f00497c787e774b8bae59e04dcb6e7c07a67e39a28fccddaf8b72e6f1ba0",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "settlement": [
+            "Lomovatka",
+            "Point of Interest"
+          ],
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-QG",
+            41,
+            4
+          ],
+          "panel": 7,
+          "sheet": "ranked-next-woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "8f05f00497c787e774b8bae59e04dcb6e7c07a67e39a28fccddaf8b72e6f1ba0",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "settlement": [
+            "Tarnogsky Gorodok",
+            "Point of Interest"
+          ],
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-RG",
+            23,
+            20
+          ],
+          "panel": 10,
+          "sheet": "ranked-next-woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "8f05f00497c787e774b8bae59e04dcb6e7c07a67e39a28fccddaf8b72e6f1ba0",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SG",
+            51,
+            62
+          ],
+          "panel": 33,
+          "sheet": "ranked-next-woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "8f05f00497c787e774b8bae59e04dcb6e7c07a67e39a28fccddaf8b72e6f1ba0",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            3,
+            1,
+            2,
+            2,
+            2,
+            5
+          ],
+          "settlement": [
+            "Krasnyy Oktyabr",
+            "Point of Interest"
+          ],
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SH",
+            20,
+            68
+          ],
+          "panel": 34,
+          "sheet": "ranked-next-woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "8f05f00497c787e774b8bae59e04dcb6e7c07a67e39a28fccddaf8b72e6f1ba0",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            3,
+            2,
+            2
+          ],
+          "settlement": [
+            "Salym",
+            "Point of Interest"
+          ],
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            12,
+            61
+          ],
+          "panel": 47,
+          "sheet": "ranked-next-woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "8f05f00497c787e774b8bae59e04dcb6e7c07a67e39a28fccddaf8b72e6f1ba0",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            1,
+            2,
+            2,
+            2,
+            7
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 5: ink-width check flags the artwork interpretation."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-inland_ground_aj.json",
+      "backup": "mapping_backups\\before-blind-15197-inland_ground_aj-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14943,
+        "terrain_verified": 16319,
+        "details_verified": 15051,
+        "transport_verified": 18361
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14959,
+        "terrain_verified": 16333,
+        "details_verified": 15067,
+        "transport_verified": 18374
+      },
+      "edited_records": 18,
+      "appended_routes": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            41,
+            65
+          ],
+          "panel": 5,
+          "sheet": "remaining-inland-steppe-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "993a75b64a3e80c627ee82ab800cb527ca2b9f022896143f1a26012db90cf810",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            7,
+            2,
+            3,
+            2,
+            2,
+            5
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 0: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            49,
+            68
+          ],
+          "panel": 6,
+          "sheet": "remaining-inland-steppe-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "993a75b64a3e80c627ee82ab800cb527ca2b9f022896143f1a26012db90cf810",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {
+            "4": "International Border",
+            "5": "International Border"
+          },
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            4,
+            4
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 4: ink-width check flags the artwork interpretation.",
+            "Side 5: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-QF",
+            10,
+            10
+          ],
+          "panel": 7,
+          "sheet": "remaining-inland-steppe-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 09.FB.png",
+            "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+          },
+          "sheet_sha256": "993a75b64a3e80c627ee82ab800cb527ca2b9f022896143f1a26012db90cf810",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {
+            "3": "Internal Border",
+            "4": "Internal Border"
+          },
+          "widths": [
+            2,
+            2,
+            2,
+            8,
+            8,
+            2
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 3: opposite has verified details but lacks the border."
+          ]
+        },
+        {
+          "key": [
+            "Map 11",
+            "MN-OE",
+            8,
+            40
+          ],
+          "panel": 1,
+          "sheet": "remaining-inland-hills-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 11.FBMNMKx.png",
+            "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+          },
+          "sheet_sha256": "4bd67ef909b3ba97758a9462554bf60bf84f248cf45110e8bf23972b7e0d3f3b",
+          "terrain": [
+            "Hills"
+          ],
+          "surface": "Land",
+          "borders": {
+            "1": "Internal Border",
+            "2": "Internal Border",
+            "3": "Internal Border"
+          },
+          "widths": [
+            2,
+            9,
+            9,
+            8,
+            2,
+            6
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 5: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 11",
+            "FB-PE",
+            19,
+            53
+          ],
+          "panel": 1,
+          "sheet": "remaining-inland-mountain-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 11.FBMNMKx.png",
+            "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+          },
+          "sheet_sha256": "bce19417639f48ea12e66980271b507391d370bcab459decd96f91ae46666fe1",
+          "terrain": [
+            "Mountain"
+          ],
+          "surface": "Land",
+          "borders": {
+            "0": "International Border",
+            "1": "International Border",
+            "5": "International Border"
+          },
+          "widths": [
+            6,
+            1,
+            2,
+            1,
+            2,
+            11
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 0: ink-width check flags the artwork interpretation.",
+            "Side 1: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 11",
+            "MN-OE",
+            32,
+            43
+          ],
+          "panel": 2,
+          "sheet": "remaining-inland-mountain-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 11.FBMNMKx.png",
+            "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+          },
+          "sheet_sha256": "bce19417639f48ea12e66980271b507391d370bcab459decd96f91ae46666fe1",
+          "terrain": [
+            "Mountain"
+          ],
+          "surface": "Land",
+          "borders": {
+            "0": "Internal Border",
+            "5": "Internal Border"
+          },
+          "widths": [
+            9,
+            6,
+            2,
+            2,
+            1,
+            9
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 1: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 3",
+            "FB-RH",
+            75,
+            36
+          ],
+          "panel": 8,
+          "sheet": "remaining-inland-mountain-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 03.FB.png",
+            "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+          },
+          "sheet_sha256": "bce19417639f48ea12e66980271b507391d370bcab459decd96f91ae46666fe1",
+          "terrain": [
+            "Mountain"
+          ],
+          "surface": "Land",
+          "borders": {
+            "0": "Internal Border",
+            "1": "Internal Border",
+            "2": "Internal Border"
+          },
+          "widths": [
+            8,
+            9,
+            9,
+            2,
+            2,
+            1
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 2: opposite has verified details but lacks the border."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-inland-track-ai.json",
+      "backup": "mapping_backups\\before-blind-15197-inland-track-ai-20261127.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14959,
+        "terrain_verified": 16333,
+        "details_verified": 15067,
+        "transport_verified": 18374
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14959,
+        "terrain_verified": 16333,
+        "details_verified": 15067,
+        "transport_verified": 18399
+      },
+      "edited_records": 25,
+      "appended_routes": 48,
+      "deferred": [
+        {
+          "key": [
+            "Map 5",
+            "FB-QH",
+            11,
+            97
+          ],
+          "reasons": [
+            {
+              "side": 4,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-QG",
+            27,
+            1
+          ],
+          "reasons": [
+            {
+              "side": 5,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SH",
+            10,
+            43
+          ],
+          "reasons": [
+            {
+              "side": 3,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SH",
+            12,
+            52
+          ],
+          "reasons": [
+            {
+              "side": 2,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-inland_track_details_ak.json",
+      "backup": "mapping_backups\\before-blind-15197-inland_track_details_ak-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14959,
+        "terrain_verified": 16333,
+        "details_verified": 15067,
+        "transport_verified": 18399
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14983,
+        "terrain_verified": 16350,
+        "details_verified": 15091,
+        "transport_verified": 18399
+      },
+      "edited_records": 24,
+      "appended_routes": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 5",
+            "FB-QH",
+            11,
+            97
+          ],
+          "panel": 40,
+          "sheet": "remaining-inland-steppe-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 05.BHB.png",
+            "sha256": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868"
+          },
+          "sheet_sha256": "31c3da1ae6b537f7401bdb9abea32c4090f5fc565c5a32e684e4588a9170c346",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-QG",
+            27,
+            1
+          ],
+          "panel": 41,
+          "sheet": "remaining-inland-steppe-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "31c3da1ae6b537f7401bdb9abea32c4090f5fc565c5a32e684e4588a9170c346",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SH",
+            10,
+            43
+          ],
+          "panel": 1,
+          "sheet": "remaining-inland-steppe-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "993a75b64a3e80c627ee82ab800cb527ca2b9f022896143f1a26012db90cf810",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 6",
+            "FB-SH",
+            12,
+            52
+          ],
+          "panel": 2,
+          "sheet": "remaining-inland-steppe-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 06.FB.png",
+            "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+          },
+          "sheet_sha256": "993a75b64a3e80c627ee82ab800cb527ca2b9f022896143f1a26012db90cf810",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            1
+          ],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 12",
+            "FB-RE",
+            10,
+            34
+          ],
+          "panel": 12,
+          "sheet": "remaining-inland-hills-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 12.FBMN.png",
+            "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+          },
+          "sheet_sha256": "4bd67ef909b3ba97758a9462554bf60bf84f248cf45110e8bf23972b7e0d3f3b",
+          "terrain": [
+            "Hills"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            10,
+            6,
+            2,
+            2,
+            2,
+            2
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 0: ink-width check flags the artwork interpretation.",
+            "Side 1: ink-width check flags the artwork interpretation."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-inland-roads-al.json",
+      "backup": "mapping_backups\\before-blind-15197-inland-roads-al-20261127.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14983,
+        "terrain_verified": 16350,
+        "details_verified": 15091,
+        "transport_verified": 18399
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14983,
+        "terrain_verified": 16350,
+        "details_verified": 15091,
+        "transport_verified": 18415
+      },
+      "edited_records": 16,
+      "appended_routes": 31,
+      "deferred": [
+        {
+          "key": [
+            "Map 11",
+            "MN-PE",
+            28,
+            62
+          ],
+          "reasons": [
+            {
+              "side": 5,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-inland_road_details_am.json",
+      "backup": "mapping_backups\\before-blind-15197-inland_road_details_am-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14983,
+        "terrain_verified": 16350,
+        "details_verified": 15091,
+        "transport_verified": 18415
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 14998,
+        "terrain_verified": 16364,
+        "details_verified": 15106,
+        "transport_verified": 18415
+      },
+      "edited_records": 15,
+      "appended_routes": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 11",
+            "MN-PE",
+            28,
+            62
+          ],
+          "panel": 3,
+          "sheet": "remaining-inland-hills-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 11.FBMNMKx.png",
+            "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+          },
+          "sheet_sha256": "4bd67ef909b3ba97758a9462554bf60bf84f248cf45110e8bf23972b7e0d3f3b",
+          "terrain": [
+            "Hills"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            5,
+            1,
+            2,
+            2,
+            1,
+            5
+          ],
+          "segmented": [],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 12",
+            "FB-SE",
+            39,
+            44
+          ],
+          "panel": 15,
+          "sheet": "remaining-inland-hills-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 12.FBMN.png",
+            "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+          },
+          "sheet_sha256": "4bd67ef909b3ba97758a9462554bf60bf84f248cf45110e8bf23972b7e0d3f3b",
+          "terrain": [
+            "Hills"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            7,
+            1,
+            2,
+            2,
+            1,
+            7
+          ],
+          "segmented": [],
+          "settlement": null,
+          "reasons": [
+            "Side 0: ink-width check flags the artwork interpretation.",
+            "Side 5: ink-width check flags the artwork interpretation."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-future_edges_an.json",
+      "backup": "mapping_backups\\before-blind-15197-future_edges_an-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 14998,
+        "terrain_verified": 16364,
+        "details_verified": 15106,
+        "transport_verified": 18415
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15006,
+        "terrain_verified": 16371,
+        "details_verified": 15114,
+        "transport_verified": 18423
+      },
+      "edited_records": 28,
+      "appended_routes": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 11",
+            "MN-OE",
+            16,
+            41
+          ],
+          "panel": 1,
+          "sheet": "future-border-hills-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 11.FBMNMKx.png",
+            "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+          },
+          "sheet_sha256": "cb1fb3c6f8f35ae58414f7903b2f6b04ce8671037b71673f1d5ae5b3be9ca950",
+          "terrain": [
+            "Hills"
+          ],
+          "surface": "Land",
+          "borders": {
+            "3": "Future Border",
+            "4": "Future Border"
+          },
+          "widths": [
+            8,
+            2,
+            2,
+            3,
+            12,
+            5
+          ],
+          "segmented": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 0: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 11",
+            "MN-QE",
+            35,
+            91
+          ],
+          "panel": 8,
+          "sheet": "future-border-hills-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 11.FBMNMKx.png",
+            "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+          },
+          "sheet_sha256": "cb1fb3c6f8f35ae58414f7903b2f6b04ce8671037b71673f1d5ae5b3be9ca950",
+          "terrain": [
+            "Hills"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            1,
+            6,
+            8,
+            2,
+            2
+          ],
+          "segmented": [
+            false,
+            false,
+            false,
+            true,
+            false,
+            false
+          ],
+          "settlement": [
+            "Develi",
+            "Town"
+          ],
+          "reasons": [
+            "Side 2: ink-width check flags the artwork interpretation.",
+            "Side 3: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 11",
+            "MN-QE",
+            36,
+            91
+          ],
+          "panel": 9,
+          "sheet": "future-border-hills-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 11.FBMNMKx.png",
+            "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+          },
+          "sheet_sha256": "cb1fb3c6f8f35ae58414f7903b2f6b04ce8671037b71673f1d5ae5b3be9ca950",
+          "terrain": [
+            "Hills"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            8,
+            1,
+            1,
+            2,
+            2,
+            2
+          ],
+          "segmented": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": [
+            "Yahyali",
+            "Point of Interest"
+          ],
+          "reasons": [
+            "Side 0: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 11",
+            "MN-OE",
+            19,
+            37
+          ],
+          "panel": 5,
+          "sheet": "future-border-mountain-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 11.FBMNMKx.png",
+            "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+          },
+          "sheet_sha256": "989daae690b79ff3360a27ff040efc867ed4049949a55762175b971db8cee8d7",
+          "terrain": [
+            "Mountain"
+          ],
+          "surface": "Land",
+          "borders": {
+            "2": "Future Border"
+          },
+          "widths": [
+            1,
+            2,
+            10,
+            2,
+            10,
+            2
+          ],
+          "segmented": [
+            false,
+            false,
+            true,
+            false,
+            false,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 4: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 11",
+            "MN-OE",
+            19,
+            49
+          ],
+          "panel": 6,
+          "sheet": "future-border-mountain-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 11.FBMNMKx.png",
+            "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+          },
+          "sheet_sha256": "989daae690b79ff3360a27ff040efc867ed4049949a55762175b971db8cee8d7",
+          "terrain": [
+            "Mountain"
+          ],
+          "surface": "Land",
+          "borders": {
+            "0": "Internal Border",
+            "5": "Internal Border",
+            "3": "Future Border",
+            "4": "Future Border"
+          },
+          "widths": [
+            13,
+            1,
+            2,
+            15,
+            16,
+            13
+          ],
+          "segmented": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 0: ink-width check flags the artwork interpretation.",
+            "Side 5: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            26,
+            53
+          ],
+          "panel": 30,
+          "sheet": "future-border-steppe-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "4b8e8b0a8ae7254a99e44a3530e7a9a97f8c1df59a7b9af1c18dfff26f7d551a",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {
+            "5": "Internal Border",
+            "4": "Future Border"
+          },
+          "widths": [
+            4,
+            2,
+            2,
+            2,
+            12,
+            13
+          ],
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            true,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 5: ink-width check flags the artwork interpretation."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-salt-marsh-correction-aq.json",
+      "backup": "mapping_backups\\before-blind-15197-salt-marsh-correction-aq-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15006,
+        "terrain_verified": 16371,
+        "details_verified": 15114,
+        "transport_verified": 18423
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15006,
+        "terrain_verified": 16371,
+        "details_verified": 15114,
+        "transport_verified": 18423
+      },
+      "edited_records": 3,
+      "appended_routes": 0,
+      "deferred": []
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-future-border-routes-ao.json",
+      "backup": "mapping_backups\\before-blind-15197-future-border-routes-ao-20261127.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15006,
+        "terrain_verified": 16371,
+        "details_verified": 15114,
+        "transport_verified": 18423
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15006,
+        "terrain_verified": 16371,
+        "details_verified": 15114,
+        "transport_verified": 18440
+      },
+      "edited_records": 17,
+      "appended_routes": 35,
+      "deferred": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            4,
+            52
+          ],
+          "reasons": [
+            {
+              "side": 5,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 5",
+            "FB-QG",
+            70,
+            97
+          ],
+          "reasons": [
+            {
+              "side": 2,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-future_route_details_ap.json",
+      "backup": "mapping_backups\\before-blind-15197-future_route_details_ap-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15006,
+        "terrain_verified": 16371,
+        "details_verified": 15114,
+        "transport_verified": 18440
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15018,
+        "terrain_verified": 16380,
+        "details_verified": 15126,
+        "transport_verified": 18440
+      },
+      "edited_records": 36,
+      "appended_routes": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 11",
+            "FB-PE",
+            6,
+            60
+          ],
+          "panel": 3,
+          "sheet": "future-border-clear-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 11.FBMNMKx.png",
+            "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+          },
+          "sheet_sha256": "c79102db1845b9cba65eba004362e6bc60fab697bf86d9f648752310669523f5",
+          "terrain": [
+            "Clear"
+          ],
+          "surface": "Land",
+          "borders": {
+            "5": "Internal Border",
+            "0": "Future Border",
+            "1": "Future Border"
+          },
+          "widths": [
+            12,
+            2,
+            2,
+            2,
+            2,
+            13
+          ],
+          "segmented": [
+            true,
+            true,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": [
+            "Kubrat",
+            "Point of Interest"
+          ],
+          "reasons": [
+            "Side 5: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            34,
+            42
+          ],
+          "panel": 17,
+          "sheet": "future-border-hills-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "cb1fb3c6f8f35ae58414f7903b2f6b04ce8671037b71673f1d5ae5b3be9ca950",
+          "terrain": [
+            "Hills"
+          ],
+          "surface": "Land",
+          "borders": {
+            "5": "Internal Border",
+            "2": "Future Border",
+            "3": "Future Border",
+            "4": "Future Border"
+          },
+          "widths": [
+            2,
+            1,
+            3,
+            6,
+            2,
+            13
+          ],
+          "segmented": [
+            false,
+            false,
+            true,
+            true,
+            false,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 4: ink-width check flags the artwork interpretation.",
+            "Side 5: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            4,
+            52
+          ],
+          "panel": 19,
+          "sheet": "future-border-hills-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "cb1fb3c6f8f35ae58414f7903b2f6b04ce8671037b71673f1d5ae5b3be9ca950",
+          "terrain": [
+            "Hills"
+          ],
+          "surface": "Land",
+          "borders": {
+            "0": "Future Border",
+            "5": "Future Border"
+          },
+          "widths": [
+            12,
+            2,
+            2,
+            2,
+            1,
+            13
+          ],
+          "segmented": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending.",
+            "Side 5: opposite has verified details but lacks the border."
+          ]
+        },
+        {
+          "key": [
+            "Map 5",
+            "FB-PG",
+            56,
+            61
+          ],
+          "panel": 18,
+          "sheet": "future-border-steppe-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 05.BHB.png",
+            "sha256": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868"
+          },
+          "sheet_sha256": "4b8e8b0a8ae7254a99e44a3530e7a9a97f8c1df59a7b9af1c18dfff26f7d551a",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {
+            "2": "Future Border",
+            "3": "Future Border"
+          },
+          "widths": [
+            2,
+            2,
+            6,
+            12,
+            2,
+            2
+          ],
+          "segmented": [
+            false,
+            false,
+            true,
+            false,
+            false,
+            false
+          ],
+          "settlement": [
+            "Moisaküla",
+            "Point of Interest"
+          ],
+          "reasons": [
+            "Side 3: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            42,
+            71
+          ],
+          "panel": 39,
+          "sheet": "future-border-steppe-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "4b8e8b0a8ae7254a99e44a3530e7a9a97f8c1df59a7b9af1c18dfff26f7d551a",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {
+            "3": "Future Border"
+          },
+          "widths": [
+            7,
+            9,
+            2,
+            8,
+            2,
+            2
+          ],
+          "segmented": [
+            false,
+            false,
+            false,
+            true,
+            false,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 0: ink-width check flags the artwork interpretation.",
+            "Side 1: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 5",
+            "FB-QG",
+            70,
+            97
+          ],
+          "panel": 3,
+          "sheet": "future-border-woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 05.BHB.png",
+            "sha256": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868"
+          },
+          "sheet_sha256": "ffa87556151e2367cb328f43b1788195948732fc4a8c6b550f2b6f8af00a6b52",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            9,
+            2,
+            2,
+            3,
+            2,
+            3
+          ],
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": [
+            "Kurovskoye",
+            "Point of Interest"
+          ],
+          "reasons": [
+            "Saved positive detail or route requires separate reconciliation.",
+            "Artwork transport review is still pending.",
+            "Side 0: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 5",
+            "FB-QG",
+            70,
+            98
+          ],
+          "panel": 4,
+          "sheet": "future-border-woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 05.BHB.png",
+            "sha256": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868"
+          },
+          "sheet_sha256": "ffa87556151e2367cb328f43b1788195948732fc4a8c6b550f2b6f8af00a6b52",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            true,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 4: ink-width check flags the artwork interpretation."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-arid_pattern_ground_ar.json",
+      "backup": "mapping_backups\\before-blind-15197-arid_pattern_ground_ar-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15018,
+        "terrain_verified": 16380,
+        "details_verified": 15126,
+        "transport_verified": 18440
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15032,
+        "terrain_verified": 16394,
+        "details_verified": 15140,
+        "transport_verified": 18454
+      },
+      "edited_records": 14,
+      "appended_routes": 0,
+      "deferred": []
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-marsh_ground_as.json",
+      "backup": "mapping_backups\\before-blind-15197-marsh_ground_as-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15032,
+        "terrain_verified": 16394,
+        "details_verified": 15140,
+        "transport_verified": 18454
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15054,
+        "terrain_verified": 16416,
+        "details_verified": 15162,
+        "transport_verified": 18476
+      },
+      "edited_records": 31,
+      "appended_routes": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 5",
+            "FB-PH",
+            12,
+            69
+          ],
+          "panel": 9,
+          "sheet": "marsh-pattern-swamp-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 05.BHB.png",
+            "sha256": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868"
+          },
+          "sheet_sha256": "9144cb28a485628b54097569b3ca3a69dab4efefcd4c786ac35532ac6b20fa34",
+          "terrain": [
+            "Swamp"
+          ],
+          "surface": "Land",
+          "borders": {
+            "0": "Internal Border"
+          },
+          "widths": [
+            13,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 0: ink-width check flags the artwork interpretation."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-marsh-routes-at.json",
+      "backup": "mapping_backups\\before-blind-15197-marsh-routes-at-20261127.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15054,
+        "terrain_verified": 16416,
+        "details_verified": 15162,
+        "transport_verified": 18476
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15054,
+        "terrain_verified": 16416,
+        "details_verified": 15162,
+        "transport_verified": 18498
+      },
+      "edited_records": 22,
+      "appended_routes": 36,
+      "deferred": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            22,
+            66
+          ],
+          "reasons": [
+            {
+              "side": 2,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 5",
+            "FB-PG",
+            64,
+            55
+          ],
+          "reasons": [
+            {
+              "side": 3,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-marsh_route_details_au.json",
+      "backup": "mapping_backups\\before-blind-15197-marsh_route_details_au-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15054,
+        "terrain_verified": 16416,
+        "details_verified": 15162,
+        "transport_verified": 18498
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15076,
+        "terrain_verified": 16438,
+        "details_verified": 15184,
+        "transport_verified": 18498
+      },
+      "edited_records": 24,
+      "appended_routes": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            22,
+            66
+          ],
+          "panel": 39,
+          "sheet": "marsh-pattern-woods+swamp-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "d3e38e69cdf03b832a62fe5fdaafc4e79adec3710ac597554de45c31d3c4c5f2",
+          "terrain": [
+            "Woods",
+            "Swamp"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            1
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Saved positive detail or route requires separate reconciliation.",
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 5",
+            "FB-PG",
+            64,
+            55
+          ],
+          "panel": 7,
+          "sheet": "marsh-pattern-swamp-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 05.BHB.png",
+            "sha256": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868"
+          },
+          "sheet_sha256": "9144cb28a485628b54097569b3ca3a69dab4efefcd4c786ac35532ac6b20fa34",
+          "terrain": [
+            "Swamp"
+          ],
+          "surface": "Land",
+          "borders": {
+            "0": "Future Border",
+            "1": "Future Border",
+            "5": "Future Border"
+          },
+          "widths": [
+            7,
+            2,
+            2,
+            6,
+            2,
+            11
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            true,
+            true,
+            false,
+            false,
+            false,
+            true
+          ],
+          "settlement": null,
+          "reasons": [
+            "Artwork transport review is still pending.",
+            "Side 3: ink-width check flags the artwork interpretation."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-campaign_outer_rim_av.json",
+      "backup": "mapping_backups\\before-blind-15197-campaign_outer_rim_av-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15076,
+        "terrain_verified": 16438,
+        "details_verified": 15184,
+        "transport_verified": 18498
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15096,
+        "terrain_verified": 16458,
+        "details_verified": 15204,
+        "transport_verified": 18518
+      },
+      "edited_records": 20,
+      "appended_routes": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 11",
+            "MN-QD",
+            48,
+            98
+          ],
+          "panel": 1,
+          "sheet": "outer-rim-hills-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 11.FBMNMKx.png",
+            "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+          },
+          "sheet_sha256": "2ffba6ace95515218eaa5130dd83ac4c1111750d9012a0fe06962b32b019b344",
+          "terrain": [
+            "Hills"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            7
+          ],
+          "visible_campaign_rim": true,
+          "segmented": [],
+          "settlement": [
+            "As Safirah",
+            "Point of Interest"
+          ],
+          "reasons": [
+            "Side 5: ink-width check flags the artwork interpretation."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-border_corridors_aw.json",
+      "backup": "mapping_backups\\before-blind-15197-border_corridors_aw-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15096,
+        "terrain_verified": 16458,
+        "details_verified": 15204,
+        "transport_verified": 18518
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15108,
+        "terrain_verified": 16470,
+        "details_verified": 15216,
+        "transport_verified": 18530
+      },
+      "edited_records": 32,
+      "appended_routes": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 11",
+            "MN-PE",
+            44,
+            56
+          ],
+          "panel": 29,
+          "sheet": "border-coherent--01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 11.FBMNMKx.png",
+            "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+          },
+          "sheet_sha256": "b80bdb3ce0cad7cffe6377e73735df2c645df80402e03328e0f50fe302b4bd78",
+          "terrain": [
+            "Lake/Sea"
+          ],
+          "surface": "Water",
+          "borders": {
+            "1": "International Border",
+            "2": "International Border"
+          },
+          "widths": [
+            1,
+            12,
+            13,
+            1,
+            1,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 2: opposite has verified details but lacks the border."
+          ]
+        },
+        {
+          "key": [
+            "Map 12",
+            "FB-SE",
+            4,
+            61
+          ],
+          "panel": 32,
+          "sheet": "border-coherent--02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 12.FBMN.png",
+            "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+          },
+          "sheet_sha256": "3c7712212ca0d9c9dd5f35220366ddc55cf444f0d6ad1877d46cb079d7c22a4f",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {
+            "3": "Internal Border",
+            "4": "Internal Border"
+          },
+          "widths": [
+            2,
+            2,
+            1,
+            8,
+            9,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 3: opposite has verified details but lacks the border."
+          ]
+        },
+        {
+          "key": [
+            "Map 12",
+            "FB-SE",
+            5,
+            61
+          ],
+          "panel": 33,
+          "sheet": "border-coherent--02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 12.FBMN.png",
+            "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+          },
+          "sheet_sha256": "3c7712212ca0d9c9dd5f35220366ddc55cf444f0d6ad1877d46cb079d7c22a4f",
+          "terrain": [
+            "Desert"
+          ],
+          "surface": "Land",
+          "borders": {
+            "3": "Internal Border",
+            "4": "Internal Border"
+          },
+          "widths": [
+            2,
+            1,
+            2,
+            9,
+            8,
+            1
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 4: opposite has verified details but lacks the border."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-ranked-steppe-routes-ax.json",
+      "backup": "mapping_backups\\before-blind-15197-ranked-steppe-routes-ax-20261127.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15108,
+        "terrain_verified": 16470,
+        "details_verified": 15216,
+        "transport_verified": 18530
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15108,
+        "terrain_verified": 16470,
+        "details_verified": 15216,
+        "transport_verified": 18576
+      },
+      "edited_records": 46,
+      "appended_routes": 88,
+      "deferred": [
+        {
+          "key": [
+            "Map 3",
+            "FB-SH",
+            64,
+            59
+          ],
+          "reasons": [
+            {
+              "side": 0,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-RF",
+            8,
+            19
+          ],
+          "reasons": [
+            {
+              "side": 2,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-RF",
+            23,
+            24
+          ],
+          "reasons": [
+            {
+              "side": 0,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-SF",
+            12,
+            44
+          ],
+          "reasons": [
+            {
+              "side": 3,
+              "reason": "A verified transport record lacks the observed crossing.",
+              "existing_connections": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-ranked_steppe_details_ay.json",
+      "backup": "mapping_backups\\before-blind-15197-ranked_steppe_details_ay-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15108,
+        "terrain_verified": 16470,
+        "details_verified": 15216,
+        "transport_verified": 18576
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15149,
+        "terrain_verified": 16470,
+        "details_verified": 15257,
+        "transport_verified": 18576
+      },
+      "edited_records": 56,
+      "appended_routes": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 12",
+            "FB-RE",
+            24,
+            39
+          ],
+          "panel": 9,
+          "sheet": "ranked-third-steppe-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 12.FBMN.png",
+            "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+          },
+          "sheet_sha256": "bfeddc797d1c826c03eddace1643408593eb2b1ed9a3e0cc441e59776a00cbc6",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            6,
+            2,
+            2,
+            3,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": [
+            "Jalilabad",
+            "Town"
+          ],
+          "reasons": [
+            "Side 0: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 12",
+            "FB-RE",
+            40,
+            12
+          ],
+          "panel": 12,
+          "sheet": "ranked-third-steppe-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 12.FBMN.png",
+            "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+          },
+          "sheet_sha256": "bfeddc797d1c826c03eddace1643408593eb2b1ed9a3e0cc441e59776a00cbc6",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {
+            "2": "Internal Border",
+            "3": "Internal Border"
+          },
+          "widths": [
+            2,
+            2,
+            13,
+            13,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 2: ink-width check flags the artwork interpretation.",
+            "Side 3: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 3",
+            "FB-SH",
+            64,
+            59
+          ],
+          "panel": 24,
+          "sheet": "ranked-third-steppe-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 03.FB.png",
+            "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+          },
+          "sheet_sha256": "bfeddc797d1c826c03eddace1643408593eb2b1ed9a3e0cc441e59776a00cbc6",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": [
+            "Star Nadym",
+            "Point of Interest"
+          ],
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-QF",
+            11,
+            94
+          ],
+          "panel": 38,
+          "sheet": "ranked-third-steppe-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "bfeddc797d1c826c03eddace1643408593eb2b1ed9a3e0cc441e59776a00cbc6",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {
+            "0": "Internal Border",
+            "5": "Internal Border"
+          },
+          "widths": [
+            10,
+            1,
+            2,
+            7,
+            2,
+            8
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 3: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-RF",
+            7,
+            13
+          ],
+          "panel": 48,
+          "sheet": "ranked-third-steppe-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 09.FB.png",
+            "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+          },
+          "sheet_sha256": "bfeddc797d1c826c03eddace1643408593eb2b1ed9a3e0cc441e59776a00cbc6",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            6,
+            3,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 1: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-RF",
+            8,
+            19
+          ],
+          "panel": 1,
+          "sheet": "ranked-third-steppe-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 09.FB.png",
+            "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+          },
+          "sheet_sha256": "a3be8726633e7892d04ce4cb9917145f682fbc0e2882e1f1301330db12d1c7ad",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": [
+            "Neverkino",
+            "Point of Interest"
+          ],
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-RF",
+            23,
+            24
+          ],
+          "panel": 18,
+          "sheet": "ranked-third-steppe-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 09.FB.png",
+            "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+          },
+          "sheet_sha256": "a3be8726633e7892d04ce4cb9917145f682fbc0e2882e1f1301330db12d1c7ad",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {
+            "4": "Internal Border",
+            "5": "Internal Border"
+          },
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            9,
+            8
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": [
+            "Borsi",
+            "Point of Interest"
+          ],
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-RF",
+            29,
+            24
+          ],
+          "panel": 19,
+          "sheet": "ranked-third-steppe-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 09.FB.png",
+            "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+          },
+          "sheet_sha256": "a3be8726633e7892d04ce4cb9917145f682fbc0e2882e1f1301330db12d1c7ad",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {
+            "4": "Internal Border",
+            "5": "Internal Border"
+          },
+          "widths": [
+            2,
+            2,
+            2,
+            3,
+            11,
+            9
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 4: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-SF",
+            12,
+            44
+          ],
+          "panel": 25,
+          "sheet": "ranked-third-steppe-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 09.FB.png",
+            "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+          },
+          "sheet_sha256": "a3be8726633e7892d04ce4cb9917145f682fbc0e2882e1f1301330db12d1c7ad",
+          "terrain": [
+            "Steppe"
+          ],
+          "surface": "Land",
+          "borders": {
+            "2": "Internal Border"
+          },
+          "widths": [
+            2,
+            1,
+            9,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": [
+            "Trudovoye",
+            "Point of Interest"
+          ],
+          "reasons": [
+            "Artwork transport review is still pending."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-ranked-woods-clear-routes-az.json",
+      "backup": "mapping_backups\\before-blind-15197-ranked-woods-clear-routes-az-20261127.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15149,
+        "terrain_verified": 16470,
+        "details_verified": 15257,
+        "transport_verified": 18576
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15149,
+        "terrain_verified": 16470,
+        "details_verified": 15257,
+        "transport_verified": 18605
+      },
+      "edited_records": 29,
+      "appended_routes": 58,
+      "deferred": [
+        {
+          "key": [
+            "Map 9",
+            "FB-QF",
+            10,
+            8
+          ],
+          "reasons": [
+            {
+              "side": 3,
+              "reason": "Saved crossing conflicts with the visually empty side.",
+              "existing_connections": [
+                {
+                  "source_key": [
+                    "Map 9",
+                    "FB-QF",
+                    11,
+                    7
+                  ],
+                  "source_side": 0,
+                  "target_key": [
+                    "Map 9",
+                    "FB-QF",
+                    10,
+                    8
+                  ],
+                  "target_side": 3,
+                  "type": "Track"
+                },
+                {
+                  "source_key": [
+                    "Map 9",
+                    "FB-QF",
+                    11,
+                    7
+                  ],
+                  "source_side": 0,
+                  "target_key": [
+                    "Map 9",
+                    "FB-QF",
+                    10,
+                    8
+                  ],
+                  "target_side": 3,
+                  "type": "Track"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-ranked_woods_clear_details_ba.json",
+      "backup": "mapping_backups\\before-blind-15197-ranked_woods_clear_details_ba-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15149,
+        "terrain_verified": 16470,
+        "details_verified": 15257,
+        "transport_verified": 18605
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15171,
+        "terrain_verified": 16470,
+        "details_verified": 15279,
+        "transport_verified": 18605
+      },
+      "edited_records": 31,
+      "appended_routes": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 8",
+            "BK-TH",
+            4,
+            18
+          ],
+          "panel": 3,
+          "sheet": "ranked-third-woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "b42ad581afd27254c5092376b697cc184bca9e4d14dd86e812785eb224a7f3c8",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            7,
+            2,
+            2,
+            2,
+            8,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 0: ink-width check flags the artwork interpretation.",
+            "Side 4: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            23,
+            53
+          ],
+          "panel": 14,
+          "sheet": "ranked-third-woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "b42ad581afd27254c5092376b697cc184bca9e4d14dd86e812785eb224a7f3c8",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {
+            "2": "Internal Border"
+          },
+          "widths": [
+            2,
+            1,
+            13,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 2: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-QF",
+            10,
+            84
+          ],
+          "panel": 15,
+          "sheet": "ranked-third-woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "b42ad581afd27254c5092376b697cc184bca9e4d14dd86e812785eb224a7f3c8",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            1,
+            2,
+            2,
+            2,
+            6
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 5: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-QF",
+            10,
+            8
+          ],
+          "panel": 17,
+          "sheet": "ranked-third-woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 09.FB.png",
+            "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+          },
+          "sheet_sha256": "b42ad581afd27254c5092376b697cc184bca9e4d14dd86e812785eb224a7f3c8",
+          "terrain": [
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            7,
+            2,
+            2,
+            8,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": [
+            "Sosedka",
+            "Point of Interest"
+          ],
+          "reasons": [
+            "Saved positive detail or route requires separate reconciliation.",
+            "Artwork transport review is still pending.",
+            "Side 1: ink-width check flags the artwork interpretation.",
+            "Side 4: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "BK-TH",
+            2,
+            12
+          ],
+          "panel": 2,
+          "sheet": "ranked-third-clear-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "4e5580ebce8cff90dde38e38fa51dae6817055534d11cd85f787f994ad3aa968",
+          "terrain": [
+            "Clear"
+          ],
+          "surface": "Land",
+          "borders": {
+            "4": "Internal Border"
+          },
+          "widths": [
+            6,
+            2,
+            2,
+            3,
+            9,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 0: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "BK-TH",
+            2,
+            13
+          ],
+          "panel": 3,
+          "sheet": "ranked-third-clear-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "4e5580ebce8cff90dde38e38fa51dae6817055534d11cd85f787f994ad3aa968",
+          "terrain": [
+            "Clear"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            2,
+            7,
+            2,
+            7,
+            2,
+            6
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 1: ink-width check flags the artwork interpretation.",
+            "Side 3: ink-width check flags the artwork interpretation.",
+            "Side 5: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            8,
+            37
+          ],
+          "panel": 7,
+          "sheet": "ranked-third-clear-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "4e5580ebce8cff90dde38e38fa51dae6817055534d11cd85f787f994ad3aa968",
+          "terrain": [
+            "Clear"
+          ],
+          "surface": "Land",
+          "borders": {
+            "0": "Internal Border"
+          },
+          "widths": [
+            9,
+            2,
+            3,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 0: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            19,
+            46
+          ],
+          "panel": 12,
+          "sheet": "ranked-third-clear-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "4e5580ebce8cff90dde38e38fa51dae6817055534d11cd85f787f994ad3aa968",
+          "terrain": [
+            "Clear"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            7,
+            1,
+            2,
+            3,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 0: ink-width check flags the artwork interpretation."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-ranked-relief-routes-bb.json",
+      "backup": "mapping_backups\\before-blind-15197-ranked-relief-routes-bb-20261127.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15171,
+        "terrain_verified": 16470,
+        "details_verified": 15279,
+        "transport_verified": 18605
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15171,
+        "terrain_verified": 16470,
+        "details_verified": 15279,
+        "transport_verified": 18618
+      },
+      "edited_records": 13,
+      "appended_routes": 28,
+      "deferred": []
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-ranked_relief_details_bc.json",
+      "backup": "mapping_backups\\before-blind-15197-ranked_relief_details_bc-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15171,
+        "terrain_verified": 16470,
+        "details_verified": 15279,
+        "transport_verified": 18618
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15182,
+        "terrain_verified": 16470,
+        "details_verified": 15290,
+        "transport_verified": 18618
+      },
+      "edited_records": 25,
+      "appended_routes": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 11",
+            "MN-OE",
+            9,
+            49
+          ],
+          "panel": 2,
+          "sheet": "ranked-third-mountain-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 11.FBMNMKx.png",
+            "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+          },
+          "sheet_sha256": "6af4c98774fe1bcb0deb33c3c5f6b8c648ca9e1533d5bb016e7b0c5e8797be46",
+          "terrain": [
+            "Mountain"
+          ],
+          "surface": "Land",
+          "borders": {
+            "0": "Internal Border",
+            "5": "Internal Border"
+          },
+          "widths": [
+            9,
+            8,
+            2,
+            2,
+            2,
+            9
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 1: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            46,
+            51
+          ],
+          "panel": 4,
+          "sheet": "ranked-third-hills+woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "6d06c8e36796fab26e134b46c8c4f8bc1cab97846a5713863910fc76dd63df1d",
+          "terrain": [
+            "Hills",
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {
+            "0": "Internal Border",
+            "5": "Internal Border"
+          },
+          "widths": [
+            13,
+            1,
+            2,
+            2,
+            8,
+            9
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 0: ink-width check flags the artwork interpretation.",
+            "Side 4: ink-width check flags the artwork interpretation."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-jangi_desert_hills_be.json",
+      "backup": "mapping_backups\\before-blind-15197-jangi_desert_hills_be-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15182,
+        "terrain_verified": 16470,
+        "details_verified": 15290,
+        "transport_verified": 18618
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15183,
+        "terrain_verified": 16471,
+        "details_verified": 15291,
+        "transport_verified": 18619
+      },
+      "edited_records": 1,
+      "appended_routes": 0,
+      "deferred": []
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-remaining_mixed_borders_bd.json",
+      "backup": "mapping_backups\\before-blind-15197-remaining_mixed_borders_bd-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15183,
+        "terrain_verified": 16471,
+        "details_verified": 15291,
+        "transport_verified": 18619
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15184,
+        "terrain_verified": 16472,
+        "details_verified": 15292,
+        "transport_verified": 18620
+      },
+      "edited_records": 3,
+      "appended_routes": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            28,
+            50
+          ],
+          "panel": 10,
+          "sheet": "future-border-hills+woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "22e4562c92150376f8608535249acac073918d697b748ec0133b7ae75099f289",
+          "terrain": [
+            "Hills",
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {
+            "5": "Internal Border",
+            "1": "Future Border",
+            "2": "Future Border"
+          },
+          "widths": [
+            2,
+            4,
+            5,
+            1,
+            1,
+            13
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 5: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            33,
+            43
+          ],
+          "panel": 13,
+          "sheet": "future-border-hills+woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "22e4562c92150376f8608535249acac073918d697b748ec0133b7ae75099f289",
+          "terrain": [
+            "Hills",
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {
+            "0": "Internal Border",
+            "1": "Internal Border",
+            "5": "Internal Border",
+            "2": "Future Border"
+          },
+          "widths": [
+            13,
+            8,
+            14,
+            2,
+            2,
+            13
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            true,
+            false,
+            false,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 0: ink-width check flags the artwork interpretation.",
+            "Side 2: reviewed opposite endpoint disagrees.",
+            "Side 5: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            34,
+            44
+          ],
+          "panel": 15,
+          "sheet": "future-border-hills+woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "22e4562c92150376f8608535249acac073918d697b748ec0133b7ae75099f289",
+          "terrain": [
+            "Hills",
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {
+            "2": "Internal Border",
+            "3": "Internal Border",
+            "5": "Internal Border",
+            "0": "Future Border",
+            "4": "Future Border"
+          },
+          "widths": [
+            3,
+            1,
+            9,
+            9,
+            9,
+            13
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            true,
+            false,
+            false,
+            false,
+            true,
+            true
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 5: ink-width check flags the artwork interpretation.",
+            "Side 5: reviewed opposite endpoint disagrees."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            3,
+            52
+          ],
+          "panel": 19,
+          "sheet": "future-border-hills+woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "22e4562c92150376f8608535249acac073918d697b748ec0133b7ae75099f289",
+          "terrain": [
+            "Hills",
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {
+            "0": "Internal Border",
+            "1": "Internal Border",
+            "2": "Future Border",
+            "3": "Future Border"
+          },
+          "widths": [
+            13,
+            13,
+            10,
+            13,
+            1,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            true,
+            true,
+            false,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 0: ink-width check flags the artwork interpretation.",
+            "Side 1: ink-width check flags the artwork interpretation."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-remaining_ranked_routes_bf.json",
+      "backup": "mapping_backups\\before-blind-15197-remaining_ranked_routes_bf-20261127.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15184,
+        "terrain_verified": 16472,
+        "details_verified": 15292,
+        "transport_verified": 18620
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15184,
+        "terrain_verified": 16472,
+        "details_verified": 15292,
+        "transport_verified": 18625
+      },
+      "edited_records": 5,
+      "appended_routes": 10,
+      "deferred": []
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-remaining_ranked_details_bg.json",
+      "backup": "mapping_backups\\before-blind-15197-remaining_ranked_details_bg-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15184,
+        "terrain_verified": 16472,
+        "details_verified": 15292,
+        "transport_verified": 18625
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15188,
+        "terrain_verified": 16472,
+        "details_verified": 15296,
+        "transport_verified": 18625
+      },
+      "edited_records": 9,
+      "appended_routes": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            7,
+            45
+          ],
+          "panel": 10,
+          "sheet": "ranked-next-hills-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "fbc9b5609f83f7b8d4ecd2892fab81b3ba5b6bfa88192991454d86552e24dd93",
+          "terrain": [
+            "Hills"
+          ],
+          "surface": "Land",
+          "borders": {
+            "3": "Internal Border",
+            "4": "Internal Border"
+          },
+          "widths": [
+            5,
+            2,
+            1,
+            9,
+            9,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [],
+          "settlement": [
+            "Tannenberg",
+            "Point of Interest"
+          ],
+          "reasons": [
+            "Saved positive detail or route requires separate reconciliation."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-remaining_ranked_empty_bh.json",
+      "backup": "mapping_backups\\before-blind-15197-remaining_ranked_empty_bh-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15188,
+        "terrain_verified": 16472,
+        "details_verified": 15296,
+        "transport_verified": 18625
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15189,
+        "terrain_verified": 16472,
+        "details_verified": 15297,
+        "transport_verified": 18626
+      },
+      "edited_records": 1,
+      "appended_routes": 0,
+      "deferred": []
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-steppe_border_reinspection_bi.json",
+      "backup": "mapping_backups\\before-blind-15197-steppe_border_reinspection_bi-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15189,
+        "terrain_verified": 16472,
+        "details_verified": 15297,
+        "transport_verified": 18626
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15190,
+        "terrain_verified": 16472,
+        "details_verified": 15298,
+        "transport_verified": 18626
+      },
+      "edited_records": 3,
+      "appended_routes": 0,
+      "deferred": []
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-last_border_routes_bj.json",
+      "backup": "mapping_backups\\before-blind-15197-last_border_routes_bj-20261127.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15190,
+        "terrain_verified": 16472,
+        "details_verified": 15298,
+        "transport_verified": 18626
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15190,
+        "terrain_verified": 16472,
+        "details_verified": 15298,
+        "transport_verified": 18635
+      },
+      "edited_records": 9,
+      "appended_routes": 21,
+      "deferred": []
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-last_border_details_bk.json",
+      "backup": "mapping_backups\\before-blind-15197-last_border_details_bk-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15190,
+        "terrain_verified": 16472,
+        "details_verified": 15298,
+        "transport_verified": 18635
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15194,
+        "terrain_verified": 16476,
+        "details_verified": 15302,
+        "transport_verified": 18635
+      },
+      "edited_records": 13,
+      "appended_routes": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            44,
+            38
+          ],
+          "panel": 1,
+          "sheet": "future-border-clear-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "33469b76fb5bca24118e12476db6ba1526a29334635f051dd8e851604cd429de",
+          "terrain": [
+            "Clear"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            3,
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            true,
+            false
+          ],
+          "settlement": [
+            "Jánoshalma",
+            "Town"
+          ],
+          "reasons": [
+            "Side 4: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            45,
+            39
+          ],
+          "panel": 3,
+          "sheet": "future-border-clear-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "33469b76fb5bca24118e12476db6ba1526a29334635f051dd8e851604cd429de",
+          "terrain": [
+            "Clear"
+          ],
+          "surface": "Land",
+          "borders": {
+            "2": "Future Border",
+            "3": "Future Border"
+          },
+          "widths": [
+            2,
+            6,
+            12,
+            15,
+            2,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            true,
+            true,
+            false,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 1: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            46,
+            38
+          ],
+          "panel": 4,
+          "sheet": "future-border-clear-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "33469b76fb5bca24118e12476db6ba1526a29334635f051dd8e851604cd429de",
+          "terrain": [
+            "Clear"
+          ],
+          "surface": "Land",
+          "borders": {
+            "0": "Future Border",
+            "5": "Future Border"
+          },
+          "widths": [
+            8,
+            7,
+            2,
+            2,
+            2,
+            7
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            true,
+            true,
+            false,
+            false,
+            false,
+            true
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 1: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            37,
+            64
+          ],
+          "panel": 14,
+          "sheet": "future-border-clear-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "33469b76fb5bca24118e12476db6ba1526a29334635f051dd8e851604cd429de",
+          "terrain": [
+            "Clear"
+          ],
+          "surface": "Land",
+          "borders": {
+            "5": "Internal Border"
+          },
+          "widths": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            11
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "settlement": [
+            "Ocnita",
+            "Point of Interest"
+          ],
+          "reasons": [
+            "Side 5: ink-width check flags the artwork interpretation."
+          ]
+        },
+        {
+          "key": [
+            "Map 8",
+            "HP-C",
+            3,
+            31
+          ],
+          "panel": 23,
+          "sheet": "future-border-clear-02.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "33469b76fb5bca24118e12476db6ba1526a29334635f051dd8e851604cd429de",
+          "terrain": [
+            "Clear"
+          ],
+          "surface": "Land",
+          "borders": {},
+          "widths": [
+            5,
+            1,
+            2,
+            2,
+            6,
+            2
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            true,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 4: ink-width check flags the artwork interpretation."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-first_pass_close_bl.json",
+      "backup": "mapping_backups\\before-blind-15197-first_pass_close_bl-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15194,
+        "terrain_verified": 16476,
+        "details_verified": 15302,
+        "transport_verified": 18635
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15196,
+        "terrain_verified": 16476,
+        "details_verified": 15304,
+        "transport_verified": 18636
+      },
+      "edited_records": 4,
+      "appended_routes": 0,
+      "deferred": [
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            29,
+            45
+          ],
+          "panel": 3,
+          "sheet": "ranked-next-hills+woods-01.png",
+          "artwork": {
+            "file": "assets\\maps\\Map 08.HFB.png",
+            "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+          },
+          "sheet_sha256": "daa8fb37bccda618a8a5a8bbf6e0fcb47f25ac14143ade447ec649ce7ded2253",
+          "terrain": [
+            "Hills",
+            "Woods"
+          ],
+          "surface": "Land",
+          "borders": {
+            "0": "International Border",
+            "4": "International Border",
+            "5": "International Border"
+          },
+          "widths": [
+            13,
+            2,
+            2,
+            2,
+            13,
+            13
+          ],
+          "visible_campaign_rim": false,
+          "segmented": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "settlement": null,
+          "reasons": [
+            "Side 5: opposite has verified details but lacks the border."
+          ]
+        }
+      ]
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-closing_wooded_hill_track_bm.json",
+      "backup": "mapping_backups\\before-blind-15197-closing_wooded_hill_track_bm-20261127.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15196,
+        "terrain_verified": 16476,
+        "details_verified": 15304,
+        "transport_verified": 18636
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15196,
+        "terrain_verified": 16476,
+        "details_verified": 15304,
+        "transport_verified": 18637
+      },
+      "edited_records": 1,
+      "appended_routes": 2,
+      "deferred": []
+    },
+    {
+      "evidence": "map_batches\\campaign-review-20261127-blind-15197-closing_wooded_hill_details_bn.json",
+      "backup": "mapping_backups\\before-blind-15197-closing_wooded_hill_details_bn-20261128.zip",
+      "before": {
+        "total": 34302,
+        "fully_verified": 15196,
+        "terrain_verified": 16476,
+        "details_verified": 15304,
+        "transport_verified": 18637
+      },
+      "after": {
+        "total": 34302,
+        "fully_verified": 15197,
+        "terrain_verified": 16476,
+        "details_verified": 15305,
+        "transport_verified": 18637
+      },
+      "edited_records": 4,
+      "appended_routes": 0,
+      "deferred": []
+    }
+  ],
+  "terrain_sha256": "68a6b8e6fedbf8996155fa726f02705539ad891fe8dbdffa0e8441b3bcb4c902",
+  "transport_sha256": "3e956c4d9121a106d66e8ea905bd0e96e8e04a085e50d7d6e8225fa037d53528",
+  "frozen_sha256": "d2c8e9602fcac33dc92de1d188b6237c8039d8854afbf488ad50d9091fda00ec",
+  "first_connection_count": 1579,
+  "connection_count": 2342,
+  "checked_artwork_references": 103,
+  "unresolved_batch_deferral_keys": 108,
+  "sample_pending": [
+    {
+      "key": [
+        "Map 11",
+        "MN-PD",
+        48,
+        65
+      ],
+      "pending": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        26,
+        99
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        1,
+        3
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        2,
+        0
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        3,
+        1
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        3,
+        2
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        5,
+        1
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        5,
+        3
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        51,
+        42
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        34
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        36
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        37
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        40
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        42
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        19,
+        34
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        28,
+        35
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        29,
+        36
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OG",
+        0,
+        37
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        1,
+        78
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        1,
+        80
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        82
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        84
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        86
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        98
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        3,
+        99
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        5,
+        99
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        7,
+        99
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        29,
+        99
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        31,
+        97
+      ],
+      "pending": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        31,
+        99
+      ],
+      "pending": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        33,
+        99
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        35,
+        97
+      ],
+      "pending": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        45,
+        99
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        0,
+        25
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        2,
+        27
+      ],
+      "pending": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        2,
+        28
+      ],
+      "pending": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    }
+  ]
+}

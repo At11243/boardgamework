@@ -10,6 +10,8 @@ from copy import deepcopy
 from fractions import Fraction
 import re
 
+from maps.mapping_fields import terrain_component_verified
+
 from .foundations import (
      decision_result,
     default_rules_profile,
@@ -27,10 +29,12 @@ MONTH_NAMES = (
     "July", "August", "September", "October", "November", "December",
 )
 HALVES = ("I", "II")
+GROUND_SUPPLY_STATES = ("Offensive", "General", "E1", "E2", "U1", "U2", "U3")
 
 RULE_6_SOURCE = source_locator("R16a", "6.1-6.3", printed_page=34, pdf_page=36)
 RULE_6_COMBAT_SOURCE = source_locator("R16a", "6.3.c", printed_page=35, pdf_page=37)
 RULE_6_PURSUIT_SOURCE = source_locator("R16a", "6.3.e", printed_page=35, pdf_page=37)
+INITIATIVE_SOURCE = source_locator("R16a", "2.E", printed_page=8, pdf_page=10)
 CHART_1_SOURCE = source_locator("C16", "Order of Play Chart", printed_page=1, pdf_page=1)
 CHART_4_SOURCE = source_locator("C16", "Stacking & Pursuit Charts", printed_page=4, pdf_page=4)
 
@@ -61,6 +65,7 @@ PLAYER_TURN_SUBSTEPS = (
         "pdf_page": 36,
         "manual_reminders": [
             "Conduct production, facility repairs, naval repair, and NIM spotting.",
+            "Review ground combat losses, post combat SRPs and rebuild eligible ground units.",
             "Distribute Offensive Supply to HQs or directly to units for air/amphibious operations.",
         ],
     },
@@ -268,6 +273,59 @@ def non_phasing_side(state):
     return state["side_order"][1 - state["player_turn_index"]]
 
 
+INITIATIVE_LOCATIONS = {
+    "2.E.1": ("Moscow", "Leningrad", "Rostov", "Tula", "Stalingrad", "Tobruk", "Alexandria",
+              "A hex adjacent to the Suez Canal"),
+    "2.E.2": ("Kharkov", "Rostov", "Tobruk", "Singapore", "Manila"),
+    "2.E.3": ("Moscow", "Leningrad", "Tula", "Astrakhan", "Baku", "Tobruk", "Alexandria",
+              "Suez", "Aqaba", "Singapore", "Rangoon", "Guadalcanal", "A Major City in the British Isles"),
+}
+
+
+def initiative_required(rule, evidence):
+    """Evaluate the confirmed scope and ownership list for R16a 2.E, p8 / PDF p10."""
+    if (rule not in INITIATIVE_LOCATIONS or not isinstance(evidence, list)
+            or any(not isinstance(item, dict) for item in evidence)
+            or tuple(item.get("location") for item in evidence) != INITIATIVE_LOCATIONS[rule]):
+        raise ValueError("Initiative evidence must cover the applicable Rule 2.E location list.")
+    status_values = [item.get("status") for item in evidence]
+    if (any(status not in ("owned", "not_owned", "outside", "pending") for status in status_values)
+            or any(not isinstance(item.get("detail"), str) or not item["detail"].strip() for item in evidence)):
+        raise ValueError("Initiative evidence contains an invalid finding.")
+    if "not_owned" in status_values:
+        return True
+    return None if "pending" in status_values else False
+
+
+def initiative_rule(state):
+    """Return the possible ownership check at a Game Turn boundary."""
+    if not state["at_game_turn_start"]:
+        return None
+    date = (state["year"], state["month"], state["half"])
+    first = state["side_order"][0]
+    if first == "axis" and (1941, 10, "I") <= date < (1942, 5, "II"):
+        return "2.E.1"
+    if first == "allied" and (1942, 5, "II") <= date < (1942, 10, "II"):
+        return "2.E.2"
+    if first == "axis" and date >= (1942, 10, "I"):
+        return "2.E.3"
+    return None
+
+
+def apply_initiative_check(state, percentile=None):
+    """Apply a player-confirmed R16a 2.E check; city ownership stays manual."""
+    state = validate_turn_state(state)
+    rule = initiative_rule(state)
+    if not rule or not state["weather_determined"] or "initiative_check" in state:
+        raise ValueError("An initiative check is available once at an applicable Game Turn start, after weather.")
+    if percentile is not None and (type(percentile) is not int or not 1 <= percentile <= 100):
+        raise ValueError("Initiative requires a percentile result from 1 to 100.")
+    if percentile is not None and percentile >= 46:
+        state["side_order"].reverse()
+    state["initiative_check"] = {"game_turn": state["game_turn"], "rule": rule, "percentile": percentile}
+    return state
+
+
 def current_substep(state):
     if state.get("at_game_turn_start"):
         return {
@@ -306,8 +364,41 @@ def validate_turn_state(state):
         raise ValueError("Invalid game-turn boundary flags.")
     if type(state.get("substep_index")) is not int or not 0 <= state["substep_index"] < len(PLAYER_TURN_SUBSTEPS):
         raise ValueError("Invalid player-turn substep index.")
+    if "initiative_check" in state:
+        check = state["initiative_check"]
+        value = check.get("percentile") if isinstance(check, dict) else None
+        if (not isinstance(check, dict) or type(check.get("game_turn")) is not int
+                or check["game_turn"] != state["game_turn"] or check.get("rule") not in ("2.E.1", "2.E.2", "2.E.3")
+                or "percentile" not in check or (value is not None and (type(value) is not int or not 1 <= value <= 100))):
+            raise ValueError("Invalid initiative check.")
     if not isinstance(state.get("declared_attacks"), list) or not isinstance(state.get("resolved_attack_ids"), list):
         raise ValueError("Declared and resolved attack lists must be lists.")
+    overruns = state.get("cleared_overruns", [])
+    if (not isinstance(overruns, list) or any(
+        not isinstance(key, list) or len(key) != 4 or any(not isinstance(v, str) for v in key[:2])
+        or any(type(v) is not int for v in key[2:]) for key in overruns
+    ) or len({tuple(key) for key in overruns}) != len(overruns)):
+        raise ValueError("Invalid cleared overrun list.")
+    attack_ids, targets, attackers = set(), set(), set()
+    for attack in state["declared_attacks"]:
+        if not isinstance(attack, dict):
+            raise ValueError("Invalid combat declaration.")
+        attack_id, target, unit_ids = (attack.get(k) for k in ("attack_id", "target_hex", "attacker_ids"))
+        if (not isinstance(attack_id, str) or not attack_id or attack_id in attack_ids
+                or not isinstance(target, (list, tuple)) or len(target) != 4
+                or not all(isinstance(part, str) and part for part in target[:2])
+                or any(type(part) is not int for part in target[2:])
+                or tuple(target) in targets or not isinstance(unit_ids, list) or not unit_ids
+                or any(not isinstance(uid, str) or not uid for uid in unit_ids)
+                or len(set(unit_ids)) != len(unit_ids) or attackers.intersection(unit_ids)):
+            raise ValueError("Invalid or duplicate combat declaration.")
+        attack_ids.add(attack_id)
+        targets.add(tuple(target))
+        attackers.update(unit_ids)
+    resolved = state["resolved_attack_ids"]
+    if (any(not isinstance(value, str) or value not in attack_ids for value in resolved)
+            or len(set(resolved)) != len(resolved)):
+        raise ValueError("Invalid resolved combat IDs.")
     checked = deepcopy(state)
     checked["rules_profile"] = validate_rules_profile(
         state.get("rules_profile", default_rules_profile())
@@ -316,6 +407,52 @@ def validate_turn_state(state):
         state.get("weather_state", default_weather_state())
     )
     return checked
+
+
+def declare_ground_attack(state, target, unit_id, attack_id):
+    """Add an attacker to a declared target during R16a 6.3.c.i (p35 / PDF p37)."""
+    state = validate_turn_state(state)
+    if current_substep(state)["substep_id"] != "combat_declare_all_attacks":
+        raise ValueError("Ground attacks may be declared only during Declare All Attacks (R16a 6.3.c.i).")
+    for attack in state["declared_attacks"]:
+        if unit_id in attack["attacker_ids"]:
+            raise ValueError("This counter already has a declared attack.")
+    existing = next((a for a in state["declared_attacks"] if tuple(a["target_hex"]) == tuple(target)), None)
+    if existing is None:
+        state["declared_attacks"].append(dict(attack_id=attack_id, target_hex=list(target), attacker_ids=[unit_id]))
+    else:
+        existing["attacker_ids"].append(unit_id)
+    return validate_turn_state(state)
+
+
+def record_ground_combat_complete(state, attack_id):
+    """Record that the players resolved one declared target under R16a 6.3.c.iv-v."""
+    state = validate_turn_state(state)
+    if current_substep(state)["substep_id"] != "combat_resolution":
+        raise ValueError("Record results during Ground Combat Resolution (R16a 6.3.c.iv-v).")
+    if attack_id not in {attack["attack_id"] for attack in state["declared_attacks"]}:
+        raise ValueError("This target has no declared attack.")
+    if attack_id in state["resolved_attack_ids"]:
+        raise ValueError("This attack already has a recorded result.")
+    state["resolved_attack_ids"].append(attack_id)
+    return state
+
+
+def pending_ground_attacks(state):
+    resolved = set(state["resolved_attack_ids"])
+    return [attack for attack in state["declared_attacks"] if attack["attack_id"] not in resolved]
+
+
+def record_cleared_overrun(state, key):
+    """Remember a player-adjudicated Movement overrun for R16a 7.C.2.h.ii."""
+    state = validate_turn_state(state)
+    if current_substep(state)["substep_id"] != "movement_ground_and_air":
+        raise ValueError("Record a cleared overrun during ground movement.")
+    targets = state.setdefault("cleared_overruns", [])
+    if list(key) in targets:
+        raise ValueError("This cleared overrun has already been recorded for the Player Turn.")
+    targets.append(list(key))
+    return validate_turn_state(state)
 
 
 def advance_turn_state(state):
@@ -327,6 +464,7 @@ def advance_turn_state(state):
     nxt = deepcopy(state)
 
     if nxt["at_game_turn_start"]:
+        nxt.pop("cleared_overruns", None)
         nxt["at_game_turn_start"] = False
         nxt["weather_determined"] = True
         nxt["player_turn_index"] = 0
@@ -340,6 +478,7 @@ def advance_turn_state(state):
         return nxt
 
     # End of Player Turn 1 -> start Player Turn 2 (same Game Turn, no second weather roll!)
+    nxt.pop("cleared_overruns", None)
     if nxt["player_turn_index"] == 0:
         nxt["player_turn_index"] = 1
         nxt["substep_index"] = 0
@@ -353,6 +492,7 @@ def advance_turn_state(state):
     nxt["substep_index"] = 0
     nxt["at_game_turn_start"] = True
     nxt["weather_determined"] = False
+    nxt.pop("initiative_check", None)
     nxt["declared_attacks"] = []
     nxt["resolved_attack_ids"] = []
 
@@ -394,7 +534,7 @@ def pursuit_movement_allowance(
             inputs={"printed_movement": printed_movement, "supply_status": supply_status},
             sources=sources,
         )
-    if supply_status not in ("Offensive", "General", "E1", "E2", "U1", "U2", "U3"):
+    if supply_status not in GROUND_SUPPLY_STATES:
         return decision_result(
             "insufficient_information",
             "Unit supply status must be known (Offensive, General, E1, E2, or U1-U3) to determine Pursuit allowance.",
@@ -592,7 +732,7 @@ def evaluate_hex_stacking(hex_properties, unit_entries):
         source_locator("R16a", "5.A.7-8", printed_page=26, pdf_page=28),
         source_locator("C16", "Stacking Limit Chart", printed_page=9, pdf_page=9),
     ]
-    if not isinstance(hex_properties, dict) or hex_properties.get("review_status") != "Verified":
+    if not isinstance(hex_properties, dict) or not terrain_component_verified(hex_properties):
         return decision_result(
             "insufficient_information",
             "Hex terrain is not yet Verified; cannot certify stacking limit.",
@@ -618,10 +758,16 @@ def evaluate_hex_stacking(hex_properties, unit_entries):
 
     normal_sp = Fraction(0)
     artillery_sp = Fraction(0)
+    unresolved = []
     for item in unit_entries:
+        if item.get("problem"):
+            unresolved.append(item["problem"])
+            continue
         sp_res = unit_stacking_points(item["definition"], active_face=item.get("active_face", "front"))
         if sp_res["status"] != "allowed":
-            return sp_res
+            name = item.get("name", "Counter")
+            unresolved.append(f"{name}: {sp_res['explanation']}")
+            continue
         val = sp_res["value"]
         if isinstance(val, dict):
             sp = to_fraction(val["sp"])
@@ -634,6 +780,10 @@ def evaluate_hex_stacking(hex_properties, unit_entries):
     total_cap = normal_cap + art_bonus_cap
     # Normal units cannot exceed normal_cap; total units (normal + artillery) cannot exceed total_cap.
     allowed = (normal_sp <= normal_cap) and (total_sp <= total_cap)
+    if allowed and unresolved:
+        return decision_result(
+            "insufficient_information", " ".join(unresolved), sources=sources,
+        )
 
     return decision_result(
         "allowed" if allowed else "prohibited",
@@ -660,10 +810,21 @@ PHASE_END_STACKING_SUBSTEPS = (
 )
 
 
+class StackingReviewRequired(ValueError):
+    def __init__(self, findings):
+        super().__init__("Review the occupied hexes with incomplete stacking evidence before advancing.")
+        self.findings = findings
+
+
 def check_turn_advance_legality(state, *, overstacked_refs=(), require_weather=False):
     """Enforce R16a 6.1 (weather roll) and 5.A.7 (phase-end stacking) before advancing."""
     state = validate_turn_state(state)
     sub = current_substep(state)
+    if sub["substep_id"] == "combat_resolution" and pending_ground_attacks(state):
+        return decision_result(
+            "prohibited", "Record the outcome of each declared ground attack before leaving Combat Resolution.",
+            inputs={"substep_id": sub["substep_id"]}, sources=[RULE_6_COMBAT_SOURCE],
+        )
     if require_weather and state.get("at_game_turn_start") and not state.get("weather_determined"):
         return decision_result(
             "prohibited",
@@ -674,6 +835,11 @@ def check_turn_advance_legality(state, *, overstacked_refs=(), require_weather=F
                 RULE_6_SOURCE,
                 source_locator("R16a", "3.A.4", printed_page=13, pdf_page=15),
             ],
+        )
+    if require_weather and initiative_rule(state) and "initiative_check" not in state:
+        return decision_result(
+            "prohibited", "Check Rule 2.E initiative before starting Player Turn 1. Record a roll or confirm that no roll applies.",
+            inputs={"substep_id": sub["substep_id"]}, sources=[INITIATIVE_SOURCE, RULE_6_SOURCE],
         )
     refs = [str(r) for r in overstacked_refs if str(r).strip()]
     if sub["substep_id"] in PHASE_END_STACKING_SUBSTEPS and refs:

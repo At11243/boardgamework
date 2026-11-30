@@ -1,0 +1,152 @@
+{
+  "automatic_verification_enabled": false,
+  "reviewer_defaults_changed": false,
+  "retained_transport": {
+    "path": "audits\\map_vision_pilot\\cnn-resumed-20261127\\expanded.npz",
+    "sha256": "720cf1a7654924c1d694528ebfbb748285e6eec1f52984f1a1d74bcd78aee903",
+    "status": "experimental_review_suggestion_only",
+    "identical_weights_to": "audits\\map_vision_pilot\\cnn-positive-20261127\\baseline.npz",
+    "evaluation": {
+      "n": 683,
+      "confusion": {
+        "No crossing -> Crossing": 63,
+        "Crossing -> Crossing": 231,
+        "No crossing -> No crossing": 360,
+        "Crossing -> No crossing": 29
+      },
+      "accepted_empty_correct": 276,
+      "accepted_empty_wrong": 14,
+      "deferred": 393
+    },
+    "evaluation_scope": "683 curated development edges from Maps 8/11, 260 crossings and 423 empty; Map 9 calibration 256 edges. No subtype or whole-hex claim. Repeated development evaluation is not a new independent test set.",
+    "warning": "Fourteen missed crossings pass the experimental empty-margin threshold. Require visual review."
+  },
+  "rejected": [
+    {
+      "file": "audits\\map_vision_pilot\\cnn-positive-20261127\\expanded.npz",
+      "sha256": "f1f54006006d979828fdae8f8276869dcf9f28c89e40a5404541af5729cf23ec",
+      "status": "not_promoted",
+      "evaluation": {
+        "n": 683,
+        "confusion": {
+          "No crossing -> Crossing": 111,
+          "Crossing -> Crossing": 214,
+          "No crossing -> No crossing": 312,
+          "Crossing -> No crossing": 46
+        },
+        "accepted_empty_correct": 57,
+        "accepted_empty_wrong": 0,
+        "deferred": 626
+      },
+      "calibration": {
+        "n": 256,
+        "confusion": {
+          "No crossing -> No crossing": 133,
+          "Crossing -> Crossing": 74,
+          "No crossing -> Crossing": 38,
+          "Crossing -> No crossing": 11
+        },
+        "accepted_empty_correct": 23,
+        "accepted_empty_wrong": 0,
+        "deferred": 233
+      },
+      "reason": "Underperformed the reference fit on calibration and raw held-out development correctness. Retained for reproducible comparison."
+    },
+    {
+      "file": "audits\\map_vision_pilot\\cnn-positive-20261127\\capacity\\filters-16.npz",
+      "sha256": "ee59afab76fe439672087710b9a521de923df093d15c0b690a645df40b27d6df",
+      "status": "not_promoted",
+      "evaluation": {
+        "n": 683,
+        "confusion": {
+          "No crossing -> Crossing": 106,
+          "Crossing -> Crossing": 209,
+          "No crossing -> No crossing": 317,
+          "Crossing -> No crossing": 51
+        },
+        "accepted_empty_correct": 69,
+        "accepted_empty_wrong": 1,
+        "deferred": 613
+      },
+      "calibration": {
+        "n": 256,
+        "confusion": {
+          "No crossing -> Crossing": 42,
+          "No crossing -> No crossing": 129,
+          "Crossing -> Crossing": 72,
+          "Crossing -> No crossing": 13
+        },
+        "accepted_empty_correct": 25,
+        "accepted_empty_wrong": 0,
+        "deferred": 231
+      },
+      "reason": "Underperformed the reference fit on calibration and raw held-out development correctness. Retained for reproducible comparison."
+    },
+    {
+      "file": "audits\\map_vision_pilot\\cnn-positive-20261127\\capacity\\filters-32.npz",
+      "sha256": "170d2caaf9543999a92eb1e2c7dad27de49cef72d5b5727bd10e0ed7fba0adee",
+      "status": "not_promoted",
+      "evaluation": {
+        "n": 683,
+        "confusion": {
+          "No crossing -> Crossing": 125,
+          "Crossing -> Crossing": 199,
+          "No crossing -> No crossing": 298,
+          "Crossing -> No crossing": 61
+        },
+        "accepted_empty_correct": 0,
+        "accepted_empty_wrong": 0,
+        "deferred": 683
+      },
+      "calibration": {
+        "n": 256,
+        "confusion": {
+          "No crossing -> Crossing": 49,
+          "No crossing -> No crossing": 122,
+          "Crossing -> Crossing": 72,
+          "Crossing -> No crossing": 13
+        },
+        "accepted_empty_correct": 0,
+        "accepted_empty_wrong": 0,
+        "deferred": 256
+      },
+      "reason": "Underperformed the reference fit on calibration and raw held-out development correctness. Retained for reproducible comparison."
+    },
+    {
+      "file": "audits\\map_vision_pilot\\cnn-positive-20261127\\four-directions\\filters-8.npz",
+      "sha256": "1c7c3a5d07a75cbe338a93837d4066cd722cfc63c844ff077ab3bb40f5b577ce",
+      "status": "not_promoted",
+      "evaluation": {
+        "n": 683,
+        "confusion": {
+          "No crossing -> Crossing": 72,
+          "Crossing -> Crossing": 230,
+          "Crossing -> No crossing": 30,
+          "No crossing -> No crossing": 351
+        },
+        "accepted_empty_correct": 73,
+        "accepted_empty_wrong": 1,
+        "deferred": 609
+      },
+      "calibration": {
+        "n": 256,
+        "confusion": {
+          "No crossing -> Crossing": 20,
+          "No crossing -> No crossing": 151,
+          "Crossing -> Crossing": 73,
+          "Crossing -> No crossing": 12
+        },
+        "accepted_empty_correct": 29,
+        "accepted_empty_wrong": 0,
+        "deferred": 227
+      },
+      "reason": "Underperformed the reference fit on calibration and raw held-out development correctness. Retained for reproducible comparison."
+    }
+  ],
+  "newly_verified_training_export": {
+    "file": "audits\\map_vision_pilot\\cnn-positive-20261127\\new_transport_labels.json",
+    "observations": 1938,
+    "future_merged_unique_physical_edges": 6420,
+    "current_experiments_used_this_export": false
+  }
+}

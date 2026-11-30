@@ -8,8 +8,8 @@ Native Python/PySide6 companion. Run commands from the project root using the pr
 2. Clone the project:
 
    ```powershell
-   git clone https://github.com/At11243/boardgamework.git
-   cd boardgamework
+   git clone https://github.com/At11243/TSWW-Barbarossa.git
+   cd TSWW-Barbarossa
    ```
 
 3. Privately transfer the original map and counter artwork and the reference PDFs into `assets` and `reference`. These licensed files are not in Git. The repository does contain the saved counter definitions, map geometry, terrain and transport data, and review work; keep the cloned `assets/counters/unit_definitions.json` if a copy asks about replacing it. Transfer any separately saved campaign JSON files too, if you use them.
@@ -27,6 +27,8 @@ Native Python/PySide6 companion. Run commands from the project root using the pr
 5. In the IDE, select `.venv/Scripts/python.exe` as the interpreter. Check an existing Verified aircraft, its images, and the latest mapped terrain before entering more data.
 
 Close the editor and main application before transferring or pulling data. When switching computers later, commit/push saved definitions and terrain changes on the computer you are leaving, then pull them on the other computer before opening the app. Local artwork/PDFs do not need recopying unless those files change.
+
+The optional generated terrain preview also uses four motifs cropped from the local UICFB chart. Transfer `assets/generated_map/uic/` privately or regenerate it from `reference/charts/UICFB.pdf` with `.\.venv\Scripts\python.exe -m audit_tools.extract_uic_terrain_art` after installing PyMuPDF in the virtual environment.
 
 ```powershell
 # Main application
@@ -57,7 +59,7 @@ Terrain and transport JSON remain in the project root. Counter catalog, reviewed
 
 Reviewed/draft unit definitions, mapped terrain and transport, and derived review data are versioned. Original artwork, imported catalogs, reference PDFs, local backups, the virtual environment and temporary review imagery stay local and are excluded from Git. Import the original counter module with `.\.venv\Scripts\python.exe -m counters.import_counters` when setting up a new checkout. Keep reference PDFs at the paths documented in `REFERENCE_SOURCES.md`.
 
-Aircraft entry is complete: all 152 Luftwaffe aircraft have been user-verified; 284 additional aircraft have draft definitions awaiting review. See `AIRCRAFT_REVIEW_BATCH.md` for the remaining batch and unresolved compact type codes. Naval and ground transcription follows aircraft review.
+The archived aircraft entry report records 152 user-verified Luftwaffe aircraft and 284 additional draft aircraft definitions. See [`AIRCRAFT_REVIEW_BATCH.md`](docs/archive/counter-reviews/AIRCRAFT_REVIEW_BATCH.md) for that batch and its compact type codes. See [`COUNTER_REVIEW_STATUS.md`](COUNTER_REVIEW_STATUS.md) for current catalog review status.
 
 Game > Players and Nations configures local teams (Axis × Allied), names and whole-nation assignments. Suggest Balanced Split counts placed instances with Verified nationality metadata; hover over the report for unknown/unreviewed IDs. The chart-derived roster is editable, including Neutral and added nations. Save the setup dialog, then save the campaign to persist it. Online/PBEM choices and AI mode configure assignments only; multiplayer transport, AI opponents, and control permissions are future work.
 
@@ -94,6 +96,8 @@ Previous batch (1000c) transcribed 156 naval pairs, three aircraft pairs and 841
 The remaining-queue pass assessed 2,637 entries: seven aircraft-factory markers Verified and 2,630 In progress. Current totals: **2,213 Verified / 4,752 In progress / 3 Unreviewed**. Available artwork was transcribed for 2,604 entries; **33 unresolved-artwork records** remain untranscribed. All 2,512 single-image records retain In progress with generated blank defaults. Another 85 records have recovered original appearance references stored as provisional fronts and `appearance_candidates`; catalog-link/multi-appearance review remains necessary. See the top of `COUNTER_REVIEW_STATUS.md` for recovery details, exceptions and manual checks. Restart an open editor before saving.
 
 ## Counter movement
+
+**File → Open Kerch Movement Demo** loads a three-counter practice setup in the Ground Movement phase. Select **Move Counter**, click QE:1023 and then Proyozerne (QE:1123), and press **F8**. The route starts at Lenine (QE:0923). Open the demo again to reset it. Hex Stack shows the movement points and the starting ownership. Use **View → Hex Information** to reopen the map editor.
 
 In Movement Phase, selecting a movable counter shows its reachable hexes. Choose a movement mode, click **Move Counter**, then click any highlighted destination; the counter follows the cheapest affordable route. You can use remaining points with another destination click. **Done Move** or **F8** confirms the whole route; **Escape** cancels it. Undo/Redo applies to the completed move.
 

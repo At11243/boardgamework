@@ -41,6 +41,34 @@ ZOI_COSTS_SPECIAL = {
     "ezoi_to_ezoi": {"Full": 3, "Reduced": 2},
 }
 
+ZOI_STRENGTH = {"None": 0, "Reduced": 1, "Full": 2}
+
+
+def resolve_contested_zoi(friendly, enemy):
+    """Return (effective EZOI, contested) under R16a 7.B.1.a.iv–v."""
+    if enemy == "None":
+        return "None", False
+    if "Unknown" in (friendly, enemy):
+        return "Unknown", False
+    if friendly == enemy:
+        return "Reduced", True
+    if ZOI_STRENGTH[friendly] > ZOI_STRENGTH[enemy]:
+        return "None", False
+    return enemy, False
+
+
+def supply_zoi_permission(level, contested, friendly_sp, *, overland=False, reduced_exception=False):
+    """R16a 7.B.1.b.ii and 15.A.28/30. Return allowed, blocked, or pending."""
+    if level == "None":
+        return "allowed"
+    if level == "Unknown":
+        return "pending"
+    if overland and level == "Reduced" and (contested or reduced_exception):
+        return "allowed"
+    if friendly_sp is None:
+        return "pending"
+    return "allowed" if friendly_sp >= (4 if level == "Full" else 1) else "blocked"
+
 
 def unit_projected_zoi(unit_class_info, *, is_mountain_hex=False, is_arctic_zone=False, supply_status="General"):
     """Determine base ZOI level (Full, Reduced, None) a unit exerts into adjacent hexes."""

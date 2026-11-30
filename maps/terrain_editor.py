@@ -13,6 +13,7 @@ from PySide6.QtWidgets import (
 )
 from PySide6.QtGui import QShortcut, QKeySequence
 from maps.mapping_fields import (
+    HEXSIDE_CHOICES,
     hex_options,
     hex_text_fields,
     side_options,
@@ -47,6 +48,7 @@ terrain_types = [
 
 settlement_types = [
     "None",
+    "Great City",
     "Major City",
     "Small City",
     "Large Town",
@@ -69,28 +71,9 @@ presence_types = [
     "Present"
 ]
 
-waterway_types = [
-    "Unknown",
-    "None",
-    "Major River",
-    "Minor River", 
-    "Wadi",
-    "Canal"
-]
-
-border_types = [
-    "Unknown",
-    "None",
-    "Internal Border",
-    "International Border",
-    "Future Border"
-]
-
-navigation_types = [
-    "Unknown",
-    "Not navigable",
-    "Navigable",
-]
+waterway_types = HEXSIDE_CHOICES["waterway"]
+border_types = HEXSIDE_CHOICES["border"]
+navigation_types = HEXSIDE_CHOICES["navigation"]
 
 weather_zone_choices = [
     ("A — Arctic", "A"),

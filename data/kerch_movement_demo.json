@@ -1,0 +1,331 @@
+{
+  "format": "tsww-barbarossa-campaign",
+  "version": 1,
+  "scenario_title": "Kerch Movement Demo",
+  "boards": [
+    "Map 2",
+    "Map 3",
+    "Map 5",
+    "Map 6",
+    "Map 8",
+    "Map 9",
+    "Map 11",
+    "Map 12"
+  ],
+  "units": [
+    {
+      "unit_id": "demo-armour",
+      "type_id": "vassal:133:236094",
+      "name": "Armour Division 2",
+      "image_path": "assets/counters/images/a7f314866fba454cd038.png",
+      "hex_key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        91
+      ],
+      "active_face": "front",
+      "stack_order": 0
+    },
+    {
+      "unit_id": "demo-reserve",
+      "type_id": "vassal:133:236608",
+      "name": "87th Infantry Division",
+      "image_path": "assets/counters/images/838f475e8805d2b19931.png",
+      "hex_key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        90
+      ],
+      "active_face": "front",
+      "stack_order": 0
+    },
+    {
+      "unit_id": "demo-defender",
+      "type_id": "vassal:133:240309",
+      "name": "Infantry Division 103m",
+      "image_path": "assets/counters/images/6b193b68a1234e72f744.png",
+      "hex_key": [
+        "Map 8",
+        "FB-QE",
+        53,
+        93
+      ],
+      "active_face": "front",
+      "stack_order": 0
+    }
+  ],
+  "hexes": [
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        91
+      ],
+      "properties": {
+        "units": [],
+        "owner_side": "axis"
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        90
+      ],
+      "properties": {
+        "units": [],
+        "owner_side": "axis"
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        92
+      ],
+      "properties": {
+        "units": [],
+        "owner_side": "allied"
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        93
+      ],
+      "properties": {
+        "units": [],
+        "owner_side": "allied"
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        53,
+        93
+      ],
+      "properties": {
+        "units": [],
+        "owner_side": "allied"
+      }
+    }
+  ],
+  "selected_hex_key": [
+    "Map 8",
+    "FB-QE",
+    54,
+    91
+  ],
+  "selected_unit_id": "demo-armour",
+  "turn_state": {
+    "version": 1,
+    "game_turn": 1,
+    "year": 1941,
+    "month": 11,
+    "half": "II",
+    "side_order": [
+      "axis",
+      "allied"
+    ],
+    "player_turn_index": 0,
+    "at_game_turn_start": false,
+    "weather_determined": true,
+    "substep_index": 6,
+    "declared_attacks": [],
+    "resolved_attack_ids": [],
+    "rules_profile": {
+      "version": 1,
+      "governing_edition": "1.6a",
+      "charts_edition": "1.6",
+      "source_overrides": {
+        "combat_declaration": "declare_all_before_resolution",
+        "fraction_retention": "retain_unless_mechanic_specifies",
+        "pre_movement_air_timing": "airbase_attacks_and_spotting_before_other_movement"
+      },
+      "options": {
+        "fog_of_war": "off",
+        "fog_of_war_combat_withholding": false,
+        "five_day_variant": false,
+        "air_order_randomisation": false,
+        "tactical_rebasing": false,
+        "mid_course_interception": false,
+        "mid_course_aa": false,
+        "going": false,
+        "naval_interception": false,
+        "mines": false,
+        "fast_attack_squadrons": false,
+        "wmd": false,
+        "no_qm_overseas_supply": false
+      }
+    },
+    "weather_state": {
+      "version": 1,
+      "last_roll": {
+        "roll_id": null,
+        "month": 11,
+        "temperature_die": 7,
+        "weather_die": 2,
+        "faces": [
+          7,
+          2
+        ],
+        "subzones": {}
+      },
+      "zones": {
+        "A": {
+          "weather": "G",
+          "temperature": "F",
+          "sea_condition": "Rough",
+          "snow": false,
+          "mud": false,
+          "flooding": false,
+          "flood_turns_remaining": 0,
+          "frozen_tier": 0,
+          "consecutive_freezing": 1,
+          "consecutive_non_freezing": 0,
+          "consecutive_severe_unfrozen": 0,
+          "consecutive_wet_after_good": 0,
+          "prev_weather": null,
+          "prev_had_snow": false
+        },
+        "SA": {
+          "weather": "G",
+          "temperature": "C",
+          "sea_condition": "Calm",
+          "snow": false,
+          "mud": false,
+          "flooding": false,
+          "flood_turns_remaining": 0,
+          "frozen_tier": 0,
+          "consecutive_freezing": 0,
+          "consecutive_non_freezing": 1,
+          "consecutive_severe_unfrozen": 0,
+          "consecutive_wet_after_good": 0,
+          "prev_weather": null,
+          "prev_had_snow": false
+        },
+        "CC": {
+          "weather": "G",
+          "temperature": "C",
+          "sea_condition": "Calm",
+          "snow": false,
+          "mud": false,
+          "flooding": false,
+          "flood_turns_remaining": 0,
+          "frozen_tier": 0,
+          "consecutive_freezing": 0,
+          "consecutive_non_freezing": 1,
+          "consecutive_severe_unfrozen": 0,
+          "consecutive_wet_after_good": 0,
+          "prev_weather": null,
+          "prev_had_snow": false
+        },
+        "GP": {
+          "weather": "G",
+          "temperature": "C",
+          "sea_condition": "Calm",
+          "snow": false,
+          "mud": false,
+          "flooding": false,
+          "flood_turns_remaining": 0,
+          "frozen_tier": 0,
+          "consecutive_freezing": 0,
+          "consecutive_non_freezing": 1,
+          "consecutive_severe_unfrozen": 0,
+          "consecutive_wet_after_good": 0,
+          "prev_weather": null,
+          "prev_had_snow": false
+        },
+        "ST": {
+          "weather": "G",
+          "temperature": "C",
+          "sea_condition": "Calm",
+          "snow": false,
+          "mud": false,
+          "flooding": false,
+          "flood_turns_remaining": 0,
+          "frozen_tier": 0,
+          "consecutive_freezing": 0,
+          "consecutive_non_freezing": 1,
+          "consecutive_severe_unfrozen": 0,
+          "consecutive_wet_after_good": 0,
+          "prev_weather": null,
+          "prev_had_snow": false
+        },
+        "HC": {
+          "weather": "G",
+          "temperature": "H",
+          "sea_condition": "Calm",
+          "snow": false,
+          "mud": false,
+          "flooding": false,
+          "flood_turns_remaining": 0,
+          "frozen_tier": 0,
+          "consecutive_freezing": 0,
+          "consecutive_non_freezing": 1,
+          "consecutive_severe_unfrozen": 0,
+          "consecutive_wet_after_good": 0,
+          "prev_weather": null,
+          "prev_had_snow": false
+        },
+        "CD": {
+          "weather": "G",
+          "temperature": "C",
+          "sea_condition": "Calm",
+          "snow": false,
+          "mud": false,
+          "flooding": false,
+          "flood_turns_remaining": 0,
+          "frozen_tier": 0,
+          "consecutive_freezing": 0,
+          "consecutive_non_freezing": 1,
+          "consecutive_severe_unfrozen": 0,
+          "consecutive_wet_after_good": 0,
+          "prev_weather": null,
+          "prev_had_snow": false
+        },
+        "MW": {
+          "weather": "G",
+          "temperature": "H",
+          "sea_condition": "Calm",
+          "snow": false,
+          "mud": false,
+          "flooding": false,
+          "flood_turns_remaining": 0,
+          "frozen_tier": 0,
+          "consecutive_freezing": 0,
+          "consecutive_non_freezing": 1,
+          "consecutive_severe_unfrozen": 0,
+          "consecutive_wet_after_good": 0,
+          "prev_weather": null,
+          "prev_had_snow": false
+        },
+        "NW": {
+          "weather": "G",
+          "temperature": "H",
+          "sea_condition": "Calm",
+          "snow": false,
+          "mud": false,
+          "flooding": false,
+          "flood_turns_remaining": 0,
+          "frozen_tier": 0,
+          "consecutive_freezing": 0,
+          "consecutive_non_freezing": 1,
+          "consecutive_severe_unfrozen": 0,
+          "consecutive_wet_after_good": 0,
+          "prev_weather": null,
+          "prev_had_snow": false
+        }
+      },
+      "subzones": {}
+    }
+  }
+}

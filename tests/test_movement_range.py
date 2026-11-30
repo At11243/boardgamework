@@ -22,6 +22,7 @@ class MovementRangeTests(unittest.TestCase):
         }, 2)
         self.assertEqual(routes["goal"]["path"], ["start", "road", "goal"])
         self.assertEqual(routes["goal"]["cost"], 2)
+        self.assertEqual([step["spent"] for step in routes["goal"]["steps"]], ["1/2", "3/2"])
         self.assertNotIn("too_far", routes)
         self.assertNotIn("blocked", routes)
 
@@ -32,6 +33,7 @@ class MovementRangeTests(unittest.TestCase):
         self.assertEqual(routes["hill"]["cost"], 1)
         self.assertEqual(routes["hill"]["terrain_cost"], 4)
         self.assertTrue(routes["hill"]["minimum_move"])
+        self.assertEqual(routes["hill"]["steps"], [{"spent": "1", "terrain_cost": "4", "estimated": False}])
         self.assertNotIn("beyond", routes)
         self.assertNotIn("hill", self.routes(edges, 1))
 

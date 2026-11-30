@@ -14,7 +14,7 @@ def reachable_routes(start, budget, neighbors, edge_cost, *, allow_first_hex=Fal
     extend a route (R16a 7.C.2.a, printed p38 / PDF p40).
     """
     budget = Fraction(budget)
-    routes = {start: {"cost": Fraction(0), "path": [start], "estimated": False}}
+    routes = {start: {"cost": Fraction(0), "path": [start], "steps": [], "estimated": False}}
     pending = [(Fraction(0), False, start)]
     while pending:
         spent, estimated, source = heappop(pending)
@@ -26,11 +26,11 @@ def reachable_routes(start, budget, neighbors, edge_cost, *, allow_first_hex=Fal
             edge = edge_cost(source, destination, side)
             if edge is None:
                 continue
-            cost, uncertain = edge
+            cost, step_estimated = edge
             cost = Fraction(cost)
             if cost <= 0:
                 raise ValueError("Movement edges must have positive costs.")
-            total, uncertain = spent + cost, estimated or uncertain
+            total, uncertain = spent + cost, estimated or step_estimated
             minimum_move = total > budget
             if minimum_move and not (allow_first_hex and source == start):
                 continue
@@ -42,6 +42,9 @@ def reachable_routes(start, budget, neighbors, edge_cost, *, allow_first_hex=Fal
                 continue
             routes[destination] = {
                 "cost": total, "path": routes[source]["path"] + [destination],
+                "steps": routes[source]["steps"] + [{
+                    "spent": str(total - spent), "terrain_cost": str(cost), "estimated": step_estimated,
+                }],
                 "estimated": uncertain,
                 "minimum_move": minimum_move, "terrain_cost": terrain_cost,
             }

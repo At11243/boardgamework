@@ -1,0 +1,37 @@
+{
+  "automatic_verification_enabled": false,
+  "reviewer_defaults_changed": false,
+  "terrain": {
+    "path": "audits\\map_vision_pilot\\cnn-resumed-20261127\\terrain\\expanded\\palette.npz",
+    "sha256": "868b27f716574da56ad155b162e87df7baefaf7fcae061a39576de06e5ec0e4b",
+    "status": "experimental_review_suggestion_candidate",
+    "note": "Eight classes. Maps 8/11: 253/296 raw correct; calibrated 147 correct, 0 wrong, 149 deferred. No held-out Desert/Sandy Desert examples. Clear/Steppe have no acceptance cutoff."
+  },
+  "transport": {
+    "path": "audits\\map_vision_pilot\\cnn-resumed-20261127\\expanded.npz",
+    "sha256": "720cf1a7654924c1d694528ebfbb748285e6eec1f52984f1a1d74bcd78aee903",
+    "status": "experimental_review_suggestion_candidate",
+    "note": "Crossing presence only. First paired Maps 8/11 comparison: 456/514 correct; calibrated empty acceptance still contains five missed crossings. No unattended verification."
+  },
+  "rejected": [
+    {
+      "path": "audits\\map_vision_pilot\\cnn-resumed-20261127\\expanded-wide.npz",
+      "sha256": "3ff45801392c3318367565655e4a01e9f2973dab1d738e0b234fb1290078aaf7",
+      "status": "rejected",
+      "note": "Wider native kernel reduced useful calibrated coverage."
+    },
+    {
+      "path": "audits\\map_vision_pilot\\cnn-resumed-20261127\\palette-crossing.npz",
+      "sha256": "b0f7b7b5b3d0d117f82f0d39ee527281be39dadc3b4f301e788c3b77c3674e1c",
+      "status": "rejected",
+      "note": "Color-aware prototype missed 90/136 real crossings in its paired enlarged evaluation; no safe exploratory cutoff."
+    },
+    {
+      "path": "audits\\map_vision_pilot\\cnn-resumed-20261127\\next-training-labels-combined\\expanded.npz",
+      "sha256": "ff58499cd416d2cfde3293fca44469b81e75fa6e00a5737f149f4096199eaf71",
+      "status": "rejected",
+      "note": "Additional easy negatives doubled missed crossings, 13 to 26 on the same 628 edges; no calibration cutoff."
+    }
+  ],
+  "scope": "Curated board-held-out development comparisons. Frozen sources, thresholds and per-example outputs are retained. A neural prediction is not a visual or whole-detail label."
+}

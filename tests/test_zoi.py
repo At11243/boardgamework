@@ -3,11 +3,26 @@ import unittest
 from rules.zoi import (
     evaluate_zoi_movement_cost,
     modify_zoi_across_hexside,
+    resolve_contested_zoi,
+    supply_zoi_permission,
     unit_projected_zoi,
 )
 
 
 class ZOIRulesTests(unittest.TestCase):
+    def test_contest_and_distinct_supply_negation_requirements(self):
+        self.assertEqual(resolve_contested_zoi("Full", "Full"), ("Reduced", True))
+        self.assertEqual(resolve_contested_zoi("Full", "Reduced"), ("None", False))
+        self.assertEqual(resolve_contested_zoi("Reduced", "Full"), ("Full", False))
+        self.assertEqual(resolve_contested_zoi("Unknown", "Full"), ("Unknown", False))
+        self.assertEqual(supply_zoi_permission("Full", False, 3, overland=True), "blocked")
+        self.assertEqual(supply_zoi_permission("Full", False, 4, overland=True), "allowed")
+        self.assertEqual(supply_zoi_permission("Reduced", True, 0, overland=True), "allowed")
+        self.assertEqual(supply_zoi_permission("Reduced", False, 0, overland=True, reduced_exception=True), "allowed")
+        self.assertEqual(supply_zoi_permission("Reduced", True, 0), "blocked")
+        self.assertEqual(supply_zoi_permission("Reduced", False, 1), "allowed")
+        self.assertEqual(supply_zoi_permission("Full", False, None), "pending")
+
     def test_unit_projected_zoi_matrix(self):
         div = {"unit_size_symbol": "XX", "is_support_unit": False}
         bde = {"unit_size_symbol": "X", "is_support_unit": False}

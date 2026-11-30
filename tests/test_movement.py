@@ -26,6 +26,14 @@ def _weather(month, tens, ones):
 
 
 class GroundMovementTests(unittest.TestCase):
+    def test_verified_terrain_component_allows_step_cost(self):
+        infantry = classify_ground_unit_movement(_unit())["value"]
+        props = {"terrain": ["Steppe"], "surface": "Land", "weather_zone": "CC", "review_status": "In progress"}
+        weather = _weather(6, 5, 1)
+        self.assertEqual(evaluate_ground_step_cost(infantry, props, weather)["status"], "insufficient_information")
+        props["terrain_review_status"] = "Verified"
+        self.assertEqual(evaluate_ground_step_cost(infantry, props, weather)["status"], "allowed")
+
     def test_known_cavalry_climate_prohibition_is_independent_of_terrain_review(self):
         cavalry = classify_ground_unit_movement(_unit("Cavalry", "9"))["value"]
         for status in ("Verified", "In progress"):

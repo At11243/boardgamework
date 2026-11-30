@@ -1,0 +1,209 @@
+{
+  "origin_lonlat": [
+    36.47,
+    45.35
+  ],
+  "hex_spacing_m": 24140.16,
+  "anchor_key": [
+    "Map 8",
+    "FB-QE",
+    53,
+    93
+  ],
+  "anchors": [
+    {
+      "name": "Kerch",
+      "pixel": [
+        12072,
+        5850
+      ],
+      "lonlat": [
+        36.468,
+        45.353
+      ]
+    },
+    {
+      "name": "Lenine",
+      "pixel": [
+        11744,
+        5934
+      ],
+      "lonlat": [
+        35.777,
+        45.299
+      ]
+    },
+    {
+      "name": "Taman",
+      "pixel": [
+        12143,
+        5977
+      ],
+      "lonlat": [
+        36.715,
+        45.211
+      ]
+    },
+    {
+      "name": "Shcholkine",
+      "pixel": [
+        11774,
+        5871
+      ],
+      "lonlat": [
+        35.8225,
+        45.42985
+      ],
+      "source": "https://www.geonames.org/700551/shcholkine.html",
+      "role": "modern alignment only"
+    },
+    {
+      "name": "Ilyich",
+      "pixel": [
+        12150,
+        5834
+      ],
+      "lonlat": [
+        36.774016,
+        45.424876
+      ],
+      "source": "https://www.geonames.org/557293"
+    }
+  ],
+  "cells": [
+    [
+      52,
+      90
+    ],
+    [
+      52,
+      91
+    ],
+    [
+      52,
+      92
+    ],
+    [
+      52,
+      93
+    ],
+    [
+      52,
+      94
+    ],
+    [
+      52,
+      95
+    ],
+    [
+      53,
+      90
+    ],
+    [
+      53,
+      91
+    ],
+    [
+      53,
+      92
+    ],
+    [
+      53,
+      93
+    ],
+    [
+      53,
+      94
+    ],
+    [
+      53,
+      95
+    ],
+    [
+      54,
+      90
+    ],
+    [
+      54,
+      91
+    ],
+    [
+      54,
+      92
+    ],
+    [
+      54,
+      93
+    ],
+    [
+      54,
+      94
+    ],
+    [
+      54,
+      95
+    ]
+  ],
+  "modern_land": "kerch-modern-land.geojson",
+  "historical_land": "kerch-strait-1941-land.geojson",
+  "historical_coverage": "kerch-strait-1941-coverage.geojson",
+  "sources": {
+    "historical": "https://digitalcollections.iu.edu/concern/images/4742bn36b",
+    "modern": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/",
+    "nominal_scale": "https://www.tkc-games.com/about/",
+    "historical_kerch": "https://digitalcollections.iu.edu/concern/images/kd17f487d",
+    "historical_marfovka": "https://digitalcollections.iu.edu/concern/images/6m312z85b",
+    "historical_kolonka": "https://digitalcollections.iu.edu/concern/images/db78vq03d",
+    "elevation": "https://registry.opendata.aws/terrain-tiles/",
+    "ecoregion": "https://documents1.worldbank.org/curated/en/099112823083511814/pdf/P1799500de8b4e0f7088460fa4a060174cb.pdf"
+  },
+  "baseline_anchor_count": 3,
+  "checkpoints": [
+    {
+      "name": "Strilkove (west)",
+      "pixel": [
+        11397,
+        5632
+      ],
+      "lonlat": [
+        34.879894,
+        45.896482
+      ],
+      "source": "https://genich-rada.gov.ua/wp-content/uploads/2019/09/tom-1-pz-genplan-strilkove.pdf"
+    },
+    {
+      "name": "Strelka (east)",
+      "pixel": [
+        12270,
+        5975
+      ],
+      "lonlat": [
+        37.286496,
+        45.20633
+      ],
+      "source": "https://www.geonames.org/advanced-search.html?q=Russian+Federation%2C+Krasnodar&startRow=100"
+    }
+  ],
+  "historical_built_up": "kerch-strait-1941-built-up.geojson",
+  "elevation": {
+    "directory": "kerch-elevation",
+    "zoom": 9
+  },
+  "hills_relief_m": 120,
+  "clear_built_up_fraction": 0.015,
+  "ecoregion_steppe_baseline": true,
+  "relief_sensitivity_m": [
+    80,
+    100,
+    120,
+    150
+  ],
+  "grid_id": "kerch-local",
+  "modern_bounds_lonlat": [
+    34.5,
+    44.1,
+    38.4,
+    46.6
+  ],
+  "transport_geojson": "kerch-1941-transport.geojson"
+}

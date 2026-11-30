@@ -1,0 +1,5 @@
+# Sol artwork handoff
+
+Open corridor-artwork.pdf and blind-edges.json first. Read each selected side between its magenta endpoint rings on the native board. Inspect the approach through the neighboring hex and both vertices. These candidates extend from confirmed corridors, but a junction, end of line, bend or different route can change the answer. Use UICFB.pdf PDF page 4. Record any visible type, no crossing, or a specific deferral. Record rail gauge and capacity independently. Distinguish paired dark rail strokes from a single thick line, side-following border or haloed road. Do not open the retrieval ledger, source-selection script, saved network, shared-edge evidence or model scores until the observations are frozen.
+
+Save one observation per panel, preserving ID, owner key, side, physical edge, board role, binary decision, explicit subtype, uncertainty, artwork hash and a short visual note. Freeze the file and its SHA-256 before comparison. Keep Map 9 calibration-only. Reconcile duplicate artwork before training. Packet completion does not approve a component.

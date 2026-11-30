@@ -7,7 +7,7 @@ Rows/columns refer to the indicated photo page as displayed: top to bottom, left
 These are front/core-complete candidates whose current outstanding question is their reverse. Answers will be rechecked against saved metadata and any new discrepancies before verification. No statuses have been changed. VASSAL art remains the working reference.
 
 
-[Checklist hub](../../COUNTER_BACK_CHECKLIST.md) · [Illustrated browser guide](index.html)
+[Checklist hub](../../docs/archive/counter-reviews/COUNTER_BACK_CHECKLIST.md) · [Illustrated browser guide](index.html)
 
 | Question | Exact front | Identification | Source position | Blank? | Details |
 | --- | --- | --- | --- | --- | --- |

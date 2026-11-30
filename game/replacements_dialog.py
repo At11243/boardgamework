@@ -1,0 +1,348 @@
+"""Ground replacement review in Turn Sequence."""
+
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import (
+    QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QLabel, QLineEdit,
+    QListWidget, QListWidgetItem, QPushButton, QTabWidget, QVBoxLayout, QWidget,
+)
+
+from game.ground_replacements import GroundReplacements, suggested_loss_basis
+from rules.replacements import BRANCHES, combat_credit, rebuild_cost, serialized
+from rules.turn_sequence import phasing_side
+
+
+def summarize(values):
+    return "   ".join(f"{label} {values[key]}" for label, key in zip(("Inf", "Arm", "Art", "Heavy Arm"), BRANCHES))
+
+
+class GroundReplacementsDialog(QDialog):
+    def __init__(self, view, parent=None):
+        super().__init__(parent)
+        self.setWindowTitle("Ground Replacements")
+        self.resize(720, 480)
+        self.campaign = GroundReplacements(view)
+        self.theatre = ""
+        layout = QVBoxLayout(self)
+        note = QLabel("R16a 16.A.2–3, printed pp131–132 / PDF pp133–134 · C16 p13 (printed and PDF)")
+        note.setWordWrap(True)
+        layout.addWidget(note)
+        tabs = QTabWidget()
+        layout.addWidget(tabs)
+        review_tab, rebuild_tab = QWidget(), QWidget()
+        tabs.addTab(review_tab, "Pending losses")
+        tabs.addTab(rebuild_tab, "Rebuild")
+        self.pending, self.candidates, self.pools = QListWidget(), QListWidget(), QListWidget()
+        pool_tab = QWidget()
+        pools_layout = QVBoxLayout(pool_tab)
+        pools_layout.addWidget(self.pools)
+        self.donate_button = QPushButton("Donate From Selected Pool…")
+        self.donate_button.setEnabled(False)
+        pools_layout.addWidget(self.donate_button)
+        tabs.addTab(pool_tab, "Theatre pools")
+        self.review_button = QPushButton("Review Selected Loss…")
+        self.rebuild_button = QPushButton("Rebuild Selected Unit…")
+        for tab, listing, button, note in (
+            (review_tab, self.pending, self.review_button,
+             "Review combat-time isolation, regular status and national rules. Unreviewed losses stay pending."),
+            (rebuild_tab, self.candidates, self.rebuild_button,
+             "Select the arrival hex on the map before opening this dialog. Reduced units stay on their current hex."),
+        ):
+            column = QVBoxLayout(tab)
+            reminder = QLabel(note)
+            reminder.setWordWrap(True)
+            column.addWidget(reminder)
+            column.addWidget(listing)
+            column.addWidget(button)
+        self.review_button.clicked.connect(self.review)
+        self.rebuild_button.clicked.connect(self.rebuild)
+        self.pending.currentRowChanged.connect(lambda row: self.review_button.setEnabled(row >= 0))
+        self.candidates.currentRowChanged.connect(lambda row: self.rebuild_button.setEnabled(row >= 0))
+        self.pending.itemDoubleClicked.connect(lambda _: self.review())
+        self.candidates.itemDoubleClicked.connect(lambda _: self.rebuild())
+        self.pools.currentItemChanged.connect(self.select_pool)
+        self.donate_button.clicked.connect(self.donate)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
+        buttons.rejected.connect(self.reject)
+        layout.addWidget(buttons)
+        self.refresh()
+
+    @staticmethod
+    def add_row(listing, loss_id, title, tooltip):
+        item = QListWidgetItem(title)
+        item.setData(Qt.ItemDataRole.UserRole, loss_id)
+        item.setToolTip(tooltip)
+        listing.addItem(item)
+
+    def refresh(self):
+        self.pools.clear()
+        self.pending.clear()
+        self.candidates.clear()
+        self.review_button.setEnabled(False)
+        self.rebuild_button.setEnabled(False)
+        balances, posts, rebuilt = self.campaign.ledger()
+        self.losses = self.campaign.losses()
+        ready = self.campaign.ready_to_rebuild(self.losses, posts, rebuilt)
+        for key, loss in self.losses.items():
+            name = loss["change"]["before"]["name"]
+            kind = "Eliminated" if loss["change"]["after"] is None else "Reduced"
+            if key not in posts:
+                self.add_row(self.pending, key, f"{name} · {kind} · {loss['description']}", loss["description"])
+            elif key in ready:
+                if key in rebuilt:
+                    kind = "Reduced"
+                if posts[key][0]["penal"] and kind == "Eliminated":
+                    kind = f"Penal return from Game Turn {loss['window'][0] + 2}"
+                self.add_row(self.candidates, key, f"{name} · {kind} · {posts[key][0]['theatre']}", loss["description"])
+        side = phasing_side(self.campaign.view.turn_state)
+        for (owner, nation, service, theatre), pool in sorted(balances.items()):
+            if owner == side:
+                self.add_row(self.pools, (owner, nation, service, theatre),
+                             f"{theatre} · {nation} · {service}    {summarize(pool)}", service)
+        if not self.pools.count():
+            self.pools.addItem("No ground combat SRPs have been posted for this side.")
+
+    def review(self):
+        item = self.pending.currentItem()
+        if item:
+            key = tuple(item.data(Qt.ItemDataRole.UserRole))
+            dialog = ReviewGroundLossDialog(self.campaign, key, self.losses[key], self.theatre, self)
+            if dialog.exec() == QDialog.DialogCode.Accepted:
+                self.theatre = dialog.theatre.text().strip()
+                self.refresh()
+
+    def rebuild(self):
+        item = self.candidates.currentItem()
+        if item:
+            key = tuple(item.data(Qt.ItemDataRole.UserRole))
+            dialog = RebuildGroundUnitDialog(self.campaign, key, self.losses[key], self)
+            if dialog.exec() == QDialog.DialogCode.Accepted:
+                self.refresh()
+
+    def select_pool(self, item, _previous):
+        scope = item.data(Qt.ItemDataRole.UserRole) if item else None
+        self.donate_button.setEnabled(bool(scope and set(self.campaign.friendly_nations()) - {scope[1]}))
+
+    def donate(self):
+        item = self.pools.currentItem()
+        if item and (scope := item.data(Qt.ItemDataRole.UserRole)):
+            dialog = DonateGroundSRPsDialog(self.campaign, tuple(scope), self)
+            if dialog.exec() == QDialog.DialogCode.Accepted:
+                self.refresh()
+
+
+class DonateGroundSRPsDialog(QDialog):
+    def __init__(self, campaign, scope, parent=None):
+        super().__init__(parent)
+        self.setWindowTitle("Donate Ground SRPs")
+        self.campaign, self.scope = campaign, scope
+        form = QFormLayout(self)
+        form.addRow(QLabel(f"Same theatre: {scope[3]} · R16a 16.A.2.e, printed p132 / PDF p134"))
+        donor = self.campaign.ledger()[0][scope]
+        form.addRow(QLabel(f"Available from {scope[1]} · {scope[2]}    {summarize(donor)}"))
+        self.recipient = QComboBox()
+        self.recipient.addItem("Choose a friendly nation", None)
+        for key, name in sorted(campaign.friendly_nations().items()):
+            if key != scope[1]:
+                self.recipient.addItem(name, key)
+        form.addRow("Recipient", self.recipient)
+        self.service, self.armour, self.artillery, self.ruling = QLineEdit(), QLineEdit("0"), QLineEdit("0"), QLineEdit()
+        for label, field in (("Recipient service pool", self.service), ("Armour SRPs", self.armour),
+                             ("Artillery SRPs", self.artillery), ("Player ruling / evidence", self.ruling)):
+            form.addRow(label, field)
+        self.error = QLabel()
+        self.error.setWordWrap(True)
+        form.addRow(self.error)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Cancel)
+        self.confirm = buttons.addButton("Confirm Donation", QDialogButtonBox.ButtonRole.AcceptRole)
+        self.confirm.clicked.connect(self.apply)
+        buttons.rejected.connect(self.reject)
+        form.addRow(buttons)
+
+    def apply(self):
+        basis = {"infantry": "0", "armour": self.armour.text(), "artillery": self.artillery.text(), "heavy_armour": "0"}
+        try:
+            self.campaign.donate(self.scope, recipient=self.recipient.currentData(),
+                                 service=self.service.text(), basis=basis, ruling=self.ruling.text())
+        except ValueError as error:
+            self.error.setText(str(error))
+            return
+        self.accept()
+
+
+class ReplacementForm(QDialog):
+    def __init__(self, campaign, key, loss, parent):
+        super().__init__(parent)
+        self.campaign, self.key = campaign, key
+        before = loss["change"]["before"]
+        self.setWindowTitle(before["name"])
+        self.resize(620, 440)
+        self.form = QFormLayout(self)
+        self.add_note(f"{loss['description']} · Game Turn {loss['window'][0]} · {loss['nation'] or 'Nation pending'}")
+        if loss["needs_definition"]:
+            self.add_note("Pending a verified ground counter definition and campaign nationality.")
+        self.basis = {}
+
+    def add_note(self, text):
+        note = QLabel(text)
+        note.setWordWrap(True)
+        self.form.addRow(note)
+
+    def add_basis(self, label, suggested):
+        self.add_note(label)
+        for branch in BRANCHES:
+            field = QLineEdit(suggested.get(branch, "0" if branch == "heavy_armour" else ""))
+            field.textChanged.connect(self.update_total)
+            self.form.addRow(branch.replace("_", " ").capitalize(), field)
+            self.basis[branch] = field
+
+    def basis_values(self):
+        return {branch: field.text().strip() for branch, field in self.basis.items()}
+
+    def finish_form(self, action):
+        self.ruling = QLineEdit()
+        self.form.addRow("Player ruling / evidence", self.ruling)
+        self.total = QLabel()
+        self.total.setWordWrap(True)
+        self.form.addRow(self.total)
+        self.error = QLabel()
+        self.error.setWordWrap(True)
+        self.form.addRow(self.error)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Cancel)
+        self.confirm = buttons.addButton(action, QDialogButtonBox.ButtonRole.AcceptRole)
+        self.confirm.clicked.connect(self.apply_ruling)
+        buttons.rejected.connect(self.reject)
+        self.form.addRow(buttons)
+        self.update_total()
+
+    def update_total(self):
+        if not hasattr(self, "total"):
+            return
+        try:
+            self.total.setText(summarize(self.calculate()))
+        except ValueError as error:
+            self.total.setText(str(error))
+
+    def apply_ruling(self):
+        try:
+            self.apply()
+        except ValueError as error:
+            self.error.setText(str(error))
+            return
+        self.accept()
+
+
+class ReviewGroundLossDialog(ReplacementForm):
+    def __init__(self, campaign, key, loss, theatre="", parent=None):
+        super().__init__(campaign, key, loss, parent)
+        self.disposition = loss["disposition"]
+        labels = {
+            "review_required": "Review regular status and replacement isolation at the start of combat (15.H.1.b).",
+            "annihilated": "Annihilation gives no combat SRPs. Review OB eligibility for rebuilding separately.",
+            "attacker_advanced": "Defender vacated and the attacker advanced. The default is no credit.",
+            "retreat_stacking": "Forced overstack loss in retreat. Credit the branch loss directly (10.G.2.a.iii).",
+            "mixed_retreat": "Mixed retreat losses. Enter the final branch credit after ruling on each cause.",
+        }
+        self.add_note(f"Actual loss in the combat record: {loss['actual'] if loss['actual'] is not None else 'requires review'} SP. "
+                      + labels[self.disposition])
+        self.service, self.theatre = QLineEdit(loss["service"]), QLineEdit(theatre)
+        self.form.addRow("Service pool", self.service)
+        self.form.addRow("Theatre", self.theatre)
+        self.mode = QComboBox()
+        choices = {
+            "review_required": (("Choose an eligibility ruling", None), ("Eligible · standard or national rate", "standard"),
+                                ("Ineligible · no credit", "excluded")),
+            "annihilated": (("No credit · annihilated", "excluded"),),
+            "attacker_advanced": (("No credit · attacker advanced", "excluded"),
+                                  ("Optional 25% of standard credit in Infantry", "quarter")),
+            "retreat_stacking": (("Direct retreat stacking credit", "direct"),),
+            "mixed_retreat": (("Reviewed split · enter the final branch credit", "reviewed_split"),),
+        }
+        for label, value in choices[self.disposition]:
+            self.mode.addItem(label, value)
+        self.form.addRow("Credit method", self.mode)
+        penal_default = loss["definition"].get("unit_type") in ("Penal", "Penal Security")
+        self.divisor = QLineEdit("8" if penal_default else "4" if loss["nation"] == "united kingdom" else "3")
+        self.share = QLineEdit("1")
+        self.form.addRow("Rate divisor (review P&E)", self.divisor)
+        self.form.addRow("Eligible share (review any Air LOS)", self.share)
+        self.replaceable = QComboBox()
+        self.replaceable.addItem("Review the order of battle", None)
+        self.replaceable.addItem("Eligible to rebuild", True)
+        self.replaceable.addItem("Permanent loss / ineligible to rebuild", False)
+        self.form.addRow("Unit return", self.replaceable)
+        self.penal = QCheckBox("Penal unit under 10.E.4 (eliminated unit returns in one month)")
+        self.penal.setChecked(penal_default)
+        self.form.addRow(self.penal)
+        suggested = suggested_loss_basis(loss) if self.disposition != "mixed_retreat" else {}
+        basis_label = ("Enter the final SRPs for each branch after resolving each retreat cause."
+                       if self.disposition == "mixed_retreat" else "Review the branch SP actually lost under C16.")
+        self.add_basis(basis_label + " Enter exact fractions and explicit zeros.", suggested)
+        self.finish_form("Post Loss Review")
+        self.mode.currentIndexChanged.connect(self.update_total)
+        self.divisor.textChanged.connect(self.update_total)
+        self.share.textChanged.connect(self.update_total)
+
+    def calculate(self):
+        return combat_credit(self.credit_basis(), self.mode.currentData(), self.divisor.text(),
+                             self.share.text(), self.disposition)
+
+    def credit_basis(self):
+        return dict.fromkeys(BRANCHES, "0") if self.mode.currentData() == "excluded" else self.basis_values()
+
+    def apply(self):
+        self.campaign.post(self.key, service=self.service.text(), theatre=self.theatre.text(), basis=self.credit_basis(),
+                           divisor=self.divisor.text(), share=self.share.text(), mode=self.mode.currentData(),
+                           replaceable=self.replaceable.currentData(), penal=self.penal.isChecked(), ruling=self.ruling.text())
+
+
+class RebuildGroundUnitDialog(ReplacementForm):
+    def __init__(self, campaign, key, loss, parent=None):
+        super().__init__(campaign, key, loss, parent)
+        balances, posts, _ = campaign.ledger()
+        post = posts[key][0]
+        self.live = campaign.view.units.get(key[1])
+        self.penal = not self.live and post["penal"]
+        scope = tuple(post[field] for field in ("side", "nation", "service", "theatre"))
+        self.add_note(f"Pool {post['theatre']} · {post['service']}    {summarize(balances[scope])}")
+        hex_key = self.live["hex_key"] if self.live else campaign.view.selected_hex_key
+        location = campaign.view.hex_reference(hex_key) if hex_key else "No map hex selected"
+        self.add_note(f"Placement: {location}. "
+                      + ("Record the start-of-Initial-Phase LOS to a replacement source. "
+                         "In EZOI the hex needs at least 2 SRP of friendly non-support units."
+                         if self.live else "Record the OB arrival location and any overseas port supply terminal allocation."))
+        self.target = QComboBox()
+        self.target.addItem("Full strength")
+        if not self.live and not self.penal:
+            self.target.addItem("Reduced")
+        self.form.addRow("Rebuild to", self.target)
+        self.heavy_class = QComboBox()
+        for label, value in (("Ordinary branches", "none"), ("German Heavy Armour battalion", "battalion"),
+                             ("German fully motorised MA 16 Panzer division", "panzer16")):
+            self.heavy_class.addItem(label, value)
+        self.heavy = QLineEdit("0")
+        if self.penal:
+            self.add_note(f"Free Penal return from Game Turn {loss['window'][0] + 2} under 10.E.4.")
+            self.heavy_class.hide()
+            self.heavy.hide()
+        else:
+            self.form.addRow("Heavy Armour class", self.heavy_class)
+            self.form.addRow("Heavy Armour SRP substituted", self.heavy)
+            self.add_basis("Review the full-strength unit cost. C16 halves the cost for a single strength step.",
+                           serialized(loss["price"]) if loss["price"] is not None else {})
+        self.finish_form("Confirm Rebuild")
+        self.target.currentIndexChanged.connect(self.update_total)
+        self.heavy_class.currentIndexChanged.connect(self.update_total)
+        self.heavy.textChanged.connect(self.update_total)
+        self.nation = post["nation"]
+        self.update_total()
+
+    def calculate(self):
+        if self.penal or not hasattr(self, "nation"):
+            return dict.fromkeys(BRANCHES, 0)
+        step = ("reduced_to_full" if self.live else "dead_to_full" if self.target.currentText() == "Full strength"
+                else "dead_to_reduced")
+        return rebuild_cost(self.basis_values(), step, self.heavy.text(), self.heavy_class.currentData(), self.nation)
+
+    def apply(self):
+        self.campaign.rebuild(self.key, target_status=self.target.currentText(), basis=self.basis_values(),
+                              heavy=self.heavy.text(), heavy_class=self.heavy_class.currentData(), ruling=self.ruling.text())

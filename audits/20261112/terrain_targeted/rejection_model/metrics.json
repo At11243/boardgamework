@@ -1,0 +1,867 @@
+{
+  "selected_gate": {
+    "family": "broad",
+    "kind": "knn5",
+    "spatial_validation_count": 108,
+    "balanced_recall": 0.8727586206896552
+  },
+  "candidate_validation": [
+    {
+      "family": "broad",
+      "kind": "ridge1",
+      "spatial_validation_count": 108,
+      "balanced_recall": 0.8055172413793104
+    },
+    {
+      "family": "broad",
+      "kind": "ridge10",
+      "spatial_validation_count": 108,
+      "balanced_recall": 0.8341379310344827
+    },
+    {
+      "family": "broad",
+      "kind": "knn3",
+      "spatial_validation_count": 108,
+      "balanced_recall": 0.8641379310344828
+    },
+    {
+      "family": "broad",
+      "kind": "knn5",
+      "spatial_validation_count": 108,
+      "balanced_recall": 0.8727586206896552
+    },
+    {
+      "family": "combined",
+      "kind": "ridge1",
+      "spatial_validation_count": 108,
+      "balanced_recall": 0.8410344827586207
+    },
+    {
+      "family": "combined",
+      "kind": "ridge10",
+      "spatial_validation_count": 108,
+      "balanced_recall": 0.8537931034482759
+    },
+    {
+      "family": "combined",
+      "kind": "knn3",
+      "spatial_validation_count": 108,
+      "balanced_recall": 0.8596551724137931
+    },
+    {
+      "family": "combined",
+      "kind": "knn5",
+      "spatial_validation_count": 108,
+      "balanced_recall": 0.8510344827586207
+    }
+  ],
+  "training_target": 58,
+  "training_other": 50,
+  "evaluation_target": 24,
+  "evaluation_other": 17,
+  "other_rejected": 12,
+  "other_false_accepts": 5,
+  "target_rejected": 0,
+  "target_correct_suggestions": 23,
+  "per_class": {
+    "Clear": {
+      "count": 1,
+      "rejected": 0,
+      "correct_suggestions": 1
+    },
+    "Steppe": {
+      "count": 21,
+      "rejected": 0,
+      "correct_suggestions": 20
+    },
+    "Swamp": {
+      "count": 2,
+      "rejected": 0,
+      "correct_suggestions": 2
+    }
+  },
+  "map12_retired_to_training": true,
+  "evaluation_board": "Map 9 (previously observed development set)",
+  "excluded": [
+    {
+      "key": [
+        "Map 3",
+        "FB-QH",
+        73,
+        12
+      ],
+      "label": "Mixed"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-QH",
+        71,
+        12
+      ],
+      "label": "Mixed"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-QH",
+        53,
+        11
+      ],
+      "label": "Mixed"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-QH",
+        53,
+        5
+      ],
+      "label": "Unsure"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        57,
+        57
+      ],
+      "label": "Mixed"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        57,
+        37
+      ],
+      "label": "Mixed"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        33,
+        7
+      ],
+      "label": "Unsure"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        34,
+        28
+      ],
+      "label": "Mixed"
+    }
+  ],
+  "records": [
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        49,
+        69
+      ],
+      "actual": "Steppe",
+      "previous_forced_prediction": "Steppe",
+      "suggested_terrain": "Steppe",
+      "rejected": false,
+      "gate_score": 0.6744861865588445,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261109\\terrain\\crops\\Map_9--FB-SF--49--69.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        5,
+        49
+      ],
+      "actual": "Other",
+      "previous_forced_prediction": "Clear",
+      "suggested_terrain": null,
+      "rejected": true,
+      "gate_score": -1.0,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261109\\terrain\\crops\\Map_9--FB-SF--5--49.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        49,
+        13
+      ],
+      "actual": "Other",
+      "previous_forced_prediction": "Clear",
+      "suggested_terrain": null,
+      "rejected": true,
+      "gate_score": -1.0,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261109\\terrain\\crops\\Map_9--FB-RF--49--13.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        49,
+        17
+      ],
+      "actual": "Other",
+      "previous_forced_prediction": "Clear",
+      "suggested_terrain": null,
+      "rejected": true,
+      "gate_score": -1.0,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261109\\terrain\\crops\\Map_9--FB-RF--49--17.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        9,
+        37
+      ],
+      "actual": "Other",
+      "previous_forced_prediction": "Clear",
+      "suggested_terrain": null,
+      "rejected": true,
+      "gate_score": -1.0,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261109\\terrain\\crops\\Map_9--FB-RF--9--37.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        49,
+        65
+      ],
+      "actual": "Other",
+      "previous_forced_prediction": "Clear",
+      "suggested_terrain": null,
+      "rejected": true,
+      "gate_score": -0.9136792065655845,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261109\\terrain\\crops\\Map_9--FB-SF--49--65.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        37,
+        5
+      ],
+      "actual": "Other",
+      "previous_forced_prediction": "Clear",
+      "suggested_terrain": "Clear",
+      "rejected": false,
+      "gate_score": 0.5663434081628907,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261109\\terrain\\crops\\Map_9--FB-QF--37--5.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        33,
+        17
+      ],
+      "actual": "Other",
+      "previous_forced_prediction": "Steppe",
+      "suggested_terrain": "Steppe",
+      "rejected": false,
+      "gate_score": 0.7121740437832231,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261109\\terrain\\crops\\Map_9--FB-RF--33--17.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        5,
+        25
+      ],
+      "actual": "Other",
+      "previous_forced_prediction": "Clear",
+      "suggested_terrain": null,
+      "rejected": true,
+      "gate_score": -1.0,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261109\\terrain\\crops\\Map_9--FB-RF--5--25.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        5,
+        37
+      ],
+      "actual": "Other",
+      "previous_forced_prediction": "Clear",
+      "suggested_terrain": null,
+      "rejected": true,
+      "gate_score": -1.0,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261109\\terrain\\crops\\Map_9--FB-RF--5--37.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        21,
+        9
+      ],
+      "actual": "Other",
+      "previous_forced_prediction": "Clear",
+      "suggested_terrain": null,
+      "rejected": true,
+      "gate_score": -1.0,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261109\\terrain\\crops\\Map_9--FB-QF--21--9.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        29,
+        13
+      ],
+      "actual": "Other",
+      "previous_forced_prediction": "Clear",
+      "suggested_terrain": null,
+      "rejected": true,
+      "gate_score": -1.0,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261109\\terrain\\crops\\Map_9--FB-RF--29--13.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        33,
+        13
+      ],
+      "actual": "Other",
+      "previous_forced_prediction": "Clear",
+      "suggested_terrain": "Clear",
+      "rejected": false,
+      "gate_score": 0.450230538464973,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261109\\terrain\\crops\\Map_9--FB-RF--33--13.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        37,
+        53
+      ],
+      "actual": "Other",
+      "previous_forced_prediction": "Clear",
+      "suggested_terrain": null,
+      "rejected": true,
+      "gate_score": -0.6649634305183463,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261109\\terrain\\crops\\Map_9--FB-SF--37--53.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        25,
+        49
+      ],
+      "actual": "Steppe",
+      "previous_forced_prediction": "Steppe",
+      "suggested_terrain": "Steppe",
+      "rejected": false,
+      "gate_score": 1.0,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261109\\terrain\\crops\\Map_9--FB-SF--25--49.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        29,
+        41
+      ],
+      "actual": "Clear",
+      "previous_forced_prediction": "Clear",
+      "suggested_terrain": "Clear",
+      "rejected": false,
+      "gate_score": 0.584968661561583,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261109\\terrain\\crops\\Map_9--FB-RF--29--41.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        17,
+        21
+      ],
+      "actual": "Steppe",
+      "previous_forced_prediction": "Steppe",
+      "suggested_terrain": "Steppe",
+      "rejected": false,
+      "gate_score": 1.0,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261109\\terrain\\crops\\Map_9--FB-RF--17--21.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        41,
+        29
+      ],
+      "actual": "Other",
+      "previous_forced_prediction": "Clear",
+      "suggested_terrain": "Clear",
+      "rejected": false,
+      "gate_score": 0.6512144875892476,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261109\\terrain\\crops\\Map_9--FB-RF--41--29.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        13,
+        41
+      ],
+      "actual": "Steppe",
+      "previous_forced_prediction": "Steppe",
+      "suggested_terrain": "Steppe",
+      "rejected": false,
+      "gate_score": 1.0,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261109\\terrain\\crops\\Map_9--FB-RF--13--41.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        45,
+        69
+      ],
+      "actual": "Other",
+      "previous_forced_prediction": "Clear",
+      "suggested_terrain": null,
+      "rejected": true,
+      "gate_score": -0.6242519806376072,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261109\\terrain\\crops\\Map_9--FB-SF--45--69.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        33,
+        45
+      ],
+      "actual": "Other",
+      "previous_forced_prediction": "Clear",
+      "suggested_terrain": "Clear",
+      "rejected": false,
+      "gate_score": 0.5055250089945467,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261109\\terrain\\crops\\Map_9--FB-SF--33--45.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        33,
+        5
+      ],
+      "actual": "Steppe",
+      "previous_forced_prediction": "Steppe",
+      "suggested_terrain": "Steppe",
+      "rejected": false,
+      "gate_score": 1.0,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261109\\terrain\\crops\\Map_9--FB-QF--33--5.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        5,
+        17
+      ],
+      "actual": "Other",
+      "previous_forced_prediction": "Clear",
+      "suggested_terrain": null,
+      "rejected": true,
+      "gate_score": -1.0,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261109\\terrain\\crops\\Map_9--FB-RF--5--17.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        13,
+        57
+      ],
+      "actual": "Steppe",
+      "previous_forced_prediction": "Steppe",
+      "suggested_terrain": "Steppe",
+      "rejected": false,
+      "gate_score": 0.6951985683504913,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261109\\terrain\\crops\\Map_9--FB-SF--13--57.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        29,
+        53
+      ],
+      "actual": "Steppe",
+      "previous_forced_prediction": "Steppe",
+      "suggested_terrain": "Steppe",
+      "rejected": false,
+      "gate_score": 0.6032730670828673,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-SF--29--53.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        25,
+        37
+      ],
+      "actual": "Steppe",
+      "previous_forced_prediction": "Steppe",
+      "suggested_terrain": "Steppe",
+      "rejected": false,
+      "gate_score": 0.6069523069019683,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-RF--25--37.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        45,
+        25
+      ],
+      "actual": "Steppe",
+      "previous_forced_prediction": "Steppe",
+      "suggested_terrain": "Steppe",
+      "rejected": false,
+      "gate_score": 1.0,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-RF--45--25.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        15,
+        57
+      ],
+      "actual": "Steppe",
+      "previous_forced_prediction": "Steppe",
+      "suggested_terrain": "Steppe",
+      "rejected": false,
+      "gate_score": 1.0,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-SF--15--57.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        31,
+        47
+      ],
+      "actual": "Steppe",
+      "previous_forced_prediction": "Steppe",
+      "suggested_terrain": "Steppe",
+      "rejected": false,
+      "gate_score": 1.0,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-SF--31--47.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        27,
+        51
+      ],
+      "actual": "Steppe",
+      "previous_forced_prediction": "Steppe",
+      "suggested_terrain": "Steppe",
+      "rejected": false,
+      "gate_score": 1.0,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-SF--27--51.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        21,
+        47
+      ],
+      "actual": "Steppe",
+      "previous_forced_prediction": "Steppe",
+      "suggested_terrain": "Steppe",
+      "rejected": false,
+      "gate_score": 1.0,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-SF--21--47.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        27,
+        47
+      ],
+      "actual": "Steppe",
+      "previous_forced_prediction": "Steppe",
+      "suggested_terrain": "Steppe",
+      "rejected": false,
+      "gate_score": 1.0,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-SF--27--47.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        29,
+        49
+      ],
+      "actual": "Steppe",
+      "previous_forced_prediction": "Steppe",
+      "suggested_terrain": "Steppe",
+      "rejected": false,
+      "gate_score": 1.0,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-SF--29--49.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        15,
+        59
+      ],
+      "actual": "Steppe",
+      "previous_forced_prediction": "Steppe",
+      "suggested_terrain": "Steppe",
+      "rejected": false,
+      "gate_score": 1.0,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-SF--15--59.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        45,
+        13
+      ],
+      "actual": "Steppe",
+      "previous_forced_prediction": "Steppe",
+      "suggested_terrain": "Steppe",
+      "rejected": false,
+      "gate_score": 1.0,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-RF--45--13.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        43,
+        31
+      ],
+      "actual": "Swamp",
+      "previous_forced_prediction": "Swamp",
+      "suggested_terrain": "Swamp",
+      "rejected": false,
+      "gate_score": 1.0,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-RF--43--31.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        43,
+        67
+      ],
+      "actual": "Swamp",
+      "previous_forced_prediction": "Swamp",
+      "suggested_terrain": "Swamp",
+      "rejected": false,
+      "gate_score": 0.6681140073714661,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-SF--43--67.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        7,
+        41
+      ],
+      "actual": "Steppe",
+      "previous_forced_prediction": "Steppe",
+      "suggested_terrain": "Steppe",
+      "rejected": false,
+      "gate_score": 1.0,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-RF--7--41.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        13,
+        17
+      ],
+      "actual": "Steppe",
+      "previous_forced_prediction": "Clear",
+      "suggested_terrain": "Clear",
+      "rejected": false,
+      "gate_score": 1.0,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-RF--13--17.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        13,
+        21
+      ],
+      "actual": "Steppe",
+      "previous_forced_prediction": "Steppe",
+      "suggested_terrain": "Steppe",
+      "rejected": false,
+      "gate_score": 1.0,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-RF--13--21.png"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        29,
+        15
+      ],
+      "actual": "Steppe",
+      "previous_forced_prediction": "Steppe",
+      "suggested_terrain": "Steppe",
+      "rejected": false,
+      "gate_score": 1.0,
+      "score_meaning": "uncalibrated signed gate score, not a probability",
+      "review_required": true,
+      "terrain_details": [],
+      "crop": "audits\\20261112\\terrain_targeted\\crops\\Map_9--FB-RF--29--15.png"
+    }
+  ],
+  "source_hashes": {
+    "audits\\20261109\\terrain\\human_labels.json": "1d3a8ff20bdd4d617084a77e830291a31aa700d361880d996982377ba1486c83",
+    "audits\\20261112\\terrain_targeted\\human_labels.json": "ca523501cea455de8c0ca17b60deb5367b46b962bf58287cf2711c9a9bb68e10",
+    "audits\\20261112\\terrain_fresh_map12\\human_labels.json": "acf052160d995eb4f517e70f2d94fd1ec3e449b7bf98214cf1edb3bde17a4d97",
+    "map_terrain.json": "35a61d4c6aebae9d76868894642c29d6a3e20c3fb919b8b61d2d029003ed0e7e",
+    "audits\\20261112\\terrain_fresh_map12\\frozen_score.json": "12632ffdcfcb3fb21c5e6b31cfb9478dc17b5eefe27d9789257ee68801989d95",
+    "audits\\20261112\\terrain_fresh_map12\\frozen_predictions.json": "711a55cd52b5226fd988d4723a698188c8110a62428ee6ce4e2323a55318d54e"
+  },
+  "limits": "Gate is binary target-vs-other, not a Salt Marsh/Hills/etc classifier. Map 12 annotations now fit the gate and cannot be its independent evaluation. No fresh final benchmark or calibrated confidence; all suggestions require review. Notes/city/roads do not imply underlying terrain."
+}

@@ -1,0 +1,61 @@
+{
+  "mode": "comparison",
+  "projection": "Spherical local azimuthal equidistant",
+  "origin_lonlat": [
+    36.47,
+    45.35
+  ],
+  "hex_spacing_m": 24140.16,
+  "fitted_artwork_spacing_m": 23808,
+  "anchor_residual_m": {
+    "Kerch": 8112,
+    "Lenine": 1572,
+    "Taman": 3727,
+    "Shcholkine": 3018,
+    "Ilyich": 3540
+  },
+  "checkpoint_residual_m": {
+    "Strilkove (west)": 10370,
+    "Strelka (east)": 24119
+  },
+  "baseline_checkpoint_residual_m": {
+    "Strilkove (west)": 18743,
+    "Strelka (east)": 27193
+  },
+  "terrain_experiment_scores": {
+    "Steppe baseline / Steppe / match": 6,
+    "Historical built-up proxy / Steppe / match": 6,
+    "Elevation relief / relief absent / match": 7,
+    "Steppe baseline / Clear / miss": 1,
+    "Historical built-up proxy / Clear / match": 1
+  },
+  "landcover_disagreements": [],
+  "relief_sensitivity_hills_calls_on_reference_hexes": {
+    "80": 5,
+    "100": 4,
+    "120": 0,
+    "150": 0
+  },
+  "elevation_tiles_used": [
+    "306_183.png",
+    "307_183.png",
+    "308_183.png",
+    "309_183.png"
+  ],
+  "sources": {
+    "historical": "https://digitalcollections.iu.edu/concern/images/4742bn36b",
+    "modern": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/",
+    "nominal_scale": "https://www.tkc-games.com/about/",
+    "historical_kerch": "https://digitalcollections.iu.edu/concern/images/kd17f487d",
+    "historical_marfovka": "https://digitalcollections.iu.edu/concern/images/6m312z85b",
+    "historical_kolonka": "https://digitalcollections.iu.edu/concern/images/db78vq03d",
+    "elevation": "https://registry.opendata.aws/terrain-tiles/",
+    "ecoregion": "https://documents1.worldbank.org/curated/en/099112823083511814/pdf/P1799500de8b4e0f7088460fa4a060174cb.pdf"
+  },
+  "generated": 18,
+  "comparable_surfaces": 14,
+  "matching_surfaces": 14,
+  "modern_only_matching_surfaces": 14,
+  "historical_coverage_hexes": 13,
+  "surface_mismatches": []
+}
