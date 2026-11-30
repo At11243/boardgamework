@@ -1,0 +1,612 @@
+{
+  "terrain_sha256": "4645745ea7c11404b2f8a1ac2eaeb999c85879acae2433c5b6987e0b1c7966a2",
+  "transport_sha256": "1d4bb16cf64463cf8bde5b21c229683bef5e0ed10142c1711feb82d738fbd5b2",
+  "candidate_counts": {
+    "Hills": 151,
+    "Mountain": 60
+  },
+  "boards": {
+    "Map 11": {
+      "considered": 797,
+      "incomplete artwork": 132,
+      "Hills": 41,
+      "Water or river near hex edge": 434,
+      "Possible lake dots": 23,
+      "Heavy line or hexside ink": 300,
+      "Possible woods": 159,
+      "Possible additional terrain paint": 116,
+      "Mountain": 21,
+      "CNN uncertain or disagreed": 8
+    },
+    "Map 12": {
+      "considered": 969,
+      "incomplete artwork": 130,
+      "Hills": 76,
+      "Water or river near hex edge": 588,
+      "Possible woods": 87,
+      "Possible additional terrain paint": 179,
+      "CNN uncertain or disagreed": 21,
+      "Possible lake dots": 25,
+      "Heavy line or hexside ink": 261,
+      "Mountain": 33
+    },
+    "Map 2": {
+      "considered": 96,
+      "Possible lake dots": 16,
+      "Water or river near hex edge": 68,
+      "Heavy line or hexside ink": 59,
+      "incomplete artwork": 17,
+      "Possible woods": 18,
+      "Possible additional terrain paint": 13
+    },
+    "Map 3": {
+      "considered": 44,
+      "Hills": 3,
+      "Water or river near hex edge": 13,
+      "Possible woods": 5,
+      "Heavy line or hexside ink": 19,
+      "incomplete artwork": 9,
+      "Possible additional terrain paint": 5,
+      "Mountain": 6
+    },
+    "Map 5": {
+      "considered": 78,
+      "Water or river near hex edge": 60,
+      "Heavy line or hexside ink": 57,
+      "Possible woods": 43,
+      "Possible additional terrain paint": 30,
+      "Possible lake dots": 8,
+      "incomplete artwork": 1
+    },
+    "Map 6": {
+      "considered": 16,
+      "Water or river near hex edge": 8,
+      "Heavy line or hexside ink": 11,
+      "Possible additional terrain paint": 6,
+      "Possible woods": 3,
+      "incomplete artwork": 2
+    },
+    "Map 8": {
+      "considered": 311,
+      "Water or river near hex edge": 134,
+      "Possible woods": 52,
+      "Possible additional terrain paint": 10,
+      "Heavy line or hexside ink": 126,
+      "incomplete artwork": 74,
+      "Possible lake dots": 5,
+      "Hills": 16,
+      "CNN uncertain or disagreed": 11
+    },
+    "Map 9": {
+      "considered": 153,
+      "Water or river near hex edge": 77,
+      "incomplete artwork": 39,
+      "Heavy line or hexside ink": 41,
+      "Hills": 15,
+      "Possible lake dots": 1,
+      "CNN uncertain or disagreed": 4,
+      "Possible additional terrain paint": 7,
+      "Possible woods": 4
+    }
+  },
+  "prior_deferrals_detected": 20,
+  "sample": [
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        36,
+        87
+      ],
+      "label": "Hills",
+      "margin": 1.749435,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        34,
+        98
+      ],
+      "label": "Hills",
+      "margin": 2.628815,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        33,
+        98
+      ],
+      "label": "Hills",
+      "margin": 1.379349,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        33,
+        70
+      ],
+      "label": "Hills",
+      "margin": 1.095154,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        35,
+        70
+      ],
+      "label": "Hills",
+      "margin": 1.41333,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        10,
+        56
+      ],
+      "label": "Hills",
+      "margin": 2.781647,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        41,
+        85
+      ],
+      "label": "Hills",
+      "margin": 2.45285,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        26,
+        97
+      ],
+      "label": "Mountain",
+      "margin": 8.689178,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        40,
+        72
+      ],
+      "label": "Mountain",
+      "margin": 8.268768,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        28,
+        41
+      ],
+      "label": "Mountain",
+      "margin": 5.5737,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        36,
+        43
+      ],
+      "label": "Mountain",
+      "margin": 7.049133,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        28,
+        69
+      ],
+      "label": "Mountain",
+      "margin": 9.046265,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        35,
+        72
+      ],
+      "label": "Mountain",
+      "margin": 8.035034,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        33,
+        69
+      ],
+      "label": "Mountain",
+      "margin": 8.500488,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        44,
+        48
+      ],
+      "label": "Hills",
+      "margin": 1.242676,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        12,
+        17
+      ],
+      "label": "Hills",
+      "margin": 2.305054,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        38,
+        14
+      ],
+      "label": "Hills",
+      "margin": 0.619354,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        31,
+        21
+      ],
+      "label": "Hills",
+      "margin": 2.521332,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        12,
+        18
+      ],
+      "label": "Hills",
+      "margin": 2.383118,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-RD",
+        47,
+        34
+      ],
+      "label": "Hills",
+      "margin": 0.763092,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        34,
+        34
+      ],
+      "label": "Hills",
+      "margin": 0.748505,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        23,
+        3
+      ],
+      "label": "Mountain",
+      "margin": 11.948242,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        35,
+        41
+      ],
+      "label": "Mountain",
+      "margin": 8.900024,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        31,
+        35
+      ],
+      "label": "Mountain",
+      "margin": 8.492676,
+      "visual_outcome": "defer",
+      "reason": "Dark brown print at the upper-right edge warrants checking the adjacent hex."
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        29,
+        6
+      ],
+      "label": "Mountain",
+      "margin": 9.06958,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        44,
+        46
+      ],
+      "label": "Mountain",
+      "margin": 8.507324,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        24,
+        11
+      ],
+      "label": "Mountain",
+      "margin": 6.553223,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        44,
+        47
+      ],
+      "label": "Mountain",
+      "margin": 9.246002,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        47,
+        65
+      ],
+      "label": "Mountain",
+      "margin": 9.354462,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        44,
+        53
+      ],
+      "label": "Hills",
+      "margin": 1.608521,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        36,
+        40
+      ],
+      "label": "Hills",
+      "margin": 2.49617,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        44,
+        54
+      ],
+      "label": "Hills",
+      "margin": 3.682312,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        28,
+        58
+      ],
+      "label": "Hills",
+      "margin": 2.970795,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        27,
+        60
+      ],
+      "label": "Hills",
+      "margin": 2.013,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        48,
+        47
+      ],
+      "label": "Hills",
+      "margin": 1.638672,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        41,
+        50
+      ],
+      "label": "Hills",
+      "margin": 2.39389,
+      "visual_outcome": "defer",
+      "reason": "Triangular hexside marks at lower right warrant checking against the adjacent hex."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        49,
+        14
+      ],
+      "label": "Hills",
+      "margin": 1.689026,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        4,
+        19
+      ],
+      "label": "Hills",
+      "margin": 1.69458,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        30,
+        65
+      ],
+      "label": "Hills",
+      "margin": 2.815125,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        36,
+        2
+      ],
+      "label": "Hills",
+      "margin": 0.780701,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        38,
+        11
+      ],
+      "label": "Hills",
+      "margin": 2.595764,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        7,
+        51
+      ],
+      "label": "Hills",
+      "margin": 0.717865,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        6,
+        20
+      ],
+      "label": "Hills",
+      "margin": 0.654114,
+      "visual_outcome": "matches single terrain",
+      "reason": null
+    }
+  ],
+  "verification_applied": 0
+}

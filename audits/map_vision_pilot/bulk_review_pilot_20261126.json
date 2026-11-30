@@ -1,0 +1,2797 @@
+{
+  "scope": "Visually checked candidate sample across eight sheets, selected before reading the proposed labels. The sample includes hard cases and supports rollout decisions, with coverage and correctness reported separately. Only fields the artwork supported were scored.",
+  "artwork_reference": "UICFB PDF page 4, Terrain Key",
+  "map_sha256_before": "30e2ccbb55cee401b1ce84576df6701d33c708fab2d0164081a2a2e5dae55b39",
+  "audit": {
+    "counts": {
+      "terrain_checked": 59,
+      "terrain_correct": 55,
+      "transport_negative": 31,
+      "transport_false_positive": 3,
+      "transport_positive": 15,
+      "transport_missed": 3,
+      "settlements_checked": 10,
+      "settlements_correct": 9,
+      "hexes": 77,
+      "scored_hexes": 66
+    },
+    "hexes": [
+      {
+        "key": [
+          "Map 11",
+          "MN-OE",
+          26,
+          50
+        ],
+        "group": "coast",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Mixed land/water",
+          "terrain": [
+            "Hills"
+          ],
+          "confidence": 0.88,
+          "has_settlement": true,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {}
+      },
+      {
+        "key": [
+          "Map 11",
+          "FB-PE",
+          17,
+          64
+        ],
+        "group": "combo",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Mixed land/water",
+          "terrain": [
+            "Hills",
+            "Woods"
+          ],
+          "confidence": 0.88,
+          "has_settlement": true,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {
+            "2": "Low Capacity Railway",
+            "4": "Low Capacity Railway"
+          },
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Hills",
+            "Woods"
+          ]
+        }
+      },
+      {
+        "key": [
+          "Map 11",
+          "FB-PE",
+          18,
+          79
+        ],
+        "group": "combo",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Mixed land/water",
+          "terrain": [
+            "Hills",
+            "Woods"
+          ],
+          "confidence": 0.88,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {
+            "1": "Low Capacity Railway"
+          },
+          "escarpment_sides": []
+        },
+        "visual": {
+          "hexside": "Escarpment on the coastal land section"
+        }
+      },
+      {
+        "key": [
+          "Map 11",
+          "FB-PE",
+          2,
+          67
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Hills"
+          ],
+          "confidence": 0.96,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Hills"
+          ],
+          "transport_crosses": false
+        }
+      },
+      {
+        "key": [
+          "Map 11",
+          "MN-OE",
+          15,
+          46
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Mountain"
+          ],
+          "confidence": 0.88,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {
+            "3": 7
+          },
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Mountain"
+          ],
+          "transport_crosses": true
+        }
+      },
+      {
+        "key": [
+          "Map 11",
+          "MN-PE",
+          26,
+          78
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Mountain"
+          ],
+          "confidence": 0.88,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {
+            "2": 5,
+            "3": 4,
+            "4": 4
+          },
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Mountain"
+          ],
+          "transport_crosses": false
+        }
+      },
+      {
+        "key": [
+          "Map 11",
+          "FB-PE",
+          18,
+          57
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Hills",
+            "Woods"
+          ],
+          "confidence": 0.88,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {
+            "5": 5
+          },
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Hills",
+            "Woods"
+          ]
+        }
+      },
+      {
+        "key": [
+          "Map 11",
+          "MN-PE",
+          39,
+          67
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Hills"
+          ],
+          "confidence": 0.88,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {
+            "1": "Low Capacity Railway",
+            "3": "Low Capacity Railway"
+          },
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Hills"
+          ],
+          "transport_crosses": true
+        }
+      },
+      {
+        "key": [
+          "Map 12",
+          "FB-SE",
+          5,
+          69
+        ],
+        "group": "strict",
+        "candidate_terrain": "Desert",
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Desert"
+          ],
+          "confidence": 0.96,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Desert"
+          ],
+          "transport_crosses": false
+        }
+      },
+      {
+        "key": [
+          "Map 12",
+          "FB-SE",
+          7,
+          67
+        ],
+        "group": "strict",
+        "candidate_terrain": "Desert",
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Desert"
+          ],
+          "confidence": 0.96,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Desert"
+          ],
+          "transport_crosses": false
+        }
+      },
+      {
+        "key": [
+          "Map 12",
+          "MN-SD",
+          47,
+          54
+        ],
+        "group": "strict",
+        "candidate_terrain": "Desert",
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Desert"
+          ],
+          "confidence": 0.96,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Desert"
+          ],
+          "transport_crosses": false
+        }
+      },
+      {
+        "key": [
+          "Map 12",
+          "FB-SE",
+          5,
+          48
+        ],
+        "group": "coast",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Mixed land/water",
+          "terrain": [
+            "Steppe"
+          ],
+          "confidence": 0.88,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {
+            "3": "Gravel Road"
+          },
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Steppe"
+          ],
+          "transport_crosses": false
+        }
+      },
+      {
+        "key": [
+          "Map 12",
+          "FB-SE",
+          25,
+          57
+        ],
+        "group": "coast",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Mixed land/water",
+          "terrain": [
+            "Swamp"
+          ],
+          "confidence": 0.88,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {
+            "2": "Low Capacity Railway"
+          },
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Swamp"
+          ],
+          "transport_crosses": false
+        }
+      },
+      {
+        "key": [
+          "Map 12",
+          "FB-RE",
+          36,
+          28
+        ],
+        "group": "combo",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Mixed land/water",
+          "terrain": [
+            "Hills",
+            "Woods"
+          ],
+          "confidence": 0.88,
+          "has_settlement": true,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {
+            "4": 4
+          },
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {}
+      },
+      {
+        "key": [
+          "Map 12",
+          "FB-RE",
+          35,
+          27
+        ],
+        "group": "combo",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Mixed land/water",
+          "terrain": [
+            "Hills",
+            "Woods"
+          ],
+          "confidence": 0.88,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {}
+      },
+      {
+        "key": [
+          "Map 12",
+          "FB-RE",
+          28,
+          12
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Mountain"
+          ],
+          "confidence": 0.96,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Mountain"
+          ],
+          "transport_crosses": false
+        }
+      },
+      {
+        "key": [
+          "Map 12",
+          "FB-RE",
+          25,
+          33
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Hills"
+          ],
+          "confidence": 0.88,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {
+            "4": 3
+          },
+          "transport_sides": {
+            "0": "Low Capacity Railway"
+          },
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Hills"
+          ]
+        }
+      },
+      {
+        "key": [
+          "Map 12",
+          "MN-QE",
+          45,
+          2
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Desert"
+          ],
+          "confidence": 0.88,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {
+            "3": 7,
+            "4": 5,
+            "5": 2
+          },
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Desert"
+          ],
+          "transport_crosses": false
+        }
+      },
+      {
+        "key": [
+          "Map 12",
+          "FB-RE",
+          42,
+          30
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Hills"
+          ],
+          "confidence": 0.96,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Hills"
+          ],
+          "transport_crosses": false
+        }
+      },
+      {
+        "key": [
+          "Map 12",
+          "FB-RE",
+          29,
+          27
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Hills"
+          ],
+          "confidence": 0.96,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Hills"
+          ]
+        }
+      },
+      {
+        "key": [
+          "Map 2",
+          "HP-A",
+          72,
+          50
+        ],
+        "group": "coast",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Mixed land/water",
+          "terrain": [
+            "Mountain"
+          ],
+          "confidence": 0.88,
+          "has_settlement": true,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {
+            "4": "Gravel Road"
+          },
+          "escarpment_sides": []
+        },
+        "visual": {}
+      },
+      {
+        "key": [
+          "Map 2",
+          "FB-PH",
+          63,
+          61
+        ],
+        "group": "coast",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Mixed land/water",
+          "terrain": [
+            "Hills"
+          ],
+          "confidence": 0.88,
+          "has_settlement": true,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {}
+      },
+      {
+        "key": [
+          "Map 2",
+          "FB-PH",
+          64,
+          68
+        ],
+        "group": "combo",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Mixed land/water",
+          "terrain": [
+            "Hills",
+            "Lakes"
+          ],
+          "confidence": 0.88,
+          "has_settlement": true,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {}
+      },
+      {
+        "key": [
+          "Map 2",
+          "HP-A",
+          71,
+          47
+        ],
+        "group": "combo",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Mixed land/water",
+          "terrain": [
+            "Hills",
+            "Woods"
+          ],
+          "confidence": 0.88,
+          "has_settlement": true,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": [
+            3
+          ]
+        },
+        "visual": {}
+      },
+      {
+        "key": [
+          "Map 2",
+          "FB-PH",
+          72,
+          54
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Mountain"
+          ],
+          "confidence": 0.88,
+          "has_settlement": true,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": [
+            4
+          ]
+        },
+        "visual": {
+          "terrain": [
+            "Mountain"
+          ]
+        }
+      },
+      {
+        "key": [
+          "Map 2",
+          "FB-PH",
+          73,
+          55
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Mountain"
+          ],
+          "confidence": 0.88,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {
+            "2": "Low Capacity Railway"
+          },
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Mountain"
+          ]
+        }
+      },
+      {
+        "key": [
+          "Map 2",
+          "FB-PH",
+          68,
+          64
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Lakes"
+          ],
+          "confidence": 0.88,
+          "has_settlement": true,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {
+            "3": 4
+          },
+          "transport_sides": {
+            "0": "Low Capacity Railway"
+          },
+          "escarpment_sides": []
+        },
+        "visual": {
+          "transport_crosses": true
+        }
+      },
+      {
+        "key": [
+          "Map 2",
+          "FB-PH",
+          74,
+          73
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Swamp"
+          ],
+          "confidence": 0.88,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {
+            "5": 6
+          },
+          "transport_sides": {},
+          "escarpment_sides": [
+            0
+          ]
+        },
+        "visual": {
+          "terrain": [
+            "Swamp"
+          ]
+        }
+      },
+      {
+        "key": [
+          "Map 2",
+          "FB-QH",
+          74,
+          84
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Hills",
+            "Lakes"
+          ],
+          "confidence": 0.88,
+          "has_settlement": true,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "settlement": "Point of Interest"
+        }
+      },
+      {
+        "key": [
+          "Map 3",
+          "FB-RH",
+          50,
+          30
+        ],
+        "group": "coast",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Mixed land/water",
+          "terrain": [
+            "Steppe"
+          ],
+          "confidence": 0.88,
+          "has_settlement": true,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {
+            "2": "Low Capacity Railway"
+          },
+          "escarpment_sides": []
+        },
+        "visual": {}
+      },
+      {
+        "key": [
+          "Map 3",
+          "FB-SH",
+          62,
+          51
+        ],
+        "group": "coast",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Mixed land/water",
+          "terrain": [
+            "Steppe"
+          ],
+          "confidence": 0.88,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {
+            "0": "Low Capacity Railway"
+          },
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Steppe"
+          ]
+        }
+      },
+      {
+        "key": [
+          "Map 3",
+          "FB-SH",
+          50,
+          57
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Steppe"
+          ],
+          "confidence": 0.96,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Steppe"
+          ],
+          "transport_crosses": false
+        }
+      },
+      {
+        "key": [
+          "Map 3",
+          "FB-RH",
+          47,
+          36
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Steppe"
+          ],
+          "confidence": 0.96,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Steppe"
+          ],
+          "transport_crosses": false
+        }
+      },
+      {
+        "key": [
+          "Map 3",
+          "FB-SH",
+          61,
+          68
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Woods"
+          ],
+          "confidence": 0.96,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Woods"
+          ],
+          "transport_crosses": false
+        }
+      },
+      {
+        "key": [
+          "Map 3",
+          "FB-RH",
+          62,
+          42
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Steppe"
+          ],
+          "confidence": 0.96,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Steppe"
+          ],
+          "transport_crosses": false
+        }
+      },
+      {
+        "key": [
+          "Map 3",
+          "FB-SH",
+          61,
+          59
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Steppe"
+          ],
+          "confidence": 0.88,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {
+            "3": "Low Capacity Railway"
+          },
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Steppe"
+          ],
+          "transport_crosses": true
+        }
+      },
+      {
+        "key": [
+          "Map 5",
+          "FB-QG",
+          24,
+          85
+        ],
+        "group": "coast",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Mixed land/water",
+          "terrain": [
+            "Woods"
+          ],
+          "confidence": 0.88,
+          "has_settlement": true,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {
+            "3": 4
+          },
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {}
+      },
+      {
+        "key": [
+          "Map 5",
+          "FB-QH",
+          12,
+          92
+        ],
+        "group": "coast",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Mixed land/water",
+          "terrain": [
+            "Woods"
+          ],
+          "confidence": 0.88,
+          "has_settlement": true,
+          "settlement_candidate": "Point of Interest",
+          "settlement_location": [
+            11840,
+            1337
+          ],
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": [
+            4,
+            5
+          ]
+        },
+        "visual": {
+          "settlement": "Point of Interest"
+        }
+      },
+      {
+        "key": [
+          "Map 5",
+          "HP-A",
+          14,
+          46
+        ],
+        "group": "combo",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Hills",
+            "Woods",
+            "Lakes"
+          ],
+          "confidence": 0.88,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": [
+            0,
+            1,
+            4,
+            5
+          ]
+        },
+        "visual": {
+          "terrain": [
+            "Hills",
+            "Woods",
+            "Lakes"
+          ]
+        }
+      },
+      {
+        "key": [
+          "Map 5",
+          "FB-PG",
+          38,
+          67
+        ],
+        "group": "combo",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Mixed land/water",
+          "terrain": [
+            "Woods",
+            "Lakes"
+          ],
+          "confidence": 0.88,
+          "has_settlement": true,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {
+            "4": 8
+          },
+          "transport_sides": {},
+          "escarpment_sides": [
+            0,
+            5
+          ]
+        },
+        "visual": {
+          "terrain": [
+            "Woods",
+            "Lakes"
+          ]
+        }
+      },
+      {
+        "key": [
+          "Map 5",
+          "FB-QH",
+          10,
+          84
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Steppe"
+          ],
+          "confidence": 0.88,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": [
+            4
+          ]
+        },
+        "visual": {
+          "terrain": [
+            "Steppe"
+          ],
+          "transport_crosses": false
+        }
+      },
+      {
+        "key": [
+          "Map 5",
+          "FB-QH",
+          11,
+          89
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Lakes"
+          ],
+          "confidence": 0.88,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Lakes"
+          ],
+          "transport_crosses": false
+        }
+      },
+      {
+        "key": [
+          "Map 5",
+          "FB-OG",
+          41,
+          42
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Woods"
+          ],
+          "confidence": 0.88,
+          "has_settlement": true,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {
+            "4": 10
+          },
+          "transport_sides": {
+            "0": "Low Capacity Railway"
+          },
+          "escarpment_sides": [
+            1,
+            3,
+            5
+          ]
+        },
+        "visual": {
+          "terrain": [
+            "Woods"
+          ],
+          "transport_crosses": true
+        }
+      },
+      {
+        "key": [
+          "Map 5",
+          "FB-PH",
+          11,
+          54
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Swamp"
+          ],
+          "confidence": 0.88,
+          "has_settlement": true,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {
+            "3": 4,
+            "4": 5
+          },
+          "transport_sides": {
+            "5": "Low Capacity Railway"
+          },
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Swamp"
+          ],
+          "transport_crosses": true
+        }
+      },
+      {
+        "key": [
+          "Map 5",
+          "HP-B",
+          19,
+          43
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Woods"
+          ],
+          "confidence": 0.88,
+          "has_settlement": true,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {
+            "1": 6,
+            "3": 9
+          },
+          "transport_sides": {},
+          "escarpment_sides": [
+            0,
+            5
+          ]
+        },
+        "visual": {
+          "terrain": [
+            "Hills",
+            "Woods"
+          ],
+          "transport_crosses": false
+        }
+      },
+      {
+        "key": [
+          "Map 5",
+          "FB-PG",
+          71,
+          55
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Woods"
+          ],
+          "confidence": 0.88,
+          "has_settlement": true,
+          "settlement_candidate": "Point of Interest",
+          "settlement_location": [
+            7185,
+            7906
+          ],
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {
+            "3": 13,
+            "4": 6,
+            "5": 5
+          },
+          "transport_sides": {
+            "2": "Low Capacity Railway"
+          },
+          "escarpment_sides": [
+            1,
+            4
+          ]
+        },
+        "visual": {
+          "transport_crosses": true,
+          "settlement": "Point of Interest"
+        }
+      },
+      {
+        "key": [
+          "Map 5",
+          "FB-PG",
+          26,
+          65
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Steppe"
+          ],
+          "confidence": 0.88,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {
+            "3": "Low Capacity Railway",
+            "5": "Low Capacity Railway"
+          },
+          "escarpment_sides": [
+            4
+          ]
+        },
+        "visual": {
+          "terrain": [
+            "Steppe"
+          ],
+          "transport_crosses": true
+        }
+      },
+      {
+        "key": [
+          "Map 6",
+          "FB-QH",
+          3,
+          2
+        ],
+        "group": "coast",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Mixed land/water",
+          "terrain": [
+            "Steppe"
+          ],
+          "confidence": 0.88,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Steppe"
+          ]
+        }
+      },
+      {
+        "key": [
+          "Map 6",
+          "FB-QH",
+          7,
+          5
+        ],
+        "group": "coast",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Mixed land/water",
+          "terrain": [
+            "Swamp"
+          ],
+          "confidence": 0.88,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {
+            "1": "Low Capacity Railway"
+          },
+          "escarpment_sides": [
+            3
+          ]
+        },
+        "visual": {
+          "terrain": [
+            "Swamp"
+          ]
+        }
+      },
+      {
+        "key": [
+          "Map 6",
+          "FB-SG",
+          44,
+          73
+        ],
+        "group": "combo",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Woods",
+            "Lakes"
+          ],
+          "confidence": 0.88,
+          "has_settlement": true,
+          "settlement_candidate": "Point of Interest",
+          "settlement_location": [
+            9316,
+            4960
+          ],
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": [
+            3
+          ]
+        },
+        "visual": {}
+      },
+      {
+        "key": [
+          "Map 6",
+          "FB-RG",
+          63,
+          27
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Hills",
+            "Woods"
+          ],
+          "confidence": 0.88,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {
+            "3": "Low Capacity Railway"
+          },
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Hills",
+            "Woods"
+          ]
+        }
+      },
+      {
+        "key": [
+          "Map 6",
+          "FB-SG",
+          25,
+          63
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Woods",
+            "Lakes"
+          ],
+          "confidence": 0.88,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {
+            "1": 13,
+            "2": 13
+          },
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Woods",
+            "Lakes"
+          ],
+          "transport_crosses": false
+        }
+      },
+      {
+        "key": [
+          "Map 6",
+          "FB-RH",
+          6,
+          38
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Hills",
+            "Woods"
+          ],
+          "confidence": 0.88,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": [
+            0
+          ]
+        },
+        "visual": {
+          "terrain": [
+            "Hills",
+            "Woods"
+          ],
+          "transport_crosses": false
+        }
+      },
+      {
+        "key": [
+          "Map 6",
+          "FB-RG",
+          38,
+          35
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Woods"
+          ],
+          "confidence": 0.88,
+          "has_settlement": true,
+          "settlement_candidate": "Point of Interest",
+          "settlement_location": [
+            4433,
+            4274
+          ],
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": [
+            3,
+            4
+          ]
+        },
+        "visual": {
+          "terrain": [
+            "Woods"
+          ],
+          "settlement": "Point of Interest"
+        }
+      },
+      {
+        "key": [
+          "Map 6",
+          "FB-RG",
+          27,
+          35
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Woods"
+          ],
+          "confidence": 0.88,
+          "has_settlement": true,
+          "settlement_candidate": "Point of Interest",
+          "settlement_location": [
+            4455,
+            3091
+          ],
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {
+            "5": 5
+          },
+          "transport_sides": {},
+          "escarpment_sides": [
+            2
+          ]
+        },
+        "visual": {
+          "settlement": "Point of Interest"
+        }
+      },
+      {
+        "key": [
+          "Map 6",
+          "FB-QG",
+          45,
+          2
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Woods"
+          ],
+          "confidence": 0.88,
+          "has_settlement": true,
+          "settlement_candidate": "Point of Interest",
+          "settlement_location": [
+            237,
+            4967
+          ],
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": [
+            2,
+            3
+          ]
+        },
+        "visual": {
+          "terrain": [
+            "Woods"
+          ],
+          "settlement": "Point of Interest"
+        }
+      },
+      {
+        "key": [
+          "Map 6",
+          "FB-SH",
+          15,
+          68
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Steppe"
+          ],
+          "confidence": 0.88,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {
+            "2": "Low Capacity Railway"
+          },
+          "escarpment_sides": [
+            5
+          ]
+        },
+        "visual": {
+          "terrain": [
+            "Steppe"
+          ],
+          "transport_crosses": true
+        }
+      },
+      {
+        "key": [
+          "Map 8",
+          "FB-OF",
+          19,
+          44
+        ],
+        "group": "strict",
+        "candidate_terrain": "Clear",
+        "prediction": {
+          "surface": "Land",
+          "terrain": [],
+          "confidence": 0.0,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Clear"
+          ],
+          "transport_crosses": false
+        }
+      },
+      {
+        "key": [
+          "Map 8",
+          "FB-OF",
+          16,
+          38
+        ],
+        "group": "strict",
+        "candidate_terrain": "Clear",
+        "prediction": {
+          "surface": "Land",
+          "terrain": [],
+          "confidence": 0.0,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Clear"
+          ],
+          "transport_crosses": false,
+          "hexside": "Fortification along the north sides"
+        }
+      },
+      {
+        "key": [
+          "Map 8",
+          "FB-OF",
+          10,
+          37
+        ],
+        "group": "strict",
+        "candidate_terrain": "Clear",
+        "prediction": {
+          "surface": "Land",
+          "terrain": [],
+          "confidence": 0.0,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Clear"
+          ],
+          "transport_crosses": false
+        }
+      },
+      {
+        "key": [
+          "Map 8",
+          "FB-QF",
+          46,
+          99
+        ],
+        "group": "coast",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Mixed land/water",
+          "terrain": [
+            "Steppe"
+          ],
+          "confidence": 0.88,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {
+            "4": "Low Capacity Railway"
+          },
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Steppe"
+          ],
+          "transport_crosses": true
+        }
+      },
+      {
+        "key": [
+          "Map 8",
+          "FB-QE",
+          52,
+          89
+        ],
+        "group": "coast",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Mixed land/water",
+          "terrain": [
+            "Steppe"
+          ],
+          "confidence": 0.88,
+          "has_settlement": true,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {
+            "2": "Gravel Road",
+            "5": "Low Capacity Railway"
+          },
+          "escarpment_sides": []
+        },
+        "visual": {
+          "transport_crosses": false
+        }
+      },
+      {
+        "key": [
+          "Map 8",
+          "FB-PF",
+          14,
+          71
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Woods",
+            "Swamp"
+          ],
+          "confidence": 0.88,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {
+            "0": 5,
+            "1": 5
+          },
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Woods",
+            "Swamp"
+          ],
+          "transport_crosses": false
+        }
+      },
+      {
+        "key": [
+          "Map 8",
+          "FB-QF",
+          16,
+          89
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Steppe"
+          ],
+          "confidence": 0.88,
+          "has_settlement": true,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {
+            "0": "Low Capacity Railway",
+            "4": "Low Capacity Railway"
+          },
+          "escarpment_sides": [
+            4
+          ]
+        },
+        "visual": {
+          "terrain": [
+            "Steppe"
+          ],
+          "transport_crosses": true
+        }
+      },
+      {
+        "key": [
+          "Map 8",
+          "FB-PF",
+          41,
+          54
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Mountain"
+          ],
+          "confidence": 0.88,
+          "has_settlement": true,
+          "settlement_candidate": "Point of Interest",
+          "settlement_location": [
+            7088,
+            4592
+          ],
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {
+            "2": 5,
+            "3": 5
+          },
+          "transport_sides": {
+            "0": "Low Capacity Railway",
+            "1": "Low Capacity Railway",
+            "4": "Low Capacity Railway"
+          },
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Mountain"
+          ],
+          "transport_crosses": true,
+          "settlement": "Point of Interest"
+        }
+      },
+      {
+        "key": [
+          "Map 8",
+          "FB-QF",
+          44,
+          85
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Steppe"
+          ],
+          "confidence": 0.88,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Steppe"
+          ],
+          "transport_crosses": false
+        }
+      },
+      {
+        "key": [
+          "Map 8",
+          "FB-PE",
+          53,
+          51
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Hills",
+            "Woods"
+          ],
+          "confidence": 0.88,
+          "has_settlement": true,
+          "settlement_candidate": "Point of Interest",
+          "settlement_location": [
+            6684,
+            5943
+          ],
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {
+            "4": 7,
+            "5": 5
+          },
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Hills",
+            "Woods"
+          ],
+          "transport_crosses": true,
+          "settlement": "Point of Interest"
+        }
+      },
+      {
+        "key": [
+          "Map 9",
+          "FB-SF",
+          34,
+          51
+        ],
+        "group": "strict",
+        "candidate_terrain": "Desert",
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Desert"
+          ],
+          "confidence": 0.96,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Desert"
+          ],
+          "transport_crosses": false
+        }
+      },
+      {
+        "key": [
+          "Map 9",
+          "FB-SF",
+          40,
+          54
+        ],
+        "group": "strict",
+        "candidate_terrain": "Desert",
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Desert"
+          ],
+          "confidence": 0.96,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Desert"
+          ],
+          "transport_crosses": false
+        }
+      },
+      {
+        "key": [
+          "Map 9",
+          "FB-SF",
+          41,
+          48
+        ],
+        "group": "strict",
+        "candidate_terrain": "Desert",
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Desert"
+          ],
+          "confidence": 0.96,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Desert"
+          ],
+          "transport_crosses": false
+        }
+      },
+      {
+        "key": [
+          "Map 9",
+          "FB-SF",
+          28,
+          69
+        ],
+        "group": "coast",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Mixed land/water",
+          "terrain": [
+            "Steppe"
+          ],
+          "confidence": 0.88,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {
+            "0": "Low Capacity Railway"
+          },
+          "escarpment_sides": []
+        },
+        "visual": {}
+      },
+      {
+        "key": [
+          "Map 9",
+          "FB-SF",
+          31,
+          69
+        ],
+        "group": "coast",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Mixed land/water",
+          "terrain": [
+            "Swamp"
+          ],
+          "confidence": 0.88,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Swamp"
+          ]
+        }
+      },
+      {
+        "key": [
+          "Map 9",
+          "FB-SF",
+          25,
+          53
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Steppe"
+          ],
+          "confidence": 0.96,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Steppe"
+          ],
+          "transport_crosses": false
+        }
+      },
+      {
+        "key": [
+          "Map 9",
+          "FB-QF",
+          12,
+          6
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Woods"
+          ],
+          "confidence": 0.88,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {
+            "3": 4,
+            "4": 7,
+            "5": 4
+          },
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Woods"
+          ],
+          "transport_crosses": false
+        }
+      },
+      {
+        "key": [
+          "Map 9",
+          "FB-SF",
+          42,
+          54
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Desert"
+          ],
+          "confidence": 0.96,
+          "has_settlement": false,
+          "settlement_candidate": null,
+          "settlement_location": null,
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Desert"
+          ],
+          "transport_crosses": false
+        }
+      },
+      {
+        "key": [
+          "Map 9",
+          "FB-RF",
+          15,
+          41
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Steppe"
+          ],
+          "confidence": 0.88,
+          "has_settlement": true,
+          "settlement_candidate": "Point of Interest",
+          "settlement_location": [
+            5326,
+            1675
+          ],
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {},
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Steppe"
+          ],
+          "transport_crosses": true,
+          "settlement": "Point of Interest"
+        }
+      },
+      {
+        "key": [
+          "Map 9",
+          "FB-QF",
+          14,
+          5
+        ],
+        "group": "land",
+        "candidate_terrain": null,
+        "prediction": {
+          "surface": "Land",
+          "terrain": [
+            "Steppe"
+          ],
+          "confidence": 0.88,
+          "has_settlement": true,
+          "settlement_candidate": "Point of Interest",
+          "settlement_location": [
+            527,
+            1512
+          ],
+          "port_candidate": null,
+          "port_location": null,
+          "river_candidates": {},
+          "transport_sides": {
+            "4": "Low Capacity Railway",
+            "5": "Low Capacity Railway"
+          },
+          "escarpment_sides": []
+        },
+        "visual": {
+          "terrain": [
+            "Steppe"
+          ],
+          "transport_crosses": true,
+          "settlement": "Point of Interest"
+        }
+      }
+    ]
+  },
+  "pilot": {
+    "plan": {
+      "version": "uniform_native_land_v1",
+      "board": "Map 9",
+      "terrain_sha256": "30e2ccbb55cee401b1ce84576df6701d33c708fab2d0164081a2a2e5dae55b39",
+      "transport_sha256": "616f52fff1ece5733137b392ae49630be611544f85e51ae8a48fcb1598be3672",
+      "accepted": [
+        {
+          "key": [
+            "Map 9",
+            "FB-SF",
+            29,
+            43
+          ],
+          "terrain": "Desert"
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-SE",
+            53,
+            45
+          ],
+          "terrain": "Desert"
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-SF",
+            45,
+            70
+          ],
+          "terrain": "Sandy Desert"
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-SF",
+            48,
+            54
+          ],
+          "terrain": "Desert"
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-SF",
+            46,
+            52
+          ],
+          "terrain": "Desert"
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-SF",
+            47,
+            65
+          ],
+          "terrain": "Sandy Desert"
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-SF",
+            37,
+            49
+          ],
+          "terrain": "Desert"
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-SF",
+            34,
+            72
+          ],
+          "terrain": "Desert"
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-SF",
+            47,
+            55
+          ],
+          "terrain": "Desert"
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-SF",
+            34,
+            52
+          ],
+          "terrain": "Desert"
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-SF",
+            41,
+            51
+          ],
+          "terrain": "Desert"
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-SF",
+            47,
+            56
+          ],
+          "terrain": "Desert"
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-SE",
+            52,
+            61
+          ],
+          "terrain": "Sandy Desert"
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-SF",
+            45,
+            58
+          ],
+          "terrain": "Sandy Desert"
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-SF",
+            48,
+            49
+          ],
+          "terrain": "Desert"
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-SF",
+            34,
+            43
+          ],
+          "terrain": "Desert"
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-SF",
+            49,
+            49
+          ],
+          "terrain": "Desert"
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-SF",
+            33,
+            56
+          ],
+          "terrain": "Desert"
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-SF",
+            39,
+            61
+          ],
+          "terrain": "Desert"
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-SE",
+            53,
+            53
+          ],
+          "terrain": "Desert"
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-SF",
+            48,
+            53
+          ],
+          "terrain": "Desert"
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-SE",
+            54,
+            53
+          ],
+          "terrain": "Desert"
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-SF",
+            40,
+            54
+          ],
+          "terrain": "Desert"
+        },
+        {
+          "key": [
+            "Map 9",
+            "FB-SF",
+            45,
+            55
+          ],
+          "terrain": "Desert"
+        }
+      ]
+    },
+    "result": {
+      "batch": {
+        "Desert": 20,
+        "Sandy Desert": 4
+      },
+      "map9_before": {
+        "terrain": 3834,
+        "details": 3834,
+        "transport": 3852,
+        "either": 3852,
+        "full": 63
+      },
+      "map9_after": {
+        "terrain": 3810,
+        "details": 3834,
+        "transport": 3852,
+        "either": 3852,
+        "full": 63
+      },
+      "campaign_before": {
+        "terrain": 25041,
+        "details": 25041,
+        "transport": 23362,
+        "either": 29448,
+        "full": 4854
+      },
+      "campaign_after": {
+        "terrain": 25017,
+        "details": 25041,
+        "transport": 23362,
+        "either": 29448,
+        "full": 4854
+      }
+    }
+  }
+}
