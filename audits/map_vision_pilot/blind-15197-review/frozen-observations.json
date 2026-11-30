@@ -1,0 +1,7720 @@
+{
+  "sample": "audits\\map_vision_pilot\\hex-priority-14197\\unscored-artwork-sample.json",
+  "sample_sha256": "9dd8fd73e7e489206a6e6a6b351ef6b4a0db9d05ef1c03e9b25969ea76386e9e",
+  "independent_evaluation": true,
+  "legend": "reference/charts/UICFB.pdf, PDF page 4",
+  "legend_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "board_artwork_sha256": {
+    "assets/maps/Map 05.BHB.png": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868",
+    "assets/maps/Map 09.FB.png": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd",
+    "assets/maps/Map 11.FBMNMKx.png": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a",
+    "assets/maps/Map 12.FBMN.png": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7",
+    "assets\\maps\\Map 08.HFB.png": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003",
+    "assets\\maps\\Map 11.FBMNMKx.png": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+  },
+  "sheet_sha256": {
+    "context-1.png": "1aac2cc2f9e3e9898cdfa24e58f55cca1403da7619e5c60d19e75cc1a0d20592",
+    "context-2.png": "07a78303d59be7e294f1434744642dc5e0846dab66c3d85ca7933d7d4938b4a2",
+    "context-3.png": "c30a3ef1068e7e1d734c0e24b09b43b8860c8f5de68f0a08e555c805e3e68f52",
+    "context-4.png": "3cc34d3e8e3d3e17dca72302c2f18638c86b2ca756bd91ee07a8154c778c27c5",
+    "context-5.png": "c668e83159f9ba9de8389a094469ecfc41f0c1d3b5403897e6e2a165570d1335",
+    "context-6.png": "739e7ec29559fbd2fed15ce190e62a3b3444dfd34b45a31beb7cc70880bab7dc",
+    "sample-01.png": "a7bd8ab9335a5dfd445cdc8ff9b122594440551d6465819f915f3a47da3079e1",
+    "sample-02.png": "d72aaa324925aae5da75307e767ec42fbd4fcd88a09fbb55243cb2cbbdb41faa",
+    "sample-03.png": "3947d29825028b0d47df6fb3c4f1ce4799da27d47d2d9a0bdfda4bd295a3e9cf",
+    "sample-04.png": "edd0c5cba6eecfd698e3db199013c88cedf81b3fd979bde08aba73a368682b40",
+    "sample-05.png": "47bff513476f985561ef48dc22c51ad3a2ddee4690fe443be98b4545a4b36fd1",
+    "sample-06.png": "ad4d6cc69bddae3caa95727d5a2e02fbe3ff4cc322518443a51b3d409eaea485",
+    "uic-page4.png": "c6c02783827d24906917096a3cb719568e6e6b9e59cc3b9f6c1d92aa3411b096"
+  },
+  "distinct_hexes": 36,
+  "distinct_edges": 213,
+  "shared_edges": [
+    {
+      "physical_edge": [
+        "Map 8",
+        [
+          268.46,
+          300.788
+        ],
+        [
+          268.46,
+          375.735
+        ]
+      ],
+      "endpoints": [
+        [
+          [
+            "Map 8",
+            "BK-SH",
+            3,
+            2
+          ],
+          4
+        ],
+        [
+          [
+            "Map 8",
+            "BK-SH",
+            3,
+            1
+          ],
+          1
+        ]
+      ],
+      "observation": "Crossing"
+    },
+    {
+      "physical_edge": [
+        "Map 8",
+        [
+          4803.966,
+          5916.309
+        ],
+        [
+          4803.966,
+          5991.136
+        ]
+      ],
+      "endpoints": [
+        [
+          [
+            "Map 8",
+            "FB-OE",
+            53,
+            37
+          ],
+          4
+        ],
+        [
+          [
+            "Map 8",
+            "FB-OE",
+            53,
+            36
+          ],
+          1
+        ]
+      ],
+      "observation": "Crossing"
+    },
+    {
+      "physical_edge": [
+        "Map 8",
+        [
+          3573.078,
+          189.201
+        ],
+        [
+          3573.078,
+          264.082
+        ]
+      ],
+      "endpoints": [
+        [
+          [
+            "Map 8",
+            "HP-C",
+            2,
+            28
+          ],
+          4
+        ],
+        [
+          [
+            "Map 8",
+            "HP-C",
+            2,
+            27
+          ],
+          1
+        ]
+      ],
+      "observation": "No crossing"
+    }
+  ],
+  "observations": [
+    {
+      "key": [
+        "Map 11",
+        "MN-PD",
+        48,
+        65
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 11",
+        [
+          8430.806,
+          5346.924
+        ],
+        [
+          8495.567,
+          5384.375
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "native_crop_xywh": [
+          8340,
+          5338,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 1
+      },
+      "visual_note": "Blue zone band and grid only.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PD",
+        48,
+        65
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 11",
+        [
+          8495.567,
+          5384.375
+        ],
+        [
+          8495.567,
+          5459.275
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "native_crop_xywh": [
+          8340,
+          5338,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 1
+      },
+      "visual_note": "Blue zone band and grid only.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PD",
+        48,
+        65
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 11",
+        [
+          8430.806,
+          5496.725
+        ],
+        [
+          8495.567,
+          5459.275
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "native_crop_xywh": [
+          8340,
+          5338,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 1
+      },
+      "visual_note": "Blue zone band and grid only.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PD",
+        48,
+        65
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 11",
+        [
+          8366.046,
+          5459.275
+        ],
+        [
+          8430.806,
+          5496.725
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "native_crop_xywh": [
+          8340,
+          5338,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 1
+      },
+      "visual_note": "Blue zone band and grid only.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PD",
+        48,
+        65
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 11",
+        [
+          8366.046,
+          5384.375
+        ],
+        [
+          8366.046,
+          5459.275
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "native_crop_xywh": [
+          8340,
+          5338,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 1
+      },
+      "visual_note": "Blue zone band and grid only.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PD",
+        48,
+        65
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 11",
+        [
+          8366.046,
+          5384.375
+        ],
+        [
+          8430.806,
+          5346.924
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "native_crop_xywh": [
+          8340,
+          5338,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 1
+      },
+      "visual_note": "Blue zone band and grid only.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        26,
+        99
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 11",
+        [
+          12836.39,
+          2875.213
+        ],
+        [
+          12901.2,
+          2912.663
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "native_crop_xywh": [
+          12745,
+          2866,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 2,
+        "context_sheet": "context-1.png",
+        "context_panel": 1,
+        "adjacent_artwork": [
+          "assets/maps/Map 12.FBMN.png"
+        ]
+      },
+      "visual_note": "Gray line crosses just northeast of the top vertex and near the southwest vertex.",
+      "observation": "Crossing",
+      "subtype_pending_reason": "Single gray continuous line follows both approaches. No tick is legible to distinguish a road from low-capacity broad-gauge rail."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        26,
+        99
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 11",
+        [
+          12901.2,
+          2912.663
+        ],
+        [
+          12901.2,
+          2987.564
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "native_crop_xywh": [
+          12745,
+          2866,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 2,
+        "context_sheet": "context-1.png",
+        "context_panel": 1,
+        "adjacent_artwork": [
+          "assets/maps/Map 12.FBMN.png"
+        ]
+      },
+      "visual_note": "Gray line crosses just northeast of the top vertex and near the southwest vertex.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        26,
+        99
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 11",
+        [
+          12836.39,
+          3025.014
+        ],
+        [
+          12901.2,
+          2987.564
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "native_crop_xywh": [
+          12745,
+          2866,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 2,
+        "context_sheet": "context-1.png",
+        "context_panel": 1,
+        "adjacent_artwork": [
+          "assets/maps/Map 12.FBMN.png"
+        ]
+      },
+      "visual_note": "Gray line crosses just northeast of the top vertex and near the southwest vertex.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        26,
+        99
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 11",
+        [
+          12771.58,
+          2987.564
+        ],
+        [
+          12836.39,
+          3025.014
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "native_crop_xywh": [
+          12745,
+          2866,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 2,
+        "context_sheet": "context-1.png",
+        "context_panel": 1,
+        "adjacent_artwork": [
+          "assets/maps/Map 12.FBMN.png"
+        ]
+      },
+      "visual_note": "Gray line crosses just northeast of the top vertex and near the southwest vertex.",
+      "observation": "Crossing",
+      "subtype_pending_reason": "Single gray continuous line follows both approaches. No tick is legible to distinguish a road from low-capacity broad-gauge rail."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        26,
+        99
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 11",
+        [
+          12771.58,
+          2912.663
+        ],
+        [
+          12771.58,
+          2987.564
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "native_crop_xywh": [
+          12745,
+          2866,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 2,
+        "context_sheet": "context-1.png",
+        "context_panel": 1,
+        "adjacent_artwork": [
+          "assets/maps/Map 12.FBMN.png"
+        ]
+      },
+      "visual_note": "Gray line crosses just northeast of the top vertex and near the southwest vertex.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        26,
+        99
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 11",
+        [
+          12771.58,
+          2912.663
+        ],
+        [
+          12836.39,
+          2875.213
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "native_crop_xywh": [
+          12745,
+          2866,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 2,
+        "context_sheet": "context-1.png",
+        "context_panel": 1,
+        "adjacent_artwork": [
+          "assets/maps/Map 12.FBMN.png"
+        ]
+      },
+      "visual_note": "Gray line crosses just northeast of the top vertex and near the southwest vertex.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        1,
+        3
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          463.055,
+          38.474
+        ],
+        [
+          527.92,
+          75.947
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          372,
+          29,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 3
+      },
+      "visual_note": "Adjacent port and coastal city lettering.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        1,
+        3
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          527.92,
+          75.947
+        ],
+        [
+          527.92,
+          150.894
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          372,
+          29,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 3
+      },
+      "visual_note": "Adjacent port and coastal city lettering.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        1,
+        3
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          463.055,
+          188.368
+        ],
+        [
+          527.92,
+          150.894
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          372,
+          29,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 3
+      },
+      "visual_note": "Adjacent port and coastal city lettering.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        1,
+        3
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          398.19,
+          150.894
+        ],
+        [
+          463.055,
+          188.368
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          372,
+          29,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 3
+      },
+      "visual_note": "Adjacent port and coastal city lettering.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        1,
+        3
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          398.19,
+          75.947
+        ],
+        [
+          398.19,
+          150.894
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          372,
+          29,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 3
+      },
+      "visual_note": "Adjacent port and coastal city lettering.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        1,
+        3
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          398.19,
+          75.947
+        ],
+        [
+          463.055,
+          38.474
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          372,
+          29,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 3
+      },
+      "visual_note": "Adjacent port and coastal city lettering.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        3,
+        2
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          333.325,
+          263.315
+        ],
+        [
+          398.19,
+          300.788
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          242,
+          254,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 4,
+        "context_sheet": "context-1.png",
+        "context_panel": 2
+      },
+      "visual_note": "Utrecht western route partly under the place name continues via Gouda.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        3,
+        2
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          398.19,
+          300.788
+        ],
+        [
+          398.19,
+          375.735
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          242,
+          254,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 4,
+        "context_sheet": "context-1.png",
+        "context_panel": 2
+      },
+      "visual_note": "Utrecht western route partly under the place name continues via Gouda.",
+      "observation": "Crossing",
+      "subtype": "Low Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        3,
+        2
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          333.325,
+          413.209
+        ],
+        [
+          398.19,
+          375.735
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          242,
+          254,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 4,
+        "context_sheet": "context-1.png",
+        "context_panel": 2
+      },
+      "visual_note": "Utrecht western route partly under the place name continues via Gouda.",
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        3,
+        2
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          268.46,
+          375.735
+        ],
+        [
+          333.325,
+          413.209
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          242,
+          254,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 4,
+        "context_sheet": "context-1.png",
+        "context_panel": 2
+      },
+      "visual_note": "Utrecht western route partly under the place name continues via Gouda.",
+      "observation": "Crossing",
+      "subtype": "Low Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        3,
+        2
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          268.46,
+          300.788
+        ],
+        [
+          268.46,
+          375.735
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          242,
+          254,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 4,
+        "context_sheet": "context-1.png",
+        "context_panel": 2
+      },
+      "visual_note": "Utrecht western route partly under the place name continues via Gouda.",
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        3,
+        2
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          268.46,
+          300.788
+        ],
+        [
+          333.325,
+          263.315
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          242,
+          254,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 4,
+        "context_sheet": "context-1.png",
+        "context_panel": 2
+      },
+      "visual_note": "Utrecht western route partly under the place name continues via Gouda.",
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        35,
+        97
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          12576.592,
+          3746.008
+        ],
+        [
+          12641.385,
+          3783.455
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12486,
+          3737,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 5
+      },
+      "observation": "Crossing",
+      "subtype": "Broad Gauge High Cap RR"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        35,
+        97
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          12641.385,
+          3783.455
+        ],
+        [
+          12641.385,
+          3858.348
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12486,
+          3737,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 5
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        35,
+        97
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          12576.592,
+          3895.795
+        ],
+        [
+          12641.385,
+          3858.348
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12486,
+          3737,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 5
+      },
+      "observation": "Crossing",
+      "subtype": "Broad Gauge High Cap RR"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        35,
+        97
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          12511.799,
+          3858.348
+        ],
+        [
+          12576.592,
+          3895.795
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12486,
+          3737,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 5
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        35,
+        97
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          12511.799,
+          3783.455
+        ],
+        [
+          12511.799,
+          3858.348
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12486,
+          3737,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 5
+      },
+      "observation": "Crossing",
+      "subtype": "Broad Gauge Low Cap RR"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        35,
+        97
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          12511.799,
+          3783.455
+        ],
+        [
+          12576.592,
+          3746.008
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12486,
+          3737,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 5
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OG",
+        0,
+        37
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          4673.966,
+          -73.893
+        ],
+        [
+          4738.709,
+          -36.447
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4583,
+          -83,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 6,
+        "context_sheet": "context-1.png",
+        "context_panel": 3,
+        "adjacent_artwork": [
+          "assets/maps/Map 05.BHB.png",
+          "assets/maps/Map 11.FBMNMKx.png"
+        ]
+      },
+      "visual_note": "Coastal dots and zone band are distinct from the southeast branch.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OG",
+        0,
+        37
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          4738.709,
+          -36.447
+        ],
+        [
+          4738.709,
+          38.447
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4583,
+          -83,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 6,
+        "context_sheet": "context-1.png",
+        "context_panel": 3,
+        "adjacent_artwork": [
+          "assets/maps/Map 05.BHB.png",
+          "assets/maps/Map 11.FBMNMKx.png"
+        ]
+      },
+      "visual_note": "Coastal dots and zone band are distinct from the southeast branch.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OG",
+        0,
+        37
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          4673.966,
+          75.893
+        ],
+        [
+          4738.709,
+          38.447
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4583,
+          -83,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 6,
+        "context_sheet": "context-1.png",
+        "context_panel": 3,
+        "adjacent_artwork": [
+          "assets/maps/Map 05.BHB.png",
+          "assets/maps/Map 11.FBMNMKx.png"
+        ]
+      },
+      "visual_note": "Coastal dots and zone band are distinct from the southeast branch.",
+      "observation": "Crossing",
+      "subtype_pending_reason": "Solid dark Darlau branch crosses southeast. Its unticked style in this view does not distinguish road from railway."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OG",
+        0,
+        37
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          4609.223,
+          38.447
+        ],
+        [
+          4673.966,
+          75.893
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4583,
+          -83,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 6,
+        "context_sheet": "context-1.png",
+        "context_panel": 3,
+        "adjacent_artwork": [
+          "assets/maps/Map 05.BHB.png",
+          "assets/maps/Map 11.FBMNMKx.png"
+        ]
+      },
+      "visual_note": "Coastal dots and zone band are distinct from the southeast branch.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OG",
+        0,
+        37
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          4609.223,
+          -36.447
+        ],
+        [
+          4609.223,
+          38.447
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4583,
+          -83,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 6,
+        "context_sheet": "context-1.png",
+        "context_panel": 3,
+        "adjacent_artwork": [
+          "assets/maps/Map 05.BHB.png",
+          "assets/maps/Map 11.FBMNMKx.png"
+        ]
+      },
+      "visual_note": "Coastal dots and zone band are distinct from the southeast branch.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OG",
+        0,
+        37
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          4609.223,
+          -36.447
+        ],
+        [
+          4673.966,
+          -73.893
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4583,
+          -83,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 6,
+        "context_sheet": "context-1.png",
+        "context_panel": 3,
+        "adjacent_artwork": [
+          "assets/maps/Map 05.BHB.png",
+          "assets/maps/Map 11.FBMNMKx.png"
+        ]
+      },
+      "visual_note": "Coastal dots and zone band are distinct from the southeast branch.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        3,
+        1
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          203.595,
+          263.315
+        ],
+        [
+          268.46,
+          300.788
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          113,
+          254,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 7,
+        "context_sheet": "context-1.png",
+        "context_panel": 4
+      },
+      "visual_note": "Gouda northwest and east rails. Southwest ink stays by the neighboring city.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        3,
+        1
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          268.46,
+          300.788
+        ],
+        [
+          268.46,
+          375.735
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          113,
+          254,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 7,
+        "context_sheet": "context-1.png",
+        "context_panel": 4
+      },
+      "visual_note": "Gouda northwest and east rails. Southwest ink stays by the neighboring city.",
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        3,
+        1
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          203.595,
+          413.209
+        ],
+        [
+          268.46,
+          375.735
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          113,
+          254,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 7,
+        "context_sheet": "context-1.png",
+        "context_panel": 4
+      },
+      "visual_note": "Gouda northwest and east rails. Southwest ink stays by the neighboring city.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        3,
+        1
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          138.73,
+          375.735
+        ],
+        [
+          203.595,
+          413.209
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          113,
+          254,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 7,
+        "context_sheet": "context-1.png",
+        "context_panel": 4
+      },
+      "visual_note": "Gouda northwest and east rails. Southwest ink stays by the neighboring city.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        3,
+        1
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          138.73,
+          300.788
+        ],
+        [
+          138.73,
+          375.735
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          113,
+          254,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 7,
+        "context_sheet": "context-1.png",
+        "context_panel": 4
+      },
+      "visual_note": "Gouda northwest and east rails. Southwest ink stays by the neighboring city.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        3,
+        1
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          138.73,
+          300.788
+        ],
+        [
+          203.595,
+          263.315
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          113,
+          254,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 7,
+        "context_sheet": "context-1.png",
+        "context_panel": 4
+      },
+      "visual_note": "Gouda northwest and east rails. Southwest ink stays by the neighboring city.",
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        42
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          5516.136,
+          5878.896
+        ],
+        [
+          5580.879,
+          5916.309
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          5425,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 8
+      },
+      "visual_note": "Danube and CC zone band.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        42
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          5580.879,
+          5916.309
+        ],
+        [
+          5580.879,
+          5991.136
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          5425,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 8
+      },
+      "visual_note": "Danube and CC zone band.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        42
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          5516.136,
+          6028.549
+        ],
+        [
+          5580.879,
+          5991.136
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          5425,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 8
+      },
+      "visual_note": "Danube and CC zone band.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        42
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          5451.394,
+          5991.136
+        ],
+        [
+          5516.136,
+          6028.549
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          5425,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 8
+      },
+      "visual_note": "Danube and CC zone band.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        42
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          5451.394,
+          5916.309
+        ],
+        [
+          5451.394,
+          5991.136
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          5425,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 8
+      },
+      "visual_note": "Danube and CC zone band.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        42
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          5451.394,
+          5916.309
+        ],
+        [
+          5516.136,
+          5878.896
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          5425,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 8
+      },
+      "visual_note": "Danube and CC zone band.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        37
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          4868.709,
+          5878.896
+        ],
+        [
+          4933.451,
+          5916.309
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4778,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 9
+      },
+      "visual_note": "Single black ticked railway crosses the western border/river and northeast slope.",
+      "observation": "Crossing",
+      "subtype": "Low Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        37
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          4933.451,
+          5916.309
+        ],
+        [
+          4933.451,
+          5991.136
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4778,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 9
+      },
+      "visual_note": "Single black ticked railway crosses the western border/river and northeast slope.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        37
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          4868.709,
+          6028.549
+        ],
+        [
+          4933.451,
+          5991.136
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4778,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 9
+      },
+      "visual_note": "Single black ticked railway crosses the western border/river and northeast slope.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        37
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          4803.966,
+          5991.136
+        ],
+        [
+          4868.709,
+          6028.549
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4778,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 9
+      },
+      "visual_note": "Single black ticked railway crosses the western border/river and northeast slope.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        37
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          4803.966,
+          5916.309
+        ],
+        [
+          4803.966,
+          5991.136
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4778,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 9
+      },
+      "visual_note": "Single black ticked railway crosses the western border/river and northeast slope.",
+      "observation": "Crossing",
+      "subtype": "Low Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        37
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          4803.966,
+          5916.309
+        ],
+        [
+          4868.709,
+          5878.896
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4778,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 9
+      },
+      "visual_note": "Single black ticked railway crosses the western border/river and northeast slope.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        2,
+        0
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          9.0,
+          150.894
+        ],
+        [
+          73.865,
+          188.368
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          -82,
+          142,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 10,
+        "context_sheet": "context-2.png",
+        "context_panel": 1
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        2,
+        0
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          73.865,
+          188.368
+        ],
+        [
+          73.865,
+          263.315
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          -82,
+          142,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 10,
+        "context_sheet": "context-2.png",
+        "context_panel": 1
+      },
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        2,
+        0
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          9.0,
+          300.788
+        ],
+        [
+          73.865,
+          263.315
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          -82,
+          142,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 10,
+        "context_sheet": "context-2.png",
+        "context_panel": 1
+      },
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        2,
+        0
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          -55.865,
+          263.315
+        ],
+        [
+          9.0,
+          300.788
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          -82,
+          142,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 10,
+        "context_sheet": "context-2.png",
+        "context_panel": 1
+      },
+      "observation": "Deferred",
+      "reason": "West board limit removes the southwest approach and vertex beside the port/city overprint."
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        2,
+        0
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          -55.865,
+          188.368
+        ],
+        [
+          -55.865,
+          263.315
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          -82,
+          142,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 10,
+        "context_sheet": "context-2.png",
+        "context_panel": 1
+      },
+      "observation": "Deferred",
+      "reason": "Entire western side and approaches are beyond the available campaign sheet."
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        2,
+        0
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          -55.865,
+          188.368
+        ],
+        [
+          9.0,
+          150.894
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          -82,
+          142,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 10,
+        "context_sheet": "context-2.png",
+        "context_panel": 1
+      },
+      "observation": "Deferred",
+      "reason": "West board limit removes much of the northwest side and its approaches near the top vertex."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        82
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          10568.816,
+          5879.136
+        ],
+        [
+          10633.559,
+          5916.549
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          10478,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 11
+      },
+      "visual_note": "Track crosses northwestern and southeastern slopes. Coastal dots stay on the water side.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        82
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          10633.559,
+          5916.549
+        ],
+        [
+          10633.559,
+          5991.376
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          10478,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 11
+      },
+      "visual_note": "Track crosses northwestern and southeastern slopes. Coastal dots stay on the water side.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        82
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          10568.816,
+          6028.789
+        ],
+        [
+          10633.559,
+          5991.376
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          10478,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 11
+      },
+      "visual_note": "Track crosses northwestern and southeastern slopes. Coastal dots stay on the water side.",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        82
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          10504.073,
+          5991.376
+        ],
+        [
+          10568.816,
+          6028.789
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          10478,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 11
+      },
+      "visual_note": "Track crosses northwestern and southeastern slopes. Coastal dots stay on the water side.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        82
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          10504.073,
+          5916.549
+        ],
+        [
+          10504.073,
+          5991.376
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          10478,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 11
+      },
+      "visual_note": "Track crosses northwestern and southeastern slopes. Coastal dots stay on the water side.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        82
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          10504.073,
+          5916.549
+        ],
+        [
+          10568.816,
+          5879.136
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          10478,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 11
+      },
+      "visual_note": "Track crosses northwestern and southeastern slopes. Coastal dots stay on the water side.",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        2,
+        28
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          3637.843,
+          151.761
+        ],
+        [
+          3702.608,
+          189.201
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          3547,
+          143,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 12
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        2,
+        28
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          3702.608,
+          189.201
+        ],
+        [
+          3702.608,
+          264.082
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          3547,
+          143,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 12
+      },
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        2,
+        28
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          3637.843,
+          301.522
+        ],
+        [
+          3702.608,
+          264.082
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          3547,
+          143,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 12
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        2,
+        28
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          3573.078,
+          264.082
+        ],
+        [
+          3637.843,
+          301.522
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          3547,
+          143,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 12
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        2,
+        28
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          3573.078,
+          189.201
+        ],
+        [
+          3573.078,
+          264.082
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          3547,
+          143,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 12
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        2,
+        28
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          3573.078,
+          189.201
+        ],
+        [
+          3637.843,
+          151.761
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          3547,
+          143,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 12
+      },
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        2,
+        27
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          3508.313,
+          151.761
+        ],
+        [
+          3573.078,
+          189.201
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          3417,
+          143,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 13
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        2,
+        27
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          3573.078,
+          189.201
+        ],
+        [
+          3573.078,
+          264.082
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          3417,
+          143,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 13
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        2,
+        27
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          3508.313,
+          301.522
+        ],
+        [
+          3573.078,
+          264.082
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          3417,
+          143,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 13
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        2,
+        27
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          3443.548,
+          264.082
+        ],
+        [
+          3508.313,
+          301.522
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          3417,
+          143,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 13
+      },
+      "observation": "Crossing",
+      "subtype": "Low Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        2,
+        27
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          3443.548,
+          189.201
+        ],
+        [
+          3443.548,
+          264.082
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          3417,
+          143,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 13
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        2,
+        27
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          3443.548,
+          189.201
+        ],
+        [
+          3508.313,
+          151.761
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          3417,
+          143,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 13
+      },
+      "observation": "Crossing",
+      "subtype": "Low Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        28,
+        35
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          4543.495,
+          3071.628
+        ],
+        [
+          4608.287,
+          3109.075
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4452,
+          3063,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 14,
+        "context_sheet": "context-2.png",
+        "context_panel": 2
+      },
+      "visual_note": "Zlin northwest and east paired rails are continuous.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        28,
+        35
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          4608.287,
+          3109.075
+        ],
+        [
+          4608.287,
+          3183.968
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4452,
+          3063,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 14,
+        "context_sheet": "context-2.png",
+        "context_panel": 2
+      },
+      "visual_note": "Zlin northwest and east paired rails are continuous.",
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        28,
+        35
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          4543.495,
+          3221.415
+        ],
+        [
+          4608.287,
+          3183.968
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4452,
+          3063,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 14,
+        "context_sheet": "context-2.png",
+        "context_panel": 2
+      },
+      "visual_note": "Zlin northwest and east paired rails are continuous.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        28,
+        35
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          4478.702,
+          3183.968
+        ],
+        [
+          4543.495,
+          3221.415
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4452,
+          3063,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 14,
+        "context_sheet": "context-2.png",
+        "context_panel": 2
+      },
+      "visual_note": "Zlin northwest and east paired rails are continuous.",
+      "observation": "Deferred",
+      "reason": "Board mask covers the lower-left vertex and adjoining approach beside the border and river."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        28,
+        35
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          4478.702,
+          3109.075
+        ],
+        [
+          4478.702,
+          3183.968
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4452,
+          3063,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 14,
+        "context_sheet": "context-2.png",
+        "context_panel": 2
+      },
+      "visual_note": "Zlin northwest and east paired rails are continuous.",
+      "observation": "Deferred",
+      "reason": "Two rails head west from Zlin but the artwork mask cuts them off before the shared side."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        28,
+        35
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          4478.702,
+          3109.075
+        ],
+        [
+          4543.495,
+          3071.628
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4452,
+          3063,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 14,
+        "context_sheet": "context-2.png",
+        "context_panel": 2
+      },
+      "visual_note": "Zlin northwest and east paired rails are continuous.",
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        0,
+        25
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          3249.252,
+          -72.88
+        ],
+        [
+          3314.018,
+          -35.44
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          3158,
+          -82,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 15,
+        "context_sheet": "context-2.png",
+        "context_panel": 3,
+        "adjacent_artwork": [
+          "assets/maps/Map 05.BHB.png"
+        ]
+      },
+      "visual_note": "Original Map 5 supplies the missing northern approach.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        0,
+        25
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          3314.018,
+          -35.44
+        ],
+        [
+          3314.018,
+          39.44
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          3158,
+          -82,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 15,
+        "context_sheet": "context-2.png",
+        "context_panel": 3,
+        "adjacent_artwork": [
+          "assets/maps/Map 05.BHB.png"
+        ]
+      },
+      "visual_note": "Original Map 5 supplies the missing northern approach.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        0,
+        25
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          3249.252,
+          76.88
+        ],
+        [
+          3314.018,
+          39.44
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          3158,
+          -82,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 15,
+        "context_sheet": "context-2.png",
+        "context_panel": 3,
+        "adjacent_artwork": [
+          "assets/maps/Map 05.BHB.png"
+        ]
+      },
+      "visual_note": "Original Map 5 supplies the missing northern approach.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        0,
+        25
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          3184.487,
+          39.44
+        ],
+        [
+          3249.252,
+          76.88
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          3158,
+          -82,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 15,
+        "context_sheet": "context-2.png",
+        "context_panel": 3,
+        "adjacent_artwork": [
+          "assets/maps/Map 05.BHB.png"
+        ]
+      },
+      "visual_note": "Original Map 5 supplies the missing northern approach.",
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        0,
+        25
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          3184.487,
+          -35.44
+        ],
+        [
+          3184.487,
+          39.44
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          3158,
+          -82,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 15,
+        "context_sheet": "context-2.png",
+        "context_panel": 3,
+        "adjacent_artwork": [
+          "assets/maps/Map 05.BHB.png"
+        ]
+      },
+      "visual_note": "Original Map 5 supplies the missing northern approach.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        0,
+        25
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          3184.487,
+          -35.44
+        ],
+        [
+          3249.252,
+          -72.88
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          3158,
+          -82,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 15,
+        "context_sheet": "context-2.png",
+        "context_panel": 3,
+        "adjacent_artwork": [
+          "assets/maps/Map 05.BHB.png"
+        ]
+      },
+      "visual_note": "Original Map 5 supplies the missing northern approach.",
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        36
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          4739.223,
+          5878.896
+        ],
+        [
+          4803.966,
+          5916.309
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4648,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 16
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        36
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          4803.966,
+          5916.309
+        ],
+        [
+          4803.966,
+          5991.136
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4648,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 16
+      },
+      "observation": "Crossing",
+      "subtype": "Low Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        36
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          4739.223,
+          6028.549
+        ],
+        [
+          4803.966,
+          5991.136
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4648,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 16
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        36
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          4674.48,
+          5991.136
+        ],
+        [
+          4739.223,
+          6028.549
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4648,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 16
+      },
+      "observation": "Crossing",
+      "subtype": "Low Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        36
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          4674.48,
+          5916.309
+        ],
+        [
+          4674.48,
+          5991.136
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4648,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 16
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        36
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          4674.48,
+          5916.309
+        ],
+        [
+          4739.223,
+          5878.896
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4648,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 16
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        29,
+        36
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          4737.873,
+          3183.968
+        ],
+        [
+          4802.666,
+          3221.415
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4647,
+          3175,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 17,
+        "context_sheet": "context-2.png",
+        "context_panel": 4
+      },
+      "visual_note": "Thick border follows the upper sides. Four railway approaches meet in Trencin.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        29,
+        36
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          4802.666,
+          3221.415
+        ],
+        [
+          4802.666,
+          3296.308
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4647,
+          3175,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 17,
+        "context_sheet": "context-2.png",
+        "context_panel": 4
+      },
+      "visual_note": "Thick border follows the upper sides. Four railway approaches meet in Trencin.",
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        29,
+        36
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          4737.873,
+          3333.755
+        ],
+        [
+          4802.666,
+          3296.308
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4647,
+          3175,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 17,
+        "context_sheet": "context-2.png",
+        "context_panel": 4
+      },
+      "visual_note": "Thick border follows the upper sides. Four railway approaches meet in Trencin.",
+      "observation": "Crossing",
+      "subtype": "Low Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        29,
+        36
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          4673.08,
+          3296.308
+        ],
+        [
+          4737.873,
+          3333.755
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4647,
+          3175,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 17,
+        "context_sheet": "context-2.png",
+        "context_panel": 4
+      },
+      "visual_note": "Thick border follows the upper sides. Four railway approaches meet in Trencin.",
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        29,
+        36
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          4673.08,
+          3221.415
+        ],
+        [
+          4673.08,
+          3296.308
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4647,
+          3175,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 17,
+        "context_sheet": "context-2.png",
+        "context_panel": 4
+      },
+      "visual_note": "Thick border follows the upper sides. Four railway approaches meet in Trencin.",
+      "observation": "Crossing",
+      "subtype": "Low Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        29,
+        36
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          4673.08,
+          3221.415
+        ],
+        [
+          4737.873,
+          3183.968
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4647,
+          3175,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 17,
+        "context_sheet": "context-2.png",
+        "context_panel": 4
+      },
+      "visual_note": "Thick border follows the upper sides. Four railway approaches meet in Trencin.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        31,
+        97
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          12576.592,
+          3296.648
+        ],
+        [
+          12641.385,
+          3334.095
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12486,
+          3288,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 18
+      },
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        31,
+        97
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          12641.385,
+          3334.095
+        ],
+        [
+          12641.385,
+          3408.988
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12486,
+          3288,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 18
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        31,
+        97
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          12576.592,
+          3446.435
+        ],
+        [
+          12641.385,
+          3408.988
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12486,
+          3288,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 18
+      },
+      "observation": "Crossing",
+      "subtype": "Broad Gauge Low Cap RR"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        31,
+        97
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          12511.799,
+          3408.988
+        ],
+        [
+          12576.592,
+          3446.435
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12486,
+          3288,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 18
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        31,
+        97
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          12511.799,
+          3334.095
+        ],
+        [
+          12511.799,
+          3408.988
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12486,
+          3288,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 18
+      },
+      "observation": "Crossing",
+      "subtype": "Broad Gauge Low Cap RR"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        31,
+        97
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          12511.799,
+          3334.095
+        ],
+        [
+          12576.592,
+          3296.648
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12486,
+          3288,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 18
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        51,
+        42
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          5516.136,
+          5654.416
+        ],
+        [
+          5580.879,
+          5691.829
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          5425,
+          5645,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 19,
+        "context_sheet": "context-3.png",
+        "context_panel": 1
+      },
+      "visual_note": "Black railway crosses bed/number overprint. Border and zone ink follow separate paths.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        51,
+        42
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          5580.879,
+          5691.829
+        ],
+        [
+          5580.879,
+          5766.656
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          5425,
+          5645,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 19,
+        "context_sheet": "context-3.png",
+        "context_panel": 1
+      },
+      "visual_note": "Black railway crosses bed/number overprint. Border and zone ink follow separate paths.",
+      "observation": "Crossing",
+      "subtype": "Low Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        51,
+        42
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          5516.136,
+          5804.069
+        ],
+        [
+          5580.879,
+          5766.656
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          5425,
+          5645,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 19,
+        "context_sheet": "context-3.png",
+        "context_panel": 1
+      },
+      "visual_note": "Black railway crosses bed/number overprint. Border and zone ink follow separate paths.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        51,
+        42
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          5451.394,
+          5766.656
+        ],
+        [
+          5516.136,
+          5804.069
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          5425,
+          5645,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 19,
+        "context_sheet": "context-3.png",
+        "context_panel": 1
+      },
+      "visual_note": "Black railway crosses bed/number overprint. Border and zone ink follow separate paths.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        51,
+        42
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          5451.394,
+          5691.829
+        ],
+        [
+          5451.394,
+          5766.656
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          5425,
+          5645,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 19,
+        "context_sheet": "context-3.png",
+        "context_panel": 1
+      },
+      "visual_note": "Black railway crosses bed/number overprint. Border and zone ink follow separate paths.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        51,
+        42
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          5451.394,
+          5691.829
+        ],
+        [
+          5516.136,
+          5654.416
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          5425,
+          5645,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 19,
+        "context_sheet": "context-3.png",
+        "context_panel": 1
+      },
+      "visual_note": "Black railway crosses bed/number overprint. Border and zone ink follow separate paths.",
+      "observation": "Crossing",
+      "subtype": "Low Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        1,
+        78
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          10180.467,
+          38.447
+        ],
+        [
+          10245.259,
+          75.893
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          10089,
+          29,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 20,
+        "context_sheet": "context-3.png",
+        "context_panel": 2
+      },
+      "visual_note": "Paired gray rail approaches the top vertex just on its northeast side.",
+      "observation": "Crossing",
+      "subtype": "Broad Gauge High Cap RR"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        1,
+        78
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          10245.259,
+          75.893
+        ],
+        [
+          10245.259,
+          150.787
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          10089,
+          29,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 20,
+        "context_sheet": "context-3.png",
+        "context_panel": 2
+      },
+      "visual_note": "Paired gray rail approaches the top vertex just on its northeast side.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        1,
+        78
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          10180.467,
+          188.233
+        ],
+        [
+          10245.259,
+          150.787
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          10089,
+          29,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 20,
+        "context_sheet": "context-3.png",
+        "context_panel": 2
+      },
+      "visual_note": "Paired gray rail approaches the top vertex just on its northeast side.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        1,
+        78
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          10115.674,
+          150.787
+        ],
+        [
+          10180.467,
+          188.233
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          10089,
+          29,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 20,
+        "context_sheet": "context-3.png",
+        "context_panel": 2
+      },
+      "visual_note": "Paired gray rail approaches the top vertex just on its northeast side.",
+      "observation": "Crossing",
+      "subtype": "Broad Gauge High Cap RR"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        1,
+        78
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          10115.674,
+          75.893
+        ],
+        [
+          10115.674,
+          150.787
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          10089,
+          29,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 20,
+        "context_sheet": "context-3.png",
+        "context_panel": 2
+      },
+      "visual_note": "Paired gray rail approaches the top vertex just on its northeast side.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        1,
+        78
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          10115.674,
+          75.893
+        ],
+        [
+          10180.467,
+          38.447
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          10089,
+          29,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 20,
+        "context_sheet": "context-3.png",
+        "context_panel": 2
+      },
+      "visual_note": "Paired gray rail approaches the top vertex just on its northeast side.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        5,
+        1
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          203.595,
+          488.156
+        ],
+        [
+          268.46,
+          525.63
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          113,
+          479,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 21,
+        "context_sheet": "context-3.png",
+        "context_panel": 3
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        5,
+        1
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          268.46,
+          525.63
+        ],
+        [
+          268.46,
+          600.577
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          113,
+          479,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 21,
+        "context_sheet": "context-3.png",
+        "context_panel": 3
+      },
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        5,
+        1
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          203.595,
+          638.05
+        ],
+        [
+          268.46,
+          600.577
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          113,
+          479,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 21,
+        "context_sheet": "context-3.png",
+        "context_panel": 3
+      },
+      "observation": "Deferred",
+      "reason": "Horizontal mask cuts the southern approach at the city symbol before the shared side."
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        5,
+        1
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          138.73,
+          600.577
+        ],
+        [
+          203.595,
+          638.05
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          113,
+          479,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 21,
+        "context_sheet": "context-3.png",
+        "context_panel": 3
+      },
+      "observation": "Deferred",
+      "reason": "Horizontal artwork mask removes the southwest side and adjoining branch below the city."
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        5,
+        1
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          138.73,
+          525.63
+        ],
+        [
+          138.73,
+          600.577
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          113,
+          479,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 21,
+        "context_sheet": "context-3.png",
+        "context_panel": 3
+      },
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        5,
+        1
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          138.73,
+          525.63
+        ],
+        [
+          203.595,
+          488.156
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          113,
+          479,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 21,
+        "context_sheet": "context-3.png",
+        "context_panel": 3
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        5,
+        3
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          463.055,
+          488.156
+        ],
+        [
+          527.92,
+          525.63
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          372,
+          479,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 22,
+        "context_sheet": "context-3.png",
+        "context_panel": 4
+      },
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        5,
+        3
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          527.92,
+          525.63
+        ],
+        [
+          527.92,
+          600.577
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          372,
+          479,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 22,
+        "context_sheet": "context-3.png",
+        "context_panel": 4
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        5,
+        3
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          463.055,
+          638.05
+        ],
+        [
+          527.92,
+          600.577
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          372,
+          479,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 22,
+        "context_sheet": "context-3.png",
+        "context_panel": 4
+      },
+      "observation": "Deferred",
+      "reason": "Horizontal mask removes the southeast side and neighboring approach below the border vertex."
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        5,
+        3
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          398.19,
+          600.577
+        ],
+        [
+          463.055,
+          638.05
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          372,
+          479,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 22,
+        "context_sheet": "context-3.png",
+        "context_panel": 4
+      },
+      "observation": "Deferred",
+      "reason": "Gray southwest branch points toward the side but disappears into the horizontal mask before reaching it."
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        5,
+        3
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          398.19,
+          525.63
+        ],
+        [
+          398.19,
+          600.577
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          372,
+          479,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 22,
+        "context_sheet": "context-3.png",
+        "context_panel": 4
+      },
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        5,
+        3
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          398.19,
+          525.63
+        ],
+        [
+          463.055,
+          488.156
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          372,
+          479,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 22,
+        "context_sheet": "context-3.png",
+        "context_panel": 4
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        40
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          5257.165,
+          5878.896
+        ],
+        [
+          5321.908,
+          5916.309
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          5166,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 23,
+        "context_sheet": "context-4.png",
+        "context_panel": 1
+      },
+      "observation": "Crossing",
+      "subtype": "Low Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        40
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          5321.908,
+          5916.309
+        ],
+        [
+          5321.908,
+          5991.136
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          5166,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 23,
+        "context_sheet": "context-4.png",
+        "context_panel": 1
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        40
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          5257.165,
+          6028.549
+        ],
+        [
+          5321.908,
+          5991.136
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          5166,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 23,
+        "context_sheet": "context-4.png",
+        "context_panel": 1
+      },
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        40
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          5192.422,
+          5991.136
+        ],
+        [
+          5257.165,
+          6028.549
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          5166,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 23,
+        "context_sheet": "context-4.png",
+        "context_panel": 1
+      },
+      "observation": "Crossing",
+      "subtype": "Low Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        40
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          5192.422,
+          5916.309
+        ],
+        [
+          5192.422,
+          5991.136
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          5166,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 23,
+        "context_sheet": "context-4.png",
+        "context_panel": 1
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        40
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          5192.422,
+          5916.309
+        ],
+        [
+          5257.165,
+          5878.896
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          5166,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 23,
+        "context_sheet": "context-4.png",
+        "context_panel": 1
+      },
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        3,
+        99
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          12835.763,
+          151.127
+        ],
+        [
+          12900.556,
+          188.573
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          142,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 24,
+        "context_sheet": "context-4.png",
+        "context_panel": 2,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "Nearby double rail remains outside the southwest corner.",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        3,
+        99
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          12900.556,
+          188.573
+        ],
+        [
+          12900.556,
+          263.467
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          142,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 24,
+        "context_sheet": "context-4.png",
+        "context_panel": 2,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "Nearby double rail remains outside the southwest corner.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        3,
+        99
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          12835.763,
+          300.914
+        ],
+        [
+          12900.556,
+          263.467
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          142,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 24,
+        "context_sheet": "context-4.png",
+        "context_panel": 2,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "Nearby double rail remains outside the southwest corner.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        3,
+        99
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          12770.971,
+          263.467
+        ],
+        [
+          12835.763,
+          300.914
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          142,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 24,
+        "context_sheet": "context-4.png",
+        "context_panel": 2,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "Nearby double rail remains outside the southwest corner.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        3,
+        99
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          12770.971,
+          188.573
+        ],
+        [
+          12770.971,
+          263.467
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          142,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 24,
+        "context_sheet": "context-4.png",
+        "context_panel": 2,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "Nearby double rail remains outside the southwest corner.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        3,
+        99
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          12770.971,
+          188.573
+        ],
+        [
+          12835.763,
+          151.127
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          142,
+          182,
+          168
+        ],
+        "sheet": "sample-04.png",
+        "panel": 24,
+        "context_sheet": "context-4.png",
+        "context_panel": 2,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "Nearby double rail remains outside the southwest corner.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        86
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          11086.758,
+          5879.136
+        ],
+        [
+          11151.501,
+          5916.549
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          10996,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 25
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        86
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          11151.501,
+          5916.549
+        ],
+        [
+          11151.501,
+          5991.376
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          10996,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 25
+      },
+      "observation": "Crossing",
+      "subtype": "Broad Gauge High Cap RR"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        86
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          11086.758,
+          6028.789
+        ],
+        [
+          11151.501,
+          5991.376
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          10996,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 25
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        86
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          11022.015,
+          5991.376
+        ],
+        [
+          11086.758,
+          6028.789
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          10996,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 25
+      },
+      "observation": "Crossing",
+      "subtype": "Broad Gauge High Cap RR"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        86
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          11022.015,
+          5916.549
+        ],
+        [
+          11022.015,
+          5991.376
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          10996,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 25
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        86
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          11022.015,
+          5916.549
+        ],
+        [
+          11086.758,
+          5879.136
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          10996,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 25
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        1,
+        80
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          10439.638,
+          38.447
+        ],
+        [
+          10504.43,
+          75.893
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          10349,
+          29,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 26
+      },
+      "visual_note": "Dniepr and grid with partly erased digits.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        1,
+        80
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          10504.43,
+          75.893
+        ],
+        [
+          10504.43,
+          150.787
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          10349,
+          29,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 26
+      },
+      "visual_note": "Dniepr and grid with partly erased digits.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        1,
+        80
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          10439.638,
+          188.233
+        ],
+        [
+          10504.43,
+          150.787
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          10349,
+          29,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 26
+      },
+      "visual_note": "Dniepr and grid with partly erased digits.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        1,
+        80
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          10374.845,
+          150.787
+        ],
+        [
+          10439.638,
+          188.233
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          10349,
+          29,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 26
+      },
+      "visual_note": "Dniepr and grid with partly erased digits.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        1,
+        80
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          10374.845,
+          75.893
+        ],
+        [
+          10374.845,
+          150.787
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          10349,
+          29,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 26
+      },
+      "visual_note": "Dniepr and grid with partly erased digits.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        1,
+        80
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          10374.845,
+          75.893
+        ],
+        [
+          10439.638,
+          38.447
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          10349,
+          29,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 26
+      },
+      "visual_note": "Dniepr and grid with partly erased digits.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        33,
+        99
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          12835.763,
+          3521.328
+        ],
+        [
+          12900.556,
+          3558.775
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          3512,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 27,
+        "context_sheet": "context-4.png",
+        "context_panel": 3,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "West track dashes stay in neighbor.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        33,
+        99
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          12900.556,
+          3558.775
+        ],
+        [
+          12900.556,
+          3633.668
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          3512,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 27,
+        "context_sheet": "context-4.png",
+        "context_panel": 3,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "West track dashes stay in neighbor.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        33,
+        99
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          12835.763,
+          3671.115
+        ],
+        [
+          12900.556,
+          3633.668
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          3512,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 27,
+        "context_sheet": "context-4.png",
+        "context_panel": 3,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "West track dashes stay in neighbor.",
+      "observation": "Crossing",
+      "subtype": "Broad Gauge High Cap RR"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        33,
+        99
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          12770.971,
+          3633.668
+        ],
+        [
+          12835.763,
+          3671.115
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          3512,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 27,
+        "context_sheet": "context-4.png",
+        "context_panel": 3,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "West track dashes stay in neighbor.",
+      "observation": "Deferred",
+      "reason": "Single gray Aidar branch reaches the river. The dark stroke on the opposite bank is offset and the blue overprint obscures any continuation."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        33,
+        99
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          12770.971,
+          3558.775
+        ],
+        [
+          12770.971,
+          3633.668
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          3512,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 27,
+        "context_sheet": "context-4.png",
+        "context_panel": 3,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "West track dashes stay in neighbor.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        33,
+        99
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          12770.971,
+          3558.775
+        ],
+        [
+          12835.763,
+          3521.328
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          3512,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 27,
+        "context_sheet": "context-4.png",
+        "context_panel": 3,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "West track dashes stay in neighbor.",
+      "observation": "Crossing",
+      "subtype": "Broad Gauge High Cap RR"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        7,
+        99
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          12835.763,
+          600.487
+        ],
+        [
+          12900.556,
+          637.934
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          591,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 28,
+        "context_sheet": "context-4.png",
+        "context_panel": 4,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        7,
+        99
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          12900.556,
+          637.934
+        ],
+        [
+          12900.556,
+          712.827
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          591,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 28,
+        "context_sheet": "context-4.png",
+        "context_panel": 4,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "observation": "Crossing",
+      "subtype": "Broad Gauge Low Cap RR"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        7,
+        99
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          12835.763,
+          750.274
+        ],
+        [
+          12900.556,
+          712.827
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          591,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 28,
+        "context_sheet": "context-4.png",
+        "context_panel": 4,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "observation": "Crossing",
+      "subtype": "Broad Gauge High Cap RR"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        7,
+        99
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          12770.971,
+          712.827
+        ],
+        [
+          12835.763,
+          750.274
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          591,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 28,
+        "context_sheet": "context-4.png",
+        "context_panel": 4,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "observation": "Crossing",
+      "subtype": "Broad Gauge Low Cap RR"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        7,
+        99
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          12770.971,
+          637.934
+        ],
+        [
+          12770.971,
+          712.827
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          591,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 28,
+        "context_sheet": "context-4.png",
+        "context_panel": 4,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "observation": "Crossing",
+      "subtype": "Broad Gauge High Cap RR"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        7,
+        99
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          12770.971,
+          637.934
+        ],
+        [
+          12835.763,
+          600.487
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          591,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 28,
+        "context_sheet": "context-4.png",
+        "context_panel": 4,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        34
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          4480.252,
+          5878.896
+        ],
+        [
+          4544.995,
+          5916.309
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4389,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 29,
+        "context_sheet": "context-5.png",
+        "context_panel": 1
+      },
+      "observation": "Crossing",
+      "subtype": "Low Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        34
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          4544.995,
+          5916.309
+        ],
+        [
+          4544.995,
+          5991.136
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4389,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 29,
+        "context_sheet": "context-5.png",
+        "context_panel": 1
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        34
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          4480.252,
+          6028.549
+        ],
+        [
+          4544.995,
+          5991.136
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4389,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 29,
+        "context_sheet": "context-5.png",
+        "context_panel": 1
+      },
+      "observation": "Crossing",
+      "subtype": "Low Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        34
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          4415.509,
+          5991.136
+        ],
+        [
+          4480.252,
+          6028.549
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4389,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 29,
+        "context_sheet": "context-5.png",
+        "context_panel": 1
+      },
+      "observation": "Deferred",
+      "reason": "Blank mask removes the southwest vertex and approaches west of surviving grid."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        34
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          4415.509,
+          5916.309
+        ],
+        [
+          4415.509,
+          5991.136
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4389,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 29,
+        "context_sheet": "context-5.png",
+        "context_panel": 1
+      },
+      "observation": "Deferred",
+      "reason": "Westward rail out of Tuzla hits the mask before the west side."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        34
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          4415.509,
+          5916.309
+        ],
+        [
+          4480.252,
+          5878.896
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4389,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 29,
+        "context_sheet": "context-5.png",
+        "context_panel": 1
+      },
+      "observation": "Deferred",
+      "reason": "Blank mask removes the northwest vertex and western portion of the side."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        19,
+        34
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          4478.702,
+          2060.568
+        ],
+        [
+          4543.495,
+          2098.014
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4388,
+          2051,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 30,
+        "context_sheet": "context-5.png",
+        "context_panel": 2
+      },
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        19,
+        34
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          4543.495,
+          2098.014
+        ],
+        [
+          4543.495,
+          2172.908
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4388,
+          2051,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 30,
+        "context_sheet": "context-5.png",
+        "context_panel": 2
+      },
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        19,
+        34
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          4478.702,
+          2210.354
+        ],
+        [
+          4543.495,
+          2172.908
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4388,
+          2051,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 30,
+        "context_sheet": "context-5.png",
+        "context_panel": 2
+      },
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        19,
+        34
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          4413.909,
+          2172.908
+        ],
+        [
+          4478.702,
+          2210.354
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4388,
+          2051,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 30,
+        "context_sheet": "context-5.png",
+        "context_panel": 2
+      },
+      "observation": "Deferred",
+      "reason": "A rail curves toward the lower-left mask, which obscures the crossing."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        19,
+        34
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          4413.909,
+          2098.014
+        ],
+        [
+          4413.909,
+          2172.908
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4388,
+          2051,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 30,
+        "context_sheet": "context-5.png",
+        "context_panel": 2
+      },
+      "observation": "Deferred",
+      "reason": "The artwork mask completely covers the west side and its approaches."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        19,
+        34
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          4413.909,
+          2098.014
+        ],
+        [
+          4478.702,
+          2060.568
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          4388,
+          2051,
+          182,
+          168
+        ],
+        "sheet": "sample-05.png",
+        "panel": 30,
+        "context_sheet": "context-5.png",
+        "context_panel": 2
+      },
+      "observation": "Deferred",
+      "reason": "West mask covers the northwest edge and cuts off the adjoining approach."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        45,
+        99
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          12835.763,
+          4869.409
+        ],
+        [
+          12900.556,
+          4906.855
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          4860,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 31,
+        "context_sheet": "context-5.png",
+        "context_panel": 3,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "Map 9 completes the eastern approaches.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        45,
+        99
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          12900.556,
+          4906.855
+        ],
+        [
+          12900.556,
+          4981.749
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          4860,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 31,
+        "context_sheet": "context-5.png",
+        "context_panel": 3,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "Map 9 completes the eastern approaches.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        45,
+        99
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          12835.763,
+          5019.196
+        ],
+        [
+          12900.556,
+          4981.749
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          4860,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 31,
+        "context_sheet": "context-5.png",
+        "context_panel": 3,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "Map 9 completes the eastern approaches.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        45,
+        99
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          12770.971,
+          4981.749
+        ],
+        [
+          12835.763,
+          5019.196
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          4860,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 31,
+        "context_sheet": "context-5.png",
+        "context_panel": 3,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "Map 9 completes the eastern approaches.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        45,
+        99
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          12770.971,
+          4906.855
+        ],
+        [
+          12770.971,
+          4981.749
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          4860,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 31,
+        "context_sheet": "context-5.png",
+        "context_panel": 3,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "Map 9 completes the eastern approaches.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        45,
+        99
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          12770.971,
+          4906.855
+        ],
+        [
+          12835.763,
+          4869.409
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          4860,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 31,
+        "context_sheet": "context-5.png",
+        "context_panel": 3,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "Map 9 completes the eastern approaches.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        98
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          12640.585,
+          5879.136
+        ],
+        [
+          12705.328,
+          5916.549
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12550,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 32
+      },
+      "visual_note": "Caucasus lettering and border water.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        98
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          12705.328,
+          5916.549
+        ],
+        [
+          12705.328,
+          5991.376
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12550,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 32
+      },
+      "visual_note": "Caucasus lettering and border water.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        98
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          12640.585,
+          6028.789
+        ],
+        [
+          12705.328,
+          5991.376
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12550,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 32
+      },
+      "visual_note": "Caucasus lettering and border water.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        98
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          12575.842,
+          5991.376
+        ],
+        [
+          12640.585,
+          6028.789
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12550,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 32
+      },
+      "visual_note": "Caucasus lettering and border water.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        98
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          12575.842,
+          5916.549
+        ],
+        [
+          12575.842,
+          5991.376
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12550,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 32
+      },
+      "visual_note": "Caucasus lettering and border water.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        98
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          12575.842,
+          5916.549
+        ],
+        [
+          12640.585,
+          5879.136
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12550,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 32
+      },
+      "visual_note": "Caucasus lettering and border water.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        84
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          10827.787,
+          5879.136
+        ],
+        [
+          10892.53,
+          5916.549
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          10737,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 33
+      },
+      "visual_note": "Dashed route to northeast remains beyond the hex.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        84
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          10892.53,
+          5916.549
+        ],
+        [
+          10892.53,
+          5991.376
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          10737,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 33
+      },
+      "visual_note": "Dashed route to northeast remains beyond the hex.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        84
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          10827.787,
+          6028.789
+        ],
+        [
+          10892.53,
+          5991.376
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          10737,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 33
+      },
+      "visual_note": "Dashed route to northeast remains beyond the hex.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        84
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          10763.044,
+          5991.376
+        ],
+        [
+          10827.787,
+          6028.789
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          10737,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 33
+      },
+      "visual_note": "Dashed route to northeast remains beyond the hex.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        84
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          10763.044,
+          5916.549
+        ],
+        [
+          10763.044,
+          5991.376
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          10737,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 33
+      },
+      "visual_note": "Dashed route to northeast remains beyond the hex.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        84
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          10763.044,
+          5916.549
+        ],
+        [
+          10827.787,
+          5879.136
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          10737,
+          5870,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 33
+      },
+      "visual_note": "Dashed route to northeast remains beyond the hex.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        5,
+        99
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          12835.763,
+          375.807
+        ],
+        [
+          12900.556,
+          413.254
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          367,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 34,
+        "context_sheet": "context-5.png",
+        "context_panel": 4,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "Southwest dashes and northeast rail stay in neighboring approaches.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        5,
+        99
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          12900.556,
+          413.254
+        ],
+        [
+          12900.556,
+          488.147
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          367,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 34,
+        "context_sheet": "context-5.png",
+        "context_panel": 4,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "Southwest dashes and northeast rail stay in neighboring approaches.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        5,
+        99
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          12835.763,
+          525.594
+        ],
+        [
+          12900.556,
+          488.147
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          367,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 34,
+        "context_sheet": "context-5.png",
+        "context_panel": 4,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "Southwest dashes and northeast rail stay in neighboring approaches.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        5,
+        99
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          12770.971,
+          488.147
+        ],
+        [
+          12835.763,
+          525.594
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          367,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 34,
+        "context_sheet": "context-5.png",
+        "context_panel": 4,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "Southwest dashes and northeast rail stay in neighboring approaches.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        5,
+        99
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          12770.971,
+          413.254
+        ],
+        [
+          12770.971,
+          488.147
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          367,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 34,
+        "context_sheet": "context-5.png",
+        "context_panel": 4,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "Southwest dashes and northeast rail stay in neighboring approaches.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        5,
+        99
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          12770.971,
+          413.254
+        ],
+        [
+          12835.763,
+          375.807
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          367,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 34,
+        "context_sheet": "context-5.png",
+        "context_panel": 4,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "Southwest dashes and northeast rail stay in neighboring approaches.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        31,
+        99
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          12835.763,
+          3296.648
+        ],
+        [
+          12900.556,
+          3334.095
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          3288,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 35,
+        "context_sheet": "context-6.png",
+        "context_panel": 1,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "Separate gray line stays in the northeast neighbor.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        31,
+        99
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          12900.556,
+          3334.095
+        ],
+        [
+          12900.556,
+          3408.988
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          3288,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 35,
+        "context_sheet": "context-6.png",
+        "context_panel": 1,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "Separate gray line stays in the northeast neighbor.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        31,
+        99
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          12835.763,
+          3446.435
+        ],
+        [
+          12900.556,
+          3408.988
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          3288,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 35,
+        "context_sheet": "context-6.png",
+        "context_panel": 1,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "Separate gray line stays in the northeast neighbor.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        31,
+        99
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          12770.971,
+          3408.988
+        ],
+        [
+          12835.763,
+          3446.435
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          3288,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 35,
+        "context_sheet": "context-6.png",
+        "context_panel": 1,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "Separate gray line stays in the northeast neighbor.",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        31,
+        99
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          12770.971,
+          3334.095
+        ],
+        [
+          12770.971,
+          3408.988
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          3288,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 35,
+        "context_sheet": "context-6.png",
+        "context_panel": 1,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "Separate gray line stays in the northeast neighbor.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        31,
+        99
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          12770.971,
+          3334.095
+        ],
+        [
+          12835.763,
+          3296.648
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          3288,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 35,
+        "context_sheet": "context-6.png",
+        "context_panel": 1,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "Separate gray line stays in the northeast neighbor.",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        29,
+        99
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          12835.763,
+          3071.968
+        ],
+        [
+          12900.556,
+          3109.415
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          3063,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 36,
+        "context_sheet": "context-6.png",
+        "context_panel": 2,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "Track crosses the border on northwest and east sides.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        29,
+        99
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          12900.556,
+          3109.415
+        ],
+        [
+          12900.556,
+          3184.308
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          3063,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 36,
+        "context_sheet": "context-6.png",
+        "context_panel": 2,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "Track crosses the border on northwest and east sides.",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        29,
+        99
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          12835.763,
+          3221.755
+        ],
+        [
+          12900.556,
+          3184.308
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          3063,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 36,
+        "context_sheet": "context-6.png",
+        "context_panel": 2,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "Track crosses the border on northwest and east sides.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        29,
+        99
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          12770.971,
+          3184.308
+        ],
+        [
+          12835.763,
+          3221.755
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          3063,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 36,
+        "context_sheet": "context-6.png",
+        "context_panel": 2,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "Track crosses the border on northwest and east sides.",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        29,
+        99
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          12770.971,
+          3109.415
+        ],
+        [
+          12770.971,
+          3184.308
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          3063,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 36,
+        "context_sheet": "context-6.png",
+        "context_panel": 2,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "Track crosses the border on northwest and east sides.",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        29,
+        99
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          12770.971,
+          3109.415
+        ],
+        [
+          12835.763,
+          3071.968
+        ]
+      ],
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          3063,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 36,
+        "context_sheet": "context-6.png",
+        "context_panel": 2,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "visual_note": "Track crosses the border on northwest and east sides.",
+      "observation": "Crossing",
+      "subtype": "Track"
+    }
+  ]
+}

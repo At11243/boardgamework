@@ -1,0 +1,213 @@
+{
+  "reviewer": "assistant_direct_visual",
+  "source": "native_wadi_visual_20261127",
+  "terrain_sha256": "091c4c8796be0988bdb7e890418de290edf17baaa4b8f283d6f5dd27156c72ae",
+  "transport_sha256": "ce9a5237b0170276ed78fc08eb35eaebc50bb8501aeb512a24c8fbaf1cfbf617",
+  "references": [
+    "UICFB.pdf PDF p4 Terrain Key: Desert and teal Wadi; original Map 12 native artwork and 2x source panels."
+  ],
+  "source_artwork": {
+    "Map 8": {
+      "file": "assets\\maps\\Map 08.HFB.png",
+      "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+    },
+    "Map 9": {
+      "file": "assets\\maps\\Map 09.FB.png",
+      "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+    },
+    "Map 12": {
+      "file": "assets\\maps\\Map 12.FBMN.png",
+      "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+    },
+    "Map 11": {
+      "file": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+    },
+    "Map 2": {
+      "file": "assets\\maps\\Map 02.HAB.png",
+      "sha256": "39058285481001ea3149d47c74ec41ec034408c45bb4311796318cd4d9b52dda"
+    },
+    "Map 3": {
+      "file": "assets\\maps\\Map 03.FB.png",
+      "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+    },
+    "Map 5": {
+      "file": "assets\\maps\\Map 05.BHB.png",
+      "sha256": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868"
+    },
+    "Map 6": {
+      "file": "assets\\maps\\Map 06.FB.png",
+      "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+    }
+  },
+  "proposals": [
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        43,
+        71
+      ],
+      "sheet": "expanded-desert-03.png",
+      "panel": 3,
+      "confirmed_terrain": [
+        "Desert"
+      ],
+      "surface": "Land",
+      "observations": [
+        {
+          "key": [
+            "Map 12",
+            "FB-SE",
+            43,
+            71
+          ],
+          "side": 0,
+          "waterway": "Wadi",
+          "neighbor_key": [
+            "Map 12",
+            "FB-SE",
+            42,
+            72
+          ],
+          "neighbor_side": 3
+        }
+      ]
+    }
+  ],
+  "deferrals": [
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        44,
+        72
+      ],
+      "sheet": "expanded-desert-03.png",
+      "panel": 8,
+      "confirmed_terrain": [
+        "Desert"
+      ],
+      "surface": "Land",
+      "observations": [
+        {
+          "key": [
+            "Map 12",
+            "FB-SE",
+            44,
+            72
+          ],
+          "side": 2,
+          "waterway": "Wadi",
+          "neighbor_key": [
+            "Map 12",
+            "FB-SE",
+            45,
+            72
+          ],
+          "neighbor_side": 5
+        },
+        {
+          "key": [
+            "Map 12",
+            "FB-SE",
+            44,
+            72
+          ],
+          "side": 3,
+          "waterway": "Wadi",
+          "neighbor_key": [
+            "Map 12",
+            "FB-SE",
+            45,
+            71
+          ],
+          "neighbor_side": 0
+        }
+      ],
+      "reasons": [
+        "Wadi reaches seam without one matching playable neighbor"
+      ]
+    }
+  ],
+  "detail_signoff": "Each target has only the listed Wadi sides, thin grid and Desert fill; no settlement, port, printed border, relief band, or route crossing.",
+  "before": {
+    "total": 34302,
+    "fully_verified": 13093,
+    "terrain_verified": 15611,
+    "details_verified": 13270,
+    "transport_verified": 16545
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 13094,
+    "terrain_verified": 15612,
+    "details_verified": 13271,
+    "transport_verified": 16546
+  },
+  "newly_complete": 1,
+  "shared_observation_only_hexes": 1,
+  "backup": "mapping_backups\\before-continuation-wadis-b-20261127.zip",
+  "edits": [
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        42,
+        72
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "waterway": "Wadi"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Shared Wadi observation only; no review status promoted"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        43,
+        71
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "Wadi"
+          }
+        },
+        "terrain": [
+          "Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_wadi_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_wadi_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_wadi_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target approval"
+    }
+  ],
+  "checks": [
+    "Source hashes",
+    "Canonical playable keys",
+    "Paired shared sides",
+    "No verified neighbor conflicts",
+    "No retained transport crossing conflicts",
+    "All existing values and unknown fields preserved",
+    "Exact saved-document and ZIP comparisons",
+    "Transport byte identity"
+  ]
+}

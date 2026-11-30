@@ -1,0 +1,419 @@
+{
+  "batch": "ranked-plain-t",
+  "manifest": "audits\\map_vision_pilot\\blind-15197-review\\ranked-visual-refreshed-manifest.json",
+  "review_notes": "Native artwork and printed identifiers. Kept terrain already verified. Adjacent print labels, rail strokes and lake marks outside the target were examined, with no in-target route or additional detail found.",
+  "reviews": [
+    {
+      "sheet": "ranked-steppe-01.png",
+      "image_sha256": "c8471086e7809ed8bf282bb74cd4ff58fce9a09bf13b57dd7279c13b51131b86",
+      "verify": [
+        3,
+        6,
+        20,
+        28
+      ]
+    },
+    {
+      "sheet": "ranked-steppe-02.png",
+      "image_sha256": "f09ef32c0d0cb64fd9ffad2699ec7e9a8f16a668b1696ec2da3e408aadafa09e",
+      "verify": [
+        2,
+        12,
+        13
+      ]
+    },
+    {
+      "sheet": "ranked-steppe+lakes-01.png",
+      "image_sha256": "6f7a4808eab6972fd1e393f04a333844ca224279d11a2d454341459684daec96",
+      "verify": [
+        2,
+        6
+      ]
+    },
+    {
+      "sheet": "ranked-woods-01.png",
+      "image_sha256": "7982f534bf95aff1e22bf40063eee5c577bd81ff9b20550e708d6796a82bbb4a",
+      "verify": [
+        5
+      ]
+    }
+  ],
+  "source": "native_context_visual_20261127",
+  "before": {
+    "total": 34302,
+    "fully_verified": 14560,
+    "terrain_verified": 16043,
+    "details_verified": 14668,
+    "transport_verified": 17978
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 14570,
+    "terrain_verified": 16043,
+    "details_verified": 14678,
+    "transport_verified": 17988
+  },
+  "newly_complete": 10,
+  "backup": "mapping_backups\\before-blind-15197-ranked-t-20261128.zip",
+  "edits": [
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        21,
+        31
+      ],
+      "sheet": "ranked-steppe-01.png",
+      "panel": 3,
+      "before": {
+        "weather_zone": "CD",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        24,
+        16
+      ],
+      "sheet": "ranked-steppe-01.png",
+      "panel": 6,
+      "before": {
+        "weather_zone": "HC",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        14,
+        52
+      ],
+      "sheet": "ranked-steppe-01.png",
+      "panel": 20,
+      "before": {
+        "weather_zone": "CD",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        71,
+        32
+      ],
+      "sheet": "ranked-steppe-01.png",
+      "panel": 28,
+      "before": {
+        "weather_zone": "SA28",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "common_terrain_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        3,
+        34
+      ],
+      "sheet": "ranked-steppe-02.png",
+      "panel": 2,
+      "before": {
+        "weather_zone": "CC35",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "common_terrain_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        17,
+        47
+      ],
+      "sheet": "ranked-steppe-02.png",
+      "panel": 12,
+      "before": {
+        "weather_zone": "ST11",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_steppe_v2"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        19,
+        50
+      ],
+      "sheet": "ranked-steppe-02.png",
+      "panel": 13,
+      "before": {
+        "weather_zone": "ST11",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "common_terrain_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        66,
+        54
+      ],
+      "sheet": "ranked-steppe+lakes-01.png",
+      "panel": 2,
+      "before": {
+        "weather_zone": "SA35",
+        "surface": "Land",
+        "terrain": [
+          "Steppe",
+          "Lakes"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "water_signature_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        44,
+        26
+      ],
+      "sheet": "ranked-steppe+lakes-01.png",
+      "panel": 6,
+      "before": {
+        "weather_zone": "CD1",
+        "surface": "Land",
+        "terrain": [
+          "Steppe",
+          "Lakes"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-PG",
+        70,
+        52
+      ],
+      "sheet": "ranked-woods-01.png",
+      "panel": 5,
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Woods"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "weather_zone": "CC14",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "campaign_woods_artwork_and_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    }
+  ]
+}

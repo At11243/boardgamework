@@ -1,0 +1,1230 @@
+{
+  "batch": "relief-border-aj",
+  "source": "native_side_visual_20261127",
+  "manifest": "audits\\map_vision_pilot\\target14197-corridors\\native-manifest.json",
+  "reviews": [
+    {
+      "sheet": "mountain-02.png",
+      "image_sha256": "90436c6e4201f6380a0c18e20cf1857fffc17cda02a996a77a5e928d3d2af901",
+      "observations": [
+        {
+          "panel": 1,
+          "confirmed_terrain": [
+            "Mountain"
+          ],
+          "wadi_sides": [],
+          "border_sides": [
+            0
+          ],
+          "border_type": "International Border"
+        },
+        {
+          "panel": 4,
+          "confirmed_terrain": [
+            "Mountain"
+          ],
+          "wadi_sides": [],
+          "border_sides": [
+            1,
+            2,
+            3
+          ],
+          "border_type": "International Border"
+        },
+        {
+          "panel": 10,
+          "confirmed_terrain": [
+            "Mountain"
+          ],
+          "wadi_sides": [],
+          "border_sides": [
+            0,
+            1,
+            2
+          ],
+          "border_type": "International Border"
+        },
+        {
+          "panel": 11,
+          "confirmed_terrain": [
+            "Mountain"
+          ],
+          "wadi_sides": [],
+          "border_sides": [
+            1,
+            2
+          ],
+          "border_type": "Internal Border"
+        },
+        {
+          "panel": 19,
+          "confirmed_terrain": [
+            "Mountain"
+          ],
+          "wadi_sides": [],
+          "border_sides": [
+            5,
+            0,
+            4
+          ],
+          "border_type": "International Border"
+        }
+      ]
+    },
+    {
+      "sheet": "hills-04.png",
+      "image_sha256": "a11382127eebe99330022e2978e6a035833bb39653ab384a7bbd0100c3e3c2b6",
+      "observations": [
+        {
+          "panel": 7,
+          "confirmed_terrain": [
+            "Hills"
+          ],
+          "wadi_sides": [],
+          "border_sides": [
+            5,
+            0
+          ],
+          "border_type": "International Border"
+        },
+        {
+          "panel": 14,
+          "confirmed_terrain": [
+            "Hills"
+          ],
+          "wadi_sides": [],
+          "border_sides": [
+            4,
+            3,
+            2
+          ],
+          "border_type": "Internal Border"
+        },
+        {
+          "panel": 16,
+          "confirmed_terrain": [
+            "Hills"
+          ],
+          "wadi_sides": [],
+          "border_sides": [
+            5,
+            0
+          ],
+          "border_type": "Internal Border"
+        },
+        {
+          "panel": 21,
+          "confirmed_terrain": [
+            "Hills"
+          ],
+          "wadi_sides": [],
+          "border_sides": [
+            5,
+            4,
+            1
+          ],
+          "border_type": "Internal Border"
+        }
+      ]
+    }
+  ],
+  "review_notes": "Printed numbers matched to canonical keys in side-indexed original artwork. All six transport sides empty. UIC p4 narrow Internal Border versus thick International Border explicitly distinguished; existing verified terrain retained. Peripheral roads/rails/water/neighbor names remain outside selected targets; protected endpoint conflicts defer.",
+  "references": [
+    "UICFB.pdf PDF p4: terrain colours/patterns, teal Wadi and explicitly typed border styles"
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 14114,
+    "terrain_verified": 15778,
+    "details_verified": 14266,
+    "transport_verified": 17550
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 14121,
+    "terrain_verified": 15778,
+    "details_verified": 14273,
+    "transport_verified": 17557
+  },
+  "newly_complete": 7,
+  "edits": [
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        44,
+        30
+      ],
+      "before": {
+        "weather_zone": "HC",
+        "surface": "Land",
+        "terrain": [
+          "Mountain"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126",
+        "hexsides": {
+          "4": {
+            "border": "International Border"
+          },
+          "3": {
+            "border": "International Border"
+          },
+          "2": {
+            "border": "International Border"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "patch": {},
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        45,
+        29
+      ],
+      "before": {
+        "weather_zone": "HC",
+        "surface": "Land",
+        "terrain": [
+          "Mountain"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126",
+        "hexsides": {
+          "0": {
+            "border": "International Border"
+          }
+        }
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        21,
+        67
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "surface": "Land",
+        "terrain": [
+          "Mountain"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "International Border"
+          },
+          "2": {
+            "border": "International Border"
+          },
+          "3": {
+            "border": "International Border"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        21,
+        68
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        22,
+        67
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        22,
+        68
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        71,
+        37
+      ],
+      "before": {
+        "weather_zone": "SA33",
+        "surface": "Land",
+        "terrain": [
+          "Mountain"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          },
+          "2": {
+            "border": "Internal Border"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        71,
+        38
+      ],
+      "before": {
+        "weather_zone": "SA33"
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        72,
+        38
+      ],
+      "before": {
+        "weather_zone": "SA33"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        36,
+        57
+      ],
+      "before": {
+        "weather_zone": "CC17"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        36,
+        58
+      ],
+      "before": {
+        "weather_zone": "CC17"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "border": "International Border"
+          },
+          "2": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        36,
+        59
+      ],
+      "before": {
+        "weather_zone": "CC17"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        37,
+        56
+      ],
+      "before": {
+        "weather_zone": "CC17"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        37,
+        57
+      ],
+      "before": {
+        "weather_zone": "CC17",
+        "surface": "Land",
+        "terrain": [
+          "Mountain"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "International Border"
+          },
+          "0": {
+            "border": "International Border"
+          },
+          "4": {
+            "border": "International Border"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        37,
+        58
+      ],
+      "before": {
+        "weather_zone": "CC17",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "visual_contact_review_20261126"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "International Border"
+          },
+          "0": {
+            "border": "International Border"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        45,
+        62
+      ],
+      "before": {
+        "weather_zone": "CC"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        45,
+        63
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "cnn_relief_features_visual_20261126"
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "border": "Internal Border"
+          },
+          "3": {
+            "border": "Internal Border"
+          },
+          "2": {
+            "border": "Internal Border"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        45,
+        64
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "bulk_land_woods_visual_20261126"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        46,
+        63
+      ],
+      "before": {
+        "weather_zone": "CC"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        46,
+        64
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "visual_contact_review_20261126"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "Internal Border"
+          },
+          "0": {
+            "border": "Internal Border"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    }
+  ],
+  "approvals": [
+    {
+      "panel": 1,
+      "confirmed_terrain": [
+        "Mountain"
+      ],
+      "wadi_sides": [],
+      "border_sides": [
+        0
+      ],
+      "border_type": "International Border",
+      "sheet": "mountain-02.png",
+      "key": [
+        "Map 12",
+        "FB-RE",
+        45,
+        29
+      ],
+      "clipped": false,
+      "image_sha256": "90436c6e4201f6380a0c18e20cf1857fffc17cda02a996a77a5e928d3d2af901",
+      "native_edge_band_widths": [
+        13,
+        1,
+        2,
+        2,
+        2,
+        1
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "side": 0,
+          "field": "border",
+          "value": "International Border",
+          "neighbor_key": [
+            "Map 12",
+            "FB-RE",
+            44,
+            30
+          ],
+          "neighbor_side": 3
+        }
+      ]
+    },
+    {
+      "panel": 4,
+      "confirmed_terrain": [
+        "Mountain"
+      ],
+      "wadi_sides": [],
+      "border_sides": [
+        1,
+        2,
+        3
+      ],
+      "border_type": "International Border",
+      "sheet": "mountain-02.png",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        21,
+        67
+      ],
+      "clipped": false,
+      "image_sha256": "90436c6e4201f6380a0c18e20cf1857fffc17cda02a996a77a5e928d3d2af901",
+      "native_edge_band_widths": [
+        1,
+        12,
+        13,
+        13,
+        1,
+        1
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "side": 1,
+          "field": "border",
+          "value": "International Border",
+          "neighbor_key": [
+            "Map 12",
+            "FB-SE",
+            21,
+            68
+          ],
+          "neighbor_side": 4
+        },
+        {
+          "side": 2,
+          "field": "border",
+          "value": "International Border",
+          "neighbor_key": [
+            "Map 12",
+            "FB-SE",
+            22,
+            68
+          ],
+          "neighbor_side": 5
+        },
+        {
+          "side": 3,
+          "field": "border",
+          "value": "International Border",
+          "neighbor_key": [
+            "Map 12",
+            "FB-SE",
+            22,
+            67
+          ],
+          "neighbor_side": 0
+        }
+      ]
+    },
+    {
+      "panel": 11,
+      "confirmed_terrain": [
+        "Mountain"
+      ],
+      "wadi_sides": [],
+      "border_sides": [
+        1,
+        2
+      ],
+      "border_type": "Internal Border",
+      "sheet": "mountain-02.png",
+      "key": [
+        "Map 3",
+        "FB-RH",
+        71,
+        37
+      ],
+      "clipped": false,
+      "image_sha256": "90436c6e4201f6380a0c18e20cf1857fffc17cda02a996a77a5e928d3d2af901",
+      "native_edge_band_widths": [
+        1,
+        8,
+        9,
+        2,
+        1,
+        1
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "side": 1,
+          "field": "border",
+          "value": "Internal Border",
+          "neighbor_key": [
+            "Map 3",
+            "FB-RH",
+            71,
+            38
+          ],
+          "neighbor_side": 4
+        },
+        {
+          "side": 2,
+          "field": "border",
+          "value": "Internal Border",
+          "neighbor_key": [
+            "Map 3",
+            "FB-RH",
+            72,
+            38
+          ],
+          "neighbor_side": 5
+        }
+      ]
+    },
+    {
+      "panel": 19,
+      "confirmed_terrain": [
+        "Mountain"
+      ],
+      "wadi_sides": [],
+      "border_sides": [
+        5,
+        0,
+        4
+      ],
+      "border_type": "International Border",
+      "sheet": "mountain-02.png",
+      "key": [
+        "Map 8",
+        "FB-PF",
+        37,
+        57
+      ],
+      "clipped": false,
+      "image_sha256": "90436c6e4201f6380a0c18e20cf1857fffc17cda02a996a77a5e928d3d2af901",
+      "native_edge_band_widths": [
+        13,
+        1,
+        1,
+        1,
+        12,
+        13
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "side": 5,
+          "field": "border",
+          "value": "International Border",
+          "neighbor_key": [
+            "Map 8",
+            "FB-PF",
+            36,
+            57
+          ],
+          "neighbor_side": 2
+        },
+        {
+          "side": 0,
+          "field": "border",
+          "value": "International Border",
+          "neighbor_key": [
+            "Map 8",
+            "FB-PF",
+            36,
+            58
+          ],
+          "neighbor_side": 3
+        },
+        {
+          "side": 4,
+          "field": "border",
+          "value": "International Border",
+          "neighbor_key": [
+            "Map 8",
+            "FB-PF",
+            37,
+            56
+          ],
+          "neighbor_side": 1
+        }
+      ]
+    },
+    {
+      "panel": 7,
+      "confirmed_terrain": [
+        "Hills"
+      ],
+      "wadi_sides": [],
+      "border_sides": [
+        5,
+        0
+      ],
+      "border_type": "International Border",
+      "sheet": "hills-04.png",
+      "key": [
+        "Map 8",
+        "FB-PF",
+        37,
+        58
+      ],
+      "clipped": false,
+      "image_sha256": "a11382127eebe99330022e2978e6a035833bb39653ab384a7bbd0100c3e3c2b6",
+      "native_edge_band_widths": [
+        13,
+        2,
+        2,
+        2,
+        1,
+        13
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "side": 5,
+          "field": "border",
+          "value": "International Border",
+          "neighbor_key": [
+            "Map 8",
+            "FB-PF",
+            36,
+            58
+          ],
+          "neighbor_side": 2
+        },
+        {
+          "side": 0,
+          "field": "border",
+          "value": "International Border",
+          "neighbor_key": [
+            "Map 8",
+            "FB-PF",
+            36,
+            59
+          ],
+          "neighbor_side": 3
+        }
+      ]
+    },
+    {
+      "panel": 14,
+      "confirmed_terrain": [
+        "Hills"
+      ],
+      "wadi_sides": [],
+      "border_sides": [
+        4,
+        3,
+        2
+      ],
+      "border_type": "Internal Border",
+      "sheet": "hills-04.png",
+      "key": [
+        "Map 8",
+        "FB-PF",
+        45,
+        63
+      ],
+      "clipped": false,
+      "image_sha256": "a11382127eebe99330022e2978e6a035833bb39653ab384a7bbd0100c3e3c2b6",
+      "native_edge_band_widths": [
+        1,
+        1,
+        9,
+        9,
+        8,
+        2
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "side": 4,
+          "field": "border",
+          "value": "Internal Border",
+          "neighbor_key": [
+            "Map 8",
+            "FB-PF",
+            45,
+            62
+          ],
+          "neighbor_side": 1
+        },
+        {
+          "side": 3,
+          "field": "border",
+          "value": "Internal Border",
+          "neighbor_key": [
+            "Map 8",
+            "FB-PF",
+            46,
+            63
+          ],
+          "neighbor_side": 0
+        },
+        {
+          "side": 2,
+          "field": "border",
+          "value": "Internal Border",
+          "neighbor_key": [
+            "Map 8",
+            "FB-PF",
+            46,
+            64
+          ],
+          "neighbor_side": 5
+        }
+      ]
+    },
+    {
+      "panel": 16,
+      "confirmed_terrain": [
+        "Hills"
+      ],
+      "wadi_sides": [],
+      "border_sides": [
+        5,
+        0
+      ],
+      "border_type": "Internal Border",
+      "sheet": "hills-04.png",
+      "key": [
+        "Map 8",
+        "FB-PF",
+        46,
+        64
+      ],
+      "clipped": false,
+      "image_sha256": "a11382127eebe99330022e2978e6a035833bb39653ab384a7bbd0100c3e3c2b6",
+      "native_edge_band_widths": [
+        9,
+        1,
+        2,
+        2,
+        2,
+        9
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "side": 5,
+          "field": "border",
+          "value": "Internal Border",
+          "neighbor_key": [
+            "Map 8",
+            "FB-PF",
+            45,
+            63
+          ],
+          "neighbor_side": 2
+        },
+        {
+          "side": 0,
+          "field": "border",
+          "value": "Internal Border",
+          "neighbor_key": [
+            "Map 8",
+            "FB-PF",
+            45,
+            64
+          ],
+          "neighbor_side": 3
+        }
+      ]
+    }
+  ],
+  "deferred": [
+    {
+      "panel": 10,
+      "confirmed_terrain": [
+        "Mountain"
+      ],
+      "wadi_sides": [],
+      "border_sides": [
+        0,
+        1,
+        2
+      ],
+      "border_type": "International Border",
+      "sheet": "mountain-02.png",
+      "key": [
+        "Map 3",
+        "FB-RH",
+        67,
+        38
+      ],
+      "clipped": false,
+      "image_sha256": "90436c6e4201f6380a0c18e20cf1857fffc17cda02a996a77a5e928d3d2af901",
+      "native_edge_band_widths": [
+        9,
+        9,
+        8,
+        2,
+        2,
+        2
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "Side 0: international-border style validation flags width 9; re-review",
+        "Side 1: international-border style validation flags width 9; re-review",
+        "Side 2: international-border style validation flags width 8; re-review"
+      ]
+    },
+    {
+      "panel": 21,
+      "confirmed_terrain": [
+        "Hills"
+      ],
+      "wadi_sides": [],
+      "border_sides": [
+        5,
+        4,
+        1
+      ],
+      "border_type": "Internal Border",
+      "sheet": "hills-04.png",
+      "key": [
+        "Map 8",
+        "FB-PF",
+        48,
+        65
+      ],
+      "clipped": false,
+      "image_sha256": "a11382127eebe99330022e2978e6a035833bb39653ab384a7bbd0100c3e3c2b6",
+      "native_edge_band_widths": [
+        2,
+        13,
+        2,
+        2,
+        9,
+        8
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "Side 1: internal-border style validation flags width 13; re-review"
+      ]
+    }
+  ],
+  "backup": "mapping_backups\\before-target14197-relief-border-aj-20261127.zip",
+  "transport_sha256": "3326a4ab018d3911cc98082dcfcc60e6b19c22e024a4e04737baa803a31735ea"
+}

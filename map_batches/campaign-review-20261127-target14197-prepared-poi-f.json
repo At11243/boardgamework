@@ -1,0 +1,2300 @@
+{
+  "batch": "prepared-poi-f",
+  "manifest": "audits\\map_vision_pilot\\timed-review\\pass-2\\native-manifest.json",
+  "reviews": [
+    {
+      "sheet": "steppe-03.png",
+      "image_sha256": "ce3d47b1c588e70db9174f54677d8ca1050dd2cec4dd86ae42489c91ee98260e",
+      "observations": [
+        {
+          "panel": 14,
+          "crossings": {
+            "5": "Track",
+            "1": "Track"
+          },
+          "name": "Konys"
+        },
+        {
+          "panel": 15,
+          "crossings": {
+            "5": "Track",
+            "2": "Track",
+            "4": "Track",
+            "1": "Track"
+          },
+          "name": "Kurman"
+        },
+        {
+          "panel": 16,
+          "crossings": {
+            "4": "Track",
+            "0": "Track"
+          },
+          "name": null
+        },
+        {
+          "panel": 18,
+          "crossings": {
+            "4": "Track",
+            "0": "Track"
+          },
+          "name": null
+        },
+        {
+          "panel": 19,
+          "crossings": {
+            "5": "Track",
+            "1": "Track"
+          },
+          "name": "Taldykuduk"
+        },
+        {
+          "panel": 22,
+          "crossings": {
+            "5": "Track",
+            "2": "Track"
+          },
+          "name": "Dungulyuk"
+        },
+        {
+          "panel": 27,
+          "crossings": {
+            "4": "Track",
+            "1": "Track",
+            "3": "Track",
+            "2": "Track"
+          },
+          "name": "Zhuldyz"
+        },
+        {
+          "panel": 30,
+          "crossings": {
+            "0": "Track",
+            "3": "Track"
+          },
+          "name": "Kosaral"
+        },
+        {
+          "panel": 32,
+          "crossings": {
+            "0": "Track",
+            "1": "Track"
+          },
+          "name": "Sonaly"
+        },
+        {
+          "panel": 37,
+          "crossings": {
+            "4": "Track",
+            "0": "Track"
+          },
+          "name": "Terkin"
+        },
+        {
+          "panel": 39,
+          "crossings": {
+            "0": "High Capacity Railway",
+            "2": "High Capacity Railway",
+            "3": "Track"
+          },
+          "name": "Log"
+        },
+        {
+          "panel": 42,
+          "crossings": {
+            "4": "Track",
+            "2": "Track"
+          },
+          "name": "Spartak"
+        },
+        {
+          "panel": 43,
+          "crossings": {
+            "0": "Track",
+            "3": "Track"
+          },
+          "name": "Maksima"
+        },
+        {
+          "panel": 44,
+          "crossings": {
+            "4": "Track",
+            "0": "Track"
+          },
+          "name": "Prudentov"
+        }
+      ]
+    }
+  ],
+  "review_notes": "Numbered source panels matched to canonical captions. Eight junction/POI panels enlarged 2x to distinguish endpoint branches, both railway lines at Log and tracks. Six sides and target details reviewed independently of stored terrain. Neighbor symbols and MD borders excluded.",
+  "source": "native_route_visual_20261127",
+  "references": [
+    "UICFB.pdf PDF p4 Terrain Key"
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 13412,
+    "terrain_verified": 15615,
+    "details_verified": 13564,
+    "transport_verified": 16848
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 13425,
+    "terrain_verified": 15615,
+    "details_verified": 13577,
+    "transport_verified": 16861
+  },
+  "newly_complete": 13,
+  "edits": [
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        24,
+        29
+      ],
+      "sheet": "steppe-03.png",
+      "panel": 14,
+      "before": {
+        "weather_zone": "ST10",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Konys"
+        }
+      },
+      "crossings": {
+        "5": "Track",
+        "1": "Track"
+      },
+      "image_sha256": "ce3d47b1c588e70db9174f54677d8ca1050dd2cec4dd86ae42489c91ee98260e"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        30
+      ],
+      "sheet": "steppe-03.png",
+      "panel": 15,
+      "before": {
+        "weather_zone": "ST10",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Kurman"
+        }
+      },
+      "crossings": {
+        "5": "Track",
+        "2": "Track",
+        "4": "Track",
+        "1": "Track"
+      },
+      "image_sha256": "ce3d47b1c588e70db9174f54677d8ca1050dd2cec4dd86ae42489c91ee98260e"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        31
+      ],
+      "sheet": "steppe-03.png",
+      "panel": 16,
+      "before": {
+        "weather_zone": "ST10",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_steppe_v2"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {
+        "4": "Track",
+        "0": "Track"
+      },
+      "image_sha256": "ce3d47b1c588e70db9174f54677d8ca1050dd2cec4dd86ae42489c91ee98260e"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        34
+      ],
+      "sheet": "steppe-03.png",
+      "panel": 18,
+      "before": {
+        "weather_zone": "ST10",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {
+        "4": "Track",
+        "0": "Track"
+      },
+      "image_sha256": "ce3d47b1c588e70db9174f54677d8ca1050dd2cec4dd86ae42489c91ee98260e"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        21,
+        30
+      ],
+      "sheet": "steppe-03.png",
+      "panel": 19,
+      "before": {
+        "weather_zone": "ST10",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Taldykuduk"
+        }
+      },
+      "crossings": {
+        "5": "Track",
+        "1": "Track"
+      },
+      "image_sha256": "ce3d47b1c588e70db9174f54677d8ca1050dd2cec4dd86ae42489c91ee98260e"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        21,
+        33
+      ],
+      "sheet": "steppe-03.png",
+      "panel": 22,
+      "before": {
+        "weather_zone": "ST10",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Dungulyuk"
+        }
+      },
+      "crossings": {
+        "5": "Track",
+        "2": "Track"
+      },
+      "image_sha256": "ce3d47b1c588e70db9174f54677d8ca1050dd2cec4dd86ae42489c91ee98260e"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        24,
+        32
+      ],
+      "sheet": "steppe-03.png",
+      "panel": 27,
+      "before": {
+        "weather_zone": "CD1",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Zhuldyz"
+        }
+      },
+      "crossings": {
+        "4": "Track",
+        "1": "Track",
+        "3": "Track",
+        "2": "Track"
+      },
+      "image_sha256": "ce3d47b1c588e70db9174f54677d8ca1050dd2cec4dd86ae42489c91ee98260e"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        39
+      ],
+      "sheet": "steppe-03.png",
+      "panel": 30,
+      "before": {
+        "weather_zone": "ST11",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Kosaral"
+        }
+      },
+      "crossings": {
+        "0": "Track",
+        "3": "Track"
+      },
+      "image_sha256": "ce3d47b1c588e70db9174f54677d8ca1050dd2cec4dd86ae42489c91ee98260e"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        26,
+        13
+      ],
+      "sheet": "steppe-03.png",
+      "panel": 37,
+      "before": {
+        "weather_zone": "ST9",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Terkin"
+        }
+      },
+      "crossings": {
+        "4": "Track",
+        "0": "Track"
+      },
+      "image_sha256": "ce3d47b1c588e70db9174f54677d8ca1050dd2cec4dd86ae42489c91ee98260e"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        27,
+        13
+      ],
+      "sheet": "steppe-03.png",
+      "panel": 39,
+      "before": {
+        "weather_zone": "ST9",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Log"
+        }
+      },
+      "crossings": {
+        "0": "High Capacity Railway",
+        "2": "High Capacity Railway",
+        "3": "Track"
+      },
+      "image_sha256": "ce3d47b1c588e70db9174f54677d8ca1050dd2cec4dd86ae42489c91ee98260e"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        28,
+        17
+      ],
+      "sheet": "steppe-03.png",
+      "panel": 42,
+      "before": {
+        "weather_zone": "ST9",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Spartak"
+        }
+      },
+      "crossings": {
+        "4": "Track",
+        "2": "Track"
+      },
+      "image_sha256": "ce3d47b1c588e70db9174f54677d8ca1050dd2cec4dd86ae42489c91ee98260e"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        29,
+        19
+      ],
+      "sheet": "steppe-03.png",
+      "panel": 43,
+      "before": {
+        "weather_zone": "ST9",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Maksima"
+        }
+      },
+      "crossings": {
+        "0": "Track",
+        "3": "Track"
+      },
+      "image_sha256": "ce3d47b1c588e70db9174f54677d8ca1050dd2cec4dd86ae42489c91ee98260e"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        25,
+        20
+      ],
+      "sheet": "steppe-03.png",
+      "panel": 44,
+      "before": {
+        "weather_zone": "ST10",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Prudentov"
+        }
+      },
+      "crossings": {
+        "4": "Track",
+        "0": "Track"
+      },
+      "image_sha256": "ce3d47b1c588e70db9174f54677d8ca1050dd2cec4dd86ae42489c91ee98260e"
+    }
+  ],
+  "added_connections": [
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        24,
+        29
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        24,
+        30
+      ],
+      "target_side": 4,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        24,
+        29
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        23,
+        28
+      ],
+      "target_side": 2,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        30
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        31
+      ],
+      "target_side": 4,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        30
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        21,
+        30
+      ],
+      "target_side": 5,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        30
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        19,
+        29
+      ],
+      "target_side": 2,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        34
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        19,
+        34
+      ],
+      "target_side": 3,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        34
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        33
+      ],
+      "target_side": 1,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        21,
+        33
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        22,
+        34
+      ],
+      "target_side": 5,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        21,
+        33
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        33
+      ],
+      "target_side": 2,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        24,
+        32
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        25,
+        31
+      ],
+      "target_side": 0,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        24,
+        32
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        24,
+        31
+      ],
+      "target_side": 1,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        39
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        19,
+        39
+      ],
+      "target_side": 3,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        26,
+        13
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        25,
+        13
+      ],
+      "target_side": 3,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        26,
+        13
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        26,
+        12
+      ],
+      "target_side": 1,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        27,
+        13
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        28,
+        14
+      ],
+      "target_side": 5,
+      "type": "High Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        27,
+        13
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        28,
+        13
+      ],
+      "target_side": 0,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        28,
+        17
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        29,
+        17
+      ],
+      "target_side": 5,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        28,
+        17
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        28,
+        16
+      ],
+      "target_side": 1,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        29,
+        19
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        28,
+        20
+      ],
+      "target_side": 3,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        25,
+        20
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        24,
+        21
+      ],
+      "target_side": 3,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        25,
+        20
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        25,
+        19
+      ],
+      "target_side": 1,
+      "type": "Track"
+    }
+  ],
+  "deferred": [
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        41
+      ],
+      "sheet": "steppe-03.png",
+      "observation": {
+        "panel": 32,
+        "crossings": {
+          "0": "Track",
+          "1": "Track"
+        },
+        "name": "Sonaly"
+      },
+      "reasons": [
+        "Side 1: no unique playable matching endpoint"
+      ]
+    }
+  ],
+  "backup": "mapping_backups\\before-target14197-prepared-poi-f-20261127.zip",
+  "labels": [
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        24,
+        29
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 14,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        24,
+        29
+      ],
+      "side": 1,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 14,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        24,
+        29
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 14,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        24,
+        29
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 14,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        24,
+        29
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 14,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        24,
+        29
+      ],
+      "side": 5,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 14,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        30
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 15,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        30
+      ],
+      "side": 1,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 15,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        30
+      ],
+      "side": 2,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 15,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        30
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 15,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        30
+      ],
+      "side": 4,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 15,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        30
+      ],
+      "side": 5,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 15,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        31
+      ],
+      "side": 0,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 16,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        31
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 16,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        31
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 16,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        31
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 16,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        31
+      ],
+      "side": 4,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 16,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        31
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 16,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        34
+      ],
+      "side": 0,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 18,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        34
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 18,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        34
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 18,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        34
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 18,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        34
+      ],
+      "side": 4,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 18,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        34
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 18,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        21,
+        30
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 19,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        21,
+        30
+      ],
+      "side": 1,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 19,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        21,
+        30
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 19,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        21,
+        30
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 19,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        21,
+        30
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 19,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        21,
+        30
+      ],
+      "side": 5,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 19,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        21,
+        33
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 22,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        21,
+        33
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 22,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        21,
+        33
+      ],
+      "side": 2,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 22,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        21,
+        33
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 22,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        21,
+        33
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 22,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        21,
+        33
+      ],
+      "side": 5,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 22,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        24,
+        32
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 27,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        24,
+        32
+      ],
+      "side": 1,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 27,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        24,
+        32
+      ],
+      "side": 2,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 27,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        24,
+        32
+      ],
+      "side": 3,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 27,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        24,
+        32
+      ],
+      "side": 4,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 27,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        24,
+        32
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 27,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        39
+      ],
+      "side": 0,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 30,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        39
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 30,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        39
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 30,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        39
+      ],
+      "side": 3,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 30,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        39
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 30,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        39
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 30,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        26,
+        13
+      ],
+      "side": 0,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 37,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        26,
+        13
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 37,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        26,
+        13
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 37,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        26,
+        13
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 37,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        26,
+        13
+      ],
+      "side": 4,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 37,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        26,
+        13
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 37,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        27,
+        13
+      ],
+      "side": 0,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 39,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        27,
+        13
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 39,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        27,
+        13
+      ],
+      "side": 2,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 39,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        27,
+        13
+      ],
+      "side": 3,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 39,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        27,
+        13
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 39,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        27,
+        13
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 39,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        28,
+        17
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 42,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        28,
+        17
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 42,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        28,
+        17
+      ],
+      "side": 2,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 42,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        28,
+        17
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 42,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        28,
+        17
+      ],
+      "side": 4,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 42,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        28,
+        17
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 42,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        29,
+        19
+      ],
+      "side": 0,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 43,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        29,
+        19
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 43,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        29,
+        19
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 43,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        29,
+        19
+      ],
+      "side": 3,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 43,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        29,
+        19
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 43,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        29,
+        19
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 43,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        25,
+        20
+      ],
+      "side": 0,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 44,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        25,
+        20
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 44,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        25,
+        20
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 44,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        25,
+        20
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 44,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        25,
+        20
+      ],
+      "side": 4,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 44,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        25,
+        20
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "steppe-03.png",
+        "panel": 44,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    }
+  ]
+}

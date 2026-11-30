@@ -1,0 +1,88 @@
+{
+ "before": {
+  "total": 34302,
+  "fully_verified": 13299,
+  "terrain_verified": 15612,
+  "details_verified": 13451,
+  "transport_verified": 16739
+ },
+ "after": {
+  "total": 34302,
+  "fully_verified": 14197,
+  "terrain_verified": 15819,
+  "details_verified": 14349,
+  "transport_verified": 17633
+ },
+ "delta": 898,
+ "hashes": {
+  "map_terrain.json": "a21c48950865aec1cb5060d0083c2249df0fe7660738752f59c5c41af68438cd",
+  "map_transport.json": "2f4fc79dcc839f7e50096bdb2b816370b1bfc637e9866582ce58e1f3cacc271c",
+  "AI\\verification-queue.json": "d06d2955bdb31fe22e3a8c5859386b585dd6702420cdd674c200ed78200bc515",
+  "audits\\map_vision_pilot\\target14197\\merged-transport-labels.json": "847485ff33933cf27422fc601a1fbe1c541cbf675a42672d944cd342d54eeaee",
+  "audits\\map_vision_pilot\\target14197\\training-label-report.json": "85a558732b1c77e3c0d5be217d8f6c62f6de26c879b8def1a9130b2ab747f0c9",
+  "audits\\map_vision_pilot\\target14197\\new-transport-labels.json": "18a43d658b2d869b30471f473e64a56b885619129fa2e97e255814bccb510505",
+  "audits\\map_vision_pilot\\target14197\\integrity-report.json": "f56b4ba113a984d4355da7d1670e9a0a1201b8bfbe08285c3f278616978cc0b2",
+  "audits\\map_vision_pilot\\target14197\\remaining-deferrals.json": "cfb37831f8bf02508b35c8d0a829663d87d01e1863f109a355cabcaac5af39ea",
+  "audits\\map_vision_pilot\\target14197\\export-final-labels.py": "b183e01cfac8416c71a69b4873da3052bdd7e616ddace6f440c948f8ae9180a8",
+  "audits\\map_vision_pilot\\cnn-expansion-routes-20261127\\corrected-labels.json": "1f4b10794174519219020eb0b099756fd10de11ece246cfda53170beb154936b",
+  "audits\\map_vision_pilot\\cnn-expansion-routes-20261127\\latest-reviewed-edges.json": "7ae62d0c75b457ccbc254155cb0331ee34d3e5f228db3f134c3600ff46f0c32c",
+  "audits\\map_vision_pilot\\cnn-expansion-routes-20261127\\corrected-blend-comparison.json": "5cd8d98390462f10007eda96a5905a0df4b19c3882233629b1aefec9082ab26b",
+  "audits\\map_vision_pilot\\cnn-expansion-routes-20261127\\crossing_comparison.json": "ace70a20e4f7c405033fdf3736080b53bffe31b93452fa9217e714dde1a53819",
+  "audits\\map_vision_pilot\\cnn-expansion-routes-20261127\\baseline.npz": "7a2b219c1760fc1c6bb609cd40827d61e9f7f4aa1b88006b21995cde628e6b5a",
+  "audits\\map_vision_pilot\\cnn-expansion-routes-20261127\\expanded.npz": "f87125f8af0ead9eb0528b37e69d8b7090135a8a5d3ca86eef844e1bef2df0c2"
+ },
+ "python": "3.14.6 (tags/v3.14.6:c63aec6, Jun 10 2026, 10:26:10) [MSC v.1944 64 bit (AMD64)]",
+ "numpy": "2.5.4",
+ "qt": "6.11.2",
+ "cpu": "Intel64 Family 6 Model 197 Stepping 2, GenuineIntel",
+ "physical_cores": 16,
+ "available_ram": 6684430336,
+ "boards": {
+  "Map 11": {
+   "path": "assets\\maps\\Map 11.FBMNMKx.png",
+   "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+  },
+  "Map 12": {
+   "path": "assets\\maps\\Map 12.FBMN.png",
+   "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+  },
+  "Map 2": {
+   "path": "assets\\maps\\Map 02.HAB.png",
+   "sha256": "39058285481001ea3149d47c74ec41ec034408c45bb4311796318cd4d9b52dda"
+  },
+  "Map 3": {
+   "path": "assets\\maps\\Map 03.FB.png",
+   "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+  },
+  "Map 5": {
+   "path": "assets\\maps\\Map 05.BHB.png",
+   "sha256": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868"
+  },
+  "Map 6": {
+   "path": "assets\\maps\\Map 06.FB.png",
+   "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+  },
+  "Map 8": {
+   "path": "assets\\maps\\Map 08.HFB.png",
+   "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+  },
+  "Map 9": {
+   "path": "assets\\maps\\Map 09.FB.png",
+   "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+  }
+ },
+ "splits": {
+  "training": {
+   "No crossing": 10095,
+   "Crossing": 590
+  },
+  "calibration": {
+   "No crossing": 3556,
+   "Crossing": 497
+  },
+  "evaluation": {
+   "No crossing": 5024,
+   "Crossing": 714
+  }
+ }
+}

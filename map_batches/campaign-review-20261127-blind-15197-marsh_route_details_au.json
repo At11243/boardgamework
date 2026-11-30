@@ -1,0 +1,2395 @@
+{
+  "source": "native_coherent_border_20261128",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Read the reeds, fine horizontal marsh lines and tree symbols in the original artwork of Maps 3, 5, 6, 8 and 12. Read all six sides and each recorded rail, track, border or printed settlement independently using UICFB PDF page 4. Mixed and obscured water approaches remain pending.",
+  "manifest": "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\blind-15197-review\\marsh-pattern-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 15054,
+    "terrain_verified": 16416,
+    "details_verified": 15162,
+    "transport_verified": 18498
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 15076,
+    "terrain_verified": 16438,
+    "details_verified": 15184,
+    "transport_verified": 18498
+  },
+  "backup": "mapping_backups\\before-blind-15197-marsh_route_details_au-20261128.zip",
+  "deferred": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        22,
+        66
+      ],
+      "panel": 39,
+      "sheet": "marsh-pattern-woods+swamp-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "d3e38e69cdf03b832a62fe5fdaafc4e79adec3710ac597554de45c31d3c4c5f2",
+      "terrain": [
+        "Woods",
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "settlement": null,
+      "reasons": [
+        "Saved positive detail or route requires separate reconciliation.",
+        "Artwork transport review is still pending."
+      ]
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-PG",
+        64,
+        55
+      ],
+      "panel": 7,
+      "sheet": "marsh-pattern-swamp-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 05.BHB.png",
+        "sha256": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868"
+      },
+      "sheet_sha256": "9144cb28a485628b54097569b3ca3a69dab4efefcd4c786ac35532ac6b20fa34",
+      "terrain": [
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {
+        "0": "Future Border",
+        "1": "Future Border",
+        "5": "Future Border"
+      },
+      "widths": [
+        7,
+        2,
+        2,
+        6,
+        2,
+        11
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        true,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "settlement": null,
+      "reasons": [
+        "Artwork transport review is still pending.",
+        "Side 3: ink-width check flags the artwork interpretation."
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "key": [
+        "Map 6",
+        "FB-QG",
+        37,
+        9
+      ],
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Swamp"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "weather_zone": "SA27",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "surface": "Land",
+        "terrain": [
+          "Swamp"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Verified",
+        "weather_zone": "SA27",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        55,
+        57
+      ],
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Swamp"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "weather_zone": "CC40",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "surface": "Land",
+        "terrain": [
+          "Swamp"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Verified",
+        "weather_zone": "CC40",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        55,
+        58
+      ],
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Swamp"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "weather_zone": "CC40",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "surface": "Land",
+        "terrain": [
+          "Swamp"
+        ],
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Alabuga"
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Verified",
+        "weather_zone": "CC40",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        6,
+        62
+      ],
+      "before": {
+        "weather_zone": "CC18",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC18",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Woods",
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        13,
+        53
+      ],
+      "before": {
+        "weather_zone": "CC13",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC13",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128",
+        "hexsides": {
+          "1": {
+            "border": "Future Border"
+          },
+          "2": {
+            "border": "Future Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        13,
+        54
+      ],
+      "before": {
+        "weather_zone": "CC13",
+        "surface": "Land",
+        "terrain": [
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "after": {
+        "weather_zone": "CC13",
+        "surface": "Land",
+        "terrain": [
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "hexsides": {
+          "4": {
+            "border": "Future Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        13,
+        62
+      ],
+      "before": {
+        "weather_zone": "CC17",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC17",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Woods",
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        13,
+        67
+      ],
+      "before": {
+        "weather_zone": "CC17",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC17",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128",
+        "settlement": {
+          "name": "Glusk",
+          "type": "Point of Interest"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        14,
+        54
+      ],
+      "before": {
+        "weather_zone": "CC13"
+      },
+      "after": {
+        "weather_zone": "CC13",
+        "hexsides": {
+          "5": {
+            "border": "Future Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        14,
+        63
+      ],
+      "before": {
+        "weather_zone": "CC17",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC17",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Woods",
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        14,
+        65
+      ],
+      "before": {
+        "weather_zone": "CC17",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC17",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Woods",
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        15,
+        60
+      ],
+      "before": {
+        "weather_zone": "CC17",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC17",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Woods",
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128",
+        "settlement": {
+          "name": "Lohiszyn",
+          "type": "Point of Interest"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        15,
+        63
+      ],
+      "before": {
+        "weather_zone": "CC17",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC17",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Woods",
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        15,
+        64
+      ],
+      "before": {
+        "weather_zone": "CC17",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC17",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Woods",
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        15,
+        74
+      ],
+      "before": {
+        "weather_zone": "CC21",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC21",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Woods",
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128",
+        "settlement": {
+          "name": "Pribor",
+          "type": "Point of Interest"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        17,
+        57
+      ],
+      "before": {
+        "weather_zone": "CC13",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC13",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Woods",
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        20,
+        59
+      ],
+      "before": {
+        "weather_zone": "CC17",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC17",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Woods",
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        20,
+        60
+      ],
+      "before": {
+        "weather_zone": "CC17",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC17",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Woods",
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128",
+        "settlement": {
+          "name": "Czartorysk",
+          "type": "Point of Interest"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        21,
+        63
+      ],
+      "before": {
+        "weather_zone": "CC17",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC17",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Woods",
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        21,
+        64
+      ],
+      "before": {
+        "weather_zone": "CC17",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC17",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Woods",
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        21,
+        65
+      ],
+      "before": {
+        "weather_zone": "CC17",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC17",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Woods",
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        21,
+        66
+      ],
+      "before": {
+        "weather_zone": "CC17",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC17",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Woods",
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        22,
+        65
+      ],
+      "before": {
+        "weather_zone": "CC17",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC17",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Woods",
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128",
+        "settlement": {
+          "name": "Rokytne",
+          "type": "Point of Interest"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        24,
+        51
+      ],
+      "before": {
+        "weather_zone": "CC13",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC13",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Woods",
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        6,
+        62
+      ],
+      "panel": 11,
+      "sheet": "marsh-pattern-woods+swamp-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "d3e38e69cdf03b832a62fe5fdaafc4e79adec3710ac597554de45c31d3c4c5f2",
+      "terrain": [
+        "Woods",
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        5,
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "settlement": null,
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        13,
+        62
+      ],
+      "panel": 12,
+      "sheet": "marsh-pattern-woods+swamp-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "d3e38e69cdf03b832a62fe5fdaafc4e79adec3710ac597554de45c31d3c4c5f2",
+      "terrain": [
+        "Woods",
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "settlement": null,
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        14,
+        63
+      ],
+      "panel": 13,
+      "sheet": "marsh-pattern-woods+swamp-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "d3e38e69cdf03b832a62fe5fdaafc4e79adec3710ac597554de45c31d3c4c5f2",
+      "terrain": [
+        "Woods",
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "settlement": null,
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        14,
+        65
+      ],
+      "panel": 14,
+      "sheet": "marsh-pattern-woods+swamp-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "d3e38e69cdf03b832a62fe5fdaafc4e79adec3710ac597554de45c31d3c4c5f2",
+      "terrain": [
+        "Woods",
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "settlement": null,
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        15,
+        60
+      ],
+      "panel": 15,
+      "sheet": "marsh-pattern-woods+swamp-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "d3e38e69cdf03b832a62fe5fdaafc4e79adec3710ac597554de45c31d3c4c5f2",
+      "terrain": [
+        "Woods",
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        4,
+        2,
+        2,
+        1,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "settlement": [
+        "Lohiszyn",
+        "Point of Interest"
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        15,
+        63
+      ],
+      "panel": 16,
+      "sheet": "marsh-pattern-woods+swamp-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "d3e38e69cdf03b832a62fe5fdaafc4e79adec3710ac597554de45c31d3c4c5f2",
+      "terrain": [
+        "Woods",
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        3,
+        2,
+        2,
+        3
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "settlement": null,
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        15,
+        64
+      ],
+      "panel": 17,
+      "sheet": "marsh-pattern-woods+swamp-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "d3e38e69cdf03b832a62fe5fdaafc4e79adec3710ac597554de45c31d3c4c5f2",
+      "terrain": [
+        "Woods",
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "settlement": null,
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        15,
+        74
+      ],
+      "panel": 18,
+      "sheet": "marsh-pattern-woods+swamp-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "d3e38e69cdf03b832a62fe5fdaafc4e79adec3710ac597554de45c31d3c4c5f2",
+      "terrain": [
+        "Woods",
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "settlement": [
+        "Pribor",
+        "Point of Interest"
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        17,
+        57
+      ],
+      "panel": 20,
+      "sheet": "marsh-pattern-woods+swamp-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "d3e38e69cdf03b832a62fe5fdaafc4e79adec3710ac597554de45c31d3c4c5f2",
+      "terrain": [
+        "Woods",
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        3,
+        2,
+        2,
+        3,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "settlement": null,
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        20,
+        59
+      ],
+      "panel": 28,
+      "sheet": "marsh-pattern-woods+swamp-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "d3e38e69cdf03b832a62fe5fdaafc4e79adec3710ac597554de45c31d3c4c5f2",
+      "terrain": [
+        "Woods",
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "settlement": null,
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        20,
+        60
+      ],
+      "panel": 29,
+      "sheet": "marsh-pattern-woods+swamp-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "d3e38e69cdf03b832a62fe5fdaafc4e79adec3710ac597554de45c31d3c4c5f2",
+      "terrain": [
+        "Woods",
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "settlement": [
+        "Czartorysk",
+        "Point of Interest"
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        21,
+        63
+      ],
+      "panel": 33,
+      "sheet": "marsh-pattern-woods+swamp-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "d3e38e69cdf03b832a62fe5fdaafc4e79adec3710ac597554de45c31d3c4c5f2",
+      "terrain": [
+        "Woods",
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "settlement": null,
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        21,
+        64
+      ],
+      "panel": 34,
+      "sheet": "marsh-pattern-woods+swamp-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "d3e38e69cdf03b832a62fe5fdaafc4e79adec3710ac597554de45c31d3c4c5f2",
+      "terrain": [
+        "Woods",
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "settlement": null,
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        21,
+        65
+      ],
+      "panel": 35,
+      "sheet": "marsh-pattern-woods+swamp-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "d3e38e69cdf03b832a62fe5fdaafc4e79adec3710ac597554de45c31d3c4c5f2",
+      "terrain": [
+        "Woods",
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        1,
+        2,
+        1,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "settlement": null,
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        21,
+        66
+      ],
+      "panel": 36,
+      "sheet": "marsh-pattern-woods+swamp-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "d3e38e69cdf03b832a62fe5fdaafc4e79adec3710ac597554de45c31d3c4c5f2",
+      "terrain": [
+        "Woods",
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "settlement": null,
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        22,
+        65
+      ],
+      "panel": 38,
+      "sheet": "marsh-pattern-woods+swamp-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "d3e38e69cdf03b832a62fe5fdaafc4e79adec3710ac597554de45c31d3c4c5f2",
+      "terrain": [
+        "Woods",
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "settlement": [
+        "Rokytne",
+        "Point of Interest"
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        24,
+        51
+      ],
+      "panel": 40,
+      "sheet": "marsh-pattern-woods+swamp-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "d3e38e69cdf03b832a62fe5fdaafc4e79adec3710ac597554de45c31d3c4c5f2",
+      "terrain": [
+        "Woods",
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "settlement": null,
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-QG",
+        37,
+        9
+      ],
+      "panel": 12,
+      "sheet": "marsh-pattern-swamp-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 06.FB.png",
+        "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+      },
+      "sheet_sha256": "9144cb28a485628b54097569b3ca3a69dab4efefcd4c786ac35532ac6b20fa34",
+      "terrain": [
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "settlement": null,
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        55,
+        57
+      ],
+      "panel": 14,
+      "sheet": "marsh-pattern-swamp-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 06.FB.png",
+        "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+      },
+      "sheet_sha256": "9144cb28a485628b54097569b3ca3a69dab4efefcd4c786ac35532ac6b20fa34",
+      "terrain": [
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "settlement": null,
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        55,
+        58
+      ],
+      "panel": 15,
+      "sheet": "marsh-pattern-swamp-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 06.FB.png",
+        "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+      },
+      "sheet_sha256": "9144cb28a485628b54097569b3ca3a69dab4efefcd4c786ac35532ac6b20fa34",
+      "terrain": [
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "settlement": [
+        "Alabuga",
+        "Point of Interest"
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        13,
+        53
+      ],
+      "panel": 16,
+      "sheet": "marsh-pattern-swamp-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "9144cb28a485628b54097569b3ca3a69dab4efefcd4c786ac35532ac6b20fa34",
+      "terrain": [
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {
+        "1": "Future Border",
+        "2": "Future Border"
+      },
+      "widths": [
+        2,
+        12,
+        3,
+        2,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "settlement": null,
+      "paired": [
+        {
+          "side": 1,
+          "neighbor_key": [
+            "Map 8",
+            "FB-PF",
+            13,
+            54
+          ],
+          "neighbor_side": 4,
+          "label": "Future Border"
+        },
+        {
+          "side": 2,
+          "neighbor_key": [
+            "Map 8",
+            "FB-PF",
+            14,
+            54
+          ],
+          "neighbor_side": 5,
+          "label": "Future Border"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        13,
+        67
+      ],
+      "panel": 17,
+      "sheet": "marsh-pattern-swamp-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "9144cb28a485628b54097569b3ca3a69dab4efefcd4c786ac35532ac6b20fa34",
+      "terrain": [
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "settlement": [
+        "Glusk",
+        "Point of Interest"
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    }
+  ],
+  "terrain_sha256": "9054297d65436f1f9447f94cc8d71bfcb04a9620e096ea992e0172a7bb1cdbca",
+  "transport_sha256": "4f6676cfc76b0afeece91462b186ce4de6fbdb9556b36a32001d24cfa729010d"
+}

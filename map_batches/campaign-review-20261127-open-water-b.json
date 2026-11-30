@@ -1,0 +1,599 @@
+{
+  "reviews": [
+    {
+      "sheet": "expanded-lake-sea-01.png",
+      "image_sha256": "4d11430de34997a8a37fd85cdeb9cc96a15c99998c997e905f1e6a76f3c0e485",
+      "verify": [
+        4,
+        6,
+        7,
+        10,
+        13,
+        16,
+        19,
+        22,
+        24,
+        31,
+        36,
+        37,
+        41,
+        45,
+        47,
+        48
+      ],
+      "confirmed_terrain": {}
+    },
+    {
+      "sheet": "expanded-lake-sea-02.png",
+      "image_sha256": "c290847049620cf8e6ce8ac96c492b95ba03dbe3659aa9634dd6f370ff541568",
+      "verify": [
+        1,
+        4,
+        7,
+        13
+      ],
+      "confirmed_terrain": {}
+    }
+  ],
+  "reviewer": "assistant_direct_visual",
+  "reference": "UICFB PDF p4",
+  "source": "native_context_visual_20261127",
+  "before": {
+    "total": 34302,
+    "fully_verified": 12976,
+    "terrain_verified": 15575,
+    "details_verified": 13189,
+    "transport_verified": 16448
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 12996,
+    "terrain_verified": 15575,
+    "details_verified": 13209,
+    "transport_verified": 16468
+  },
+  "newly_complete": 20,
+  "backup": "mapping_backups\\before-open-water-b-20261127.zip",
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        21,
+        74
+      ],
+      "sheet": "expanded-lake-sea-01.png",
+      "panel": 4,
+      "before": {
+        "weather_zone": "NW",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "open_water_terrain_v1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-QE",
+        2,
+        96
+      ],
+      "sheet": "expanded-lake-sea-01.png",
+      "panel": 6,
+      "before": {
+        "weather_zone": "MW",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "open_water_terrain_v1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-QE",
+        16,
+        82
+      ],
+      "sheet": "expanded-lake-sea-01.png",
+      "panel": 7,
+      "before": {
+        "weather_zone": "NW",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "open_water_terrain_v1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-QE",
+        19,
+        95
+      ],
+      "sheet": "expanded-lake-sea-01.png",
+      "panel": 10,
+      "before": {
+        "weather_zone": "MW",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "open_water_terrain_v1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PD",
+        47,
+        78
+      ],
+      "sheet": "expanded-lake-sea-01.png",
+      "panel": 13,
+      "before": {
+        "weather_zone": "NW",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "open_water_terrain_v1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-QE",
+        8,
+        5
+      ],
+      "sheet": "expanded-lake-sea-01.png",
+      "panel": 16,
+      "before": {
+        "weather_zone": "MW",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "open_water_terrain_v1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-QE",
+        14,
+        11
+      ],
+      "sheet": "expanded-lake-sea-01.png",
+      "panel": 19,
+      "before": {
+        "weather_zone": "MW",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "open_water_terrain_v1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        24,
+        41
+      ],
+      "sheet": "expanded-lake-sea-01.png",
+      "panel": 22,
+      "before": {
+        "weather_zone": "CD",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "open_water_terrain_v1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        30,
+        41
+      ],
+      "sheet": "expanded-lake-sea-01.png",
+      "panel": 24,
+      "before": {
+        "weather_zone": "CD",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "open_water_terrain_v1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        17,
+        51
+      ],
+      "sheet": "expanded-lake-sea-01.png",
+      "panel": 31,
+      "before": {
+        "weather_zone": "CD",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "open_water_terrain_v1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        32,
+        46
+      ],
+      "sheet": "expanded-lake-sea-01.png",
+      "panel": 36,
+      "before": {
+        "weather_zone": "CD",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "open_water_terrain_v1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        33,
+        54
+      ],
+      "sheet": "expanded-lake-sea-01.png",
+      "panel": 37,
+      "before": {
+        "weather_zone": "CD",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "open_water_terrain_v1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        48,
+        97
+      ],
+      "sheet": "expanded-lake-sea-01.png",
+      "panel": 41,
+      "before": {
+        "weather_zone": "ST5",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "open_water_terrain_v1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RE",
+        52,
+        28
+      ],
+      "sheet": "expanded-lake-sea-01.png",
+      "panel": 45,
+      "before": {
+        "weather_zone": "CD1",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "open_water_terrain_v1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        38,
+        37
+      ],
+      "sheet": "expanded-lake-sea-01.png",
+      "panel": 47,
+      "before": {
+        "weather_zone": "CD1",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "open_water_terrain_v1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        39,
+        36
+      ],
+      "sheet": "expanded-lake-sea-01.png",
+      "panel": 48,
+      "before": {
+        "weather_zone": "CD1",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "open_water_terrain_v1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        41,
+        34
+      ],
+      "sheet": "expanded-lake-sea-02.png",
+      "panel": 1,
+      "before": {
+        "weather_zone": "CD1",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "open_water_terrain_v1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        44,
+        41
+      ],
+      "sheet": "expanded-lake-sea-02.png",
+      "panel": 4,
+      "before": {
+        "weather_zone": "CD1",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "open_water_terrain_v1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        48,
+        41
+      ],
+      "sheet": "expanded-lake-sea-02.png",
+      "panel": 7,
+      "before": {
+        "weather_zone": "CD1",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "open_water_terrain_v1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        38,
+        68
+      ],
+      "sheet": "expanded-lake-sea-02.png",
+      "panel": 13,
+      "before": {
+        "weather_zone": "CD2",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "open_water_terrain_v1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    }
+  ]
+}

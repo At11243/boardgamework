@@ -1,0 +1,147 @@
+{
+  "reviewer": "assistant_direct_visual",
+  "source": "native_context_visual_20261127",
+  "reviews": [
+    {
+      "sheet": "steppe-01.png",
+      "verify": [
+        1
+      ],
+      "image_sha256": "e27661fece028a06bf774fcaf1901440a237b8a2231f8f64c370496c1728f0e1"
+    }
+  ],
+  "references": [
+    "UICFB.pdf PDF p4 Terrain Key; original Map 6 native artwork. Target 1031 and all six sides checked at 3x: Kilachevskoye name extends from outside; no settlement symbol in target."
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 13110,
+    "terrain_verified": 15612,
+    "details_verified": 13272,
+    "transport_verified": 16561
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 13111,
+    "terrain_verified": 15612,
+    "details_verified": 13273,
+    "transport_verified": 16561
+  },
+  "newly_complete": 1,
+  "backup": "mapping_backups\\before-continuation-details-b-20261127.zip",
+  "edits": [
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        40,
+        53
+      ],
+      "sheet": "steppe-01.png",
+      "panel": 1,
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "transport_review_status": "Verified",
+        "weather_zone": "CC41",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    }
+  ]
+}

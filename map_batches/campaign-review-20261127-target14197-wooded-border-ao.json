@@ -1,0 +1,908 @@
+{
+  "batch": "wooded-border-ao",
+  "source": "native_side_visual_20261127",
+  "manifest": "audits\\map_vision_pilot\\target14197-corridors\\native-manifest.json",
+  "reviews": [
+    {
+      "sheet": "hills+woods-01.png",
+      "image_sha256": "e63e184dda71df7074a114c1edad944bbda011d70a4d71e11fa5f890a2a5f426",
+      "observations": [
+        {
+          "panel": 2,
+          "confirmed_terrain": [
+            "Hills",
+            "Woods"
+          ],
+          "wadi_sides": [],
+          "border_sides": [
+            5,
+            0,
+            4
+          ],
+          "border_type": "International Border"
+        },
+        {
+          "panel": 5,
+          "confirmed_terrain": [
+            "Hills",
+            "Woods"
+          ],
+          "wadi_sides": [],
+          "border_sides": [
+            5,
+            4,
+            3
+          ],
+          "border_type": "International Border"
+        },
+        {
+          "panel": 14,
+          "confirmed_terrain": [
+            "Hills",
+            "Woods"
+          ],
+          "wadi_sides": [],
+          "border_sides": [
+            5,
+            0,
+            1
+          ],
+          "border_type": "Internal Border"
+        },
+        {
+          "panel": 15,
+          "confirmed_terrain": [
+            "Hills",
+            "Woods"
+          ],
+          "wadi_sides": [],
+          "border_sides": [
+            0
+          ],
+          "border_type": "Internal Border"
+        },
+        {
+          "panel": 16,
+          "confirmed_terrain": [
+            "Hills",
+            "Woods"
+          ],
+          "wadi_sides": [],
+          "border_sides": [
+            5,
+            0
+          ],
+          "border_type": "Internal Border"
+        },
+        {
+          "panel": 30,
+          "confirmed_terrain": [
+            "Hills",
+            "Woods"
+          ],
+          "wadi_sides": [],
+          "border_sides": [
+            5,
+            0,
+            4
+          ],
+          "border_type": "International Border"
+        }
+      ]
+    }
+  ],
+  "review_notes": "Six numbered woodland hill panels matched canonical identities. UIC p4 thick international and narrow internal border styles; all six transport sides empty. Woods and Hills already verified, preserved. Neighbor Bartfeld name/symbol outside #1021; only text tail intrudes. Shared endpoint and source-width checks fail closed.",
+  "references": [
+    "UICFB.pdf PDF p4: terrain colours/patterns, teal Wadi and explicitly typed border styles"
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 14148,
+    "terrain_verified": 15790,
+    "details_verified": 14300,
+    "transport_verified": 17584
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 14153,
+    "terrain_verified": 15790,
+    "details_verified": 14305,
+    "transport_verified": 17589
+  },
+  "newly_complete": 5,
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        15,
+        60
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        15,
+        61
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        16,
+        60
+      ],
+      "before": {
+        "weather_zone": "MW"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        16,
+        61
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "surface": "Land",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "woods_context_visual_20261126"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "International Border"
+          },
+          "0": {
+            "border": "International Border"
+          },
+          "4": {
+            "border": "International Border"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        5,
+        46
+      ],
+      "before": {
+        "weather_zone": "MW"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        6,
+        46
+      ],
+      "before": {
+        "weather_zone": "MW"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        6,
+        47
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "surface": "Land",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "woods_context_visual_20261126"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "International Border"
+          },
+          "4": {
+            "border": "International Border"
+          },
+          "3": {
+            "border": "International Border"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        7,
+        46
+      ],
+      "before": {
+        "weather_zone": "MW"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        12,
+        29
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        12,
+        30
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        13,
+        29
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "surface": "Land",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "bulk_land_woods_visual_20261126"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "Internal Border"
+          },
+          "0": {
+            "border": "Internal Border"
+          },
+          "1": {
+            "border": "Internal Border"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        13,
+        30
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        14,
+        32
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "border": "Internal Border"
+          },
+          "2": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        14,
+        33
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        15,
+        31
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "surface": "Land",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "bulk_land_woods_visual_20261126"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "border": "Internal Border"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        15,
+        32
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "surface": "Land",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "woods_context_visual_20261126"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "Internal Border"
+          },
+          "0": {
+            "border": "Internal Border"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    }
+  ],
+  "approvals": [
+    {
+      "panel": 2,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "wadi_sides": [],
+      "border_sides": [
+        5,
+        0,
+        4
+      ],
+      "border_type": "International Border",
+      "sheet": "hills+woods-01.png",
+      "key": [
+        "Map 11",
+        "FB-PE",
+        16,
+        61
+      ],
+      "clipped": false,
+      "image_sha256": "e63e184dda71df7074a114c1edad944bbda011d70a4d71e11fa5f890a2a5f426",
+      "native_edge_band_widths": [
+        13,
+        1,
+        2,
+        2,
+        13,
+        13
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "side": 5,
+          "field": "border",
+          "value": "International Border",
+          "neighbor_key": [
+            "Map 11",
+            "FB-PE",
+            15,
+            60
+          ],
+          "neighbor_side": 2
+        },
+        {
+          "side": 0,
+          "field": "border",
+          "value": "International Border",
+          "neighbor_key": [
+            "Map 11",
+            "FB-PE",
+            15,
+            61
+          ],
+          "neighbor_side": 3
+        },
+        {
+          "side": 4,
+          "field": "border",
+          "value": "International Border",
+          "neighbor_key": [
+            "Map 11",
+            "FB-PE",
+            16,
+            60
+          ],
+          "neighbor_side": 1
+        }
+      ]
+    },
+    {
+      "panel": 5,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "wadi_sides": [],
+      "border_sides": [
+        5,
+        4,
+        3
+      ],
+      "border_type": "International Border",
+      "sheet": "hills+woods-01.png",
+      "key": [
+        "Map 11",
+        "MN-OE",
+        6,
+        47
+      ],
+      "clipped": false,
+      "image_sha256": "e63e184dda71df7074a114c1edad944bbda011d70a4d71e11fa5f890a2a5f426",
+      "native_edge_band_widths": [
+        2,
+        1,
+        2,
+        12,
+        13,
+        13
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "side": 5,
+          "field": "border",
+          "value": "International Border",
+          "neighbor_key": [
+            "Map 11",
+            "MN-OE",
+            5,
+            46
+          ],
+          "neighbor_side": 2
+        },
+        {
+          "side": 4,
+          "field": "border",
+          "value": "International Border",
+          "neighbor_key": [
+            "Map 11",
+            "MN-OE",
+            6,
+            46
+          ],
+          "neighbor_side": 1
+        },
+        {
+          "side": 3,
+          "field": "border",
+          "value": "International Border",
+          "neighbor_key": [
+            "Map 11",
+            "MN-OE",
+            7,
+            46
+          ],
+          "neighbor_side": 0
+        }
+      ]
+    },
+    {
+      "panel": 14,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "wadi_sides": [],
+      "border_sides": [
+        5,
+        0,
+        1
+      ],
+      "border_type": "Internal Border",
+      "sheet": "hills+woods-01.png",
+      "key": [
+        "Map 12",
+        "FB-RE",
+        13,
+        29
+      ],
+      "clipped": false,
+      "image_sha256": "e63e184dda71df7074a114c1edad944bbda011d70a4d71e11fa5f890a2a5f426",
+      "native_edge_band_widths": [
+        8,
+        9,
+        2,
+        2,
+        2,
+        9
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "side": 5,
+          "field": "border",
+          "value": "Internal Border",
+          "neighbor_key": [
+            "Map 12",
+            "FB-RE",
+            12,
+            29
+          ],
+          "neighbor_side": 2
+        },
+        {
+          "side": 0,
+          "field": "border",
+          "value": "Internal Border",
+          "neighbor_key": [
+            "Map 12",
+            "FB-RE",
+            12,
+            30
+          ],
+          "neighbor_side": 3
+        },
+        {
+          "side": 1,
+          "field": "border",
+          "value": "Internal Border",
+          "neighbor_key": [
+            "Map 12",
+            "FB-RE",
+            13,
+            30
+          ],
+          "neighbor_side": 4
+        }
+      ]
+    },
+    {
+      "panel": 15,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "wadi_sides": [],
+      "border_sides": [
+        0
+      ],
+      "border_type": "Internal Border",
+      "sheet": "hills+woods-01.png",
+      "key": [
+        "Map 12",
+        "FB-RE",
+        15,
+        31
+      ],
+      "clipped": false,
+      "image_sha256": "e63e184dda71df7074a114c1edad944bbda011d70a4d71e11fa5f890a2a5f426",
+      "native_edge_band_widths": [
+        9,
+        1,
+        3,
+        2,
+        2,
+        1
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "side": 0,
+          "field": "border",
+          "value": "Internal Border",
+          "neighbor_key": [
+            "Map 12",
+            "FB-RE",
+            14,
+            32
+          ],
+          "neighbor_side": 3
+        }
+      ]
+    },
+    {
+      "panel": 16,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "wadi_sides": [],
+      "border_sides": [
+        5,
+        0
+      ],
+      "border_type": "Internal Border",
+      "sheet": "hills+woods-01.png",
+      "key": [
+        "Map 12",
+        "FB-RE",
+        15,
+        32
+      ],
+      "clipped": false,
+      "image_sha256": "e63e184dda71df7074a114c1edad944bbda011d70a4d71e11fa5f890a2a5f426",
+      "native_edge_band_widths": [
+        8,
+        2,
+        2,
+        4,
+        1,
+        8
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "side": 5,
+          "field": "border",
+          "value": "Internal Border",
+          "neighbor_key": [
+            "Map 12",
+            "FB-RE",
+            14,
+            32
+          ],
+          "neighbor_side": 2
+        },
+        {
+          "side": 0,
+          "field": "border",
+          "value": "Internal Border",
+          "neighbor_key": [
+            "Map 12",
+            "FB-RE",
+            14,
+            33
+          ],
+          "neighbor_side": 3
+        }
+      ]
+    }
+  ],
+  "deferred": [
+    {
+      "panel": 30,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "wadi_sides": [],
+      "border_sides": [
+        5,
+        0,
+        4
+      ],
+      "border_type": "International Border",
+      "sheet": "hills+woods-01.png",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        29,
+        45
+      ],
+      "clipped": false,
+      "image_sha256": "e63e184dda71df7074a114c1edad944bbda011d70a4d71e11fa5f890a2a5f426",
+      "native_edge_band_widths": [
+        13,
+        2,
+        1,
+        1,
+        13,
+        13
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "Side 5: verified neighboring details omit International Border; preserve"
+      ]
+    }
+  ],
+  "backup": "mapping_backups\\before-target14197-wooded-border-ao-20261127.zip",
+  "transport_sha256": "2f4fc79dcc839f7e50096bdb2b816370b1bfc637e9866582ce58e1f3cacc271c"
+}

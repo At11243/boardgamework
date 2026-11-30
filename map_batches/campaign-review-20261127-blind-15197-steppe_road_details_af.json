@@ -1,0 +1,3539 @@
+{
+  "source": "native_coherent_border_20261128",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Read numbered Steppe panels at original resolution and again enlarged. Independently traced printed transport strokes, border bands and white-diamond names against UICFB PDF p4. Crossings at border lines are paired with the already calibrated opposite endpoint. Saved verified neighbors and conflicting border values are protected.",
+  "manifest": "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\blind-15197-review\\ranked-visual-next-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 14885,
+    "terrain_verified": 16319,
+    "details_verified": 14993,
+    "transport_verified": 18323
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 14906,
+    "terrain_verified": 16319,
+    "details_verified": 15014,
+    "transport_verified": 18323
+  },
+  "backup": "mapping_backups\\before-blind-15197-steppe_road_details_af-20261128.zip",
+  "deferred": [
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        62,
+        57
+      ],
+      "panel": 36,
+      "sheet": "ranked-next-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 06.FB.png",
+        "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+      },
+      "sheet_sha256": "7bdfba454da44a71bd073955ca3626933365bed0699f5aaac15283211b128530",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {
+        "0": "Internal Border",
+        "3": "Internal Border",
+        "4": "Internal Border",
+        "5": "Internal Border"
+      },
+      "widths": [
+        9,
+        2,
+        3,
+        8,
+        9,
+        8
+      ],
+      "settlement": [
+        "Ogneupornyy",
+        "Point of Interest"
+      ],
+      "reasons": [
+        "Side 4: opposite has verified details but lacks the border."
+      ]
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        60,
+        60
+      ],
+      "panel": 37,
+      "sheet": "ranked-next-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 06.FB.png",
+        "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+      },
+      "sheet_sha256": "7bdfba454da44a71bd073955ca3626933365bed0699f5aaac15283211b128530",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {
+        "1": "Internal Border",
+        "2": "Internal Border",
+        "3": "Internal Border"
+      },
+      "widths": [
+        2,
+        9,
+        9,
+        9,
+        2,
+        2
+      ],
+      "settlement": null,
+      "reasons": [
+        "Side 2: opposite has verified details but lacks the border."
+      ]
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        66,
+        60
+      ],
+      "panel": 39,
+      "sheet": "ranked-next-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 06.FB.png",
+        "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+      },
+      "sheet_sha256": "7bdfba454da44a71bd073955ca3626933365bed0699f5aaac15283211b128530",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {
+        "1": "Internal Border",
+        "2": "Internal Border",
+        "3": "Internal Border"
+      },
+      "widths": [
+        2,
+        9,
+        9,
+        8,
+        2,
+        3
+      ],
+      "settlement": null,
+      "reasons": [
+        "Side 2: opposite has verified details but lacks the border."
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        12,
+        76
+      ],
+      "before": {
+        "weather_zone": "CC21"
+      },
+      "after": {
+        "weather_zone": "CC21",
+        "hexsides": {
+          "2": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        12,
+        77
+      ],
+      "before": {
+        "weather_zone": "CC21",
+        "surface": "Land",
+        "terrain": [
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "bulk_land_woods_visual_20261126"
+      },
+      "after": {
+        "weather_zone": "CC21",
+        "surface": "Land",
+        "terrain": [
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "bulk_land_woods_visual_20261126",
+        "hexsides": {
+          "3": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        13,
+        76
+      ],
+      "before": {
+        "weather_zone": "CC21",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "water_signature_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC21",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "water_signature_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128",
+        "hexsides": {
+          "0": {
+            "border": "Internal Border"
+          },
+          "1": {
+            "border": "Internal Border"
+          },
+          "2": {
+            "border": "Internal Border"
+          },
+          "5": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        13,
+        77
+      ],
+      "before": {
+        "weather_zone": "CC21",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "map8_visual_component_pilot_v1",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC21",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "map8_visual_component_pilot_v1",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "hexsides": {
+          "4": {
+            "border": "Internal Border"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        14,
+        76
+      ],
+      "before": {
+        "weather_zone": "CC21"
+      },
+      "after": {
+        "weather_zone": "CC21",
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        14,
+        77
+      ],
+      "before": {
+        "weather_zone": "CC21",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC21",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "hexsides": {
+          "5": {
+            "border": "Internal Border"
+          },
+          "3": {
+            "border": "Internal Border"
+          },
+          "4": {
+            "border": "Internal Border"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128",
+        "settlement": {
+          "name": "Svyatsk",
+          "type": "Point of Interest"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        15,
+        76
+      ],
+      "before": {
+        "weather_zone": "CC21"
+      },
+      "after": {
+        "weather_zone": "CC21",
+        "hexsides": {
+          "0": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        35,
+        67
+      ],
+      "before": {
+        "weather_zone": "ST2"
+      },
+      "after": {
+        "weather_zone": "ST2",
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        35,
+        68
+      ],
+      "before": {
+        "weather_zone": "ST2",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "ST2",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128",
+        "hexsides": {
+          "3": {
+            "border": "Internal Border"
+          },
+          "4": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        36,
+        68
+      ],
+      "before": {
+        "weather_zone": "ST2"
+      },
+      "after": {
+        "weather_zone": "ST2",
+        "hexsides": {
+          "0": {
+            "border": "Internal Border"
+          },
+          "1": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        36,
+        69
+      ],
+      "before": {
+        "weather_zone": "ST2",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "ST2",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128",
+        "settlement": {
+          "name": "Zhabokrich",
+          "type": "Point of Interest"
+        },
+        "hexsides": {
+          "2": {
+            "border": "Internal Border"
+          },
+          "3": {
+            "border": "Internal Border"
+          },
+          "4": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        37,
+        68
+      ],
+      "before": {
+        "weather_zone": "ST1"
+      },
+      "after": {
+        "weather_zone": "ST1",
+        "hexsides": {
+          "0": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        37,
+        69
+      ],
+      "before": {
+        "weather_zone": "ST1"
+      },
+      "after": {
+        "weather_zone": "ST1",
+        "hexsides": {
+          "5": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        18,
+        85
+      ],
+      "before": {
+        "weather_zone": "CC25"
+      },
+      "after": {
+        "weather_zone": "CC25",
+        "hexsides": {
+          "3": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        19,
+        84
+      ],
+      "before": {
+        "weather_zone": "CC25",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC25",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128",
+        "settlement": {
+          "name": "Klevan",
+          "type": "Point of Interest"
+        },
+        "hexsides": {
+          "0": {
+            "border": "Internal Border"
+          },
+          "1": {
+            "border": "Internal Border"
+          },
+          "2": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        19,
+        85
+      ],
+      "before": {
+        "weather_zone": "CC25",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "after": {
+        "weather_zone": "CC25",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "hexsides": {
+          "4": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        20,
+        85
+      ],
+      "before": {
+        "weather_zone": "CC25"
+      },
+      "after": {
+        "weather_zone": "CC25",
+        "hexsides": {
+          "5": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        22,
+        88
+      ],
+      "before": {
+        "weather_zone": "ST4",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "ST4",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128",
+        "hexsides": {
+          "3": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        23,
+        87
+      ],
+      "before": {
+        "weather_zone": "ST4"
+      },
+      "after": {
+        "weather_zone": "ST4",
+        "hexsides": {
+          "0": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        34,
+        88
+      ],
+      "before": {
+        "weather_zone": "ST3"
+      },
+      "after": {
+        "weather_zone": "ST3",
+        "hexsides": {
+          "2": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        34,
+        89
+      ],
+      "before": {
+        "weather_zone": "ST3",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "hexsides": {
+          "2": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "after": {
+        "weather_zone": "ST3",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "hexsides": {
+          "2": {
+            "border": "Internal Border"
+          },
+          "3": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        35,
+        88
+      ],
+      "before": {
+        "weather_zone": "ST3",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "ST3",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128",
+        "hexsides": {
+          "0": {
+            "border": "Internal Border"
+          },
+          "5": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        8,
+        4
+      ],
+      "before": {
+        "weather_zone": "CC29",
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "after": {
+        "weather_zone": "CC29",
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          },
+          "2": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        9,
+        3
+      ],
+      "before": {
+        "weather_zone": "CC27"
+      },
+      "after": {
+        "weather_zone": "CC27",
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        9,
+        4
+      ],
+      "before": {
+        "weather_zone": "CC29",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "water_signature_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC29",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "water_signature_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128",
+        "settlement": {
+          "name": "Maksy",
+          "type": "Point of Interest"
+        },
+        "hexsides": {
+          "4": {
+            "border": "Internal Border"
+          },
+          "5": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        29,
+        1
+      ],
+      "before": {
+        "weather_zone": "ST6"
+      },
+      "after": {
+        "weather_zone": "ST6",
+        "hexsides": {
+          "2": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        29,
+        2
+      ],
+      "before": {
+        "weather_zone": "ST6"
+      },
+      "after": {
+        "weather_zone": "ST6",
+        "hexsides": {
+          "3": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        29,
+        4
+      ],
+      "before": {
+        "weather_zone": "ST6",
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "after": {
+        "weather_zone": "ST6",
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          },
+          "2": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        30,
+        2
+      ],
+      "before": {
+        "weather_zone": "ST6",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "water_signature_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "ST6",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "water_signature_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128",
+        "settlement": {
+          "name": "Kamyanka",
+          "type": "Point of Interest"
+        },
+        "hexsides": {
+          "0": {
+            "border": "Internal Border"
+          },
+          "1": {
+            "border": "Internal Border"
+          },
+          "5": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        30,
+        3
+      ],
+      "before": {
+        "weather_zone": "ST6"
+      },
+      "after": {
+        "weather_zone": "ST6",
+        "hexsides": {
+          "4": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        30,
+        4
+      ],
+      "before": {
+        "weather_zone": "ST6"
+      },
+      "after": {
+        "weather_zone": "ST6",
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        30,
+        5
+      ],
+      "before": {
+        "weather_zone": "ST9",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "ST9",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128",
+        "hexsides": {
+          "4": {
+            "border": "Internal Border"
+          },
+          "5": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        11,
+        40
+      ],
+      "before": {
+        "weather_zone": "CC"
+      },
+      "after": {
+        "weather_zone": "CC",
+        "hexsides": {
+          "2": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        11,
+        41
+      ],
+      "before": {
+        "weather_zone": "CC"
+      },
+      "after": {
+        "weather_zone": "CC",
+        "hexsides": {
+          "3": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        12,
+        41
+      ],
+      "before": {
+        "weather_zone": "ST11",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "water_signature_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "ST11",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "water_signature_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128",
+        "settlement": {
+          "name": "Sukhorechka",
+          "type": "Point of Interest"
+        },
+        "hexsides": {
+          "0": {
+            "border": "Internal Border"
+          },
+          "1": {
+            "border": "Internal Border"
+          },
+          "5": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        13,
+        31
+      ],
+      "before": {
+        "weather_zone": "CC33",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126",
+        "hexsides": {
+          "4": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "after": {
+        "weather_zone": "CC33",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126",
+        "hexsides": {
+          "4": {
+            "border": "Internal Border"
+          },
+          "3": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        13,
+        41
+      ],
+      "before": {
+        "weather_zone": "ST11"
+      },
+      "after": {
+        "weather_zone": "ST11",
+        "hexsides": {
+          "0": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        14,
+        31
+      ],
+      "before": {
+        "weather_zone": "CC33",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "water_signature_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC33",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "water_signature_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128",
+        "hexsides": {
+          "0": {
+            "border": "Internal Border"
+          },
+          "1": {
+            "border": "Internal Border"
+          },
+          "2": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        14,
+        32
+      ],
+      "before": {
+        "weather_zone": "CC33",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "after": {
+        "weather_zone": "CC33",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126",
+        "hexsides": {
+          "4": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        15,
+        31
+      ],
+      "before": {
+        "weather_zone": "CC33",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "water_signature_visual_20261126",
+        "hexsides": {
+          "4": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "after": {
+        "weather_zone": "CC33",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "water_signature_visual_20261126",
+        "hexsides": {
+          "4": {
+            "border": "Internal Border"
+          },
+          "5": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        24
+      ],
+      "before": {
+        "weather_zone": "ST10",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "hexsides": {
+          "4": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "after": {
+        "weather_zone": "ST10",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "hexsides": {
+          "4": {
+            "border": "Internal Border"
+          },
+          "2": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        25
+      ],
+      "before": {
+        "weather_zone": "ST10",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "ST10",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "hexsides": {
+          "3": {
+            "border": "Internal Border"
+          },
+          "2": {
+            "border": "Internal Border"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128",
+        "settlement": {
+          "name": "Agafonovka",
+          "type": "Point of Interest"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        21,
+        23
+      ],
+      "before": {
+        "weather_zone": "ST10"
+      },
+      "after": {
+        "weather_zone": "ST10",
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        21,
+        24
+      ],
+      "before": {
+        "weather_zone": "ST10",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_steppe_v2",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "ST10",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_steppe_v2",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128",
+        "hexsides": {
+          "0": {
+            "border": "Internal Border"
+          },
+          "3": {
+            "border": "Internal Border"
+          },
+          "4": {
+            "border": "Internal Border"
+          },
+          "5": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        21,
+        25
+      ],
+      "before": {
+        "weather_zone": "ST10",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "common_terrain_visual_20261126"
+      },
+      "after": {
+        "weather_zone": "ST10",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "common_terrain_visual_20261126",
+        "hexsides": {
+          "5": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        22,
+        24
+      ],
+      "before": {
+        "weather_zone": "ST10"
+      },
+      "after": {
+        "weather_zone": "ST10",
+        "hexsides": {
+          "0": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        38,
+        31
+      ],
+      "before": {
+        "weather_zone": "CD1",
+        "hexsides": {
+          "0": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "hexsides": {
+          "0": {
+            "border": "Internal Border"
+          },
+          "1": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        38,
+        32
+      ],
+      "before": {
+        "weather_zone": "CD1",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "hexsides": {
+          "3": {
+            "border": "Internal Border"
+          },
+          "4": {
+            "border": "Internal Border"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128",
+        "settlement": {
+          "name": "Akkol",
+          "type": "Point of Interest"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        39,
+        31
+      ],
+      "before": {
+        "weather_zone": "CD1",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_steppe_v2",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_steppe_v2",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128",
+        "hexsides": {
+          "0": {
+            "border": "Internal Border"
+          },
+          "1": {
+            "border": "Internal Border"
+          },
+          "2": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        39,
+        32
+      ],
+      "before": {
+        "weather_zone": "CD1",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "hexsides": {
+          "4": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        40,
+        32
+      ],
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "hexsides": {
+          "5": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        4,
+        62
+      ],
+      "before": {
+        "weather_zone": "CC39"
+      },
+      "after": {
+        "weather_zone": "CC39",
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        4,
+        63
+      ],
+      "before": {
+        "weather_zone": "CC39",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC39",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128",
+        "settlement": {
+          "name": "Severnoye",
+          "type": "Point of Interest"
+        },
+        "hexsides": {
+          "3": {
+            "border": "Internal Border"
+          },
+          "4": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        5,
+        62
+      ],
+      "before": {
+        "weather_zone": "CC39"
+      },
+      "after": {
+        "weather_zone": "CC39",
+        "hexsides": {
+          "0": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        11,
+        48
+      ],
+      "before": {
+        "weather_zone": "CC"
+      },
+      "after": {
+        "weather_zone": "CC",
+        "hexsides": {
+          "3": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        12,
+        42
+      ],
+      "before": {
+        "weather_zone": "ST11",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "ST11",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "hexsides": {
+          "4": {
+            "border": "Internal Border"
+          },
+          "2": {
+            "border": "Internal Border"
+          },
+          "3": {
+            "border": "Internal Border"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128",
+        "settlement": {
+          "name": "Ozerki",
+          "type": "Point of Interest"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        12,
+        48
+      ],
+      "before": {
+        "weather_zone": "ST11",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "ST11",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128",
+        "hexsides": {
+          "0": {
+            "border": "Internal Border"
+          },
+          "1": {
+            "border": "Internal Border"
+          },
+          "2": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        12,
+        49
+      ],
+      "before": {
+        "weather_zone": "ST11",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "ST11",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "hexsides": {
+          "4": {
+            "border": "Internal Border"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128",
+        "settlement": {
+          "name": "Martuk",
+          "type": "Point of Interest"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        13,
+        42
+      ],
+      "before": {
+        "weather_zone": "ST11"
+      },
+      "after": {
+        "weather_zone": "ST11",
+        "hexsides": {
+          "5": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        13,
+        48
+      ],
+      "before": {
+        "weather_zone": "ST11",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_steppe_v2",
+        "hexsides": {
+          "4": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "after": {
+        "weather_zone": "ST11",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_steppe_v2",
+        "hexsides": {
+          "4": {
+            "border": "Internal Border"
+          },
+          "5": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        13,
+        76
+      ],
+      "panel": 43,
+      "sheet": "ranked-next-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "7bdfba454da44a71bd073955ca3626933365bed0699f5aaac15283211b128530",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {
+        "0": "Internal Border",
+        "1": "Internal Border",
+        "2": "Internal Border",
+        "5": "Internal Border"
+      },
+      "widths": [
+        9,
+        9,
+        9,
+        2,
+        2,
+        9
+      ],
+      "settlement": null,
+      "paired": [
+        {
+          "side": 0,
+          "neighbor_key": [
+            "Map 8",
+            "FB-PF",
+            12,
+            77
+          ],
+          "neighbor_side": 3,
+          "label": "Internal Border"
+        },
+        {
+          "side": 1,
+          "neighbor_key": [
+            "Map 8",
+            "FB-PF",
+            13,
+            77
+          ],
+          "neighbor_side": 4,
+          "label": "Internal Border"
+        },
+        {
+          "side": 2,
+          "neighbor_key": [
+            "Map 8",
+            "FB-PF",
+            14,
+            77
+          ],
+          "neighbor_side": 5,
+          "label": "Internal Border"
+        },
+        {
+          "side": 5,
+          "neighbor_key": [
+            "Map 8",
+            "FB-PF",
+            12,
+            76
+          ],
+          "neighbor_side": 2,
+          "label": "Internal Border"
+        }
+      ],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        13,
+        77
+      ],
+      "panel": 44,
+      "sheet": "ranked-next-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "7bdfba454da44a71bd073955ca3626933365bed0699f5aaac15283211b128530",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {
+        "4": "Internal Border"
+      },
+      "widths": [
+        2,
+        1,
+        2,
+        3,
+        9,
+        2
+      ],
+      "settlement": null,
+      "paired": [
+        {
+          "side": 4,
+          "neighbor_key": [
+            "Map 8",
+            "FB-PF",
+            13,
+            76
+          ],
+          "neighbor_side": 1,
+          "label": "Internal Border"
+        }
+      ],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        14,
+        77
+      ],
+      "panel": 45,
+      "sheet": "ranked-next-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "7bdfba454da44a71bd073955ca3626933365bed0699f5aaac15283211b128530",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {
+        "3": "Internal Border",
+        "4": "Internal Border",
+        "5": "Internal Border"
+      },
+      "widths": [
+        3,
+        1,
+        2,
+        9,
+        8,
+        9
+      ],
+      "settlement": [
+        "Svyatsk",
+        "Point of Interest"
+      ],
+      "paired": [
+        {
+          "side": 3,
+          "neighbor_key": [
+            "Map 8",
+            "FB-PF",
+            15,
+            76
+          ],
+          "neighbor_side": 0,
+          "label": "Internal Border"
+        },
+        {
+          "side": 4,
+          "neighbor_key": [
+            "Map 8",
+            "FB-PF",
+            14,
+            76
+          ],
+          "neighbor_side": 1,
+          "label": "Internal Border"
+        },
+        {
+          "side": 5,
+          "neighbor_key": [
+            "Map 8",
+            "FB-PF",
+            13,
+            76
+          ],
+          "neighbor_side": 2,
+          "label": "Internal Border"
+        }
+      ],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        35,
+        68
+      ],
+      "panel": 2,
+      "sheet": "ranked-next-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "e605677aaeaa1e2356b000ae1e69c48375212b615e55661bc9e3501320108a1f",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {
+        "3": "Internal Border",
+        "4": "Internal Border"
+      },
+      "widths": [
+        2,
+        4,
+        2,
+        9,
+        8,
+        2
+      ],
+      "settlement": null,
+      "paired": [
+        {
+          "side": 3,
+          "neighbor_key": [
+            "Map 8",
+            "FB-PF",
+            36,
+            68
+          ],
+          "neighbor_side": 0,
+          "label": "Internal Border"
+        },
+        {
+          "side": 4,
+          "neighbor_key": [
+            "Map 8",
+            "FB-PF",
+            35,
+            67
+          ],
+          "neighbor_side": 1,
+          "label": "Internal Border"
+        }
+      ],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        36,
+        69
+      ],
+      "panel": 3,
+      "sheet": "ranked-next-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "e605677aaeaa1e2356b000ae1e69c48375212b615e55661bc9e3501320108a1f",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {
+        "2": "Internal Border",
+        "3": "Internal Border",
+        "4": "International Border"
+      },
+      "widths": [
+        2,
+        2,
+        9,
+        9,
+        13,
+        2
+      ],
+      "settlement": [
+        "Zhabokrich",
+        "Point of Interest"
+      ],
+      "paired": [
+        {
+          "side": 2,
+          "neighbor_key": [
+            "Map 8",
+            "FB-PF",
+            37,
+            69
+          ],
+          "neighbor_side": 5,
+          "label": "Internal Border"
+        },
+        {
+          "side": 3,
+          "neighbor_key": [
+            "Map 8",
+            "FB-PF",
+            37,
+            68
+          ],
+          "neighbor_side": 0,
+          "label": "Internal Border"
+        },
+        {
+          "side": 4,
+          "neighbor_key": [
+            "Map 8",
+            "FB-PF",
+            36,
+            68
+          ],
+          "neighbor_side": 1,
+          "label": "International Border"
+        }
+      ],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        19,
+        84
+      ],
+      "panel": 8,
+      "sheet": "ranked-next-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "e605677aaeaa1e2356b000ae1e69c48375212b615e55661bc9e3501320108a1f",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {
+        "0": "Internal Border",
+        "1": "Internal Border",
+        "2": "Internal Border"
+      },
+      "widths": [
+        9,
+        8,
+        9,
+        2,
+        2,
+        2
+      ],
+      "settlement": [
+        "Klevan",
+        "Point of Interest"
+      ],
+      "paired": [
+        {
+          "side": 0,
+          "neighbor_key": [
+            "Map 8",
+            "FB-QF",
+            18,
+            85
+          ],
+          "neighbor_side": 3,
+          "label": "Internal Border"
+        },
+        {
+          "side": 1,
+          "neighbor_key": [
+            "Map 8",
+            "FB-QF",
+            19,
+            85
+          ],
+          "neighbor_side": 4,
+          "label": "Internal Border"
+        },
+        {
+          "side": 2,
+          "neighbor_key": [
+            "Map 8",
+            "FB-QF",
+            20,
+            85
+          ],
+          "neighbor_side": 5,
+          "label": "Internal Border"
+        }
+      ],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        22,
+        88
+      ],
+      "panel": 10,
+      "sheet": "ranked-next-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "e605677aaeaa1e2356b000ae1e69c48375212b615e55661bc9e3501320108a1f",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {
+        "3": "Internal Border"
+      },
+      "widths": [
+        2,
+        1,
+        2,
+        8,
+        2,
+        3
+      ],
+      "settlement": null,
+      "paired": [
+        {
+          "side": 3,
+          "neighbor_key": [
+            "Map 8",
+            "FB-QF",
+            23,
+            87
+          ],
+          "neighbor_side": 0,
+          "label": "Internal Border"
+        }
+      ],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        35,
+        88
+      ],
+      "panel": 13,
+      "sheet": "ranked-next-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "e605677aaeaa1e2356b000ae1e69c48375212b615e55661bc9e3501320108a1f",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {
+        "0": "Internal Border",
+        "5": "Internal Border"
+      },
+      "widths": [
+        9,
+        2,
+        3,
+        2,
+        2,
+        9
+      ],
+      "settlement": null,
+      "paired": [
+        {
+          "side": 0,
+          "neighbor_key": [
+            "Map 8",
+            "FB-QF",
+            34,
+            89
+          ],
+          "neighbor_side": 3,
+          "label": "Internal Border"
+        },
+        {
+          "side": 5,
+          "neighbor_key": [
+            "Map 8",
+            "FB-QF",
+            34,
+            88
+          ],
+          "neighbor_side": 2,
+          "label": "Internal Border"
+        }
+      ],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        9,
+        4
+      ],
+      "panel": 17,
+      "sheet": "ranked-next-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "e605677aaeaa1e2356b000ae1e69c48375212b615e55661bc9e3501320108a1f",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {
+        "4": "Internal Border",
+        "5": "Internal Border"
+      },
+      "widths": [
+        1,
+        2,
+        2,
+        2,
+        8,
+        9
+      ],
+      "settlement": [
+        "Maksy",
+        "Point of Interest"
+      ],
+      "paired": [
+        {
+          "side": 4,
+          "neighbor_key": [
+            "Map 9",
+            "FB-QF",
+            9,
+            3
+          ],
+          "neighbor_side": 1,
+          "label": "Internal Border"
+        },
+        {
+          "side": 5,
+          "neighbor_key": [
+            "Map 9",
+            "FB-QF",
+            8,
+            4
+          ],
+          "neighbor_side": 2,
+          "label": "Internal Border"
+        }
+      ],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        30,
+        2
+      ],
+      "panel": 21,
+      "sheet": "ranked-next-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "e605677aaeaa1e2356b000ae1e69c48375212b615e55661bc9e3501320108a1f",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {
+        "0": "Internal Border",
+        "1": "Internal Border",
+        "5": "Internal Border"
+      },
+      "widths": [
+        8,
+        9,
+        3,
+        2,
+        2,
+        9
+      ],
+      "settlement": [
+        "Kamyanka",
+        "Point of Interest"
+      ],
+      "paired": [
+        {
+          "side": 0,
+          "neighbor_key": [
+            "Map 9",
+            "FB-QF",
+            29,
+            2
+          ],
+          "neighbor_side": 3,
+          "label": "Internal Border"
+        },
+        {
+          "side": 1,
+          "neighbor_key": [
+            "Map 9",
+            "FB-QF",
+            30,
+            3
+          ],
+          "neighbor_side": 4,
+          "label": "Internal Border"
+        },
+        {
+          "side": 5,
+          "neighbor_key": [
+            "Map 9",
+            "FB-QF",
+            29,
+            1
+          ],
+          "neighbor_side": 2,
+          "label": "Internal Border"
+        }
+      ],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        30,
+        5
+      ],
+      "panel": 22,
+      "sheet": "ranked-next-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "e605677aaeaa1e2356b000ae1e69c48375212b615e55661bc9e3501320108a1f",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {
+        "4": "Internal Border",
+        "5": "Internal Border"
+      },
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        9,
+        9
+      ],
+      "settlement": null,
+      "paired": [
+        {
+          "side": 4,
+          "neighbor_key": [
+            "Map 9",
+            "FB-QF",
+            30,
+            4
+          ],
+          "neighbor_side": 1,
+          "label": "Internal Border"
+        },
+        {
+          "side": 5,
+          "neighbor_key": [
+            "Map 9",
+            "FB-QF",
+            29,
+            4
+          ],
+          "neighbor_side": 2,
+          "label": "Internal Border"
+        }
+      ],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        14,
+        31
+      ],
+      "panel": 31,
+      "sheet": "ranked-next-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "e605677aaeaa1e2356b000ae1e69c48375212b615e55661bc9e3501320108a1f",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {
+        "0": "Internal Border",
+        "1": "Internal Border",
+        "2": "Internal Border"
+      },
+      "widths": [
+        9,
+        8,
+        9,
+        2,
+        2,
+        2
+      ],
+      "settlement": null,
+      "paired": [
+        {
+          "side": 0,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            13,
+            31
+          ],
+          "neighbor_side": 3,
+          "label": "Internal Border"
+        },
+        {
+          "side": 1,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            14,
+            32
+          ],
+          "neighbor_side": 4,
+          "label": "Internal Border"
+        },
+        {
+          "side": 2,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            15,
+            31
+          ],
+          "neighbor_side": 5,
+          "label": "Internal Border"
+        }
+      ],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        12,
+        41
+      ],
+      "panel": 33,
+      "sheet": "ranked-next-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "e605677aaeaa1e2356b000ae1e69c48375212b615e55661bc9e3501320108a1f",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {
+        "0": "Internal Border",
+        "1": "Internal Border",
+        "5": "Internal Border"
+      },
+      "widths": [
+        9,
+        8,
+        2,
+        2,
+        2,
+        9
+      ],
+      "settlement": [
+        "Sukhorechka",
+        "Point of Interest"
+      ],
+      "paired": [
+        {
+          "side": 0,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            11,
+            41
+          ],
+          "neighbor_side": 3,
+          "label": "Internal Border"
+        },
+        {
+          "side": 1,
+          "neighbor_key": [
+            "Map 9",
+            "FB-SF",
+            12,
+            42
+          ],
+          "neighbor_side": 4,
+          "label": "Internal Border"
+        },
+        {
+          "side": 5,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            11,
+            40
+          ],
+          "neighbor_side": 2,
+          "label": "Internal Border"
+        }
+      ],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        21,
+        24
+      ],
+      "panel": 36,
+      "sheet": "ranked-next-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "e605677aaeaa1e2356b000ae1e69c48375212b615e55661bc9e3501320108a1f",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {
+        "0": "Internal Border",
+        "3": "Internal Border",
+        "4": "Internal Border",
+        "5": "Internal Border"
+      },
+      "widths": [
+        9,
+        2,
+        2,
+        8,
+        9,
+        9
+      ],
+      "settlement": null,
+      "paired": [
+        {
+          "side": 0,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            20,
+            25
+          ],
+          "neighbor_side": 3,
+          "label": "Internal Border"
+        },
+        {
+          "side": 3,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            22,
+            24
+          ],
+          "neighbor_side": 0,
+          "label": "Internal Border"
+        },
+        {
+          "side": 4,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            21,
+            23
+          ],
+          "neighbor_side": 1,
+          "label": "Internal Border"
+        },
+        {
+          "side": 5,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            20,
+            24
+          ],
+          "neighbor_side": 2,
+          "label": "Internal Border"
+        }
+      ],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        20,
+        25
+      ],
+      "panel": 37,
+      "sheet": "ranked-next-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "e605677aaeaa1e2356b000ae1e69c48375212b615e55661bc9e3501320108a1f",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {
+        "2": "Internal Border",
+        "3": "Internal Border"
+      },
+      "widths": [
+        2,
+        1,
+        10,
+        9,
+        2,
+        2
+      ],
+      "settlement": [
+        "Agafonovka",
+        "Point of Interest"
+      ],
+      "paired": [
+        {
+          "side": 2,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            21,
+            25
+          ],
+          "neighbor_side": 5,
+          "label": "Internal Border"
+        },
+        {
+          "side": 3,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            21,
+            24
+          ],
+          "neighbor_side": 0,
+          "label": "Internal Border"
+        }
+      ],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        39,
+        31
+      ],
+      "panel": 45,
+      "sheet": "ranked-next-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "e605677aaeaa1e2356b000ae1e69c48375212b615e55661bc9e3501320108a1f",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {
+        "0": "Internal Border",
+        "1": "Internal Border",
+        "2": "Internal Border"
+      },
+      "widths": [
+        9,
+        9,
+        9,
+        1,
+        2,
+        2
+      ],
+      "settlement": null,
+      "paired": [
+        {
+          "side": 0,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            38,
+            32
+          ],
+          "neighbor_side": 3,
+          "label": "Internal Border"
+        },
+        {
+          "side": 1,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            39,
+            32
+          ],
+          "neighbor_side": 4,
+          "label": "Internal Border"
+        },
+        {
+          "side": 2,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            40,
+            32
+          ],
+          "neighbor_side": 5,
+          "label": "Internal Border"
+        }
+      ],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        38,
+        32
+      ],
+      "panel": 46,
+      "sheet": "ranked-next-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "e605677aaeaa1e2356b000ae1e69c48375212b615e55661bc9e3501320108a1f",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {
+        "3": "Internal Border",
+        "4": "Internal Border"
+      },
+      "widths": [
+        2,
+        1,
+        3,
+        9,
+        8,
+        2
+      ],
+      "settlement": [
+        "Akkol",
+        "Point of Interest"
+      ],
+      "paired": [
+        {
+          "side": 3,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            39,
+            31
+          ],
+          "neighbor_side": 0,
+          "label": "Internal Border"
+        },
+        {
+          "side": 4,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            38,
+            31
+          ],
+          "neighbor_side": 1,
+          "label": "Internal Border"
+        }
+      ],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        4,
+        63
+      ],
+      "panel": 48,
+      "sheet": "ranked-next-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "e605677aaeaa1e2356b000ae1e69c48375212b615e55661bc9e3501320108a1f",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {
+        "3": "Internal Border",
+        "4": "Internal Border"
+      },
+      "widths": [
+        2,
+        2,
+        2,
+        9,
+        9,
+        2
+      ],
+      "settlement": [
+        "Severnoye",
+        "Point of Interest"
+      ],
+      "paired": [
+        {
+          "side": 3,
+          "neighbor_key": [
+            "Map 9",
+            "FB-SF",
+            5,
+            62
+          ],
+          "neighbor_side": 0,
+          "label": "Internal Border"
+        },
+        {
+          "side": 4,
+          "neighbor_key": [
+            "Map 9",
+            "FB-SF",
+            4,
+            62
+          ],
+          "neighbor_side": 1,
+          "label": "Internal Border"
+        }
+      ],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        12,
+        42
+      ],
+      "panel": 1,
+      "sheet": "ranked-next-steppe-03.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "b6c20f34c8e8aa3d7fc866f17f2a8afbd5baf3787391be1bdfe0c2aba1aa6f3c",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {
+        "2": "Internal Border",
+        "3": "Internal Border",
+        "4": "Internal Border"
+      },
+      "widths": [
+        2,
+        2,
+        9,
+        9,
+        8,
+        2
+      ],
+      "settlement": [
+        "Ozerki",
+        "Point of Interest"
+      ],
+      "paired": [
+        {
+          "side": 2,
+          "neighbor_key": [
+            "Map 9",
+            "FB-SF",
+            13,
+            42
+          ],
+          "neighbor_side": 5,
+          "label": "Internal Border"
+        },
+        {
+          "side": 3,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            13,
+            41
+          ],
+          "neighbor_side": 0,
+          "label": "Internal Border"
+        },
+        {
+          "side": 4,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            12,
+            41
+          ],
+          "neighbor_side": 1,
+          "label": "Internal Border"
+        }
+      ],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        12,
+        48
+      ],
+      "panel": 3,
+      "sheet": "ranked-next-steppe-03.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "b6c20f34c8e8aa3d7fc866f17f2a8afbd5baf3787391be1bdfe0c2aba1aa6f3c",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {
+        "0": "Internal Border",
+        "1": "Internal Border",
+        "2": "Internal Border"
+      },
+      "widths": [
+        10,
+        8,
+        9,
+        2,
+        1,
+        2
+      ],
+      "settlement": null,
+      "paired": [
+        {
+          "side": 0,
+          "neighbor_key": [
+            "Map 9",
+            "FB-SF",
+            11,
+            48
+          ],
+          "neighbor_side": 3,
+          "label": "Internal Border"
+        },
+        {
+          "side": 1,
+          "neighbor_key": [
+            "Map 9",
+            "FB-SF",
+            12,
+            49
+          ],
+          "neighbor_side": 4,
+          "label": "Internal Border"
+        },
+        {
+          "side": 2,
+          "neighbor_key": [
+            "Map 9",
+            "FB-SF",
+            13,
+            48
+          ],
+          "neighbor_side": 5,
+          "label": "Internal Border"
+        }
+      ],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        12,
+        49
+      ],
+      "panel": 4,
+      "sheet": "ranked-next-steppe-03.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "b6c20f34c8e8aa3d7fc866f17f2a8afbd5baf3787391be1bdfe0c2aba1aa6f3c",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {
+        "4": "Internal Border"
+      },
+      "widths": [
+        2,
+        2,
+        4,
+        2,
+        8,
+        2
+      ],
+      "settlement": [
+        "Martuk",
+        "Point of Interest"
+      ],
+      "paired": [
+        {
+          "side": 4,
+          "neighbor_key": [
+            "Map 9",
+            "FB-SF",
+            12,
+            48
+          ],
+          "neighbor_side": 1,
+          "label": "Internal Border"
+        }
+      ],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    }
+  ],
+  "terrain_sha256": "8b893b07278eda849a310952944a795a4c101ed94065f0596751bebb724e806a",
+  "transport_sha256": "83b3fce86d89de5f8109bc27822bece5a022208c7f5b88bb8e14e42331a7e8f5"
+}

@@ -1,0 +1,437 @@
+{
+  "batch": "mountain-border-ai",
+  "source": "native_side_visual_20261127",
+  "manifest": "audits\\map_vision_pilot\\target14197-corridors\\native-manifest.json",
+  "reviews": [
+    {
+      "sheet": "mountain-01.png",
+      "image_sha256": "fbc3fa1575edbcd4cdab7f401b01647410b8687717c3240002417a9ffa5f756a",
+      "observations": [
+        {
+          "panel": 5,
+          "confirmed_terrain": [
+            "Mountain"
+          ],
+          "wadi_sides": [],
+          "border_sides": [
+            3
+          ],
+          "border_type": "Internal Border"
+        },
+        {
+          "panel": 12,
+          "confirmed_terrain": [
+            "Mountain"
+          ],
+          "wadi_sides": [],
+          "border_sides": [
+            3
+          ],
+          "border_type": "Internal Border"
+        },
+        {
+          "panel": 25,
+          "confirmed_terrain": [
+            "Mountain"
+          ],
+          "wadi_sides": [],
+          "border_sides": [
+            0
+          ],
+          "border_type": "Internal Border"
+        },
+        {
+          "panel": 21,
+          "confirmed_terrain": [
+            "Mountain"
+          ],
+          "wadi_sides": [],
+          "border_sides": [
+            4,
+            3
+          ],
+          "border_type": "International Border"
+        }
+      ]
+    }
+  ],
+  "review_notes": "Reinspection against UIC p4: #2039/#2034/#2114 narrow Internal Border. #2017 broad International Border on sides4 and3, partly covered by MOUNTAINS text. Mixed-width #2738/#2737/#1636/#2434 deferred for per-side typed-border support; do not collapse differing widths.",
+  "references": [
+    "UICFB.pdf PDF p4: terrain colours/patterns, teal Wadi and explicitly typed border styles"
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 14111,
+    "terrain_verified": 15778,
+    "details_verified": 14263,
+    "transport_verified": 17547
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 14114,
+    "terrain_verified": 15778,
+    "details_verified": 14266,
+    "transport_verified": 17550
+  },
+  "newly_complete": 3,
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        7,
+        41
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "surface": "Land",
+        "terrain": [
+          "Mountain"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "bulk_land_woods_visual_20261126"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "border": "Internal Border"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        8,
+        41
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "bulk_land_woods_visual_20261126"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        12,
+        41
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "surface": "Land",
+        "terrain": [
+          "Mountain"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "bulk_land_woods_visual_20261126"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "border": "Internal Border"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        13,
+        40
+      ],
+      "before": {
+        "weather_zone": "MW"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        31,
+        42
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "surface": "Land",
+        "terrain": [
+          "Mountain"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "bulk_land_woods_visual_20261126"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        32,
+        42
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "surface": "Land",
+        "terrain": [
+          "Mountain"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "bulk_land_woods_visual_20261126"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "border": "Internal Border"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    }
+  ],
+  "approvals": [
+    {
+      "panel": 5,
+      "confirmed_terrain": [
+        "Mountain"
+      ],
+      "wadi_sides": [],
+      "border_sides": [
+        3
+      ],
+      "border_type": "Internal Border",
+      "sheet": "mountain-01.png",
+      "key": [
+        "Map 11",
+        "MN-OE",
+        7,
+        41
+      ],
+      "clipped": false,
+      "image_sha256": "fbc3fa1575edbcd4cdab7f401b01647410b8687717c3240002417a9ffa5f756a",
+      "native_edge_band_widths": [
+        1,
+        1,
+        2,
+        8,
+        2,
+        1
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "side": 3,
+          "field": "border",
+          "value": "Internal Border",
+          "neighbor_key": [
+            "Map 11",
+            "MN-OE",
+            8,
+            41
+          ],
+          "neighbor_side": 0
+        }
+      ]
+    },
+    {
+      "panel": 12,
+      "confirmed_terrain": [
+        "Mountain"
+      ],
+      "wadi_sides": [],
+      "border_sides": [
+        3
+      ],
+      "border_type": "Internal Border",
+      "sheet": "mountain-01.png",
+      "key": [
+        "Map 11",
+        "MN-OE",
+        12,
+        41
+      ],
+      "clipped": false,
+      "image_sha256": "fbc3fa1575edbcd4cdab7f401b01647410b8687717c3240002417a9ffa5f756a",
+      "native_edge_band_widths": [
+        2,
+        2,
+        2,
+        8,
+        2,
+        2
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "side": 3,
+          "field": "border",
+          "value": "Internal Border",
+          "neighbor_key": [
+            "Map 11",
+            "MN-OE",
+            13,
+            40
+          ],
+          "neighbor_side": 0
+        }
+      ]
+    },
+    {
+      "panel": 25,
+      "confirmed_terrain": [
+        "Mountain"
+      ],
+      "wadi_sides": [],
+      "border_sides": [
+        0
+      ],
+      "border_type": "Internal Border",
+      "sheet": "mountain-01.png",
+      "key": [
+        "Map 11",
+        "MN-OE",
+        32,
+        42
+      ],
+      "clipped": false,
+      "image_sha256": "fbc3fa1575edbcd4cdab7f401b01647410b8687717c3240002417a9ffa5f756a",
+      "native_edge_band_widths": [
+        9,
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "side": 0,
+          "field": "border",
+          "value": "Internal Border",
+          "neighbor_key": [
+            "Map 11",
+            "MN-OE",
+            31,
+            42
+          ],
+          "neighbor_side": 3
+        }
+      ]
+    }
+  ],
+  "deferred": [
+    {
+      "panel": 21,
+      "confirmed_terrain": [
+        "Mountain"
+      ],
+      "wadi_sides": [],
+      "border_sides": [
+        4,
+        3
+      ],
+      "border_type": "International Border",
+      "sheet": "mountain-01.png",
+      "key": [
+        "Map 11",
+        "MN-OE",
+        29,
+        41
+      ],
+      "clipped": false,
+      "image_sha256": "fbc3fa1575edbcd4cdab7f401b01647410b8687717c3240002417a9ffa5f756a",
+      "native_edge_band_widths": [
+        2,
+        1,
+        1,
+        11,
+        10,
+        1
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "reasons": [
+        "Side 4: international-border style validation flags width 10; re-review"
+      ]
+    }
+  ],
+  "backup": "mapping_backups\\before-target14197-mountain-border-ai-20261127.zip",
+  "transport_sha256": "3326a4ab018d3911cc98082dcfcc60e6b19c22e024a4e04737baa803a31735ea"
+}

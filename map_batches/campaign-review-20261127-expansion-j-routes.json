@@ -1,0 +1,290 @@
+{
+  "source": "native_route_visual_20261127",
+  "reviewer": "assistant_direct_visual",
+  "manifest": "audits\\map_vision_pilot\\timed-review\\pass-2\\native-manifest.json",
+  "references": [
+    "UICFB.pdf PDF p4 Terrain Key: dashed Track, single-line Low Capacity Railway, double-line High Capacity Railway and dashed sea Ferry; original artwork at native resolution and 2x."
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 13276,
+    "terrain_verified": 15612,
+    "details_verified": 13428,
+    "transport_verified": 16716
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 13277,
+    "terrain_verified": 15612,
+    "details_verified": 13429,
+    "transport_verified": 16717
+  },
+  "newly_complete": 1,
+  "edits": [
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        30,
+        62
+      ],
+      "sheet": "steppe-11.png",
+      "image_sha256": "7ee2fe05cb8288c0e0403e60ea940431bf997b87cd739f48633389f560e37c45",
+      "panel": 16,
+      "before": {
+        "weather_zone": "CD2",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Begimbet"
+        }
+      },
+      "crossing_sides": [
+        0,
+        1,
+        2
+      ],
+      "route_type": "Track",
+      "scope": "Map details and transport; all six sides explicitly reviewed. Typed route crossings saved at both matching endpoints."
+    }
+  ],
+  "added_connections": [
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SF",
+        30,
+        62
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 9",
+        "FB-SF",
+        29,
+        62
+      ],
+      "target_side": 3,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SF",
+        30,
+        62
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 9",
+        "FB-SF",
+        30,
+        63
+      ],
+      "target_side": 4,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SF",
+        30,
+        62
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 9",
+        "FB-SF",
+        31,
+        62
+      ],
+      "target_side": 5,
+      "type": "Track"
+    }
+  ],
+  "deferred": [
+    {
+      "sheet": "steppe-11.png",
+      "panel": 11,
+      "key": [
+        "Map 9",
+        "FB-SF",
+        30,
+        52
+      ],
+      "sides": [
+        0,
+        3
+      ],
+      "connections": [
+        {
+          "source_key": [
+            "Map 9",
+            "FB-SF",
+            30,
+            52
+          ],
+          "source_side": 3,
+          "target_key": [
+            "Map 9",
+            "FB-SF",
+            31,
+            51
+          ],
+          "target_side": 0,
+          "type": "Track"
+        }
+      ],
+      "deferral_reasons": [
+        "Side 0: prior verified transport or empty-edge observation conflicts"
+      ]
+    },
+    {
+      "sheet": "steppe-11.png",
+      "panel": 13,
+      "key": [
+        "Map 9",
+        "FB-SF",
+        31,
+        51
+      ],
+      "sides": [
+        0,
+        4
+      ],
+      "connections": [
+        {
+          "source_key": [
+            "Map 9",
+            "FB-SF",
+            31,
+            51
+          ],
+          "source_side": 0,
+          "target_key": [
+            "Map 9",
+            "FB-SF",
+            30,
+            52
+          ],
+          "target_side": 3,
+          "type": "Track"
+        }
+      ],
+      "deferral_reasons": [
+        "Side 4: prior verified transport or empty-edge observation conflicts"
+      ]
+    },
+    {
+      "sheet": "steppe-11.png",
+      "panel": 14,
+      "key": [
+        "Map 9",
+        "FB-SF",
+        32,
+        50
+      ],
+      "sides": [
+        5,
+        0,
+        4
+      ],
+      "connections": [
+        {
+          "source_key": [
+            "Map 9",
+            "FB-SF",
+            32,
+            50
+          ],
+          "source_side": 4,
+          "target_key": [
+            "Map 9",
+            "FB-SF",
+            32,
+            49
+          ],
+          "target_side": 1,
+          "type": "Track"
+        }
+      ],
+      "deferral_reasons": [
+        "Side 5: prior verified transport or empty-edge observation conflicts",
+        "Side 0: prior verified transport or empty-edge observation conflicts"
+      ]
+    },
+    {
+      "sheet": "steppe-11.png",
+      "panel": 27,
+      "key": [
+        "Map 9",
+        "FB-SF",
+        44,
+        45
+      ],
+      "sides": [
+        3,
+        1
+      ],
+      "connections": [
+        {
+          "source_key": [
+            "Map 9",
+            "FB-SF",
+            44,
+            45
+          ],
+          "source_side": 3,
+          "target_key": [
+            "Map 9",
+            "FB-SF",
+            45,
+            44
+          ],
+          "target_side": 0,
+          "type": "Track"
+        },
+        {
+          "source_key": [
+            "Map 9",
+            "FB-SF",
+            44,
+            45
+          ],
+          "source_side": 1,
+          "target_key": [
+            "Map 9",
+            "FB-SF",
+            44,
+            46
+          ],
+          "target_side": 4,
+          "type": "Track"
+        }
+      ],
+      "deferral_reasons": [
+        "Confirm the settlement name from wider artwork"
+      ]
+    }
+  ],
+  "original_transport_sha256": "34549d2967454836af9c268d10da2b1664a63b0facb41ce3f0308d1e2e23cd3b",
+  "backup": "mapping_backups\\before-expansion-j-routes-20261127.zip",
+  "checks": [
+    "Canonical playable targets and endpoints",
+    "Matching physical shared edges",
+    "No retained empty-edge conflicts",
+    "No additions against previously verified empty transport",
+    "All old connection objects and unknown fields preserved",
+    "Exact full-document comparisons and recovery ZIP integrity"
+  ]
+}

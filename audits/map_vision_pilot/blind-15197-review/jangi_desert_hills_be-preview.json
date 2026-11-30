@@ -1,0 +1,100 @@
+{
+  "source": "native_coherent_border_20261128",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Reviewed the original numbered relief-corridor artwork and inspected the approaches on all six sides. Route style, terrain, printed settlements and border bands were read independently using UICFB PDF page 4.",
+  "manifest": "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\blind-15197-review\\additional-relief-lakes-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 15182,
+    "terrain_verified": 16470,
+    "details_verified": 15290,
+    "transport_verified": 18618
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 15183,
+    "terrain_verified": 16471,
+    "details_verified": 15291,
+    "transport_verified": 18619
+  },
+  "backup": "mapping_backups\\before-blind-15197-jangi_desert_hills_be-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        18,
+        40
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "after": {
+        "weather_zone": "CD",
+        "surface": "Land",
+        "terrain": [
+          "Desert Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128",
+        "settlement": {
+          "name": "Jangi",
+          "type": "Point of Interest"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        18,
+        40
+      ],
+      "panel": 1,
+      "sheet": "additional-relief-lakes-desert hills-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "57dc1d59859ab1c4c48b0318b334ad8dc61ce24bc1f86375e67d27e8c0806b9e",
+      "terrain": [
+        "Desert Hills"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [],
+      "settlement": [
+        "Jangi",
+        "Point of Interest"
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    }
+  ],
+  "terrain_sha256": "fdd610ad5e32774fadc3ff27602a4bb179a97f70e8b7f7377fe2f0fe13485ca4",
+  "transport_sha256": "a68b2fdd8290ecf17cd5e4ba8f3091d55a9a870c46be8c3ed9af86d14e6203a9"
+}

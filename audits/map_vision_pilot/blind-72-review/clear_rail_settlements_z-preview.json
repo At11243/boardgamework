@@ -1,0 +1,548 @@
+{
+  "source": "native_second_campaign_review_20261128",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Checked named symbols in the original artwork and matched their symbol type to UICFB PDF page 4. Checked all six detail sides independently from the previously signed transport.",
+  "manifest": "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\blind-72-review\\inland-corridor-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 15477,
+    "terrain_verified": 16658,
+    "details_verified": 15584,
+    "transport_verified": 18935
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 15482,
+    "terrain_verified": 16663,
+    "details_verified": 15589,
+    "transport_verified": 18935
+  },
+  "backup": "mapping_backups\\before-target16197-clear_rail_settlements_z-20261128.zip",
+  "deferred": [
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        37,
+        39
+      ],
+      "panel": 34,
+      "sheet": "second-inland-clear-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "1540443f4ae233105d4c91b8461431a355f5d75df79dabbb93f587c5773d19b7",
+      "terrain": [
+        "Clear"
+      ],
+      "surface": "Land",
+      "borders": {
+        "3": "Internal Border",
+        "4": "Internal Border",
+        "5": "Internal Border"
+      },
+      "widths": [
+        2,
+        2,
+        9,
+        9,
+        8,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [],
+      "settlement": [
+        "Hatvan",
+        "Town"
+      ],
+      "reasons": [
+        "Side 2: ink-width check flags the artwork interpretation.",
+        "Side 3: ink-width check flags the artwork interpretation.",
+        "Side 5: ink-width check flags the artwork interpretation."
+      ]
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        41,
+        39
+      ],
+      "panel": 35,
+      "sheet": "second-inland-clear-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "1540443f4ae233105d4c91b8461431a355f5d75df79dabbb93f587c5773d19b7",
+      "terrain": [
+        "Clear"
+      ],
+      "surface": "Land",
+      "borders": {
+        "3": "Internal Border",
+        "4": "Internal Border"
+      },
+      "widths": [
+        2,
+        9,
+        9,
+        8,
+        8,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [],
+      "settlement": [
+        "Lajosmizse",
+        "Town"
+      ],
+      "reasons": [
+        "Side 1: ink-width check flags the artwork interpretation.",
+        "Side 2: ink-width check flags the artwork interpretation."
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        3,
+        61
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "MW",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_second_campaign_review_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_second_campaign_review_20261128",
+        "settlement": {
+          "name": "Lehliu G",
+          "type": "Point of Interest"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        44,
+        39
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "MW",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_second_campaign_review_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_second_campaign_review_20261128",
+        "settlement": {
+          "name": "Kiskunhalas",
+          "type": "Large Town"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        16,
+        51
+      ],
+      "before": {
+        "weather_zone": "CC13",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC13",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_second_campaign_review_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_second_campaign_review_20261128",
+        "settlement": {
+          "name": "Luków",
+          "type": "Town"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        26,
+        54
+      ],
+      "before": {
+        "weather_zone": "CC13",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC13",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_second_campaign_review_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_second_campaign_review_20261128",
+        "settlement": {
+          "name": "Zolkiew",
+          "type": "Point of Interest"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        38,
+        61
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_second_campaign_review_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_second_campaign_review_20261128",
+        "settlement": {
+          "name": "Dorohoi",
+          "type": "Town"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        3,
+        61
+      ],
+      "panel": 2,
+      "sheet": "second-inland-clear-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "1540443f4ae233105d4c91b8461431a355f5d75df79dabbb93f587c5773d19b7",
+      "terrain": [
+        "Clear"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [],
+      "settlement": [
+        "Lehliu G",
+        "Point of Interest"
+      ],
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        44,
+        39
+      ],
+      "panel": 36,
+      "sheet": "second-inland-clear-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "1540443f4ae233105d4c91b8461431a355f5d75df79dabbb93f587c5773d19b7",
+      "terrain": [
+        "Clear"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        4,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [],
+      "settlement": [
+        "Kiskunhalas",
+        "Large Town"
+      ],
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        16,
+        51
+      ],
+      "panel": 44,
+      "sheet": "second-inland-clear-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "1540443f4ae233105d4c91b8461431a355f5d75df79dabbb93f587c5773d19b7",
+      "terrain": [
+        "Clear"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [],
+      "settlement": [
+        "Luków",
+        "Town"
+      ],
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        26,
+        54
+      ],
+      "panel": 45,
+      "sheet": "second-inland-clear-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "1540443f4ae233105d4c91b8461431a355f5d75df79dabbb93f587c5773d19b7",
+      "terrain": [
+        "Clear"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        4
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [],
+      "settlement": [
+        "Zolkiew",
+        "Point of Interest"
+      ],
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        38,
+        61
+      ],
+      "panel": 46,
+      "sheet": "second-inland-clear-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "1540443f4ae233105d4c91b8461431a355f5d75df79dabbb93f587c5773d19b7",
+      "terrain": [
+        "Clear"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        4,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [],
+      "settlement": [
+        "Dorohoi",
+        "Town"
+      ],
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "577a07d778fe0bbff03346ec4a6ae1f36fed8a5309f2aac67003d968d69b126c",
+  "transport_sha256": "5eba7032f415b9507785ba8b342c2f51cb35a4247db7354242b003db1018f73d"
+}

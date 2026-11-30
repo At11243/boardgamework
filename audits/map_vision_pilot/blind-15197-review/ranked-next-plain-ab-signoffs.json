@@ -1,0 +1,150 @@
+{
+  "batch": "ranked-next-plain-ab",
+  "manifest": "audits\\map_vision_pilot\\blind-15197-review\\ranked-visual-next-manifest.json",
+  "review_notes": "Original artwork checked independently of the search ranking. Numbered Steppe and the remaining empty detail and transport components were inspected on each target. Neighboring text print is not an interior settlement symbol.",
+  "reviews": [
+    {
+      "sheet": "ranked-next-steppe-01.png",
+      "image_sha256": "7bdfba454da44a71bd073955ca3626933365bed0699f5aaac15283211b128530",
+      "verify": [
+        7
+      ]
+    },
+    {
+      "sheet": "ranked-next-steppe-03.png",
+      "image_sha256": "b6c20f34c8e8aa3d7fc866f17f2a8afbd5baf3787391be1bdfe0c2aba1aa6f3c",
+      "verify": [
+        5,
+        14,
+        16
+      ]
+    }
+  ],
+  "source": "native_context_visual_20261127",
+  "before": {
+    "total": 34302,
+    "fully_verified": 14843,
+    "terrain_verified": 16315,
+    "details_verified": 14951,
+    "transport_verified": 18257
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 14847,
+    "terrain_verified": 16315,
+    "details_verified": 14955,
+    "transport_verified": 18261
+  },
+  "newly_complete": 4,
+  "backup": "mapping_backups\\before-blind-15197-ranked-ab-20261128.zip",
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        37,
+        83
+      ],
+      "sheet": "ranked-next-steppe-01.png",
+      "panel": 7,
+      "before": {
+        "weather_zone": "HC",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        15,
+        50
+      ],
+      "sheet": "ranked-next-steppe-03.png",
+      "panel": 5,
+      "before": {
+        "weather_zone": "ST11",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        31,
+        59
+      ],
+      "sheet": "ranked-next-steppe-03.png",
+      "panel": 14,
+      "before": {
+        "weather_zone": "CD1",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        36,
+        56
+      ],
+      "sheet": "ranked-next-steppe-03.png",
+      "panel": 16,
+      "before": {
+        "weather_zone": "CD1",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "common_terrain_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    }
+  ]
+}

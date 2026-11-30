@@ -1,0 +1,134 @@
+{
+  "candidates": [
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        35,
+        46
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "terrain": [
+        "Lakes"
+      ],
+      "surface": "Land"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-QH",
+        74,
+        12
+      ],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      },
+      "terrain": [
+        "Steppe",
+        "Lakes"
+      ],
+      "surface": "Land"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        66,
+        54
+      ],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      },
+      "terrain": [
+        "Steppe",
+        "Lakes"
+      ],
+      "surface": "Land"
+    }
+  ],
+  "terrain_sha256": "e8b25a8fd07b2c015ddbd5d8c0de44471550ee6403455577bf57eed36e600fff",
+  "transport_sha256": "2b4f37386c1f1af298f4ef37abb383aaf1629feb388498e5ff55546993e5acc6",
+  "sheets": {
+    "lakes-coherent-lakes-01.png": [
+      {
+        "key": [
+          "Map 9",
+          "FB-SF",
+          35,
+          46
+        ],
+        "pending": {
+          "terrain": true,
+          "details": true,
+          "transport": true
+        },
+        "terrain": [
+          "Lakes"
+        ],
+        "surface": "Land",
+        "panel": 1,
+        "clipped": false
+      }
+    ],
+    "lakes-coherent-steppe+lakes-01.png": [
+      {
+        "key": [
+          "Map 3",
+          "FB-QH",
+          74,
+          12
+        ],
+        "pending": {
+          "terrain": false,
+          "details": true,
+          "transport": true
+        },
+        "terrain": [
+          "Steppe",
+          "Lakes"
+        ],
+        "surface": "Land",
+        "panel": 1,
+        "clipped": false
+      },
+      {
+        "key": [
+          "Map 3",
+          "FB-SH",
+          66,
+          54
+        ],
+        "pending": {
+          "terrain": false,
+          "details": true,
+          "transport": true
+        },
+        "terrain": [
+          "Steppe",
+          "Lakes"
+        ],
+        "surface": "Land",
+        "panel": 2,
+        "clipped": false
+      }
+    ]
+  },
+  "source_artwork": {
+    "Map 9": {
+      "file": "assets\\maps\\Map 09.FB.png",
+      "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+    },
+    "Map 3": {
+      "file": "assets\\maps\\Map 03.FB.png",
+      "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+    }
+  }
+}

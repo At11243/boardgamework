@@ -1,0 +1,741 @@
+{
+  "reviews": [
+    {
+      "sheet": "expanded-hills-05.png",
+      "verify": [
+        2,
+        3,
+        7,
+        22,
+        23,
+        24,
+        25,
+        26,
+        28,
+        29,
+        30,
+        31,
+        32,
+        34,
+        40
+      ],
+      "image_sha256": "2215d40921b76f0fc7a6b42e7a21432780250b583fe47c577b4f7031ff246824"
+    },
+    {
+      "sheet": "expanded-hills-06.png",
+      "verify": [
+        2,
+        5,
+        8,
+        48
+      ],
+      "image_sha256": "a2dfe3a414d4c9fe5353f2faef2a0caabd82debc421a0b2b7f1f4dc9c6c07e70"
+    },
+    {
+      "sheet": "expanded-hills-07.png",
+      "verify": [
+        6,
+        11,
+        12,
+        13,
+        22,
+        26
+      ],
+      "image_sha256": "bc1fa82d85a62f8a3a63c5c3578967fab5271ba96b791b1799a03480290dd3c6"
+    }
+  ],
+  "source": "native_context_visual_20261127",
+  "before": {
+    "total": 34302,
+    "fully_verified": 12118,
+    "terrain_verified": 15011,
+    "details_verified": 12331,
+    "transport_verified": 15603
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 12143,
+    "terrain_verified": 15021,
+    "details_verified": 12356,
+    "transport_verified": 15628
+  },
+  "newly_complete": 25,
+  "backup": "mapping_backups\\before-prepared-hills-b-20261127.zip",
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        31,
+        57
+      ],
+      "sheet": "expanded-hills-05.png",
+      "panel": 2,
+      "before": {
+        "weather_zone": "CC17",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_hills_v1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        34,
+        80
+      ],
+      "sheet": "expanded-hills-05.png",
+      "panel": 3,
+      "before": {
+        "weather_zone": "ST3",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "shared_edge_relief_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        41,
+        70
+      ],
+      "sheet": "expanded-hills-05.png",
+      "panel": 7,
+      "before": {
+        "weather_zone": "ST1",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        37,
+        11
+      ],
+      "sheet": "expanded-hills-05.png",
+      "panel": 22,
+      "before": {
+        "weather_zone": "ST8",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "shared_edge_relief_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        38,
+        11
+      ],
+      "sheet": "expanded-hills-05.png",
+      "panel": 23,
+      "before": {
+        "weather_zone": "ST8",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "shared_edge_relief_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        4,
+        19
+      ],
+      "sheet": "expanded-hills-05.png",
+      "panel": 24,
+      "before": {
+        "weather_zone": "CC31",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "shared_edge_relief_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        5,
+        12
+      ],
+      "sheet": "expanded-hills-05.png",
+      "panel": 25,
+      "before": {
+        "weather_zone": "CC29",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_hills_v1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        5,
+        30
+      ],
+      "sheet": "expanded-hills-05.png",
+      "panel": 26,
+      "before": {
+        "weather_zone": "CC33",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_hills_v1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        6,
+        33
+      ],
+      "sheet": "expanded-hills-05.png",
+      "panel": 28,
+      "before": {
+        "weather_zone": "CC33",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        7,
+        27
+      ],
+      "sheet": "expanded-hills-05.png",
+      "panel": 29,
+      "before": {
+        "weather_zone": "CC33",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        14,
+        19
+      ],
+      "sheet": "expanded-hills-05.png",
+      "panel": 30,
+      "before": {
+        "weather_zone": "CC31",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        22,
+        21
+      ],
+      "sheet": "expanded-hills-05.png",
+      "panel": 31,
+      "before": {
+        "weather_zone": "ST10",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "visual_contact_review_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        39,
+        14
+      ],
+      "sheet": "expanded-hills-05.png",
+      "panel": 32,
+      "before": {
+        "weather_zone": "ST8",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "shared_edge_relief_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        40,
+        22
+      ],
+      "sheet": "expanded-hills-05.png",
+      "panel": 34,
+      "before": {
+        "weather_zone": "ST8",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "shared_edge_relief_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        50,
+        16
+      ],
+      "sheet": "expanded-hills-05.png",
+      "panel": 40,
+      "before": {
+        "weather_zone": "ST7",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_hills_v1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        22,
+        70
+      ],
+      "sheet": "expanded-hills-06.png",
+      "panel": 2,
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        1,
+        40
+      ],
+      "sheet": "expanded-hills-06.png",
+      "panel": 5,
+      "before": {
+        "weather_zone": "MW"
+      },
+      "patch": {
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        4,
+        42
+      ],
+      "sheet": "expanded-hills-06.png",
+      "panel": 8,
+      "before": {
+        "weather_zone": "MW"
+      },
+      "patch": {
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        26,
+        73
+      ],
+      "sheet": "expanded-hills-06.png",
+      "panel": 48,
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        33,
+        73
+      ],
+      "sheet": "expanded-hills-07.png",
+      "panel": 6,
+      "before": {
+        "weather_zone": "HC"
+      },
+      "patch": {
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        34,
+        76
+      ],
+      "sheet": "expanded-hills-07.png",
+      "panel": 11,
+      "before": {
+        "weather_zone": "HC"
+      },
+      "patch": {
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        35,
+        77
+      ],
+      "sheet": "expanded-hills-07.png",
+      "panel": 12,
+      "before": {
+        "weather_zone": "HC"
+      },
+      "patch": {
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        37,
+        64
+      ],
+      "sheet": "expanded-hills-07.png",
+      "panel": 13,
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        41,
+        79
+      ],
+      "sheet": "expanded-hills-07.png",
+      "panel": 22,
+      "before": {
+        "weather_zone": "HC"
+      },
+      "patch": {
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QD",
+        47,
+        82
+      ],
+      "sheet": "expanded-hills-07.png",
+      "panel": 26,
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    }
+  ]
+}

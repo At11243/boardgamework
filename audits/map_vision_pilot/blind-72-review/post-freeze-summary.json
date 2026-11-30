@@ -1,0 +1,74 @@
+{
+  "frozen_sha256": "a7d084973666bd7d88020946fddbc76d63632aecbe7c822f4d5e88941fdd547d",
+  "counts": {
+    "observation": {
+      "Crossing": 69,
+      "No crossing": 2,
+      "Deferred": 1
+    },
+    "subtype": {
+      "Gravel Road": 33,
+      "Track": 31,
+      "Broad Gauge Low Cap RR": 3,
+      "Low Capacity Railway": 1,
+      "Tarmac Road": 1
+    },
+    "role": {
+      "training": 48,
+      "calibration": 24
+    }
+  },
+  "retrieval_target_vs_frozen_observation": {
+    "High Capacity Railway": {
+      "Gravel Road": 18,
+      "Low Capacity Railway": 1,
+      "Track": 5
+    },
+    "Gravel Road": {
+      "Gravel Road": 15,
+      "Track": 7,
+      "No crossing": 1,
+      "Deferred": 1
+    },
+    "Tarmac Road": {
+      "No crossing": 1,
+      "Track": 19,
+      "Broad Gauge Low Cap RR": 3,
+      "Tarmac Road": 1
+    }
+  },
+  "coverage": "Counts describe an enriched retrieval packet. Map 9 remains calibration-only.",
+  "campaign_edits_from_packet": 0,
+  "deferred": [
+    {
+      "panel_id": 72,
+      "key": [
+        "Map 2",
+        "HP-ZF",
+        19,
+        56
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 2",
+        [
+          7328.377,
+          2061.014
+        ],
+        [
+          7328.377,
+          2135.908
+        ]
+      ],
+      "packet_role": "training",
+      "binary_observation": "Deferred",
+      "route_subtype": null,
+      "rail_gauge": null,
+      "rail_capacity": null,
+      "artwork_note": "The white halo and dark Spitsbergen lettering obscure the middle of the selected vertical side and both immediate approaches. The traceable dashed route southwest of the lettering crosses another edge.",
+      "artwork": "assets\\maps\\Map 02.HAB.png",
+      "pdf_page": 8,
+      "native_sheet": "native-8.png"
+    }
+  ]
+}

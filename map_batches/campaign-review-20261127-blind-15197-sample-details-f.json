@@ -1,0 +1,249 @@
+{
+  "source": "native_sample_independent_details_20261127",
+  "before": {
+    "total": 34302,
+    "fully_verified": 14260,
+    "terrain_verified": 15822,
+    "details_verified": 14385,
+    "transport_verified": 17682
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 14266,
+    "terrain_verified": 15827,
+    "details_verified": 14391,
+    "transport_verified": 17682
+  },
+  "frozen_sha256": "d2c8e9602fcac33dc92de1d188b6237c8039d8854afbf488ad50d9091fda00ec",
+  "reference": "UICFB PDF page 4; original board artwork",
+  "backup": "mapping_backups\\before-blind-15197-sample-details-f-20261127.zip",
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "MN-PD",
+        48,
+        65
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_blind_transport_20261127"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_sample_independent_details_20261127",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "surface": "Water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_sample_independent_details_20261127"
+      },
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "native_crop_xywh": [
+          8340,
+          5338,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 1
+      },
+      "note": "Uniform water and blue zone line only, no port, coast or political border on any target side."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        35,
+        97
+      ],
+      "before": {
+        "weather_zone": "ST5",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "shared_edge_relief_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_blind_transport_20261127"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_sample_independent_details_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Shevchenko"
+        }
+      },
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12486,
+          3737,
+          182,
+          168
+        ],
+        "sheet": "sample-01.png",
+        "panel": 5
+      },
+      "note": "Hills fill with white diamond and name. Rail approaches were handled independently; Siversk city symbol sits outside the northeast side."
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        2,
+        28
+      ],
+      "before": {
+        "weather_zone": "GP5",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_blind_transport_20261127"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_sample_independent_details_20261127",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_sample_independent_details_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Friedland"
+        }
+      },
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          3547,
+          143,
+          182,
+          168
+        ],
+        "sheet": "sample-02.png",
+        "panel": 12
+      },
+      "note": "Hills fill and a white diamond at paired rails. Lake dots are outside the western side."
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        2,
+        27
+      ],
+      "before": {
+        "weather_zone": "GP5",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_blind_transport_20261127"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_sample_independent_details_20261127",
+        "terrain": [
+          "Lakes"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_sample_independent_details_20261127"
+      },
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          3417,
+          143,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 13
+      },
+      "note": "Compact isolated blue lake symbols scattered over clear paint. No continuous waterway or settlement within the target."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        31,
+        97
+      ],
+      "before": {
+        "weather_zone": "ST6",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_blind_transport_20261127"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_sample_independent_details_20261127",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_sample_independent_details_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Liteynyy"
+        }
+      },
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12486,
+          3288,
+          182,
+          168
+        ],
+        "sheet": "sample-03.png",
+        "panel": 18
+      },
+      "note": "Grass tufts and a white diamond at a track/rail junction. Grid sides are clear of detail features."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        31,
+        99
+      ],
+      "before": {
+        "weather_zone": "ST6",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_blind_transport_20261127"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_sample_independent_details_20261127",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_sample_independent_details_20261127"
+      },
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "native_crop_xywh": [
+          12745,
+          3288,
+          182,
+          168
+        ],
+        "sheet": "sample-06.png",
+        "panel": 35,
+        "context_sheet": "context-6.png",
+        "context_panel": 1,
+        "adjacent_artwork": [
+          "assets/maps/Map 09.FB.png"
+        ]
+      },
+      "note": "Original Map 9 fills the eastern approach. Grass tufts, grid and crossing track, with no target detail. Separate right-hand name and rail are in adjacent artwork."
+    }
+  ]
+}

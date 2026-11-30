@@ -1,0 +1,172 @@
+{
+  "batch": "blind-15197-clear-steppe-c",
+  "manifest": "audits\\map_vision_pilot\\blind-15197-review\\coherent-land-manifest.json",
+  "reviews": [
+    {
+      "sheet": "coherent-steppe-01.png",
+      "image_sha256": "ff4737390fbc54dd60fea71e5993847d863f2bae41eb42b778ddf1feb21a3ca6",
+      "verify": [
+        2,
+        3,
+        9,
+        10,
+        11
+      ]
+    }
+  ],
+  "review_notes": "Explicit original-artwork inspection from UICFB PDF p4. All five show Steppe grass marks, full grid, matching printed number, no crossing or target details. Nearby track ink at 2140 stays in the adjacent approach beyond the lower-left side. Water or relief contacts and the overprinted woodland target were deferred.",
+  "source": "native_context_visual_20261127",
+  "before": {
+    "total": 34302,
+    "fully_verified": 14211,
+    "terrain_verified": 15819,
+    "details_verified": 14352,
+    "transport_verified": 17661
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 14216,
+    "terrain_verified": 15822,
+    "details_verified": 14357,
+    "transport_verified": 17666
+  },
+  "newly_complete": 5,
+  "backup": "mapping_backups\\before-blind-15197-steppe-c-20261127.zip",
+  "edits": [
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        73,
+        18
+      ],
+      "sheet": "coherent-steppe-01.png",
+      "panel": 2,
+      "before": {
+        "weather_zone": "SA26",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_steppe_v1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        10,
+        72
+      ],
+      "sheet": "coherent-steppe-01.png",
+      "panel": 3,
+      "before": {
+        "weather_zone": "CC21",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_steppe_v1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        61,
+        35
+      ],
+      "sheet": "coherent-steppe-01.png",
+      "panel": 9,
+      "before": {
+        "weather_zone": "A56"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        48,
+        48
+      ],
+      "sheet": "coherent-steppe-01.png",
+      "panel": 10,
+      "before": {
+        "weather_zone": "A57"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        52,
+        49
+      ],
+      "sheet": "coherent-steppe-01.png",
+      "panel": 11,
+      "before": {
+        "weather_zone": "A57"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    }
+  ]
+}

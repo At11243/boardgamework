@@ -1,0 +1,585 @@
+{
+  "reviews": [
+    {
+      "sheet": "expanded-steppe-05.png",
+      "verify": [
+        1,
+        17,
+        34,
+        35
+      ],
+      "image_sha256": "4fd79a5882836af49a96cf2e3d56ff698a9565adb83d0831ea3aa2ef83db3cec"
+    },
+    {
+      "sheet": "expanded-steppe-06.png",
+      "verify": [
+        6,
+        10
+      ],
+      "image_sha256": "b273ae990bd41ff36f929e93bd9e2ba45f47f3539db33d7af13221b126199253"
+    },
+    {
+      "sheet": "expanded-steppe-07.png",
+      "verify": [
+        48
+      ],
+      "image_sha256": "d60c45ebabc277d6441d16cf1390fed784814b2528d846b3183ec4c43a136cb0"
+    },
+    {
+      "sheet": "expanded-steppe-08.png",
+      "verify": [
+        30,
+        32,
+        34,
+        46
+      ],
+      "image_sha256": "71403a990596cfcc7477e49a9f410b158b45312bb8920b924af3bb88f997f9d2"
+    },
+    {
+      "sheet": "expanded-steppe-09.png",
+      "verify": [
+        2,
+        5,
+        6,
+        7,
+        25,
+        27,
+        28,
+        31
+      ],
+      "image_sha256": "050d51c72a850ac1371e18207659a2b119d8d2343226936732c45d9aad135977"
+    }
+  ],
+  "source": "native_context_visual_20261127",
+  "before": {
+    "total": 34302,
+    "fully_verified": 12320,
+    "terrain_verified": 15094,
+    "details_verified": 12533,
+    "transport_verified": 15804
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 12339,
+    "terrain_verified": 15107,
+    "details_verified": 12552,
+    "transport_verified": 15823
+  },
+  "newly_complete": 19,
+  "backup": "mapping_backups\\before-prepared-steppe-20261127.zip",
+  "edits": [
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        32,
+        36
+      ],
+      "sheet": "expanded-steppe-05.png",
+      "panel": 1,
+      "before": {
+        "weather_zone": "CD1",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SE",
+        54,
+        46
+      ],
+      "sheet": "expanded-steppe-05.png",
+      "panel": 17,
+      "before": {
+        "weather_zone": "CD1",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_steppe_v1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        6,
+        57
+      ],
+      "sheet": "expanded-steppe-05.png",
+      "panel": 34,
+      "before": {
+        "weather_zone": "CC39",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "common_terrain_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        6,
+        58
+      ],
+      "sheet": "expanded-steppe-05.png",
+      "panel": 35,
+      "before": {
+        "weather_zone": "CC39",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        10,
+        62
+      ],
+      "sheet": "expanded-steppe-06.png",
+      "panel": 6,
+      "before": {
+        "weather_zone": "ST12",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_steppe_v2"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        12,
+        60
+      ],
+      "sheet": "expanded-steppe-06.png",
+      "panel": 10,
+      "before": {
+        "weather_zone": "ST12",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        29,
+        89
+      ],
+      "sheet": "expanded-steppe-07.png",
+      "panel": 48,
+      "before": {
+        "weather_zone": "HC"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        46,
+        44
+      ],
+      "sheet": "expanded-steppe-08.png",
+      "panel": 30,
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        41,
+        2
+      ],
+      "sheet": "expanded-steppe-08.png",
+      "panel": 32,
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        49,
+        40
+      ],
+      "sheet": "expanded-steppe-08.png",
+      "panel": 34,
+      "before": {
+        "weather_zone": "A57"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        26,
+        40
+      ],
+      "sheet": "expanded-steppe-08.png",
+      "panel": 46,
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        31,
+        28
+      ],
+      "sheet": "expanded-steppe-09.png",
+      "panel": 2,
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        32,
+        29
+      ],
+      "sheet": "expanded-steppe-09.png",
+      "panel": 5,
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        32,
+        31
+      ],
+      "sheet": "expanded-steppe-09.png",
+      "panel": 6,
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        32,
+        32
+      ],
+      "sheet": "expanded-steppe-09.png",
+      "panel": 7,
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        50,
+        25
+      ],
+      "sheet": "expanded-steppe-09.png",
+      "panel": 25,
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SE",
+        54,
+        47
+      ],
+      "sheet": "expanded-steppe-09.png",
+      "panel": 27,
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        31,
+        54
+      ],
+      "sheet": "expanded-steppe-09.png",
+      "panel": 28,
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        45,
+        43
+      ],
+      "sheet": "expanded-steppe-09.png",
+      "panel": 31,
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    }
+  ]
+}

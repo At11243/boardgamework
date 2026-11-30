@@ -1,0 +1,6799 @@
+{
+  "source": "native_coherent_border_20261128",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "The original numbered targets show land and sea in the same hex. Land terrain was typed from the UICFB PDF page 4 paint/symbols with the existing campaign convention for incidental terrain. The visible coastline is ordinary: checked for cliffs, rocky coast/reef marks, settlements and ports, then checked each of the six sides for transport. Overlapping irrigation, lake dots, ferries and unresolved shoreline marks remain pending.",
+  "manifest": "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\blind-15197-review\\coastal-clear-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 14734,
+    "terrain_verified": 16206,
+    "details_verified": 14842,
+    "transport_verified": 18152
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 14831,
+    "terrain_verified": 16303,
+    "details_verified": 14939,
+    "transport_verified": 18245
+  },
+  "backup": "mapping_backups\\before-blind-15197-coastal_land_z-20261128.zip",
+  "deferred": [
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        34,
+        56
+      ],
+      "panel": 5,
+      "sheet": "coastal-clear-mountain-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "fed27a75b53af21ffc488185831ba41586af71bb64bccae9cfe95d4239fc8dac",
+      "terrain": [
+        "Mountain"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        2,
+        6,
+        1,
+        1,
+        2
+      ],
+      "reasons": [
+        "Side 2: ink-width check flags the artwork interpretation."
+      ]
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        46,
+        75
+      ],
+      "panel": 9,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        6,
+        8,
+        2,
+        2
+      ],
+      "reasons": [
+        "Side 2: ink-width check flags the artwork interpretation.",
+        "Side 3: ink-width check flags the artwork interpretation."
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        20,
+        67
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        31,
+        38
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Mountain"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        43,
+        42
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Mountain"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        25,
+        67
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        21,
+        40
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "after": {
+        "weather_zone": "CD",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Desert"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        24,
+        40
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "after": {
+        "weather_zone": "CD",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        25,
+        39
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "after": {
+        "weather_zone": "CD",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        34,
+        28
+      ],
+      "before": {
+        "weather_zone": "HC"
+      },
+      "after": {
+        "weather_zone": "HC",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        1,
+        43
+      ],
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        1,
+        44
+      ],
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        5,
+        48
+      ],
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        7,
+        54
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "after": {
+        "weather_zone": "CD",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Sandy Desert"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        8,
+        56
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "after": {
+        "weather_zone": "CD",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Sandy Desert"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        9,
+        50
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "after": {
+        "weather_zone": "CD",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Sandy Desert"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        12,
+        52
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "after": {
+        "weather_zone": "CD",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Sandy Desert"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        12,
+        53
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "after": {
+        "weather_zone": "CD",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Sandy Desert"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        12,
+        54
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "after": {
+        "weather_zone": "CD",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Sandy Desert"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        12,
+        55
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "after": {
+        "weather_zone": "CD",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Sandy Desert"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        13,
+        51
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "after": {
+        "weather_zone": "CD",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 2",
+        "FB-PH",
+        64,
+        71
+      ],
+      "before": {
+        "weather_zone": "A37"
+      },
+      "after": {
+        "weather_zone": "A37",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Mountain"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 2",
+        "FB-PH",
+        66,
+        73
+      ],
+      "before": {
+        "weather_zone": "A41"
+      },
+      "after": {
+        "weather_zone": "A41",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Mountain"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 2",
+        "FB-QH",
+        74,
+        97
+      ],
+      "before": {
+        "weather_zone": "A45"
+      },
+      "after": {
+        "weather_zone": "A45",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 2",
+        "FB-QH",
+        75,
+        97
+      ],
+      "before": {
+        "weather_zone": "A45"
+      },
+      "after": {
+        "weather_zone": "A45",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-QH",
+        68,
+        6
+      ],
+      "before": {
+        "weather_zone": "A49"
+      },
+      "after": {
+        "weather_zone": "A49",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-QH",
+        68,
+        7
+      ],
+      "before": {
+        "weather_zone": "A49"
+      },
+      "after": {
+        "weather_zone": "A49",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-QH",
+        71,
+        4
+      ],
+      "before": {
+        "weather_zone": "A49"
+      },
+      "after": {
+        "weather_zone": "A49",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        49,
+        41
+      ],
+      "before": {
+        "weather_zone": "A57"
+      },
+      "after": {
+        "weather_zone": "A57",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        50,
+        31
+      ],
+      "before": {
+        "weather_zone": "A56"
+      },
+      "after": {
+        "weather_zone": "A56",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        50,
+        42
+      ],
+      "before": {
+        "weather_zone": "A57"
+      },
+      "after": {
+        "weather_zone": "A57",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        51,
+        42
+      ],
+      "before": {
+        "weather_zone": "A57"
+      },
+      "after": {
+        "weather_zone": "A57",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        55,
+        33
+      ],
+      "before": {
+        "weather_zone": "A56"
+      },
+      "after": {
+        "weather_zone": "A56",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        55,
+        34
+      ],
+      "before": {
+        "weather_zone": "A56"
+      },
+      "after": {
+        "weather_zone": "A56",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        55,
+        35
+      ],
+      "before": {
+        "weather_zone": "A56"
+      },
+      "after": {
+        "weather_zone": "A56",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        56,
+        35
+      ],
+      "before": {
+        "weather_zone": "A56"
+      },
+      "after": {
+        "weather_zone": "A56",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        56,
+        37
+      ],
+      "before": {
+        "weather_zone": "A56"
+      },
+      "after": {
+        "weather_zone": "A56",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        57,
+        38
+      ],
+      "before": {
+        "weather_zone": "A56"
+      },
+      "after": {
+        "weather_zone": "A56",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        57,
+        39
+      ],
+      "before": {
+        "weather_zone": "A56"
+      },
+      "after": {
+        "weather_zone": "A56",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        58,
+        20
+      ],
+      "before": {
+        "weather_zone": "A54"
+      },
+      "after": {
+        "weather_zone": "A54",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        58,
+        21
+      ],
+      "before": {
+        "weather_zone": "A54"
+      },
+      "after": {
+        "weather_zone": "A54",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        58,
+        28
+      ],
+      "before": {
+        "weather_zone": "A54"
+      },
+      "after": {
+        "weather_zone": "A54",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        58,
+        29
+      ],
+      "before": {
+        "weather_zone": "A54"
+      },
+      "after": {
+        "weather_zone": "A54",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        59,
+        35
+      ],
+      "before": {
+        "weather_zone": "A56"
+      },
+      "after": {
+        "weather_zone": "A56",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        60,
+        22
+      ],
+      "before": {
+        "weather_zone": "A54"
+      },
+      "after": {
+        "weather_zone": "A54",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        60,
+        40
+      ],
+      "before": {
+        "weather_zone": "A56"
+      },
+      "after": {
+        "weather_zone": "A56",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        61,
+        23
+      ],
+      "before": {
+        "weather_zone": "A54"
+      },
+      "after": {
+        "weather_zone": "A54",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        63,
+        25
+      ],
+      "before": {
+        "weather_zone": "A54"
+      },
+      "after": {
+        "weather_zone": "A54",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        69,
+        18
+      ],
+      "before": {
+        "weather_zone": "A54"
+      },
+      "after": {
+        "weather_zone": "A54",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        49,
+        42
+      ],
+      "before": {
+        "weather_zone": "A57"
+      },
+      "after": {
+        "weather_zone": "A57",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        50,
+        46
+      ],
+      "before": {
+        "weather_zone": "A57"
+      },
+      "after": {
+        "weather_zone": "A57",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        50,
+        50
+      ],
+      "before": {
+        "weather_zone": "A57"
+      },
+      "after": {
+        "weather_zone": "A57",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        51,
+        44
+      ],
+      "before": {
+        "weather_zone": "A57"
+      },
+      "after": {
+        "weather_zone": "A57",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        54,
+        44
+      ],
+      "before": {
+        "weather_zone": "A57"
+      },
+      "after": {
+        "weather_zone": "A57",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        54,
+        45
+      ],
+      "before": {
+        "weather_zone": "A57"
+      },
+      "after": {
+        "weather_zone": "A57",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        56,
+        50
+      ],
+      "before": {
+        "weather_zone": "A57"
+      },
+      "after": {
+        "weather_zone": "A57",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        57,
+        46
+      ],
+      "before": {
+        "weather_zone": "A57"
+      },
+      "after": {
+        "weather_zone": "A57",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        57,
+        50
+      ],
+      "before": {
+        "weather_zone": "A57"
+      },
+      "after": {
+        "weather_zone": "A57",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        59,
+        47
+      ],
+      "before": {
+        "weather_zone": "A57"
+      },
+      "after": {
+        "weather_zone": "A57",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        61,
+        47
+      ],
+      "before": {
+        "weather_zone": "A57"
+      },
+      "after": {
+        "weather_zone": "A57",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        62,
+        51
+      ],
+      "before": {
+        "weather_zone": "A57"
+      },
+      "after": {
+        "weather_zone": "A57",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        63,
+        50
+      ],
+      "before": {
+        "weather_zone": "A57"
+      },
+      "after": {
+        "weather_zone": "A57",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 5",
+        "BK-TH",
+        54,
+        17
+      ],
+      "before": {
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Clear"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "transport_review_status": "Verified",
+        "weather_zone": "CC10"
+      },
+      "after": {
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Clear"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Verified",
+        "transport_review_status": "Verified",
+        "weather_zone": "CC10",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-OG",
+        61,
+        37
+      ],
+      "before": {
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Clear"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "transport_review_status": "Verified",
+        "weather_zone": "CC11"
+      },
+      "after": {
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Clear"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Verified",
+        "transport_review_status": "Verified",
+        "weather_zone": "CC11",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-OG",
+        70,
+        38
+      ],
+      "before": {
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Clear"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "weather_zone": "GP5"
+      },
+      "after": {
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Clear"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Verified",
+        "weather_zone": "GP5",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 5",
+        "HP-B",
+        47,
+        31
+      ],
+      "before": {
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Clear"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "transport_review_status": "Verified",
+        "weather_zone": "CC10"
+      },
+      "after": {
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Clear"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Verified",
+        "transport_review_status": "Verified",
+        "weather_zone": "CC10",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-QH",
+        3,
+        1
+      ],
+      "before": {
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "transport_review_status": "Verified",
+        "weather_zone": "A49"
+      },
+      "after": {
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Verified",
+        "transport_review_status": "Verified",
+        "weather_zone": "A49",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        47,
+        90
+      ],
+      "before": {
+        "weather_zone": "ST3"
+      },
+      "after": {
+        "weather_zone": "ST3",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        27,
+        33
+      ],
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        36,
+        38
+      ],
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Desert"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        38,
+        36
+      ],
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        39,
+        35
+      ],
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        46,
+        41
+      ],
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Desert"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        50,
+        39
+      ],
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        31,
+        65
+      ],
+      "before": {
+        "weather_zone": "CD2"
+      },
+      "after": {
+        "weather_zone": "CD2",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        31,
+        66
+      ],
+      "before": {
+        "weather_zone": "CD2"
+      },
+      "after": {
+        "weather_zone": "CD2",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        32,
+        68
+      ],
+      "before": {
+        "weather_zone": "CD2"
+      },
+      "after": {
+        "weather_zone": "CD2",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        32,
+        69
+      ],
+      "before": {
+        "weather_zone": "CD2"
+      },
+      "after": {
+        "weather_zone": "CD2",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        33,
+        63
+      ],
+      "before": {
+        "weather_zone": "CD2"
+      },
+      "after": {
+        "weather_zone": "CD2",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        33,
+        64
+      ],
+      "before": {
+        "weather_zone": "CD2"
+      },
+      "after": {
+        "weather_zone": "CD2",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        33,
+        67
+      ],
+      "before": {
+        "weather_zone": "CD2"
+      },
+      "after": {
+        "weather_zone": "CD2",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        34,
+        63
+      ],
+      "before": {
+        "weather_zone": "CD2"
+      },
+      "after": {
+        "weather_zone": "CD2",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        34,
+        69
+      ],
+      "before": {
+        "weather_zone": "CD2"
+      },
+      "after": {
+        "weather_zone": "CD2",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        35,
+        42
+      ],
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Desert"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        35,
+        43
+      ],
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        35,
+        70
+      ],
+      "before": {
+        "weather_zone": "CD2"
+      },
+      "after": {
+        "weather_zone": "CD2",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        36,
+        70
+      ],
+      "before": {
+        "weather_zone": "CD2"
+      },
+      "after": {
+        "weather_zone": "CD2",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        37,
+        45
+      ],
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        37,
+        63
+      ],
+      "before": {
+        "weather_zone": "CD2"
+      },
+      "after": {
+        "weather_zone": "CD2",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Desert"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        38,
+        46
+      ],
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        38,
+        63
+      ],
+      "before": {
+        "weather_zone": "CD2"
+      },
+      "after": {
+        "weather_zone": "CD2",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Desert"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        39,
+        69
+      ],
+      "before": {
+        "weather_zone": "CD2"
+      },
+      "after": {
+        "weather_zone": "CD2",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        40,
+        46
+      ],
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        40,
+        70
+      ],
+      "before": {
+        "weather_zone": "CD2"
+      },
+      "after": {
+        "weather_zone": "CD2",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Sandy Desert"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        41,
+        45
+      ],
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        42,
+        46
+      ],
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        43,
+        44
+      ],
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        43,
+        45
+      ],
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        44,
+        42
+      ],
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 5",
+        "BK-TH",
+        54,
+        17
+      ],
+      "panel": 2,
+      "sheet": "coastal-clear-clear-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 05.BHB.png",
+        "sha256": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868"
+      },
+      "sheet_sha256": "bf5ddca0bee658fe979405b4777c971b40346484224990e55e71f0daaced71a2",
+      "terrain": [
+        "Clear"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        3,
+        2,
+        2,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-OG",
+        61,
+        37
+      ],
+      "panel": 4,
+      "sheet": "coastal-clear-clear-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 05.BHB.png",
+        "sha256": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868"
+      },
+      "sheet_sha256": "bf5ddca0bee658fe979405b4777c971b40346484224990e55e71f0daaced71a2",
+      "terrain": [
+        "Clear"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        1,
+        2,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 5",
+        "HP-B",
+        47,
+        31
+      ],
+      "panel": 5,
+      "sheet": "coastal-clear-clear-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 05.BHB.png",
+        "sha256": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868"
+      },
+      "sheet_sha256": "bf5ddca0bee658fe979405b4777c971b40346484224990e55e71f0daaced71a2",
+      "terrain": [
+        "Clear"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        3,
+        3,
+        2,
+        0,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        20,
+        67
+      ],
+      "panel": 6,
+      "sheet": "coastal-clear-clear-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "bf5ddca0bee658fe979405b4777c971b40346484224990e55e71f0daaced71a2",
+      "terrain": [
+        "Clear"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        2,
+        5,
+        5,
+        2,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-OG",
+        70,
+        38
+      ],
+      "panel": 11,
+      "sheet": "coastal-clear-clear-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 05.BHB.png",
+        "sha256": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868"
+      },
+      "sheet_sha256": "bf5ddca0bee658fe979405b4777c971b40346484224990e55e71f0daaced71a2",
+      "terrain": [
+        "Clear"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        2,
+        2,
+        3,
+        1,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        21,
+        40
+      ],
+      "panel": 1,
+      "sheet": "coastal-clear-desert-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "063e2bccc80066b5453bb3ef8c5f2a668dad2a7b2b1206f51e66efdcc6dd9b26",
+      "terrain": [
+        "Desert"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        36,
+        38
+      ],
+      "panel": 2,
+      "sheet": "coastal-clear-desert-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "063e2bccc80066b5453bb3ef8c5f2a668dad2a7b2b1206f51e66efdcc6dd9b26",
+      "terrain": [
+        "Desert"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        1,
+        2,
+        1,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        46,
+        41
+      ],
+      "panel": 5,
+      "sheet": "coastal-clear-desert-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "063e2bccc80066b5453bb3ef8c5f2a668dad2a7b2b1206f51e66efdcc6dd9b26",
+      "terrain": [
+        "Desert"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        3,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        35,
+        42
+      ],
+      "panel": 6,
+      "sheet": "coastal-clear-desert-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "063e2bccc80066b5453bb3ef8c5f2a668dad2a7b2b1206f51e66efdcc6dd9b26",
+      "terrain": [
+        "Desert"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        1,
+        3,
+        1,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        37,
+        63
+      ],
+      "panel": 7,
+      "sheet": "coastal-clear-desert-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "063e2bccc80066b5453bb3ef8c5f2a668dad2a7b2b1206f51e66efdcc6dd9b26",
+      "terrain": [
+        "Desert"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        38,
+        63
+      ],
+      "panel": 8,
+      "sheet": "coastal-clear-desert-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "063e2bccc80066b5453bb3ef8c5f2a668dad2a7b2b1206f51e66efdcc6dd9b26",
+      "terrain": [
+        "Desert"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        25,
+        67
+      ],
+      "panel": 5,
+      "sheet": "coastal-clear-hills-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "7266ec8fdda9b2a8b2306067e5c6e4966f0a4c3ac5a3dcc92c90da47e53e1e39",
+      "terrain": [
+        "Hills"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        34,
+        28
+      ],
+      "panel": 9,
+      "sheet": "coastal-clear-hills-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "7266ec8fdda9b2a8b2306067e5c6e4966f0a4c3ac5a3dcc92c90da47e53e1e39",
+      "terrain": [
+        "Hills"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        3,
+        1,
+        1,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "FB-QH",
+        74,
+        97
+      ],
+      "panel": 10,
+      "sheet": "coastal-clear-hills-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 02.HAB.png",
+        "sha256": "39058285481001ea3149d47c74ec41ec034408c45bb4311796318cd4d9b52dda"
+      },
+      "sheet_sha256": "7266ec8fdda9b2a8b2306067e5c6e4966f0a4c3ac5a3dcc92c90da47e53e1e39",
+      "terrain": [
+        "Hills"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        2,
+        3,
+        2,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "FB-QH",
+        75,
+        97
+      ],
+      "panel": 11,
+      "sheet": "coastal-clear-hills-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 02.HAB.png",
+        "sha256": "39058285481001ea3149d47c74ec41ec034408c45bb4311796318cd4d9b52dda"
+      },
+      "sheet_sha256": "7266ec8fdda9b2a8b2306067e5c6e4966f0a4c3ac5a3dcc92c90da47e53e1e39",
+      "terrain": [
+        "Hills"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        3,
+        2,
+        2,
+        1,
+        1,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-QH",
+        68,
+        6
+      ],
+      "panel": 12,
+      "sheet": "coastal-clear-hills-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "7266ec8fdda9b2a8b2306067e5c6e4966f0a4c3ac5a3dcc92c90da47e53e1e39",
+      "terrain": [
+        "Hills"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-QH",
+        68,
+        7
+      ],
+      "panel": 13,
+      "sheet": "coastal-clear-hills-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "7266ec8fdda9b2a8b2306067e5c6e4966f0a4c3ac5a3dcc92c90da47e53e1e39",
+      "terrain": [
+        "Hills"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        31,
+        65
+      ],
+      "panel": 14,
+      "sheet": "coastal-clear-hills-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "7266ec8fdda9b2a8b2306067e5c6e4966f0a4c3ac5a3dcc92c90da47e53e1e39",
+      "terrain": [
+        "Hills"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        3,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        31,
+        38
+      ],
+      "panel": 1,
+      "sheet": "coastal-clear-mountain-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "fed27a75b53af21ffc488185831ba41586af71bb64bccae9cfe95d4239fc8dac",
+      "terrain": [
+        "Mountain"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        2,
+        1,
+        0,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        43,
+        42
+      ],
+      "panel": 4,
+      "sheet": "coastal-clear-mountain-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "fed27a75b53af21ffc488185831ba41586af71bb64bccae9cfe95d4239fc8dac",
+      "terrain": [
+        "Mountain"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "FB-PH",
+        64,
+        71
+      ],
+      "panel": 7,
+      "sheet": "coastal-clear-mountain-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 02.HAB.png",
+        "sha256": "39058285481001ea3149d47c74ec41ec034408c45bb4311796318cd4d9b52dda"
+      },
+      "sheet_sha256": "fed27a75b53af21ffc488185831ba41586af71bb64bccae9cfe95d4239fc8dac",
+      "terrain": [
+        "Mountain"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        3,
+        2,
+        0,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "FB-PH",
+        66,
+        73
+      ],
+      "panel": 8,
+      "sheet": "coastal-clear-mountain-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 02.HAB.png",
+        "sha256": "39058285481001ea3149d47c74ec41ec034408c45bb4311796318cd4d9b52dda"
+      },
+      "sheet_sha256": "fed27a75b53af21ffc488185831ba41586af71bb64bccae9cfe95d4239fc8dac",
+      "terrain": [
+        "Mountain"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        2,
+        2,
+        2,
+        4
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        7,
+        54
+      ],
+      "panel": 1,
+      "sheet": "coastal-clear-sandy desert-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "317688bdc85520d539c0e0df2dc1283170d2738b8dd1dfc7f2f66cb049dc89cb",
+      "terrain": [
+        "Sandy Desert"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        9,
+        50
+      ],
+      "panel": 2,
+      "sheet": "coastal-clear-sandy desert-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "317688bdc85520d539c0e0df2dc1283170d2738b8dd1dfc7f2f66cb049dc89cb",
+      "terrain": [
+        "Sandy Desert"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        12,
+        52
+      ],
+      "panel": 3,
+      "sheet": "coastal-clear-sandy desert-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "317688bdc85520d539c0e0df2dc1283170d2738b8dd1dfc7f2f66cb049dc89cb",
+      "terrain": [
+        "Sandy Desert"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        3,
+        2,
+        2,
+        1,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        12,
+        53
+      ],
+      "panel": 4,
+      "sheet": "coastal-clear-sandy desert-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "317688bdc85520d539c0e0df2dc1283170d2738b8dd1dfc7f2f66cb049dc89cb",
+      "terrain": [
+        "Sandy Desert"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        2,
+        2,
+        3,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        12,
+        54
+      ],
+      "panel": 5,
+      "sheet": "coastal-clear-sandy desert-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "317688bdc85520d539c0e0df2dc1283170d2738b8dd1dfc7f2f66cb049dc89cb",
+      "terrain": [
+        "Sandy Desert"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        2,
+        2,
+        1,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        12,
+        55
+      ],
+      "panel": 6,
+      "sheet": "coastal-clear-sandy desert-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "317688bdc85520d539c0e0df2dc1283170d2738b8dd1dfc7f2f66cb049dc89cb",
+      "terrain": [
+        "Sandy Desert"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        8,
+        56
+      ],
+      "panel": 7,
+      "sheet": "coastal-clear-sandy desert-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "317688bdc85520d539c0e0df2dc1283170d2738b8dd1dfc7f2f66cb049dc89cb",
+      "terrain": [
+        "Sandy Desert"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        40,
+        70
+      ],
+      "panel": 12,
+      "sheet": "coastal-clear-sandy desert-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "317688bdc85520d539c0e0df2dc1283170d2738b8dd1dfc7f2f66cb049dc89cb",
+      "terrain": [
+        "Sandy Desert"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-QH",
+        3,
+        1
+      ],
+      "panel": 1,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 06.FB.png",
+        "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        1,
+        3,
+        2,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        25,
+        39
+      ],
+      "panel": 7,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        24,
+        40
+      ],
+      "panel": 8,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        4,
+        3,
+        3,
+        1,
+        2,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        1,
+        43
+      ],
+      "panel": 10,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        1,
+        44
+      ],
+      "panel": 11,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        5,
+        48
+      ],
+      "panel": 12,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        2,
+        1,
+        0,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        13,
+        51
+      ],
+      "panel": 15,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        3
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-QH",
+        71,
+        4
+      ],
+      "panel": 18,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        50,
+        31
+      ],
+      "panel": 19,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        3,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        55,
+        33
+      ],
+      "panel": 20,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        55,
+        34
+      ],
+      "panel": 21,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        1,
+        1,
+        2,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        55,
+        35
+      ],
+      "panel": 22,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        3,
+        1,
+        1,
+        2,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        49,
+        41
+      ],
+      "panel": 24,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        50,
+        42
+      ],
+      "panel": 25,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        2,
+        2,
+        1,
+        2,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        51,
+        42
+      ],
+      "panel": 26,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        58,
+        20
+      ],
+      "panel": 27,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        3,
+        3,
+        1,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        58,
+        21
+      ],
+      "panel": 28,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        60,
+        22
+      ],
+      "panel": 29,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        1,
+        1,
+        2,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        61,
+        23
+      ],
+      "panel": 31,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        1,
+        1,
+        2,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        63,
+        25
+      ],
+      "panel": 32,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        1,
+        1,
+        0,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        58,
+        28
+      ],
+      "panel": 33,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        2,
+        2,
+        0,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        58,
+        29
+      ],
+      "panel": 34,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        0,
+        2,
+        2,
+        1,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        56,
+        35
+      ],
+      "panel": 35,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        3,
+        3,
+        1,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        59,
+        35
+      ],
+      "panel": 36,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        56,
+        37
+      ],
+      "panel": 37,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        57,
+        38
+      ],
+      "panel": 38,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        57,
+        39
+      ],
+      "panel": 39,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        60,
+        40
+      ],
+      "panel": 40,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        69,
+        18
+      ],
+      "panel": 41,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        49,
+        42
+      ],
+      "panel": 42,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        2,
+        1,
+        1,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        51,
+        44
+      ],
+      "panel": 43,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        54,
+        44
+      ],
+      "panel": 44,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        54,
+        45
+      ],
+      "panel": 46,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        0,
+        1,
+        1,
+        2,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        50,
+        46
+      ],
+      "panel": 47,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        50,
+        50
+      ],
+      "panel": 48,
+      "sheet": "coastal-clear-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "30241578c490c7af75f4df6e9cc80e7b7162b3e4c990ae7788d04b319049805a",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        57,
+        46
+      ],
+      "panel": 1,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        2,
+        2,
+        1,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        59,
+        47
+      ],
+      "panel": 2,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        4,
+        1,
+        1,
+        2,
+        1,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        61,
+        47
+      ],
+      "panel": 3,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        56,
+        50
+      ],
+      "panel": 4,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        57,
+        50
+      ],
+      "panel": 5,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        63,
+        50
+      ],
+      "panel": 6,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        62,
+        51
+      ],
+      "panel": 7,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        4,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        47,
+        90
+      ],
+      "panel": 11,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        27,
+        33
+      ],
+      "panel": 15,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        3,
+        1,
+        2,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        39,
+        35
+      ],
+      "panel": 16,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        38,
+        36
+      ],
+      "panel": 17,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        1,
+        2,
+        1,
+        4
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        50,
+        39
+      ],
+      "panel": 18,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        31,
+        66
+      ],
+      "panel": 19,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        2,
+        2,
+        1,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        35,
+        43
+      ],
+      "panel": 21,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        37,
+        45
+      ],
+      "panel": 22,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        4
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        38,
+        46
+      ],
+      "panel": 23,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        33,
+        63
+      ],
+      "panel": 24,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        1,
+        1,
+        2,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        34,
+        63
+      ],
+      "panel": 25,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        2,
+        2,
+        1,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        33,
+        64
+      ],
+      "panel": 26,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        33,
+        67
+      ],
+      "panel": 27,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        3,
+        1,
+        1,
+        1,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        32,
+        68
+      ],
+      "panel": 28,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        2,
+        2,
+        2,
+        0,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        32,
+        69
+      ],
+      "panel": 29,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        34,
+        69
+      ],
+      "panel": 30,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        3
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        39,
+        69
+      ],
+      "panel": 32,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        35,
+        70
+      ],
+      "panel": 33,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        2,
+        2,
+        1,
+        2
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        36,
+        70
+      ],
+      "panel": 34,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        44,
+        42
+      ],
+      "panel": 35,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        2,
+        2,
+        2,
+        3,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        43,
+        44
+      ],
+      "panel": 36,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        41,
+        45
+      ],
+      "panel": 37,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        43,
+        45
+      ],
+      "panel": 39,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        40,
+        46
+      ],
+      "panel": 40,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        42,
+        46
+      ],
+      "panel": 41,
+      "sheet": "coastal-clear-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "da68ca505a7f8b6b57e3120e9eddfaee80b3b0529b4b1a1df00fac2ddb84ae10",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        1
+      ],
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    }
+  ],
+  "terrain_sha256": "09698123b51d7b6a9f4005310036facb819b851528bf622f4b08606f3c0e4893",
+  "transport_sha256": "82919825718bcea78831c0ed1fa97695dfbaa49fe27868d4ddac024284cb106f"
+}

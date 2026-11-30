@@ -1,5 +1,21 @@
 # Campaign hex verification backlog
 
+## Resume on another computer
+
+Pull the project before opening the map editor. Put the original eight board images back under `assets/maps/` with their existing filenames and restore `reference/charts/UICFB.pdf` by private transfer. Git carries the saved terrain and transport, the component queue, recent text review receipts, selected deferrals and candidate-model weights.
+
+Run `.venv/Scripts/python.exe rapid_map_reviewer.py --blind-review` for a fresh visual review. Match the canonical key and the six sides against the original board and the UICFB terrain key on PDF page 4. Keep terrain, map detail and transport approvals separate. Leave ambiguous readings pending and check both ends of shared crossings. Start with the [current queue](verification-queue.json) and [unresolved cases from the last pass](../audits/map_vision_pilot/target17197/remaining-deferrals.json).
+
+To generate a fresh native candidate scan or a Woods suggestions preview, run these commands from the repository root. Install NumPy in the existing `.venv` for the CNN preview. Choose fresh output filenames for later runs.
+
+```powershell
+New-Item -ItemType Directory -Force tmp | Out-Null
+.venv/Scripts/python.exe -m audit_tools.campaign_review --output tmp/desktop-native.json
+.venv/Scripts/python.exe -m audit_tools.preview_woods --queue tmp/desktop-native.json --model audits/map_vision_pilot/cnn-woods-20261126 --output tmp/desktop-woods.json
+```
+
+`--assisted-review` uses board-specific historical evidence. To retain that mode and exact historical replay, privately transfer `mapping_backups/` and the original review panels under `audits/map_vision_pilot/` with their folder structure. Older full review snapshots and generated pixel caches can also be transferred privately if needed for reproducing previous experiments. Review previews and model scores leave approval to the reviewer.
+
 ## Saved canonical checkpoint — 2026-11-28, third 1,000-hex pass
 
 The live recount rose from **16,197** to **17,197 of 34,302** canonical playable hexes with terrain, map details and transport all Verified. The net gain was **1,000** across 15 backed-up saves and about 53 minutes of elapsed time. The component totals are **18,265** terrain, **17,304** map details and **20,132** transport. The final batch saved 18 artwork reviews to reach the target exactly.

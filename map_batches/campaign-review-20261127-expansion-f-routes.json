@@ -1,0 +1,502 @@
+{
+  "source": "native_route_visual_20261127",
+  "reviewer": "assistant_direct_visual",
+  "manifest": "audits\\map_vision_pilot\\timed-review\\pass-2\\native-manifest.json",
+  "references": [
+    "UICFB.pdf PDF p4 Terrain Key: dashed Track, single-line Low Capacity Railway, double-line High Capacity Railway and dashed sea Ferry; original artwork at native resolution and 2x."
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 13232,
+    "terrain_verified": 15612,
+    "details_verified": 13384,
+    "transport_verified": 16672
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 13236,
+    "terrain_verified": 15612,
+    "details_verified": 13388,
+    "transport_verified": 16676
+  },
+  "newly_complete": 4,
+  "edits": [
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        17,
+        51
+      ],
+      "sheet": "steppe-08.png",
+      "image_sha256": "2da95cc4eb8e844a5cbae07efcc29f9721bf293bf227bb6528e1b9d165daba54",
+      "panel": 41,
+      "before": {
+        "weather_zone": "ST11",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_steppe_v2"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossing_sides": [
+        4,
+        0
+      ],
+      "route_type": "Track",
+      "scope": "Map details and transport; all six sides explicitly reviewed. Typed route crossings saved at both matching endpoints."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        17,
+        53
+      ],
+      "sheet": "steppe-08.png",
+      "image_sha256": "2da95cc4eb8e844a5cbae07efcc29f9721bf293bf227bb6528e1b9d165daba54",
+      "panel": 42,
+      "before": {
+        "weather_zone": "ST12",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_steppe_v2"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossing_sides": [
+        5,
+        1
+      ],
+      "route_type": "Track",
+      "scope": "Map details and transport; all six sides explicitly reviewed. Typed route crossings saved at both matching endpoints."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        18,
+        50
+      ],
+      "sheet": "steppe-08.png",
+      "image_sha256": "2da95cc4eb8e844a5cbae07efcc29f9721bf293bf227bb6528e1b9d165daba54",
+      "panel": 44,
+      "before": {
+        "weather_zone": "ST11",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_steppe_v2"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossing_sides": [
+        0,
+        3
+      ],
+      "route_type": "Track",
+      "scope": "Map details and transport; all six sides explicitly reviewed. Typed route crossings saved at both matching endpoints."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        18,
+        51
+      ],
+      "sheet": "steppe-08.png",
+      "image_sha256": "2da95cc4eb8e844a5cbae07efcc29f9721bf293bf227bb6528e1b9d165daba54",
+      "panel": 45,
+      "before": {
+        "weather_zone": "ST11",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossing_sides": [
+        5,
+        2
+      ],
+      "route_type": "Low Capacity Railway",
+      "scope": "Map details and transport; all six sides explicitly reviewed. Typed route crossings saved at both matching endpoints."
+    }
+  ],
+  "added_connections": [
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SF",
+        17,
+        51
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 9",
+        "FB-SF",
+        17,
+        50
+      ],
+      "target_side": 1,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SF",
+        17,
+        51
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 9",
+        "FB-SF",
+        16,
+        52
+      ],
+      "target_side": 3,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SF",
+        17,
+        53
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 9",
+        "FB-SF",
+        16,
+        53
+      ],
+      "target_side": 2,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SF",
+        17,
+        53
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 9",
+        "FB-SF",
+        17,
+        54
+      ],
+      "target_side": 4,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SF",
+        18,
+        50
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 9",
+        "FB-SF",
+        17,
+        50
+      ],
+      "target_side": 3,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SF",
+        18,
+        50
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 9",
+        "FB-SF",
+        19,
+        49
+      ],
+      "target_side": 0,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SF",
+        18,
+        51
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 9",
+        "FB-SF",
+        17,
+        50
+      ],
+      "target_side": 2,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SF",
+        18,
+        51
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 9",
+        "FB-SF",
+        19,
+        51
+      ],
+      "target_side": 5,
+      "type": "Low Capacity Railway"
+    }
+  ],
+  "deferred": [
+    {
+      "sheet": "steppe-08.png",
+      "panel": 28,
+      "key": [
+        "Map 9",
+        "FB-SF",
+        18,
+        45
+      ],
+      "sides": [
+        4,
+        2
+      ],
+      "connections": [
+        {
+          "source_key": [
+            "Map 9",
+            "FB-SF",
+            18,
+            45
+          ],
+          "source_side": 2,
+          "target_key": [
+            "Map 9",
+            "FB-SF",
+            19,
+            45
+          ],
+          "target_side": 5,
+          "type": "Track"
+        }
+      ],
+      "deferral_reasons": [
+        "Side 4: prior verified transport or empty-edge observation conflicts"
+      ]
+    },
+    {
+      "sheet": "steppe-08.png",
+      "panel": 30,
+      "key": [
+        "Map 9",
+        "FB-SF",
+        18,
+        48
+      ],
+      "sides": [
+        5,
+        3
+      ],
+      "connections": [
+        {
+          "source_key": [
+            "Map 9",
+            "FB-SF",
+            18,
+            48
+          ],
+          "source_side": 5,
+          "target_key": [
+            "Map 9",
+            "FB-SF",
+            17,
+            47
+          ],
+          "target_side": 2,
+          "type": "Low Capacity Railway"
+        }
+      ],
+      "deferral_reasons": [
+        "Side 3: prior verified transport or empty-edge observation conflicts"
+      ]
+    },
+    {
+      "sheet": "steppe-08.png",
+      "panel": 33,
+      "key": [
+        "Map 9",
+        "FB-SF",
+        19,
+        48
+      ],
+      "sides": [
+        0,
+        3
+      ],
+      "connections": [],
+      "deferral_reasons": [
+        "Side 0: prior verified transport or empty-edge observation conflicts",
+        "Side 3: prior verified transport or empty-edge observation conflicts"
+      ]
+    },
+    {
+      "sheet": "steppe-08.png",
+      "panel": 40,
+      "key": [
+        "Map 9",
+        "FB-SF",
+        17,
+        50
+      ],
+      "sides": [
+        4,
+        2
+      ],
+      "connections": [
+        {
+          "source_key": [
+            "Map 9",
+            "FB-SF",
+            17,
+            50
+          ],
+          "source_side": 2,
+          "target_key": [
+            "Map 9",
+            "FB-SF",
+            18,
+            51
+          ],
+          "target_side": 5,
+          "type": "Track"
+        }
+      ],
+      "deferral_reasons": [
+        "Side 4: prior verified transport or empty-edge observation conflicts"
+      ]
+    }
+  ],
+  "original_transport_sha256": "7a85ac1187bb4786b27f203d33be41bca92579ff6f1314b417a9410f415f4cb4",
+  "backup": "mapping_backups\\before-expansion-f-routes-20261127.zip",
+  "checks": [
+    "Canonical playable targets and endpoints",
+    "Matching physical shared edges",
+    "No retained empty-edge conflicts",
+    "No additions against previously verified empty transport",
+    "All old connection objects and unknown fields preserved",
+    "Exact full-document comparisons and recovery ZIP integrity"
+  ],
+  "correction": {
+    "backup": "mapping_backups\\before-expansion-f-correction-20261127.zip",
+    "reopened": {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        17,
+        48
+      ],
+      "sheet": "steppe-08.png",
+      "image_sha256": "2da95cc4eb8e844a5cbae07efcc29f9721bf293bf227bb6528e1b9d165daba54",
+      "panel": 27,
+      "before": {
+        "weather_zone": "ST11",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossing_sides": [
+        0,
+        3
+      ],
+      "route_type": "Low Capacity Railway",
+      "scope": "Map details and transport; all six sides explicitly reviewed. Typed route crossings saved at both matching endpoints."
+    },
+    "removed_batch_connections": [
+      {
+        "source_key": [
+          "Map 9",
+          "FB-SF",
+          17,
+          48
+        ],
+        "source_side": 0,
+        "target_key": [
+          "Map 9",
+          "FB-SF",
+          16,
+          49
+        ],
+        "target_side": 3,
+        "type": "Low Capacity Railway"
+      },
+      {
+        "source_key": [
+          "Map 9",
+          "FB-SF",
+          17,
+          48
+        ],
+        "source_side": 3,
+        "target_key": [
+          "Map 9",
+          "FB-SF",
+          18,
+          48
+        ],
+        "target_side": 0,
+        "type": "Low Capacity Railway"
+      }
+    ],
+    "reason": "Panel 27 shows Ilinka point of interest and a track. Restore original component statuses and withdraw misread links."
+  }
+}

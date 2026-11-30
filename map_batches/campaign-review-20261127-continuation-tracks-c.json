@@ -1,0 +1,2012 @@
+{
+  "source": "native_route_visual_20261127",
+  "reviewer": "assistant_direct_visual",
+  "manifest": "audits\\map_vision_pilot\\continuation-20261127-positive-transport\\native-manifest.json",
+  "references": [
+    "UICFB.pdf PDF p4 Terrain Key: dashed Track, single-line Low Capacity Railway, double-line High Capacity Railway and dashed sea Ferry; original artwork at native resolution and 2x."
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 13094,
+    "terrain_verified": 15612,
+    "details_verified": 13271,
+    "transport_verified": 16546
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 13109,
+    "terrain_verified": 15612,
+    "details_verified": 13271,
+    "transport_verified": 16561
+  },
+  "newly_complete": 15,
+  "edits": [
+    {
+      "key": [
+        "Map 5",
+        "FB-PG",
+        51,
+        73
+      ],
+      "sheet": "steppe-01.png",
+      "image_sha256": "a1777ca67e8108c6fa8b7000818931c9d24eafad352c8d0f0a75ee2d4b44b5cb",
+      "panel": 1,
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Verified",
+        "transport_review_status": "In progress",
+        "weather_zone": "CC20"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossing_sides": [
+        5,
+        3
+      ],
+      "route_type": "High Capacity Railway",
+      "scope": "Transport only; all six sides explicitly reviewed. Typed route crossings saved at both matching endpoints."
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-PG",
+        66,
+        69
+      ],
+      "sheet": "steppe-01.png",
+      "image_sha256": "a1777ca67e8108c6fa8b7000818931c9d24eafad352c8d0f0a75ee2d4b44b5cb",
+      "panel": 2,
+      "before": {
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "review_status": "Verified",
+        "transport_review_status": "In progress",
+        "weather_zone": "CC19"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossing_sides": [
+        5,
+        1
+      ],
+      "route_type": "High Capacity Railway",
+      "scope": "Transport only; all six sides explicitly reviewed. Typed route crossings saved at both matching endpoints."
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-PG",
+        70,
+        68
+      ],
+      "sheet": "steppe-01.png",
+      "image_sha256": "a1777ca67e8108c6fa8b7000818931c9d24eafad352c8d0f0a75ee2d4b44b5cb",
+      "panel": 3,
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Verified",
+        "transport_review_status": "In progress",
+        "weather_zone": "CC18"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossing_sides": [
+        5,
+        1
+      ],
+      "route_type": "High Capacity Railway",
+      "scope": "Transport only; all six sides explicitly reviewed. Typed route crossings saved at both matching endpoints."
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-QG",
+        58,
+        84
+      ],
+      "sheet": "steppe-01.png",
+      "image_sha256": "a1777ca67e8108c6fa8b7000818931c9d24eafad352c8d0f0a75ee2d4b44b5cb",
+      "panel": 4,
+      "before": {
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "review_status": "Verified",
+        "transport_review_status": "In progress",
+        "weather_zone": "CC23"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossing_sides": [
+        5,
+        2
+      ],
+      "route_type": "High Capacity Railway",
+      "scope": "Transport only; all six sides explicitly reviewed. Typed route crossings saved at both matching endpoints."
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-QG",
+        62,
+        2
+      ],
+      "sheet": "steppe-01.png",
+      "image_sha256": "a1777ca67e8108c6fa8b7000818931c9d24eafad352c8d0f0a75ee2d4b44b5cb",
+      "panel": 5,
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Verified",
+        "transport_review_status": "In progress",
+        "weather_zone": "CC28"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossing_sides": [
+        3,
+        1
+      ],
+      "route_type": "Low Capacity Railway",
+      "scope": "Transport only; all six sides explicitly reviewed. Typed route crossings saved at both matching endpoints."
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-QH",
+        4,
+        8
+      ],
+      "sheet": "steppe-01.png",
+      "image_sha256": "a1777ca67e8108c6fa8b7000818931c9d24eafad352c8d0f0a75ee2d4b44b5cb",
+      "panel": 6,
+      "before": {
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "review_status": "Verified",
+        "transport_review_status": "In progress",
+        "weather_zone": "SA26"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossing_sides": [
+        5,
+        3
+      ],
+      "route_type": "Track",
+      "scope": "Transport only; all six sides explicitly reviewed. Typed route crossings saved at both matching endpoints."
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        63,
+        21
+      ],
+      "sheet": "steppe-01.png",
+      "image_sha256": "a1777ca67e8108c6fa8b7000818931c9d24eafad352c8d0f0a75ee2d4b44b5cb",
+      "panel": 7,
+      "before": {
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "review_status": "Verified",
+        "transport_review_status": "In progress",
+        "weather_zone": "CC32"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossing_sides": [
+        4,
+        1
+      ],
+      "route_type": "High Capacity Railway",
+      "scope": "Transport only; all six sides explicitly reviewed. Typed route crossings saved at both matching endpoints."
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        62,
+        49
+      ],
+      "sheet": "mountain-01.png",
+      "image_sha256": "065cbb7791a38c2392ffa005b5d38957c80d3cb992c54436ebf13f412e234eac",
+      "panel": 1,
+      "before": {
+        "hexsides": {
+          "4": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "surface": "Land",
+        "terrain": [
+          "Mountain"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "review_status": "Verified",
+        "transport_review_status": "In progress",
+        "weather_zone": "CC37"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossing_sides": [
+        5,
+        3
+      ],
+      "route_type": "Track",
+      "scope": "Transport only; all six sides explicitly reviewed. Typed route crossings saved at both matching endpoints."
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-QG",
+        32,
+        94
+      ],
+      "sheet": "swamp-01.png",
+      "image_sha256": "567cdacd6d1095c2a5f282a3ff99c30850888ccb819119adb9bc84d5204a305f",
+      "panel": 1,
+      "before": {
+        "hexsides": {
+          "5": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "surface": "Land",
+        "terrain": [
+          "Swamp"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "review_status": "Verified",
+        "transport_review_status": "In progress",
+        "weather_zone": "SA25"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossing_sides": [
+        4,
+        1
+      ],
+      "route_type": "Low Capacity Railway",
+      "scope": "Transport only; all six sides explicitly reviewed. Typed route crossings saved at both matching endpoints."
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-OG",
+        49,
+        42
+      ],
+      "sheet": "lake-sea-01.png",
+      "image_sha256": "9e267bec720c43238079e3e12372924b76e8da73d65da587bc94cbe6d6d9f426",
+      "panel": 3,
+      "before": {
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "surface": "Water",
+        "review_status": "Verified",
+        "transport_review_status": "In progress",
+        "map_review": {
+          "batch": "pure_sea_confident_20261103",
+          "reference": "FB-OG:0722",
+          "confidence": 1.0,
+          "evidence": "Native Map 5 scan inspected. Pure open sea/water; zero land, settlement, port, or transport features.",
+          "rule_source": "UICFB.pdf p4 Lake/Sea open water",
+          "scope": "Map hex metadata only; no gameplay implementation."
+        },
+        "hexsides": {
+          "4": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "weather_zone": "CC11"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossing_sides": [
+        0,
+        2
+      ],
+      "route_type": "Ferry",
+      "scope": "Transport only; all six sides explicitly reviewed. Typed route crossings saved at both matching endpoints."
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-PG",
+        44,
+        78
+      ],
+      "sheet": "lake-sea-01.png",
+      "image_sha256": "9e267bec720c43238079e3e12372924b76e8da73d65da587bc94cbe6d6d9f426",
+      "panel": 4,
+      "before": {
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "surface": "Water",
+        "review_status": "Verified",
+        "transport_review_status": "In progress",
+        "map_review": {
+          "batch": "pure_sea_confident_20261103",
+          "reference": "FB-PG:2728",
+          "confidence": 1.0,
+          "evidence": "Native Map 5 scan inspected. Pure open sea/water; zero land, settlement, port, or transport features.",
+          "rule_source": "UICFB.pdf p4 Lake/Sea open water",
+          "scope": "Map hex metadata only; no gameplay implementation."
+        },
+        "hexsides": {
+          "1": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "weather_zone": "CC20"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossing_sides": [
+        3,
+        1
+      ],
+      "route_type": "Ferry",
+      "scope": "Transport only; all six sides explicitly reviewed. Typed route crossings saved at both matching endpoints."
+    },
+    {
+      "key": [
+        "Map 5",
+        "HP-C",
+        54,
+        26
+      ],
+      "sheet": "lake-sea-01.png",
+      "image_sha256": "9e267bec720c43238079e3e12372924b76e8da73d65da587bc94cbe6d6d9f426",
+      "panel": 6,
+      "before": {
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "surface": "Water",
+        "review_status": "Verified",
+        "transport_review_status": "In progress",
+        "map_review": {
+          "batch": "pure_sea_confident_20261103",
+          "reference": "HP-C:0223",
+          "confidence": 1.0,
+          "evidence": "Native Map 5 scan inspected. Pure open sea/water; zero land, settlement, port, or transport features.",
+          "rule_source": "UICFB.pdf p4 Lake/Sea open water",
+          "scope": "Map hex metadata only; no gameplay implementation."
+        },
+        "hexsides": {
+          "2": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "weather_zone": "CC10"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossing_sides": [
+        3,
+        1
+      ],
+      "route_type": "Ferry",
+      "scope": "Transport only; all six sides explicitly reviewed. Typed route crossings saved at both matching endpoints."
+    },
+    {
+      "key": [
+        "Map 5",
+        "HP-C",
+        60,
+        24
+      ],
+      "sheet": "lake-sea-01.png",
+      "image_sha256": "9e267bec720c43238079e3e12372924b76e8da73d65da587bc94cbe6d6d9f426",
+      "panel": 7,
+      "before": {
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "surface": "Water",
+        "review_status": "Verified",
+        "transport_review_status": "In progress",
+        "map_review": {
+          "batch": "map5_open_sea_20261031",
+          "reference": "HP-C:0017",
+          "confidence": 0.98,
+          "evidence": "Native Map 05.BHB.png inspected. Pure open sea/water in Norwegian Sea / Barents / Gulf of Bothnia; zero land, settlement, port, or transport features.",
+          "rule_source": "UICFB.pdf p4 Lake/Sea open water",
+          "scope": "Map hex metadata only; no gameplay implementation."
+        },
+        "hexsides": {
+          "2": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "weather_zone": "GP"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossing_sides": [
+        5,
+        1
+      ],
+      "route_type": "Ferry",
+      "scope": "Transport only; all six sides explicitly reviewed. Typed route crossings saved at both matching endpoints."
+    },
+    {
+      "key": [
+        "Map 5",
+        "HP-C",
+        65,
+        29
+      ],
+      "sheet": "lake-sea-01.png",
+      "image_sha256": "9e267bec720c43238079e3e12372924b76e8da73d65da587bc94cbe6d6d9f426",
+      "panel": 8,
+      "before": {
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "surface": "Water",
+        "review_status": "Verified",
+        "transport_review_status": "In progress",
+        "map_review": {
+          "batch": "pure_sea_confident_20261103",
+          "reference": "HP-C:0612",
+          "confidence": 1.0,
+          "evidence": "Native Map 5 scan inspected. Pure open sea/water; zero land, settlement, port, or transport features.",
+          "rule_source": "UICFB.pdf p4 Lake/Sea open water",
+          "scope": "Map hex metadata only; no gameplay implementation."
+        },
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "weather_zone": "CC11"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossing_sides": [
+        4,
+        1
+      ],
+      "route_type": "Ferry",
+      "scope": "Transport only; all six sides explicitly reviewed. Typed route crossings saved at both matching endpoints."
+    },
+    {
+      "key": [
+        "Map 5",
+        "HP-C",
+        65,
+        30
+      ],
+      "sheet": "lake-sea-01.png",
+      "image_sha256": "9e267bec720c43238079e3e12372924b76e8da73d65da587bc94cbe6d6d9f426",
+      "panel": 9,
+      "before": {
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "surface": "Water",
+        "review_status": "Verified",
+        "transport_review_status": "In progress",
+        "map_review": {
+          "batch": "pure_sea_confident_20261103",
+          "reference": "HP-C:0712",
+          "confidence": 1.0,
+          "evidence": "Native Map 5 scan inspected. Pure open sea/water; zero land, settlement, port, or transport features.",
+          "rule_source": "UICFB.pdf p4 Lake/Sea open water",
+          "scope": "Map hex metadata only; no gameplay implementation."
+        },
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "weather_zone": "CC11"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossing_sides": [
+        5,
+        4,
+        1
+      ],
+      "route_type": "Ferry",
+      "scope": "Transport only; all six sides explicitly reviewed. Typed route crossings saved at both matching endpoints."
+    }
+  ],
+  "added_connections": [
+    {
+      "source_key": [
+        "Map 5",
+        "FB-PG",
+        51,
+        73
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 5",
+        "FB-PG",
+        50,
+        73
+      ],
+      "target_side": 2,
+      "type": "High Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "FB-PG",
+        51,
+        73
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 5",
+        "FB-PG",
+        52,
+        73
+      ],
+      "target_side": 0,
+      "type": "High Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "FB-PG",
+        66,
+        69
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 5",
+        "FB-PG",
+        65,
+        68
+      ],
+      "target_side": 2,
+      "type": "High Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "FB-PG",
+        66,
+        69
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 5",
+        "FB-PG",
+        66,
+        70
+      ],
+      "target_side": 4,
+      "type": "High Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "FB-PG",
+        70,
+        68
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 5",
+        "FB-PG",
+        69,
+        67
+      ],
+      "target_side": 2,
+      "type": "High Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "FB-PG",
+        70,
+        68
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 5",
+        "FB-PG",
+        70,
+        69
+      ],
+      "target_side": 4,
+      "type": "High Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "FB-QG",
+        58,
+        84
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 5",
+        "FB-QG",
+        57,
+        83
+      ],
+      "target_side": 2,
+      "type": "High Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "FB-QG",
+        58,
+        84
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 5",
+        "FB-QG",
+        59,
+        84
+      ],
+      "target_side": 5,
+      "type": "High Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 6",
+        "FB-QG",
+        62,
+        2
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 6",
+        "FB-QG",
+        63,
+        1
+      ],
+      "target_side": 0,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 6",
+        "FB-QG",
+        62,
+        2
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 6",
+        "FB-QG",
+        62,
+        3
+      ],
+      "target_side": 4,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 6",
+        "FB-QH",
+        4,
+        8
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 6",
+        "FB-QH",
+        3,
+        7
+      ],
+      "target_side": 2,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 6",
+        "FB-QH",
+        4,
+        8
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 6",
+        "FB-QH",
+        5,
+        7
+      ],
+      "target_side": 0,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 6",
+        "FB-RG",
+        63,
+        21
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 6",
+        "FB-RG",
+        63,
+        20
+      ],
+      "target_side": 1,
+      "type": "High Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 6",
+        "FB-RG",
+        63,
+        21
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 6",
+        "FB-RG",
+        63,
+        22
+      ],
+      "target_side": 4,
+      "type": "High Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 6",
+        "FB-SG",
+        62,
+        49
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 6",
+        "FB-SG",
+        61,
+        48
+      ],
+      "target_side": 2,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 6",
+        "FB-SG",
+        62,
+        49
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 6",
+        "FB-SG",
+        63,
+        48
+      ],
+      "target_side": 0,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "FB-QG",
+        32,
+        94
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 5",
+        "FB-QG",
+        32,
+        93
+      ],
+      "target_side": 1,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "FB-QG",
+        32,
+        94
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 5",
+        "FB-QG",
+        32,
+        95
+      ],
+      "target_side": 4,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "FB-OG",
+        49,
+        42
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 5",
+        "FB-OG",
+        48,
+        43
+      ],
+      "target_side": 3,
+      "type": "Ferry"
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "FB-OG",
+        49,
+        42
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 5",
+        "FB-OG",
+        50,
+        43
+      ],
+      "target_side": 5,
+      "type": "Ferry"
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "FB-PG",
+        44,
+        78
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 5",
+        "FB-PG",
+        45,
+        77
+      ],
+      "target_side": 0,
+      "type": "Ferry"
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "FB-PG",
+        44,
+        78
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 5",
+        "FB-PG",
+        44,
+        79
+      ],
+      "target_side": 4,
+      "type": "Ferry"
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "HP-C",
+        54,
+        26
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 5",
+        "HP-C",
+        55,
+        25
+      ],
+      "target_side": 0,
+      "type": "Ferry"
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "HP-C",
+        54,
+        26
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 5",
+        "HP-C",
+        54,
+        27
+      ],
+      "target_side": 4,
+      "type": "Ferry"
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "HP-C",
+        60,
+        24
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 5",
+        "HP-C",
+        59,
+        23
+      ],
+      "target_side": 2,
+      "type": "Ferry"
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "HP-C",
+        60,
+        24
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 5",
+        "HP-C",
+        60,
+        25
+      ],
+      "target_side": 4,
+      "type": "Ferry"
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "HP-C",
+        65,
+        29
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 5",
+        "HP-C",
+        65,
+        28
+      ],
+      "target_side": 1,
+      "type": "Ferry"
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "HP-C",
+        65,
+        29
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 5",
+        "HP-C",
+        65,
+        30
+      ],
+      "target_side": 4,
+      "type": "Ferry"
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "HP-C",
+        65,
+        30
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 5",
+        "HP-C",
+        64,
+        30
+      ],
+      "target_side": 2,
+      "type": "Ferry"
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "HP-C",
+        65,
+        30
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 5",
+        "HP-C",
+        65,
+        31
+      ],
+      "target_side": 4,
+      "type": "Ferry"
+    }
+  ],
+  "deferred": [
+    {
+      "sheet": "lake-sea-01.png",
+      "panel": 5,
+      "key": [
+        "Map 5",
+        "HP-C",
+        51,
+        24
+      ],
+      "sides": [
+        4,
+        2
+      ],
+      "connections": [
+        {
+          "source_key": [
+            "Map 5",
+            "HP-C",
+            51,
+            24
+          ],
+          "source_side": 4,
+          "target_key": [
+            "Map 5",
+            "HP-C",
+            51,
+            23
+          ],
+          "target_side": 1,
+          "type": "Ferry"
+        },
+        {
+          "source_key": [
+            "Map 5",
+            "HP-C",
+            51,
+            24
+          ],
+          "source_side": 2,
+          "target_key": [
+            "Map 5",
+            "HP-C",
+            52,
+            25
+          ],
+          "target_side": 5,
+          "type": "Ferry"
+        }
+      ],
+      "deferral_reasons": [
+        "Adjacent transport already Verified; resolve its existing edge evidence first"
+      ]
+    },
+    {
+      "sheet": "lake-sea-01.png",
+      "panel": 10,
+      "key": [
+        "Map 5",
+        "HP-C",
+        65,
+        31
+      ],
+      "sides": [
+        4,
+        2
+      ],
+      "connections": [
+        {
+          "source_key": [
+            "Map 5",
+            "HP-C",
+            65,
+            31
+          ],
+          "source_side": 4,
+          "target_key": [
+            "Map 5",
+            "HP-C",
+            65,
+            30
+          ],
+          "target_side": 1,
+          "type": "Ferry"
+        },
+        {
+          "source_key": [
+            "Map 5",
+            "HP-C",
+            65,
+            31
+          ],
+          "source_side": 2,
+          "target_key": [
+            "Map 5",
+            "HP-C",
+            66,
+            32
+          ],
+          "target_side": 5,
+          "type": "Ferry"
+        }
+      ],
+      "deferral_reasons": [
+        "Adjacent transport already Verified; resolve its existing edge evidence first"
+      ]
+    }
+  ],
+  "original_transport_sha256": "ce9a5237b0170276ed78fc08eb35eaebc50bb8501aeb512a24c8fbaf1cfbf617",
+  "backup": "mapping_backups\\before-continuation-tracks-c-20261127.zip",
+  "checks": [
+    "Canonical playable targets and endpoints",
+    "Matching physical shared edges",
+    "No retained empty-edge conflicts",
+    "No additions against previously verified empty transport",
+    "All old connection objects and unknown fields preserved",
+    "Exact full-document comparisons and recovery ZIP integrity"
+  ]
+}

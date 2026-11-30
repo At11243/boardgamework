@@ -1,0 +1,65 @@
+{
+  "batch": "prepared-woods",
+  "manifest": "audits\\map_vision_pilot\\timed-review\\pass-2\\native-manifest.json",
+  "reviews": [
+    {
+      "sheet": "woods-01.png",
+      "image_sha256": "ac0eeccd070d0454df70f0e553364fa8fc18b7e02081b6f2231a0b9fe81572bd",
+      "verify": [
+        10
+      ]
+    }
+  ],
+  "observations": "Printed 1442 at canonical Map 9 FB-RF 8,26: woods throughout target, no settlement, water, border or route on any side; neighboring trees and grid inspected. Panel 11 deferred: railway enters eastern edge.",
+  "source": "native_context_visual_20261127",
+  "reviewer": "assistant_direct_visual",
+  "references": [
+    "UICFB.pdf PDF p4 Terrain Key; original artwork native panels"
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 13299,
+    "terrain_verified": 15612,
+    "details_verified": 13451,
+    "transport_verified": 16739
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 13300,
+    "terrain_verified": 15612,
+    "details_verified": 13452,
+    "transport_verified": 16740
+  },
+  "newly_complete": 1,
+  "edits": [
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        8,
+        26
+      ],
+      "sheet": "woods-01.png",
+      "panel": 10,
+      "before": {
+        "weather_zone": "CC33",
+        "surface": "Land",
+        "terrain": [
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "bulk_land_woods_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    }
+  ],
+  "backup": "mapping_backups\\before-target14197-prepared-woods-20261127.zip",
+  "transport_sha256": "41c516e5adbbabdc2f1000d9ca531d38b9f485134aa00d6bc045bf9ffb478320"
+}

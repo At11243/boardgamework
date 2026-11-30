@@ -1,0 +1,1077 @@
+{
+  "source": "native_named_land_routes_20261128",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 15184,
+    "terrain_verified": 16472,
+    "details_verified": 15292,
+    "transport_verified": 18620
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 15184,
+    "terrain_verified": 16472,
+    "details_verified": 15292,
+    "transport_verified": 18625
+  },
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        43,
+        83
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "shared_edge_relief_visual_20261126"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        15,
+        33
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        7,
+        45
+      ],
+      "before": {
+        "weather_zone": "GP4",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "cnn_relief_features_visual_20261126",
+        "hexsides": {
+          "4": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        4,
+        46
+      ],
+      "before": {
+        "weather_zone": "CC37",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        7,
+        63
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "bulk_land_woods_visual_20261126"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    }
+  ],
+  "deferred": [],
+  "added_connections": [
+    {
+      "source_key": [
+        "Map 11",
+        "MN-QE",
+        43,
+        83
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 11",
+        "MN-QE",
+        44,
+        83
+      ],
+      "target_side": 0,
+      "type": "Tarmac Road"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-QE",
+        43,
+        83
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 11",
+        "MN-QE",
+        42,
+        83
+      ],
+      "target_side": 2,
+      "type": "Tarmac Road"
+    },
+    {
+      "source_key": [
+        "Map 12",
+        "FB-RE",
+        15,
+        33
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 12",
+        "FB-RE",
+        16,
+        34
+      ],
+      "target_side": 5,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 12",
+        "FB-RE",
+        15,
+        33
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 12",
+        "FB-RE",
+        16,
+        33
+      ],
+      "target_side": 0,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        7,
+        45
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        6,
+        46
+      ],
+      "target_side": 3,
+      "type": "Broad Gauge Low Cap RR"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        7,
+        45
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        8,
+        45
+      ],
+      "target_side": 0,
+      "type": "Broad Gauge Low Cap RR"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SF",
+        4,
+        46
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 9",
+        "FB-SF",
+        3,
+        46
+      ],
+      "target_side": 3,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SF",
+        4,
+        46
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 9",
+        "FB-SF",
+        5,
+        45
+      ],
+      "target_side": 0,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        7,
+        63
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        8,
+        64
+      ],
+      "target_side": 5,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        7,
+        63
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        7,
+        62
+      ],
+      "target_side": 1,
+      "type": "Track"
+    }
+  ],
+  "backup": "mapping_backups\\before-blind-15197-remaining_ranked_routes_bf-20261127.zip",
+  "artwork_observations": [
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        43,
+        83
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 11",
+        [
+          10827.278,
+          4785.172
+        ],
+        [
+          10892.088,
+          4822.622
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "ranked-next-hills-01.png",
+      "panel": 7,
+      "sheet_sha256": "fbc9b5609f83f7b8d4ecd2892fab81b3ba5b6bfa88192991454d86552e24dd93",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        43,
+        83
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 11",
+        [
+          10892.088,
+          4822.622
+        ],
+        [
+          10892.088,
+          4897.522
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "ranked-next-hills-01.png",
+      "panel": 7,
+      "sheet_sha256": "fbc9b5609f83f7b8d4ecd2892fab81b3ba5b6bfa88192991454d86552e24dd93",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        43,
+        83
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 11",
+        [
+          10827.278,
+          4934.972
+        ],
+        [
+          10892.088,
+          4897.522
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "ranked-next-hills-01.png",
+      "panel": 7,
+      "sheet_sha256": "fbc9b5609f83f7b8d4ecd2892fab81b3ba5b6bfa88192991454d86552e24dd93",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        43,
+        83
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 11",
+        [
+          10762.468,
+          4897.522
+        ],
+        [
+          10827.278,
+          4934.972
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "ranked-next-hills-01.png",
+      "panel": 7,
+      "sheet_sha256": "fbc9b5609f83f7b8d4ecd2892fab81b3ba5b6bfa88192991454d86552e24dd93",
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        43,
+        83
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 11",
+        [
+          10762.468,
+          4822.622
+        ],
+        [
+          10762.468,
+          4897.522
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "ranked-next-hills-01.png",
+      "panel": 7,
+      "sheet_sha256": "fbc9b5609f83f7b8d4ecd2892fab81b3ba5b6bfa88192991454d86552e24dd93",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        43,
+        83
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 11",
+        [
+          10762.468,
+          4822.622
+        ],
+        [
+          10827.278,
+          4785.172
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "ranked-next-hills-01.png",
+      "panel": 7,
+      "sheet_sha256": "fbc9b5609f83f7b8d4ecd2892fab81b3ba5b6bfa88192991454d86552e24dd93",
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        15,
+        33
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 12",
+        [
+          4279.116,
+          1639.207
+        ],
+        [
+          4343.909,
+          1676.654
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "ranked-next-hills-01.png",
+      "panel": 9,
+      "sheet_sha256": "fbc9b5609f83f7b8d4ecd2892fab81b3ba5b6bfa88192991454d86552e24dd93",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        15,
+        33
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 12",
+        [
+          4343.909,
+          1676.654
+        ],
+        [
+          4343.909,
+          1751.547
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "ranked-next-hills-01.png",
+      "panel": 9,
+      "sheet_sha256": "fbc9b5609f83f7b8d4ecd2892fab81b3ba5b6bfa88192991454d86552e24dd93",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        15,
+        33
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 12",
+        [
+          4279.116,
+          1788.994
+        ],
+        [
+          4343.909,
+          1751.547
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "ranked-next-hills-01.png",
+      "panel": 9,
+      "sheet_sha256": "fbc9b5609f83f7b8d4ecd2892fab81b3ba5b6bfa88192991454d86552e24dd93",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        15,
+        33
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 12",
+        [
+          4214.324,
+          1751.547
+        ],
+        [
+          4279.116,
+          1788.994
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "ranked-next-hills-01.png",
+      "panel": 9,
+      "sheet_sha256": "fbc9b5609f83f7b8d4ecd2892fab81b3ba5b6bfa88192991454d86552e24dd93",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        15,
+        33
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 12",
+        [
+          4214.324,
+          1676.654
+        ],
+        [
+          4214.324,
+          1751.547
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "ranked-next-hills-01.png",
+      "panel": 9,
+      "sheet_sha256": "fbc9b5609f83f7b8d4ecd2892fab81b3ba5b6bfa88192991454d86552e24dd93",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        15,
+        33
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 12",
+        [
+          4214.324,
+          1676.654
+        ],
+        [
+          4279.116,
+          1639.207
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "ranked-next-hills-01.png",
+      "panel": 9,
+      "sheet_sha256": "fbc9b5609f83f7b8d4ecd2892fab81b3ba5b6bfa88192991454d86552e24dd93",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        7,
+        45
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          5904.143,
+          712.487
+        ],
+        [
+          5968.936,
+          749.934
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "ranked-next-hills-01.png",
+      "panel": 10,
+      "sheet_sha256": "fbc9b5609f83f7b8d4ecd2892fab81b3ba5b6bfa88192991454d86552e24dd93",
+      "observation": "Crossing",
+      "subtype": "Broad Gauge Low Cap RR"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        7,
+        45
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          5968.936,
+          749.934
+        ],
+        [
+          5968.936,
+          824.827
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "ranked-next-hills-01.png",
+      "panel": 10,
+      "sheet_sha256": "fbc9b5609f83f7b8d4ecd2892fab81b3ba5b6bfa88192991454d86552e24dd93",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        7,
+        45
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          5904.143,
+          862.274
+        ],
+        [
+          5968.936,
+          824.827
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "ranked-next-hills-01.png",
+      "panel": 10,
+      "sheet_sha256": "fbc9b5609f83f7b8d4ecd2892fab81b3ba5b6bfa88192991454d86552e24dd93",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        7,
+        45
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          5839.35,
+          824.827
+        ],
+        [
+          5904.143,
+          862.274
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "ranked-next-hills-01.png",
+      "panel": 10,
+      "sheet_sha256": "fbc9b5609f83f7b8d4ecd2892fab81b3ba5b6bfa88192991454d86552e24dd93",
+      "observation": "Crossing",
+      "subtype": "Broad Gauge Low Cap RR"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        7,
+        45
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          5839.35,
+          749.934
+        ],
+        [
+          5839.35,
+          824.827
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "ranked-next-hills-01.png",
+      "panel": 10,
+      "sheet_sha256": "fbc9b5609f83f7b8d4ecd2892fab81b3ba5b6bfa88192991454d86552e24dd93",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        7,
+        45
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          5839.35,
+          749.934
+        ],
+        [
+          5904.143,
+          712.487
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "ranked-next-hills-01.png",
+      "panel": 10,
+      "sheet_sha256": "fbc9b5609f83f7b8d4ecd2892fab81b3ba5b6bfa88192991454d86552e24dd93",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        4,
+        46
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 9",
+        [
+          5897.936,
+          375.467
+        ],
+        [
+          5962.729,
+          412.914
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "ranked-next-hills-01.png",
+      "panel": 18,
+      "sheet_sha256": "fbc9b5609f83f7b8d4ecd2892fab81b3ba5b6bfa88192991454d86552e24dd93",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        4,
+        46
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 9",
+        [
+          5962.729,
+          412.914
+        ],
+        [
+          5962.729,
+          487.807
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "ranked-next-hills-01.png",
+      "panel": 18,
+      "sheet_sha256": "fbc9b5609f83f7b8d4ecd2892fab81b3ba5b6bfa88192991454d86552e24dd93",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        4,
+        46
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 9",
+        [
+          5897.936,
+          525.254
+        ],
+        [
+          5962.729,
+          487.807
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "ranked-next-hills-01.png",
+      "panel": 18,
+      "sheet_sha256": "fbc9b5609f83f7b8d4ecd2892fab81b3ba5b6bfa88192991454d86552e24dd93",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        4,
+        46
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 9",
+        [
+          5833.143,
+          487.807
+        ],
+        [
+          5897.936,
+          525.254
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "ranked-next-hills-01.png",
+      "panel": 18,
+      "sheet_sha256": "fbc9b5609f83f7b8d4ecd2892fab81b3ba5b6bfa88192991454d86552e24dd93",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        4,
+        46
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 9",
+        [
+          5833.143,
+          412.914
+        ],
+        [
+          5833.143,
+          487.807
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "ranked-next-hills-01.png",
+      "panel": 18,
+      "sheet_sha256": "fbc9b5609f83f7b8d4ecd2892fab81b3ba5b6bfa88192991454d86552e24dd93",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        4,
+        46
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 9",
+        [
+          5833.143,
+          412.914
+        ],
+        [
+          5897.936,
+          375.467
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "ranked-next-hills-01.png",
+      "panel": 18,
+      "sheet_sha256": "fbc9b5609f83f7b8d4ecd2892fab81b3ba5b6bfa88192991454d86552e24dd93",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        7,
+        63
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 11",
+        [
+          8237.333,
+          741.487
+        ],
+        [
+          8302.076,
+          778.934
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "ranked-next-clear-01.png",
+      "panel": 1,
+      "sheet_sha256": "f42791c0a05a6f5efebef7f37079bcdf8149dfb10c21b3d3cf4d82c59b1a7cad",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        7,
+        63
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 11",
+        [
+          8302.076,
+          778.934
+        ],
+        [
+          8302.076,
+          853.827
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "ranked-next-clear-01.png",
+      "panel": 1,
+      "sheet_sha256": "f42791c0a05a6f5efebef7f37079bcdf8149dfb10c21b3d3cf4d82c59b1a7cad",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        7,
+        63
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 11",
+        [
+          8237.333,
+          891.274
+        ],
+        [
+          8302.076,
+          853.827
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "ranked-next-clear-01.png",
+      "panel": 1,
+      "sheet_sha256": "f42791c0a05a6f5efebef7f37079bcdf8149dfb10c21b3d3cf4d82c59b1a7cad",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        7,
+        63
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 11",
+        [
+          8172.59,
+          853.827
+        ],
+        [
+          8237.333,
+          891.274
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "ranked-next-clear-01.png",
+      "panel": 1,
+      "sheet_sha256": "f42791c0a05a6f5efebef7f37079bcdf8149dfb10c21b3d3cf4d82c59b1a7cad",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        7,
+        63
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 11",
+        [
+          8172.59,
+          778.934
+        ],
+        [
+          8172.59,
+          853.827
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "ranked-next-clear-01.png",
+      "panel": 1,
+      "sheet_sha256": "f42791c0a05a6f5efebef7f37079bcdf8149dfb10c21b3d3cf4d82c59b1a7cad",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        7,
+        63
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 11",
+        [
+          8172.59,
+          778.934
+        ],
+        [
+          8237.333,
+          741.487
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "ranked-next-clear-01.png",
+      "panel": 1,
+      "sheet_sha256": "f42791c0a05a6f5efebef7f37079bcdf8149dfb10c21b3d3cf4d82c59b1a7cad",
+      "observation": "No crossing"
+    }
+  ],
+  "terrain_sha256": "f8056d51f13266cc50271490a1ce4e220f7c8a01b6cc2a57e76f2d51f15a8d72",
+  "transport_sha256": "a68b2fdd8290ecf17cd5e4ba8f3091d55a9a870c46be8c3ed9af86d14e6203a9",
+  "review_notes": "Reinspected original numbered hills and clear artwork at native scale. Traced the approaches past the printed vertices. Checked the gray road, ticked rail and dashed tracks, map detail symbols and side border width against UICFB page 4.",
+  "signoffs": "audits\\map_vision_pilot\\blind-15197-review\\remaining-ranked-routes-bf.json"
+}

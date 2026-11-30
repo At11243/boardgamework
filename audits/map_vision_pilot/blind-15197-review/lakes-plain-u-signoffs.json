@@ -1,0 +1,60 @@
+{
+  "batch": "lakes-plain-u",
+  "manifest": "audits\\map_vision_pilot\\blind-15197-review\\lakes-coherent-refreshed-manifest.json",
+  "review_notes": "Map 9 original artwork shows the intact printed identifier 0415, enclosed compact lake dots over clear land, and no continuous waterway, coast, settlement or route. The Map 3 panel was already completed by the ranked visual batch.",
+  "reviews": [
+    {
+      "sheet": "lakes-coherent-lakes-01.png",
+      "image_sha256": "d7193fe292b854755110b591df71403c630881d6c4e789abdb47a7f11f82c78f",
+      "verify": [
+        1
+      ]
+    }
+  ],
+  "source": "native_context_visual_20261127",
+  "before": {
+    "total": 34302,
+    "fully_verified": 14570,
+    "terrain_verified": 16043,
+    "details_verified": 14678,
+    "transport_verified": 17988
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 14571,
+    "terrain_verified": 16044,
+    "details_verified": 14679,
+    "transport_verified": 17989
+  },
+  "newly_complete": 1,
+  "backup": "mapping_backups\\before-blind-15197-lakes-u-20261128.zip",
+  "edits": [
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        35,
+        46
+      ],
+      "sheet": "lakes-coherent-lakes-01.png",
+      "panel": 1,
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "patch": {
+        "terrain": [
+          "Lakes"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    }
+  ]
+}

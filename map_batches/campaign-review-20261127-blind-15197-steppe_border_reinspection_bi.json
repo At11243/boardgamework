@@ -1,0 +1,185 @@
+{
+  "source": "native_coherent_border_20261128",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Checked the two sustained wide gray political bands along the southeast and southwest sides of printed hex 0006. The two bands match the International Border symbol in UICFB PDF page 4. The gravel road crosses the east and west sides and was verified separately.",
+  "manifest": "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\blind-15197-review\\ranked-third-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 15189,
+    "terrain_verified": 16472,
+    "details_verified": 15297,
+    "transport_verified": 18626
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 15190,
+    "terrain_verified": 16472,
+    "details_verified": 15298,
+    "transport_verified": 18626
+  },
+  "backup": "mapping_backups\\before-blind-15197-steppe_border_reinspection_bi-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        40,
+        12
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128",
+        "hexsides": {
+          "2": {
+            "border": "International Border"
+          },
+          "3": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        41,
+        12
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "0": {
+            "border": "International Border"
+          }
+        }
+      },
+      "after": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "0": {
+            "border": "International Border"
+          },
+          "5": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        41,
+        11
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "0": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        40,
+        12
+      ],
+      "panel": 12,
+      "sheet": "ranked-third-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "bfeddc797d1c826c03eddace1643408593eb2b1ed9a3e0cc441e59776a00cbc6",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {
+        "2": "International Border",
+        "3": "International Border"
+      },
+      "widths": [
+        2,
+        2,
+        13,
+        13,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [],
+      "settlement": null,
+      "paired": [
+        {
+          "side": 2,
+          "neighbor_key": [
+            "Map 12",
+            "FB-RE",
+            41,
+            12
+          ],
+          "neighbor_side": 5,
+          "label": "International Border"
+        },
+        {
+          "side": 3,
+          "neighbor_key": [
+            "Map 12",
+            "MN-QE",
+            41,
+            11
+          ],
+          "neighbor_side": 0,
+          "label": "International Border"
+        }
+      ],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    }
+  ],
+  "terrain_sha256": "ba229a8e53792574b00f44abdea6be4a3fa4ea854f1492bf04d96fed07fc315b",
+  "transport_sha256": "8aa90b95899e94d15b901b7ed52ce52ba412e916072d4623dcbe470d82e82451"
+}

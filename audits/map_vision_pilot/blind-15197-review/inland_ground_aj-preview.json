@@ -1,0 +1,2549 @@
+{
+  "source": "native_coherent_border_20261128",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Inspected original numbered inland panels in spatial groups. Confirmed the printed terrain, all six edges and their adjacent approaches, and the presence or absence of a target settlement and border bands using UICFB PDF page 4. Deferred clipped and overprinted cases, unresolved water and relief edges, and uncertain side approaches.",
+  "manifest": "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\blind-15197-review\\remaining-inland-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 14943,
+    "terrain_verified": 16319,
+    "details_verified": 15051,
+    "transport_verified": 18361
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 14959,
+    "terrain_verified": 16333,
+    "details_verified": 15067,
+    "transport_verified": 18374
+  },
+  "backup": "mapping_backups\\before-blind-15197-inland_ground_aj-20261128.zip",
+  "deferred": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        41,
+        65
+      ],
+      "panel": 5,
+      "sheet": "remaining-inland-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "993a75b64a3e80c627ee82ab800cb527ca2b9f022896143f1a26012db90cf810",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        7,
+        2,
+        3,
+        2,
+        2,
+        5
+      ],
+      "settlement": null,
+      "reasons": [
+        "Side 0: ink-width check flags the artwork interpretation."
+      ]
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        49,
+        68
+      ],
+      "panel": 6,
+      "sheet": "remaining-inland-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "993a75b64a3e80c627ee82ab800cb527ca2b9f022896143f1a26012db90cf810",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {
+        "4": "International Border",
+        "5": "International Border"
+      },
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        4,
+        4
+      ],
+      "settlement": null,
+      "reasons": [
+        "Side 4: ink-width check flags the artwork interpretation.",
+        "Side 5: ink-width check flags the artwork interpretation."
+      ]
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        10,
+        10
+      ],
+      "panel": 7,
+      "sheet": "remaining-inland-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "993a75b64a3e80c627ee82ab800cb527ca2b9f022896143f1a26012db90cf810",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {
+        "3": "Internal Border",
+        "4": "Internal Border"
+      },
+      "widths": [
+        2,
+        2,
+        2,
+        8,
+        8,
+        2
+      ],
+      "settlement": null,
+      "reasons": [
+        "Side 3: opposite has verified details but lacks the border."
+      ]
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        8,
+        40
+      ],
+      "panel": 1,
+      "sheet": "remaining-inland-hills-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "4bd67ef909b3ba97758a9462554bf60bf84f248cf45110e8bf23972b7e0d3f3b",
+      "terrain": [
+        "Hills"
+      ],
+      "surface": "Land",
+      "borders": {
+        "1": "Internal Border",
+        "2": "Internal Border",
+        "3": "Internal Border"
+      },
+      "widths": [
+        2,
+        9,
+        9,
+        8,
+        2,
+        6
+      ],
+      "settlement": null,
+      "reasons": [
+        "Side 5: ink-width check flags the artwork interpretation."
+      ]
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        19,
+        53
+      ],
+      "panel": 1,
+      "sheet": "remaining-inland-mountain-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "bce19417639f48ea12e66980271b507391d370bcab459decd96f91ae46666fe1",
+      "terrain": [
+        "Mountain"
+      ],
+      "surface": "Land",
+      "borders": {
+        "0": "International Border",
+        "1": "International Border",
+        "5": "International Border"
+      },
+      "widths": [
+        6,
+        1,
+        2,
+        1,
+        2,
+        11
+      ],
+      "settlement": null,
+      "reasons": [
+        "Side 0: ink-width check flags the artwork interpretation.",
+        "Side 1: ink-width check flags the artwork interpretation."
+      ]
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        32,
+        43
+      ],
+      "panel": 2,
+      "sheet": "remaining-inland-mountain-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "bce19417639f48ea12e66980271b507391d370bcab459decd96f91ae46666fe1",
+      "terrain": [
+        "Mountain"
+      ],
+      "surface": "Land",
+      "borders": {
+        "0": "Internal Border",
+        "5": "Internal Border"
+      },
+      "widths": [
+        9,
+        6,
+        2,
+        2,
+        1,
+        9
+      ],
+      "settlement": null,
+      "reasons": [
+        "Side 1: ink-width check flags the artwork interpretation."
+      ]
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        75,
+        36
+      ],
+      "panel": 8,
+      "sheet": "remaining-inland-mountain-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "bce19417639f48ea12e66980271b507391d370bcab459decd96f91ae46666fe1",
+      "terrain": [
+        "Mountain"
+      ],
+      "surface": "Land",
+      "borders": {
+        "0": "Internal Border",
+        "1": "Internal Border",
+        "2": "Internal Border"
+      },
+      "widths": [
+        8,
+        9,
+        9,
+        2,
+        2,
+        1
+      ],
+      "settlement": null,
+      "reasons": [
+        "Side 2: opposite has verified details but lacks the border."
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        40,
+        70
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "after": {
+        "weather_zone": "CD",
+        "surface": "Land",
+        "terrain": [
+          "Sandy Desert"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        40,
+        71
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "after": {
+        "weather_zone": "CD",
+        "surface": "Land",
+        "terrain": [
+          "Sandy Desert"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        43,
+        66
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "after": {
+        "weather_zone": "CD",
+        "surface": "Land",
+        "terrain": [
+          "Sandy Desert"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 2",
+        "HP-ZF",
+        21,
+        59
+      ],
+      "before": {
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "review_status": "In progress",
+        "transport_review_status": "Verified",
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_fortification": "Absent",
+        "rocky_coast": "Absent",
+        "reefs": "Absent",
+        "restricted_waters": "Absent",
+        "sea_zone": "",
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "map_review": {
+          "batch": "svalbard_20261027",
+          "reference": "HP-ZF:2234",
+          "confidence": 0.94,
+          "issues": [
+            "Near 20% threshold: Clear. Classification provisional."
+          ],
+          "source_sheet": 9,
+          "tile": 12,
+          "scope": "Printed map metadata, not gameplay legality or terrain effects.",
+          "convention": "User project >20% whole-hex threshold; tiny spillover ignored; not a published rule.",
+          "visual_inspection": "Full archipelago overview and all 17 full-resolution outline sheets inspected; terrain fills checked against UICFB PDF p4. Raster color samples corroborate inspection only. No printed river, border, cliff, fortification, High Mountain bar, reef or restricted-water symbol identified in this hex. Settlements/ports/tracks are recorded separately where printed.",
+          "annotations": [],
+          "unknown_fields": [
+            "weather_zone",
+            "sea_zone",
+            "hexside navigation",
+            "hexside relief",
+            "hexside higher_ground",
+            "hexside navigable_strait"
+          ]
+        },
+        "weather_zone": "A"
+      },
+      "after": {
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "review_status": "Verified",
+        "transport_review_status": "Verified",
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_fortification": "Absent",
+        "rocky_coast": "Absent",
+        "reefs": "Absent",
+        "restricted_waters": "Absent",
+        "sea_zone": "",
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "map_review": {
+          "batch": "svalbard_20261027",
+          "reference": "HP-ZF:2234",
+          "confidence": 0.94,
+          "issues": [
+            "Near 20% threshold: Clear. Classification provisional."
+          ],
+          "source_sheet": 9,
+          "tile": 12,
+          "scope": "Printed map metadata, not gameplay legality or terrain effects.",
+          "convention": "User project >20% whole-hex threshold; tiny spillover ignored; not a published rule.",
+          "visual_inspection": "Full archipelago overview and all 17 full-resolution outline sheets inspected; terrain fills checked against UICFB PDF p4. Raster color samples corroborate inspection only. No printed river, border, cliff, fortification, High Mountain bar, reef or restricted-water symbol identified in this hex. Settlements/ports/tracks are recorded separately where printed.",
+          "annotations": [],
+          "unknown_fields": [
+            "weather_zone",
+            "sea_zone",
+            "hexside navigation",
+            "hexside relief",
+            "hexside higher_ground",
+            "hexside navigable_strait"
+          ]
+        },
+        "weather_zone": "A",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-QH",
+        48,
+        8
+      ],
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Mountain"
+        ],
+        "review_status": "In progress",
+        "transport_review_status": "Verified",
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_fortification": "Absent",
+        "rocky_coast": "Absent",
+        "reefs": "Absent",
+        "restricted_waters": "Absent",
+        "sea_zone": "",
+        "hexsides": {
+          "0": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Unknown",
+            "coastal_cliff": "Unknown",
+            "fortification": "Unknown",
+            "high_mountain": "Unknown",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Unknown",
+            "coastal_cliff": "Unknown",
+            "fortification": "Unknown",
+            "high_mountain": "Unknown",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Unknown",
+            "coastal_cliff": "Unknown",
+            "fortification": "Unknown",
+            "high_mountain": "Unknown",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Unknown",
+            "coastal_cliff": "Unknown",
+            "fortification": "Unknown",
+            "high_mountain": "Unknown",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Unknown",
+            "coastal_cliff": "Unknown",
+            "fortification": "Unknown",
+            "high_mountain": "Unknown",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Unknown",
+            "coastal_cliff": "Unknown",
+            "fortification": "Unknown",
+            "high_mountain": "Unknown",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "map_review": {
+          "batch": "map3_sector_20261030",
+          "reference": "FB-QH:2649",
+          "confidence": 0.94,
+          "issues": [
+            "Near 20% threshold: Hills. Classification provisional."
+          ],
+          "evidence": "Native Map 03.FB.png inspected. Land terrain ['Mountain'] matches TSWW 20% threshold from UICFB p4.",
+          "fractions": {
+            "Mountain": 0.7672,
+            "Hills": 0.1896,
+            "Other": 0.041,
+            "Woods": 0.0022
+          },
+          "rule_source": "UICFB.pdf p4 TSWW Terrain Effects Chart (>20% whole-hex rule)",
+          "scope": "Map hex metadata only; no gameplay or movement cost implementation."
+        },
+        "weather_zone": "A50"
+      },
+      "after": {
+        "surface": "Land",
+        "terrain": [
+          "Mountain"
+        ],
+        "review_status": "Verified",
+        "transport_review_status": "Verified",
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_fortification": "Absent",
+        "rocky_coast": "Absent",
+        "reefs": "Absent",
+        "restricted_waters": "Absent",
+        "sea_zone": "",
+        "hexsides": {
+          "0": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Unknown",
+            "coastal_cliff": "Unknown",
+            "fortification": "Unknown",
+            "high_mountain": "Unknown",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Unknown",
+            "coastal_cliff": "Unknown",
+            "fortification": "Unknown",
+            "high_mountain": "Unknown",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Unknown",
+            "coastal_cliff": "Unknown",
+            "fortification": "Unknown",
+            "high_mountain": "Unknown",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Unknown",
+            "coastal_cliff": "Unknown",
+            "fortification": "Unknown",
+            "high_mountain": "Unknown",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Unknown",
+            "coastal_cliff": "Unknown",
+            "fortification": "Unknown",
+            "high_mountain": "Unknown",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Unknown",
+            "coastal_cliff": "Unknown",
+            "fortification": "Unknown",
+            "high_mountain": "Unknown",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "map_review": {
+          "batch": "map3_sector_20261030",
+          "reference": "FB-QH:2649",
+          "confidence": 0.94,
+          "issues": [
+            "Near 20% threshold: Hills. Classification provisional."
+          ],
+          "evidence": "Native Map 03.FB.png inspected. Land terrain ['Mountain'] matches TSWW 20% threshold from UICFB p4.",
+          "fractions": {
+            "Mountain": 0.7672,
+            "Hills": 0.1896,
+            "Other": 0.041,
+            "Woods": 0.0022
+          },
+          "rule_source": "UICFB.pdf p4 TSWW Terrain Effects Chart (>20% whole-hex rule)",
+          "scope": "Map hex metadata only; no gameplay or movement cost implementation."
+        },
+        "weather_zone": "A50",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-QH",
+        49,
+        7
+      ],
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Mountain"
+        ],
+        "review_status": "In progress",
+        "transport_review_status": "Verified",
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_fortification": "Absent",
+        "rocky_coast": "Absent",
+        "reefs": "Absent",
+        "restricted_waters": "Absent",
+        "sea_zone": "",
+        "hexsides": {
+          "0": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Unknown",
+            "coastal_cliff": "Unknown",
+            "fortification": "Unknown",
+            "high_mountain": "Unknown",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Unknown",
+            "coastal_cliff": "Unknown",
+            "fortification": "Unknown",
+            "high_mountain": "Unknown",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Unknown",
+            "coastal_cliff": "Unknown",
+            "fortification": "Unknown",
+            "high_mountain": "Unknown",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Unknown",
+            "coastal_cliff": "Unknown",
+            "fortification": "Unknown",
+            "high_mountain": "Unknown",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Unknown",
+            "coastal_cliff": "Unknown",
+            "fortification": "Unknown",
+            "high_mountain": "Unknown",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Unknown",
+            "coastal_cliff": "Unknown",
+            "fortification": "Unknown",
+            "high_mountain": "Unknown",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "map_review": {
+          "batch": "map3_sector_20261030",
+          "reference": "FB-QH:2648",
+          "confidence": 0.94,
+          "issues": [
+            "Near 20% threshold: Hills. Classification provisional."
+          ],
+          "evidence": "Native Map 03.FB.png inspected. Land terrain ['Mountain'] matches TSWW 20% threshold from UICFB p4.",
+          "fractions": {
+            "Mountain": 0.7726,
+            "Hills": 0.1676,
+            "Woods": 0.0022,
+            "Other": 0.0577
+          },
+          "rule_source": "UICFB.pdf p4 TSWW Terrain Effects Chart (>20% whole-hex rule)",
+          "scope": "Map hex metadata only; no gameplay or movement cost implementation."
+        },
+        "weather_zone": "A50"
+      },
+      "after": {
+        "surface": "Land",
+        "terrain": [
+          "Mountain"
+        ],
+        "review_status": "Verified",
+        "transport_review_status": "Verified",
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_fortification": "Absent",
+        "rocky_coast": "Absent",
+        "reefs": "Absent",
+        "restricted_waters": "Absent",
+        "sea_zone": "",
+        "hexsides": {
+          "0": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Unknown",
+            "coastal_cliff": "Unknown",
+            "fortification": "Unknown",
+            "high_mountain": "Unknown",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Unknown",
+            "coastal_cliff": "Unknown",
+            "fortification": "Unknown",
+            "high_mountain": "Unknown",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Unknown",
+            "coastal_cliff": "Unknown",
+            "fortification": "Unknown",
+            "high_mountain": "Unknown",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Unknown",
+            "coastal_cliff": "Unknown",
+            "fortification": "Unknown",
+            "high_mountain": "Unknown",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Unknown",
+            "coastal_cliff": "Unknown",
+            "fortification": "Unknown",
+            "high_mountain": "Unknown",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Unknown",
+            "coastal_cliff": "Unknown",
+            "fortification": "Unknown",
+            "high_mountain": "Unknown",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "map_review": {
+          "batch": "map3_sector_20261030",
+          "reference": "FB-QH:2648",
+          "confidence": 0.94,
+          "issues": [
+            "Near 20% threshold: Hills. Classification provisional."
+          ],
+          "evidence": "Native Map 03.FB.png inspected. Land terrain ['Mountain'] matches TSWW 20% threshold from UICFB p4.",
+          "fractions": {
+            "Mountain": 0.7726,
+            "Hills": 0.1676,
+            "Woods": 0.0022,
+            "Other": 0.0577
+          },
+          "rule_source": "UICFB.pdf p4 TSWW Terrain Effects Chart (>20% whole-hex rule)",
+          "scope": "Map hex metadata only; no gameplay or movement cost implementation."
+        },
+        "weather_zone": "A50",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        72,
+        31
+      ],
+      "before": {
+        "weather_zone": "SA28"
+      },
+      "after": {
+        "weather_zone": "SA28",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        75,
+        17
+      ],
+      "before": {
+        "weather_zone": "SA26",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "after": {
+        "weather_zone": "SA26",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        52,
+        48
+      ],
+      "before": {
+        "weather_zone": "A57"
+      },
+      "after": {
+        "weather_zone": "A57",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        50,
+        27
+      ],
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "weather_zone": "CC32"
+      },
+      "after": {
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Verified",
+        "weather_zone": "CC32",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        70,
+        59
+      ],
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "transport_review_status": "Verified",
+        "weather_zone": "CC39",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "inland_woods_steppe_20261126",
+        "details_review_deferred_reason": "Printed border or boundary outline needs classification against UICFB Terrain Key PDF p4; previous visual approval treated it as grid overprint."
+      },
+      "after": {
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "Internal Border",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "transport_review_status": "Verified",
+        "weather_zone": "CC39",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "inland_woods_steppe_20261126",
+        "details_review_deferred_reason": "Printed border or boundary outline needs classification against UICFB Terrain Key PDF p4; previous visual approval treated it as grid overprint."
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        70,
+        60
+      ],
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "weather_zone": "CC39",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "after": {
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "Internal Border",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Verified",
+        "weather_zone": "CC39",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        14,
+        78
+      ],
+      "before": {
+        "weather_zone": "CC21"
+      },
+      "after": {
+        "weather_zone": "CC21",
+        "surface": "Land",
+        "terrain": [
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        37,
+        84
+      ],
+      "before": {
+        "weather_zone": "ST3"
+      },
+      "after": {
+        "weather_zone": "ST3",
+        "surface": "Land",
+        "terrain": [
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        15,
+        17
+      ],
+      "before": {
+        "weather_zone": "CC31"
+      },
+      "after": {
+        "weather_zone": "CC31",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SE",
+        53,
+        66
+      ],
+      "before": {
+        "weather_zone": "CD2"
+      },
+      "after": {
+        "weather_zone": "CD2",
+        "hexsides": {
+          "2": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SE",
+        54,
+        67
+      ],
+      "before": {
+        "weather_zone": "CD2"
+      },
+      "after": {
+        "weather_zone": "CD2",
+        "surface": "Land",
+        "terrain": [
+          "Sandy Desert"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128",
+        "hexsides": {
+          "5": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        43,
+        59
+      ],
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "surface": "Land",
+        "terrain": [
+          "Desert"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        72,
+        31
+      ],
+      "panel": 29,
+      "sheet": "remaining-inland-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "31c3da1ae6b537f7401bdb9abea32c4090f5fc565c5a32e684e4588a9170c346",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "settlement": null,
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        75,
+        17
+      ],
+      "panel": 30,
+      "sheet": "remaining-inland-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "31c3da1ae6b537f7401bdb9abea32c4090f5fc565c5a32e684e4588a9170c346",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "settlement": null,
+      "paired": [],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        52,
+        48
+      ],
+      "panel": 34,
+      "sheet": "remaining-inland-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "31c3da1ae6b537f7401bdb9abea32c4090f5fc565c5a32e684e4588a9170c346",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "settlement": null,
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        50,
+        27
+      ],
+      "panel": 46,
+      "sheet": "remaining-inland-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 06.FB.png",
+        "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+      },
+      "sheet_sha256": "31c3da1ae6b537f7401bdb9abea32c4090f5fc565c5a32e684e4588a9170c346",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "settlement": null,
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        70,
+        60
+      ],
+      "panel": 48,
+      "sheet": "remaining-inland-steppe-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 06.FB.png",
+        "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+      },
+      "sheet_sha256": "31c3da1ae6b537f7401bdb9abea32c4090f5fc565c5a32e684e4588a9170c346",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {
+        "4": "Internal Border"
+      },
+      "widths": [
+        2,
+        1,
+        2,
+        2,
+        8,
+        2
+      ],
+      "settlement": null,
+      "paired": [
+        {
+          "side": 4,
+          "neighbor_key": [
+            "Map 6",
+            "FB-SG",
+            70,
+            59
+          ],
+          "neighbor_side": 1,
+          "label": "Internal Border"
+        }
+      ],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        15,
+        17
+      ],
+      "panel": 14,
+      "sheet": "remaining-inland-steppe-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "993a75b64a3e80c627ee82ab800cb527ca2b9f022896143f1a26012db90cf810",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "settlement": null,
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        40,
+        70
+      ],
+      "panel": 2,
+      "sheet": "remaining-inland-sandy desert-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "ac4aa929a01cce1feb872d3af107488ed2b0bedb12f1495653a84c2b2f73b5ee",
+      "terrain": [
+        "Sandy Desert"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        1,
+        2,
+        2,
+        1,
+        1,
+        1
+      ],
+      "settlement": null,
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        40,
+        71
+      ],
+      "panel": 3,
+      "sheet": "remaining-inland-sandy desert-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "ac4aa929a01cce1feb872d3af107488ed2b0bedb12f1495653a84c2b2f73b5ee",
+      "terrain": [
+        "Sandy Desert"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        1,
+        2,
+        1,
+        1,
+        2,
+        1
+      ],
+      "settlement": null,
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        43,
+        66
+      ],
+      "panel": 6,
+      "sheet": "remaining-inland-sandy desert-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "ac4aa929a01cce1feb872d3af107488ed2b0bedb12f1495653a84c2b2f73b5ee",
+      "terrain": [
+        "Sandy Desert"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "settlement": null,
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SE",
+        54,
+        67
+      ],
+      "panel": 11,
+      "sheet": "remaining-inland-sandy desert-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "ac4aa929a01cce1feb872d3af107488ed2b0bedb12f1495653a84c2b2f73b5ee",
+      "terrain": [
+        "Sandy Desert"
+      ],
+      "surface": "Land",
+      "borders": {
+        "5": "Internal Border"
+      },
+      "widths": [
+        2,
+        2,
+        1,
+        2,
+        1,
+        8
+      ],
+      "settlement": null,
+      "paired": [
+        {
+          "side": 5,
+          "neighbor_key": [
+            "Map 9",
+            "FB-SE",
+            53,
+            66
+          ],
+          "neighbor_side": 2,
+          "label": "Internal Border"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        43,
+        59
+      ],
+      "panel": 11,
+      "sheet": "remaining-inland-desert-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "fb5c24823d4e23ac33705361a0caaa5fb2db652415a77f645c2508d83d9c232d",
+      "terrain": [
+        "Desert"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        2,
+        3,
+        2,
+        1
+      ],
+      "settlement": null,
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "HP-ZF",
+        21,
+        59
+      ],
+      "panel": 17,
+      "sheet": "remaining-inland-hills-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 02.HAB.png",
+        "sha256": "39058285481001ea3149d47c74ec41ec034408c45bb4311796318cd4d9b52dda"
+      },
+      "sheet_sha256": "4bd67ef909b3ba97758a9462554bf60bf84f248cf45110e8bf23972b7e0d3f3b",
+      "terrain": [
+        "Hills"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "settlement": null,
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-QH",
+        48,
+        8
+      ],
+      "panel": 6,
+      "sheet": "remaining-inland-mountain-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "bce19417639f48ea12e66980271b507391d370bcab459decd96f91ae46666fe1",
+      "terrain": [
+        "Mountain"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "settlement": null,
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-QH",
+        49,
+        7
+      ],
+      "panel": 7,
+      "sheet": "remaining-inland-mountain-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "bce19417639f48ea12e66980271b507391d370bcab459decd96f91ae46666fe1",
+      "terrain": [
+        "Mountain"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "settlement": null,
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        14,
+        78
+      ],
+      "panel": 1,
+      "sheet": "remaining-inland-woods-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "f515690567f24909d1db53be9a28c4b442179ff2796d15f4159fd4d5d5cb3ddb",
+      "terrain": [
+        "Woods"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "settlement": null,
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        37,
+        84
+      ],
+      "panel": 2,
+      "sheet": "remaining-inland-woods-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "f515690567f24909d1db53be9a28c4b442179ff2796d15f4159fd4d5d5cb3ddb",
+      "terrain": [
+        "Woods"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "settlement": null,
+      "paired": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      }
+    }
+  ],
+  "terrain_sha256": "a444b081cd04da8499ae856ebb85a633de8b90c475d9a69b42a8de44001c5453",
+  "transport_sha256": "2dbf0e54dc4727ce76833ee580a8741dda5fe792bab71fa297cbd10c22f5216b"
+}

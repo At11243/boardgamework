@@ -1,0 +1,2309 @@
+{
+  "batch": "arid-side-ag",
+  "source": "native_side_visual_20261127",
+  "manifest": "audits\\map_vision_pilot\\target14197-blank-arid\\native-manifest.json",
+  "reviews": [
+    {
+      "sheet": "unclassified-06.png",
+      "image_sha256": "cfba84053c7a0004e72ff910a16a5ba6d9d2119043901e70aa6d5f942ec0f66f",
+      "observations": [
+        {
+          "panel": 19,
+          "confirmed_terrain": [
+            "Stony Desert"
+          ],
+          "wadi_sides": []
+        },
+        {
+          "panel": 28,
+          "confirmed_terrain": [
+            "Stony Desert"
+          ],
+          "wadi_sides": [
+            1
+          ]
+        },
+        {
+          "panel": 36,
+          "confirmed_terrain": [
+            "Desert"
+          ],
+          "wadi_sides": [
+            3
+          ],
+          "border_sides": [
+            2
+          ],
+          "border_type": "International Border"
+        },
+        {
+          "panel": 37,
+          "confirmed_terrain": [
+            "Desert"
+          ],
+          "wadi_sides": [],
+          "border_sides": [
+            5
+          ],
+          "border_type": "International Border"
+        },
+        {
+          "panel": 41,
+          "confirmed_terrain": [
+            "Stony Desert"
+          ],
+          "wadi_sides": []
+        },
+        {
+          "panel": 43,
+          "confirmed_terrain": [
+            "Stony Desert"
+          ],
+          "wadi_sides": []
+        },
+        {
+          "panel": 44,
+          "confirmed_terrain": [
+            "Stony Desert"
+          ],
+          "wadi_sides": []
+        }
+      ]
+    },
+    {
+      "sheet": "unclassified-07.png",
+      "image_sha256": "e7f01f811a296d63b305800c5c9b240b347aa02468f567cc3b1557c1079e6bf5",
+      "observations": [
+        {
+          "panel": 2,
+          "confirmed_terrain": [
+            "Desert"
+          ],
+          "wadi_sides": [],
+          "border_sides": [
+            1,
+            2,
+            3
+          ],
+          "border_type": "International Border"
+        },
+        {
+          "panel": 3,
+          "confirmed_terrain": [
+            "Sandy Desert"
+          ],
+          "wadi_sides": [
+            5,
+            4
+          ],
+          "border_sides": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "border_type": "Internal Border"
+        },
+        {
+          "panel": 12,
+          "confirmed_terrain": [
+            "Desert"
+          ],
+          "wadi_sides": [],
+          "border_sides": [
+            5,
+            0,
+            4
+          ],
+          "border_type": "International Border"
+        },
+        {
+          "panel": 13,
+          "confirmed_terrain": [
+            "Stony Desert"
+          ],
+          "wadi_sides": [
+            4,
+            2
+          ]
+        },
+        {
+          "panel": 17,
+          "confirmed_terrain": [
+            "Stony Desert"
+          ],
+          "wadi_sides": [
+            4,
+            3
+          ]
+        },
+        {
+          "panel": 27,
+          "confirmed_terrain": [
+            "Sandy Desert"
+          ],
+          "wadi_sides": [],
+          "border_sides": [
+            0,
+            1
+          ],
+          "border_type": "Internal Border"
+        },
+        {
+          "panel": 29,
+          "confirmed_terrain": [
+            "Desert"
+          ],
+          "wadi_sides": [
+            4
+          ]
+        },
+        {
+          "panel": 31,
+          "confirmed_terrain": [
+            "Desert"
+          ],
+          "wadi_sides": [
+            4,
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "panel": 32,
+          "confirmed_terrain": [
+            "Desert"
+          ],
+          "wadi_sides": [
+            1
+          ]
+        },
+        {
+          "panel": 33,
+          "confirmed_terrain": [
+            "Desert"
+          ],
+          "wadi_sides": [
+            5,
+            0,
+            4
+          ],
+          "border_sides": [
+            1
+          ],
+          "border_type": "International Border"
+        },
+        {
+          "panel": 36,
+          "confirmed_terrain": [
+            "Desert"
+          ],
+          "wadi_sides": [],
+          "border_sides": [
+            5,
+            0
+          ],
+          "border_type": "International Border"
+        },
+        {
+          "panel": 37,
+          "confirmed_terrain": [
+            "Desert"
+          ],
+          "wadi_sides": [],
+          "border_sides": [
+            5,
+            0
+          ],
+          "border_type": "International Border"
+        }
+      ]
+    }
+  ],
+  "review_notes": "Printed numbers and canonical keys read in 2x side-indexed source panels. UIC p4 rock stipple Stony Desert, solid Desert, pale Sandy Desert, Wadi and borders separately adjudicated. Broad international borders contrasted with narrower internal borders. Blue weather-zone bands are map overlays. #1636 deferred coastal sliver. No settlements or transport on selected targets. Shared endpoints checked by saver; unresolved widths or endpoint conflicts defer.",
+  "references": [
+    "UICFB.pdf PDF p4: terrain colours/patterns, teal Wadi and explicitly typed border styles"
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 14084,
+    "terrain_verified": 15761,
+    "details_verified": 14236,
+    "transport_verified": 17520
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 14101,
+    "terrain_verified": 15778,
+    "details_verified": 14253,
+    "transport_verified": 17537
+  },
+  "newly_complete": 17,
+  "edits": [
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        42,
+        15
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "2": {
+            "border": "International Border"
+          }
+        },
+        "terrain": [
+          "Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "patch": {},
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        42,
+        16
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "1": {
+            "border": "International Border"
+          },
+          "2": {
+            "border": "International Border"
+          },
+          "3": {
+            "border": "International Border"
+          }
+        },
+        "terrain": [
+          "Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "patch": {},
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        43,
+        13
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "waterway": "Wadi"
+          },
+          "2": {
+            "border": "International Border"
+          }
+        },
+        "terrain": [
+          "Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        43,
+        14
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "International Border"
+          },
+          "2": {
+            "border": "International Border"
+          },
+          "3": {
+            "border": "International Border"
+          }
+        },
+        "terrain": [
+          "Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        43,
+        15
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "5": {
+            "border": "International Border"
+          },
+          "0": {
+            "border": "International Border"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "International Border"
+          },
+          "0": {
+            "border": "International Border"
+          },
+          "4": {
+            "border": "International Border"
+          }
+        },
+        "terrain": [
+          "Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        43,
+        16
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "5": {
+            "border": "International Border"
+          }
+        }
+      },
+      "patch": {
+        "terrain": [
+          "Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        44,
+        13
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "5": {
+            "waterway": "Wadi"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "waterway": "Wadi"
+          },
+          "0": {
+            "waterway": "Wadi"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        44,
+        14
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "International Border"
+          },
+          "0": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        44,
+        15
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        4,
+        57
+      ],
+      "before": {
+        "weather_zone": "CD2"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        5,
+        56
+      ],
+      "before": {
+        "weather_zone": "CD2",
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          },
+          "0": {
+            "border": "Internal Border"
+          }
+        },
+        "terrain": [
+          "Sandy Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        5,
+        57
+      ],
+      "before": {
+        "weather_zone": "CD2",
+        "hexsides": {
+          "4": {
+            "border": "Internal Border"
+          },
+          "3": {
+            "border": "Internal Border"
+          },
+          "2": {
+            "border": "Internal Border"
+          }
+        },
+        "terrain": [
+          "Sandy Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "patch": {},
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        41,
+        68
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "terrain": [
+          "Stony Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        42,
+        68
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "terrain": [
+          "Stony Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        42,
+        69
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "terrain": [
+          "Stony Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        43,
+        67
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "terrain": [
+          "Stony Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        43,
+        68
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "hexsides": {
+          "1": {
+            "waterway": "Wadi"
+          }
+        }
+      },
+      "patch": {
+        "terrain": [
+          "Stony Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        43,
+        69
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "hexsides": {
+          "4": {
+            "waterway": "Wadi"
+          },
+          "3": {
+            "waterway": "Wadi"
+          },
+          "2": {
+            "waterway": "Wadi"
+          }
+        },
+        "terrain": [
+          "Salt Marsh"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "patch": {},
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        44,
+        65
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "hexsides": {
+          "0": {
+            "waterway": "Wadi"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "Wadi"
+          },
+          "1": {
+            "waterway": "Wadi"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        44,
+        66
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "waterway": "Wadi"
+          },
+          "3": {
+            "waterway": "Wadi"
+          }
+        },
+        "terrain": [
+          "Stony Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        45,
+        65
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "waterway": "Wadi"
+          },
+          "0": {
+            "waterway": "Wadi"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        45,
+        66
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "waterway": "Wadi"
+          },
+          "2": {
+            "waterway": "Wadi"
+          }
+        },
+        "terrain": [
+          "Stony Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        46,
+        67
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "waterway": "Wadi"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        43,
+        5
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        43,
+        6
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "border": "International Border"
+          },
+          "2": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        43,
+        7
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        44,
+        6
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "International Border"
+          },
+          "0": {
+            "border": "International Border"
+          }
+        },
+        "terrain": [
+          "Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        44,
+        7
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "International Border"
+          },
+          "0": {
+            "border": "International Border"
+          }
+        },
+        "terrain": [
+          "Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        44,
+        9
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "waterway": "Wadi"
+          }
+        },
+        "terrain": [
+          "Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        44,
+        10
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "3": {
+            "waterway": "Wadi"
+          },
+          "2": {
+            "waterway": "Wadi"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "waterway": "Wadi"
+          },
+          "2": {
+            "waterway": "Wadi"
+          },
+          "4": {
+            "waterway": "Wadi"
+          },
+          "1": {
+            "waterway": "Wadi"
+          }
+        },
+        "terrain": [
+          "Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        44,
+        11
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "3": {
+            "waterway": "Wadi"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "waterway": "Wadi"
+          },
+          "4": {
+            "waterway": "Wadi"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        45,
+        9
+      ],
+      "before": {
+        "weather_zone": "HC",
+        "hexsides": {
+          "0": {
+            "waterway": "Wadi"
+          },
+          "1": {
+            "waterway": "Wadi"
+          }
+        },
+        "terrain": [
+          "Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "patch": {},
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        45,
+        10
+      ],
+      "before": {
+        "weather_zone": "HC",
+        "hexsides": {
+          "4": {
+            "waterway": "Wadi"
+          },
+          "5": {
+            "waterway": "Wadi"
+          },
+          "0": {
+            "waterway": "Wadi"
+          }
+        },
+        "terrain": [
+          "Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "patch": {},
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        47,
+        21
+      ],
+      "before": {
+        "weather_zone": "ST7"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "waterway": "Wadi"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        47,
+        22
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "waterway": "Wadi"
+          }
+        },
+        "terrain": [
+          "Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    }
+  ],
+  "approvals": [
+    {
+      "panel": 19,
+      "confirmed_terrain": [
+        "Stony Desert"
+      ],
+      "wadi_sides": [],
+      "sheet": "unclassified-06.png",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        41,
+        68
+      ],
+      "clipped": false,
+      "image_sha256": "cfba84053c7a0004e72ff910a16a5ba6d9d2119043901e70aa6d5f942ec0f66f",
+      "native_edge_band_widths": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observations": []
+    },
+    {
+      "panel": 28,
+      "confirmed_terrain": [
+        "Stony Desert"
+      ],
+      "wadi_sides": [
+        1
+      ],
+      "sheet": "unclassified-06.png",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        43,
+        68
+      ],
+      "clipped": false,
+      "image_sha256": "cfba84053c7a0004e72ff910a16a5ba6d9d2119043901e70aa6d5f942ec0f66f",
+      "native_edge_band_widths": [
+        1,
+        2,
+        2,
+        1,
+        1,
+        2
+      ],
+      "native_teal_band_widths": [
+        0,
+        5,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "side": 1,
+          "field": "waterway",
+          "value": "Wadi",
+          "neighbor_key": [
+            "Map 12",
+            "FB-SE",
+            43,
+            69
+          ],
+          "neighbor_side": 4
+        }
+      ]
+    },
+    {
+      "panel": 36,
+      "confirmed_terrain": [
+        "Desert"
+      ],
+      "wadi_sides": [
+        3
+      ],
+      "border_sides": [
+        2
+      ],
+      "border_type": "International Border",
+      "sheet": "unclassified-06.png",
+      "key": [
+        "Map 12",
+        "FB-RE",
+        43,
+        13
+      ],
+      "clipped": false,
+      "image_sha256": "cfba84053c7a0004e72ff910a16a5ba6d9d2119043901e70aa6d5f942ec0f66f",
+      "native_edge_band_widths": [
+        1,
+        1,
+        13,
+        1,
+        1,
+        1
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        8,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "side": 3,
+          "field": "waterway",
+          "value": "Wadi",
+          "neighbor_key": [
+            "Map 12",
+            "FB-RE",
+            44,
+            13
+          ],
+          "neighbor_side": 0
+        },
+        {
+          "side": 2,
+          "field": "border",
+          "value": "International Border",
+          "neighbor_key": [
+            "Map 12",
+            "FB-RE",
+            44,
+            14
+          ],
+          "neighbor_side": 5
+        }
+      ]
+    },
+    {
+      "panel": 37,
+      "confirmed_terrain": [
+        "Desert"
+      ],
+      "wadi_sides": [],
+      "border_sides": [
+        5
+      ],
+      "border_type": "International Border",
+      "sheet": "unclassified-06.png",
+      "key": [
+        "Map 12",
+        "FB-RE",
+        43,
+        16
+      ],
+      "clipped": false,
+      "image_sha256": "cfba84053c7a0004e72ff910a16a5ba6d9d2119043901e70aa6d5f942ec0f66f",
+      "native_edge_band_widths": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        13
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "side": 5,
+          "field": "border",
+          "value": "International Border",
+          "neighbor_key": [
+            "Map 12",
+            "FB-RE",
+            42,
+            16
+          ],
+          "neighbor_side": 2
+        }
+      ]
+    },
+    {
+      "panel": 41,
+      "confirmed_terrain": [
+        "Stony Desert"
+      ],
+      "wadi_sides": [],
+      "sheet": "unclassified-06.png",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        42,
+        68
+      ],
+      "clipped": false,
+      "image_sha256": "cfba84053c7a0004e72ff910a16a5ba6d9d2119043901e70aa6d5f942ec0f66f",
+      "native_edge_band_widths": [
+        1,
+        1,
+        2,
+        1,
+        2,
+        1
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observations": []
+    },
+    {
+      "panel": 43,
+      "confirmed_terrain": [
+        "Stony Desert"
+      ],
+      "wadi_sides": [],
+      "sheet": "unclassified-06.png",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        43,
+        67
+      ],
+      "clipped": false,
+      "image_sha256": "cfba84053c7a0004e72ff910a16a5ba6d9d2119043901e70aa6d5f942ec0f66f",
+      "native_edge_band_widths": [
+        2,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observations": []
+    },
+    {
+      "panel": 44,
+      "confirmed_terrain": [
+        "Stony Desert"
+      ],
+      "wadi_sides": [],
+      "sheet": "unclassified-06.png",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        42,
+        69
+      ],
+      "clipped": false,
+      "image_sha256": "cfba84053c7a0004e72ff910a16a5ba6d9d2119043901e70aa6d5f942ec0f66f",
+      "native_edge_band_widths": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observations": []
+    },
+    {
+      "panel": 2,
+      "confirmed_terrain": [
+        "Desert"
+      ],
+      "wadi_sides": [],
+      "border_sides": [
+        1,
+        2,
+        3
+      ],
+      "border_type": "International Border",
+      "sheet": "unclassified-07.png",
+      "key": [
+        "Map 12",
+        "FB-RE",
+        43,
+        14
+      ],
+      "clipped": false,
+      "image_sha256": "e7f01f811a296d63b305800c5c9b240b347aa02468f567cc3b1557c1079e6bf5",
+      "native_edge_band_widths": [
+        1,
+        13,
+        13,
+        13,
+        1,
+        1
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "side": 1,
+          "field": "border",
+          "value": "International Border",
+          "neighbor_key": [
+            "Map 12",
+            "FB-RE",
+            43,
+            15
+          ],
+          "neighbor_side": 4
+        },
+        {
+          "side": 2,
+          "field": "border",
+          "value": "International Border",
+          "neighbor_key": [
+            "Map 12",
+            "FB-RE",
+            44,
+            15
+          ],
+          "neighbor_side": 5
+        },
+        {
+          "side": 3,
+          "field": "border",
+          "value": "International Border",
+          "neighbor_key": [
+            "Map 12",
+            "FB-RE",
+            44,
+            14
+          ],
+          "neighbor_side": 0
+        }
+      ]
+    },
+    {
+      "panel": 12,
+      "confirmed_terrain": [
+        "Desert"
+      ],
+      "wadi_sides": [],
+      "border_sides": [
+        5,
+        0,
+        4
+      ],
+      "border_type": "International Border",
+      "sheet": "unclassified-07.png",
+      "key": [
+        "Map 12",
+        "FB-RE",
+        43,
+        15
+      ],
+      "clipped": false,
+      "image_sha256": "e7f01f811a296d63b305800c5c9b240b347aa02468f567cc3b1557c1079e6bf5",
+      "native_edge_band_widths": [
+        13,
+        1,
+        1,
+        2,
+        13,
+        13
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "side": 5,
+          "field": "border",
+          "value": "International Border",
+          "neighbor_key": [
+            "Map 12",
+            "FB-RE",
+            42,
+            15
+          ],
+          "neighbor_side": 2
+        },
+        {
+          "side": 0,
+          "field": "border",
+          "value": "International Border",
+          "neighbor_key": [
+            "Map 12",
+            "FB-RE",
+            42,
+            16
+          ],
+          "neighbor_side": 3
+        },
+        {
+          "side": 4,
+          "field": "border",
+          "value": "International Border",
+          "neighbor_key": [
+            "Map 12",
+            "FB-RE",
+            43,
+            14
+          ],
+          "neighbor_side": 1
+        }
+      ]
+    },
+    {
+      "panel": 13,
+      "confirmed_terrain": [
+        "Stony Desert"
+      ],
+      "wadi_sides": [
+        4,
+        2
+      ],
+      "sheet": "unclassified-07.png",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        45,
+        66
+      ],
+      "clipped": false,
+      "image_sha256": "e7f01f811a296d63b305800c5c9b240b347aa02468f567cc3b1557c1079e6bf5",
+      "native_edge_band_widths": [
+        2,
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        7,
+        0,
+        8,
+        0
+      ],
+      "observations": [
+        {
+          "side": 4,
+          "field": "waterway",
+          "value": "Wadi",
+          "neighbor_key": [
+            "Map 12",
+            "FB-SE",
+            45,
+            65
+          ],
+          "neighbor_side": 1
+        },
+        {
+          "side": 2,
+          "field": "waterway",
+          "value": "Wadi",
+          "neighbor_key": [
+            "Map 12",
+            "FB-SE",
+            46,
+            67
+          ],
+          "neighbor_side": 5
+        }
+      ]
+    },
+    {
+      "panel": 17,
+      "confirmed_terrain": [
+        "Stony Desert"
+      ],
+      "wadi_sides": [
+        4,
+        3
+      ],
+      "sheet": "unclassified-07.png",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        44,
+        66
+      ],
+      "clipped": false,
+      "image_sha256": "e7f01f811a296d63b305800c5c9b240b347aa02468f567cc3b1557c1079e6bf5",
+      "native_edge_band_widths": [
+        2,
+        1,
+        1,
+        2,
+        1,
+        2
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        6,
+        7,
+        0
+      ],
+      "observations": [
+        {
+          "side": 4,
+          "field": "waterway",
+          "value": "Wadi",
+          "neighbor_key": [
+            "Map 12",
+            "FB-SE",
+            44,
+            65
+          ],
+          "neighbor_side": 1
+        },
+        {
+          "side": 3,
+          "field": "waterway",
+          "value": "Wadi",
+          "neighbor_key": [
+            "Map 12",
+            "FB-SE",
+            45,
+            65
+          ],
+          "neighbor_side": 0
+        }
+      ]
+    },
+    {
+      "panel": 27,
+      "confirmed_terrain": [
+        "Sandy Desert"
+      ],
+      "wadi_sides": [],
+      "border_sides": [
+        0,
+        1
+      ],
+      "border_type": "Internal Border",
+      "sheet": "unclassified-07.png",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        5,
+        56
+      ],
+      "clipped": false,
+      "image_sha256": "e7f01f811a296d63b305800c5c9b240b347aa02468f567cc3b1557c1079e6bf5",
+      "native_edge_band_widths": [
+        8,
+        8,
+        1,
+        2,
+        1,
+        2
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "side": 0,
+          "field": "border",
+          "value": "Internal Border",
+          "neighbor_key": [
+            "Map 12",
+            "FB-SE",
+            4,
+            57
+          ],
+          "neighbor_side": 3
+        },
+        {
+          "side": 1,
+          "field": "border",
+          "value": "Internal Border",
+          "neighbor_key": [
+            "Map 12",
+            "FB-SE",
+            5,
+            57
+          ],
+          "neighbor_side": 4
+        }
+      ]
+    },
+    {
+      "panel": 29,
+      "confirmed_terrain": [
+        "Desert"
+      ],
+      "wadi_sides": [
+        4
+      ],
+      "sheet": "unclassified-07.png",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        47,
+        22
+      ],
+      "clipped": false,
+      "image_sha256": "e7f01f811a296d63b305800c5c9b240b347aa02468f567cc3b1557c1079e6bf5",
+      "native_edge_band_widths": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        7,
+        0
+      ],
+      "observations": [
+        {
+          "side": 4,
+          "field": "waterway",
+          "value": "Wadi",
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            47,
+            21
+          ],
+          "neighbor_side": 1
+        }
+      ]
+    },
+    {
+      "panel": 31,
+      "confirmed_terrain": [
+        "Desert"
+      ],
+      "wadi_sides": [
+        4,
+        3,
+        2,
+        1
+      ],
+      "sheet": "unclassified-07.png",
+      "key": [
+        "Map 12",
+        "MN-QE",
+        44,
+        10
+      ],
+      "clipped": false,
+      "image_sha256": "e7f01f811a296d63b305800c5c9b240b347aa02468f567cc3b1557c1079e6bf5",
+      "native_edge_band_widths": [
+        1,
+        3,
+        2,
+        1,
+        2,
+        1
+      ],
+      "native_teal_band_widths": [
+        0,
+        4,
+        6,
+        8,
+        6,
+        0
+      ],
+      "observations": [
+        {
+          "side": 4,
+          "field": "waterway",
+          "value": "Wadi",
+          "neighbor_key": [
+            "Map 12",
+            "MN-QE",
+            44,
+            9
+          ],
+          "neighbor_side": 1
+        },
+        {
+          "side": 3,
+          "field": "waterway",
+          "value": "Wadi",
+          "neighbor_key": [
+            "Map 12",
+            "MN-QE",
+            45,
+            9
+          ],
+          "neighbor_side": 0
+        },
+        {
+          "side": 2,
+          "field": "waterway",
+          "value": "Wadi",
+          "neighbor_key": [
+            "Map 12",
+            "MN-QE",
+            45,
+            10
+          ],
+          "neighbor_side": 5
+        },
+        {
+          "side": 1,
+          "field": "waterway",
+          "value": "Wadi",
+          "neighbor_key": [
+            "Map 12",
+            "MN-QE",
+            44,
+            11
+          ],
+          "neighbor_side": 4
+        }
+      ]
+    },
+    {
+      "panel": 32,
+      "confirmed_terrain": [
+        "Desert"
+      ],
+      "wadi_sides": [
+        1
+      ],
+      "sheet": "unclassified-07.png",
+      "key": [
+        "Map 12",
+        "MN-QE",
+        44,
+        9
+      ],
+      "clipped": false,
+      "image_sha256": "e7f01f811a296d63b305800c5c9b240b347aa02468f567cc3b1557c1079e6bf5",
+      "native_edge_band_widths": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "native_teal_band_widths": [
+        0,
+        6,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "side": 1,
+          "field": "waterway",
+          "value": "Wadi",
+          "neighbor_key": [
+            "Map 12",
+            "MN-QE",
+            44,
+            10
+          ],
+          "neighbor_side": 4
+        }
+      ]
+    },
+    {
+      "panel": 36,
+      "confirmed_terrain": [
+        "Desert"
+      ],
+      "wadi_sides": [],
+      "border_sides": [
+        5,
+        0
+      ],
+      "border_type": "International Border",
+      "sheet": "unclassified-07.png",
+      "key": [
+        "Map 12",
+        "MN-QE",
+        44,
+        6
+      ],
+      "clipped": false,
+      "image_sha256": "e7f01f811a296d63b305800c5c9b240b347aa02468f567cc3b1557c1079e6bf5",
+      "native_edge_band_widths": [
+        13,
+        1,
+        1,
+        1,
+        1,
+        12
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "side": 5,
+          "field": "border",
+          "value": "International Border",
+          "neighbor_key": [
+            "Map 12",
+            "MN-QE",
+            43,
+            5
+          ],
+          "neighbor_side": 2
+        },
+        {
+          "side": 0,
+          "field": "border",
+          "value": "International Border",
+          "neighbor_key": [
+            "Map 12",
+            "MN-QE",
+            43,
+            6
+          ],
+          "neighbor_side": 3
+        }
+      ]
+    },
+    {
+      "panel": 37,
+      "confirmed_terrain": [
+        "Desert"
+      ],
+      "wadi_sides": [],
+      "border_sides": [
+        5,
+        0
+      ],
+      "border_type": "International Border",
+      "sheet": "unclassified-07.png",
+      "key": [
+        "Map 12",
+        "MN-QE",
+        44,
+        7
+      ],
+      "clipped": false,
+      "image_sha256": "e7f01f811a296d63b305800c5c9b240b347aa02468f567cc3b1557c1079e6bf5",
+      "native_edge_band_widths": [
+        13,
+        2,
+        1,
+        1,
+        1,
+        13
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "side": 5,
+          "field": "border",
+          "value": "International Border",
+          "neighbor_key": [
+            "Map 12",
+            "MN-QE",
+            43,
+            6
+          ],
+          "neighbor_side": 2
+        },
+        {
+          "side": 0,
+          "field": "border",
+          "value": "International Border",
+          "neighbor_key": [
+            "Map 12",
+            "MN-QE",
+            43,
+            7
+          ],
+          "neighbor_side": 3
+        }
+      ]
+    }
+  ],
+  "deferred": [
+    {
+      "panel": 3,
+      "confirmed_terrain": [
+        "Sandy Desert"
+      ],
+      "wadi_sides": [
+        5,
+        4
+      ],
+      "border_sides": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "border_type": "Internal Border",
+      "sheet": "unclassified-07.png",
+      "key": [
+        "Map 9",
+        "FB-SE",
+        53,
+        66
+      ],
+      "clipped": false,
+      "image_sha256": "e7f01f811a296d63b305800c5c9b240b347aa02468f567cc3b1557c1079e6bf5",
+      "native_edge_band_widths": [
+        9,
+        8,
+        9,
+        9,
+        1,
+        2
+      ],
+      "native_teal_band_widths": [
+        8,
+        7,
+        8,
+        7,
+        0,
+        0
+      ],
+      "reasons": [
+        "Side 0: teal source ink needs an explicit Wadi/other-feature adjudication",
+        "Side 1: teal source ink needs an explicit Wadi/other-feature adjudication",
+        "Side 2: teal source ink needs an explicit Wadi/other-feature adjudication",
+        "Side 3: teal source ink needs an explicit Wadi/other-feature adjudication",
+        "Side 4: declared Wadi lacks consistent teal source ink; re-review",
+        "Side 5: declared Wadi lacks consistent teal source ink; re-review",
+        "Side 4: verified neighboring details omit Wadi; preserve"
+      ]
+    },
+    {
+      "panel": 33,
+      "confirmed_terrain": [
+        "Desert"
+      ],
+      "wadi_sides": [
+        5,
+        0,
+        4
+      ],
+      "border_sides": [
+        1
+      ],
+      "border_type": "International Border",
+      "sheet": "unclassified-07.png",
+      "key": [
+        "Map 12",
+        "FB-RE",
+        44,
+        13
+      ],
+      "clipped": false,
+      "image_sha256": "e7f01f811a296d63b305800c5c9b240b347aa02468f567cc3b1557c1079e6bf5",
+      "native_edge_band_widths": [
+        2,
+        13,
+        1,
+        2,
+        2,
+        1
+      ],
+      "native_teal_band_widths": [
+        8,
+        0,
+        0,
+        0,
+        0,
+        8
+      ],
+      "reasons": [
+        "Side 4: declared Wadi lacks consistent teal source ink; re-review"
+      ]
+    }
+  ],
+  "backup": "mapping_backups\\before-target14197-arid-side-ag-20261127.zip",
+  "transport_sha256": "3326a4ab018d3911cc98082dcfcc60e6b19c22e024a4e04737baa803a31735ea"
+}

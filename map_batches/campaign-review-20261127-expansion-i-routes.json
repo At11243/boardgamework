@@ -1,0 +1,309 @@
+{
+  "source": "native_route_visual_20261127",
+  "reviewer": "assistant_direct_visual",
+  "manifest": "audits\\map_vision_pilot\\timed-review\\pass-2\\native-manifest.json",
+  "references": [
+    "UICFB.pdf PDF p4 Terrain Key: dashed Track, single-line Low Capacity Railway, double-line High Capacity Railway and dashed sea Ferry; original artwork at native resolution and 2x."
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 13274,
+    "terrain_verified": 15612,
+    "details_verified": 13426,
+    "transport_verified": 16714
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 13277,
+    "terrain_verified": 15612,
+    "details_verified": 13429,
+    "transport_verified": 16717
+  },
+  "newly_complete": 3,
+  "edits": [
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        3,
+        19
+      ],
+      "sheet": "woods-01.png",
+      "image_sha256": "ac0eeccd070d0454df70f0e553364fa8fc18b7e02081b6f2231a0b9fe81572bd",
+      "panel": 4,
+      "before": {
+        "weather_zone": "CC31",
+        "surface": "Land",
+        "terrain": [
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "bulk_land_woods_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossing_sides": [
+        4,
+        1
+      ],
+      "route_type": "High Capacity Railway",
+      "scope": "Map details and transport; all six sides explicitly reviewed. Typed route crossings saved at both matching endpoints."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        4,
+        15
+      ],
+      "sheet": "woods-01.png",
+      "image_sha256": "ac0eeccd070d0454df70f0e553364fa8fc18b7e02081b6f2231a0b9fe81572bd",
+      "panel": 5,
+      "before": {
+        "weather_zone": "CC31",
+        "surface": "Land",
+        "terrain": [
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossing_sides": [
+        4,
+        1
+      ],
+      "route_type": "High Capacity Railway",
+      "scope": "Map details and transport; all six sides explicitly reviewed. Typed route crossings saved at both matching endpoints."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        8,
+        36
+      ],
+      "sheet": "woods-01.png",
+      "image_sha256": "ac0eeccd070d0454df70f0e553364fa8fc18b7e02081b6f2231a0b9fe81572bd",
+      "panel": 14,
+      "before": {
+        "weather_zone": "CC35",
+        "surface": "Land",
+        "terrain": [
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "visual_contact_review_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossing_sides": [
+        5,
+        1
+      ],
+      "route_type": "High Capacity Railway",
+      "scope": "Map details and transport; all six sides explicitly reviewed. Typed route crossings saved at both matching endpoints."
+    }
+  ],
+  "added_connections": [
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        3,
+        19
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        3,
+        18
+      ],
+      "target_side": 1,
+      "type": "High Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        3,
+        19
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        3,
+        20
+      ],
+      "target_side": 4,
+      "type": "High Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        4,
+        15
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        4,
+        14
+      ],
+      "target_side": 1,
+      "type": "High Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        4,
+        15
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        4,
+        16
+      ],
+      "target_side": 4,
+      "type": "High Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        8,
+        36
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        7,
+        35
+      ],
+      "target_side": 2,
+      "type": "High Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        8,
+        36
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        8,
+        37
+      ],
+      "target_side": 4,
+      "type": "High Capacity Railway"
+    }
+  ],
+  "deferred": [
+    {
+      "sheet": "woods-01.png",
+      "panel": 10,
+      "key": [
+        "Map 9",
+        "FB-RF",
+        8,
+        26
+      ],
+      "sides": [
+        0,
+        3
+      ],
+      "connections": [
+        {
+          "source_key": [
+            "Map 9",
+            "FB-RF",
+            8,
+            26
+          ],
+          "source_side": 0,
+          "target_key": [
+            "Map 9",
+            "FB-RF",
+            7,
+            26
+          ],
+          "target_side": 3,
+          "type": "Track"
+        }
+      ],
+      "deferral_reasons": [
+        "Side 3: prior verified transport or empty-edge observation conflicts"
+      ]
+    },
+    {
+      "sheet": "woods-01.png",
+      "panel": 23,
+      "key": [
+        "Map 9",
+        "FB-RF",
+        15,
+        16
+      ],
+      "sides": [
+        4,
+        0
+      ],
+      "connections": [
+        {
+          "source_key": [
+            "Map 9",
+            "FB-RF",
+            15,
+            16
+          ],
+          "source_side": 0,
+          "target_key": [
+            "Map 9",
+            "FB-RF",
+            14,
+            17
+          ],
+          "target_side": 3,
+          "type": "Low Capacity Railway"
+        }
+      ],
+      "deferral_reasons": [
+        "Side 4: prior verified transport or empty-edge observation conflicts"
+      ]
+    }
+  ],
+  "original_transport_sha256": "c56feb1adf5865f519ebc2cbbae0205d17dcfddd7530767406d67a72661eb61c",
+  "backup": "mapping_backups\\before-expansion-i-routes-20261127.zip",
+  "checks": [
+    "Canonical playable targets and endpoints",
+    "Matching physical shared edges",
+    "No retained empty-edge conflicts",
+    "No additions against previously verified empty transport",
+    "All old connection objects and unknown fields preserved",
+    "Exact full-document comparisons and recovery ZIP integrity"
+  ]
+}

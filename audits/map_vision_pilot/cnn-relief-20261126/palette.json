@@ -1,0 +1,2177 @@
+{
+  "parameters": 5960,
+  "training_counts": {
+    "Steppe": 184,
+    "Other": 91,
+    "Woods": 21,
+    "Hills": 45,
+    "Mountain": 125,
+    "Desert": 16,
+    "Sandy Desert": 9,
+    "Clear": 58
+  },
+  "cutoffs": {
+    "Hills": 0.5,
+    "Mountain": 0.5,
+    "Desert": 0.5,
+    "Sandy Desert": 0.5
+  },
+  "calibration": {
+    "correct": 29,
+    "wrong": 0,
+    "deferred": 43
+  },
+  "evaluation": {
+    "correct": 9,
+    "wrong": 0,
+    "deferred": 95
+  },
+  "evaluation_count": 104,
+  "evaluation_correct": 59,
+  "evaluation_by_class": {
+    "Clear": {
+      "correct": 0,
+      "wrong": 0,
+      "deferred": 27
+    },
+    "Steppe": {
+      "correct": 0,
+      "wrong": 0,
+      "deferred": 23
+    },
+    "Woods": {
+      "correct": 0,
+      "wrong": 0,
+      "deferred": 8
+    },
+    "Hills": {
+      "correct": 5,
+      "wrong": 0,
+      "deferred": 0
+    },
+    "Mountain": {
+      "correct": 4,
+      "wrong": 0,
+      "deferred": 0
+    },
+    "Other": {
+      "correct": 0,
+      "wrong": 0,
+      "deferred": 37
+    }
+  },
+  "predictions": [
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        2,
+        54
+      ],
+      "label": "Clear",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 2.314941
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        3,
+        55
+      ],
+      "label": "Clear",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 2.965637
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        3,
+        64
+      ],
+      "label": "Clear",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 1.617126
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        5,
+        56
+      ],
+      "label": "Clear",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 1.650665
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        6,
+        57
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 3.343933
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        7,
+        56
+      ],
+      "label": "Clear",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 1.822449
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        12,
+        61
+      ],
+      "label": "Clear",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 2.841339
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        13,
+        59
+      ],
+      "label": "Clear",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 0.889313
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        13,
+        61
+      ],
+      "label": "Clear",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 1.547974
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        14,
+        53
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 3.046082
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        16,
+        56
+      ],
+      "label": "Clear",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 0.860077
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        20,
+        64
+      ],
+      "label": "Clear",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 1.159515
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        21,
+        63
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 0.529846
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        1,
+        42
+      ],
+      "label": "Clear",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 0.7547
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        1,
+        48
+      ],
+      "label": "Clear",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 1.280151
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        2,
+        43
+      ],
+      "label": "Clear",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 1.012695
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        4,
+        49
+      ],
+      "label": "Clear",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 0.296906
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        5,
+        43
+      ],
+      "label": "Clear",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 1.965302
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        10,
+        37
+      ],
+      "label": "Mountain",
+      "source": "visual",
+      "prediction": "Mountain",
+      "margin": 9.484497
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        10,
+        41
+      ],
+      "label": "Clear",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 4.472351
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        11,
+        47
+      ],
+      "label": "Steppe",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 1.668732
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        13,
+        35
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 0.05658
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        27,
+        37
+      ],
+      "label": "Mountain",
+      "source": "visual",
+      "prediction": "Mountain",
+      "margin": 8.328156
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        36,
+        48
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 6.812347
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        23,
+        60
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 0.503174
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        30,
+        75
+      ],
+      "label": "Steppe",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 5.963837
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        32,
+        70
+      ],
+      "label": "Hills",
+      "source": "visual",
+      "prediction": "Hills",
+      "margin": 1.055328
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        34,
+        75
+      ],
+      "label": "Steppe",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 6.675751
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        34,
+        80
+      ],
+      "label": "Steppe",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 4.049683
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        34,
+        81
+      ],
+      "label": "Steppe",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 4.064301
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        35,
+        80
+      ],
+      "label": "Steppe",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 4.110565
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        35,
+        81
+      ],
+      "label": "Steppe",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 4.940948
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        30,
+        91
+      ],
+      "label": "Steppe",
+      "source": "saved_whole_hex",
+      "prediction": "Steppe",
+      "margin": 4.371368
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        35,
+        97
+      ],
+      "label": "Hills",
+      "source": "visual",
+      "prediction": "Hills",
+      "margin": 1.378098
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        37,
+        86
+      ],
+      "label": "Mountain",
+      "source": "visual",
+      "prediction": "Mountain",
+      "margin": 9.211426
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        37,
+        91
+      ],
+      "label": "Hills",
+      "source": "visual",
+      "prediction": "Hills",
+      "margin": 1.531906
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        43,
+        84
+      ],
+      "label": "Mountain",
+      "source": "visual",
+      "prediction": "Mountain",
+      "margin": 9.922485
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-SH",
+        2,
+        2
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 1.483582
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-TH",
+        1,
+        13
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 0.017853
+    },
+    {
+      "key": [
+        "Map 8",
+        "BK-TH",
+        5,
+        12
+      ],
+      "label": "Clear",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 2.326416
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        51,
+        42
+      ],
+      "label": "Clear",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 2.98877
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        1,
+        39
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 6.375702
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        1,
+        40
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 3.720947
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        4,
+        35
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 5.072266
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        5,
+        44
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 4.950439
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        7,
+        49
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 2.791016
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        11,
+        40
+      ],
+      "label": "Clear",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 1.968994
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        14,
+        37
+      ],
+      "label": "Clear",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 2.182831
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        15,
+        42
+      ],
+      "label": "Clear",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 1.945496
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        16,
+        36
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 6.390503
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        16,
+        45
+      ],
+      "label": "Clear",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 3.152679
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        17,
+        43
+      ],
+      "label": "Clear",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 3.72821
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        23,
+        49
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 4.200378
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        26,
+        38
+      ],
+      "label": "Clear",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 4.951965
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        40,
+        39
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 2.056519
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        41,
+        42
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 0.237762
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        42,
+        38
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 6.515228
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        43,
+        37
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 6.040985
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        43,
+        44
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 2.073364
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        47,
+        41
+      ],
+      "label": "Clear",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 0.59491
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        2,
+        58
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 2.675385
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        2,
+        59
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 6.596008
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        3,
+        70
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 4.84552
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        4,
+        53
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 6.358551
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        4,
+        55
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 4.742157
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        4,
+        57
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 5.997559
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        4,
+        70
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 4.558746
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        5,
+        51
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 6.222046
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        6,
+        53
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 2.162476
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        6,
+        79
+      ],
+      "label": "Woods",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 2.180298
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        9,
+        51
+      ],
+      "label": "Woods",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 4.945251
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        11,
+        55
+      ],
+      "label": "Clear",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 4.540497
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        13,
+        72
+      ],
+      "label": "Steppe",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 7.006165
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        14,
+        52
+      ],
+      "label": "Clear",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 3.349915
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        18,
+        52
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 5.195587
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        19,
+        52
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 7.554077
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        19,
+        54
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 5.09137
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        23,
+        71
+      ],
+      "label": "Woods",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 4.19223
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        25,
+        62
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 0.073914
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        25,
+        79
+      ],
+      "label": "Steppe",
+      "source": "saved_whole_hex",
+      "prediction": "Steppe",
+      "margin": 4.023193
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        26,
+        57
+      ],
+      "label": "Woods",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 4.212311
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        30,
+        67
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 6.690369
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        33,
+        57
+      ],
+      "label": "Woods",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 1.093536
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        35,
+        71
+      ],
+      "label": "Steppe",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 4.813507
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        35,
+        72
+      ],
+      "label": "Steppe",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 5.081787
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        37,
+        58
+      ],
+      "label": "Hills",
+      "source": "visual",
+      "prediction": "Hills",
+      "margin": 1.626602
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        39,
+        76
+      ],
+      "label": "Steppe",
+      "source": "saved_whole_hex",
+      "prediction": "Steppe",
+      "margin": 5.230499
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        43,
+        72
+      ],
+      "label": "Steppe",
+      "source": "saved_whole_hex",
+      "prediction": "Steppe",
+      "margin": 4.18927
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        44,
+        76
+      ],
+      "label": "Steppe",
+      "source": "saved_whole_hex",
+      "prediction": "Steppe",
+      "margin": 5.256073
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        46,
+        64
+      ],
+      "label": "Hills",
+      "source": "visual",
+      "prediction": "Hills",
+      "margin": 1.312195
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        49,
+        63
+      ],
+      "label": "Steppe",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 6.831665
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        6,
+        96
+      ],
+      "label": "Steppe",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 3.606598
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        7,
+        86
+      ],
+      "label": "Woods",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 4.684265
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        9,
+        94
+      ],
+      "label": "Steppe",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 4.121826
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        10,
+        88
+      ],
+      "label": "Woods",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 4.907898
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        16,
+        94
+      ],
+      "label": "Steppe",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 7.178528
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        17,
+        89
+      ],
+      "label": "Steppe",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 6.328979
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        33,
+        88
+      ],
+      "label": "Woods",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 4.732178
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        46,
+        86
+      ],
+      "label": "Steppe",
+      "source": "saved_whole_hex",
+      "prediction": "Steppe",
+      "margin": 4.090332
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        47,
+        84
+      ],
+      "label": "Steppe",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 5.9552
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        47,
+        85
+      ],
+      "label": "Steppe",
+      "source": "saved_whole_hex",
+      "prediction": "Steppe",
+      "margin": 4.173553
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        1,
+        24
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 3.706482
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        2,
+        26
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 2.024017
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        3,
+        28
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 5.240173
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QE",
+        53,
+        11
+      ],
+      "label": "Hills",
+      "source": "visual",
+      "prediction": "Hills",
+      "margin": 2.905701
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        11,
+        8
+      ],
+      "label": "Woods",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 4.944855
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        12,
+        8
+      ],
+      "label": "Woods",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 4.554565
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        13,
+        6
+      ],
+      "label": "Woods",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 1.823914
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        16,
+        2
+      ],
+      "label": "Woods",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 2.15863
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        51,
+        9
+      ],
+      "label": "Hills",
+      "source": "visual",
+      "prediction": "Hills",
+      "margin": 0.737122
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RE",
+        51,
+        16
+      ],
+      "label": "Hills",
+      "source": "visual",
+      "prediction": "Hills",
+      "margin": 0.220398
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        3,
+        19
+      ],
+      "label": "Woods",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 4.72818
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        3,
+        32
+      ],
+      "label": "Hills",
+      "source": "visual",
+      "prediction": "Hills",
+      "margin": 2.384781
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        5,
+        21
+      ],
+      "label": "Woods",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 4.334076
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        7,
+        21
+      ],
+      "label": "Woods",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 4.836975
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        8,
+        36
+      ],
+      "label": "Woods",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 2.876556
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        9,
+        20
+      ],
+      "label": "Woods",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 4.829865
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        9,
+        40
+      ],
+      "label": "Woods",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 1.048584
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        10,
+        27
+      ],
+      "label": "Woods",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 1.990784
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        10,
+        39
+      ],
+      "label": "Woods",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 1.246765
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        12,
+        20
+      ],
+      "label": "Hills",
+      "source": "visual",
+      "prediction": "Hills",
+      "margin": 2.204834
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        16,
+        36
+      ],
+      "label": "Steppe",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 5.960052
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        19,
+        39
+      ],
+      "label": "Steppe",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 6.681671
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        22,
+        21
+      ],
+      "label": "Hills",
+      "source": "visual",
+      "prediction": "Hills",
+      "margin": 1.52037
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        27,
+        28
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 5.917328
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        29,
+        41
+      ],
+      "label": "Desert",
+      "source": "visual",
+      "prediction": "Desert",
+      "margin": 9.266403
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        31,
+        21
+      ],
+      "label": "Steppe",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 5.915131
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        31,
+        31
+      ],
+      "label": "Desert",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 13.443115
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        31,
+        41
+      ],
+      "label": "Desert",
+      "source": "visual",
+      "prediction": "Desert",
+      "margin": 9.283768
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        32,
+        18
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 18.046448
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        32,
+        22
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 12.695618
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        36,
+        24
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 10.915222
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        38,
+        27
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 14.201553
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        40,
+        16
+      ],
+      "label": "Hills",
+      "source": "visual",
+      "prediction": "Hills",
+      "margin": 3.329926
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        41,
+        20
+      ],
+      "label": "Hills",
+      "source": "visual",
+      "prediction": "Hills",
+      "margin": 3.31012
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        42,
+        13
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 6.191711
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        42,
+        21
+      ],
+      "label": "Hills",
+      "source": "visual",
+      "prediction": "Hills",
+      "margin": 1.686188
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        42,
+        22
+      ],
+      "label": "Desert",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 4.198807
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        44,
+        16
+      ],
+      "label": "Desert",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 8.559601
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        45,
+        28
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 12.543167
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        46,
+        15
+      ],
+      "label": "Steppe",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 6.569885
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        46,
+        25
+      ],
+      "label": "Steppe",
+      "source": "saved_whole_hex",
+      "prediction": "Steppe",
+      "margin": 3.893799
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        50,
+        21
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 4.12262
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        50,
+        26
+      ],
+      "label": "Desert",
+      "source": "visual",
+      "prediction": "Desert",
+      "margin": 2.23494
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SE",
+        52,
+        60
+      ],
+      "label": "Sandy Desert",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 3.23143
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SE",
+        53,
+        55
+      ],
+      "label": "Desert",
+      "source": "saved_whole_hex",
+      "prediction": "Desert",
+      "margin": 9.089375
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SE",
+        53,
+        56
+      ],
+      "label": "Sandy Desert",
+      "source": "visual",
+      "prediction": "Sandy Desert",
+      "margin": 2.887489
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SE",
+        53,
+        63
+      ],
+      "label": "Sandy Desert",
+      "source": "visual",
+      "prediction": "Sandy Desert",
+      "margin": 6.725426
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        2,
+        48
+      ],
+      "label": "Mountain",
+      "source": "visual",
+      "prediction": "Mountain",
+      "margin": 6.855103
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        3,
+        46
+      ],
+      "label": "Mountain",
+      "source": "visual",
+      "prediction": "Mountain",
+      "margin": 5.166992
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        3,
+        57
+      ],
+      "label": "Steppe",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 4.977417
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        4,
+        45
+      ],
+      "label": "Hills",
+      "source": "visual",
+      "prediction": "Hills",
+      "margin": 1.379608
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        4,
+        47
+      ],
+      "label": "Mountain",
+      "source": "visual",
+      "prediction": "Mountain",
+      "margin": 9.042542
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        4,
+        48
+      ],
+      "label": "Mountain",
+      "source": "visual",
+      "prediction": "Mountain",
+      "margin": 1.644348
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        4,
+        66
+      ],
+      "label": "Steppe",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 8.557251
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        5,
+        47
+      ],
+      "label": "Mountain",
+      "source": "visual",
+      "prediction": "Mountain",
+      "margin": 6.376434
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        9,
+        49
+      ],
+      "label": "Steppe",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 5.014771
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        15,
+        70
+      ],
+      "label": "Other",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 5.561798
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        19,
+        71
+      ],
+      "label": "Steppe",
+      "source": "saved_whole_hex",
+      "prediction": "Steppe",
+      "margin": 3.845184
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        30,
+        46
+      ],
+      "label": "Steppe",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 5.824158
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        30,
+        51
+      ],
+      "label": "Steppe",
+      "source": "saved_whole_hex",
+      "prediction": "Steppe",
+      "margin": 3.999969
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        31,
+        61
+      ],
+      "label": "Steppe",
+      "source": "saved_whole_hex",
+      "prediction": "Steppe",
+      "margin": 4.161194
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        35,
+        60
+      ],
+      "label": "Steppe",
+      "source": "saved_whole_hex",
+      "prediction": "Steppe",
+      "margin": 4.215149
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        38,
+        60
+      ],
+      "label": "Desert",
+      "source": "visual",
+      "prediction": "Desert",
+      "margin": 3.585136
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        39,
+        71
+      ],
+      "label": "Sandy Desert",
+      "source": "visual",
+      "prediction": "Sandy Desert",
+      "margin": 6.65044
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        40,
+        53
+      ],
+      "label": "Desert",
+      "source": "visual",
+      "prediction": "Desert",
+      "margin": 9.074345
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        43,
+        69
+      ],
+      "label": "Sandy Desert",
+      "source": "visual",
+      "prediction": "Sandy Desert",
+      "margin": 2.321381
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        44,
+        53
+      ],
+      "label": "Desert",
+      "source": "visual",
+      "prediction": "Desert",
+      "margin": 9.328102
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        45,
+        63
+      ],
+      "label": "Sandy Desert",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 4.432243
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        46,
+        49
+      ],
+      "label": "Desert",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 6.340134
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        46,
+        53
+      ],
+      "label": "Desert",
+      "source": "visual",
+      "prediction": "Desert",
+      "margin": 9.122536
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        47,
+        66
+      ],
+      "label": "Sandy Desert",
+      "source": "visual",
+      "prediction": "Other",
+      "margin": 2.80986
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        47,
+        69
+      ],
+      "label": "Steppe",
+      "source": "visual",
+      "prediction": "Steppe",
+      "margin": 6.089172
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        49,
+        67
+      ],
+      "label": "Sandy Desert",
+      "source": "visual",
+      "prediction": "Sandy Desert",
+      "margin": 6.71072
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        50,
+        47
+      ],
+      "label": "Desert",
+      "source": "saved_whole_hex",
+      "prediction": "Desert",
+      "margin": 9.182926
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        50,
+        53
+      ],
+      "label": "Desert",
+      "source": "visual",
+      "prediction": "Desert",
+      "margin": 9.275887
+    }
+  ]
+}

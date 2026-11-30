@@ -1,0 +1,72 @@
+{
+  "backup": "mapping_backups\\before-map9-begimbet-correction-20261127.zip",
+  "reopened": {
+    "key": [
+      "Map 9",
+      "FB-SF",
+      30,
+      62
+    ],
+    "sheet": "steppe-11.png",
+    "image_sha256": "7ee2fe05cb8288c0e0403e60ea940431bf997b87cd739f48633389f560e37c45",
+    "panel": 16,
+    "before": {
+      "weather_zone": "CD2",
+      "surface": "Land",
+      "terrain": [
+        "Steppe"
+      ],
+      "terrain_review_status": "Verified",
+      "terrain_component_verification_source": "archived_group_visual_20261126"
+    },
+    "patch": {
+      "review_status": "Verified",
+      "details_verification_source": "native_route_visual_20261127",
+      "transport_review_status": "Verified",
+      "transport_verification_source": "native_route_visual_20261127"
+    },
+    "crossing_sides": [
+      4,
+      1
+    ],
+    "route_type": "Low Capacity Railway",
+    "scope": "Map details and transport; all six sides explicitly reviewed. Typed route crossings saved at both matching endpoints."
+  },
+  "removed_connections": [
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SF",
+        30,
+        62
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 9",
+        "FB-SF",
+        30,
+        61
+      ],
+      "target_side": 1,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SF",
+        30,
+        62
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 9",
+        "FB-SF",
+        30,
+        63
+      ],
+      "target_side": 4,
+      "type": "Low Capacity Railway"
+    }
+  ],
+  "reason": "Original panel shows Begimbet point of interest and three track crossings. Restore preapproval record and withdraw incorrect links."
+}

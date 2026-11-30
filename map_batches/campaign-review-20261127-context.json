@@ -1,0 +1,36 @@
+{
+  "status": "applied",
+  "plan": "audits\\map_vision_pilot\\cnn-context-20261127\\verification-plan.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 10976,
+    "terrain_verified": 14256,
+    "details_verified": 11199,
+    "transport_verified": 14485
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 11976,
+    "terrain_verified": 14967,
+    "details_verified": 12192,
+    "transport_verified": 15463
+  },
+  "newly_complete": 1000,
+  "new_records": 0,
+  "by_board": {
+    "Map 11": 237,
+    "Map 12": 359,
+    "Map 8": 38,
+    "Map 9": 295,
+    "Map 3": 24,
+    "Map 5": 6,
+    "Map 6": 41
+  },
+  "new_transport_observations": 5868,
+  "new_terrain_values": 710,
+  "conflicting_edge_labels": 0,
+  "remaining_to_11976": 0,
+  "backup": "mapping_backups\\before-context-visual-20261127.zip",
+  "saved_terrain_sha256": "701017d72598902cd53e54e6a27eb59e26574bc422f9845ae890112f99abb2ce",
+  "unchanged_transport_sha256": "d590cf639e8db06ec47e165cd4b6932de62db9ec08853322a380e519ed964b9c"
+}

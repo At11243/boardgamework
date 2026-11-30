@@ -1,0 +1,150 @@
+{
+  "reviewer": "assistant_direct_visual",
+  "references": [
+    "UICFB.pdf PDF p4 Terrain Key: Point of Interest white diamond; original native board artwork."
+  ],
+  "manifest": "audits\\map_vision_pilot\\continuation-20261127-single\\native-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 13109,
+    "terrain_verified": 15612,
+    "details_verified": 13271,
+    "transport_verified": 16561
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 13110,
+    "terrain_verified": 15612,
+    "details_verified": 13272,
+    "transport_verified": 16561
+  },
+  "newly_complete": 1,
+  "backup": "mapping_backups\\before-continuation-settlements-b-20261127.zip",
+  "edits": [
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        63,
+        55
+      ],
+      "sheet": "steppe-01.png",
+      "panel": 45,
+      "image_sha256": "26b6996839ca8486e42e3d8770b018e9801433ada6204304d0d83dc1d91e6a00",
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "transport_review_status": "Verified",
+        "weather_zone": "CC40",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "inland_woods_steppe_20261126"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Yuzhnyy"
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_settlement_visual_20261127"
+      },
+      "scope": "Map details only: white diamond and name; all six sides checked. Terrain and transport previously verified."
+    }
+  ],
+  "checks": [
+    "Canonical playable targets",
+    "Only details missing",
+    "Original source and reviewed image hashes",
+    "Exact whole-document saved comparison",
+    "Transport byte identity",
+    "Exact backup content and ZIP integrity"
+  ]
+}

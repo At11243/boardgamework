@@ -1,0 +1,37 @@
+{
+  "backup": "mapping_backups\\before-target14197-town-enum-correction-20261127.zip",
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        36,
+        81
+      ],
+      "before": {
+        "weather_zone": "HC",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Small Town",
+          "name": "Dedeler"
+        }
+      },
+      "patch": {
+        "settlement": {
+          "type": "Town",
+          "name": "Dedeler"
+        }
+      }
+    }
+  ],
+  "reason": "Use the editor-supported Town value for the printed solid town dot at Dedeler (UICFB p4); replaces unsupported Small Town enum. Verification counts unchanged."
+}

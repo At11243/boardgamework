@@ -1,0 +1,241 @@
+{
+  "source": "native_named_land_routes_20261128",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 15196,
+    "terrain_verified": 16476,
+    "details_verified": 15304,
+    "transport_verified": 18636
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 15196,
+    "terrain_verified": 16476,
+    "details_verified": 15304,
+    "transport_verified": 18637
+  },
+  "edits": [
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        2,
+        42
+      ],
+      "before": {
+        "weather_zone": "CC35",
+        "surface": "Land",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "woods_context_visual_20261126"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    }
+  ],
+  "deferred": [],
+  "added_connections": [
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SF",
+        2,
+        42
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 9",
+        "FB-SF",
+        2,
+        43
+      ],
+      "target_side": 4,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SF",
+        2,
+        42
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        2,
+        41
+      ],
+      "target_side": 1,
+      "type": "Track"
+    }
+  ],
+  "backup": "mapping_backups\\before-blind-15197-closing_wooded_hill_track_bm-20261127.zip",
+  "artwork_observations": [
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        2,
+        42
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 9",
+        [
+          5379.594,
+          150.787
+        ],
+        [
+          5444.386,
+          188.233
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "ranked-next-hills+woods-01.png",
+      "panel": 11,
+      "sheet_sha256": "daa8fb37bccda618a8a5a8bbf6e0fcb47f25ac14143ade447ec649ce7ded2253",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        2,
+        42
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 9",
+        [
+          5444.386,
+          188.233
+        ],
+        [
+          5444.386,
+          263.127
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "ranked-next-hills+woods-01.png",
+      "panel": 11,
+      "sheet_sha256": "daa8fb37bccda618a8a5a8bbf6e0fcb47f25ac14143ade447ec649ce7ded2253",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        2,
+        42
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 9",
+        [
+          5379.594,
+          300.573
+        ],
+        [
+          5444.386,
+          263.127
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "ranked-next-hills+woods-01.png",
+      "panel": 11,
+      "sheet_sha256": "daa8fb37bccda618a8a5a8bbf6e0fcb47f25ac14143ade447ec649ce7ded2253",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        2,
+        42
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 9",
+        [
+          5314.801,
+          263.127
+        ],
+        [
+          5379.594,
+          300.573
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "ranked-next-hills+woods-01.png",
+      "panel": 11,
+      "sheet_sha256": "daa8fb37bccda618a8a5a8bbf6e0fcb47f25ac14143ade447ec649ce7ded2253",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        2,
+        42
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 9",
+        [
+          5314.801,
+          188.233
+        ],
+        [
+          5314.801,
+          263.127
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "ranked-next-hills+woods-01.png",
+      "panel": 11,
+      "sheet_sha256": "daa8fb37bccda618a8a5a8bbf6e0fcb47f25ac14143ade447ec649ce7ded2253",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        2,
+        42
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 9",
+        [
+          5314.801,
+          188.233
+        ],
+        [
+          5379.594,
+          150.787
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "ranked-next-hills+woods-01.png",
+      "panel": 11,
+      "sheet_sha256": "daa8fb37bccda618a8a5a8bbf6e0fcb47f25ac14143ade447ec649ce7ded2253",
+      "observation": "No crossing"
+    }
+  ],
+  "terrain_sha256": "dbfd57323599e0e81426acc61a890acc6a41103ffdf84ad93eaace622d1dec25",
+  "transport_sha256": "a968ffad01e54b5661bfd394c050129911617a114771c60aceee129ac65e03bc",
+  "review_notes": "Enlarged board panel 11 for printed Map 9 FB-SF 0048. Confirmed the east-west Track across sides 1 and 4, the wooded hills background, the solid narrow Internal Borders on sides 2, 3 and 4, and no target settlement. Checked all six approaches and the paired border endpoints.",
+  "signoffs": "audits\\map_vision_pilot\\blind-15197-review\\closing-wooded-hill-track-bm.json"
+}

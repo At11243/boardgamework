@@ -1,0 +1,76 @@
+{
+  "backup": "mapping_backups\\before-target14197-shilli-number-reopen-20261127.zip",
+  "edits": [
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        1,
+        71
+      ],
+      "before": {
+        "weather_zone": "ST",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126",
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Shilli"
+        }
+      },
+      "after": {
+        "weather_zone": "ST",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      }
+    }
+  ],
+  "removed_connections": [
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SF",
+        1,
+        71
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 9",
+        "FB-SF",
+        2,
+        72
+      ],
+      "target_side": 5,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SF",
+        1,
+        71
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 9",
+        "FB-SF",
+        1,
+        70
+      ],
+      "target_side": 1,
+      "type": "Track"
+    }
+  ],
+  "reason": "Enlarged native Shilli panel has eroded/unreadable printed number 2949. Point name and canonical caption do not substitute for the required printed-number match. Withdraw this pass approval and its appended links; retain prior terrain/manual fields."
+}

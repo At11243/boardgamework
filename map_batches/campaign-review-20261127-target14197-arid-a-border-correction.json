@@ -1,0 +1,60 @@
+{
+  "backup": "mapping_backups\\before-target14197-arid-a-border-correction-20261127.zip",
+  "edits": [
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        39,
+        58
+      ],
+      "before": {
+        "weather_zone": "CD1",
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          }
+        },
+        "terrain": [
+          "Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          },
+          "2": {
+            "border": "Internal Border"
+          }
+        }
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        40,
+        59
+      ],
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "Internal Border"
+          }
+        }
+      }
+    }
+  ],
+  "reason": "Cross-endpoint check flagged omitted Internal Border at printed 1611 side2 / 1710 side5. Enlarged 1611 confirms it. Add paired observation while retaining statuses and unknown fields; source 1710 remains pending until its complete review. All accepted arid-a panels checked by three transverse native-ink measurements per side: this was the only omitted broad edge."
+}

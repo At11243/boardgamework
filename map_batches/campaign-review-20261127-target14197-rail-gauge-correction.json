@@ -1,0 +1,1869 @@
+{
+  "backup": "mapping_backups\\before-target14197-rail-gauge-correction-20261127.zip",
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        12,
+        61
+      ],
+      "before": {
+        "weather_zone": "CC17",
+        "surface": "Land",
+        "terrain": [
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "bulk_land_woods_visual_20261126",
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "after": {
+        "weather_zone": "CC17",
+        "surface": "Land",
+        "terrain": [
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "bulk_land_woods_visual_20261126"
+      },
+      "reason": "Unticked grey route: defer road versus broad-gauge rail until continuous neighboring source tracing. Withdraw own approval."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        14,
+        60
+      ],
+      "before": {
+        "weather_zone": "CC17",
+        "surface": "Land",
+        "terrain": [
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "bulk_land_woods_visual_20261126",
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "after": {
+        "weather_zone": "CC17",
+        "surface": "Land",
+        "terrain": [
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "bulk_land_woods_visual_20261126"
+      },
+      "reason": "Unticked grey route: defer road versus broad-gauge rail until continuous neighboring source tracing. Withdraw own approval."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        23,
+        78
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "reason": "Unticked grey route: defer road versus broad-gauge rail until continuous neighboring source tracing. Withdraw own approval."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        27,
+        13
+      ],
+      "before": {
+        "weather_zone": "ST9",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Log"
+        }
+      },
+      "after": {
+        "weather_zone": "ST9",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "reason": "Grey double-line sleepered route is broad gauge, conflicting with a pre-existing normal-gauge link. Preserve pre-existing link and defer own Log approval for reconciliation. Withdraw own approval."
+    }
+  ],
+  "connection_changes": [
+    {
+      "before": {
+        "source_key": [
+          "Map 3",
+          "FB-SH",
+          63,
+          60
+        ],
+        "source_side": 0,
+        "target_key": [
+          "Map 3",
+          "FB-SH",
+          62,
+          61
+        ],
+        "target_side": 3,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 3",
+          "FB-SH",
+          63,
+          60
+        ],
+        "source_side": 0,
+        "target_key": [
+          "Map 3",
+          "FB-SH",
+          62,
+          61
+        ],
+        "target_side": 3,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 1
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 3",
+          "FB-SH",
+          63,
+          60
+        ],
+        "source_side": 2,
+        "target_key": [
+          "Map 3",
+          "FB-SH",
+          64,
+          61
+        ],
+        "target_side": 5,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 3",
+          "FB-SH",
+          63,
+          60
+        ],
+        "source_side": 2,
+        "target_key": [
+          "Map 3",
+          "FB-SH",
+          64,
+          61
+        ],
+        "target_side": 5,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 1
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 3",
+          "FB-SH",
+          64,
+          61
+        ],
+        "source_side": 1,
+        "target_key": [
+          "Map 3",
+          "FB-SH",
+          64,
+          62
+        ],
+        "target_side": 4,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 3",
+          "FB-SH",
+          64,
+          61
+        ],
+        "source_side": 1,
+        "target_key": [
+          "Map 3",
+          "FB-SH",
+          64,
+          62
+        ],
+        "target_side": 4,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 2
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 3",
+          "FB-SH",
+          67,
+          62
+        ],
+        "source_side": 0,
+        "target_key": [
+          "Map 3",
+          "FB-SH",
+          66,
+          63
+        ],
+        "target_side": 3,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 3",
+          "FB-SH",
+          67,
+          62
+        ],
+        "source_side": 0,
+        "target_key": [
+          "Map 3",
+          "FB-SH",
+          66,
+          63
+        ],
+        "target_side": 3,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 3
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 3",
+          "FB-SH",
+          67,
+          62
+        ],
+        "source_side": 3,
+        "target_key": [
+          "Map 3",
+          "FB-SH",
+          68,
+          62
+        ],
+        "target_side": 0,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 3",
+          "FB-SH",
+          67,
+          62
+        ],
+        "source_side": 3,
+        "target_key": [
+          "Map 3",
+          "FB-SH",
+          68,
+          62
+        ],
+        "target_side": 0,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 3
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 3",
+          "FB-SH",
+          69,
+          62
+        ],
+        "source_side": 5,
+        "target_key": [
+          "Map 3",
+          "FB-SH",
+          68,
+          62
+        ],
+        "target_side": 2,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 3",
+          "FB-SH",
+          69,
+          62
+        ],
+        "source_side": 5,
+        "target_key": [
+          "Map 3",
+          "FB-SH",
+          68,
+          62
+        ],
+        "target_side": 2,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 4
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 3",
+          "FB-SH",
+          69,
+          62
+        ],
+        "source_side": 2,
+        "target_key": [
+          "Map 3",
+          "FB-SH",
+          70,
+          63
+        ],
+        "target_side": 5,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 3",
+          "FB-SH",
+          69,
+          62
+        ],
+        "source_side": 2,
+        "target_key": [
+          "Map 3",
+          "FB-SH",
+          70,
+          63
+        ],
+        "target_side": 5,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 4
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 5",
+          "FB-PG",
+          70,
+          78
+        ],
+        "source_side": 5,
+        "target_key": [
+          "Map 5",
+          "FB-PG",
+          69,
+          77
+        ],
+        "target_side": 2,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 5",
+          "FB-PG",
+          70,
+          78
+        ],
+        "source_side": 5,
+        "target_key": [
+          "Map 5",
+          "FB-PG",
+          69,
+          77
+        ],
+        "target_side": 2,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 7
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 5",
+          "FB-PG",
+          70,
+          78
+        ],
+        "source_side": 2,
+        "target_key": [
+          "Map 5",
+          "FB-PG",
+          71,
+          78
+        ],
+        "target_side": 5,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 5",
+          "FB-PG",
+          70,
+          78
+        ],
+        "source_side": 2,
+        "target_key": [
+          "Map 5",
+          "FB-PG",
+          71,
+          78
+        ],
+        "target_side": 5,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 7
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 6",
+          "FB-RH",
+          2,
+          32
+        ],
+        "source_side": 0,
+        "target_key": [
+          "Map 6",
+          "FB-RH",
+          1,
+          32
+        ],
+        "target_side": 3,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 6",
+          "FB-RH",
+          2,
+          32
+        ],
+        "source_side": 0,
+        "target_key": [
+          "Map 6",
+          "FB-RH",
+          1,
+          32
+        ],
+        "target_side": 3,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 8
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 6",
+          "FB-RH",
+          2,
+          32
+        ],
+        "source_side": 3,
+        "target_key": [
+          "Map 6",
+          "FB-RH",
+          3,
+          31
+        ],
+        "target_side": 0,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 6",
+          "FB-RH",
+          2,
+          32
+        ],
+        "source_side": 3,
+        "target_key": [
+          "Map 6",
+          "FB-RH",
+          3,
+          31
+        ],
+        "target_side": 0,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 8
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 8",
+          "FB-PF",
+          12,
+          60
+        ],
+        "source_side": 3,
+        "target_key": [
+          "Map 8",
+          "FB-PF",
+          13,
+          59
+        ],
+        "target_side": 0,
+        "type": "High Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 8",
+          "FB-PF",
+          12,
+          60
+        ],
+        "source_side": 3,
+        "target_key": [
+          "Map 8",
+          "FB-PF",
+          13,
+          59
+        ],
+        "target_side": 0,
+        "type": "Broad Gauge High Cap RR"
+      },
+      "qa_panel": 9
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 8",
+          "FB-PF",
+          12,
+          60
+        ],
+        "source_side": 0,
+        "target_key": [
+          "Map 8",
+          "FB-PF",
+          11,
+          60
+        ],
+        "target_side": 3,
+        "type": "High Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 8",
+          "FB-PF",
+          12,
+          60
+        ],
+        "source_side": 0,
+        "target_key": [
+          "Map 8",
+          "FB-PF",
+          11,
+          60
+        ],
+        "target_side": 3,
+        "type": "Broad Gauge High Cap RR"
+      },
+      "qa_panel": 9
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 8",
+          "FB-PF",
+          13,
+          58
+        ],
+        "source_side": 3,
+        "target_key": [
+          "Map 8",
+          "FB-PF",
+          14,
+          58
+        ],
+        "target_side": 0,
+        "type": "High Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 8",
+          "FB-PF",
+          13,
+          58
+        ],
+        "source_side": 3,
+        "target_key": [
+          "Map 8",
+          "FB-PF",
+          14,
+          58
+        ],
+        "target_side": 0,
+        "type": "Broad Gauge High Cap RR"
+      },
+      "qa_panel": 11
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 8",
+          "FB-PF",
+          13,
+          58
+        ],
+        "source_side": 1,
+        "target_key": [
+          "Map 8",
+          "FB-PF",
+          13,
+          59
+        ],
+        "target_side": 4,
+        "type": "High Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 8",
+          "FB-PF",
+          13,
+          58
+        ],
+        "source_side": 1,
+        "target_key": [
+          "Map 8",
+          "FB-PF",
+          13,
+          59
+        ],
+        "target_side": 4,
+        "type": "Broad Gauge High Cap RR"
+      },
+      "qa_panel": 11
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 8",
+          "FB-PF",
+          21,
+          68
+        ],
+        "source_side": 4,
+        "target_key": [
+          "Map 8",
+          "FB-PF",
+          21,
+          67
+        ],
+        "target_side": 1,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 8",
+          "FB-PF",
+          21,
+          68
+        ],
+        "source_side": 4,
+        "target_key": [
+          "Map 8",
+          "FB-PF",
+          21,
+          67
+        ],
+        "target_side": 1,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 14
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 8",
+          "FB-PF",
+          21,
+          68
+        ],
+        "source_side": 1,
+        "target_key": [
+          "Map 8",
+          "FB-PF",
+          21,
+          69
+        ],
+        "target_side": 4,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 8",
+          "FB-PF",
+          21,
+          68
+        ],
+        "source_side": 1,
+        "target_key": [
+          "Map 8",
+          "FB-PF",
+          21,
+          69
+        ],
+        "target_side": 4,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 14
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 8",
+          "FB-PF",
+          21,
+          70
+        ],
+        "source_side": 4,
+        "target_key": [
+          "Map 8",
+          "FB-PF",
+          21,
+          69
+        ],
+        "target_side": 1,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 8",
+          "FB-PF",
+          21,
+          70
+        ],
+        "source_side": 4,
+        "target_key": [
+          "Map 8",
+          "FB-PF",
+          21,
+          69
+        ],
+        "target_side": 1,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 15
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 8",
+          "FB-PF",
+          21,
+          70
+        ],
+        "source_side": 1,
+        "target_key": [
+          "Map 8",
+          "FB-PF",
+          21,
+          71
+        ],
+        "target_side": 4,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 8",
+          "FB-PF",
+          21,
+          70
+        ],
+        "source_side": 1,
+        "target_key": [
+          "Map 8",
+          "FB-PF",
+          21,
+          71
+        ],
+        "target_side": 4,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 15
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 8",
+          "FB-PF",
+          23,
+          59
+        ],
+        "source_side": 4,
+        "target_key": [
+          "Map 8",
+          "FB-PF",
+          23,
+          58
+        ],
+        "target_side": 1,
+        "type": "High Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 8",
+          "FB-PF",
+          23,
+          59
+        ],
+        "source_side": 4,
+        "target_key": [
+          "Map 8",
+          "FB-PF",
+          23,
+          58
+        ],
+        "target_side": 1,
+        "type": "Broad Gauge High Cap RR"
+      },
+      "qa_panel": 16
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 8",
+          "FB-PF",
+          23,
+          59
+        ],
+        "source_side": 1,
+        "target_key": [
+          "Map 8",
+          "FB-PF",
+          23,
+          60
+        ],
+        "target_side": 4,
+        "type": "High Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 8",
+          "FB-PF",
+          23,
+          59
+        ],
+        "source_side": 1,
+        "target_key": [
+          "Map 8",
+          "FB-PF",
+          23,
+          60
+        ],
+        "target_side": 4,
+        "type": "Broad Gauge High Cap RR"
+      },
+      "qa_panel": 16
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 8",
+          "FB-PF",
+          24,
+          65
+        ],
+        "source_side": 4,
+        "target_key": [
+          "Map 8",
+          "FB-PF",
+          24,
+          64
+        ],
+        "target_side": 1,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 8",
+          "FB-PF",
+          24,
+          65
+        ],
+        "source_side": 4,
+        "target_key": [
+          "Map 8",
+          "FB-PF",
+          24,
+          64
+        ],
+        "target_side": 1,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 17
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 8",
+          "FB-PF",
+          24,
+          65
+        ],
+        "source_side": 2,
+        "target_key": [
+          "Map 8",
+          "FB-PF",
+          25,
+          65
+        ],
+        "target_side": 5,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 8",
+          "FB-PF",
+          24,
+          65
+        ],
+        "source_side": 2,
+        "target_key": [
+          "Map 8",
+          "FB-PF",
+          25,
+          65
+        ],
+        "target_side": 5,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 17
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 8",
+          "FB-PF",
+          25,
+          75
+        ],
+        "source_side": 3,
+        "target_key": [
+          "Map 8",
+          "FB-PF",
+          26,
+          75
+        ],
+        "target_side": 0,
+        "type": "High Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 8",
+          "FB-PF",
+          25,
+          75
+        ],
+        "source_side": 3,
+        "target_key": [
+          "Map 8",
+          "FB-PF",
+          26,
+          75
+        ],
+        "target_side": 0,
+        "type": "Broad Gauge High Cap RR"
+      },
+      "qa_panel": 18
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 8",
+          "FB-PF",
+          25,
+          75
+        ],
+        "source_side": 0,
+        "target_key": [
+          "Map 8",
+          "FB-PF",
+          24,
+          76
+        ],
+        "target_side": 3,
+        "type": "High Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 8",
+          "FB-PF",
+          25,
+          75
+        ],
+        "source_side": 0,
+        "target_key": [
+          "Map 8",
+          "FB-PF",
+          24,
+          76
+        ],
+        "target_side": 3,
+        "type": "Broad Gauge High Cap RR"
+      },
+      "qa_panel": 18
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 8",
+          "FB-QF",
+          2,
+          87
+        ],
+        "source_side": 4,
+        "target_key": [
+          "Map 8",
+          "FB-QF",
+          2,
+          86
+        ],
+        "target_side": 1,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 8",
+          "FB-QF",
+          2,
+          87
+        ],
+        "source_side": 4,
+        "target_key": [
+          "Map 8",
+          "FB-QF",
+          2,
+          86
+        ],
+        "target_side": 1,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 19
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 8",
+          "FB-QF",
+          2,
+          87
+        ],
+        "source_side": 1,
+        "target_key": [
+          "Map 8",
+          "FB-QF",
+          2,
+          88
+        ],
+        "target_side": 4,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 8",
+          "FB-QF",
+          2,
+          87
+        ],
+        "source_side": 1,
+        "target_key": [
+          "Map 8",
+          "FB-QF",
+          2,
+          88
+        ],
+        "target_side": 4,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 19
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 9",
+          "FB-SF",
+          10,
+          60
+        ],
+        "source_side": 4,
+        "target_key": [
+          "Map 9",
+          "FB-SF",
+          10,
+          59
+        ],
+        "target_side": 1,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 9",
+          "FB-SF",
+          10,
+          60
+        ],
+        "source_side": 4,
+        "target_key": [
+          "Map 9",
+          "FB-SF",
+          10,
+          59
+        ],
+        "target_side": 1,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 20
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 9",
+          "FB-SF",
+          10,
+          60
+        ],
+        "source_side": 0,
+        "target_key": [
+          "Map 9",
+          "FB-SF",
+          9,
+          60
+        ],
+        "target_side": 3,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 9",
+          "FB-SF",
+          10,
+          60
+        ],
+        "source_side": 0,
+        "target_key": [
+          "Map 9",
+          "FB-SF",
+          9,
+          60
+        ],
+        "target_side": 3,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 20
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 8",
+          "FB-QF",
+          3,
+          90
+        ],
+        "source_side": 4,
+        "target_key": [
+          "Map 8",
+          "FB-QF",
+          3,
+          89
+        ],
+        "target_side": 1,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 8",
+          "FB-QF",
+          3,
+          90
+        ],
+        "source_side": 4,
+        "target_key": [
+          "Map 8",
+          "FB-QF",
+          3,
+          89
+        ],
+        "target_side": 1,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 22
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 8",
+          "FB-QF",
+          3,
+          90
+        ],
+        "source_side": 2,
+        "target_key": [
+          "Map 8",
+          "FB-QF",
+          4,
+          91
+        ],
+        "target_side": 5,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 8",
+          "FB-QF",
+          3,
+          90
+        ],
+        "source_side": 2,
+        "target_key": [
+          "Map 8",
+          "FB-QF",
+          4,
+          91
+        ],
+        "target_side": 5,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 22
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 8",
+          "FB-QF",
+          45,
+          93
+        ],
+        "source_side": 4,
+        "target_key": [
+          "Map 8",
+          "FB-QF",
+          45,
+          92
+        ],
+        "target_side": 1,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 8",
+          "FB-QF",
+          45,
+          93
+        ],
+        "source_side": 4,
+        "target_key": [
+          "Map 8",
+          "FB-QF",
+          45,
+          92
+        ],
+        "target_side": 1,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 23
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 8",
+          "FB-QF",
+          45,
+          93
+        ],
+        "source_side": 2,
+        "target_key": [
+          "Map 8",
+          "FB-QF",
+          46,
+          94
+        ],
+        "target_side": 5,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 8",
+          "FB-QF",
+          45,
+          93
+        ],
+        "source_side": 2,
+        "target_key": [
+          "Map 8",
+          "FB-QF",
+          46,
+          94
+        ],
+        "target_side": 5,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 23
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 9",
+          "FB-QF",
+          5,
+          8
+        ],
+        "source_side": 4,
+        "target_key": [
+          "Map 9",
+          "FB-QF",
+          5,
+          7
+        ],
+        "target_side": 1,
+        "type": "High Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 9",
+          "FB-QF",
+          5,
+          8
+        ],
+        "source_side": 4,
+        "target_key": [
+          "Map 9",
+          "FB-QF",
+          5,
+          7
+        ],
+        "target_side": 1,
+        "type": "Broad Gauge High Cap RR"
+      },
+      "qa_panel": 25
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 9",
+          "FB-QF",
+          5,
+          8
+        ],
+        "source_side": 1,
+        "target_key": [
+          "Map 9",
+          "FB-QF",
+          5,
+          9
+        ],
+        "target_side": 4,
+        "type": "High Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 9",
+          "FB-QF",
+          5,
+          8
+        ],
+        "source_side": 1,
+        "target_key": [
+          "Map 9",
+          "FB-QF",
+          5,
+          9
+        ],
+        "target_side": 4,
+        "type": "Broad Gauge High Cap RR"
+      },
+      "qa_panel": 25
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 9",
+          "FB-QF",
+          13,
+          7
+        ],
+        "source_side": 4,
+        "target_key": [
+          "Map 9",
+          "FB-QF",
+          13,
+          6
+        ],
+        "target_side": 1,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 9",
+          "FB-QF",
+          13,
+          7
+        ],
+        "source_side": 4,
+        "target_key": [
+          "Map 9",
+          "FB-QF",
+          13,
+          6
+        ],
+        "target_side": 1,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 26
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 9",
+          "FB-QF",
+          13,
+          7
+        ],
+        "source_side": 1,
+        "target_key": [
+          "Map 9",
+          "FB-QF",
+          13,
+          8
+        ],
+        "target_side": 4,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 9",
+          "FB-QF",
+          13,
+          7
+        ],
+        "source_side": 1,
+        "target_key": [
+          "Map 9",
+          "FB-QF",
+          13,
+          8
+        ],
+        "target_side": 4,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 26
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 9",
+          "FB-RF",
+          9,
+          32
+        ],
+        "source_side": 3,
+        "target_key": [
+          "Map 9",
+          "FB-RF",
+          10,
+          32
+        ],
+        "target_side": 0,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 9",
+          "FB-RF",
+          9,
+          32
+        ],
+        "source_side": 3,
+        "target_key": [
+          "Map 9",
+          "FB-RF",
+          10,
+          32
+        ],
+        "target_side": 0,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 27
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 9",
+          "FB-RF",
+          9,
+          32
+        ],
+        "source_side": 1,
+        "target_key": [
+          "Map 9",
+          "FB-RF",
+          9,
+          33
+        ],
+        "target_side": 4,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 9",
+          "FB-RF",
+          9,
+          32
+        ],
+        "source_side": 1,
+        "target_key": [
+          "Map 9",
+          "FB-RF",
+          9,
+          33
+        ],
+        "target_side": 4,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 27
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 9",
+          "FB-RF",
+          22,
+          17
+        ],
+        "source_side": 3,
+        "target_key": [
+          "Map 9",
+          "FB-RF",
+          23,
+          16
+        ],
+        "target_side": 0,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 9",
+          "FB-RF",
+          22,
+          17
+        ],
+        "source_side": 3,
+        "target_key": [
+          "Map 9",
+          "FB-RF",
+          23,
+          16
+        ],
+        "target_side": 0,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 40
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 9",
+          "FB-RF",
+          22,
+          17
+        ],
+        "source_side": 0,
+        "target_key": [
+          "Map 9",
+          "FB-RF",
+          21,
+          17
+        ],
+        "target_side": 3,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 9",
+          "FB-RF",
+          22,
+          17
+        ],
+        "source_side": 0,
+        "target_key": [
+          "Map 9",
+          "FB-RF",
+          21,
+          17
+        ],
+        "target_side": 3,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 40
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 9",
+          "FB-RF",
+          24,
+          16
+        ],
+        "source_side": 3,
+        "target_key": [
+          "Map 9",
+          "FB-RF",
+          25,
+          15
+        ],
+        "target_side": 0,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 9",
+          "FB-RF",
+          24,
+          16
+        ],
+        "source_side": 3,
+        "target_key": [
+          "Map 9",
+          "FB-RF",
+          25,
+          15
+        ],
+        "target_side": 0,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 41
+    },
+    {
+      "before": {
+        "source_key": [
+          "Map 9",
+          "FB-RF",
+          24,
+          16
+        ],
+        "source_side": 0,
+        "target_key": [
+          "Map 9",
+          "FB-RF",
+          23,
+          16
+        ],
+        "target_side": 3,
+        "type": "Low Capacity Railway"
+      },
+      "after": {
+        "source_key": [
+          "Map 9",
+          "FB-RF",
+          24,
+          16
+        ],
+        "source_side": 0,
+        "target_key": [
+          "Map 9",
+          "FB-RF",
+          23,
+          16
+        ],
+        "target_side": 3,
+        "type": "Broad Gauge Low Cap RR"
+      },
+      "qa_panel": 41
+    }
+  ],
+  "removed_connections": [
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        12,
+        61
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        11,
+        61
+      ],
+      "target_side": 3,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        12,
+        61
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        13,
+        60
+      ],
+      "target_side": 0,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        14,
+        60
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        13,
+        60
+      ],
+      "target_side": 3,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        14,
+        60
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        14,
+        59
+      ],
+      "target_side": 1,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PE",
+        23,
+        78
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        23,
+        79
+      ],
+      "target_side": 4,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PE",
+        23,
+        78
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        23,
+        77
+      ],
+      "target_side": 1,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        27,
+        13
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        28,
+        14
+      ],
+      "target_side": 5,
+      "type": "High Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        27,
+        13
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        28,
+        13
+      ],
+      "target_side": 0,
+      "type": "Track"
+    }
+  ],
+  "references": [
+    "UICFB.pdf PDF p4 enlarged railway and road keys: grey sleepered single/double = broad-gauge low/high; black sleepered = standard low/high; unticked grey line = tarmac road"
+  ],
+  "artwork_qa": "audits/map_vision_pilot/target14197/rail-qa.json",
+  "reason": "Explicit enlarged source comparison corrects only this pass appended route subtypes. Reopened three own approvals for unticked line ambiguity. Old/manual connections remain untouched. Supersedes affected earlier route labels and subtype decisions."
+}

@@ -1,0 +1,2170 @@
+{
+  "batch": "arid-routes-an",
+  "manifest": "audits\\map_vision_pilot\\target14197-blank-arid\\native-manifest.json",
+  "reviews": [
+    {
+      "sheet": "unclassified-06.png",
+      "image_sha256": "cfba84053c7a0004e72ff910a16a5ba6d9d2119043901e70aa6d5f942ec0f66f",
+      "observations": [
+        {
+          "panel": 1,
+          "confirmed_terrain": [
+            "Desert"
+          ],
+          "crossings": {
+            "4": "Track",
+            "0": "Track",
+            "3": "Track"
+          },
+          "name": "Tushuduk"
+        },
+        {
+          "panel": 5,
+          "confirmed_terrain": [
+            "Desert"
+          ],
+          "crossings": {
+            "4": "Track",
+            "1": "Track",
+            "3": "Track"
+          },
+          "name": "Magna"
+        },
+        {
+          "panel": 9,
+          "confirmed_terrain": [
+            "Desert"
+          ],
+          "crossings": {
+            "0": "Broad Gauge High Cap RR",
+            "2": "Broad Gauge High Cap RR"
+          },
+          "name": null
+        },
+        {
+          "panel": 11,
+          "confirmed_terrain": [
+            "Sandy Desert"
+          ],
+          "crossings": {
+            "5": "Broad Gauge Low Cap RR",
+            "1": "Broad Gauge Low Cap RR"
+          },
+          "name": "Jasliq"
+        },
+        {
+          "panel": 16,
+          "confirmed_terrain": [
+            "Sandy Desert"
+          ],
+          "crossings": {
+            "4": "Track",
+            "0": "Track",
+            "3": "Track",
+            "2": "Track"
+          },
+          "name": "Akdepe"
+        },
+        {
+          "panel": 20,
+          "confirmed_terrain": [
+            "Sandy Desert"
+          ],
+          "crossings": {
+            "5": "Track",
+            "0": "Track",
+            "1": "Track"
+          },
+          "name": "Ak Altyn"
+        },
+        {
+          "panel": 23,
+          "confirmed_terrain": [
+            "Desert"
+          ],
+          "crossings": {
+            "3": "Broad Gauge Low Cap RR",
+            "1": "Broad Gauge Low Cap RR"
+          },
+          "name": "Isatay"
+        },
+        {
+          "panel": 40,
+          "confirmed_terrain": [
+            "Desert"
+          ],
+          "crossings": {
+            "1": "Track",
+            "2": "Broad Gauge Low Cap RR"
+          },
+          "name": "Mangyshlak"
+        }
+      ]
+    },
+    {
+      "sheet": "unclassified-07.png",
+      "image_sha256": "e7f01f811a296d63b305800c5c9b240b347aa02468f567cc3b1557c1079e6bf5",
+      "observations": [
+        {
+          "panel": 4,
+          "confirmed_terrain": [
+            "Sandy Desert"
+          ],
+          "crossings": {
+            "1": "Broad Gauge Low Cap RR",
+            "0": "Track",
+            "3": "Track"
+          },
+          "name": "Khodzhaly"
+        },
+        {
+          "panel": 8,
+          "confirmed_terrain": [
+            "Desert"
+          ],
+          "crossings": {
+            "5": "Broad Gauge Low Cap RR",
+            "1": "Broad Gauge Low Cap RR",
+            "3": "Broad Gauge Low Cap RR"
+          },
+          "name": "Beyneu"
+        },
+        {
+          "panel": 15,
+          "confirmed_terrain": [
+            "Sandy Desert"
+          ],
+          "crossings": {
+            "4": "Broad Gauge Low Cap RR",
+            "2": "Broad Gauge Low Cap RR",
+            "1": "Track"
+          },
+          "name": "Kungirot"
+        },
+        {
+          "panel": 16,
+          "confirmed_terrain": [
+            "Desert"
+          ],
+          "crossings": {
+            "3": "Broad Gauge Low Cap RR",
+            "0": "Broad Gauge Low Cap RR",
+            "5": "Track",
+            "4": "Track",
+            "1": "Track"
+          },
+          "name": "Shetpe"
+        },
+        {
+          "panel": 24,
+          "confirmed_terrain": [
+            "Desert"
+          ],
+          "crossings": {
+            "3": "Broad Gauge High Cap RR",
+            "1": "Broad Gauge High Cap RR"
+          },
+          "name": "Turkmenka"
+        }
+      ]
+    }
+  ],
+  "review_notes": "2x side-indexed source review; printed identity and canonical key matched. UIC p4 solid Desert/pale Sandy Desert, grey broad single/double sleeper rails and dashed tracks. POI diamonds/names transcribed; surrounding lakes/escarpment remain outside #1405/#1507. Mangyshlak rail side2 distinguished from Track1. Akdepe four track sides. #1949 number erased and Sarul Wadi combination deferred. All six sides reviewed and paired live endpoints checked.",
+  "source": "native_route_visual_20261127",
+  "references": [
+    "UICFB.pdf PDF p4 Terrain Key"
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 14136,
+    "terrain_verified": 15778,
+    "details_verified": 14288,
+    "transport_verified": 17572
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 14148,
+    "terrain_verified": 15790,
+    "details_verified": 14300,
+    "transport_verified": 17584
+  },
+  "newly_complete": 12,
+  "edits": [
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        47,
+        43
+      ],
+      "sheet": "unclassified-06.png",
+      "panel": 1,
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "terrain": [
+          "Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Tushuduk"
+        }
+      },
+      "crossings": {
+        "4": "Track",
+        "0": "Track",
+        "3": "Track"
+      },
+      "image_sha256": "cfba84053c7a0004e72ff910a16a5ba6d9d2119043901e70aa6d5f942ec0f66f"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        45,
+        20
+      ],
+      "sheet": "unclassified-06.png",
+      "panel": 5,
+      "before": {
+        "weather_zone": "ST7"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "terrain": [
+          "Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Magna"
+        }
+      },
+      "crossings": {
+        "4": "Track",
+        "1": "Track",
+        "3": "Track"
+      },
+      "image_sha256": "cfba84053c7a0004e72ff910a16a5ba6d9d2119043901e70aa6d5f942ec0f66f"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        45,
+        26
+      ],
+      "sheet": "unclassified-06.png",
+      "panel": 9,
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "terrain": [
+          "Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {
+        "0": "Broad Gauge High Cap RR",
+        "2": "Broad Gauge High Cap RR"
+      },
+      "image_sha256": "cfba84053c7a0004e72ff910a16a5ba6d9d2119043901e70aa6d5f942ec0f66f"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        46,
+        61
+      ],
+      "sheet": "unclassified-06.png",
+      "panel": 11,
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "terrain": [
+          "Sandy Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Jasliq"
+        }
+      },
+      "crossings": {
+        "5": "Broad Gauge Low Cap RR",
+        "1": "Broad Gauge Low Cap RR"
+      },
+      "image_sha256": "cfba84053c7a0004e72ff910a16a5ba6d9d2119043901e70aa6d5f942ec0f66f"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SE",
+        54,
+        68
+      ],
+      "sheet": "unclassified-06.png",
+      "panel": 20,
+      "before": {
+        "weather_zone": "CD2"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "terrain": [
+          "Sandy Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Ak Altyn"
+        }
+      },
+      "crossings": {
+        "5": "Track",
+        "0": "Track",
+        "1": "Track"
+      },
+      "image_sha256": "cfba84053c7a0004e72ff910a16a5ba6d9d2119043901e70aa6d5f942ec0f66f"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        37,
+        35
+      ],
+      "sheet": "unclassified-06.png",
+      "panel": 23,
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "terrain": [
+          "Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Isatay"
+        }
+      },
+      "crossings": {
+        "3": "Broad Gauge Low Cap RR",
+        "1": "Broad Gauge Low Cap RR"
+      },
+      "image_sha256": "cfba84053c7a0004e72ff910a16a5ba6d9d2119043901e70aa6d5f942ec0f66f"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SE",
+        53,
+        42
+      ],
+      "sheet": "unclassified-06.png",
+      "panel": 40,
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "terrain": [
+          "Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Mangyshlak"
+        }
+      },
+      "crossings": {
+        "1": "Track",
+        "2": "Broad Gauge Low Cap RR"
+      },
+      "image_sha256": "cfba84053c7a0004e72ff910a16a5ba6d9d2119043901e70aa6d5f942ec0f66f"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SE",
+        53,
+        68
+      ],
+      "sheet": "unclassified-07.png",
+      "panel": 4,
+      "before": {
+        "weather_zone": "CD2"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "terrain": [
+          "Sandy Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Khodzhaly"
+        }
+      },
+      "crossings": {
+        "1": "Broad Gauge Low Cap RR",
+        "0": "Track",
+        "3": "Track"
+      },
+      "image_sha256": "e7f01f811a296d63b305800c5c9b240b347aa02468f567cc3b1557c1079e6bf5"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        41,
+        52
+      ],
+      "sheet": "unclassified-07.png",
+      "panel": 8,
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "terrain": [
+          "Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Beyneu"
+        }
+      },
+      "crossings": {
+        "5": "Broad Gauge Low Cap RR",
+        "1": "Broad Gauge Low Cap RR",
+        "3": "Broad Gauge Low Cap RR"
+      },
+      "image_sha256": "e7f01f811a296d63b305800c5c9b240b347aa02468f567cc3b1557c1079e6bf5"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        46,
+        66
+      ],
+      "sheet": "unclassified-07.png",
+      "panel": 15,
+      "before": {
+        "weather_zone": "CD2"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "terrain": [
+          "Sandy Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Kungirot"
+        }
+      },
+      "crossings": {
+        "4": "Broad Gauge Low Cap RR",
+        "2": "Broad Gauge Low Cap RR",
+        "1": "Track"
+      },
+      "image_sha256": "e7f01f811a296d63b305800c5c9b240b347aa02468f567cc3b1557c1079e6bf5"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        49,
+        43
+      ],
+      "sheet": "unclassified-07.png",
+      "panel": 16,
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "terrain": [
+          "Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Shetpe"
+        }
+      },
+      "crossings": {
+        "3": "Broad Gauge Low Cap RR",
+        "0": "Broad Gauge Low Cap RR",
+        "5": "Track",
+        "4": "Track",
+        "1": "Track"
+      },
+      "image_sha256": "e7f01f811a296d63b305800c5c9b240b347aa02468f567cc3b1557c1079e6bf5"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        43,
+        27
+      ],
+      "sheet": "unclassified-07.png",
+      "panel": 24,
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "terrain": [
+          "Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Turkmenka"
+        }
+      },
+      "crossings": {
+        "3": "Broad Gauge High Cap RR",
+        "1": "Broad Gauge High Cap RR"
+      },
+      "image_sha256": "e7f01f811a296d63b305800c5c9b240b347aa02468f567cc3b1557c1079e6bf5"
+    }
+  ],
+  "added_connections": [
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SF",
+        47,
+        43
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 9",
+        "FB-SF",
+        48,
+        43
+      ],
+      "target_side": 0,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        45,
+        20
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        45,
+        21
+      ],
+      "target_side": 4,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        45,
+        20
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        46,
+        20
+      ],
+      "target_side": 0,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        45,
+        20
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        45,
+        19
+      ],
+      "target_side": 1,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        45,
+        26
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        44,
+        27
+      ],
+      "target_side": 3,
+      "type": "Broad Gauge High Cap RR"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        45,
+        26
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        46,
+        27
+      ],
+      "target_side": 5,
+      "type": "Broad Gauge High Cap RR"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SE",
+        54,
+        68
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 9",
+        "FB-SE",
+        53,
+        68
+      ],
+      "target_side": 3,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SE",
+        54,
+        68
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 9",
+        "FB-SE",
+        53,
+        67
+      ],
+      "target_side": 2,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        37,
+        35
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        37,
+        36
+      ],
+      "target_side": 4,
+      "type": "Broad Gauge Low Cap RR"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SE",
+        53,
+        42
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 9",
+        "FB-SE",
+        54,
+        43
+      ],
+      "target_side": 5,
+      "type": "Broad Gauge Low Cap RR"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SE",
+        53,
+        68
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 9",
+        "FB-SE",
+        52,
+        69
+      ],
+      "target_side": 3,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SE",
+        53,
+        68
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 9",
+        "FB-SE",
+        53,
+        69
+      ],
+      "target_side": 4,
+      "type": "Broad Gauge Low Cap RR"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SF",
+        41,
+        52
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 9",
+        "FB-SF",
+        40,
+        52
+      ],
+      "target_side": 2,
+      "type": "Broad Gauge Low Cap RR"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SF",
+        46,
+        66
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 9",
+        "FB-SF",
+        46,
+        67
+      ],
+      "target_side": 4,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SF",
+        49,
+        43
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 9",
+        "FB-SF",
+        49,
+        42
+      ],
+      "target_side": 1,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SF",
+        49,
+        43
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 9",
+        "FB-SF",
+        48,
+        43
+      ],
+      "target_side": 2,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        43,
+        27
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        43,
+        28
+      ],
+      "target_side": 4,
+      "type": "Broad Gauge High Cap RR"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        43,
+        27
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        44,
+        27
+      ],
+      "target_side": 0,
+      "type": "Broad Gauge High Cap RR"
+    }
+  ],
+  "deferred": [
+    {
+      "key": [
+        "Map 9",
+        "FB-SE",
+        54,
+        70
+      ],
+      "sheet": "unclassified-06.png",
+      "observation": {
+        "panel": 16,
+        "confirmed_terrain": [
+          "Sandy Desert"
+        ],
+        "crossings": {
+          "4": "Track",
+          "0": "Track",
+          "3": "Track",
+          "2": "Track"
+        },
+        "name": "Akdepe"
+      },
+      "reasons": [
+        "Side 2: no unique playable matching endpoint",
+        "Side 3: no unique playable matching endpoint"
+      ]
+    }
+  ],
+  "backup": "mapping_backups\\before-target14197-arid-routes-an-20261127.zip",
+  "labels": [
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SF",
+        47,
+        43
+      ],
+      "side": 0,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 1,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SF",
+        47,
+        43
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 1,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SF",
+        47,
+        43
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 1,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SF",
+        47,
+        43
+      ],
+      "side": 3,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 1,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SF",
+        47,
+        43
+      ],
+      "side": 4,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 1,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SF",
+        47,
+        43
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 1,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        45,
+        20
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 5,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        45,
+        20
+      ],
+      "side": 1,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 5,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        45,
+        20
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 5,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        45,
+        20
+      ],
+      "side": 3,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 5,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        45,
+        20
+      ],
+      "side": 4,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 5,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        45,
+        20
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 5,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        45,
+        26
+      ],
+      "side": 0,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 9,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        45,
+        26
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 9,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        45,
+        26
+      ],
+      "side": 2,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 9,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        45,
+        26
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 9,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        45,
+        26
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 9,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        45,
+        26
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 9,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SF",
+        46,
+        61
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 11,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SF",
+        46,
+        61
+      ],
+      "side": 1,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 11,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SF",
+        46,
+        61
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 11,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SF",
+        46,
+        61
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 11,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SF",
+        46,
+        61
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 11,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SF",
+        46,
+        61
+      ],
+      "side": 5,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 11,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SE",
+        54,
+        68
+      ],
+      "side": 0,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 20,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SE",
+        54,
+        68
+      ],
+      "side": 1,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 20,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SE",
+        54,
+        68
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 20,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SE",
+        54,
+        68
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 20,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SE",
+        54,
+        68
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 20,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SE",
+        54,
+        68
+      ],
+      "side": 5,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 20,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        37,
+        35
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 23,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        37,
+        35
+      ],
+      "side": 1,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 23,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        37,
+        35
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 23,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        37,
+        35
+      ],
+      "side": 3,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 23,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        37,
+        35
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 23,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        37,
+        35
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 23,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SE",
+        53,
+        42
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 40,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SE",
+        53,
+        42
+      ],
+      "side": 1,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 40,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SE",
+        53,
+        42
+      ],
+      "side": 2,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 40,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SE",
+        53,
+        42
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 40,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SE",
+        53,
+        42
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 40,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SE",
+        53,
+        42
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-06.png",
+        "panel": 40,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SE",
+        53,
+        68
+      ],
+      "side": 0,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-07.png",
+        "panel": 4,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SE",
+        53,
+        68
+      ],
+      "side": 1,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-07.png",
+        "panel": 4,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SE",
+        53,
+        68
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-07.png",
+        "panel": 4,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SE",
+        53,
+        68
+      ],
+      "side": 3,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-07.png",
+        "panel": 4,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SE",
+        53,
+        68
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-07.png",
+        "panel": 4,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SE",
+        53,
+        68
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-07.png",
+        "panel": 4,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SF",
+        41,
+        52
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-07.png",
+        "panel": 8,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SF",
+        41,
+        52
+      ],
+      "side": 1,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-07.png",
+        "panel": 8,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SF",
+        41,
+        52
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-07.png",
+        "panel": 8,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SF",
+        41,
+        52
+      ],
+      "side": 3,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-07.png",
+        "panel": 8,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SF",
+        41,
+        52
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-07.png",
+        "panel": 8,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SF",
+        41,
+        52
+      ],
+      "side": 5,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-07.png",
+        "panel": 8,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SF",
+        46,
+        66
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-07.png",
+        "panel": 15,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SF",
+        46,
+        66
+      ],
+      "side": 1,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-07.png",
+        "panel": 15,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SF",
+        46,
+        66
+      ],
+      "side": 2,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-07.png",
+        "panel": 15,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SF",
+        46,
+        66
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-07.png",
+        "panel": 15,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SF",
+        46,
+        66
+      ],
+      "side": 4,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-07.png",
+        "panel": 15,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SF",
+        46,
+        66
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-07.png",
+        "panel": 15,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SF",
+        49,
+        43
+      ],
+      "side": 0,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-07.png",
+        "panel": 16,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SF",
+        49,
+        43
+      ],
+      "side": 1,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-07.png",
+        "panel": 16,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SF",
+        49,
+        43
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-07.png",
+        "panel": 16,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SF",
+        49,
+        43
+      ],
+      "side": 3,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-07.png",
+        "panel": 16,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SF",
+        49,
+        43
+      ],
+      "side": 4,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-07.png",
+        "panel": 16,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-SF",
+        49,
+        43
+      ],
+      "side": 5,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-07.png",
+        "panel": 16,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        43,
+        27
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-07.png",
+        "panel": 24,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        43,
+        27
+      ],
+      "side": 1,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-07.png",
+        "panel": 24,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        43,
+        27
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-07.png",
+        "panel": 24,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        43,
+        27
+      ],
+      "side": 3,
+      "label": "Crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-07.png",
+        "panel": 24,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        43,
+        27
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-07.png",
+        "panel": 24,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 9",
+        "FB-RF",
+        43,
+        27
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "calibration",
+      "provenance": {
+        "sheet": "unclassified-07.png",
+        "panel": 24,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    }
+  ]
+}

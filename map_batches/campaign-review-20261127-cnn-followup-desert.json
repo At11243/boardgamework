@@ -1,0 +1,103 @@
+{
+  "before": {
+    "total": 34302,
+    "fully_verified": 11981,
+    "terrain_verified": 14967,
+    "details_verified": 12194,
+    "transport_verified": 15466
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 11984,
+    "terrain_verified": 14967,
+    "details_verified": 12197,
+    "transport_verified": 15469
+  },
+  "newly_complete": 3,
+  "backup": "mapping_backups\\before-cnn-followup-desert-20261127.zip",
+  "source": "native_context_visual_20261127",
+  "edits": [
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        32,
+        41
+      ],
+      "sheet": "expanded-desert-01.png",
+      "panel": 1,
+      "before": {
+        "weather_zone": "CD1",
+        "surface": "Land",
+        "terrain": [
+          "Desert"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "uniform_native_land_v2"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        48,
+        23
+      ],
+      "sheet": "expanded-desert-01.png",
+      "panel": 2,
+      "before": {
+        "weather_zone": "CD1",
+        "surface": "Land",
+        "terrain": [
+          "Desert"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "uniform_native_land_v2"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        34,
+        43
+      ],
+      "sheet": "expanded-desert-01.png",
+      "panel": 3,
+      "before": {
+        "weather_zone": "CD1",
+        "surface": "Land",
+        "terrain": [
+          "Desert"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "uniform_native_land_v1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    }
+  ],
+  "review_image_sha256": "c229a265c8f62a851eaf249b82e4bae0ba9cff87c0d4224db52f56d5a1551d03"
+}

@@ -1,0 +1,22 @@
+{
+ "models": {
+  "baseline": "7a2b219c1760fc1c6bb609cd40827d61e9f7f4aa1b88006b21995cde628e6b5a",
+  "prior": "f87125f8af0ead9eb0528b37e69d8b7090135a8a5d3ca86eef844e1bef2df0c2",
+  "challenger": "21ab43798425da3babd332ba2e52fce0080c575eb0caec59b581fca8852c5fec"
+ },
+ "split": "95b2f93f0efbf9f697dd2f700d27bd8745720cd1a1a82404deea81ac832721ad",
+ "thresholds": {
+  "baseline": 0.0,
+  "prior": -0.5,
+  "challenger": -0.6639300584793091,
+  "baseline_matched": -2.232864338466908
+ },
+ "low_priority_below": {
+  "baseline": -5.845179303341438,
+  "prior": -6.9259890801296216,
+  "challenger": -6.229142189025879
+ },
+ "map9_budget": 24,
+ "checkpoint": "wide/wide.npz",
+ "promotion_rule": "Reduce alerts vs incumbent and prior settings, with no increase in misses vs incumbent on combined boards or on either board."
+}

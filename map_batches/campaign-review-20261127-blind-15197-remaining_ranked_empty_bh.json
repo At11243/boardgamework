@@ -1,0 +1,99 @@
+{
+  "source": "native_coherent_border_20261128",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Reinspected original numbered hills and clear artwork at native scale. Traced the approaches past the printed vertices. Checked the gray road, ticked rail and dashed tracks, map detail symbols and side border width against UICFB page 4.",
+  "manifest": "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\blind-15197-review\\ranked-visual-next-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 15188,
+    "terrain_verified": 16472,
+    "details_verified": 15296,
+    "transport_verified": 18625
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 15189,
+    "terrain_verified": 16472,
+    "details_verified": 15297,
+    "transport_verified": 18626
+  },
+  "backup": "mapping_backups\\before-blind-15197-remaining_ranked_empty_bh-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        28,
+        82
+      ],
+      "before": {
+        "weather_zone": "HC",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "shared_edge_relief_visual_20261126"
+      },
+      "after": {
+        "weather_zone": "HC",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "shared_edge_relief_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        28,
+        82
+      ],
+      "panel": 5,
+      "sheet": "ranked-next-hills-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "fbc9b5609f83f7b8d4ecd2892fab81b3ba5b6bfa88192991454d86552e24dd93",
+      "terrain": [
+        "Hills"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        2,
+        2,
+        5,
+        5
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [],
+      "settlement": null,
+      "paired": [],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    }
+  ],
+  "terrain_sha256": "36586cc321e13ad383c9a2c40764a1be3bbe2ba032b74932ab37b65bcc614c9e",
+  "transport_sha256": "8aa90b95899e94d15b901b7ed52ce52ba412e916072d4623dcbe470d82e82451"
+}

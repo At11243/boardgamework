@@ -30,6 +30,8 @@ Close the editor and main application before transferring or pulling data. When 
 
 The optional generated terrain preview also uses four motifs cropped from the local UICFB chart. Transfer `assets/generated_map/uic/` privately or regenerate it from `reference/charts/UICFB.pdf` with `.\.venv\Scripts\python.exe -m audit_tools.extract_uic_terrain_art` after installing PyMuPDF in the virtual environment.
 
+To resume map verification on another computer, see [the desktop handoff](AI/verification-plan.md#resume-on-another-computer).
+
 ```powershell
 # Main application
 .\.venv\Scripts\python.exe main.py

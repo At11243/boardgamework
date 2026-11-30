@@ -1,0 +1,981 @@
+{
+  "batch": "blank-side-as",
+  "source": "native_side_visual_20261127",
+  "manifest": "audits\\map_vision_pilot\\target14197-blank-land-b\\native-manifest.json",
+  "reviews": [
+    {
+      "sheet": "unclassified-01.png",
+      "image_sha256": "26837202ebfcc4e206b67c68a5126ce0bf5732deccac7c1dbbee9593a698b1a8",
+      "observations": [
+        {
+          "panel": 13,
+          "confirmed_terrain": [
+            "Steppe"
+          ],
+          "wadi_sides": [
+            5,
+            0,
+            4
+          ]
+        },
+        {
+          "panel": 16,
+          "confirmed_terrain": [
+            "Steppe"
+          ],
+          "wadi_sides": [
+            4,
+            3
+          ]
+        },
+        {
+          "panel": 22,
+          "confirmed_terrain": [
+            "Steppe"
+          ],
+          "wadi_sides": [
+            0
+          ]
+        },
+        {
+          "panel": 31,
+          "confirmed_terrain": [
+            "Steppe"
+          ],
+          "wadi_sides": [
+            0
+          ]
+        },
+        {
+          "panel": 36,
+          "confirmed_terrain": [
+            "Steppe"
+          ],
+          "wadi_sides": [],
+          "border_sides": [
+            2
+          ],
+          "border_type": "International Border"
+        },
+        {
+          "panel": 39,
+          "confirmed_terrain": [
+            "Mountain"
+          ],
+          "wadi_sides": [],
+          "border_sides": [
+            5,
+            0
+          ],
+          "border_type": "International Border"
+        },
+        {
+          "panel": 48,
+          "confirmed_terrain": [
+            "Steppe"
+          ],
+          "wadi_sides": [
+            3
+          ]
+        }
+      ]
+    }
+  ],
+  "review_notes": "Original 2x side-indexed panels: printed number and canonical key matched; all six route sides empty and point symbols absent. Steppe grass or solid Mountain explicitly matched UIC p4. Wadi/broad International Border sides recorded at both endpoints. Mixed brown relief, sandy rims and erased-number panels omitted.",
+  "references": [
+    "UICFB.pdf PDF p4: terrain colours/patterns, teal Wadi and explicitly typed border styles"
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 14184,
+    "terrain_verified": 15806,
+    "details_verified": 14336,
+    "transport_verified": 17620
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 14191,
+    "terrain_verified": 15813,
+    "details_verified": 14343,
+    "transport_verified": 17627
+  },
+  "newly_complete": 7,
+  "edits": [
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        43,
+        40
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "waterway": "Wadi"
+          }
+        },
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        44,
+        30
+      ],
+      "before": {
+        "weather_zone": "HC",
+        "surface": "Land",
+        "terrain": [
+          "Mountain"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126",
+        "hexsides": {
+          "4": {
+            "border": "International Border"
+          },
+          "3": {
+            "border": "International Border"
+          },
+          "2": {
+            "border": "International Border"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "patch": {},
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        44,
+        31
+      ],
+      "before": {
+        "weather_zone": "HC"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        44,
+        40
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "Wadi"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        45,
+        30
+      ],
+      "before": {
+        "weather_zone": "HC",
+        "hexsides": {
+          "5": {
+            "border": "International Border"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "International Border"
+          },
+          "0": {
+            "border": "International Border"
+          }
+        },
+        "terrain": [
+          "Mountain"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        30,
+        64
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "waterway": "Wadi"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        30,
+        65
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "hexsides": {
+          "3": {
+            "waterway": "Wadi"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "waterway": "Wadi"
+          },
+          "4": {
+            "waterway": "Wadi"
+          }
+        },
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        31,
+        64
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "hexsides": {
+          "0": {
+            "waterway": "Wadi"
+          },
+          "1": {
+            "waterway": "Wadi"
+          }
+        },
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "patch": {},
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        31,
+        68
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "waterway": "Wadi"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        32,
+        68
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "Wadi"
+          }
+        },
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        40,
+        45
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Wadi"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        40,
+        46
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "waterway": "Wadi"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        41,
+        44
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "waterway": "Wadi"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        41,
+        45
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "waterway": "Wadi"
+          },
+          "0": {
+            "waterway": "Wadi"
+          },
+          "4": {
+            "waterway": "Wadi"
+          }
+        },
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        43,
+        42
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "waterway": "Wadi"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        44,
+        42
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "Wadi"
+          }
+        },
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        42,
+        8
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "border": "International Border"
+          }
+        },
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_side_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_side_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_side_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Full target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        43,
+        8
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired Wadi observation only; statuses unchanged"
+    }
+  ],
+  "approvals": [
+    {
+      "panel": 13,
+      "confirmed_terrain": [
+        "Steppe"
+      ],
+      "wadi_sides": [
+        5,
+        0,
+        4
+      ],
+      "sheet": "unclassified-01.png",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        41,
+        45
+      ],
+      "clipped": false,
+      "image_sha256": "26837202ebfcc4e206b67c68a5126ce0bf5732deccac7c1dbbee9593a698b1a8",
+      "native_edge_band_widths": [
+        2,
+        2,
+        2,
+        2,
+        3,
+        1
+      ],
+      "native_teal_band_widths": [
+        5,
+        0,
+        0,
+        0,
+        5,
+        8
+      ],
+      "observations": [
+        {
+          "side": 5,
+          "field": "waterway",
+          "value": "Wadi",
+          "neighbor_key": [
+            "Map 12",
+            "FB-SE",
+            40,
+            45
+          ],
+          "neighbor_side": 2
+        },
+        {
+          "side": 0,
+          "field": "waterway",
+          "value": "Wadi",
+          "neighbor_key": [
+            "Map 12",
+            "FB-SE",
+            40,
+            46
+          ],
+          "neighbor_side": 3
+        },
+        {
+          "side": 4,
+          "field": "waterway",
+          "value": "Wadi",
+          "neighbor_key": [
+            "Map 12",
+            "FB-SE",
+            41,
+            44
+          ],
+          "neighbor_side": 1
+        }
+      ]
+    },
+    {
+      "panel": 16,
+      "confirmed_terrain": [
+        "Steppe"
+      ],
+      "wadi_sides": [
+        4,
+        3
+      ],
+      "sheet": "unclassified-01.png",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        30,
+        65
+      ],
+      "clipped": false,
+      "image_sha256": "26837202ebfcc4e206b67c68a5126ce0bf5732deccac7c1dbbee9593a698b1a8",
+      "native_edge_band_widths": [
+        2,
+        2,
+        2,
+        2,
+        3,
+        2
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        6,
+        5,
+        0
+      ],
+      "observations": [
+        {
+          "side": 4,
+          "field": "waterway",
+          "value": "Wadi",
+          "neighbor_key": [
+            "Map 12",
+            "FB-SE",
+            30,
+            64
+          ],
+          "neighbor_side": 1
+        },
+        {
+          "side": 3,
+          "field": "waterway",
+          "value": "Wadi",
+          "neighbor_key": [
+            "Map 12",
+            "FB-SE",
+            31,
+            64
+          ],
+          "neighbor_side": 0
+        }
+      ]
+    },
+    {
+      "panel": 22,
+      "confirmed_terrain": [
+        "Steppe"
+      ],
+      "wadi_sides": [
+        0
+      ],
+      "sheet": "unclassified-01.png",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        44,
+        42
+      ],
+      "clipped": false,
+      "image_sha256": "26837202ebfcc4e206b67c68a5126ce0bf5732deccac7c1dbbee9593a698b1a8",
+      "native_edge_band_widths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "native_teal_band_widths": [
+        8,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "side": 0,
+          "field": "waterway",
+          "value": "Wadi",
+          "neighbor_key": [
+            "Map 12",
+            "FB-SE",
+            43,
+            42
+          ],
+          "neighbor_side": 3
+        }
+      ]
+    },
+    {
+      "panel": 31,
+      "confirmed_terrain": [
+        "Steppe"
+      ],
+      "wadi_sides": [
+        0
+      ],
+      "sheet": "unclassified-01.png",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        32,
+        68
+      ],
+      "clipped": false,
+      "image_sha256": "26837202ebfcc4e206b67c68a5126ce0bf5732deccac7c1dbbee9593a698b1a8",
+      "native_edge_band_widths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "native_teal_band_widths": [
+        7,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "side": 0,
+          "field": "waterway",
+          "value": "Wadi",
+          "neighbor_key": [
+            "Map 12",
+            "FB-SE",
+            31,
+            68
+          ],
+          "neighbor_side": 3
+        }
+      ]
+    },
+    {
+      "panel": 36,
+      "confirmed_terrain": [
+        "Steppe"
+      ],
+      "wadi_sides": [],
+      "border_sides": [
+        2
+      ],
+      "border_type": "International Border",
+      "sheet": "unclassified-01.png",
+      "key": [
+        "Map 12",
+        "MN-QE",
+        42,
+        8
+      ],
+      "clipped": false,
+      "image_sha256": "26837202ebfcc4e206b67c68a5126ce0bf5732deccac7c1dbbee9593a698b1a8",
+      "native_edge_band_widths": [
+        2,
+        1,
+        13,
+        1,
+        2,
+        2
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "side": 2,
+          "field": "border",
+          "value": "International Border",
+          "neighbor_key": [
+            "Map 12",
+            "MN-QE",
+            43,
+            8
+          ],
+          "neighbor_side": 5
+        }
+      ]
+    },
+    {
+      "panel": 39,
+      "confirmed_terrain": [
+        "Mountain"
+      ],
+      "wadi_sides": [],
+      "border_sides": [
+        5,
+        0
+      ],
+      "border_type": "International Border",
+      "sheet": "unclassified-01.png",
+      "key": [
+        "Map 12",
+        "FB-RE",
+        45,
+        30
+      ],
+      "clipped": false,
+      "image_sha256": "26837202ebfcc4e206b67c68a5126ce0bf5732deccac7c1dbbee9593a698b1a8",
+      "native_edge_band_widths": [
+        13,
+        2,
+        2,
+        2,
+        1,
+        13
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "side": 5,
+          "field": "border",
+          "value": "International Border",
+          "neighbor_key": [
+            "Map 12",
+            "FB-RE",
+            44,
+            30
+          ],
+          "neighbor_side": 2
+        },
+        {
+          "side": 0,
+          "field": "border",
+          "value": "International Border",
+          "neighbor_key": [
+            "Map 12",
+            "FB-RE",
+            44,
+            31
+          ],
+          "neighbor_side": 3
+        }
+      ]
+    },
+    {
+      "panel": 48,
+      "confirmed_terrain": [
+        "Steppe"
+      ],
+      "wadi_sides": [
+        3
+      ],
+      "sheet": "unclassified-01.png",
+      "key": [
+        "Map 12",
+        "FB-RE",
+        43,
+        40
+      ],
+      "clipped": false,
+      "image_sha256": "26837202ebfcc4e206b67c68a5126ce0bf5732deccac7c1dbbee9593a698b1a8",
+      "native_edge_band_widths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "native_teal_band_widths": [
+        0,
+        0,
+        0,
+        8,
+        0,
+        0
+      ],
+      "observations": [
+        {
+          "side": 3,
+          "field": "waterway",
+          "value": "Wadi",
+          "neighbor_key": [
+            "Map 12",
+            "FB-RE",
+            44,
+            40
+          ],
+          "neighbor_side": 0
+        }
+      ]
+    }
+  ],
+  "deferred": [],
+  "backup": "mapping_backups\\before-target14197-blank-side-as-20261127.zip",
+  "transport_sha256": "2f4fc79dcc839f7e50096bdb2b816370b1bfc637e9866582ce58e1f3cacc271c"
+}

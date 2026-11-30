@@ -1,0 +1,4326 @@
+{
+  "batch": "corridors-hills-u",
+  "manifest": "audits\\map_vision_pilot\\target14197-corridors\\native-manifest.json",
+  "reviews": [
+    {
+      "sheet": "hills-03.png",
+      "image_sha256": "5d0db19c5016300fcbd0be24c4d8a5013f9c4ab9a39813b3c3a8d6bf5d7bf848",
+      "observations": [
+        {
+          "panel": 1,
+          "crossings": {},
+          "name": null
+        },
+        {
+          "panel": 2,
+          "crossings": {},
+          "name": null
+        },
+        {
+          "panel": 3,
+          "crossings": {
+            "0": "Low Capacity Railway",
+            "3": "Low Capacity Railway"
+          },
+          "name": null
+        },
+        {
+          "panel": 4,
+          "crossings": {
+            "0": "Low Capacity Railway",
+            "3": "Low Capacity Railway"
+          },
+          "name": null
+        },
+        {
+          "panel": 5,
+          "crossings": {
+            "0": "Low Capacity Railway",
+            "2": "Low Capacity Railway"
+          },
+          "name": null
+        },
+        {
+          "panel": 7,
+          "crossings": {
+            "5": "Tarmac Road",
+            "3": "Tarmac Road"
+          },
+          "name": null
+        },
+        {
+          "panel": 8,
+          "crossings": {},
+          "name": "Imranli"
+        },
+        {
+          "panel": 9,
+          "crossings": {},
+          "name": "Derik"
+        },
+        {
+          "panel": 11,
+          "crossings": {
+            "0": "Gravel Road",
+            "2": "Gravel Road"
+          },
+          "name": null
+        },
+        {
+          "panel": 17,
+          "crossings": {
+            "5": "Broad Gauge Low Cap RR",
+            "3": "Broad Gauge Low Cap RR",
+            "1": "Track"
+          },
+          "name": "Kharp"
+        },
+        {
+          "panel": 18,
+          "crossings": {},
+          "name": null
+        },
+        {
+          "panel": 19,
+          "crossings": {},
+          "name": null
+        },
+        {
+          "panel": 23,
+          "crossings": {},
+          "name": null
+        },
+        {
+          "panel": 24,
+          "crossings": {},
+          "name": null
+        },
+        {
+          "panel": 26,
+          "crossings": {
+            "3": "High Capacity Railway",
+            "1": "High Capacity Railway"
+          },
+          "name": null
+        },
+        {
+          "panel": 27,
+          "crossings": {},
+          "name": null
+        },
+        {
+          "panel": 28,
+          "crossings": {
+            "4": "Gravel Road"
+          },
+          "name": "Krasnik",
+          "settlement_type": "Town"
+        },
+        {
+          "panel": 30,
+          "crossings": {
+            "4": "High Capacity Railway",
+            "1": "High Capacity Railway"
+          },
+          "name": null
+        },
+        {
+          "panel": 31,
+          "crossings": {
+            "5": "Track"
+          },
+          "name": "Wieliczka"
+        },
+        {
+          "panel": 33,
+          "crossings": {
+            "5": "Low Capacity Railway",
+            "2": "Low Capacity Railway"
+          },
+          "name": null
+        },
+        {
+          "panel": 34,
+          "crossings": {
+            "3": "Low Capacity Railway",
+            "1": "Low Capacity Railway",
+            "0": "Track"
+          },
+          "name": "Jaslo",
+          "settlement_type": "Town"
+        },
+        {
+          "panel": 36,
+          "crossings": {},
+          "name": null
+        },
+        {
+          "panel": 38,
+          "crossings": {
+            "0": "Low Capacity Railway",
+            "2": "Track"
+          },
+          "name": "Hunedoara"
+        },
+        {
+          "panel": 39,
+          "crossings": {
+            "5": "Low Capacity Railway",
+            "1": "Low Capacity Railway"
+          },
+          "name": null
+        },
+        {
+          "panel": 44,
+          "crossings": {
+            "5": "Broad Gauge Low Cap RR",
+            "1": "Track"
+          },
+          "name": "Kremeniec",
+          "settlement_type": "Town"
+        },
+        {
+          "panel": 45,
+          "crossings": {
+            "4": "Track",
+            "1": "Track"
+          },
+          "name": "Pluzhnoye"
+        },
+        {
+          "panel": 47,
+          "crossings": {
+            "0": "Broad Gauge Low Cap RR",
+            "3": "Broad Gauge Low Cap RR"
+          },
+          "name": null
+        }
+      ]
+    }
+  ],
+  "review_notes": "Native artwork printed-number/canonical captions and six-side inspection. Enlarged 2022 road, Kharp, Krasnik,1125 adjacent outside town/rail,Wieliczka,Jaslo,Hunedoara,Kremeniec. Kremeniec town receives sleepered broad-gauge line from side 5 and a track to side 1. Major-city pattern outside Wieliczka excluded; target details empty where only neighboring names extend. Erased numbers, coasts, rivers, printed borders and fortifications omitted.",
+  "source": "native_route_visual_20261127",
+  "references": [
+    "UICFB.pdf PDF p4 Terrain Key"
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 13819,
+    "terrain_verified": 15615,
+    "details_verified": 13971,
+    "transport_verified": 17255
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 13846,
+    "terrain_verified": 15615,
+    "details_verified": 13998,
+    "transport_verified": 17282
+  },
+  "newly_complete": 27,
+  "edits": [
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        27,
+        69
+      ],
+      "sheet": "hills-03.png",
+      "panel": 1,
+      "before": {
+        "weather_zone": "CD",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "shared_edge_relief_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {},
+      "image_sha256": "5d0db19c5016300fcbd0be24c4d8a5013f9c4ab9a39813b3c3a8d6bf5d7bf848"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        28,
+        69
+      ],
+      "sheet": "hills-03.png",
+      "panel": 2,
+      "before": {
+        "weather_zone": "CD",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "shared_edge_relief_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {},
+      "image_sha256": "5d0db19c5016300fcbd0be24c4d8a5013f9c4ab9a39813b3c3a8d6bf5d7bf848"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        39,
+        56
+      ],
+      "sheet": "hills-03.png",
+      "panel": 3,
+      "before": {
+        "weather_zone": "CD",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "shared_edge_relief_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {
+        "0": "Low Capacity Railway",
+        "3": "Low Capacity Railway"
+      },
+      "image_sha256": "5d0db19c5016300fcbd0be24c4d8a5013f9c4ab9a39813b3c3a8d6bf5d7bf848"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        40,
+        56
+      ],
+      "sheet": "hills-03.png",
+      "panel": 4,
+      "before": {
+        "weather_zone": "CD",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {
+        "0": "Low Capacity Railway",
+        "3": "Low Capacity Railway"
+      },
+      "image_sha256": "5d0db19c5016300fcbd0be24c4d8a5013f9c4ab9a39813b3c3a8d6bf5d7bf848"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        41,
+        55
+      ],
+      "sheet": "hills-03.png",
+      "panel": 5,
+      "before": {
+        "weather_zone": "CD",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {
+        "0": "Low Capacity Railway",
+        "2": "Low Capacity Railway"
+      },
+      "image_sha256": "5d0db19c5016300fcbd0be24c4d8a5013f9c4ab9a39813b3c3a8d6bf5d7bf848"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        24,
+        2
+      ],
+      "sheet": "hills-03.png",
+      "panel": 7,
+      "before": {
+        "weather_zone": "MW",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "bulk_land_woods_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {
+        "5": "Tarmac Road",
+        "3": "Tarmac Road"
+      },
+      "image_sha256": "5d0db19c5016300fcbd0be24c4d8a5013f9c4ab9a39813b3c3a8d6bf5d7bf848"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        27,
+        1
+      ],
+      "sheet": "hills-03.png",
+      "panel": 8,
+      "before": {
+        "weather_zone": "HC",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "shared_edge_relief_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Imranli"
+        }
+      },
+      "crossings": {},
+      "image_sha256": "5d0db19c5016300fcbd0be24c4d8a5013f9c4ab9a39813b3c3a8d6bf5d7bf848"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        39,
+        9
+      ],
+      "sheet": "hills-03.png",
+      "panel": 9,
+      "before": {
+        "weather_zone": "NW",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "shared_edge_relief_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Derik"
+        }
+      },
+      "crossings": {},
+      "image_sha256": "5d0db19c5016300fcbd0be24c4d8a5013f9c4ab9a39813b3c3a8d6bf5d7bf848"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-RD",
+        47,
+        35
+      ],
+      "sheet": "hills-03.png",
+      "panel": 11,
+      "before": {
+        "weather_zone": "HC",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "shared_edge_relief_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {
+        "0": "Gravel Road",
+        "2": "Gravel Road"
+      },
+      "image_sha256": "5d0db19c5016300fcbd0be24c4d8a5013f9c4ab9a39813b3c3a8d6bf5d7bf848"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        66,
+        41
+      ],
+      "sheet": "hills-03.png",
+      "panel": 17,
+      "before": {
+        "weather_zone": "SA33",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "visual_contact_review_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Kharp"
+        }
+      },
+      "crossings": {
+        "5": "Broad Gauge Low Cap RR",
+        "3": "Broad Gauge Low Cap RR",
+        "1": "Track"
+      },
+      "image_sha256": "5d0db19c5016300fcbd0be24c4d8a5013f9c4ab9a39813b3c3a8d6bf5d7bf848"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        3,
+        40
+      ],
+      "sheet": "hills-03.png",
+      "panel": 18,
+      "before": {
+        "weather_zone": "GP5",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {},
+      "image_sha256": "5d0db19c5016300fcbd0be24c4d8a5013f9c4ab9a39813b3c3a8d6bf5d7bf848"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        5,
+        36
+      ],
+      "sheet": "hills-03.png",
+      "panel": 19,
+      "before": {
+        "weather_zone": "GP5",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "shared_edge_relief_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {},
+      "image_sha256": "5d0db19c5016300fcbd0be24c4d8a5013f9c4ab9a39813b3c3a8d6bf5d7bf848"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        21,
+        45
+      ],
+      "sheet": "hills-03.png",
+      "panel": 23,
+      "before": {
+        "weather_zone": "CC13",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "cnn_relief_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {},
+      "image_sha256": "5d0db19c5016300fcbd0be24c4d8a5013f9c4ab9a39813b3c3a8d6bf5d7bf848"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        21,
+        46
+      ],
+      "sheet": "hills-03.png",
+      "panel": 24,
+      "before": {
+        "weather_zone": "CC13",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {},
+      "image_sha256": "5d0db19c5016300fcbd0be24c4d8a5013f9c4ab9a39813b3c3a8d6bf5d7bf848"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        43
+      ],
+      "sheet": "hills-03.png",
+      "panel": 26,
+      "before": {
+        "weather_zone": "CC13",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "cnn_relief_features_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {
+        "3": "High Capacity Railway",
+        "1": "High Capacity Railway"
+      },
+      "image_sha256": "5d0db19c5016300fcbd0be24c4d8a5013f9c4ab9a39813b3c3a8d6bf5d7bf848"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        47
+      ],
+      "sheet": "hills-03.png",
+      "panel": 27,
+      "before": {
+        "weather_zone": "CC13",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {},
+      "image_sha256": "5d0db19c5016300fcbd0be24c4d8a5013f9c4ab9a39813b3c3a8d6bf5d7bf848"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        50
+      ],
+      "sheet": "hills-03.png",
+      "panel": 28,
+      "before": {
+        "weather_zone": "CC13",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "cnn_relief_features_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Town",
+          "name": "Krasnik"
+        }
+      },
+      "crossings": {
+        "4": "Gravel Road"
+      },
+      "image_sha256": "5d0db19c5016300fcbd0be24c4d8a5013f9c4ab9a39813b3c3a8d6bf5d7bf848"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        25,
+        46
+      ],
+      "sheet": "hills-03.png",
+      "panel": 30,
+      "before": {
+        "weather_zone": "CC13",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "bulk_land_woods_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {
+        "4": "High Capacity Railway",
+        "1": "High Capacity Railway"
+      },
+      "image_sha256": "5d0db19c5016300fcbd0be24c4d8a5013f9c4ab9a39813b3c3a8d6bf5d7bf848"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        26,
+        43
+      ],
+      "sheet": "hills-03.png",
+      "panel": 31,
+      "before": {
+        "weather_zone": "CC13",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "cnn_relief_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Wieliczka"
+        }
+      },
+      "crossings": {
+        "5": "Track"
+      },
+      "image_sha256": "5d0db19c5016300fcbd0be24c4d8a5013f9c4ab9a39813b3c3a8d6bf5d7bf848"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        27,
+        45
+      ],
+      "sheet": "hills-03.png",
+      "panel": 33,
+      "before": {
+        "weather_zone": "CC13",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {
+        "5": "Low Capacity Railway",
+        "2": "Low Capacity Railway"
+      },
+      "image_sha256": "5d0db19c5016300fcbd0be24c4d8a5013f9c4ab9a39813b3c3a8d6bf5d7bf848"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        27,
+        46
+      ],
+      "sheet": "hills-03.png",
+      "panel": 34,
+      "before": {
+        "weather_zone": "CC13",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "bulk_land_woods_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Town",
+          "name": "Jaslo"
+        }
+      },
+      "crossings": {
+        "3": "Low Capacity Railway",
+        "1": "Low Capacity Railway",
+        "0": "Track"
+      },
+      "image_sha256": "5d0db19c5016300fcbd0be24c4d8a5013f9c4ab9a39813b3c3a8d6bf5d7bf848"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        36,
+        40
+      ],
+      "sheet": "hills-03.png",
+      "panel": 36,
+      "before": {
+        "weather_zone": "CC6",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "shared_edge_relief_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {},
+      "image_sha256": "5d0db19c5016300fcbd0be24c4d8a5013f9c4ab9a39813b3c3a8d6bf5d7bf848"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        49,
+        48
+      ],
+      "sheet": "hills-03.png",
+      "panel": 38,
+      "before": {
+        "weather_zone": "CC",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "shared_edge_relief_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Hunedoara"
+        }
+      },
+      "crossings": {
+        "0": "Low Capacity Railway",
+        "2": "Track"
+      },
+      "image_sha256": "5d0db19c5016300fcbd0be24c4d8a5013f9c4ab9a39813b3c3a8d6bf5d7bf848"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        52,
+        60
+      ],
+      "sheet": "hills-03.png",
+      "panel": 39,
+      "before": {
+        "weather_zone": "CC",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "shared_edge_relief_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {
+        "5": "Low Capacity Railway",
+        "1": "Low Capacity Railway"
+      },
+      "image_sha256": "5d0db19c5016300fcbd0be24c4d8a5013f9c4ab9a39813b3c3a8d6bf5d7bf848"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        27,
+        59
+      ],
+      "sheet": "hills-03.png",
+      "panel": 44,
+      "before": {
+        "weather_zone": "CC17",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "cnn_relief_features_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Town",
+          "name": "Kremeniec"
+        }
+      },
+      "crossings": {
+        "5": "Broad Gauge Low Cap RR",
+        "1": "Track"
+      },
+      "image_sha256": "5d0db19c5016300fcbd0be24c4d8a5013f9c4ab9a39813b3c3a8d6bf5d7bf848"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        27,
+        60
+      ],
+      "sheet": "hills-03.png",
+      "panel": 45,
+      "before": {
+        "weather_zone": "CC17",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "shared_edge_relief_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Pluzhnoye"
+        }
+      },
+      "crossings": {
+        "4": "Track",
+        "1": "Track"
+      },
+      "image_sha256": "5d0db19c5016300fcbd0be24c4d8a5013f9c4ab9a39813b3c3a8d6bf5d7bf848"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        29,
+        59
+      ],
+      "sheet": "hills-03.png",
+      "panel": 47,
+      "before": {
+        "weather_zone": "CC17",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "shared_edge_relief_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {
+        "0": "Broad Gauge Low Cap RR",
+        "3": "Broad Gauge Low Cap RR"
+      },
+      "image_sha256": "5d0db19c5016300fcbd0be24c4d8a5013f9c4ab9a39813b3c3a8d6bf5d7bf848"
+    }
+  ],
+  "added_connections": [
+    {
+      "source_key": [
+        "Map 12",
+        "FB-SE",
+        39,
+        56
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 12",
+        "FB-SE",
+        38,
+        57
+      ],
+      "target_side": 3,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 12",
+        "FB-SE",
+        39,
+        56
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 12",
+        "FB-SE",
+        40,
+        56
+      ],
+      "target_side": 0,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 12",
+        "FB-SE",
+        40,
+        56
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 12",
+        "FB-SE",
+        41,
+        55
+      ],
+      "target_side": 0,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 12",
+        "FB-SE",
+        41,
+        55
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 12",
+        "FB-SE",
+        42,
+        56
+      ],
+      "target_side": 5,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 12",
+        "MN-QE",
+        24,
+        2
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 12",
+        "MN-QE",
+        25,
+        1
+      ],
+      "target_side": 0,
+      "type": "Tarmac Road"
+    },
+    {
+      "source_key": [
+        "Map 12",
+        "MN-QE",
+        24,
+        2
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 12",
+        "MN-QE",
+        23,
+        1
+      ],
+      "target_side": 2,
+      "type": "Tarmac Road"
+    },
+    {
+      "source_key": [
+        "Map 12",
+        "MN-RD",
+        47,
+        35
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 12",
+        "FB-RE",
+        46,
+        36
+      ],
+      "target_side": 3,
+      "type": "Gravel Road"
+    },
+    {
+      "source_key": [
+        "Map 12",
+        "MN-RD",
+        47,
+        35
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 12",
+        "MN-RD",
+        48,
+        36
+      ],
+      "target_side": 5,
+      "type": "Gravel Road"
+    },
+    {
+      "source_key": [
+        "Map 3",
+        "FB-RH",
+        66,
+        41
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 3",
+        "FB-RH",
+        66,
+        42
+      ],
+      "target_side": 4,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 3",
+        "FB-RH",
+        66,
+        41
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 3",
+        "FB-RH",
+        67,
+        40
+      ],
+      "target_side": 0,
+      "type": "Broad Gauge Low Cap RR"
+    },
+    {
+      "source_key": [
+        "Map 3",
+        "FB-RH",
+        66,
+        41
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 3",
+        "FB-RH",
+        65,
+        40
+      ],
+      "target_side": 2,
+      "type": "Broad Gauge Low Cap RR"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        43
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        44
+      ],
+      "target_side": 4,
+      "type": "High Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        43
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        23,
+        42
+      ],
+      "target_side": 0,
+      "type": "High Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        50
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        49
+      ],
+      "target_side": 1,
+      "type": "Gravel Road"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        25,
+        46
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        25,
+        47
+      ],
+      "target_side": 4,
+      "type": "High Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        25,
+        46
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        25,
+        45
+      ],
+      "target_side": 1,
+      "type": "High Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        26,
+        43
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        25,
+        42
+      ],
+      "target_side": 2,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        27,
+        45
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        28,
+        46
+      ],
+      "target_side": 5,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        27,
+        45
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        26,
+        45
+      ],
+      "target_side": 2,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        27,
+        46
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        26,
+        47
+      ],
+      "target_side": 3,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        27,
+        46
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        27,
+        47
+      ],
+      "target_side": 4,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        27,
+        46
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        28,
+        46
+      ],
+      "target_side": 0,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        49,
+        48
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        48,
+        49
+      ],
+      "target_side": 3,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        49,
+        48
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        50,
+        49
+      ],
+      "target_side": 5,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PE",
+        52,
+        60
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 8",
+        "FB-PE",
+        52,
+        61
+      ],
+      "target_side": 4,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PE",
+        52,
+        60
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 8",
+        "FB-PE",
+        51,
+        59
+      ],
+      "target_side": 2,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        27,
+        59
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        27,
+        60
+      ],
+      "target_side": 4,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        27,
+        59
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        26,
+        59
+      ],
+      "target_side": 2,
+      "type": "Broad Gauge Low Cap RR"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        27,
+        60
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        27,
+        61
+      ],
+      "target_side": 4,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        29,
+        59
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        28,
+        60
+      ],
+      "target_side": 3,
+      "type": "Broad Gauge Low Cap RR"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        29,
+        59
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        30,
+        59
+      ],
+      "target_side": 0,
+      "type": "Broad Gauge Low Cap RR"
+    }
+  ],
+  "deferred": [],
+  "backup": "mapping_backups\\before-target14197-corridors-hills-u-20261127.zip",
+  "labels": [
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        27,
+        69
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 1,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        27,
+        69
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 1,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        27,
+        69
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 1,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        27,
+        69
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 1,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        27,
+        69
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 1,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        27,
+        69
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 1,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        28,
+        69
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 2,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        28,
+        69
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 2,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        28,
+        69
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 2,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        28,
+        69
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 2,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        28,
+        69
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 2,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        28,
+        69
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 2,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        39,
+        56
+      ],
+      "side": 0,
+      "label": "Crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 3,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        39,
+        56
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 3,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        39,
+        56
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 3,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        39,
+        56
+      ],
+      "side": 3,
+      "label": "Crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 3,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        39,
+        56
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 3,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        39,
+        56
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 3,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        40,
+        56
+      ],
+      "side": 0,
+      "label": "Crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 4,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        40,
+        56
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 4,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        40,
+        56
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 4,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        40,
+        56
+      ],
+      "side": 3,
+      "label": "Crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 4,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        40,
+        56
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 4,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        40,
+        56
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 4,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        41,
+        55
+      ],
+      "side": 0,
+      "label": "Crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 5,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        41,
+        55
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 5,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        41,
+        55
+      ],
+      "side": 2,
+      "label": "Crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 5,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        41,
+        55
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 5,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        41,
+        55
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 5,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-SE",
+        41,
+        55
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 5,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "MN-QE",
+        24,
+        2
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 7,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "MN-QE",
+        24,
+        2
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 7,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "MN-QE",
+        24,
+        2
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 7,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "MN-QE",
+        24,
+        2
+      ],
+      "side": 3,
+      "label": "Crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 7,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "MN-QE",
+        24,
+        2
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 7,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "MN-QE",
+        24,
+        2
+      ],
+      "side": 5,
+      "label": "Crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 7,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "MN-QE",
+        27,
+        1
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 8,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "MN-QE",
+        27,
+        1
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 8,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "MN-QE",
+        27,
+        1
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 8,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "MN-QE",
+        27,
+        1
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 8,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "MN-QE",
+        27,
+        1
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 8,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "MN-QE",
+        27,
+        1
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 8,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "MN-QE",
+        39,
+        9
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 9,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "MN-QE",
+        39,
+        9
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 9,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "MN-QE",
+        39,
+        9
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 9,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "MN-QE",
+        39,
+        9
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 9,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "MN-QE",
+        39,
+        9
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 9,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "MN-QE",
+        39,
+        9
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 9,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "MN-RD",
+        47,
+        35
+      ],
+      "side": 0,
+      "label": "Crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 11,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "MN-RD",
+        47,
+        35
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 11,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "MN-RD",
+        47,
+        35
+      ],
+      "side": 2,
+      "label": "Crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 11,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "MN-RD",
+        47,
+        35
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 11,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "MN-RD",
+        47,
+        35
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 11,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "MN-RD",
+        47,
+        35
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 11,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 3",
+        "FB-RH",
+        66,
+        41
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 17,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 3",
+        "FB-RH",
+        66,
+        41
+      ],
+      "side": 1,
+      "label": "Crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 17,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 3",
+        "FB-RH",
+        66,
+        41
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 17,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 3",
+        "FB-RH",
+        66,
+        41
+      ],
+      "side": 3,
+      "label": "Crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 17,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 3",
+        "FB-RH",
+        66,
+        41
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 17,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 3",
+        "FB-RH",
+        66,
+        41
+      ],
+      "side": 5,
+      "label": "Crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 17,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        3,
+        40
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 18,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        3,
+        40
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 18,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        3,
+        40
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 18,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        3,
+        40
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 18,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        3,
+        40
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 18,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        3,
+        40
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 18,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        5,
+        36
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 19,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        5,
+        36
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 19,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        5,
+        36
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 19,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        5,
+        36
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 19,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        5,
+        36
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 19,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        5,
+        36
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 19,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        21,
+        45
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 23,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        21,
+        45
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 23,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        21,
+        45
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 23,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        21,
+        45
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 23,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        21,
+        45
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 23,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        21,
+        45
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 23,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        21,
+        46
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 24,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        21,
+        46
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 24,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        21,
+        46
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 24,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        21,
+        46
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 24,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        21,
+        46
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 24,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        21,
+        46
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 24,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        43
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 26,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        43
+      ],
+      "side": 1,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 26,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        43
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 26,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        43
+      ],
+      "side": 3,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 26,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        43
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 26,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        43
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 26,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        47
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 27,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        47
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 27,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        47
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 27,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        47
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 27,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        47
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 27,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        47
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 27,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        50
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 28,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        50
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 28,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        50
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 28,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        50
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 28,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        50
+      ],
+      "side": 4,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 28,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        50
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 28,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        25,
+        46
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 30,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        25,
+        46
+      ],
+      "side": 1,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 30,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        25,
+        46
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 30,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        25,
+        46
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 30,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        25,
+        46
+      ],
+      "side": 4,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 30,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        25,
+        46
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 30,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        26,
+        43
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 31,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        26,
+        43
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 31,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        26,
+        43
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 31,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        26,
+        43
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 31,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        26,
+        43
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 31,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        26,
+        43
+      ],
+      "side": 5,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 31,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        27,
+        45
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 33,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        27,
+        45
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 33,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        27,
+        45
+      ],
+      "side": 2,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 33,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        27,
+        45
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 33,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        27,
+        45
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 33,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        27,
+        45
+      ],
+      "side": 5,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 33,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        27,
+        46
+      ],
+      "side": 0,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 34,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        27,
+        46
+      ],
+      "side": 1,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 34,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        27,
+        46
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 34,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        27,
+        46
+      ],
+      "side": 3,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 34,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        27,
+        46
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 34,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        27,
+        46
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 34,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        36,
+        40
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 36,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        36,
+        40
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 36,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        36,
+        40
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 36,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        36,
+        40
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 36,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        36,
+        40
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 36,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        36,
+        40
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 36,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        49,
+        48
+      ],
+      "side": 0,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 38,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        49,
+        48
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 38,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        49,
+        48
+      ],
+      "side": 2,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 38,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        49,
+        48
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 38,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        49,
+        48
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 38,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-OF",
+        49,
+        48
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 38,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-PE",
+        52,
+        60
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 39,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-PE",
+        52,
+        60
+      ],
+      "side": 1,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 39,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-PE",
+        52,
+        60
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 39,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-PE",
+        52,
+        60
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 39,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-PE",
+        52,
+        60
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 39,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-PE",
+        52,
+        60
+      ],
+      "side": 5,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 39,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-PF",
+        27,
+        59
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 44,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-PF",
+        27,
+        59
+      ],
+      "side": 1,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 44,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-PF",
+        27,
+        59
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 44,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-PF",
+        27,
+        59
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 44,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-PF",
+        27,
+        59
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 44,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-PF",
+        27,
+        59
+      ],
+      "side": 5,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 44,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-PF",
+        27,
+        60
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 45,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-PF",
+        27,
+        60
+      ],
+      "side": 1,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 45,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-PF",
+        27,
+        60
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 45,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-PF",
+        27,
+        60
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 45,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-PF",
+        27,
+        60
+      ],
+      "side": 4,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 45,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-PF",
+        27,
+        60
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 45,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-PF",
+        29,
+        59
+      ],
+      "side": 0,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 47,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-PF",
+        29,
+        59
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 47,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-PF",
+        29,
+        59
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 47,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-PF",
+        29,
+        59
+      ],
+      "side": 3,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 47,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-PF",
+        29,
+        59
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 47,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 8",
+        "FB-PF",
+        29,
+        59
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "hills-03.png",
+        "panel": 47,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    }
+  ]
+}

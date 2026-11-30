@@ -1,0 +1,563 @@
+{
+  "batch": "wadi_corridor_details_i",
+  "manifest": "wadi-corridor-manifest.json",
+  "notes": "Read the teal Wadi strokes, terrain, borders and empty route approaches directly from the original numbered hexes in the Map 9, 11 and 12 corridors. Political borders and each endpoint were checked independently against UICFB PDF page 4. Wide weather shading and unresolved routes or water intersections stay pending.",
+  "check_future_border": true,
+  "sheets": {
+    "second-wadi-desert-01.png": [
+      [
+        4,
+        [
+          "Desert"
+        ],
+        "Land",
+        "4",
+        ""
+      ],
+      [
+        5,
+        [
+          "Desert"
+        ],
+        "Land",
+        "5",
+        ""
+      ],
+      [
+        11,
+        [
+          "Desert"
+        ],
+        "Land",
+        "",
+        ""
+      ],
+      [
+        12,
+        [
+          "Desert"
+        ],
+        "Land",
+        "",
+        ""
+      ],
+      [
+        14,
+        [
+          "Desert"
+        ],
+        "Land",
+        "",
+        ""
+      ],
+      [
+        18,
+        [
+          "Desert"
+        ],
+        "Land",
+        "",
+        ""
+      ]
+    ],
+    "second-wadi-steppe-01.png": [
+      [
+        5,
+        [
+          "Steppe"
+        ],
+        "Land",
+        "34",
+        ""
+      ],
+      [
+        6,
+        [
+          "Steppe"
+        ],
+        "Land",
+        "4",
+        ""
+      ],
+      [
+        8,
+        [
+          "Steppe"
+        ],
+        "Land",
+        "",
+        ""
+      ],
+      [
+        9,
+        [
+          "Steppe"
+        ],
+        "Land",
+        "",
+        ""
+      ],
+      [
+        16,
+        [
+          "Steppe"
+        ],
+        "Land",
+        "",
+        ""
+      ],
+      [
+        17,
+        [
+          "Steppe"
+        ],
+        "Land",
+        "",
+        ""
+      ],
+      [
+        18,
+        [
+          "Steppe"
+        ],
+        "Land",
+        "",
+        ""
+      ],
+      [
+        26,
+        [
+          "Steppe"
+        ],
+        "Land",
+        "",
+        ""
+      ],
+      [
+        30,
+        [
+          "Steppe"
+        ],
+        "Land",
+        "",
+        ""
+      ],
+      [
+        43,
+        [
+          "Steppe"
+        ],
+        "Land",
+        "",
+        ""
+      ]
+    ],
+    "second-wadi-hills-01.png": [
+      [
+        8,
+        [
+          "Hills"
+        ],
+        "Land",
+        "",
+        ""
+      ],
+      [
+        9,
+        [
+          "Hills"
+        ],
+        "Land",
+        "",
+        ""
+      ],
+      [
+        11,
+        [
+          "Hills"
+        ],
+        "Land",
+        "",
+        ""
+      ],
+      [
+        12,
+        [
+          "Hills"
+        ],
+        "Land",
+        "",
+        ""
+      ],
+      [
+        13,
+        [
+          "Hills"
+        ],
+        "Land",
+        "",
+        "4"
+      ],
+      [
+        21,
+        [
+          "Hills"
+        ],
+        "Land",
+        "",
+        "2"
+      ],
+      [
+        22,
+        [
+          "Hills"
+        ],
+        "Land",
+        "",
+        "23"
+      ],
+      [
+        23,
+        [
+          "Hills"
+        ],
+        "Land",
+        "",
+        ""
+      ],
+      [
+        24,
+        [
+          "Hills"
+        ],
+        "Land",
+        "",
+        ""
+      ],
+      [
+        25,
+        [
+          "Hills"
+        ],
+        "Land",
+        "",
+        ""
+      ],
+      [
+        28,
+        [
+          "Hills"
+        ],
+        "Land",
+        "",
+        ""
+      ],
+      [
+        31,
+        [
+          "Hills"
+        ],
+        "Land",
+        "",
+        ""
+      ],
+      [
+        32,
+        [
+          "Hills"
+        ],
+        "Land",
+        "",
+        ""
+      ],
+      [
+        34,
+        [
+          "Hills"
+        ],
+        "Land",
+        "",
+        ""
+      ]
+    ],
+    "second-wadi-mountain-01.png": [
+      [
+        2,
+        [
+          "Mountain"
+        ],
+        "Land",
+        "",
+        "0125"
+      ],
+      [
+        3,
+        [
+          "Mountain"
+        ],
+        "Land",
+        "",
+        ""
+      ],
+      [
+        4,
+        [
+          "Mountain"
+        ],
+        "Land",
+        "",
+        "2"
+      ],
+      [
+        6,
+        [
+          "Mountain"
+        ],
+        "Land",
+        "",
+        "123"
+      ],
+      [
+        7,
+        [
+          "Mountain"
+        ],
+        "Land",
+        "",
+        "045"
+      ],
+      [
+        11,
+        [
+          "Mountain"
+        ],
+        "Land",
+        "",
+        "05"
+      ],
+      [
+        12,
+        [
+          "Mountain"
+        ],
+        "Land",
+        "",
+        ""
+      ],
+      [
+        15,
+        [
+          "Mountain"
+        ],
+        "Land",
+        "",
+        ""
+      ],
+      [
+        21,
+        [
+          "Mountain"
+        ],
+        "Land",
+        "",
+        ""
+      ]
+    ]
+  },
+  "waterways": {
+    "second-wadi-desert-01.png": {
+      "4": {
+        "0": "Wadi",
+        "1": "Wadi",
+        "2": "Wadi"
+      },
+      "5": {
+        "1": "Wadi",
+        "2": "Wadi"
+      },
+      "11": {
+        "0": "Wadi",
+        "1": "Wadi"
+      },
+      "12": {
+        "3": "Wadi",
+        "4": "Wadi"
+      },
+      "14": {
+        "2": "Wadi",
+        "5": "Wadi"
+      },
+      "18": {
+        "0": "Wadi"
+      }
+    },
+    "second-wadi-steppe-01.png": {
+      "5": {
+        "2": "Wadi"
+      },
+      "6": {
+        "0": "Wadi",
+        "5": "Wadi"
+      },
+      "8": {
+        "2": "Wadi"
+      },
+      "9": {
+        "5": "Wadi"
+      },
+      "16": {
+        "0": "Wadi",
+        "1": "Wadi"
+      },
+      "17": {
+        "3": "Wadi",
+        "4": "Wadi"
+      },
+      "18": {
+        "0": "Wadi",
+        "1": "Wadi",
+        "2": "Wadi"
+      },
+      "26": {
+        "3": "Wadi",
+        "4": "Wadi",
+        "5": "Wadi"
+      },
+      "30": {
+        "3": "Wadi"
+      },
+      "43": {
+        "2": "Wadi",
+        "3": "Wadi",
+        "4": "Wadi"
+      }
+    },
+    "second-wadi-hills-01.png": {
+      "8": {
+        "0": "Wadi",
+        "1": "Wadi",
+        "2": "Wadi",
+        "3": "Wadi",
+        "5": "Wadi"
+      },
+      "9": {
+        "2": "Wadi",
+        "3": "Wadi",
+        "4": "Wadi"
+      },
+      "11": {
+        "2": "Wadi"
+      },
+      "12": {
+        "1": "Wadi",
+        "2": "Wadi",
+        "4": "Wadi",
+        "5": "Wadi"
+      },
+      "13": {
+        "1": "Wadi",
+        "5": "Wadi"
+      },
+      "21": {
+        "0": "Wadi",
+        "2": "Wadi",
+        "3": "Wadi",
+        "4": "Wadi",
+        "5": "Wadi"
+      },
+      "22": {
+        "0": "Wadi",
+        "2": "Wadi",
+        "3": "Wadi",
+        "5": "Wadi"
+      },
+      "23": {
+        "0": "Wadi",
+        "1": "Wadi",
+        "2": "Wadi"
+      },
+      "24": {
+        "4": "Wadi",
+        "5": "Wadi"
+      },
+      "25": {
+        "0": "Wadi",
+        "1": "Wadi"
+      },
+      "28": {
+        "0": "Wadi",
+        "2": "Wadi",
+        "3": "Wadi"
+      },
+      "31": {
+        "0": "Wadi",
+        "1": "Wadi",
+        "5": "Wadi"
+      },
+      "32": {
+        "0": "Wadi",
+        "5": "Wadi"
+      },
+      "34": {
+        "1": "Wadi",
+        "2": "Wadi"
+      }
+    },
+    "second-wadi-mountain-01.png": {
+      "2": {
+        "5": "Wadi"
+      },
+      "3": {
+        "0": "Wadi",
+        "1": "Wadi",
+        "2": "Wadi",
+        "3": "Wadi"
+      },
+      "4": {
+        "5": "Wadi"
+      },
+      "6": {
+        "1": "Wadi",
+        "5": "Wadi"
+      },
+      "7": {
+        "3": "Wadi",
+        "4": "Wadi"
+      },
+      "11": {
+        "4": "Wadi"
+      },
+      "12": {
+        "1": "Wadi",
+        "4": "Wadi"
+      },
+      "15": {
+        "3": "Wadi"
+      },
+      "21": {
+        "2": "Wadi",
+        "3": "Wadi",
+        "4": "Wadi"
+      }
+    }
+  },
+  "settlements": {
+    "second-wadi-desert-01.png": {},
+    "second-wadi-steppe-01.png": {},
+    "second-wadi-hills-01.png": {
+      "8": [
+        "Keskin",
+        "Point of Interest"
+      ],
+      "28": [
+        "Estehard",
+        "Point of Interest"
+      ],
+      "32": [
+        "Estalaj",
+        "Point of Interest"
+      ]
+    },
+    "second-wadi-mountain-01.png": {}
+  }
+}

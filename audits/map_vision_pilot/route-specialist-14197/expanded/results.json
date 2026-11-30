@@ -1,0 +1,505 @@
+{
+ "counts": {
+  "training": {
+   "Tarmac Road": 8,
+   "Broad Gauge High Cap RR": 35,
+   "Low Capacity Railway": 30,
+   "Broad Gauge Low Cap RR": 82,
+   "Track": 194,
+   "Gravel Road": 34,
+   "High Capacity Railway": 5,
+   "Road/track": 23
+  },
+  "validation": {
+   "High Capacity Railway": 8,
+   "Low Capacity Railway": 18,
+   "Ferry": 1,
+   "Broad Gauge Low Cap RR": 16,
+   "Track": 12,
+   "Broad Gauge High Cap RR": 3,
+   "Road/track": 3
+  },
+  "calibration": {
+   "Broad Gauge Low Cap RR": 79,
+   "High Capacity Railway": 6,
+   "Track": 183,
+   "Broad Gauge High Cap RR": 31,
+   "Rail": 3,
+   "Road/track": 11
+  },
+  "evaluation": {
+   "Low Capacity Railway": 97,
+   "Ferry": 1,
+   "Rail": 18,
+   "High Capacity Railway": 42,
+   "Tarmac Road": 22,
+   "Road/track": 27,
+   "Track": 147,
+   "Broad Gauge High Cap RR": 74,
+   "Gravel Road": 26,
+   "Broad Gauge Low Cap RR": 132
+  }
+ },
+ "models": {
+  "gauge": {
+   "threshold": 0,
+   "calibration_n": 116,
+   "validation": {
+    "all": {
+     "n": 45,
+     "correct": 28,
+     "suggested": 45,
+     "correct_suggested": 28,
+     "confusion": {
+      "Standard -> Standard": 9,
+      "Standard -> Broad": 17,
+      "Broad -> Broad": 19
+     }
+    },
+    "Map 5": {
+     "n": 45,
+     "correct": 28,
+     "suggested": 45,
+     "correct_suggested": 28,
+     "confusion": {
+      "Standard -> Standard": 9,
+      "Standard -> Broad": 17,
+      "Broad -> Broad": 19
+     }
+    }
+   },
+   "calibration": {
+    "all": {
+     "n": 116,
+     "correct": 113,
+     "suggested": 116,
+     "correct_suggested": 113,
+     "confusion": {
+      "Broad -> Broad": 107,
+      "Standard -> Standard": 6,
+      "Broad -> Standard": 3
+     }
+    },
+    "Map 9": {
+     "n": 116,
+     "correct": 113,
+     "suggested": 116,
+     "correct_suggested": 113,
+     "confusion": {
+      "Broad -> Broad": 107,
+      "Standard -> Standard": 6,
+      "Broad -> Standard": 3
+     }
+    }
+   },
+   "evaluation": {
+    "all": {
+     "n": 345,
+     "correct": 299,
+     "suggested": 345,
+     "correct_suggested": 299,
+     "confusion": {
+      "Standard -> Standard": 97,
+      "Standard -> Broad": 42,
+      "Broad -> Broad": 202,
+      "Broad -> Standard": 4
+     }
+    },
+    "Map 11": {
+     "n": 73,
+     "correct": 51,
+     "suggested": 73,
+     "correct_suggested": 51,
+     "confusion": {
+      "Standard -> Standard": 50,
+      "Standard -> Broad": 22,
+      "Broad -> Broad": 1
+     }
+    },
+    "Map 8": {
+     "n": 272,
+     "correct": 248,
+     "suggested": 272,
+     "correct_suggested": 248,
+     "confusion": {
+      "Standard -> Broad": 20,
+      "Standard -> Standard": 47,
+      "Broad -> Broad": 201,
+      "Broad -> Standard": 4
+     }
+    }
+   }
+  },
+  "capacity": {
+   "threshold": 0,
+   "calibration_n": 116,
+   "validation": {
+    "all": {
+     "n": 45,
+     "correct": 39,
+     "suggested": 45,
+     "correct_suggested": 39,
+     "confusion": {
+      "High -> High": 5,
+      "High -> Low": 6,
+      "Low -> Low": 34
+     }
+    },
+    "Map 5": {
+     "n": 45,
+     "correct": 39,
+     "suggested": 45,
+     "correct_suggested": 39,
+     "confusion": {
+      "High -> High": 5,
+      "High -> Low": 6,
+      "Low -> Low": 34
+     }
+    }
+   },
+   "calibration": {
+    "all": {
+     "n": 116,
+     "correct": 111,
+     "suggested": 116,
+     "correct_suggested": 111,
+     "confusion": {
+      "Low -> Low": 79,
+      "High -> High": 32,
+      "High -> Low": 5
+     }
+    },
+    "Map 9": {
+     "n": 116,
+     "correct": 111,
+     "suggested": 116,
+     "correct_suggested": 111,
+     "confusion": {
+      "Low -> Low": 79,
+      "High -> High": 32,
+      "High -> Low": 5
+     }
+    }
+   },
+   "evaluation": {
+    "all": {
+     "n": 345,
+     "correct": 316,
+     "suggested": 345,
+     "correct_suggested": 316,
+     "confusion": {
+      "Low -> Low": 223,
+      "High -> High": 93,
+      "High -> Low": 23,
+      "Low -> High": 6
+     }
+    },
+    "Map 11": {
+     "n": 73,
+     "correct": 68,
+     "suggested": 73,
+     "correct_suggested": 68,
+     "confusion": {
+      "Low -> Low": 58,
+      "High -> High": 10,
+      "High -> Low": 5
+     }
+    },
+    "Map 8": {
+     "n": 272,
+     "correct": 248,
+     "suggested": 272,
+     "correct_suggested": 248,
+     "confusion": {
+      "Low -> Low": 165,
+      "High -> Low": 18,
+      "High -> High": 83,
+      "Low -> High": 6
+     }
+    }
+   }
+  },
+  "road": {
+   "threshold": 0,
+   "calibration_n": 183,
+   "validation": {
+    "all": {
+     "n": 12,
+     "correct": 12,
+     "suggested": 12,
+     "correct_suggested": 12,
+     "confusion": {
+      "Track -> Track": 12
+     }
+    },
+    "Map 5": {
+     "n": 12,
+     "correct": 12,
+     "suggested": 12,
+     "correct_suggested": 12,
+     "confusion": {
+      "Track -> Track": 12
+     }
+    }
+   },
+   "calibration": {
+    "all": {
+     "n": 183,
+     "correct": 183,
+     "suggested": 183,
+     "correct_suggested": 183,
+     "confusion": {
+      "Track -> Track": 183
+     }
+    },
+    "Map 9": {
+     "n": 183,
+     "correct": 183,
+     "suggested": 183,
+     "correct_suggested": 183,
+     "confusion": {
+      "Track -> Track": 183
+     }
+    }
+   },
+   "evaluation": {
+    "all": {
+     "n": 195,
+     "correct": 166,
+     "suggested": 195,
+     "correct_suggested": 166,
+     "confusion": {
+      "Tarmac Road -> Track": 21,
+      "Track -> Track": 147,
+      "Tarmac Road -> Tarmac Road": 1,
+      "Gravel Road -> Track": 8,
+      "Gravel Road -> Gravel Road": 18
+     }
+    },
+    "Map 11": {
+     "n": 34,
+     "correct": 15,
+     "suggested": 34,
+     "correct_suggested": 15,
+     "confusion": {
+      "Tarmac Road -> Track": 19,
+      "Track -> Track": 14,
+      "Tarmac Road -> Tarmac Road": 1
+     }
+    },
+    "Map 8": {
+     "n": 161,
+     "correct": 151,
+     "suggested": 161,
+     "correct_suggested": 151,
+     "confusion": {
+      "Track -> Track": 133,
+      "Gravel Road -> Track": 8,
+      "Gravel Road -> Gravel Road": 18,
+      "Tarmac Road -> Track": 2
+     }
+    }
+   }
+  },
+  "family": {
+   "threshold": 0,
+   "calibration_n": 313,
+   "validation": {
+    "all": {
+     "n": 60,
+     "correct": 47,
+     "suggested": 60,
+     "correct_suggested": 47,
+     "confusion": {
+      "Rail -> Road/track": 12,
+      "Rail -> Rail": 33,
+      "Road/track -> Road/track": 14,
+      "Road/track -> Rail": 1
+     }
+    },
+    "Map 5": {
+     "n": 60,
+     "correct": 47,
+     "suggested": 60,
+     "correct_suggested": 47,
+     "confusion": {
+      "Rail -> Road/track": 12,
+      "Rail -> Rail": 33,
+      "Road/track -> Road/track": 14,
+      "Road/track -> Rail": 1
+     }
+    }
+   },
+   "calibration": {
+    "all": {
+     "n": 313,
+     "correct": 302,
+     "suggested": 313,
+     "correct_suggested": 302,
+     "confusion": {
+      "Rail -> Rail": 111,
+      "Rail -> Road/track": 8,
+      "Road/track -> Road/track": 191,
+      "Road/track -> Rail": 3
+     }
+    },
+    "Map 9": {
+     "n": 313,
+     "correct": 302,
+     "suggested": 313,
+     "correct_suggested": 302,
+     "confusion": {
+      "Rail -> Rail": 111,
+      "Rail -> Road/track": 8,
+      "Road/track -> Road/track": 191,
+      "Road/track -> Rail": 3
+     }
+    }
+   },
+   "evaluation": {
+    "all": {
+     "n": 585,
+     "correct": 458,
+     "suggested": 585,
+     "correct_suggested": 458,
+     "confusion": {
+      "Rail -> Rail": 259,
+      "Rail -> Road/track": 104,
+      "Road/track -> Road/track": 199,
+      "Road/track -> Rail": 23
+     }
+    },
+    "Map 11": {
+     "n": 132,
+     "correct": 78,
+     "suggested": 132,
+     "correct_suggested": 78,
+     "confusion": {
+      "Rail -> Rail": 43,
+      "Rail -> Road/track": 38,
+      "Road/track -> Road/track": 35,
+      "Road/track -> Rail": 16
+     }
+    },
+    "Map 8": {
+     "n": 453,
+     "correct": 380,
+     "suggested": 453,
+     "correct_suggested": 380,
+     "confusion": {
+      "Rail -> Road/track": 66,
+      "Rail -> Rail": 216,
+      "Road/track -> Road/track": 164,
+      "Road/track -> Rail": 7
+     }
+    }
+   }
+  }
+ },
+ "palette_gauge": {
+  "evaluation": {
+   "Standard -> Standard": 135,
+   "Standard -> Defer": 4,
+   "Broad -> Broad": 202,
+   "Broad -> Standard": 1,
+   "Broad -> Defer": 3
+  },
+  "training": {
+   "Broad -> Broad": 115,
+   "Standard -> Standard": 35,
+   "Broad -> Standard": 2
+  },
+  "validation": {
+   "Standard -> Standard": 25,
+   "Standard -> Defer": 1,
+   "Broad -> Broad": 19
+  },
+  "calibration": {
+   "Broad -> Broad": 109,
+   "Standard -> Standard": 6,
+   "Broad -> Defer": 1
+  }
+ },
+ "files": {
+  "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\agreement_map9_enriched_labels.json": "fa0e6eed5d6ae6a28d8cda5f98f645800b623906499a4ba6d260bd949f89b271",
+  "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\agreement_map9_labels.json": "17726c0f21304354f0b58c5c7993a7fcdd38263873f6b2f97b850dfd40bea500",
+  "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\agreement_training_labels.json": "bbf6aa3d3c2a7f3e53d84ecc8a57c46632a5a4280a4dbb4ce0f22bc20fded1eb",
+  "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\cnn_map5_challenge_labels.json": "f98d060283186dd0dfb4c4246ad11720c32b25a1995419f84273ceb1fcdc20e1",
+  "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\coastal_map11_labels.json": "5c01552616a8d1bd0dafc74ef8659a9fa286dc6a9dd3eabf53d358c6187f9fed",
+  "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\frozen_followup_transport_labels.json": "238ab1311ea8f39c8b6e9afae5549c9f4edd8c8ee40f60a0105464cb6702ac9a",
+  "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\high_capacity_rail_visual_labels.json": "2bf2e53e8425b952da1dfab830940868fece15f6537192c99211054ed4e442fe",
+  "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\low_capacity_rail_visual_labels.json": "9af4be1f1968c7c312d4608ee7bce9dd71bc7fe04cfe5d96493f20ffad80fcee",
+  "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\map11_alignment_pilot_labels.json": "a1b3def06df7b300e69e3cca6cf51a99af6fefce11b403e2f564efb14fd02595",
+  "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\map11_visual_labels.json": "d800a92e0620ea0db364d40688482c4e611e1c0a5b78bfcb33d3fa0174fa037c",
+  "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\map12_training_labels.json": "114634db5eb99d9bc42339bc49bfe7f6f359c49b1fc99aa709128e2c228419cb",
+  "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\rail_detail_followup_labels.json": "10fbaab04bd49b1400580470ec982fe9f8af6fd2ba9cd9dc049dddadd4b33692",
+  "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\rail_subtype_visual_labels.json": "dbc9d92873d18b4f8d733b90f5631717c4a893ae7a1d95503149255dd6557676",
+  "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\visual_labels.json": "e925778dae1fb2a2a82e7a27d0f8bcbfd4aa939e6cf2ab392bdc9b71238a505f",
+  "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\target14197\\integrity-report.json": "f56b4ba113a984d4355da7d1670e9a0a1201b8bfbe08285c3f278616978cc0b2",
+  "map_batches\\campaign-review-20261127-target14197-prepared-woods.json": "c2dc672336b7bfa98bd8345374b9e49dc59c0e085cecd15bc45c688628bdc2f6",
+  "map_batches\\campaign-review-20261127-target14197-routes-a.json": "fc81ffe774134f6a79d1563e1e95f88c3c9ce450f2b0deb5b36df1dca5d584c0",
+  "map_batches\\campaign-review-20261127-target14197-routes-a-correction.json": "b33667922f05efed583f916f6b3dd758e7bf6a937215d7ae9d4a7dd698083022",
+  "map_batches\\campaign-review-20261127-target14197-broad-woods-a.json": "07642eb91e03dc3cc082e07f4ee960461b95233303e668e99e80f6b37eb0f1f9",
+  "map_batches\\campaign-review-20261127-target14197-broad-routes-b.json": "71d1be84199e070cd78b1319ca8d1cd854d431b1dd7a9fd9faedd20e95f0835e",
+  "map_batches\\campaign-review-20261127-target14197-broad-steppe-c.json": "e5aebaafaf1cd7331315aa91a36e11875a693832ff4156c7640f0bf8efbb051b",
+  "map_batches\\campaign-review-20261127-target14197-broad-empty-d.json": "c274211295ceef908258909ef7a7b592b6cb64b1daf0c3a9382baeedad69f142",
+  "map_batches\\campaign-review-20261127-target14197-broad-routes-e.json": "20224525eab2f6e0ffeb0aa1761ab5a0492b0dcaa028533d0a5db1eb892a81a7",
+  "map_batches\\campaign-review-20261127-target14197-prepared-poi-f.json": "928bee0c034e2e35a030377426b6779d5ef1bbaaf8dc3c05556db714503b6cd1",
+  "map_batches\\campaign-review-20261127-target14197-prepared-poi-g.json": "9e3ef2b38c63c53ca80bbcff4f74755902bccb3cd784ae5fdf92b08231a96ae3",
+  "map_batches\\campaign-review-20261127-target14197-corridors-h.json": "0a2a752c5b09a1a7d82e3d407caffc612e670003dd70b21e16439c95e61631c6",
+  "map_batches\\campaign-review-20261127-target14197-town-enum-correction.json": "a8321bd49981cff221bcf7cf938c03e8f8ab1d155602b0c241b836a4f92ae3ba",
+  "map_batches\\campaign-review-20261127-target14197-rail-gauge-correction.json": "86498f0f437fe03908453eb16a79c27af32f13958465a1abdd349c8471fe3e81",
+  "map_batches\\campaign-review-20261127-target14197-corridors-map12-i.json": "f6f913edf7a47c2400686e2dd430738f1613228822214d3b99f72b191c25f3cb",
+  "map_batches\\campaign-review-20261127-target14197-corridors-arctic-j.json": "28cb702bc4595c858e7cb0255d1c7e08444625dc3314fc2d9106f687affc702f",
+  "map_batches\\campaign-review-20261127-target14197-corridors-north-k.json": "31ccc662d2b699d61bc2a1f01b963aef1efdcf7a1553801a164e51aa4d112160",
+  "map_batches\\campaign-review-20261127-target14197-corridors-steppe-l.json": "ec4ad009043156d0219f3e0882d348f38dd75c8251006128c784dffbaffde12a",
+  "map_batches\\campaign-review-20261127-target14197-corridors-steppe-m.json": "562f199a5789cfb282ba99d69a985c60ac69e1163128971d0ac0552aa9109bbf",
+  "map_batches\\campaign-review-20261127-target14197-corridors-steppe-n.json": "b74ca4f83c2176a42414913bbbfb0d8f58ef7641b7f6b68eeed661a4db3d8690",
+  "map_batches\\campaign-review-20261127-target14197-corridors-steppe-o.json": "1dc77e13986b628914e66a60a027ae2b757339445d4b364ec644398018953dfb",
+  "map_batches\\campaign-review-20261127-target14197-corridors-steppe-p.json": "3a3f5913d7ed0433654f47c8beddc2dc9b74dd4ec29e813e981532412e1336e1",
+  "map_batches\\campaign-review-20261127-target14197-corridors-steppe-q.json": "a20948df3ef1fd582809628c180052aba9e2c4dccddb00c2e9427fa1fa6f0e60",
+  "map_batches\\campaign-review-20261127-target14197-corridors-steppe-r.json": "180115afd74afc920651d75b6478b800398de4a817ea47eb22b86a7b316e6983",
+  "map_batches\\campaign-review-20261127-target14197-corridors-hills-s.json": "8beecc565d8066e12424d7127a0dd4f7b9f57916f76b4084c4f1f6c21437ee61",
+  "map_batches\\campaign-review-20261127-target14197-corridors-hills-t.json": "1f0307f42c27075c24d0e0024b5d6e47b83a78ae26181bd1e4410a05cf54a02b",
+  "map_batches\\campaign-review-20261127-target14197-corridors-hills-u.json": "3e680aaf88a709ca4a0126a89c10b48461ffddeab0e08970c814136c690fd4d5",
+  "map_batches\\campaign-review-20261127-target14197-corridors-relief-v.json": "212b7011ab3889238489556689659cbc4eb79edc3d13c2d8a3b12b181dcb4e16",
+  "map_batches\\campaign-review-20261127-target14197-prepared-track-w.json": "75c0a29bc81e9c38b3e22409f08c638e7e36f0ebb3a548883b9022b19f8561f9",
+  "map_batches\\campaign-review-20261127-target14197-shilli-number-reopen.json": "5fa640ae016eb9db3aad84545225dd0c4ac560996f5a39c6d8566899df285ad6",
+  "map_batches\\campaign-review-20261127-target14197-prepared-track-x.json": "1ebf8cf37edd08e9d8dac8c8a9c69de1720d39e5e72d24f1aab4118847edabe3",
+  "map_batches\\campaign-review-20261127-target14197-blank-wadi-y.json": "65728014da2aeb046235975391202cd0429112b9bb9147445c880da24cfbba41",
+  "map_batches\\campaign-review-20261127-target14197-arid-side-z.json": "5b2c90c1c41bef52632cc91ce8c8efd8927ff4cbdc9046ce29516f404ab3f9e8",
+  "map_batches\\campaign-review-20261127-target14197-arid-a-border-correction.json": "170f39e0297f816a9da273c29d74acbd24d05f6d5aac375ad879e70d9edd9389",
+  "map_batches\\campaign-review-20261127-target14197-arid-side-aa.json": "846e0cfc7c394a4035b82490c66486f4bf7f4188111d512b9a24d7f63d2d9bf0",
+  "map_batches\\campaign-review-20261127-target14197-arid-side-ab.json": "cb5c1a0ef54cfd0f4c6521c0b5d4af46a15f5753414606bff6b5232bd435b926",
+  "map_batches\\campaign-review-20261127-target14197-arid-side-ac.json": "bd870e202de972bb1b892943e77e94fe0029268dba993ea9359b9b925532c558",
+  "map_batches\\campaign-review-20261127-target14197-arid-routes-ad.json": "7f4952c13ec45fa44c45ed16f3871f12f71842d56ad0dc1c36a94ee752e36bf2",
+  "map_batches\\campaign-review-20261127-target14197-prepared-border-ae.json": "e4787b927c81f9494d0849c3b9474ff040cae5a9b5193df8ced586c32a6964d0",
+  "map_batches\\campaign-review-20261127-target14197-arid-side-af.json": "93eff1d41905bc99ca5dbf0e4fb2ab446e721f4014065b0528d24eed0b5230d1",
+  "map_batches\\campaign-review-20261127-target14197-arid-side-ag.json": "bddf1d6c5c6a66db7d33b58297c9b7179d347d3866c952b7b6c79d8290c45036",
+  "map_batches\\campaign-review-20261127-target14197-mountain-border-ah.json": "5fa99be141d122793b63801c9e529ee520fc7ff916e2f7815be71ae737095e40",
+  "map_batches\\campaign-review-20261127-target14197-mountain-border-ai.json": "614ea3d80db1004879f36d6e4447d7730c3309147fcbe7b5be99d1bb0dbe1591",
+  "map_batches\\campaign-review-20261127-target14197-relief-border-aj.json": "9c7e5dc4778a83821a9868df6001f315e0fd0e7d94f7b257ce259d59d79d5852",
+  "map_batches\\campaign-review-20261127-target14197-prepared-border-ak.json": "58c16dfd1e7747f8892b6fca990382aec8b1f3e9ae90a372798380d926c4ac86",
+  "map_batches\\campaign-review-20261127-target14197-prepared-border-al.json": "82aa5bfc4bb188fb34b3cfa8b06f13c6fe2c17dbf4145c8f7bf262c322b31fde",
+  "map_batches\\campaign-review-20261127-target14197-mountain-border-am.json": "fd27bd6fd70c5f4bdb8b7435ae2ff86341478ca27ca77a1be74aaa2df2bf5658",
+  "map_batches\\campaign-review-20261127-target14197-arid-routes-an.json": "23d32421aec8a7be5e0a0e4205be49eab5f76334516de0caa3d1187acb3dec03",
+  "map_batches\\campaign-review-20261127-target14197-wooded-border-ao.json": "655fa0fd39c4ebc09bcd463230acb5bd2dea0cf9e07a7c1199c6ed80c620bb97",
+  "map_batches\\campaign-review-20261127-target14197-steppe-border-ap.json": "a46a84acd803920e2905d4dcf3b4600e3e76ffacd36b8cb5bae02649b3677a84",
+  "map_batches\\campaign-review-20261127-target14197-steppe-border-aq.json": "8f73215a184cf5e456b9da949a2995378db0fa7b0f1a956c36e08f370b0fe1ea",
+  "map_batches\\campaign-review-20261127-target14197-steppe-wadi-ar.json": "bbd51d46c235864140da25574c1db59ee949bca9868be135ca97068c3cd956a5",
+  "map_batches\\campaign-review-20261127-target14197-blank-side-as.json": "5015d8dfb9befebde8dbbab9f00f0203efe3348c3dfb980f19a0b41985067756",
+  "map_batches\\campaign-review-20261127-target14197-blank-side-at.json": "15e206f33967bece6b4ca06bc63d9f453a70fd397351c39dd9d9cadc09088d00",
+  "map_batches\\campaign-review-20261127-target14197-final-wadi-au.json": "53d1f5633327ad0090d7aab730d0af413765f28a44ac0342686233ede5044781",
+  "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\target14197\\new-transport-labels.json": "18a43d658b2d869b30471f473e64a56b885619129fa2e97e255814bccb510505",
+  "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\crossing-challenger-14197\\split.json": "95b2f93f0efbf9f697dd2f700d27bd8745720cd1a1a82404deea81ac832721ad",
+  "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\crossing-challenger-14197\\post-evaluation-holds.json": "f46bd4f1b343a75fc808be4379792a3dd79f27cbb9eba750531f287e98806c06",
+  "assets\\maps\\Map 11.FBMNMKx.png": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a",
+  "assets\\maps\\Map 12.FBMN.png": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7",
+  "assets\\maps\\Map 02.HAB.png": "39058285481001ea3149d47c74ec41ec034408c45bb4311796318cd4d9b52dda",
+  "assets\\maps\\Map 03.FB.png": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a",
+  "assets\\maps\\Map 05.BHB.png": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868",
+  "assets\\maps\\Map 06.FB.png": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f",
+  "assets\\maps\\Map 08.HFB.png": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003",
+  "assets\\maps\\Map 09.FB.png": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+ }
+}

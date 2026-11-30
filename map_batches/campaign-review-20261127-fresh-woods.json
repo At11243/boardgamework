@@ -1,0 +1,1245 @@
+{
+  "reviews": [
+    {
+      "sheet": "woods-01.png",
+      "verify": [
+        46
+      ],
+      "confirmed_terrain": {
+        "46": [
+          "Hills",
+          "Woods"
+        ]
+      },
+      "image_sha256": "40017b46c65d3bfa41a7caf6bd6da547e2ba04fa64ed9a5e6d79f33effb716f2"
+    },
+    {
+      "sheet": "woods-02.png",
+      "verify": [
+        8,
+        12,
+        17,
+        22
+      ],
+      "confirmed_terrain": {
+        "8": [
+          "Hills",
+          "Woods"
+        ],
+        "12": [
+          "Hills",
+          "Woods"
+        ],
+        "17": [
+          "Hills",
+          "Woods"
+        ],
+        "22": [
+          "Hills",
+          "Woods"
+        ]
+      },
+      "image_sha256": "c76d2d1dbcdf7300cca0d5187c8c12905af4084cfff49c2ad5457e99958c43a6"
+    },
+    {
+      "sheet": "woods-03.png",
+      "verify": [
+        6,
+        7,
+        8,
+        11,
+        15,
+        19,
+        22,
+        26,
+        31,
+        38,
+        45,
+        47,
+        48
+      ],
+      "confirmed_terrain": {
+        "6": [
+          "Hills",
+          "Woods"
+        ],
+        "7": [
+          "Hills",
+          "Woods"
+        ],
+        "8": [
+          "Hills",
+          "Woods"
+        ],
+        "11": [
+          "Hills",
+          "Woods"
+        ],
+        "15": [
+          "Hills",
+          "Woods"
+        ],
+        "19": [
+          "Hills",
+          "Woods"
+        ],
+        "22": [
+          "Hills",
+          "Woods"
+        ],
+        "26": [
+          "Hills",
+          "Woods"
+        ],
+        "31": [
+          "Hills",
+          "Woods"
+        ],
+        "38": [
+          "Hills",
+          "Woods"
+        ],
+        "45": [
+          "Hills",
+          "Woods"
+        ],
+        "47": [
+          "Hills",
+          "Woods"
+        ],
+        "48": [
+          "Hills",
+          "Woods"
+        ]
+      },
+      "image_sha256": "22b3dade5fe838667c1fd6d8a50fccec6d931b339e9e21fd3fb489cdb8c3c16b"
+    },
+    {
+      "sheet": "woods-04.png",
+      "verify": [
+        3,
+        26,
+        31,
+        45,
+        47
+      ],
+      "confirmed_terrain": {
+        "3": [
+          "Hills",
+          "Woods"
+        ],
+        "26": [
+          "Hills",
+          "Woods"
+        ],
+        "31": [
+          "Hills",
+          "Woods"
+        ],
+        "45": [
+          "Hills",
+          "Woods"
+        ],
+        "47": [
+          "Hills",
+          "Woods"
+        ]
+      },
+      "image_sha256": "38623eae8ac0c48a1b8b9ed76aaac1ccae456bbd572677e498b7e06dfb7ca1a1"
+    },
+    {
+      "sheet": "woods-05.png",
+      "verify": [
+        1,
+        11,
+        31,
+        33,
+        38,
+        43,
+        45
+      ],
+      "confirmed_terrain": {
+        "1": [
+          "Hills",
+          "Woods"
+        ],
+        "11": [
+          "Hills",
+          "Woods"
+        ],
+        "31": [
+          "Hills",
+          "Woods"
+        ],
+        "33": [
+          "Hills",
+          "Woods"
+        ],
+        "43": [
+          "Hills",
+          "Woods"
+        ],
+        "45": [
+          "Hills",
+          "Woods"
+        ]
+      },
+      "image_sha256": "298bc46bbc85ba79f4d78707ac887537bc79ffea6e284175693d25853991ca41"
+    },
+    {
+      "sheet": "woods-06.png",
+      "verify": [
+        11
+      ],
+      "confirmed_terrain": {},
+      "image_sha256": "f593989ab575e92de0b343ed92d80ee2917d724f00a14368c2d8695d0d61be03"
+    },
+    {
+      "sheet": "woods-07.png",
+      "verify": [
+        7
+      ],
+      "confirmed_terrain": {
+        "7": [
+          "Hills",
+          "Woods"
+        ]
+      },
+      "image_sha256": "2a1ee98db212282463e5a86c4be38252c7382dc6e039df8612a88f9e66c2b0e3"
+    }
+  ],
+  "reference": "UICFB terrain key, page 4",
+  "source": "native_context_visual_20261127",
+  "before": {
+    "total": 34302,
+    "fully_verified": 12598,
+    "terrain_verified": 15336,
+    "details_verified": 12811,
+    "transport_verified": 16081
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 12630,
+    "terrain_verified": 15368,
+    "details_verified": 12843,
+    "transport_verified": 16113
+  },
+  "newly_complete": 32,
+  "backup": "mapping_backups\\before-fresh-woods-20261127.zip",
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "FB-QE",
+        22,
+        92
+      ],
+      "sheet": "woods-01.png",
+      "panel": 46,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        2,
+        40
+      ],
+      "sheet": "woods-02.png",
+      "panel": 8,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "before": {
+        "weather_zone": "MW"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        4,
+        45
+      ],
+      "sheet": "woods-02.png",
+      "panel": 12,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "before": {
+        "weather_zone": "MW"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        5,
+        45
+      ],
+      "sheet": "woods-02.png",
+      "panel": 17,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "before": {
+        "weather_zone": "MW"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        6,
+        45
+      ],
+      "sheet": "woods-02.png",
+      "panel": 22,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "before": {
+        "weather_zone": "MW"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        24,
+        78
+      ],
+      "sheet": "woods-03.png",
+      "panel": 6,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        24,
+        79
+      ],
+      "sheet": "woods-03.png",
+      "panel": 7,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        24,
+        81
+      ],
+      "sheet": "woods-03.png",
+      "panel": 8,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        25,
+        73
+      ],
+      "sheet": "woods-03.png",
+      "panel": 11,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        26,
+        72
+      ],
+      "sheet": "woods-03.png",
+      "panel": 15,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        27,
+        61
+      ],
+      "sheet": "woods-03.png",
+      "panel": 19,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        28,
+        77
+      ],
+      "sheet": "woods-03.png",
+      "panel": 22,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "before": {
+        "weather_zone": "HC"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        30,
+        69
+      ],
+      "sheet": "woods-03.png",
+      "panel": 26,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        31,
+        73
+      ],
+      "sheet": "woods-03.png",
+      "panel": 31,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "before": {
+        "weather_zone": "HC"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        32,
+        73
+      ],
+      "sheet": "woods-03.png",
+      "panel": 38,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "before": {
+        "weather_zone": "HC"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        35,
+        75
+      ],
+      "sheet": "woods-03.png",
+      "panel": 45,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "before": {
+        "weather_zone": "HC"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        36,
+        62
+      ],
+      "sheet": "woods-03.png",
+      "panel": 47,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        36,
+        63
+      ],
+      "sheet": "woods-03.png",
+      "panel": 48,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        37,
+        65
+      ],
+      "sheet": "woods-04.png",
+      "panel": 3,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        42,
+        76
+      ],
+      "sheet": "woods-04.png",
+      "panel": 26,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        43,
+        76
+      ],
+      "sheet": "woods-04.png",
+      "panel": 31,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        24,
+        83
+      ],
+      "sheet": "woods-04.png",
+      "panel": 45,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        24,
+        89
+      ],
+      "sheet": "woods-04.png",
+      "panel": 47,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        24,
+        93
+      ],
+      "sheet": "woods-05.png",
+      "panel": 1,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        29,
+        91
+      ],
+      "sheet": "woods-05.png",
+      "panel": 11,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "before": {
+        "weather_zone": "HC"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        39,
+        84
+      ],
+      "sheet": "woods-05.png",
+      "panel": 31,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "before": {
+        "weather_zone": "HC"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        39,
+        93
+      ],
+      "sheet": "woods-05.png",
+      "panel": 33,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "before": {
+        "weather_zone": "HC"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        41,
+        82
+      ],
+      "sheet": "woods-05.png",
+      "panel": 38,
+      "before": {
+        "weather_zone": "HC"
+      },
+      "patch": {
+        "terrain": [
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        43,
+        94
+      ],
+      "sheet": "woods-05.png",
+      "panel": 43,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        45,
+        85
+      ],
+      "sheet": "woods-05.png",
+      "panel": 45,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        1,
+        24
+      ],
+      "sheet": "woods-06.png",
+      "panel": 11,
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "patch": {
+        "terrain": [
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        18,
+        39
+      ],
+      "sheet": "woods-07.png",
+      "panel": 7,
+      "confirmed_terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_context_visual_20261127",
+        "review_status": "Verified",
+        "details_verification_source": "native_context_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_context_visual_20261127"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    }
+  ]
+}

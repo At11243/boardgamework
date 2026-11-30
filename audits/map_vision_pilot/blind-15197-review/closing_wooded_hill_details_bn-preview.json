@@ -1,0 +1,223 @@
+{
+  "source": "native_coherent_border_20261128",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Enlarged board panel 11 for printed Map 9 FB-SF 0048. Confirmed the east-west Track across sides 1 and 4, the wooded hills background, the solid narrow Internal Borders on sides 2, 3 and 4, and no target settlement. Checked all six approaches and the paired border endpoints.",
+  "manifest": "C:\\Users\\dt112\\OneDrive\\Desktop\\TSWW Barbarossa\\audits\\map_vision_pilot\\blind-15197-review\\ranked-visual-next-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 15196,
+    "terrain_verified": 16476,
+    "details_verified": 15304,
+    "transport_verified": 18637
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 15197,
+    "terrain_verified": 16476,
+    "details_verified": 15305,
+    "transport_verified": 18637
+  },
+  "backup": "mapping_backups\\before-blind-15197-closing_wooded_hill_details_bn-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        2,
+        41
+      ],
+      "before": {
+        "weather_zone": "CC35"
+      },
+      "after": {
+        "weather_zone": "CC35",
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        3,
+        41
+      ],
+      "before": {
+        "weather_zone": "CC35"
+      },
+      "after": {
+        "weather_zone": "CC35",
+        "hexsides": {
+          "0": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        2,
+        42
+      ],
+      "before": {
+        "weather_zone": "CC35",
+        "surface": "Land",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "woods_context_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC35",
+        "surface": "Land",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "woods_context_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128",
+        "hexsides": {
+          "2": {
+            "border": "Internal Border"
+          },
+          "3": {
+            "border": "Internal Border"
+          },
+          "4": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        3,
+        42
+      ],
+      "before": {
+        "weather_zone": "CC35"
+      },
+      "after": {
+        "weather_zone": "CC35",
+        "hexsides": {
+          "5": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        2,
+        42
+      ],
+      "panel": 11,
+      "sheet": "ranked-next-hills+woods-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "daa8fb37bccda618a8a5a8bbf6e0fcb47f25ac14143ade447ec649ce7ded2253",
+      "terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "surface": "Land",
+      "borders": {
+        "2": "Internal Border",
+        "3": "Internal Border",
+        "4": "Internal Border"
+      },
+      "widths": [
+        2,
+        2,
+        9,
+        9,
+        8,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "settlement": null,
+      "paired": [
+        {
+          "side": 2,
+          "neighbor_key": [
+            "Map 9",
+            "FB-SF",
+            3,
+            42
+          ],
+          "neighbor_side": 5,
+          "label": "Internal Border"
+        },
+        {
+          "side": 3,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            3,
+            41
+          ],
+          "neighbor_side": 0,
+          "label": "Internal Border"
+        },
+        {
+          "side": 4,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            2,
+            41
+          ],
+          "neighbor_side": 1,
+          "label": "Internal Border"
+        }
+      ],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    }
+  ],
+  "terrain_sha256": "a3a1e0d3dcc15000f1c040fc3d0be98c244babd286ffb685d0a5893892e274d6",
+  "transport_sha256": "3e956c4d9121a106d66e8ea905bd0e96e8e04a085e50d7d6e8225fa037d53528"
+}

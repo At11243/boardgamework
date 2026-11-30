@@ -1,0 +1,3270 @@
+{
+  "batch": "corridors-h",
+  "manifest": "audits\\map_vision_pilot\\target14197-corridors\\native-manifest.json",
+  "reviews": [
+    {
+      "sheet": "steppe-01.png",
+      "image_sha256": "cf8f6bb4cce05a93d48acef869c5daf598f3ccbe9e82768bbc5e3067b417602a",
+      "observations": [
+        {
+          "panel": 3,
+          "crossings": {
+            "4": "High Capacity Railway",
+            "1": "High Capacity Railway"
+          },
+          "name": null
+        },
+        {
+          "panel": 5,
+          "crossings": {
+            "5": "Low Capacity Railway",
+            "1": "Low Capacity Railway"
+          },
+          "name": null
+        },
+        {
+          "panel": 12,
+          "crossings": {
+            "4": "Low Capacity Railway",
+            "1": "Low Capacity Railway"
+          },
+          "name": null
+        },
+        {
+          "panel": 13,
+          "crossings": {
+            "0": "Low Capacity Railway",
+            "2": "Low Capacity Railway"
+          },
+          "name": null
+        },
+        {
+          "panel": 14,
+          "crossings": {
+            "5": "Low Capacity Railway",
+            "1": "Low Capacity Railway"
+          },
+          "name": null
+        },
+        {
+          "panel": 15,
+          "crossings": {
+            "0": "Low Capacity Railway",
+            "3": "Low Capacity Railway"
+          },
+          "name": null
+        },
+        {
+          "panel": 23,
+          "crossings": {
+            "4": "Track",
+            "0": "Track"
+          },
+          "name": "Dedeler",
+          "settlement_type": "Small Town"
+        },
+        {
+          "panel": 25,
+          "crossings": {
+            "5": "Low Capacity Railway",
+            "0": "Low Capacity Railway"
+          },
+          "name": "Baklan"
+        },
+        {
+          "panel": 28,
+          "crossings": {},
+          "name": "Orta"
+        },
+        {
+          "panel": 29,
+          "crossings": {},
+          "name": "Cubuk"
+        },
+        {
+          "panel": 30,
+          "crossings": {
+            "0": "Low Capacity Railway",
+            "1": "Low Capacity Railway"
+          },
+          "name": null
+        },
+        {
+          "panel": 31,
+          "crossings": {
+            "5": "Low Capacity Railway",
+            "2": "Low Capacity Railway"
+          },
+          "name": "Mucur"
+        },
+        {
+          "panel": 36,
+          "crossings": {
+            "0": "Track",
+            "3": "Track"
+          },
+          "name": null
+        },
+        {
+          "panel": 37,
+          "crossings": {
+            "0": "Track",
+            "3": "Track"
+          },
+          "name": null
+        },
+        {
+          "panel": 38,
+          "crossings": {},
+          "name": "Akcasehir"
+        },
+        {
+          "panel": 39,
+          "crossings": {
+            "4": "Low Capacity Railway",
+            "1": "Low Capacity Railway"
+          },
+          "name": null
+        },
+        {
+          "panel": 40,
+          "crossings": {
+            "4": "Low Capacity Railway",
+            "1": "Low Capacity Railway"
+          },
+          "name": null
+        },
+        {
+          "panel": 41,
+          "crossings": {
+            "4": "Low Capacity Railway",
+            "0": "Low Capacity Railway"
+          },
+          "name": null
+        },
+        {
+          "panel": 47,
+          "crossings": {
+            "4": "Track",
+            "1": "Track"
+          },
+          "name": null
+        },
+        {
+          "panel": 48,
+          "crossings": {
+            "4": "Track",
+            "1": "Track",
+            "0": "Track"
+          },
+          "name": "Otradnaya"
+        }
+      ]
+    }
+  ],
+  "review_notes": "Native printed numbers matched to canonical captions. Eight route panels enlarged 2x: Bolu roads and the road/track junction at 0114 omitted; sleepered low-capacity rail at 1320,2317,1216,1120,0506 traced across matching sides. Dedeler solid town dot distinguished from POI diamonds. Other target details and six sides reviewed.",
+  "source": "native_route_visual_20261127",
+  "references": [
+    "UICFB.pdf PDF p4 Terrain Key"
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 13441,
+    "terrain_verified": 15615,
+    "details_verified": 13593,
+    "transport_verified": 16877
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 13460,
+    "terrain_verified": 15615,
+    "details_verified": 13612,
+    "transport_verified": 16896
+  },
+  "newly_complete": 19,
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        4,
+        56
+      ],
+      "sheet": "steppe-01.png",
+      "panel": 3,
+      "before": {
+        "weather_zone": "CC",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {
+        "4": "High Capacity Railway",
+        "1": "High Capacity Railway"
+      },
+      "image_sha256": "cf8f6bb4cce05a93d48acef869c5daf598f3ccbe9e82768bbc5e3067b417602a"
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        5,
+        55
+      ],
+      "sheet": "steppe-01.png",
+      "panel": 5,
+      "before": {
+        "weather_zone": "CC",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {
+        "5": "Low Capacity Railway",
+        "1": "Low Capacity Railway"
+      },
+      "image_sha256": "cf8f6bb4cce05a93d48acef869c5daf598f3ccbe9e82768bbc5e3067b417602a"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        23,
+        78
+      ],
+      "sheet": "steppe-01.png",
+      "panel": 12,
+      "before": {
+        "weather_zone": "NW",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {
+        "4": "Low Capacity Railway",
+        "1": "Low Capacity Railway"
+      },
+      "image_sha256": "cf8f6bb4cce05a93d48acef869c5daf598f3ccbe9e82768bbc5e3067b417602a"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        26,
+        64
+      ],
+      "sheet": "steppe-01.png",
+      "panel": 13,
+      "before": {
+        "weather_zone": "NW",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {
+        "0": "Low Capacity Railway",
+        "2": "Low Capacity Railway"
+      },
+      "image_sha256": "cf8f6bb4cce05a93d48acef869c5daf598f3ccbe9e82768bbc5e3067b417602a"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        29,
+        74
+      ],
+      "sheet": "steppe-01.png",
+      "panel": 14,
+      "before": {
+        "weather_zone": "HC",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {
+        "5": "Low Capacity Railway",
+        "1": "Low Capacity Railway"
+      },
+      "image_sha256": "cf8f6bb4cce05a93d48acef869c5daf598f3ccbe9e82768bbc5e3067b417602a"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        30,
+        63
+      ],
+      "sheet": "steppe-01.png",
+      "panel": 15,
+      "before": {
+        "weather_zone": "NW",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {
+        "0": "Low Capacity Railway",
+        "3": "Low Capacity Railway"
+      },
+      "image_sha256": "cf8f6bb4cce05a93d48acef869c5daf598f3ccbe9e82768bbc5e3067b417602a"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        36,
+        81
+      ],
+      "sheet": "steppe-01.png",
+      "panel": 23,
+      "before": {
+        "weather_zone": "HC",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Small Town",
+          "name": "Dedeler"
+        }
+      },
+      "crossings": {
+        "4": "Track",
+        "0": "Track"
+      },
+      "image_sha256": "cf8f6bb4cce05a93d48acef869c5daf598f3ccbe9e82768bbc5e3067b417602a"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        39,
+        69
+      ],
+      "sheet": "steppe-01.png",
+      "panel": 25,
+      "before": {
+        "weather_zone": "NW",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Baklan"
+        }
+      },
+      "crossings": {
+        "5": "Low Capacity Railway",
+        "0": "Low Capacity Railway"
+      },
+      "image_sha256": "cf8f6bb4cce05a93d48acef869c5daf598f3ccbe9e82768bbc5e3067b417602a"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        24,
+        82
+      ],
+      "sheet": "steppe-01.png",
+      "panel": 28,
+      "before": {
+        "weather_zone": "NW",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Orta"
+        }
+      },
+      "crossings": {},
+      "image_sha256": "cf8f6bb4cce05a93d48acef869c5daf598f3ccbe9e82768bbc5e3067b417602a"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        26,
+        82
+      ],
+      "sheet": "steppe-01.png",
+      "panel": 29,
+      "before": {
+        "weather_zone": "HC",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Cubuk"
+        }
+      },
+      "crossings": {},
+      "image_sha256": "cf8f6bb4cce05a93d48acef869c5daf598f3ccbe9e82768bbc5e3067b417602a"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        26,
+        92
+      ],
+      "sheet": "steppe-01.png",
+      "panel": 30,
+      "before": {
+        "weather_zone": "HC",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {
+        "0": "Low Capacity Railway",
+        "1": "Low Capacity Railway"
+      },
+      "image_sha256": "cf8f6bb4cce05a93d48acef869c5daf598f3ccbe9e82768bbc5e3067b417602a"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        31,
+        88
+      ],
+      "sheet": "steppe-01.png",
+      "panel": 31,
+      "before": {
+        "weather_zone": "HC",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Mucur"
+        }
+      },
+      "crossings": {
+        "5": "Low Capacity Railway",
+        "2": "Low Capacity Railway"
+      },
+      "image_sha256": "cf8f6bb4cce05a93d48acef869c5daf598f3ccbe9e82768bbc5e3067b417602a"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        37,
+        84
+      ],
+      "sheet": "steppe-01.png",
+      "panel": 36,
+      "before": {
+        "weather_zone": "HC",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {
+        "0": "Track",
+        "3": "Track"
+      },
+      "image_sha256": "cf8f6bb4cce05a93d48acef869c5daf598f3ccbe9e82768bbc5e3067b417602a"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        38,
+        84
+      ],
+      "sheet": "steppe-01.png",
+      "panel": 37,
+      "before": {
+        "weather_zone": "HC",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {
+        "0": "Track",
+        "3": "Track"
+      },
+      "image_sha256": "cf8f6bb4cce05a93d48acef869c5daf598f3ccbe9e82768bbc5e3067b417602a"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        40,
+        83
+      ],
+      "sheet": "steppe-01.png",
+      "panel": 38,
+      "before": {
+        "weather_zone": "HC",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Akcasehir"
+        }
+      },
+      "crossings": {},
+      "image_sha256": "cf8f6bb4cce05a93d48acef869c5daf598f3ccbe9e82768bbc5e3067b417602a"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        40,
+        86
+      ],
+      "sheet": "steppe-01.png",
+      "panel": 39,
+      "before": {
+        "weather_zone": "HC",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {
+        "4": "Low Capacity Railway",
+        "1": "Low Capacity Railway"
+      },
+      "image_sha256": "cf8f6bb4cce05a93d48acef869c5daf598f3ccbe9e82768bbc5e3067b417602a"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        41,
+        84
+      ],
+      "sheet": "steppe-01.png",
+      "panel": 41,
+      "before": {
+        "weather_zone": "HC",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {
+        "4": "Low Capacity Railway",
+        "0": "Low Capacity Railway"
+      },
+      "image_sha256": "cf8f6bb4cce05a93d48acef869c5daf598f3ccbe9e82768bbc5e3067b417602a"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-QE",
+        2,
+        9
+      ],
+      "sheet": "steppe-01.png",
+      "panel": 47,
+      "before": {
+        "weather_zone": "ST7",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossings": {
+        "4": "Track",
+        "1": "Track"
+      },
+      "image_sha256": "cf8f6bb4cce05a93d48acef869c5daf598f3ccbe9e82768bbc5e3067b417602a"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-QE",
+        2,
+        10
+      ],
+      "sheet": "steppe-01.png",
+      "panel": 48,
+      "before": {
+        "weather_zone": "ST7",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "common_terrain_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_route_visual_20261127",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Otradnaya"
+        }
+      },
+      "crossings": {
+        "4": "Track",
+        "1": "Track",
+        "0": "Track"
+      },
+      "image_sha256": "cf8f6bb4cce05a93d48acef869c5daf598f3ccbe9e82768bbc5e3067b417602a"
+    }
+  ],
+  "added_connections": [
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        4,
+        56
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        4,
+        57
+      ],
+      "target_side": 4,
+      "type": "High Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        4,
+        56
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        4,
+        55
+      ],
+      "target_side": 1,
+      "type": "High Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        5,
+        55
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        5,
+        56
+      ],
+      "target_side": 4,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        5,
+        55
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        4,
+        55
+      ],
+      "target_side": 2,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PE",
+        23,
+        78
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        23,
+        79
+      ],
+      "target_side": 4,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PE",
+        23,
+        78
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        23,
+        77
+      ],
+      "target_side": 1,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PE",
+        26,
+        64
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        25,
+        64
+      ],
+      "target_side": 3,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PE",
+        26,
+        64
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        27,
+        64
+      ],
+      "target_side": 5,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PE",
+        29,
+        74
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        29,
+        75
+      ],
+      "target_side": 4,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PE",
+        29,
+        74
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        28,
+        74
+      ],
+      "target_side": 2,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PE",
+        30,
+        63
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        29,
+        63
+      ],
+      "target_side": 3,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PE",
+        30,
+        63
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        31,
+        62
+      ],
+      "target_side": 0,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PE",
+        36,
+        81
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        35,
+        81
+      ],
+      "target_side": 3,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PE",
+        36,
+        81
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        36,
+        80
+      ],
+      "target_side": 1,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PE",
+        39,
+        69
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        38,
+        70
+      ],
+      "target_side": 3,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PE",
+        39,
+        69
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        38,
+        69
+      ],
+      "target_side": 2,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-QE",
+        26,
+        92
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 11",
+        "MN-QE",
+        25,
+        92
+      ],
+      "target_side": 3,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-QE",
+        26,
+        92
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 11",
+        "MN-QE",
+        26,
+        93
+      ],
+      "target_side": 4,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-QE",
+        31,
+        88
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 11",
+        "MN-QE",
+        32,
+        89
+      ],
+      "target_side": 5,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-QE",
+        31,
+        88
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 11",
+        "MN-QE",
+        30,
+        88
+      ],
+      "target_side": 2,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-QE",
+        37,
+        84
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 11",
+        "MN-QE",
+        36,
+        85
+      ],
+      "target_side": 3,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-QE",
+        37,
+        84
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 11",
+        "MN-QE",
+        38,
+        84
+      ],
+      "target_side": 0,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-QE",
+        38,
+        84
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 11",
+        "MN-QE",
+        39,
+        83
+      ],
+      "target_side": 0,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-QE",
+        40,
+        86
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 11",
+        "MN-QE",
+        40,
+        87
+      ],
+      "target_side": 4,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-QE",
+        40,
+        86
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 11",
+        "MN-QE",
+        40,
+        85
+      ],
+      "target_side": 1,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-QE",
+        41,
+        84
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 11",
+        "MN-QE",
+        40,
+        85
+      ],
+      "target_side": 3,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-QE",
+        41,
+        84
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 11",
+        "MN-QE",
+        41,
+        83
+      ],
+      "target_side": 1,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 12",
+        "FB-QE",
+        2,
+        9
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 12",
+        "FB-QE",
+        2,
+        10
+      ],
+      "target_side": 4,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 12",
+        "FB-QE",
+        2,
+        9
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 12",
+        "FB-QE",
+        2,
+        8
+      ],
+      "target_side": 1,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 12",
+        "FB-QE",
+        2,
+        10
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 12",
+        "FB-QE",
+        1,
+        10
+      ],
+      "target_side": 3,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 12",
+        "FB-QE",
+        2,
+        10
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 12",
+        "FB-QE",
+        2,
+        11
+      ],
+      "target_side": 4,
+      "type": "Track"
+    }
+  ],
+  "deferred": [
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        41,
+        83
+      ],
+      "sheet": "steppe-01.png",
+      "observation": {
+        "panel": 40,
+        "crossings": {
+          "4": "Low Capacity Railway",
+          "1": "Low Capacity Railway"
+        },
+        "name": null
+      },
+      "reasons": [
+        "Side 4: retained artwork label conflict",
+        "Side 4: neighboring verified transport has no saved crossing"
+      ]
+    }
+  ],
+  "backup": "mapping_backups\\before-target14197-corridors-h-20261127.zip",
+  "labels": [
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "FB-PE",
+        4,
+        56
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 3,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "FB-PE",
+        4,
+        56
+      ],
+      "side": 1,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 3,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "FB-PE",
+        4,
+        56
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 3,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "FB-PE",
+        4,
+        56
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 3,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "FB-PE",
+        4,
+        56
+      ],
+      "side": 4,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 3,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "FB-PE",
+        4,
+        56
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 3,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "FB-PE",
+        5,
+        55
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 5,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "FB-PE",
+        5,
+        55
+      ],
+      "side": 1,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 5,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "FB-PE",
+        5,
+        55
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 5,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "FB-PE",
+        5,
+        55
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 5,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "FB-PE",
+        5,
+        55
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 5,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "FB-PE",
+        5,
+        55
+      ],
+      "side": 5,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 5,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        23,
+        78
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 12,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        23,
+        78
+      ],
+      "side": 1,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 12,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        23,
+        78
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 12,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        23,
+        78
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 12,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        23,
+        78
+      ],
+      "side": 4,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 12,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        23,
+        78
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 12,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        26,
+        64
+      ],
+      "side": 0,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 13,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        26,
+        64
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 13,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        26,
+        64
+      ],
+      "side": 2,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 13,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        26,
+        64
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 13,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        26,
+        64
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 13,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        26,
+        64
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 13,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        29,
+        74
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 14,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        29,
+        74
+      ],
+      "side": 1,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 14,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        29,
+        74
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 14,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        29,
+        74
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 14,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        29,
+        74
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 14,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        29,
+        74
+      ],
+      "side": 5,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 14,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        30,
+        63
+      ],
+      "side": 0,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 15,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        30,
+        63
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 15,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        30,
+        63
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 15,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        30,
+        63
+      ],
+      "side": 3,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 15,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        30,
+        63
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 15,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        30,
+        63
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 15,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        36,
+        81
+      ],
+      "side": 0,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 23,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        36,
+        81
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 23,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        36,
+        81
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 23,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        36,
+        81
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 23,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        36,
+        81
+      ],
+      "side": 4,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 23,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        36,
+        81
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 23,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        39,
+        69
+      ],
+      "side": 0,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 25,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        39,
+        69
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 25,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        39,
+        69
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 25,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        39,
+        69
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 25,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        39,
+        69
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 25,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-PE",
+        39,
+        69
+      ],
+      "side": 5,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 25,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        24,
+        82
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 28,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        24,
+        82
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 28,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        24,
+        82
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 28,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        24,
+        82
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 28,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        24,
+        82
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 28,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        24,
+        82
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 28,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        26,
+        82
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 29,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        26,
+        82
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 29,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        26,
+        82
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 29,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        26,
+        82
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 29,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        26,
+        82
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 29,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        26,
+        82
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 29,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        26,
+        92
+      ],
+      "side": 0,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 30,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        26,
+        92
+      ],
+      "side": 1,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 30,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        26,
+        92
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 30,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        26,
+        92
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 30,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        26,
+        92
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 30,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        26,
+        92
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 30,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        31,
+        88
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 31,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        31,
+        88
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 31,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        31,
+        88
+      ],
+      "side": 2,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 31,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        31,
+        88
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 31,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        31,
+        88
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 31,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        31,
+        88
+      ],
+      "side": 5,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 31,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        37,
+        84
+      ],
+      "side": 0,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 36,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        37,
+        84
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 36,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        37,
+        84
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 36,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        37,
+        84
+      ],
+      "side": 3,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 36,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        37,
+        84
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 36,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        37,
+        84
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 36,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        38,
+        84
+      ],
+      "side": 0,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 37,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        38,
+        84
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 37,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        38,
+        84
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 37,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        38,
+        84
+      ],
+      "side": 3,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 37,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        38,
+        84
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 37,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        38,
+        84
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 37,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        40,
+        83
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 38,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        40,
+        83
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 38,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        40,
+        83
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 38,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        40,
+        83
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 38,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        40,
+        83
+      ],
+      "side": 4,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 38,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        40,
+        83
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 38,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        40,
+        86
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 39,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        40,
+        86
+      ],
+      "side": 1,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 39,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        40,
+        86
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 39,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        40,
+        86
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 39,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        40,
+        86
+      ],
+      "side": 4,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 39,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        40,
+        86
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 39,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        41,
+        84
+      ],
+      "side": 0,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 41,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        41,
+        84
+      ],
+      "side": 1,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 41,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        41,
+        84
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 41,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        41,
+        84
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 41,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        41,
+        84
+      ],
+      "side": 4,
+      "label": "Crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 41,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 11",
+        "MN-QE",
+        41,
+        84
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "evaluation",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 41,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-QE",
+        2,
+        9
+      ],
+      "side": 0,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 47,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-QE",
+        2,
+        9
+      ],
+      "side": 1,
+      "label": "Crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 47,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-QE",
+        2,
+        9
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 47,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-QE",
+        2,
+        9
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 47,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-QE",
+        2,
+        9
+      ],
+      "side": 4,
+      "label": "Crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 47,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-QE",
+        2,
+        9
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 47,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-QE",
+        2,
+        10
+      ],
+      "side": 0,
+      "label": "Crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 48,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-QE",
+        2,
+        10
+      ],
+      "side": 1,
+      "label": "Crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 48,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-QE",
+        2,
+        10
+      ],
+      "side": 2,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 48,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-QE",
+        2,
+        10
+      ],
+      "side": 3,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 48,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-QE",
+        2,
+        10
+      ],
+      "side": 4,
+      "label": "Crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 48,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    },
+    {
+      "kind": "transport",
+      "key": [
+        "Map 12",
+        "FB-QE",
+        2,
+        10
+      ],
+      "side": 5,
+      "label": "No crossing",
+      "role": "training",
+      "provenance": {
+        "sheet": "steppe-01.png",
+        "panel": 48,
+        "scope": "All six sides explicitly reviewed against native artwork"
+      }
+    }
+  ]
+}

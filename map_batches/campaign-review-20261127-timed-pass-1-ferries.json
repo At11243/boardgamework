@@ -1,0 +1,381 @@
+{
+  "source": "native_route_visual_20261127",
+  "reviewer": "assistant_direct_visual",
+  "manifest": "audits\\map_vision_pilot\\timed-review\\pass-1\\native-manifest.json",
+  "references": [
+    "UICFB.pdf PDF p4 Terrain Key: dashed Track, single-line Low Capacity Railway, double-line High Capacity Railway and dashed sea Ferry; original artwork at native resolution and 2x."
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 13122,
+    "terrain_verified": 15612,
+    "details_verified": 13277,
+    "transport_verified": 16568
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 13125,
+    "terrain_verified": 15612,
+    "details_verified": 13277,
+    "transport_verified": 16571
+  },
+  "newly_complete": 3,
+  "edits": [
+    {
+      "key": [
+        "Map 5",
+        "FB-PG",
+        41,
+        51
+      ],
+      "sheet": "lake-sea-01.png",
+      "image_sha256": "640592a6f0195f7b2edb6b4d9332f07d283f24aefea2caeda6a0fec79caa9322",
+      "panel": 1,
+      "before": {
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "surface": "Water",
+        "review_status": "Verified",
+        "transport_review_status": "In progress",
+        "map_review": {
+          "batch": "map5_open_sea_20261031",
+          "reference": "FB-PG:0031",
+          "confidence": 0.98,
+          "evidence": "Native Map 05.BHB.png inspected. Pure open sea/water in Norwegian Sea / Barents / Gulf of Bothnia; zero land, settlement, port, or transport features.",
+          "rule_source": "UICFB.pdf p4 Lake/Sea open water",
+          "scope": "Map hex metadata only; no gameplay implementation."
+        },
+        "weather_zone": "CC12"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossing_sides": [
+        1,
+        3
+      ],
+      "route_type": "Ferry",
+      "scope": "Transport only; all six sides explicitly reviewed. Typed route crossings saved at both matching endpoints."
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-PG",
+        45,
+        76
+      ],
+      "sheet": "lake-sea-01.png",
+      "image_sha256": "640592a6f0195f7b2edb6b4d9332f07d283f24aefea2caeda6a0fec79caa9322",
+      "panel": 4,
+      "before": {
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "surface": "Water",
+        "review_status": "Verified",
+        "transport_review_status": "In progress",
+        "map_review": {
+          "batch": "map5_open_sea_20261031",
+          "reference": "FB-PG:2527",
+          "confidence": 0.98,
+          "evidence": "Native Map 05.BHB.png inspected. Pure open sea/water in Norwegian Sea / Barents / Gulf of Bothnia; zero land, settlement, port, or transport features.",
+          "rule_source": "UICFB.pdf p4 Lake/Sea open water",
+          "scope": "Map hex metadata only; no gameplay implementation."
+        },
+        "weather_zone": "CC20"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossing_sides": [
+        4,
+        1
+      ],
+      "route_type": "Ferry",
+      "scope": "Transport only; all six sides explicitly reviewed. Typed route crossings saved at both matching endpoints."
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-PG",
+        55,
+        54
+      ],
+      "sheet": "lake-sea-01.png",
+      "image_sha256": "640592a6f0195f7b2edb6b4d9332f07d283f24aefea2caeda6a0fec79caa9322",
+      "panel": 6,
+      "before": {
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "surface": "Water",
+        "review_status": "Verified",
+        "transport_review_status": "In progress",
+        "map_review": {
+          "batch": "map5_open_sea_20261031",
+          "reference": "FB-PG:0317",
+          "confidence": 0.98,
+          "evidence": "Native Map 05.BHB.png inspected. Pure open sea/water in Norwegian Sea / Barents / Gulf of Bothnia; zero land, settlement, port, or transport features.",
+          "rule_source": "UICFB.pdf p4 Lake/Sea open water",
+          "scope": "Map hex metadata only; no gameplay implementation."
+        },
+        "weather_zone": "CC15"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_route_visual_20261127"
+      },
+      "crossing_sides": [
+        5,
+        2
+      ],
+      "route_type": "Ferry",
+      "scope": "Transport only; all six sides explicitly reviewed. Typed route crossings saved at both matching endpoints."
+    }
+  ],
+  "added_connections": [
+    {
+      "source_key": [
+        "Map 5",
+        "FB-PG",
+        41,
+        51
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 5",
+        "FB-PG",
+        41,
+        52
+      ],
+      "target_side": 4,
+      "type": "Ferry"
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "FB-PG",
+        41,
+        51
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 5",
+        "FB-PG",
+        42,
+        51
+      ],
+      "target_side": 0,
+      "type": "Ferry"
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "FB-PG",
+        45,
+        76
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 5",
+        "FB-PG",
+        45,
+        75
+      ],
+      "target_side": 1,
+      "type": "Ferry"
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "FB-PG",
+        45,
+        76
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 5",
+        "FB-PG",
+        45,
+        77
+      ],
+      "target_side": 4,
+      "type": "Ferry"
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "FB-PG",
+        55,
+        54
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 5",
+        "FB-PG",
+        54,
+        54
+      ],
+      "target_side": 2,
+      "type": "Ferry"
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "FB-PG",
+        55,
+        54
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 5",
+        "FB-PG",
+        56,
+        55
+      ],
+      "target_side": 5,
+      "type": "Ferry"
+    }
+  ],
+  "deferred": [
+    {
+      "sheet": "lake-sea-01.png",
+      "panel": 2,
+      "key": [
+        "Map 5",
+        "FB-PG",
+        42,
+        51
+      ],
+      "sides": [
+        0,
+        3
+      ],
+      "connections": [
+        {
+          "source_key": [
+            "Map 5",
+            "FB-PG",
+            42,
+            51
+          ],
+          "source_side": 0,
+          "target_key": [
+            "Map 5",
+            "FB-PG",
+            41,
+            51
+          ],
+          "target_side": 3,
+          "type": "Ferry"
+        }
+      ],
+      "deferral_reasons": [
+        "Side 3: no unique matching endpoint"
+      ]
+    },
+    {
+      "sheet": "lake-sea-01.png",
+      "panel": 3,
+      "key": [
+        "Map 5",
+        "FB-PG",
+        45,
+        51
+      ],
+      "sides": [
+        4,
+        1
+      ],
+      "connections": [
+        {
+          "source_key": [
+            "Map 5",
+            "FB-PG",
+            45,
+            51
+          ],
+          "source_side": 1,
+          "target_key": [
+            "Map 5",
+            "FB-PG",
+            45,
+            52
+          ],
+          "target_side": 4,
+          "type": "Ferry"
+        }
+      ],
+      "deferral_reasons": [
+        "Side 4: no unique matching endpoint"
+      ]
+    },
+    {
+      "sheet": "lake-sea-01.png",
+      "panel": 5,
+      "key": [
+        "Map 5",
+        "FB-PG",
+        45,
+        77
+      ],
+      "sides": [
+        4,
+        0,
+        2
+      ],
+      "connections": [
+        {
+          "source_key": [
+            "Map 5",
+            "FB-PG",
+            45,
+            77
+          ],
+          "source_side": 4,
+          "target_key": [
+            "Map 5",
+            "FB-PG",
+            45,
+            76
+          ],
+          "target_side": 1,
+          "type": "Ferry"
+        },
+        {
+          "source_key": [
+            "Map 5",
+            "FB-PG",
+            45,
+            77
+          ],
+          "source_side": 2,
+          "target_key": [
+            "Map 5",
+            "FB-PG",
+            46,
+            78
+          ],
+          "target_side": 5,
+          "type": "Ferry"
+        }
+      ],
+      "deferral_reasons": [
+        "Side 0: prior verified transport or empty-edge observation conflicts"
+      ]
+    }
+  ],
+  "original_transport_sha256": "71d020b2bbec5016fc289bfec2eacc2278f33b0e6fc54ad57be7df924f55f132",
+  "backup": "mapping_backups\\before-timed-pass-1-ferries-20261127.zip",
+  "checks": [
+    "Canonical playable targets and endpoints",
+    "Matching physical shared edges",
+    "No retained empty-edge conflicts",
+    "No additions against previously verified empty transport",
+    "All old connection objects and unknown fields preserved",
+    "Exact full-document comparisons and recovery ZIP integrity"
+  ]
+}

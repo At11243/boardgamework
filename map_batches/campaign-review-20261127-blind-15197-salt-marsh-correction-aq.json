@@ -1,0 +1,127 @@
+{
+  "before": {
+    "total": 34302,
+    "fully_verified": 15006,
+    "terrain_verified": 16371,
+    "details_verified": 15114,
+    "transport_verified": 18423
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 15006,
+    "terrain_verified": 16371,
+    "details_verified": 15114,
+    "transport_verified": 18423
+  },
+  "backup": "mapping_backups\\before-blind-15197-salt-marsh-correction-aq-20261128.zip",
+  "edits": [
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        40,
+        70
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "surface": "Land",
+        "terrain": [
+          "Sandy Desert"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "patch": {
+        "terrain": [
+          "Salt Marsh"
+        ],
+        "terrain_component_verification_source": "native_salt_marsh_correction_20261128"
+      },
+      "sheet": "arid-class-sandy desert-01.png",
+      "panel": 6,
+      "sheet_sha256": "a203a6c2fc5379aa09d08834696d43d7092c2c77f61bbd8fed7acd2a746dc7b2",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        43,
+        66
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "surface": "Land",
+        "terrain": [
+          "Sandy Desert"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "patch": {
+        "terrain": [
+          "Salt Marsh"
+        ],
+        "terrain_component_verification_source": "native_salt_marsh_correction_20261128"
+      },
+      "sheet": "arid-class-sandy desert-01.png",
+      "panel": 7,
+      "sheet_sha256": "a203a6c2fc5379aa09d08834696d43d7092c2c77f61bbd8fed7acd2a746dc7b2",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        40,
+        71
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "surface": "Land",
+        "terrain": [
+          "Sandy Desert"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_coherent_border_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_coherent_border_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_coherent_border_20261128"
+      },
+      "patch": {
+        "terrain": [
+          "Salt Marsh"
+        ],
+        "terrain_component_verification_source": "native_salt_marsh_correction_20261128"
+      },
+      "sheet": "arid-class-sandy desert-01.png",
+      "panel": 15,
+      "sheet_sha256": "a203a6c2fc5379aa09d08834696d43d7092c2c77f61bbd8fed7acd2a746dc7b2",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "new_record": false
+    }
+  ],
+  "terrain_sha256": "dda5d49414230cd82f1ed499bedef98b61063a751b8d7fb01877527f1b2f4b64",
+  "transport_sha256": "5f807b492cb2cedd46059c59db48499f1be1680b643a7fb07378c00863cd1d1f",
+  "reason": "Repeated pale reed tufts match Salt Marsh in UICFB PDF page 4 and on original Map 12. Original Sandy Desert signoffs are retained in the batch history. Details and transport have separate evidence and the three terrain readings remain verified."
+}

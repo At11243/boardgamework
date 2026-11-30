@@ -1,0 +1,838 @@
+{
+  "source": "native_single_component_20261127",
+  "manifest": "audits\\map_vision_pilot\\blind-15197-review\\new-single-manifest.json",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 14197,
+    "terrain_verified": 15819,
+    "details_verified": 14349,
+    "transport_verified": 17650
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 14211,
+    "terrain_verified": 15819,
+    "details_verified": 14352,
+    "transport_verified": 17661
+  },
+  "backup": "mapping_backups\\before-blind-15197-single-a-20261127.zip",
+  "edits": [
+    {
+      "key": [
+        "Map 2",
+        "BK-TJ",
+        45,
+        13
+      ],
+      "before": {
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "surface": "Water",
+        "review_status": "Verified",
+        "weather_zone": "A"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_single_component_20261127"
+      },
+      "sheet": "single-lake-sea-01.png",
+      "panel": 1,
+      "sheet_sha256": "247acdcca8430440409c97cec6c58d845a68040274bcd0919f704e044d244f06",
+      "note": "Coastal corner and grid contain no ferry strokes."
+    },
+    {
+      "key": [
+        "Map 2",
+        "HP-YF",
+        3,
+        50
+      ],
+      "before": {
+        "hexsides": {
+          "0": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Unknown",
+            "coastal_cliff": "Unknown",
+            "fortification": "Unknown",
+            "high_mountain": "Unknown",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Unknown",
+            "coastal_cliff": "Unknown",
+            "fortification": "Unknown",
+            "high_mountain": "Unknown",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Unknown",
+            "coastal_cliff": "Unknown",
+            "fortification": "Unknown",
+            "high_mountain": "Unknown",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Unknown",
+            "coastal_cliff": "Unknown",
+            "fortification": "Unknown",
+            "high_mountain": "Unknown",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Unknown",
+            "coastal_cliff": "Unknown",
+            "fortification": "Unknown",
+            "high_mountain": "Unknown",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Unknown",
+            "coastal_cliff": "Unknown",
+            "fortification": "Unknown",
+            "high_mountain": "Unknown",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "port": {
+          "anchorage": "Present",
+          "facilities": "Unknown",
+          "name": "",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null,
+          "type": "Unknown"
+        },
+        "review_status": "Verified",
+        "settlement": null,
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "weather_zone": "A"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_single_component_20261127"
+      },
+      "sheet": "single-lake-sea-01.png",
+      "panel": 42,
+      "sheet_sha256": "247acdcca8430440409c97cec6c58d845a68040274bcd0919f704e044d244f06",
+      "note": "Sea Ice and blue zone overprint, no ferry strokes."
+    },
+    {
+      "key": [
+        "Map 2",
+        "HP-YF",
+        15,
+        74
+      ],
+      "before": {
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "surface": "Water",
+        "review_status": "Verified",
+        "hexsides": {
+          "5": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "weather_zone": "A"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_single_component_20261127"
+      },
+      "sheet": "single-lake-sea-02.png",
+      "panel": 7,
+      "sheet_sha256": "4ae0737f76b4a63bcfb479c8c034d0aac1761daf703e93cb9d973614352e40c3",
+      "note": "Blue zone band, no ferry strokes by coast or corners."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        35,
+        64
+      ],
+      "before": {
+        "weather_zone": "CD2",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "review_status": "Verified",
+        "terrain_verification_source": "plain_water_v1"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_single_component_20261127"
+      },
+      "sheet": "single-lake-sea-03.png",
+      "panel": 19,
+      "sheet_sha256": "7860201463a29f63b8422f708eb394779c83fe4cdb6396cb39af135a106c47be",
+      "note": "Map 9 border corridor. Thick dark lines follow sides; no crossing or ferry stroke."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        36,
+        64
+      ],
+      "before": {
+        "weather_zone": "CD2",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "review_status": "Verified",
+        "terrain_verification_source": "plain_water_v1"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_single_component_20261127"
+      },
+      "sheet": "single-lake-sea-03.png",
+      "panel": 20,
+      "sheet_sha256": "7860201463a29f63b8422f708eb394779c83fe4cdb6396cb39af135a106c47be",
+      "note": "Map 9 border corridor. Thick dark lines follow sides; no crossing or ferry stroke."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        36,
+        65
+      ],
+      "before": {
+        "weather_zone": "CD2",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "review_status": "Verified",
+        "terrain_verification_source": "plain_water_v1"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_single_component_20261127"
+      },
+      "sheet": "single-lake-sea-03.png",
+      "panel": 21,
+      "sheet_sha256": "7860201463a29f63b8422f708eb394779c83fe4cdb6396cb39af135a106c47be",
+      "note": "Map 9 border corridor. Thick dark lines follow sides; no crossing or ferry stroke."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        36,
+        66
+      ],
+      "before": {
+        "weather_zone": "CD2",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "review_status": "Verified",
+        "terrain_verification_source": "plain_water_v1"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_single_component_20261127"
+      },
+      "sheet": "single-lake-sea-03.png",
+      "panel": 22,
+      "sheet_sha256": "7860201463a29f63b8422f708eb394779c83fe4cdb6396cb39af135a106c47be",
+      "note": "Map 9 border corridor. Thick dark lines follow sides; no crossing or ferry stroke."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        36,
+        67
+      ],
+      "before": {
+        "weather_zone": "CD2",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "review_status": "Verified",
+        "terrain_verification_source": "plain_water_v1"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_single_component_20261127"
+      },
+      "sheet": "single-lake-sea-03.png",
+      "panel": 23,
+      "sheet_sha256": "7860201463a29f63b8422f708eb394779c83fe4cdb6396cb39af135a106c47be",
+      "note": "Map 9 border corridor. Thick dark lines follow sides; no crossing or ferry stroke."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        37,
+        64
+      ],
+      "before": {
+        "weather_zone": "CD2",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "review_status": "Verified",
+        "terrain_verification_source": "plain_water_v1"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_single_component_20261127"
+      },
+      "sheet": "single-lake-sea-03.png",
+      "panel": 24,
+      "sheet_sha256": "7860201463a29f63b8422f708eb394779c83fe4cdb6396cb39af135a106c47be",
+      "note": "Map 9 border corridor. Thick dark lines follow sides; no crossing or ferry stroke."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        37,
+        65
+      ],
+      "before": {
+        "weather_zone": "CD2",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "review_status": "Verified",
+        "terrain_verification_source": "plain_water_v1"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_single_component_20261127"
+      },
+      "sheet": "single-lake-sea-03.png",
+      "panel": 25,
+      "sheet_sha256": "7860201463a29f63b8422f708eb394779c83fe4cdb6396cb39af135a106c47be",
+      "note": "Map 9 border corridor. Thick dark lines follow sides; no crossing or ferry stroke."
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-QG",
+        59,
+        94
+      ],
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Woods"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Verified",
+        "transport_review_status": "In progress",
+        "weather_zone": "CC26",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "inland_woods_steppe_20261126",
+        "detail_verification_source": "visual_details_followup_20261126"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_single_component_20261127"
+      },
+      "sheet": "single-woods-01.png",
+      "panel": 13,
+      "sheet_sha256": "b5b029b62e0a86ae82c171af515bfea5fe71401eed269a85f28982163f128eb9",
+      "note": "Woodland surrounds the target. Neighboring name is separate from transport."
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-QG",
+        27,
+        7
+      ],
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Woods"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "transport_review_status": "Verified",
+        "weather_zone": "SA27",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "inland_woods_steppe_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_single_component_20261127"
+      },
+      "sheet": "single-woods-01.png",
+      "panel": 16,
+      "sheet_sha256": "b5b029b62e0a86ae82c171af515bfea5fe71401eed269a85f28982163f128eb9",
+      "note": "Woodland and adjacent settlement lettering. No target symbol, river or border."
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-QG",
+        40,
+        6
+      ],
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Woods"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "transport_review_status": "Verified",
+        "weather_zone": "SA27",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "woods_cnn_native_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_single_component_20261127",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Kontorka"
+        }
+      },
+      "sheet": "single-woods-01.png",
+      "panel": 18,
+      "sheet_sha256": "b5b029b62e0a86ae82c171af515bfea5fe71401eed269a85f28982163f128eb9",
+      "note": "Kontorka white diamond and name. Target grid sides clear of other detail."
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SH",
+        4,
+        50
+      ],
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Woods",
+          "Lakes"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "transport_review_status": "Verified",
+        "weather_zone": "SA35",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_single_component_20261127"
+      },
+      "sheet": "single-woods+lakes-01.png",
+      "panel": 46,
+      "sheet_sha256": "80528896086490f064559258a9fa08f1197c46ba43e9841fe2316a46bd0e3283",
+      "note": "Woodland and isolated blue lake dots. No continuous side waterway or other target detail."
+    }
+  ]
+}

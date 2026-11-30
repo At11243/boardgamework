@@ -1,0 +1,37 @@
+{
+  "status": "applied",
+  "source": "cnn_screened_visual_20261127",
+  "report": "audits\\map_vision_pilot\\cnn-resumed-20261127\\verification_report.json",
+  "plan": "audits\\map_vision_pilot\\cnn-resumed-20261127\\applied_visual_plan.json",
+  "before": {
+    "total": 34302,
+    "terrain_verified": 14256,
+    "details_verified": 10229,
+    "transport_verified": 13444,
+    "fully_verified": 9935
+  },
+  "after": {
+    "total": 34302,
+    "terrain_verified": 14256,
+    "details_verified": 10932,
+    "transport_verified": 14162,
+    "fully_verified": 10653
+  },
+  "newly_complete": 718,
+  "prior_detail_reopenings": 41,
+  "net_gain_against_initial_9976": 677,
+  "remaining_to_1000_net_goal": 323,
+  "by_board": {
+    "Map 11": 1,
+    "Map 12": 96,
+    "Map 3": 105,
+    "Map 6": 4,
+    "Map 8": 19,
+    "Map 9": 493
+  },
+  "backup": "mapping_backups\\before-cnn-visual-pass-20261127.zip",
+  "saved_terrain_sha256": "7f78ab6ebb389dcffa11cb673988fcc67a454a03fe6d4694762993dfc90cca1e",
+  "unchanged_transport_sha256": "d590cf639e8db06ec47e165cd4b6932de62db9ec08853322a380e519ed964b9c",
+  "whole_document_preservation_and_exact_backup_checks": "passed",
+  "scope": "Terrain unchanged. Missing detail/transport statuses have explicit visual approvals; no CNN-only verification."
+}
