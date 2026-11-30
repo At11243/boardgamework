@@ -8,8 +8,8 @@ Native Python/PySide6 companion. Run commands from the project root using the pr
 2. Clone the project:
 
    ```powershell
-   git clone https://github.com/At11243/TSWW-Barbarossa.git
-   cd TSWW-Barbarossa
+   git clone https://github.com/At11243/boardgamework.git
+   cd boardgamework
    ```
 
 3. Privately transfer the original map and counter artwork and the reference PDFs into `assets` and `reference`. These licensed files are not in Git. The repository does contain the saved counter definitions, map geometry, terrain and transport data, and review work; keep the cloned `assets/counters/unit_definitions.json` if a copy asks about replacing it. Transfer any separately saved campaign JSON files too, if you use them.
