@@ -1,0 +1,1943 @@
+{
+  "source": "native_visual_20261129_target20197",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Each included native panel was visually checked against UICFB PDF page 4 for source ground, any visible settlements and shared features, and each of the six crossing approaches. The existing data and reciprocal endpoint guards remain active.",
+  "manifest": "tmp\\target20197\\clear09-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 19617,
+    "terrain_verified": 20825,
+    "details_verified": 19724,
+    "transport_verified": 22077
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 19627,
+    "terrain_verified": 20835,
+    "details_verified": 19734,
+    "transport_verified": 22087
+  },
+  "backup": "mapping_backups\\before-native-20261130-target20197-map09_quiet_c-20261128.zip",
+  "deferred": [
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        31,
+        56
+      ],
+      "panel": 29,
+      "sheet": "fresh-clear09-03.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "5b623d22899f034083fec0f8457635cc6242558e8c3bee289d77dfe35e1c8e5d",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        8,
+        2,
+        2,
+        1,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "reasons": [
+        "Side 1: ink-width check flags the artwork interpretation."
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "key": [
+        "Map 9",
+        "FB-QE",
+        51,
+        4
+      ],
+      "before": {
+        "weather_zone": "ST7"
+      },
+      "after": {
+        "weather_zone": "ST7",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QE",
+        51,
+        5
+      ],
+      "before": {
+        "weather_zone": "ST7"
+      },
+      "after": {
+        "weather_zone": "ST7",
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QE",
+        52,
+        4
+      ],
+      "before": {
+        "weather_zone": "ST7",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "after": {
+        "weather_zone": "ST7",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QE",
+        52,
+        5
+      ],
+      "before": {
+        "weather_zone": "ST7"
+      },
+      "after": {
+        "weather_zone": "ST7",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target20197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target20197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target20197",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Wadi"
+          },
+          "4": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QE",
+        52,
+        6
+      ],
+      "before": {
+        "weather_zone": "ST7"
+      },
+      "after": {
+        "weather_zone": "ST7",
+        "hexsides": {
+          "4": {
+            "waterway": "Wadi"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        39,
+        6
+      ],
+      "before": {
+        "weather_zone": "ST5"
+      },
+      "after": {
+        "weather_zone": "ST5",
+        "surface": "Land",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target20197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target20197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target20197"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        39,
+        7
+      ],
+      "before": {
+        "weather_zone": "ST8"
+      },
+      "after": {
+        "weather_zone": "ST8",
+        "hexsides": {
+          "2": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        40,
+        7
+      ],
+      "before": {
+        "weather_zone": "ST8"
+      },
+      "after": {
+        "weather_zone": "ST8",
+        "hexsides": {
+          "1": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        40,
+        8
+      ],
+      "before": {
+        "weather_zone": "ST8"
+      },
+      "after": {
+        "weather_zone": "ST8",
+        "surface": "Land",
+        "terrain": [
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target20197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target20197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target20197",
+        "hexsides": {
+          "1": {
+            "waterway": "Major River"
+          },
+          "2": {
+            "waterway": "Major River"
+          },
+          "3": {
+            "waterway": "Major River"
+          },
+          "4": {
+            "waterway": "Major River"
+          },
+          "5": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        40,
+        9
+      ],
+      "before": {
+        "weather_zone": "ST8"
+      },
+      "after": {
+        "weather_zone": "ST8",
+        "hexsides": {
+          "4": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        41,
+        7
+      ],
+      "before": {
+        "weather_zone": "ST8",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "after": {
+        "weather_zone": "ST8",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        41,
+        8
+      ],
+      "before": {
+        "weather_zone": "ST8",
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "after": {
+        "weather_zone": "ST8",
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        1,
+        33
+      ],
+      "before": {
+        "weather_zone": "CC35"
+      },
+      "after": {
+        "weather_zone": "CC35",
+        "surface": "Land",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target20197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target20197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target20197",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        1,
+        34
+      ],
+      "before": {
+        "weather_zone": "CC35"
+      },
+      "after": {
+        "weather_zone": "CC35",
+        "hexsides": {
+          "4": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        2,
+        34
+      ],
+      "before": {
+        "weather_zone": "CC35",
+        "hexsides": {
+          "4": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "after": {
+        "weather_zone": "CC35",
+        "hexsides": {
+          "4": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        3,
+        36
+      ],
+      "before": {
+        "weather_zone": "CC35"
+      },
+      "after": {
+        "weather_zone": "CC35",
+        "surface": "Land",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target20197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target20197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target20197"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        13,
+        19
+      ],
+      "before": {
+        "weather_zone": "CC31"
+      },
+      "after": {
+        "weather_zone": "CC31",
+        "surface": "Land",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target20197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target20197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target20197"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        26,
+        18
+      ],
+      "before": {
+        "weather_zone": "ST9"
+      },
+      "after": {
+        "weather_zone": "ST9",
+        "hexsides": {
+          "2": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        27,
+        17
+      ],
+      "before": {
+        "weather_zone": "ST9"
+      },
+      "after": {
+        "weather_zone": "ST9",
+        "hexsides": {
+          "1": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        27,
+        18
+      ],
+      "before": {
+        "weather_zone": "ST9"
+      },
+      "after": {
+        "weather_zone": "ST9",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target20197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target20197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target20197",
+        "hexsides": {
+          "3": {
+            "waterway": "Major River"
+          },
+          "4": {
+            "waterway": "Major River"
+          },
+          "5": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        28,
+        18
+      ],
+      "before": {
+        "weather_zone": "ST9",
+        "hexsides": {
+          "1": {
+            "waterway": "Major River"
+          },
+          "2": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "after": {
+        "weather_zone": "ST9",
+        "hexsides": {
+          "1": {
+            "waterway": "Major River"
+          },
+          "2": {
+            "waterway": "Major River"
+          },
+          "0": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        34,
+        24
+      ],
+      "before": {
+        "weather_zone": "ST8",
+        "hexsides": {
+          "4": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "after": {
+        "weather_zone": "ST8",
+        "hexsides": {
+          "4": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        35,
+        22
+      ],
+      "before": {
+        "weather_zone": "ST8",
+        "hexsides": {
+          "0": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "after": {
+        "weather_zone": "ST8",
+        "hexsides": {
+          "0": {
+            "waterway": "Major River"
+          },
+          "1": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        35,
+        23
+      ],
+      "before": {
+        "weather_zone": "ST8"
+      },
+      "after": {
+        "weather_zone": "ST8",
+        "surface": "Land",
+        "terrain": [
+          "Irrigation Intensive"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target20197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target20197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target20197",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Major River"
+          },
+          "3": {
+            "waterway": "Major River"
+          },
+          "4": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        35,
+        24
+      ],
+      "before": {
+        "weather_zone": "ST8",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "after": {
+        "weather_zone": "ST8",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        36,
+        23
+      ],
+      "before": {
+        "weather_zone": "ST8"
+      },
+      "after": {
+        "weather_zone": "ST8",
+        "hexsides": {
+          "0": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        36,
+        24
+      ],
+      "before": {
+        "weather_zone": "ST8",
+        "hexsides": {
+          "1": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "after": {
+        "weather_zone": "ST8",
+        "hexsides": {
+          "1": {
+            "waterway": "Major River"
+          },
+          "5": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        38,
+        13
+      ],
+      "before": {
+        "weather_zone": "ST8"
+      },
+      "after": {
+        "weather_zone": "ST8",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target20197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target20197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target20197"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        7,
+        64
+      ],
+      "before": {
+        "weather_zone": "ST12"
+      },
+      "after": {
+        "weather_zone": "ST12",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target20197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target20197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target20197"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        38,
+        13
+      ],
+      "panel": 1,
+      "sheet": "fresh-clear09-03.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "5b623d22899f034083fec0f8457635cc6242558e8c3bee289d77dfe35e1c8e5d",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QE",
+        52,
+        5
+      ],
+      "panel": 2,
+      "sheet": "fresh-clear09-03.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "5b623d22899f034083fec0f8457635cc6242558e8c3bee289d77dfe35e1c8e5d",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        1,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "0": "Minor River",
+        "4": "Minor River",
+        "5": "Minor River",
+        "1": "Wadi"
+      },
+      "water_widths": [
+        [
+          0,
+          7
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          8
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [
+        {
+          "side": 0,
+          "neighbor_key": [
+            "Map 9",
+            "FB-QE",
+            51,
+            5
+          ],
+          "neighbor_side": 3,
+          "field": "waterway",
+          "value": "Minor River"
+        },
+        {
+          "side": 1,
+          "neighbor_key": [
+            "Map 9",
+            "FB-QE",
+            52,
+            6
+          ],
+          "neighbor_side": 4,
+          "field": "waterway",
+          "value": "Wadi"
+        },
+        {
+          "side": 4,
+          "neighbor_key": [
+            "Map 9",
+            "FB-QE",
+            52,
+            4
+          ],
+          "neighbor_side": 1,
+          "field": "waterway",
+          "value": "Minor River"
+        },
+        {
+          "side": 5,
+          "neighbor_key": [
+            "Map 9",
+            "FB-QE",
+            51,
+            4
+          ],
+          "neighbor_side": 2,
+          "field": "waterway",
+          "value": "Minor River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        13,
+        19
+      ],
+      "panel": 3,
+      "sheet": "fresh-clear09-03.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "5b623d22899f034083fec0f8457635cc6242558e8c3bee289d77dfe35e1c8e5d",
+      "terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        27,
+        18
+      ],
+      "panel": 6,
+      "sheet": "fresh-clear09-03.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "5b623d22899f034083fec0f8457635cc6242558e8c3bee289d77dfe35e1c8e5d",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        2,
+        1,
+        0,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "3": "Major River",
+        "4": "Major River",
+        "5": "Major River"
+      },
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          0,
+          15
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [
+        {
+          "side": 3,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            28,
+            18
+          ],
+          "neighbor_side": 0,
+          "field": "waterway",
+          "value": "Major River"
+        },
+        {
+          "side": 4,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            27,
+            17
+          ],
+          "neighbor_side": 1,
+          "field": "waterway",
+          "value": "Major River"
+        },
+        {
+          "side": 5,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            26,
+            18
+          ],
+          "neighbor_side": 2,
+          "field": "waterway",
+          "value": "Major River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        7,
+        64
+      ],
+      "panel": 7,
+      "sheet": "fresh-clear09-03.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "5b623d22899f034083fec0f8457635cc6242558e8c3bee289d77dfe35e1c8e5d",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        1,
+        2,
+        2,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        3,
+        36
+      ],
+      "panel": 9,
+      "sheet": "fresh-clear09-03.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "5b623d22899f034083fec0f8457635cc6242558e8c3bee289d77dfe35e1c8e5d",
+      "terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        39,
+        6
+      ],
+      "panel": 15,
+      "sheet": "fresh-clear09-03.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "5b623d22899f034083fec0f8457635cc6242558e8c3bee289d77dfe35e1c8e5d",
+      "terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        1,
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        40,
+        8
+      ],
+      "panel": 17,
+      "sheet": "fresh-clear09-03.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "5b623d22899f034083fec0f8457635cc6242558e8c3bee289d77dfe35e1c8e5d",
+      "terrain": [
+        "Woods"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "1": "Major River",
+        "2": "Major River",
+        "3": "Major River",
+        "4": "Major River",
+        "5": "Major River"
+      },
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          0,
+          15
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [
+        {
+          "side": 1,
+          "neighbor_key": [
+            "Map 9",
+            "FB-QF",
+            40,
+            9
+          ],
+          "neighbor_side": 4,
+          "field": "waterway",
+          "value": "Major River"
+        },
+        {
+          "side": 2,
+          "neighbor_key": [
+            "Map 9",
+            "FB-QF",
+            41,
+            8
+          ],
+          "neighbor_side": 5,
+          "field": "waterway",
+          "value": "Major River"
+        },
+        {
+          "side": 3,
+          "neighbor_key": [
+            "Map 9",
+            "FB-QF",
+            41,
+            7
+          ],
+          "neighbor_side": 0,
+          "field": "waterway",
+          "value": "Major River"
+        },
+        {
+          "side": 4,
+          "neighbor_key": [
+            "Map 9",
+            "FB-QF",
+            40,
+            7
+          ],
+          "neighbor_side": 1,
+          "field": "waterway",
+          "value": "Major River"
+        },
+        {
+          "side": 5,
+          "neighbor_key": [
+            "Map 9",
+            "FB-QF",
+            39,
+            7
+          ],
+          "neighbor_side": 2,
+          "field": "waterway",
+          "value": "Major River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        35,
+        23
+      ],
+      "panel": 23,
+      "sheet": "fresh-clear09-03.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "5b623d22899f034083fec0f8457635cc6242558e8c3bee289d77dfe35e1c8e5d",
+      "terrain": [
+        "Irrigation Intensive"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "0": "Minor River",
+        "1": "Minor River",
+        "2": "Major River",
+        "3": "Major River",
+        "4": "Major River"
+      },
+      "water_widths": [
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          18
+        ],
+        [
+          0,
+          18
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [
+        {
+          "side": 0,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            34,
+            24
+          ],
+          "neighbor_side": 3,
+          "field": "waterway",
+          "value": "Minor River"
+        },
+        {
+          "side": 1,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            35,
+            24
+          ],
+          "neighbor_side": 4,
+          "field": "waterway",
+          "value": "Minor River"
+        },
+        {
+          "side": 2,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            36,
+            24
+          ],
+          "neighbor_side": 5,
+          "field": "waterway",
+          "value": "Major River"
+        },
+        {
+          "side": 3,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            36,
+            23
+          ],
+          "neighbor_side": 0,
+          "field": "waterway",
+          "value": "Major River"
+        },
+        {
+          "side": 4,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            35,
+            22
+          ],
+          "neighbor_side": 1,
+          "field": "waterway",
+          "value": "Major River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        1,
+        33
+      ],
+      "panel": 39,
+      "sheet": "fresh-clear09-03.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "5b623d22899f034083fec0f8457635cc6242558e8c3bee289d77dfe35e1c8e5d",
+      "terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        1,
+        3,
+        2,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "1": "Minor River",
+        "2": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [
+        {
+          "side": 1,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            1,
+            34
+          ],
+          "neighbor_side": 4,
+          "field": "waterway",
+          "value": "Minor River"
+        },
+        {
+          "side": 2,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            2,
+            34
+          ],
+          "neighbor_side": 5,
+          "field": "waterway",
+          "value": "Minor River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "02e1c10c72b2d7b386843abda7e18531cf2e0ed987d3ed4c2effb1c3ff68db75",
+  "transport_sha256": "cc5883b19eca2b27aaed41f76abb2d29eee2e7b79927a21b5dc1d7b93695376e"
+}

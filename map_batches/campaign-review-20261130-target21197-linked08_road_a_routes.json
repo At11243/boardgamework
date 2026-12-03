@@ -1,0 +1,1437 @@
+{
+  "source": "native_named_land_routes_20261128",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 20937,
+    "terrain_verified": 21960,
+    "details_verified": 20976,
+    "transport_verified": 23659
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 20937,
+    "terrain_verified": 21960,
+    "details_verified": 20976,
+    "transport_verified": 23664
+  },
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        14,
+        60
+      ],
+      "before": {
+        "weather_zone": "CC17",
+        "surface": "Land",
+        "terrain": [
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "bulk_land_woods_visual_20261126"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        3,
+        46
+      ],
+      "before": {
+        "weather_zone": "GP5"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        29,
+        55
+      ],
+      "before": {
+        "weather_zone": "CC17",
+        "surface": "Land",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "bulk_land_woods_visual_20261126"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        46,
+        62
+      ],
+      "before": {
+        "weather_zone": "CC"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        39,
+        65
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_pf_fronts_20261128"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    }
+  ],
+  "deferred": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        13,
+        69
+      ],
+      "reasons": [
+        {
+          "side": 3,
+          "reason": "Saved transport subtype or endpoint conflicts with artwork.",
+          "existing_connections": [
+            {
+              "source_key": [
+                "Map 8",
+                "FB-PF",
+                14,
+                69
+              ],
+              "source_side": 0,
+              "target_key": [
+                "Map 8",
+                "FB-PF",
+                13,
+                69
+              ],
+              "target_side": 3,
+              "type": "Broad Gauge Low Cap RR"
+            },
+            {
+              "source_key": [
+                "Map 8",
+                "FB-PF",
+                14,
+                69
+              ],
+              "source_side": 0,
+              "target_key": [
+                "Map 8",
+                "FB-PF",
+                13,
+                69
+              ],
+              "target_side": 3,
+              "type": "Broad Gauge Low Cap RR"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        3,
+        24
+      ],
+      "reasons": [
+        {
+          "side": 2,
+          "reason": "A verified transport record lacks the observed crossing.",
+          "existing_connections": []
+        }
+      ]
+    }
+  ],
+  "added_connections": [
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        14,
+        60
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        13,
+        60
+      ],
+      "target_side": 3,
+      "type": "Tarmac Road"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        3,
+        46
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        2,
+        47
+      ],
+      "target_side": 3,
+      "type": "Tarmac Road"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        29,
+        55
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        28,
+        55
+      ],
+      "target_side": 2,
+      "type": "Tarmac Road"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        46,
+        62
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        45,
+        62
+      ],
+      "target_side": 3,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        46,
+        62
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        47,
+        62
+      ],
+      "target_side": 5,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        46,
+        62
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        47,
+        61
+      ],
+      "target_side": 0,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        39,
+        65
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        39,
+        66
+      ],
+      "target_side": 4,
+      "type": "Tarmac Road"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        39,
+        65
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        40,
+        66
+      ],
+      "target_side": 5,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        39,
+        65
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        40,
+        65
+      ],
+      "target_side": 0,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        39,
+        65
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        38,
+        65
+      ],
+      "target_side": 2,
+      "type": "Low Capacity Railway"
+    }
+  ],
+  "backup": "mapping_backups\\before-native-20261130-target21197-linked08_road_a_routes-20261130.zip",
+  "artwork_observations": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        14,
+        60
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          7783.134,
+          1498.867
+        ],
+        [
+          7847.926,
+          1536.314
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 1,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        14,
+        60
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          7847.926,
+          1536.314
+        ],
+        [
+          7847.926,
+          1611.207
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 1,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        14,
+        60
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          7783.134,
+          1648.654
+        ],
+        [
+          7847.926,
+          1611.207
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 1,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        14,
+        60
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          7718.341,
+          1611.207
+        ],
+        [
+          7783.134,
+          1648.654
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 1,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        14,
+        60
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          7718.341,
+          1536.314
+        ],
+        [
+          7718.341,
+          1611.207
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 1,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        14,
+        60
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          7718.341,
+          1536.314
+        ],
+        [
+          7783.134,
+          1498.867
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 1,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        13,
+        69
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          9014.196,
+          1386.527
+        ],
+        [
+          9078.989,
+          1423.974
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 2,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        13,
+        69
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          9078.989,
+          1423.974
+        ],
+        [
+          9078.989,
+          1498.867
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 2,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        13,
+        69
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          9014.196,
+          1536.314
+        ],
+        [
+          9078.989,
+          1498.867
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 2,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        13,
+        69
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          8949.404,
+          1498.867
+        ],
+        [
+          9014.196,
+          1536.314
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 2,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        13,
+        69
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          8949.404,
+          1423.974
+        ],
+        [
+          8949.404,
+          1498.867
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 2,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        13,
+        69
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          8949.404,
+          1423.974
+        ],
+        [
+          9014.196,
+          1386.527
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 2,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        3,
+        46
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          6033.729,
+          263.127
+        ],
+        [
+          6098.521,
+          300.573
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 3,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        3,
+        46
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          6098.521,
+          300.573
+        ],
+        [
+          6098.521,
+          375.467
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 3,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        3,
+        46
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          6033.729,
+          412.914
+        ],
+        [
+          6098.521,
+          375.467
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 3,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        3,
+        46
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          5968.936,
+          375.467
+        ],
+        [
+          6033.729,
+          412.914
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 3,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        3,
+        46
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          5968.936,
+          300.573
+        ],
+        [
+          5968.936,
+          375.467
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 3,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        3,
+        46
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          5968.936,
+          300.573
+        ],
+        [
+          6033.729,
+          263.127
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 3,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        29,
+        55
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          7199.999,
+          3183.968
+        ],
+        [
+          7264.791,
+          3221.415
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 4,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        29,
+        55
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          7264.791,
+          3221.415
+        ],
+        [
+          7264.791,
+          3296.308
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 4,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        29,
+        55
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          7199.999,
+          3333.755
+        ],
+        [
+          7264.791,
+          3296.308
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 4,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        29,
+        55
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          7135.206,
+          3296.308
+        ],
+        [
+          7199.999,
+          3333.755
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 4,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        29,
+        55
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          7135.206,
+          3221.415
+        ],
+        [
+          7135.206,
+          3296.308
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 4,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        29,
+        55
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          7135.206,
+          3221.415
+        ],
+        [
+          7199.999,
+          3183.968
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 4,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        46,
+        62
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          8042.305,
+          5093.749
+        ],
+        [
+          8107.098,
+          5131.196
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 5,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "Crossing",
+      "subtype": "Low Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        46,
+        62
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          8107.098,
+          5131.196
+        ],
+        [
+          8107.098,
+          5206.089
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 5,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        46,
+        62
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          8042.305,
+          5243.536
+        ],
+        [
+          8107.098,
+          5206.089
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 5,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "Crossing",
+      "subtype": "Low Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        46,
+        62
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          7977.512,
+          5206.089
+        ],
+        [
+          8042.305,
+          5243.536
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 5,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        46,
+        62
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          7977.512,
+          5131.196
+        ],
+        [
+          7977.512,
+          5206.089
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 5,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        46,
+        62
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          7977.512,
+          5131.196
+        ],
+        [
+          8042.305,
+          5093.749
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 5,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        3,
+        24
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          3184.487,
+          264.082
+        ],
+        [
+          3249.252,
+          301.522
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 6,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        3,
+        24
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          3249.252,
+          301.522
+        ],
+        [
+          3249.252,
+          376.402
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 6,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        3,
+        24
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          3184.487,
+          413.842
+        ],
+        [
+          3249.252,
+          376.402
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 6,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        3,
+        24
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          3119.722,
+          376.402
+        ],
+        [
+          3184.487,
+          413.842
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 6,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        3,
+        24
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          3119.722,
+          301.522
+        ],
+        [
+          3119.722,
+          376.402
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 6,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        3,
+        24
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          3119.722,
+          301.522
+        ],
+        [
+          3184.487,
+          264.082
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 6,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        39,
+        65
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          8495.854,
+          4307.369
+        ],
+        [
+          8560.647,
+          4344.815
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 8,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        39,
+        65
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          8560.647,
+          4344.815
+        ],
+        [
+          8560.647,
+          4419.709
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 8,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        39,
+        65
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          8495.854,
+          4457.155
+        ],
+        [
+          8560.647,
+          4419.709
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 8,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        39,
+        65
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          8431.061,
+          4419.709
+        ],
+        [
+          8495.854,
+          4457.155
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 8,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "Crossing",
+      "subtype": "Low Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        39,
+        65
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          8431.061,
+          4344.815
+        ],
+        [
+          8431.061,
+          4419.709
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 8,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        39,
+        65
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          8431.061,
+          4344.815
+        ],
+        [
+          8495.854,
+          4307.369
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "rank-linked8-road-01.png",
+      "panel": 8,
+      "sheet_sha256": "f5e5b700f12095ee0b824174e53f19aed32dbf84ce5b7bdfefe453c6df6b262b",
+      "observation": "Crossing",
+      "subtype": "Low Capacity Railway"
+    }
+  ],
+  "terrain_sha256": "e3aa0673fbcc33b1f8e12a9db1098ed83fb32ab581af47d664a671ed2746311f",
+  "transport_sha256": "a42a68041dad71a58b58f28d3c2b6b8b75fbc98b77a81dfbd0a82191c94a8e2c",
+  "review_notes": "The original native approaches and their reciprocal crossings were visually checked against UICFB PDF page 4. Terrain and settlement fields in the complete group were checked on the same panels.",
+  "signoffs": "tmp\\target21197\\linked08_road_a_routes.json"
+}

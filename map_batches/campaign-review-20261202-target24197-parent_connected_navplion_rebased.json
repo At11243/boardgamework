@@ -1,0 +1,230 @@
+{
+  "source": "native_visual_20261202_target24197",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Each included native panel was visually checked against UICFB PDF page 4. The selected shoreline approaches show extended filled water. Printed rivers, borders, and land features outside those shores were reviewed separately. Existing component and reciprocal endpoint guards remain active.",
+  "manifest": "tmp\\target24197\\parent-land-coast-ports-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 25524,
+    "terrain_verified": 26111,
+    "details_verified": 25550,
+    "transport_verified": 28830
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 25525,
+    "terrain_verified": 26112,
+    "details_verified": 25551,
+    "transport_verified": 28830
+  },
+  "backup": "mapping_backups\\before-native-20261202-target24197-parent_connected_navplion_rebased-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        38,
+        45
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Greece",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "starting_nation": "Greece",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Mountain"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target24197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target24197",
+        "settlement": {
+          "name": "Navplion",
+          "type": "Point of Interest"
+        },
+        "port": {
+          "type": "Small Port",
+          "name": "Navplion",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        38,
+        45
+      ],
+      "panel": 19,
+      "sheet": "coastlandlandcoast11-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "d427538c0e193731df798ac82fca55d2f6703c066d7c65bfa5caef651f58774a",
+      "terrain": [
+        "Mountain"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        3,
+        3,
+        2,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Navplion",
+        "Point of Interest"
+      ],
+      "reviewed_port": {
+        "fields": {
+          "type": "Small Port",
+          "name": "Navplion",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "native_anchor_center": [
+          5830,
+          4344
+        ],
+        "native_hex_crop_sha256": "a0bc395d804e915f9b8b12ca9145acb6e45ce93c0a5fc28c0bf4a0cf1cd64f7e"
+      },
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "408599e38b663a3a6f75e36926a400d6d7437e0e583669036bc384cca826b469",
+  "transport_sha256": "404e13b3776c3b2a70c804973a01eec4e829065f5c4a5ecc6bf6f3b3b3298772",
+  "shoreline_signoffs": "tmp\\target24197\\parent_connected_navplion_rebased.json",
+  "shoreline_checks": [
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        38,
+        45
+      ],
+      "native_water_percentage_by_side": {
+        "3": 77,
+        "4": 37
+      }
+    }
+  ],
+  "native_connected_bank_checks": [
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        38,
+        45
+      ],
+      "side": 4,
+      "depth": 37,
+      "endpoint_margin": 3,
+      "banks": [
+        {
+          "flank": 0,
+          "near_pixels": 468,
+          "far_pixels": 321,
+          "max_depth": 37,
+          "far_span": 42
+        }
+      ],
+      "source_strip_sha256": "9e32c33dbb3d1c983648a0868e90c565841689478c279575d49213a4d7f86d97",
+      "ordinary_extent": 25
+    }
+  ],
+  "native_centerline_rechecks": [
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        38,
+        45
+      ],
+      "proofs": [
+        {
+          "accepted": false,
+          "coverage": 0.05333333333333334,
+          "native_span_pixels": [
+            1,
+            2,
+            1
+          ],
+          "source_strip_sha256": "af7915049f5c3e7edac95db39a5624018bb3bd8d83516c7bc39342f97d2c9c1b",
+          "side": 4,
+          "native_width": 2,
+          "review": "Visually read as an ordinary grid line."
+        }
+      ]
+    }
+  ]
+}

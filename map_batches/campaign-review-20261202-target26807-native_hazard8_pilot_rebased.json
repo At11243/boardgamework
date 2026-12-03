@@ -1,0 +1,1067 @@
+{
+  "source": "native_visual_20261202_target26807",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Original native markings match the combined printed navigation hazard described by UICFB PDF p4 and R16a 9.F.1, printed p63 / PDF p65. Ground, shoreline and other visible details were visually checked from the native source. Existing specific maritime hazard properties remain as saved.",
+  "manifest": "tmp\\target26807\\hazard-native-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 25913,
+    "terrain_verified": 26469,
+    "details_verified": 25939,
+    "transport_verified": 29009
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 25916,
+    "terrain_verified": 26472,
+    "details_verified": 25942,
+    "transport_verified": 29009
+  },
+  "backup": "mapping_backups\\before-native-20261202-target26807-native_hazard8_pilot_rebased-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        47,
+        77
+      ],
+      "before": {
+        "weather_zone": "ST1",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "ST1",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target26807",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target26807",
+        "navigation_hazard": "Present"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        47,
+        78
+      ],
+      "before": {
+        "weather_zone": "ST1",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "ST1",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target26807",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target26807",
+        "navigation_hazard": "Present"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        2,
+        29
+      ],
+      "before": {
+        "weather_zone": "GP5",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Germany"
+      },
+      "after": {
+        "weather_zone": "GP5",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Germany",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target26807",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target26807",
+        "settlement": {
+          "name": "Ueckermünde",
+          "type": "Point of Interest"
+        },
+        "navigation_hazard": "Present"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        47,
+        77
+      ],
+      "panel": 1,
+      "sheet": "phazardshore8-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "daf0d3ae14321dad238f617c5e1101ca6ee11735809c94387ec6a890bad8532f",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        4,
+        1,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "reviewed_navigation_hazard": {
+        "native_crop_sha256": "ea63c2763ece8ccb01a1f30389da1835b3ab0cd6b910240b38e194df02e82af5",
+        "native_stipple_components": [
+          [
+            75,
+            112,
+            3,
+            2,
+            5
+          ],
+          [
+            119,
+            109,
+            3,
+            3,
+            7
+          ],
+          [
+            122,
+            83,
+            4,
+            2,
+            6
+          ],
+          [
+            32,
+            108,
+            3,
+            2,
+            4
+          ],
+          [
+            77,
+            137,
+            2,
+            3,
+            6
+          ],
+          [
+            50,
+            120,
+            4,
+            2,
+            7
+          ],
+          [
+            17,
+            90,
+            4,
+            3,
+            9
+          ],
+          [
+            62,
+            77,
+            4,
+            3,
+            9
+          ],
+          [
+            71,
+            77,
+            2,
+            3,
+            5
+          ],
+          [
+            65,
+            130,
+            4,
+            3,
+            8
+          ],
+          [
+            35,
+            124,
+            4,
+            3,
+            10
+          ],
+          [
+            61,
+            107,
+            4,
+            2,
+            7
+          ],
+          [
+            28,
+            119,
+            4,
+            2,
+            6
+          ],
+          [
+            64,
+            137,
+            3,
+            3,
+            7
+          ],
+          [
+            17,
+            97,
+            3,
+            2,
+            5
+          ],
+          [
+            47,
+            88,
+            4,
+            3,
+            8
+          ],
+          [
+            87,
+            129,
+            2,
+            2,
+            3
+          ],
+          [
+            129,
+            80,
+            3,
+            3,
+            7
+          ],
+          [
+            112,
+            109,
+            4,
+            2,
+            6
+          ],
+          [
+            91,
+            114,
+            4,
+            3,
+            9
+          ],
+          [
+            96,
+            94,
+            4,
+            2,
+            6
+          ],
+          [
+            26,
+            78,
+            2,
+            2,
+            3
+          ],
+          [
+            69,
+            107,
+            3,
+            2,
+            5
+          ],
+          [
+            50,
+            110,
+            3,
+            4,
+            9
+          ],
+          [
+            57,
+            99,
+            4,
+            2,
+            7
+          ],
+          [
+            113,
+            97,
+            4,
+            2,
+            7
+          ],
+          [
+            82,
+            143,
+            4,
+            2,
+            5
+          ],
+          [
+            129,
+            100,
+            3,
+            3,
+            7
+          ],
+          [
+            25,
+            97,
+            2,
+            3,
+            5
+          ],
+          [
+            105,
+            89,
+            4,
+            2,
+            7
+          ],
+          [
+            126,
+            113,
+            3,
+            3,
+            7
+          ],
+          [
+            103,
+            104,
+            3,
+            3,
+            7
+          ],
+          [
+            58,
+            68,
+            3,
+            2,
+            5
+          ],
+          [
+            49,
+            102,
+            4,
+            2,
+            6
+          ],
+          [
+            114,
+            81,
+            3,
+            3,
+            7
+          ],
+          [
+            106,
+            110,
+            2,
+            4,
+            7
+          ],
+          [
+            54,
+            84,
+            2,
+            3,
+            6
+          ],
+          [
+            76,
+            86,
+            3,
+            3,
+            7
+          ],
+          [
+            57,
+            128,
+            2,
+            3,
+            6
+          ],
+          [
+            96,
+            128,
+            3,
+            2,
+            5
+          ],
+          [
+            24,
+            110,
+            5,
+            3,
+            10
+          ],
+          [
+            104,
+            127,
+            3,
+            2,
+            4
+          ],
+          [
+            79,
+            127,
+            3,
+            3,
+            7
+          ],
+          [
+            82,
+            97,
+            3,
+            2,
+            5
+          ],
+          [
+            114,
+            88,
+            2,
+            3,
+            5
+          ],
+          [
+            91,
+            97,
+            3,
+            2,
+            5
+          ],
+          [
+            70,
+            90,
+            3,
+            3,
+            7
+          ],
+          [
+            64,
+            94,
+            4,
+            2,
+            7
+          ],
+          [
+            102,
+            83,
+            2,
+            2,
+            3
+          ],
+          [
+            110,
+            123,
+            4,
+            2,
+            7
+          ],
+          [
+            41,
+            118,
+            3,
+            2,
+            4
+          ],
+          [
+            52,
+            94,
+            3,
+            2,
+            5
+          ],
+          [
+            74,
+            119,
+            3,
+            2,
+            4
+          ],
+          [
+            64,
+            121,
+            3,
+            2,
+            5
+          ],
+          [
+            65,
+            70,
+            4,
+            2,
+            7
+          ],
+          [
+            72,
+            127,
+            4,
+            2,
+            6
+          ],
+          [
+            81,
+            117,
+            2,
+            2,
+            3
+          ],
+          [
+            39,
+            36,
+            3,
+            3,
+            6
+          ],
+          [
+            86,
+            85,
+            3,
+            2,
+            5
+          ],
+          [
+            89,
+            138,
+            2,
+            2,
+            3
+          ],
+          [
+            103,
+            76,
+            3,
+            2,
+            4
+          ],
+          [
+            101,
+            121,
+            3,
+            2,
+            4
+          ]
+        ],
+        "native_stipple_pixels": 374,
+        "covered_land": 4081
+      },
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        47,
+        78
+      ],
+      "panel": 4,
+      "sheet": "phazardshore8-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "daf0d3ae14321dad238f617c5e1101ca6ee11735809c94387ec6a890bad8532f",
+      "terrain": [
+        "Swamp"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "reviewed_navigation_hazard": {
+        "native_crop_sha256": "8bc951ca578d674810873247da611e76a85f1d3a2b3ab43ed29b05428c4b509e",
+        "native_stipple_components": [
+          [
+            35,
+            80,
+            4,
+            3,
+            8
+          ],
+          [
+            17,
+            103,
+            3,
+            2,
+            6
+          ],
+          [
+            27,
+            116,
+            3,
+            3,
+            6
+          ],
+          [
+            29,
+            86,
+            3,
+            4,
+            9
+          ],
+          [
+            24,
+            93,
+            2,
+            3,
+            5
+          ],
+          [
+            44,
+            107,
+            3,
+            3,
+            6
+          ],
+          [
+            41,
+            88,
+            3,
+            3,
+            6
+          ],
+          [
+            15,
+            79,
+            3,
+            3,
+            7
+          ],
+          [
+            42,
+            98,
+            4,
+            3,
+            8
+          ],
+          [
+            16,
+            109,
+            4,
+            3,
+            7
+          ],
+          [
+            34,
+            109,
+            3,
+            3,
+            7
+          ],
+          [
+            35,
+            95,
+            3,
+            2,
+            4
+          ],
+          [
+            19,
+            117,
+            3,
+            3,
+            7
+          ],
+          [
+            50,
+            99,
+            3,
+            2,
+            4
+          ]
+        ],
+        "native_stipple_pixels": 90,
+        "covered_land": 8817
+      },
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        2,
+        29
+      ],
+      "panel": 5,
+      "sheet": "phazardshore8-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "daf0d3ae14321dad238f617c5e1101ca6ee11735809c94387ec6a890bad8532f",
+      "terrain": [
+        "Woods"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        3,
+        3,
+        3,
+        2,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Ueckermünde",
+        "Point of Interest"
+      ],
+      "reviewed_navigation_hazard": {
+        "native_crop_sha256": "8b361436149b4e8c0a3d9e39035a45b93481be93825ee69d5a086bce216f78e8",
+        "native_stipple_components": [
+          [
+            94,
+            53,
+            4,
+            3,
+            9
+          ],
+          [
+            113,
+            53,
+            2,
+            2,
+            4
+          ],
+          [
+            92,
+            67,
+            3,
+            4,
+            8
+          ],
+          [
+            106,
+            38,
+            4,
+            3,
+            8
+          ],
+          [
+            105,
+            67,
+            3,
+            2,
+            4
+          ],
+          [
+            84,
+            68,
+            2,
+            3,
+            4
+          ],
+          [
+            114,
+            62,
+            3,
+            2,
+            4
+          ],
+          [
+            69,
+            53,
+            4,
+            3,
+            6
+          ],
+          [
+            125,
+            47,
+            3,
+            2,
+            4
+          ],
+          [
+            76,
+            58,
+            3,
+            2,
+            4
+          ],
+          [
+            129,
+            66,
+            2,
+            2,
+            3
+          ],
+          [
+            101,
+            51,
+            4,
+            2,
+            5
+          ],
+          [
+            115,
+            44,
+            4,
+            3,
+            8
+          ],
+          [
+            118,
+            114,
+            3,
+            3,
+            5
+          ],
+          [
+            119,
+            51,
+            3,
+            3,
+            5
+          ]
+        ],
+        "native_stipple_pixels": 81,
+        "covered_land": 8186
+      },
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "bb101a5231de6dba7c3c6c0efd9e6f3816ef8b978c11ddf5e4cde584c47a6afa",
+  "transport_sha256": "9bcf115e12311d158248d0cfdd3dfb5a10c223f3fa327e88227dd2a48f5c4648",
+  "reviews": [
+    {
+      "sheet": "names-phazardshore8-01.png",
+      "image_sha256": "2e9c8e5c5bbca4b6cd2ef6bcedc27b654838901020ffc2695d4d4f0357751ffd"
+    }
+  ],
+  "shoreline_signoffs": "tmp\\target26807\\native_hazard8_pilot_rebased.json",
+  "shoreline_checks": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        47,
+        77
+      ],
+      "native_water_percentage_by_side": {
+        "0": 100,
+        "1": 45,
+        "2": 66,
+        "3": 86,
+        "4": 86,
+        "5": 100
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        47,
+        78
+      ],
+      "native_water_percentage_by_side": {
+        "0": 71,
+        "4": 45,
+        "5": 100
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "HP-C",
+        2,
+        29
+      ],
+      "native_water_percentage_by_side": {
+        "0": 62,
+        "1": 50
+      }
+    }
+  ],
+  "native_centerline_rechecks": []
+}

@@ -1,0 +1,1041 @@
+{
+  "source": "native_visual_20261202_target24197",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Each included native panel was visually checked against UICFB PDF page 4 for source ground, any visible settlements and shared features, and each of the six crossing approaches. The existing data and reciprocal endpoint guards remain active.",
+  "manifest": "tmp\\target24197\\centerline-compatible-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 24872,
+    "terrain_verified": 25506,
+    "details_verified": 24906,
+    "transport_verified": 28726
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 24873,
+    "terrain_verified": 25507,
+    "details_verified": 24907,
+    "transport_verified": 28726
+  },
+  "backup": "mapping_backups\\before-native-20261202-target24197-centerv5b_native_recheck_rebased-20261128.zip",
+  "deferred": [
+    {
+      "key": [
+        "Map 5",
+        "FB-PG",
+        71,
+        51
+      ],
+      "panel": 25,
+      "sheet": "centerv5-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 05.BHB.png",
+        "sha256": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868"
+      },
+      "sheet_sha256": "6f2cf41f8abc45f9a90f85aa54a478a5a2478da59750cc8b846f52604cf20978",
+      "terrain": [
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {
+        "2": "International Border",
+        "3": "International Border",
+        "4": "International Border"
+      },
+      "widths": [
+        2,
+        1,
+        13,
+        13,
+        13,
+        5
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "4": "Minor River",
+        "3": "Major River"
+      },
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "reasons": [
+        "Side 2: continuous water ink needs a supported artwork interpretation."
+      ]
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-OG",
+        69,
+        50
+      ],
+      "panel": 27,
+      "sheet": "centerv5-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 05.BHB.png",
+        "sha256": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868"
+      },
+      "sheet_sha256": "6f2cf41f8abc45f9a90f85aa54a478a5a2478da59750cc8b846f52604cf20978",
+      "terrain": [
+        "Clear"
+      ],
+      "surface": "Land",
+      "borders": {
+        "2": "International Border",
+        "3": "International Border",
+        "4": "International Border",
+        "5": "International Border"
+      },
+      "widths": [
+        2,
+        2,
+        13,
+        13,
+        13,
+        14
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "4": "Minor River",
+        "2": "Major River"
+      },
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Pagegiai",
+        "Point of Interest"
+      ],
+      "reasons": [
+        "Side 3: continuous water ink needs a supported artwork interpretation."
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "key": [
+        "Map 5",
+        "HP-C",
+        50,
+        28
+      ],
+      "before": {
+        "hexsides": {
+          "5": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "surface": "Land",
+        "terrain": [
+          "Steppe",
+          "Lakes"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "review_status": "Suggested",
+        "transport_review_status": "In progress",
+        "weather_zone": "CC10",
+        "starting_nation": "Sweden"
+      },
+      "after": {
+        "hexsides": {
+          "5": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "surface": "Land",
+        "terrain": [
+          "Steppe",
+          "Lakes"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "review_status": "Suggested",
+        "transport_review_status": "In progress",
+        "weather_zone": "CC10",
+        "starting_nation": "Sweden"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 5",
+        "HP-C",
+        50,
+        29
+      ],
+      "before": {
+        "hexsides": {
+          "5": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "surface": "Land",
+        "terrain": [
+          "Steppe",
+          "Lakes"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "review_status": "Suggested",
+        "weather_zone": "CC10",
+        "starting_nation": "Sweden"
+      },
+      "after": {
+        "hexsides": {
+          "5": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "surface": "Land",
+        "terrain": [
+          "Steppe",
+          "Lakes"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "review_status": "Suggested",
+        "weather_zone": "CC10",
+        "starting_nation": "Sweden"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 5",
+        "HP-C",
+        51,
+        28
+      ],
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Steppe",
+          "Lakes"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "weather_zone": "CC10",
+        "starting_nation": "Sweden",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "surface": "Land",
+        "terrain": [
+          "Lakes"
+        ],
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Lerum"
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Verified",
+        "weather_zone": "CC10",
+        "starting_nation": "Sweden",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target24197",
+        "details_verification_source": "native_visual_20261202_target24197"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 5",
+        "HP-C",
+        51,
+        28
+      ],
+      "panel": 9,
+      "sheet": "centerv5-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 05.BHB.png",
+        "sha256": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868"
+      },
+      "sheet_sha256": "6f2cf41f8abc45f9a90f85aa54a478a5a2478da59750cc8b846f52604cf20978",
+      "terrain": [
+        "Lakes"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "0": "Minor River",
+        "5": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          7
+        ]
+      ],
+      "compact_lake_spans": [
+        38.753793038169,
+        12.0,
+        11.159946354623571,
+        6.560971907365998,
+        6.0,
+        72.69444091310353
+      ],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Lerum",
+        "Point of Interest"
+      ],
+      "paired": [],
+      "observations": [
+        {
+          "side": 0,
+          "neighbor_key": [
+            "Map 5",
+            "HP-C",
+            50,
+            29
+          ],
+          "neighbor_side": 3,
+          "field": "waterway",
+          "value": "Minor River"
+        },
+        {
+          "side": 5,
+          "neighbor_key": [
+            "Map 5",
+            "HP-C",
+            50,
+            28
+          ],
+          "neighbor_side": 2,
+          "field": "waterway",
+          "value": "Minor River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "e104a027cea3028fd4f8cd99f28863d839adafd58f59b7c38d2e43b40a5f1d43",
+  "transport_sha256": "c5dd5a0556a715afbde1fbb688413473dfb28faea219544874d7acb70e013de3",
+  "native_positive_border_pigment_checks": [
+    {
+      "key": [
+        "Map 5",
+        "FB-PG",
+        71,
+        51
+      ],
+      "positive_checks": [
+        {
+          "side": 2,
+          "border": "International Border",
+          "accepted": true,
+          "coverage": 1.0,
+          "native_span_pixels": [
+            75
+          ],
+          "source_strip_sha256": "b999b28fb704cfbfcf29317135142395bb564d6930e8a1e879df0c27664eb5ae"
+        },
+        {
+          "side": 3,
+          "border": "International Border",
+          "accepted": true,
+          "coverage": 1.0,
+          "native_span_pixels": [
+            75
+          ],
+          "source_strip_sha256": "97e7e974c1f2b0990472c7b7b796c7028cb5d70930dd4dd6dc8b6c697d7088f3"
+        },
+        {
+          "side": 4,
+          "border": "International Border",
+          "accepted": true,
+          "coverage": 0.8933333333333333,
+          "native_span_pixels": [
+            38,
+            29
+          ],
+          "source_strip_sha256": "4fd1b3d1bcedc19d8ae1a640a5d2edc1d678e78737ea7bb7d5c8d5b395cc3c3b"
+        }
+      ]
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-OG",
+        69,
+        50
+      ],
+      "positive_checks": [
+        {
+          "side": 2,
+          "border": "International Border",
+          "accepted": true,
+          "coverage": 1.0,
+          "native_span_pixels": [
+            75
+          ],
+          "source_strip_sha256": "bcb7a902f2651fe95c6742b160c02843e1fda4048b749f3bc38d137740d8d246"
+        },
+        {
+          "side": 3,
+          "border": "International Border",
+          "accepted": true,
+          "coverage": 1.0,
+          "native_span_pixels": [
+            75
+          ],
+          "source_strip_sha256": "66cdd09dd47d50f2e49f52ffb1a171912c5eeb55e43896aa6be3ae05a18bc492"
+        },
+        {
+          "side": 4,
+          "border": "International Border",
+          "accepted": true,
+          "coverage": 1.0,
+          "native_span_pixels": [
+            75
+          ],
+          "source_strip_sha256": "9deffca511e8cdb91ea0d24e65d7b3e859e4bd774d0302fff6396f1f7ef8d965"
+        },
+        {
+          "side": 5,
+          "border": "International Border",
+          "accepted": true,
+          "coverage": 1.0,
+          "native_span_pixels": [
+            75
+          ],
+          "source_strip_sha256": "e7d121079828dcafc10c230c95be6605fee470e6e5d36e7a3c00dca44906ad63"
+        }
+      ]
+    }
+  ],
+  "native_centerline_rechecks": [
+    {
+      "key": [
+        "Map 5",
+        "HP-C",
+        51,
+        28
+      ],
+      "proofs": [
+        {
+          "accepted": false,
+          "coverage": 0.09333333333333334,
+          "native_span_pixels": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "source_strip_sha256": "9dee961b6234df2e2b7846f4248a9195e231d1787469840daa0134841446dcd8",
+          "side": 4,
+          "native_width": 2,
+          "review": "Visually read as an ordinary grid line."
+        }
+      ]
+    }
+  ]
+}

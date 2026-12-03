@@ -1,0 +1,422 @@
+{
+  "source": "native_named_land_routes_20261128",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 18963,
+    "terrain_verified": 20175,
+    "details_verified": 19070,
+    "transport_verified": 21452
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 18965,
+    "terrain_verified": 20177,
+    "details_verified": 19072,
+    "transport_verified": 21454
+  },
+  "edits": [
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        3,
+        13
+      ],
+      "before": {
+        "weather_zone": "MW"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        3,
+        14
+      ],
+      "before": {
+        "weather_zone": "MW"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_named_land_routes_20261128",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Suvorovskaya"
+        }
+      },
+      "new_record": false
+    }
+  ],
+  "deferred": [],
+  "added_connections": [
+    {
+      "source_key": [
+        "Map 12",
+        "FB-RE",
+        3,
+        13
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 12",
+        "FB-RE",
+        3,
+        12
+      ],
+      "target_side": 1,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 12",
+        "FB-RE",
+        3,
+        14
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 12",
+        "FB-RE",
+        3,
+        15
+      ],
+      "target_side": 4,
+      "type": "Track"
+    }
+  ],
+  "backup": "mapping_backups\\before-native-20261129-target19197-map12_plain_j-20261129.zip",
+  "artwork_observations": [
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        3,
+        13
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 12",
+        [
+          1687.405,
+          291.127
+        ],
+        [
+          1752.198,
+          328.573
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "fresh-long12next-06.png",
+      "panel": 7,
+      "sheet_sha256": "eb5797cdf25fedd65d44d7e020c2fc38637b4203683fcc8e561e3af902dd0ac1",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        3,
+        13
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 12",
+        [
+          1752.198,
+          328.573
+        ],
+        [
+          1752.198,
+          403.467
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "fresh-long12next-06.png",
+      "panel": 7,
+      "sheet_sha256": "eb5797cdf25fedd65d44d7e020c2fc38637b4203683fcc8e561e3af902dd0ac1",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        3,
+        13
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 12",
+        [
+          1687.405,
+          440.914
+        ],
+        [
+          1752.198,
+          403.467
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "fresh-long12next-06.png",
+      "panel": 7,
+      "sheet_sha256": "eb5797cdf25fedd65d44d7e020c2fc38637b4203683fcc8e561e3af902dd0ac1",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        3,
+        13
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 12",
+        [
+          1622.612,
+          403.467
+        ],
+        [
+          1687.405,
+          440.914
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "fresh-long12next-06.png",
+      "panel": 7,
+      "sheet_sha256": "eb5797cdf25fedd65d44d7e020c2fc38637b4203683fcc8e561e3af902dd0ac1",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        3,
+        13
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 12",
+        [
+          1622.612,
+          328.573
+        ],
+        [
+          1622.612,
+          403.467
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "fresh-long12next-06.png",
+      "panel": 7,
+      "sheet_sha256": "eb5797cdf25fedd65d44d7e020c2fc38637b4203683fcc8e561e3af902dd0ac1",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        3,
+        13
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 12",
+        [
+          1622.612,
+          328.573
+        ],
+        [
+          1687.405,
+          291.127
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "fresh-long12next-06.png",
+      "panel": 7,
+      "sheet_sha256": "eb5797cdf25fedd65d44d7e020c2fc38637b4203683fcc8e561e3af902dd0ac1",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        3,
+        14
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 12",
+        [
+          1816.991,
+          291.127
+        ],
+        [
+          1881.783,
+          328.573
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "fresh-long12next-06.png",
+      "panel": 11,
+      "sheet_sha256": "eb5797cdf25fedd65d44d7e020c2fc38637b4203683fcc8e561e3af902dd0ac1",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        3,
+        14
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 12",
+        [
+          1881.783,
+          328.573
+        ],
+        [
+          1881.783,
+          403.467
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "fresh-long12next-06.png",
+      "panel": 11,
+      "sheet_sha256": "eb5797cdf25fedd65d44d7e020c2fc38637b4203683fcc8e561e3af902dd0ac1",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        3,
+        14
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 12",
+        [
+          1816.991,
+          440.914
+        ],
+        [
+          1881.783,
+          403.467
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "fresh-long12next-06.png",
+      "panel": 11,
+      "sheet_sha256": "eb5797cdf25fedd65d44d7e020c2fc38637b4203683fcc8e561e3af902dd0ac1",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        3,
+        14
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 12",
+        [
+          1752.198,
+          403.467
+        ],
+        [
+          1816.991,
+          440.914
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "fresh-long12next-06.png",
+      "panel": 11,
+      "sheet_sha256": "eb5797cdf25fedd65d44d7e020c2fc38637b4203683fcc8e561e3af902dd0ac1",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        3,
+        14
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 12",
+        [
+          1752.198,
+          328.573
+        ],
+        [
+          1752.198,
+          403.467
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "fresh-long12next-06.png",
+      "panel": 11,
+      "sheet_sha256": "eb5797cdf25fedd65d44d7e020c2fc38637b4203683fcc8e561e3af902dd0ac1",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        3,
+        14
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 12",
+        [
+          1752.198,
+          328.573
+        ],
+        [
+          1816.991,
+          291.127
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "fresh-long12next-06.png",
+      "panel": 11,
+      "sheet_sha256": "eb5797cdf25fedd65d44d7e020c2fc38637b4203683fcc8e561e3af902dd0ac1",
+      "observation": "Crossing",
+      "subtype": "Track"
+    }
+  ],
+  "terrain_sha256": "dc0beba066941a274183c5fb7507492fca2b6192976be34cfdd2262d0bb240a8",
+  "transport_sha256": "e56d8e763eb646ec5389050d29be1ea8b1f563dc8d05b768e4998bae21746352",
+  "review_notes": "The original native approaches and their reciprocal crossings were visually checked against UICFB PDF page 4. Terrain and settlement fields in the complete group were checked on the same panels.",
+  "signoffs": "tmp\\target19197\\map12_plain_j.json"
+}

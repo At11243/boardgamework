@@ -1,0 +1,743 @@
+{
+  "source": "native_visual_20261202_target24197",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Each included native panel was visually checked against UICFB PDF page 4. The selected shoreline approaches show extended filled water. Printed rivers, borders, and land features outside those shores were reviewed separately. Existing component and reciprocal endpoint guards remain active.",
+  "manifest": "tmp\\target24197\\fresh-shore-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 24804,
+    "terrain_verified": 25442,
+    "details_verified": 24838,
+    "transport_verified": 28688
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 24808,
+    "terrain_verified": 25446,
+    "details_verified": 24842,
+    "transport_verified": 28688
+  },
+  "backup": "mapping_backups\\before-native-20261202-target24197-nativeshore9a_details_rebased-20261128.zip",
+  "deferred": [
+    {
+      "key": [
+        "Map 9",
+        "FB-SE",
+        54,
+        42
+      ],
+      "panel": 3,
+      "sheet": "nativeshore9-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "77145c1e685a8a486d768ed041ec35cb1fc950539561f818712bafe761eb49cd",
+      "terrain": [
+        "Clear"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          36
+        ],
+        [
+          0,
+          28
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Aqshugyr",
+        "Point of Interest"
+      ],
+      "reasons": [
+        "Side 2: continuous water ink needs a supported artwork interpretation.",
+        "Side 3: continuous water ink needs a supported artwork interpretation."
+      ]
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        39,
+        34
+      ],
+      "panel": 8,
+      "sheet": "nativeshore9-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "77145c1e685a8a486d768ed041ec35cb1fc950539561f818712bafe761eb49cd",
+      "terrain": [
+        "Clear"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        2,
+        2,
+        3,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "reasons": [
+        "Side 3: continuous water ink needs a supported artwork interpretation."
+      ]
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        5,
+        71
+      ],
+      "panel": 15,
+      "sheet": "nativeshore9-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "77145c1e685a8a486d768ed041ec35cb1fc950539561f818712bafe761eb49cd",
+      "terrain": [
+        "Clear"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          13
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "reasons": [
+        "Side 3: continuous water ink needs a supported artwork interpretation."
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        49,
+        41
+      ],
+      "before": {
+        "weather_zone": "CD1",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target24197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target24197",
+        "settlement": {
+          "name": "Tauchik",
+          "type": "Point of Interest"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SE",
+        53,
+        41
+      ],
+      "before": {
+        "weather_zone": "CD1",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target24197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target24197",
+        "settlement": {
+          "name": "Saiyn",
+          "type": "Point of Interest"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        27,
+        69
+      ],
+      "before": {
+        "weather_zone": "ST",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "ST",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target24197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target24197",
+        "settlement": {
+          "name": "Zhalanash",
+          "type": "Point of Interest"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        27,
+        70
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CD",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target24197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target24197"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        49,
+        41
+      ],
+      "panel": 1,
+      "sheet": "nativeshore9-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "77145c1e685a8a486d768ed041ec35cb1fc950539561f818712bafe761eb49cd",
+      "terrain": [
+        "Clear"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        2,
+        5,
+        2,
+        1,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Tauchik",
+        "Point of Interest"
+      ],
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SE",
+        53,
+        41
+      ],
+      "panel": 2,
+      "sheet": "nativeshore9-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "77145c1e685a8a486d768ed041ec35cb1fc950539561f818712bafe761eb49cd",
+      "terrain": [
+        "Clear"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        2,
+        1,
+        1,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Saiyn",
+        "Point of Interest"
+      ],
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        27,
+        69
+      ],
+      "panel": 4,
+      "sheet": "nativeshore9-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "77145c1e685a8a486d768ed041ec35cb1fc950539561f818712bafe761eb49cd",
+      "terrain": [
+        "Clear"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        3,
+        1,
+        2,
+        2,
+        1,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Zhalanash",
+        "Point of Interest"
+      ],
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        27,
+        70
+      ],
+      "panel": 5,
+      "sheet": "nativeshore9-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "77145c1e685a8a486d768ed041ec35cb1fc950539561f818712bafe761eb49cd",
+      "terrain": [
+        "Clear"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        2,
+        1,
+        1,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "f34fecf25edc2530a8d9ccb9829d7689e5b53cdda8aad4425f58eafce7e7e903",
+  "transport_sha256": "333d909d98b9715a4d663391a0fe1c067587b2ad7fcf5e9915d0a17d4298d6bb",
+  "shoreline_signoffs": "tmp\\target24197\\nativeshore9a_details_rebased.json",
+  "shoreline_checks": [
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        49,
+        41
+      ],
+      "native_water_percentage_by_side": {
+        "0": 88,
+        "5": 100
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SE",
+        53,
+        41
+      ],
+      "native_water_percentage_by_side": {
+        "3": 100,
+        "4": 100
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        27,
+        69
+      ],
+      "native_water_percentage_by_side": {
+        "1": 100,
+        "2": 59
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        27,
+        70
+      ],
+      "native_water_percentage_by_side": {
+        "4": 100
+      }
+    }
+  ]
+}

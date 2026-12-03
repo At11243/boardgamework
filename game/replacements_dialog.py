@@ -7,7 +7,8 @@ from PySide6.QtWidgets import (
 )
 
 from game.ground_replacements import GroundReplacements, suggested_loss_basis
-from rules.replacements import BRANCHES, combat_credit, rebuild_cost, serialized
+from rules.replacements import BRANCHES, CARRIED_REDUCED, combat_credit, rebuild_cost, serialized
+from rules.sides import nationality_key
 from rules.turn_sequence import phasing_side
 
 
@@ -41,6 +42,8 @@ class GroundReplacementsDialog(QDialog):
         tabs.addTab(pool_tab, "Theatre pools")
         self.review_button = QPushButton("Review Selected Loss…")
         self.rebuild_button = QPushButton("Rebuild Selected Unit…")
+        self.priority_note = QLabel()
+        self.priority_note.setWordWrap(True)
         for tab, listing, button, note in (
             (review_tab, self.pending, self.review_button,
              "Review combat-time isolation, regular status and national rules. Unreviewed losses stay pending."),
@@ -51,6 +54,8 @@ class GroundReplacementsDialog(QDialog):
             reminder = QLabel(note)
             reminder.setWordWrap(True)
             column.addWidget(reminder)
+            if tab is rebuild_tab:
+                column.addWidget(self.priority_note)
             column.addWidget(listing)
             column.addWidget(button)
         self.review_button.clicked.connect(self.review)
@@ -81,6 +86,10 @@ class GroundReplacementsDialog(QDialog):
         self.rebuild_button.setEnabled(False)
         balances, posts, rebuilt = self.campaign.ledger()
         self.losses = self.campaign.losses()
+        self.carried = self.campaign.carried_priority_losses(self.losses, posts, rebuilt)
+        priority = self.campaign.political_priority(self.losses, posts, rebuilt)
+        self.priority_note.setVisible(bool(priority))
+        self.priority_note.setText("German Political Reliability · Rebuild first: " + ", ".join(sorted(set(priority.values()))))
         ready = self.campaign.ready_to_rebuild(self.losses, posts, rebuilt)
         for key, loss in self.losses.items():
             name = loss["change"]["before"]["name"]
@@ -93,13 +102,16 @@ class GroundReplacementsDialog(QDialog):
                 if posts[key][0]["penal"] and kind == "Eliminated":
                     kind = f"Penal return from Game Turn {loss['window'][0] + 2}"
                 self.add_row(self.candidates, key, f"{name} · {kind} · {posts[key][0]['theatre']}", loss["description"])
+        for key, loss in self.carried.items():
+            name = loss["change"]["before"]["name"]
+            self.add_row(self.candidates, key, f"{name} · Carried reduced priority formation", loss["description"])
         side = phasing_side(self.campaign.view.turn_state)
         for (owner, nation, service, theatre), pool in sorted(balances.items()):
             if owner == side:
                 self.add_row(self.pools, (owner, nation, service, theatre),
                              f"{theatre} · {nation} · {service}    {summarize(pool)}", service)
         if not self.pools.count():
-            self.pools.addItem("No ground combat SRPs have been posted for this side.")
+            self.pools.addItem("No ground SRPs have been posted for this side.")
 
     def review(self):
         item = self.pending.currentItem()
@@ -114,7 +126,8 @@ class GroundReplacementsDialog(QDialog):
         item = self.candidates.currentItem()
         if item:
             key = tuple(item.data(Qt.ItemDataRole.UserRole))
-            dialog = RebuildGroundUnitDialog(self.campaign, key, self.losses[key], self)
+            loss = self.carried[key] if key in self.carried else self.losses[key]
+            dialog = RebuildGroundUnitDialog(self.campaign, key, loss, self)
             if dialog.exec() == QDialog.DialogCode.Accepted:
                 self.refresh()
 
@@ -299,11 +312,21 @@ class RebuildGroundUnitDialog(ReplacementForm):
     def __init__(self, campaign, key, loss, parent=None):
         super().__init__(campaign, key, loss, parent)
         balances, posts, _ = campaign.ledger()
-        post = posts[key][0]
+        self.carried_pool = None
+        if key[0] == CARRIED_REDUCED:
+            self.carried_pool = QComboBox()
+            identity = "axis", "germany", nationality_key(loss["service"])
+            for scope, balance in sorted(balances.items()):
+                if scope[:3] == identity:
+                    self.carried_pool.addItem(f"{scope[3]} · {summarize(balance)}", scope)
+            self.form.addRow("German service theatre pool", self.carried_pool)
+            post = {"nation": "germany", "penal": False}
+        else:
+            post = posts[key][0]
+            scope = tuple(post[field] for field in ("side", "nation", "service", "theatre"))
+            self.add_note(f"Pool {post['theatre']} · {post['service']}    {summarize(balances[scope])}")
         self.live = campaign.view.units.get(key[1])
         self.penal = not self.live and post["penal"]
-        scope = tuple(post[field] for field in ("side", "nation", "service", "theatre"))
-        self.add_note(f"Pool {post['theatre']} · {post['service']}    {summarize(balances[scope])}")
         hex_key = self.live["hex_key"] if self.live else campaign.view.selected_hex_key
         location = campaign.view.hex_reference(hex_key) if hex_key else "No map hex selected"
         self.add_note(f"Placement: {location}. "
@@ -334,6 +357,9 @@ class RebuildGroundUnitDialog(ReplacementForm):
         self.heavy_class.currentIndexChanged.connect(self.update_total)
         self.heavy.textChanged.connect(self.update_total)
         self.nation = post["nation"]
+        if self.carried_pool is not None and not self.carried_pool.count():
+            self.confirm.setEnabled(False)
+            self.error.setText("This formation's service needs a recorded theatre pool.")
         self.update_total()
 
     def calculate(self):
@@ -344,5 +370,7 @@ class RebuildGroundUnitDialog(ReplacementForm):
         return rebuild_cost(self.basis_values(), step, self.heavy.text(), self.heavy_class.currentData(), self.nation)
 
     def apply(self):
+        scope = self.carried_pool.currentData() if self.carried_pool is not None else None
         self.campaign.rebuild(self.key, target_status=self.target.currentText(), basis=self.basis_values(),
-                              heavy=self.heavy.text(), heavy_class=self.heavy_class.currentData(), ruling=self.ruling.text())
+                              heavy=self.heavy.text(), heavy_class=self.heavy_class.currentData(), ruling=self.ruling.text(),
+                              carried_scope=tuple(scope) if scope else None)

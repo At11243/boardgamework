@@ -19,6 +19,19 @@ def hex_center(grid, column, row):
 
     return grid_x, grid_y
 
+
+def projected_hex_distance(grid, start, destination):
+    """Count air hexes on the staggered lattice, including gaps in the board artwork."""
+    dx, dy = (end - begin for begin, end in zip(start, destination))
+    if grid["sideways"]:
+        dx, dy = dy, dx
+    q = dx / grid["dx"]
+    r = dy / grid["dy"] - q / 2
+    column, row = round(q), round(r)
+    if max(abs(q - column), abs(r - row)) > 0.3:
+        return None
+    return max(abs(column), abs(row), abs(column + row))
+
 def nearest_hex(grid, image_x, image_y):
     """Find the closest hex center to an image position."""
 

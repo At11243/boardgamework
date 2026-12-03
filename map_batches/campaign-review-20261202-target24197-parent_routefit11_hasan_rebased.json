@@ -1,0 +1,141 @@
+{
+  "source": "native_visual_20261202_target24197",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Each included native panel was visually checked against UICFB PDF page 4 for source ground, any visible settlements and shared features, and each of the six crossing approaches. The existing data and reciprocal endpoint guards remain active. Any false broad-strip border flags are independently checked at the exact native centerline before verification.",
+  "manifest": "tmp\\target24197\\route-compatible-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 24695,
+    "terrain_verified": 25340,
+    "details_verified": 24729,
+    "transport_verified": 28656
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 24696,
+    "terrain_verified": 25341,
+    "details_verified": 24730,
+    "transport_verified": 28657
+  },
+  "backup": "mapping_backups\\before-native-20261202-target24197-parent_routefit11_hasan_rebased-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        35,
+        90
+      ],
+      "before": {
+        "weather_zone": "HC",
+        "starting_nation": "Turkey"
+      },
+      "after": {
+        "weather_zone": "HC",
+        "starting_nation": "Turkey",
+        "surface": "Land",
+        "terrain": [
+          "Desert Mountain"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target24197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261202_target24197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target24197",
+        "settlement": {
+          "name": "Mt Hasan",
+          "type": "Point of Interest"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        35,
+        90
+      ],
+      "panel": 1,
+      "sheet": "routefitx11-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "03cb7a17c1dafbc3fc44ffc9c5ca138c8dcb2fb3d834c2072ab1f4edb19dc2cd",
+      "terrain": [
+        "Desert Mountain"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Mt Hasan",
+        "Point of Interest"
+      ],
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "1d94bd140db18187829ad55070ed7d5982e66346997de3a9211e9163b35c7038",
+  "transport_sha256": "4e329b18b5474fdd28f67f9acc331ef6fa6d4e1245506e9e93939083a869770d"
+}

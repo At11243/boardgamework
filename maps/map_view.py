@@ -1,12 +1,13 @@
 import json 
 from copy import deepcopy
 from collections import deque
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from fractions import Fraction
 from hashlib import sha256
 from math import ceil, floor
 from pathlib import Path
 from tempfile import NamedTemporaryFile
+from time import sleep
 from uuid import uuid4
 
 from rules.movement_range import reachable_routes
@@ -59,20 +60,72 @@ from maps.mapping_fields import (
     HEXSIDE_CHOICES, invalidate_terrain_component, terrain_component_verified, validate_extra_fields,
 )
 from maps.map_layers import (
-    BORDER_COLOR, OWNERSHIP_COLORS, TERRAIN_COLORS, TERRAIN_UNREVIEWED, TRANSPORT_COLORS,
+    BORDER_STYLES, OWNERSHIP_COLORS, TERRAIN_COLORS, TERRAIN_UNREVIEWED, TRANSPORT_COLORS, border_pen,
     TRANSPORT_UNREVIEWED, WEATHER_COLORS, WEATHER_UNMAPPED, MapLegend, TransportStroke,
     transport_pen,
 )
 from counters.counter_state import restore_units, stack_ids
 from counters.counter_faces import face_pixmap, flipped_instance, identified_face, validate_assignment
 from game.action_history import (
-    COMBAT_TURN_ACTIONS, EVENT_ACTIONS, append_action, append_event, counter_changes, empty_history,
+    AIR_MOVEMENT_EVENTS, COMBAT_TURN_ACTIONS, EVENT_ACTIONS, FACILITY_COUNTER_EVENTS, GROUND_MOVEMENT_EVENTS,
+    append_action, append_event, counter_changes, empty_history,
     ownership_changes, restore_history,
 )
 from game.combat_retreat import CombatRetreatPlan
+from game.armour_engineers import special_combat_effects
+from game.artillery_effects import artillery_stack
+from rules.artillery_effects import artillery_factors
+from rules.airborne import landing_disrupted, landing_effect, occupied_airborne_site
+from game.airborne import airborne_surprise_options
+from game.ground_special_effects import (
+    LIGHT_INFANTRY_TERRAIN, MG_OR_LIGHT_AA, MOUNTAIN_TERRAIN, active_kind, cavalry_attack_eligible,
+    cavalry_face, machine_gun_threshold, mountain_face, terrain_attack_modifiers,
+)
+from game.tactical_surprise import recorded_tactical_surprise
+from game.naval_gunfire import recorded_naval_support
+from game.close_air_support import recorded_cas
+from game.ground_movement import MotorBreakdown, StackMovement
+from game.ground_reconnaissance import recce_cev, recce_combat, require_recce_resolution, surviving_attackers
+from game.stack_reveal import ground_spotting_used, stack_marker_owners, visible_stack_markers
+from game.naval_task_groups import NavalTaskGroups
+from game.river_movement import river_support_factors
+from game.river_battle import river_ship
+from game.river_cargo import (finish_river_assaults, occupied_assault_site, tactical_follow_through_missing,
+                             tactical_movement_blocked)
+from rules.river_battle import river_defence
+from rules.river_operations import RIVER_OPERATION
+from rules.river_movement import RIVER_FERRY, RIVER_MOVE
+from rules.river_cargo import RIVER_CARGO, occupied_river_assault, river_landing, tactical_landings
+from game.sea_ice import (ground_on_ice, ice_exit_recovery, last_ice_conditions, resolve_stranded_ice,
+                          reviewed_surface, sea_ice_conditions)
+from rules.sea_ice import FULL_ICE, ICE_MOVEMENT_PHASES, coastal_crossings
 from rules.overrun import OVERRUN_WINDOWS
+from rules.movement import classify_campaign_movement
+from rules.coastal_artillery import coastal_artillery_faces
+from rules.naval_service import emergency_support_committed
 from rules.rail import GAUGES, NATIONAL_GAUGES, RAIL_EVENTS, rail_segment
 from game.rail_work import RailNetwork
+from game.national_supply import FINNISH_SOURCES, national_supply_status, reviewed_supply_rail_use
+from game.national_rules import axis_rail_garrison_check, national_movement_stop
+from game.partisan_operations import raid_hq_penalty, raid_supply_status
+from rules.partisans import SOVIET_PARTISAN_IDS
+from game.soviet_politics import (
+    check_combat_withdrawal, politics_history, soviet_ground, soviet_order_movement_rating, stavka_constraint,
+)
+from game.soviet_fuel import fuel_movement_rating
+from game.soviet_campaign import capital_affected_sites, soviet_campaign_state
+from game.soviet_recovery import soviet_recovery_state
+from rules.soviet_fuel import BAKU_EVENTS
+from rules.soviet_naval_maintenance import SOVIET_NAVAL_MAINTENANCE
+from game.soviet_hq import soviet_hq_supply_assignment
+from rules.soviet_special_units import DOVATOR_COUNTER_ID, SKI_CONVERSION_PAIRS, is_dovator
+from game.soviet_ski import convert_ski_face
+from game.soviet_special_operations import occupied_passage, omsbon_support, partisan_zone, soviet_partisan, special_action_entries
+from game.soviet_opening import (
+    campaign_stacking, guided_invasion_turn, shock_artillery_cover, shock_pursuit, shock_zoi,
+)
+from game.norway_ssf import norway_ssf_arrivals
+from game.swedish_supply_data import HAPARANDA, STOCKHOLM_TORNIO_LOW_RAIL, SWEDISH_SOURCES, TORNIO, TORNIO_RAIL_TYPE
 from game.field_fortifications import FieldWorks
 from rules.field_fortifications import FIELD_ASE, FIELD_DRM, FIELD_EVENT, FIELD_LEVELS, FIELD_PHASE, field_contribution, field_factor
 from game.water_transport import WaterRoutes
@@ -80,10 +133,10 @@ from rules.water_transport import RAIL_FERRIES, WATER_EVENTS, WATER_MOVE
 from rules.replacements import REPLACEMENT_ACTIONS
 from rules.combat_odds import (
     DECISIVE_GROUND_RESULTS, decisive_loss_side, exchange_loss, ground_combat_losses,
-    printed_ground_strength, supply_adjusted_ground_strength, validate_combat_loss_selection,
+    ice_adjusted_loss_requirement, printed_ground_strength, supply_adjusted_ground_strength, validate_combat_loss_selection,
 )
 from rules.combat_modifiers import (
-    GroundCombatFactors, CITY_ATTACK_FACTORS, TERRAIN_DRMS, combat_requires_road, hexside_combat_factors,
+    GroundCombatFactors, CITY_ATTACK_FACTORS, combat_requires_road, hexside_combat_factors, terrain_combat_drm,
     terrain_combat_factor,
 )
 from rules.turn_sequence import (
@@ -93,6 +146,9 @@ from rules.turn_sequence import (
     pending_ground_attacks, record_cleared_overrun, record_ground_combat_complete,
 )
 from rules.hex_control import REGULAR_COMBAT_TYPES, SIDES, occupation_status
+from rules.soviet_northern_supply import ORANIENBAUM_SUPPLY
+from rules.soviet_politics import OPENING_AIR_REVIEW, active_order_270
+from rules.soviet_rail import factory_engineer_assignment_issue
 from rules.supply import (
     LOC_LINK_STAGE, SUPPLY_FINDINGS, CollapseContext, ContinentalSupplyTrace, assess_supply_marker, collapse_modifiers,
     continental_hq_limit, continental_loc, ground_supply_effects, loc_path, msr_step_cost, pending_collapse, supply_marker_status,
@@ -100,7 +156,7 @@ from rules.supply import (
 )
 from rules.logistics import logistics_delta, supply_balances
 from rules.terminal_supply import RAIL_CAPACITY, RMY_CITIES, TerminalVerification, rmy_exit_count, terminal_rail_path
-from rules.scenario_setup import preview_national_region
+from rules.scenario_setup import enclosed_water_nation, preview_national_region
 from rules.opening_setup import (
     AIRFIELD_MARKER_DEFINITION, AIRFIELD_MARKER_ID, NAVAL_SHIPPING_POINTS, on_map_location_id, opening_airbase_capacity,
     opening_counter, opening_destination_key, opening_destinations, opening_location,
@@ -137,6 +193,8 @@ from rules import (
     evaluate_zoi_movement_cost,
 )
 from rules.sides import default_setup, nationality_key, validate_setup
+from rules.national_surrender import NATIONAL_SURRENDER, exiled_sponsor
+from rules.romanian_defection import ROMANIAN_NAMES, romanian_campaign_allegiance
 from game.nation_roster import initial_roster
 from collections import deque
 
@@ -147,10 +205,12 @@ class CombatCasualty:
     name: str
     full_loss: Fraction
     reduction_loss: Fraction | None
+    loss_scale: int = 1
 
     @property
     def possible_losses(self):
-        return (self.full_loss,) if self.reduction_loss is None else (self.full_loss, self.reduction_loss)
+        losses = (self.full_loss,) if self.reduction_loss is None else (self.full_loss, self.reduction_loss)
+        return tuple(loss / self.loss_scale for loss in losses)
 
 
 class CampaignArtwork(QGraphicsPixmapItem):
@@ -183,6 +243,9 @@ class MapView(QGraphicsView):
     history_changed = Signal()
     turn_changed = Signal()
     opening_icon_activated = Signal(str)
+    border_tool_changed = Signal(object)
+    border_feedback_changed = Signal(str, bool)
+    map_review_flags_changed = Signal()
 
     def __init__(self, parent = None):
         super().__init__(parent)
@@ -240,6 +303,9 @@ class MapView(QGraphicsView):
         self.stack_changed.connect(self.clear_blocked_attack_selection)
         self.turn_changed.connect(self.refresh_movement_range)
         self.turn_changed.connect(self.cancel_ground_attack_selection)
+        self.fog_marker_owners = {}
+        self.turn_changed.connect(self.refresh_stack_marker_visibility)
+        self.history_changed.connect(self.refresh_stack_marker_visibility)
 
         self.cancel_move_shortcut = QShortcut("Escape", self)
         self.cancel_move_shortcut.setEnabled(False)
@@ -260,6 +326,10 @@ class MapView(QGraphicsView):
         self.map_definitions = {}
         self.excluded_map_definitions = {}
         self._terrain_snapshot = None
+        self.map_review_flags_path = None
+        self._map_review_flags_snapshot = None
+        self.map_review_flags = {}
+        self.map_review_flags_visible = False
         self.terrain_brush_enabled = False 
         self.terrain_brush_properties = {}
         self.terrain_brush_path = None 
@@ -269,7 +339,13 @@ class MapView(QGraphicsView):
         self.brush_undo_stack = []
         self.edge_pick_mode = False
         self.border_tool = None
+        self.border_kind = "International Border"
+        self.border_nation_choice = None
+        self.border_coast_only = False
+        self.border_issue = None
         self.border_overlay_enabled = False
+        self.starting_nation_overlay_enabled = False
+        self.nationality_geometry = (self.board_records, {}, {})
         self.ownership_overlay_enabled = False
         self.overlay_cache = {}
         self.edge_highlight = None
@@ -757,6 +833,19 @@ class MapView(QGraphicsView):
             )
     
         key = None if off_map else self.canonical_hex_key(self.selected_hex_key)
+        history = self.action_history
+        if opening_entry_id is not None and (romanian := romanian_campaign_allegiance(history["entries"][:history["cursor"]])) in ("allied", "neutral"):
+            definition = self.load_unit_definitions_lookup().get(counter["type_id"], {})
+            if nationality_key(definition.get("nationality") or "") in ROMANIAN_NAMES:
+                raise ValueError(f"Romania is now {romanian}. Its Axis Order of Appearance no longer applies.")
+        finnish_armistice = any(event["kind"] == NATIONAL_SURRENDER
+                               and event["payload"].get("terms", {}).get("policy") == "finnish_armistice"
+                               for event in history["entries"][:history["cursor"]])
+        if finnish_armistice:
+            definition = self.load_unit_definitions_lookup().get(counter["type_id"], {})
+            if nationality_key(definition.get("nationality") or "") in ("finland", "finnish") and definition.get("counter_category") in (
+                    "Ground unit", "Air unit", "Naval unit"):
+                raise ValueError("Finnish reinforcements cease after the mutual armistice.")
 
         image_path = self.counter_project_dir / counter["image_path"]
 
@@ -878,7 +967,7 @@ class MapView(QGraphicsView):
         index = 0
         for uid in ids:
             item = self.unit_items[uid]
-            housed = self.counter_housed(self.units[uid])
+            housed = self.counter_housed(self.units[uid]) or self.counter_screened_by_fog(self.units[uid])
             item.setVisible(not housed)
             if housed:
                 continue
@@ -888,6 +977,23 @@ class MapView(QGraphicsView):
             item.setPos(x + offset, y - offset)
             item.setZValue(200 + index * 0.001)
             index += 1
+
+    def counter_screened_by_fog(self, unit):
+        owner = self.fog_marker_owners.get(unit.get("hex_key"))
+        if not owner or owner == phasing_side(self.turn_state):
+            return False
+        definition = self.load_unit_definitions_lookup().get(unit["type_id"], {})
+        return definition.get("counter_category") == "Ground unit" and self.campaign_unit_side(definition) == owner
+
+    def refresh_stack_marker_visibility(self, *_):
+        previous = self.fog_marker_owners
+        self.fog_marker_owners = stack_marker_owners(self)
+        for site in set(previous) | self.fog_marker_owners.keys():
+            if site[0] in self.board_records:
+                self.layout_stack(site)
+        if (self.selected_unit_id in self.units and self.counter_screened_by_fog(self.units[self.selected_unit_id])):
+            self.select_unit(None)
+        self.viewport().update()
 
     def reset_counter_selection(self):
         self.cancel_ground_attack_selection()
@@ -953,7 +1059,7 @@ class MapView(QGraphicsView):
     def select_unit(self, unit_id, *, emit=True):
         if unit_id is not None and (unit_id not in self.units or self.units[unit_id]["hex_key"] is None):
             return
-        if unit_id is not None and self.counter_housed(self.units[unit_id]):
+        if unit_id is not None and (self.counter_housed(self.units[unit_id]) or self.counter_screened_by_fog(self.units[unit_id])):
             unit_id = None
         if unit_id != self.selected_unit_id:
             self.cancel_ground_attack_selection()
@@ -984,6 +1090,9 @@ class MapView(QGraphicsView):
             return "Select a counter to flip."
         if self.units[self.selected_unit_id].get("airfield"):
             return "This airfield has a single playable face."
+        unit = self.units[self.selected_unit_id]
+        if unit.get("coastal_emplacement") or coastal_artillery_faces(self.load_unit_definitions_lookup().get(unit["type_id"], {})):
+            return "Use Coastal Artillery in Initial Administration to change this artillery face."
         if self.terrain_brush_enabled or self.transport_draw_mode or self.edge_pick_mode:
             return "Turn off terrain painting, transport drawing, and edge picking before flipping."
         try:
@@ -1000,6 +1109,10 @@ class MapView(QGraphicsView):
         uid = self.selected_unit_id
         # Resolve and render completely before changing the current instance.
         try:
+            if self.units[uid]["type_id"] in SKI_CONVERSION_PAIRS:
+                message = convert_ski_face(self, uid)
+                self.window().statusBar().showMessage(message)
+                return True
             updated, pixmap = flipped_instance(self.units[uid], self.counter_project_dir)
         except ValueError as error:
             self.window().statusBar().showMessage(str(error))
@@ -1035,12 +1148,33 @@ class MapView(QGraphicsView):
 
         defs = self.load_unit_definitions_lookup()
         unit = self.units[self.selected_unit_id]
+        if reason := factory_engineer_assignment_issue(self, unit["unit_id"]):
+            return reason
+        if unit.get("naval_port_work"):
+            return "Complete this ship's naval port work before moving it."
+        if unit.get("naval_task_group"):
+            return "Use Naval Task Groups to move this ship with its group."
         if unit.get("entrained"):
             return "Use Railway Operations to travel by rail or record detraining before a ground move."
+        window = self.movement_window()
+        landing = river_landing(unit, window)
+        if tactical_movement_blocked(self, unit, window, landing):
+            if window[2] == "pursuit_movement":
+                return "Tactical landing troops need an adjacent friendly ground counter in General Supply to leave ashore."
+            return "Tactical landing troops stay in their landing hex until Pursuit."
+        if landing.get("no_pursuit"):
+            return "This landing used the counter's remaining movement and prohibits Pursuit."
+        if occupied_river_assault(unit, window) is not None:
+            return "Resolve combat in the occupied river landing hex before moving this counter."
         if self.overrun_movement_ended(unit):
-            return "This counter must stop after the overrun."
+            return "This counter must stop after its overrun or parachute landing."
         udef = defs.get(unit["type_id"])
+        if ((udef or {}).get("counter_category") == "Naval unit"
+                and emergency_support_committed(self.units.values(), {self.selected_unit_id})):
+            return "Complete the emergency work supported by this ship before moving it."
         if reason := opening_movement_restriction(unit, self.turn_state):
+            return reason
+        if self.board_records and (reason := national_movement_stop(self, unit["unit_id"])):
             return reason
 
         # Enforce Rule 6 phase and side restrictions when campaign boards are active
@@ -1054,7 +1188,7 @@ class MapView(QGraphicsView):
             if udef and udef.get("review_status") == "Verified":
                 cat = udef.get("counter_category", "Ground unit")
                 if cat == "Ground unit":
-                    u_info = classify_ground_unit_movement(udef, active_face=self.effective_unit_face(unit))
+                    u_info = classify_campaign_movement(udef, unit, active_face=self.effective_unit_face(unit))
                     if u_info["status"] != "allowed":
                         return u_info["explanation"]
                     if u_info["value"].get("is_rail_only"):
@@ -1086,7 +1220,7 @@ class MapView(QGraphicsView):
                     return "Reaction must start at least three hexes from enemy ground units (R16a 7.C.2.h.ii)."
                 if not self.committed_movement(unit) and proximity == "unknown":
                     return "Reaction is pending. Verify the allegiance and classification of nearby counters."
-                if not self.reaction_distances(unit, defs):
+                if not self.reaction_targets(unit, defs):
                     return "Reaction needs a resolved attack or recorded overrun that cleared a hex 3–7 hexes from the start (R16a 7.C.2.h.ii)."
                 if supply is None:
                     return "Record the counter's supply before Reaction Movement (R16a 7.C.2.h)."
@@ -1094,7 +1228,8 @@ class MapView(QGraphicsView):
                     return f"Units at {supply} cannot use Reaction Movement (R16a 15.I.1)."
                 if self.counter_movement_allowance(unit)[0] == 0:
                     return "This counter has no Reaction MPs after rounding down half its allowance (R16a 7.C.2.h)."
-            if sub_id == "movement_ground_and_air" and supply == "U3":
+            if (sub_id == "movement_ground_and_air" and supply == "U3"
+                    and not soviet_order_movement_rating(self, unit, udef or {})):
                 return "Units at U3 have no Ground Movement allowance (R16a 15.I.1.b.iii)."
         if self.committed_movement(unit):
             allowance, _ = self.counter_movement_allowance(unit)
@@ -1159,11 +1294,20 @@ class MapView(QGraphicsView):
         )
 
     def ground_supply_status(self, unit):
+        if unit.get("type_id") == DOVATOR_COUNTER_ID and is_dovator(self.load_unit_definitions_lookup().get(DOVATOR_COUNTER_ID, {})):
+            return "Offensive"
+        landing = landing_effect(unit, self.movement_window())
+        if landing.get("planned"):
+            return "Offensive" if landing["player_turn"] == self.movement_window()[:2] else "General"
+        if unit.get("type_id") in SOVIET_PARTISAN_IDS and (site := unit.get("hex_key")) is not None:
+            if (self.hexes.get(site, {}).get("owner_side") == "axis"
+                    and nationality_key(self.starting_nationality(site) or "") in ("soviet union", "ussr", "soviet")):
+                return "General"
         record = unit.get("ground_supply", {})
         if record.get("player_turn") == self.movement_window()[:2]:
-            return record["status"]
+            return raid_supply_status(self, unit.get("unit_id"), record["status"])
         marker = unit.get("supply_marker")
-        return supply_marker_status(marker) if marker else None
+        return raid_supply_status(self, unit.get("unit_id"), supply_marker_status(marker)) if marker else None
 
     def set_selected_ground_supply(self, status):
         self.set_ground_supply(self.selected_unit_id, status)
@@ -1174,11 +1318,15 @@ class MapView(QGraphicsView):
     def review_ground_supply(self, unit_id, finding):
         self._record_ground_supply(unit_id, finding, initial_review=True)
 
-    def _ground_supply_assessment(self, unit, status, *, trace=None):
+    def _ground_supply_assessment(self, unit, status, *, trace=None, preferred_hq=None):
         updated = unit.copy()
         prior = unit.get("ground_supply", {})
         window = self.movement_window()[:2]
         updated["ground_supply"] = {**prior, "player_turn": window, "status": status}
+        if (prior.get("player_turn"), prior.get("status")) != (window, status):
+            updated["ground_supply"].pop("soviet_hq", None)
+            if status == "Offensive" and (assignment := soviet_hq_supply_assignment(self, unit, preferred_hq)):
+                updated["ground_supply"]["soviet_hq"] = assignment
         if trace is not None:
             updated["ground_supply"]["continental_trace"] = trace.report
         elif (prior.get("player_turn"), prior.get("status")) != (window, status):
@@ -1229,6 +1377,8 @@ class MapView(QGraphicsView):
                 or current_substep(self.turn_state)["substep_id"] != "initial_supply_and_events"):
             raise ValueError("Check ground collapse in the Initial Phase after supply review.")
         unit = self.units.get(uid)
+        if unit and unit["hex_key"] is None:
+            raise ValueError("Ground collapse requires an on-map counter.")
         details = pending_collapse(unit, self.movement_window()[:2]) if unit else None
         if details is None:
             raise ValueError("Confirm a U2 or U3 assessment for this phase before rolling. Each counter rolls once.")
@@ -1335,18 +1485,22 @@ class MapView(QGraphicsView):
         return note
 
     def trace_ground_supply_side(self, side, source, *, national_source=False, rail_gauge=None):
-        """Check each distinct ground-counter hex once for one confirmed origin."""
+        """Share route checks for counters at the same hex with the same source rules."""
         definitions = self.load_unit_definitions_lookup()
-        traces, by_hex = {}, {}
+        traces, by_recipient = {}, {}
         for uid, unit in self.units.items():
             definition = definitions.get(unit["type_id"], {})
             if (definition.get("counter_category") != "Ground unit" or definition.get("review_status") != "Verified"
                     or self.campaign_unit_side(definition) != side):
                 continue
             key = unit["hex_key"]
-            if key not in by_hex:
-                by_hex[key] = self.trace_counter_supply(uid, source, national_source=national_source, rail_gauge=rail_gauge)
-            traces[uid] = by_hex[key]
+            if key is None:
+                continue
+            recipient = (key, definition.get("nationality"))
+            if recipient not in by_recipient:
+                by_recipient[recipient] = self.trace_counter_supply(
+                    uid, source, national_source=national_source, rail_gauge=rail_gauge)
+            traces[uid] = by_recipient[recipient]
         return traces
 
     def confirm_traced_general_supply(self, traces):
@@ -1374,9 +1528,13 @@ class MapView(QGraphicsView):
         if definition is None:
             definition = self.load_unit_definitions_lookup().get(unit["type_id"], {})
         face = self.effective_unit_face(unit)
-        classification = classify_ground_unit_movement(definition, active_face=face)
+        classification = classify_campaign_movement(definition, unit, active_face=face)
         if classification["status"] != "allowed" or classification["value"].get("is_rail_only"):
             return pursuit_movement_allowance(None, self.ground_supply_status(unit))
+        if soviet_ground(self, definition):
+            restriction = shock_pursuit(guided_invasion_turn(self), classification)
+            if restriction is not None:
+                return restriction
         info = classification["value"]
         kind = classification["inputs"].get("unit_type")
         nationality = nationality_key(definition.get("nationality") or "")
@@ -1384,7 +1542,7 @@ class MapView(QGraphicsView):
                             and (self.campaign_unit_side(definition) == "axis"
                                  or nationality in {"soviet union", "soviet", "ussr", "the soviet union"}))
         return pursuit_movement_allowance(
-            info["printed_ma"], self.ground_supply_status(unit),
+            fuel_movement_rating(self, definition, info), self.ground_supply_status(unit),
             is_cavalry_or_motorised=(info["is_cavalry"] or info["is_motorised"]) and not info["is_semi_motorised"],
             is_special_semi_mot_arm_mech=special_semi_mot,
             along_road_or_track_for_semi_mot=road_only and info["is_semi_motorised"],
@@ -1417,18 +1575,21 @@ class MapView(QGraphicsView):
 
         u_info_dict = None
         if udef and udef.get("review_status") == "Verified":
-            u_res = classify_ground_unit_movement(udef, active_face=self.effective_unit_face(unit))
+            u_res = classify_campaign_movement(udef, unit, active_face=self.effective_unit_face(unit))
             if u_res["status"] == "allowed":
                 u_info_dict = u_res["value"]
 
         if u_info_dict:
+            if order_rating := soviet_order_movement_rating(self, unit, udef, u_info_dict):
+                return Fraction(order_rating), mode
+            base_ma = fuel_movement_rating(self, udef, u_info_dict)
             if sub_id == "reaction_movement":
                 allowance = Fraction(
-                    floor_whole(to_fraction(u_info_dict["effective_base_ma"]) * Fraction(1, 2))
+                    floor_whole(to_fraction(base_ma) * Fraction(1, 2))
                 )
                 mode = "Reaction"
             else:
-                allow_res = movement_allowance_for_mode(u_info_dict["effective_base_ma"], mode)
+                allow_res = movement_allowance_for_mode(base_ma, mode)
                 allowance = to_fraction(allow_res["value"])
         else:
             allowance = Fraction(10)
@@ -1436,6 +1597,12 @@ class MapView(QGraphicsView):
 
         supply_factor, _ = ground_supply_effects(self.ground_supply_status(unit))
         return allowance * supply_factor, mode
+
+    def choose_stack_step(self, *_):
+        try:
+            StackMovement(self).choose_step()
+        except ValueError as error:
+            self.report_move_feedback(str(error), rejected=True)
 
     def begin_counter_move(self, *_):
         reason = self.move_unavailable_reason()
@@ -1445,17 +1612,29 @@ class MapView(QGraphicsView):
 
         uid = self.selected_unit_id
         unit = self.units[uid]
+        try:
+            if not MotorBreakdown(self).confirm(unit):
+                return False
+        except ValueError as error:
+            self.report_move_feedback(str(error), rejected=True)
+            return False
+        unit = self.units[uid]
+        if reason := self.move_unavailable_reason():
+            self.report_move_feedback(reason, rejected=True)
+            return False
         self.move_total_mps, self.movement_mode = self.counter_movement_allowance(unit)
         self.reaction_target_draft = None
         if self.movement_mode == "Reaction":
             target = self.confirmed_reaction_target(unit)
             if target is None:
-                origins = self.reaction_targets(unit, self.load_unit_definitions_lookup())
+                definitions = self.load_unit_definitions_lookup()
+                origins = self.reaction_targets(unit, definitions)
                 labels = [f"{self.mapped_hex_reference(key)} · {distance} hexes from start"
                           for key, distance in origins.items()]
                 if not labels:
                     return False
-                label, accepted = QInputDialog.getItem(self, "Choose Reaction Target", "Qualifying enemy operation",
+                prompt = "Nearest Axis force" if self.soviet_opening_reaction(unit, definitions) else "Qualifying enemy operation"
+                label, accepted = QInputDialog.getItem(self, "Choose Reaction Target", prompt,
                                                        labels, editable=False)
                 if not accepted:
                     return False
@@ -1527,7 +1706,13 @@ class MapView(QGraphicsView):
 
     def overrun_movement_ended(self, unit):
         effects = self.current_overrun_effects(unit)
-        return effects.get("airborne_stop") or self.movement_window()[2] in effects.get("ended", ())
+        window = self.movement_window()
+        landing = landing_effect(unit, window)
+        dropped = landing.get("player_turn") == window[:2] and window[2] != "pursuit_movement"
+        river = river_landing(unit, window)
+        return (dropped or occupied_river_assault(unit, window) is not None
+                or tactical_movement_blocked(self, unit, window, river)
+                or river.get("no_pursuit") or effects.get("airborne_stop") or window[2] in effects.get("ended", ()))
 
     def overrun_opportunities(self):
         window = current_substep(self.turn_state)["substep_id"]
@@ -1560,6 +1745,10 @@ class MapView(QGraphicsView):
         if origin is None:
             return {}
         attackers = [uid for uid in stack_ids(self.units, origin) if eligible(uid)]
+        if window == "movement_ground_and_air":
+            entries = self.action_history["entries"][:self.action_history["cursor"]]
+            enemies.difference_update(tuple(row["cargo"]["plan"]["follow_through"])
+                                      for row in tactical_landings(entries, self.movement_window()))
         return ({key: attackers for key, _ in self.movement_neighbors(origin, {}) if key in enemies}
                 if attackers else {})
 
@@ -1580,7 +1769,7 @@ class MapView(QGraphicsView):
             for uid in plan.defenders:
                 projected[uid] = retreat.units[uid]
                 paths[uid] = retreat.paths[uid]
-        else:
+        elif not plan.defenders_hold:
             for uid in plan.defenders:
                 projected.pop(uid)
         options = self.combat_casualty_options(
@@ -1596,12 +1785,15 @@ class MapView(QGraphicsView):
             else:
                 projected[uid] = change["after"]
         survivors = [uid for uid in plan.attackers if uid in projected]
-        plan.check_stacking(self, survivors, projected)
+        if not plan.defenders_hold:
+            plan.check_stacking(self, survivors, projected)
         for order, uid in enumerate(survivors, 1 + max(
             (u["stack_order"] for u in projected.values() if u["hex_key"] == plan.target), default=-1
         )):
             before = self.units[uid]
-            after = {**projected[uid], "hex_key": plan.target, "stack_order": order}
+            after = projected[uid].copy()
+            if not plan.defenders_hold:
+                after.update(hex_key=plan.target, stack_order=order)
             effects = {**self.current_overrun_effects(before), "player_turn": self.movement_window()[:2]}
             if plan.attack_id:
                 effects["pursuit_half"] = True
@@ -1615,7 +1807,7 @@ class MapView(QGraphicsView):
             if len(effects) > 1:
                 after["overrun_effects"] = effects
             projected[uid] = after
-            paths[uid] = [before["hex_key"], plan.target]
+            paths[uid] = [before["hex_key"]] if plan.defenders_hold else [before["hex_key"], plan.target]
 
         changes, pixmaps, added_hexes = [], {}, {}
         for uid in (*plan.attackers, *plan.defenders):
@@ -1629,10 +1821,11 @@ class MapView(QGraphicsView):
                 pixmaps[uid] = face_pixmap(after, self.counter_project_dir)
             changes.append({"unit_id": uid, "before": before, "after": after, "path": path})
         after_turn = self.turn_state
-        if plan.window == "movement_ground_and_air" and list(plan.target) not in self.turn_state.get("cleared_overruns", []):
+        if not plan.defenders_hold and plan.window == "movement_ground_and_air" and list(plan.target) not in self.turn_state.get("cleared_overruns", []):
             after_turn = record_cleared_overrun(self.turn_state, plan.target)
         _, claimant = self.assess_hex_occupation(plan.target, units_by_id=projected)
-        owners = [{"key": list(plan.target), "before": self.hexes[plan.target]["owner_side"], "after": claimant}] if claimant else []
+        owners = [{"key": list(plan.target), "before": self.hexes.get(plan.target, {}).get("owner_side"),
+                   "after": claimant}] if claimant and not plan.defenders_hold else []
         payload = {
             "before_turn": self.turn_state, "after_turn": after_turn, "attack_id": plan.attack_id,
             "target": list(plan.target), "attackers": plan.attackers, "defenders": plan.defenders,
@@ -1688,10 +1881,13 @@ class MapView(QGraphicsView):
         uid = self.moving_unit_id
         unit = self.units[uid]
         origin = self.move_origin_hex
+        dest = self.canonical_hex_key(destination) if destination is not None else unit["hex_key"]
+        if (len(self.move_path) > 1 or dest != origin) and self.passage_only_destination(unit, dest):
+            self.report_move_feedback("Enemy-occupied passage hexes are transit only. Continue or cancel the move.", rejected=True)
+            return False
 
         # If a destination argument is provided directly (e.g. from tests or teleport fallback):
         if destination is not None:
-            dest = self.canonical_hex_key(destination)
             if self.movement_mode == "Reaction" and dest != unit["hex_key"]:
                 return False
             if dest != unit["hex_key"]:
@@ -1700,8 +1896,6 @@ class MapView(QGraphicsView):
                 self.layout_stack(dest)
                 if dest not in self.move_path:
                     self.move_path.append(dest)
-        else:
-            dest = unit["hex_key"]
 
         reaction_origin = self.reaction_origin(unit) if self.movement_mode == "Reaction" else None
         before = deepcopy(unit)
@@ -1742,6 +1936,8 @@ class MapView(QGraphicsView):
         )
         if changes:
             desc += f". Gained ownership of {len(changes)} hex(es)"
+        if self.staged_sea_ice_assault(unit, sea_ice_conditions(self)):
+            desc += ". Declare a coastal assault this Combat Phase"
         route = {"path": self.move_path, "steps": self.move_steps} if len(self.move_path) > 1 and (
             len(self.move_steps) == len(self.move_path) - 1
         ) else None
@@ -1766,6 +1962,10 @@ class MapView(QGraphicsView):
         if not isinstance(name, str) or not name.strip():
             return None
         label = nationality_key(name)
+        if label in ROMANIAN_NAMES:
+            history = self.action_history
+            if side := romanian_campaign_allegiance(history["entries"][:history["cursor"]]):
+                return side
         return next((nation["allegiance"] for nation in self.player_setup["nations"]
                      if any(label == nationality_key(alias)
                             for alias in (nation["name"], *nation.get("aliases", ())))), None)
@@ -1775,7 +1975,7 @@ class MapView(QGraphicsView):
         face_data = (definition.get("ground") or {}).get(face) or {}
         unit_type = face_data.get("unit_type_override") or definition.get("unit_type")
         if (definition.get("review_status") == "Verified" and definition.get("counter_category") == "Ground unit"
-                and unit_type in REGULAR_COMBAT_TYPES):
+                and unit_type in REGULAR_COMBAT_TYPES and not soviet_partisan(self, unit, definition)):
             return face
         return None
 
@@ -1783,8 +1983,25 @@ class MapView(QGraphicsView):
         """Evaluate only the verified occupation cases of R16a 7.H.2.a–b."""
         owner = self.hexes.get(key, {}).get("owner_side")
         terrain = self.map_definitions.get(key, {})
-        if (owner not in ("axis", "allied") or not terrain_component_verified(terrain)
-                or terrain.get("surface") not in ("Land", "Mixed land/water")):
+        if not terrain_component_verified(terrain):
+            return None, None
+        surface = terrain.get("surface")
+        if surface == "Water":
+            nation = self.starting_nationality(key)
+            if not nation:
+                return None, None
+            if set(terrain.get("terrain") or ()) == {"Lakes"}:
+                weather = (self.evaluate_hex_weather(key).get("value") or {})
+                frozen = (weather.get("frozen_tier") or 0) >= 2
+            else:
+                frozen = sea_ice_conditions(self).get(key) == "full"
+            if not frozen:
+                return None, None
+            if owner is None:
+                owner = self.campaign_unit_side({"nationality": nation})
+        elif surface not in ("Land", "Mixed land/water"):
+            return None, None
+        if owner not in ("axis", "allied"):
             return None, None
 
         units_by_id = self.units if units_by_id is None else units_by_id
@@ -1796,6 +2013,8 @@ class MapView(QGraphicsView):
         points_by_side = {}
         occupying_sides = set()
         for unit in units:
+            if landing_disrupted(unit, self.movement_window()):
+                continue
             definition = definitions.get(unit["type_id"], {})
             if definition.get("review_status") != "Verified":
                 return None, None
@@ -1817,14 +2036,18 @@ class MapView(QGraphicsView):
         return occupation_status(owner, points_by_side)
 
     def route_ownership_changes(self, unit):
-        definition = self.load_unit_definitions_lookup().get(unit["type_id"], {})
+        definitions = self.load_unit_definitions_lookup()
+        definition = definitions.get(unit["type_id"], {})
         if self.regular_occupation_face(unit, definition) is None:
             return []
         changes = []
+        enemies = self.enemy_ground_hexes(self.campaign_unit_side(definition), definitions)
         for key in dict.fromkeys(self.move_path[1:]):
+            if key in enemies:
+                continue
             _, claimant = self.assess_hex_occupation(key, moving_unit=unit)
             if claimant:
-                changes.append({"key": list(key), "before": self.hexes[key]["owner_side"], "after": claimant})
+                changes.append({"key": list(key), "before": self.hexes.get(key, {}).get("owner_side"), "after": claimant})
         return changes
 
     def apply_hex_ownership(self, changes, field):
@@ -1859,7 +2082,8 @@ class MapView(QGraphicsView):
         self.stack_changed.emit()
         return True
 
-    def starting_region(self, start):
+    def starting_region(self, start, *, locate_issue=False, through_water=False, painted_boundary=False,
+                        report_unverified=None):
         cache = {}
 
         def neighbors(key):
@@ -1869,12 +2093,31 @@ class MapView(QGraphicsView):
                 reverse, _, _ = nearest_hexside(grid, nx, ny, cx, cy)
                 yield adjacent, side, reverse
 
-        return preview_national_region(start, self.map_definitions, neighbors, outlined=True)
+        def report_edge(key, side, neighbor):
+            if locate_issue:
+                self.border_issue = (key, side, neighbor)
+            location = self.mapped_hex_reference(key)
+            if neighbor is not None:
+                location += f" to {self.mapped_hex_reference(neighbor)}"
+            return f" Check {location}."
+
+        return preview_national_region(
+            start, self.map_definitions, neighbors, outlined=True,
+            allow_coast_only=self.border_coast_only, report_edge=report_edge,
+            through_water=through_water, painted_boundary=painted_boundary,
+            max_hexes=250 if through_water else 10000, report_unverified=report_unverified,
+        )
+
+    def jump_to_border_issue(self):
+        if self.border_issue is not None:
+            key, _, neighbor = self.border_issue
+            _, x, y = self.hex_key_geometry(neighbor or key)
+            self.centerOn(x, y)
 
     def starting_region_report(self):
         start = self.selected_hex_key
         if start is None or not self.board_records:
-            return "Select a land hex inside a marked starting border."
+            return "Select a land hex inside the starting territory."
         region, reason = self.starting_region(start)
         if reason:
             return reason
@@ -1891,21 +2134,44 @@ class MapView(QGraphicsView):
             or self.border_tool
         )
 
-    def set_border_tool(self, tool):
+    def border_nations(self):
+        roster = {entry["name"] for entry in self.player_setup["nations"] if entry.get("kind") != "control_group"}
+        # The nationality overlay also covers neutral and occupied map territories.
+        return sorted(roster | {"Albania", "Bohemia and Moravia", "Croatia", "Denmark", "Iran", "Iraq", "Netherlands", "Serbia", "Sweden", "Syria",
+                                "Turkey", "Yugoslavia"})
+
+    def set_border_tool(self, tool, nation=None, border_kind="International Border"):
         if tool:
             if (not self.board_records or self.terrain_brush_path is None
                     or (self.history_blocked() and not self.border_tool)):
                 self.window().statusBar().showMessage("Load a campaign and finish the active edit or move first.")
                 return False
+        if (tool == "paint" and nation is None) or (tool == "paintfill" and not nation):
+            self.window().statusBar().showMessage("Select a starting nation before using this tool.")
+            return False
+        if self.border_tool == "paint" and self.brush_before is not None:
+            self.finish_terrain_stroke()
+        if tool == "paint" or self.border_tool == "paint":
+            self.setDragMode(QGraphicsView.DragMode.NoDrag if tool == "paint" else QGraphicsView.DragMode.ScrollHandDrag)
         self.border_tool = tool
+        self.border_kind = border_kind
+        self.border_nation_choice = nation if tool in ("fill", "single", "enclave", "paint", "paintfill") else None
+        self.border_issue = None
+        self.border_feedback_changed.emit("", False)
         self.stop_border_shortcut.setEnabled(bool(tool))
         instructions = {
-            "mark": "Click a hexside to mark an international border. Esc exits.",
-            "erase": "Click an international border to erase it. Esc exits.",
-            "fill": "Click verified land inside the marked border. Esc exits.",
+            "mark": f"Click a hexside to mark {border_kind.lower()}. Esc exits.",
+            "erase": f"Click a {border_kind.lower()} to erase it. Esc exits.",
+            "fill": "Click verified land inside the starting territory. Esc exits.",
+            "enclave": "Click inside the printed international outline. Esc exits.",
+            "single": "Click one hex to assign its starting nationality. Esc exits.",
+            "flag": "Click a hex to add or edit its review note. Esc exits.",
+            "paint": "Drag across hexes to paint nationality. Release to save. Esc exits.",
+            "paintfill": "Click a blank hex inside a closed ring of assigned hexes. Esc exits.",
             None: "Border editing off.",
         }
         self.window().statusBar().showMessage(instructions[tool])
+        self.border_tool_changed.emit(tool)
         self.stack_changed.emit()
         self.viewport().update()
         return True
@@ -1926,42 +2192,49 @@ class MapView(QGraphicsView):
         self.viewport().update()
         self.window().statusBar().showMessage(description)
 
-    def edit_international_border(self, key, side, erase=False):
+    def edit_printed_border(self, key, side, *, kind, erase=False):
+        if kind not in BORDER_STYLES:
+            raise ValueError("Choose a printed border type.")
         opposite = neighbor_side(self, key, side)
         if not opposite or opposite[0][0] not in self.board_records:
             raise ValueError("This hexside has no mapped neighbor.")
         definitions = self.map_definitions.copy()
         changed = False
-        value = "None" if erase else "International Border"
+        value = "None" if erase else kind
         for target, edge in ((key, side), opposite):
             props = definitions.get(target, {})
             sides = props.get("hexsides", {})
             old_side = sides.get(str(edge), {})
             old_value = old_side.get("border")
-            if old_value not in (None, "Unknown", "None", "International Border"):
-                raise ValueError("This edge has another printed border type. Edit it in the hex editor.")
+            if old_value not in (None, "Unknown", "None", kind):
+                raise ValueError(f"This edge is marked {old_value.lower()}. Erase that type first.")
             if old_value != value:
                 changed = True
                 updated_side = {"waterway": "Unknown", "navigation": "Unknown", **old_side, "border": value}
                 definitions[target] = {**props, "hexsides": {**sides, str(edge): updated_side}}
         if changed and (not erase or any(
                 self.map_definitions.get(target, {}).get("hexsides", {}).get(str(edge), {}).get("border") ==
-                "International Border" for target, edge in ((key, side), opposite))):
-            self.save_border_edit(definitions, "International border removed." if erase else "International border marked.")
+                kind for target, edge in ((key, side), opposite))):
+            self.save_border_edit(definitions, f"{kind} removed." if erase else f"{kind} marked.")
+
+    def edit_international_border(self, key, side, erase=False):
+        self.edit_printed_border(key, side, kind="International Border", erase=erase)
 
     def apply_starting_nation(self, region, nation):
         if not region or (nation is not None and (not isinstance(nation, str) or not nation.strip())):
             raise ValueError("Choose a nation and an enclosed region.")
         definitions = self.map_definitions.copy()
         for key in region:
-            props = definitions[key].copy()
+            previous = definitions.get(key, {})
+            props = previous.copy()
             if nation is None:
                 props.pop("starting_nation", None)
             else:
                 if props.get("starting_nation") not in (None, "", nation):
                     raise ValueError("Some hexes already have a different starting nationality. Clear that assignment first.")
                 props["starting_nation"] = nation
-            definitions[key] = props
+            if props != previous:
+                definitions[key] = props
         if definitions != self.map_definitions:
             message = f"Assigned {len(region):,} hexes to {nation}." if nation else "Starting nationality cleared."
             self.save_border_edit(definitions, message)
@@ -1971,21 +2244,74 @@ class MapView(QGraphicsView):
         if record is None:
             return
         key = self.canonical_hex_key(record["key"])
+        self.border_issue = None
+        self.border_feedback_changed.emit("", False)
+        unverified = []
+        review_message = ""
         try:
-            if self.border_tool == "fill":
-                region, reason = self.starting_region(key)
-                if reason:
-                    raise ValueError(reason)
-                nations = sorted(n["name"] for n in self.player_setup["nations"] if n.get("kind") != "control_group")
-                if not nations:
-                    raise ValueError("Add a nation in player setup first.")
-                clear = "— Clear starting nationality —"
-                nation, accepted = QInputDialog.getItem(
-                    self, "Starting Nationality", f"Assign nationality to {len(region):,} verified land hexes?",
-                    [*nations, clear], editable=False,
+            if self.border_tool == "flag":
+                existing = self.map_review_flags.get(key, {})
+                note, accepted = QInputDialog.getMultiLineText(
+                    self, "Flag for Map Review", f"{self.mapped_hex_reference(key)} · Optional review note", existing.get("note", ""),
                 )
                 if accepted:
-                    self.apply_starting_nation(region, None if nation == clear else nation)
+                    self.save_map_review_flag(key, note)
+                    self.border_feedback_changed.emit(f"{self.mapped_hex_reference(key)} flagged for review.", False)
+            elif self.border_tool in ("fill", "single", "enclave", "paintfill"):
+                painted = self.border_tool == "paintfill"
+                if self.border_tool == "single":
+                    region, reason = {key}, ""
+                else:
+                    partial = self.border_tool == "enclave"
+                    options = {"painted_boundary": True} if painted else {}
+                    region, reason = self.starting_region(
+                        key, locate_issue=True, through_water=self.border_tool == "enclave",
+                        report_unverified=unverified.extend if partial else None, **options,
+                    )
+                if unverified:
+                    names = [self.mapped_hex_reference(site) for site in unverified[:8]]
+                    if len(unverified) > len(names):
+                        names.append(f"and {len(unverified) - len(names)} more")
+                    review_message = f"{len(unverified):,} enclosed hexes still need terrain review. " + ", ".join(names) + "."
+                if reason:
+                    raise ValueError(reason)
+                qualifier = "" if self.border_tool in ("single", "paintfill") else "verified land "
+                count = f"{len(region):,} {qualifier}{'hex' if len(region) == 1 else 'hexes'}"
+                nations = self.border_nations()
+                nation = self.border_nation_choice
+                if nation is None:
+                    clear = "— Clear starting nationality —"
+                    prompt = f"Edit {count}?"
+                    if review_message:
+                        prompt = f"{prompt}\n\n{review_message} This edit skips those hexes."
+                    nation, accepted = QInputDialog.getItem(
+                        self, "Starting Nationality", prompt,
+                        [*nations, clear], editable=False,
+                    )
+                    if nation == clear:
+                        nation = ""
+                else:
+                    if nation and nation not in nations:
+                        raise ValueError("Choose a nation from the current player setup.")
+                    prompt = (f"Assign {count} to {nation}?" if nation else
+                              f"Clear starting nationality for {count}?")
+                    if review_message:
+                        prompt = f"{prompt}\n\n{review_message} This edit skips those hexes."
+                    if painted:
+                        prompt += "\n\nEvery blank hex inside the outline is included, even water."
+                    accepted = QMessageBox.question(
+                        self, "Starting Nationality", prompt,
+                        QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No, QMessageBox.StandardButton.No,
+                    ) == QMessageBox.StandardButton.Yes
+                if accepted:
+                    self.apply_starting_nation(region, nation or None)
+                    feedback = (f"Assigned {count} to {nation}." if nation else
+                                f"Cleared starting nationality in {count}.")
+                    if review_message:
+                        feedback += f" {review_message}"
+                    self.border_feedback_changed.emit(feedback, bool(unverified))
+                elif review_message:
+                    self.border_feedback_changed.emit(review_message, True)
             else:
                 grid, x, y = self.hex_key_geometry(key)
                 side, a, b = nearest_hexside(grid, x, y, point.x(), point.y())
@@ -1993,9 +2319,72 @@ class MapView(QGraphicsView):
                 distance = abs(dx * (point.y() - a[1]) - dy * (point.x() - a[0])) / (dx*dx + dy*dy)**.5
                 if distance > min(grid["dx"], grid["dy"]) * .16:
                     raise ValueError("Click closer to the printed hexside.")
-                self.edit_international_border(key, side, erase=self.border_tool == "erase")
+                self.edit_printed_border(key, side, kind=self.border_kind, erase=self.border_tool == "erase")
         except (OSError, ValueError, TypeError) as error:
-            self.window().statusBar().showMessage(str(error))
+            message = f"{error} {review_message}" if review_message else str(error)
+            self.window().statusBar().showMessage(message)
+            self.border_feedback_changed.emit(message, self.border_issue is not None)
+        self.viewport().update()
+
+    def load_map_review_flags(self, path):
+        path = Path(path).resolve()
+        flags = {}
+        try:
+            raw = path.read_bytes()
+        except FileNotFoundError:
+            snapshot = None
+        else:
+            document = json.loads(raw)
+            if (not isinstance(document, dict) or document.get("format") != "tsww-barbarossa-map-review-flags"
+                    or document.get("version") != 1 or not isinstance(document.get("flags"), list)):
+                raise ValueError("Invalid map review flags file.")
+            for item in document["flags"]:
+                key = item.get("key") if isinstance(item, dict) else None
+                if (not isinstance(key, list) or len(key) != 4 or not all(isinstance(part, str) for part in key[:2])
+                        or any(type(part) is not int for part in key[2:]) or not isinstance(item.get("note"), str)
+                        or not self.is_map_review_hex(key) or tuple(key) in flags):
+                    raise ValueError("Invalid or duplicate hex in the map review flags file.")
+                flags[tuple(key)] = item
+            snapshot = path, sha256(raw).digest()
+        self.map_review_flags_path = path
+        self._map_review_flags_snapshot = snapshot
+        self.map_review_flags = flags
+        self.overlay_cache.pop("flag", None)
+        self.map_review_flags_changed.emit()
+        self.viewport().update()
+
+    def save_map_review_flag(self, key, note=None):
+        if self.map_review_flags_path is None:
+            raise ValueError("Load the map review flags before editing them.")
+        key = self.canonical_hex_key(key)
+        if not self.is_map_review_hex(key):
+            raise ValueError("Choose a playable hex to flag for review.")
+        flags = self.map_review_flags.copy()
+        if note is None:
+            flags.pop(key, None)
+        else:
+            flags[key] = {**flags.get(key, {}), "key": list(key), "note": note.strip()}
+        if flags == self.map_review_flags:
+            return
+        data = {"format": "tsww-barbarossa-map-review-flags", "version": 1,
+                "flags": [flags[site] for site in sorted(flags)]}
+        self._map_review_flags_snapshot = self._write_mapping_file(
+            self.map_review_flags_path, data, self._map_review_flags_snapshot,
+        )
+        self.map_review_flags = flags
+        self.overlay_cache.pop("flag", None)
+        self.map_review_flags_changed.emit()
+        self.viewport().update()
+
+    @staticmethod
+    def is_map_review_hex(key):
+        board, region, _, _ = key
+        return (any(item["name"] == region for item in barbarossa_grids.get(board, {}).get("regions", ()))
+                and is_playable_hex(*key))
+
+    def set_map_review_flags_visible(self, visible):
+        self.map_review_flags_visible = visible
+        self.viewport().update()
 
     def record_dice_roll(self, roll_type, *, controller="human", manual_faces=None, purpose="", rng=None):
         if not self.board_records or self.history_blocked():
@@ -2050,18 +2439,47 @@ class MapView(QGraphicsView):
                 or self.campaign_unit_side(definition) != side):
             return {}
         enemies = self.enemy_ground_hexes(side, definitions)
+        if site := occupied_assault_site(unit, self.movement_window()):
+            return {site: self.ground_attack_eligibility(unit, site, definitions)} if site in enemies else {}
+        for resident in self.units.values():
+            candidate = definitions.get(resident["type_id"], {})
+            if (candidate.get("unit_type") in RIVER_UNIT_TYPES
+                    and self.campaign_unit_side(candidate) == non_phasing_side(self.turn_state)
+                    and river_ship(self, resident, candidate)):
+                enemies.add(resident["hex_key"])
         return {key: self.ground_attack_eligibility(unit, key, definitions)
                 for key, _ in self.movement_neighbors(unit["hex_key"], {}) if key in enemies}
 
     def ground_attack_targets(self):
         return sorted(key for key, (status, _) in self.ground_attack_findings().items() if status == "allowed")
 
-    def ground_attack_eligibility(self, unit, target, definitions, *, support=True):
+    def staged_sea_ice_assault(self, unit, conditions):
+        return (conditions.get(unit["hex_key"]) in FULL_ICE
+                and unit.get("ground_movement", {}).get("window") == [*self.movement_window()[:2], ICE_MOVEMENT_PHASES[0]])
+
+    def sea_ice_assault_targets(self, unit, site, definitions, conditions, enemies):
+        if conditions.get(site) != "full":
+            return set()
+        return {target for target, _ in self.movement_neighbors(site, {}) if target in enemies
+                and reviewed_surface(self, target) in ("Land", "Mixed land/water")
+                and self.ground_attack_eligibility({**unit, "hex_key": site}, target, definitions,
+                                                   support=False, ice_conditions=conditions)[0] == "allowed"}
+
+    def ground_attack_eligibility(self, unit, target, definitions, *, support=True, ice_conditions=None):
         """R16a 10.A, printed p73 / PDF p75. Check terrain without movement-window costs."""
+        if landing_effect(unit, self.movement_window()).get("result") == "cannot_attack":
+            return "blocked", "The disrupted parachute landing prevents attacks into adjacent hexes."
         origin = unit["hex_key"]
+        ice = sea_ice_conditions(self) if ice_conditions is None else ice_conditions
+        on_ice = ice.get(origin) in FULL_ICE
+        target_ice = ice.get(target) in FULL_ICE
+        if on_ice and self.staged_sea_ice_assault(unit, ice) and target_ice:
+            return "blocked", "A staged sea-ice assault must attack a coastal hex."
         definition = definitions.get(unit["type_id"], {})
         if definition.get("review_status") != "Verified" or definition.get("counter_category") != "Ground unit":
             return "pending", "Verify the attacker's ground counter definition."
+        if occupied_assault_site(unit, self.movement_window()) == origin == target:
+            return "allowed", "Required assault against defenders in the landing hex."
         try:
             face = identified_face(unit, unit.get("face_assignment") or definition, self.counter_project_dir)
         except ValueError as error:
@@ -2111,6 +2529,11 @@ class MapView(QGraphicsView):
         source_weather = self.evaluate_hex_weather(origin)
         if any(result["status"] != "allowed" for result in (dest_weather, source_weather)):
             return "pending", "Confirm current weather for both sides of the attack hexside."
+        if (on_ice or target_ice) and any(result["value"]["weather"] not in ("G", "P")
+                                        for result in (source_weather, dest_weather)):
+            return "blocked", "Sea-ice assaults require Good or Poor weather."
+        if target_ice:
+            return "allowed", "Attack against defenders on reviewed full sea ice (R16a 3.B.5.b.v.4)."
         unit_class = info["value"]
         terrain = [
             resolve_terrain_tec_key(record.get("terrain"), frozen_tier=weather["value"]["frozen_tier"])
@@ -2118,6 +2541,8 @@ class MapView(QGraphicsView):
         ]
         if None in terrain:
             return "pending", "Confirm the TEC terrain class for both sides of the attack hexside."
+        if on_ice and props.get("surface") not in ("Land", "Mixed land/water"):
+            return "blocked", "An assault from the ice must attack a coastal land-bearing hex."
         # Artillery may use the Others combat column (10.L.10). Ordinary
         # entry still uses its actual movement class below.
         combat_class = "Others" if artillery else unit_class["tec_class"]
@@ -2136,6 +2561,7 @@ class MapView(QGraphicsView):
         result = evaluate_ground_step_cost(
             unit_class, props, self.turn_state["weather_state"], hexside_properties=crossing,
             crossed_transports=links, weather_result=dest_weather,
+            landing_from_sea_ice=on_ice and ice.get(target) == "coastal",
         )
         if result["status"] == "prohibited":
             if not verified_transport and "road" in result["explanation"].lower():
@@ -2199,7 +2625,7 @@ class MapView(QGraphicsView):
         target = self.canonical_hex_key(target)
         finding = self.ground_attack_findings().get(target)
         if finding is None:
-            raise ValueError("Select an eligible phasing ground counter and an adjacent enemy ground hex.")
+            raise ValueError("Select an eligible phasing ground counter and a legal attack target.")
         if finding[0] != "allowed":
             raise ValueError(f"{finding[0].title()}: {finding[1]}")
         before = self.turn_state
@@ -2210,7 +2636,7 @@ class MapView(QGraphicsView):
 
     def ground_attack_hexsides(self, attack):
         edges = self.ground_attacker_edges(attack)
-        return set(edges.values()) if edges is not None else None
+        return {side for side in edges.values() if side is not None} if edges is not None else None
 
     def ground_attacker_edges(self, attack):
         """Locate all declared attackers around the target, or flag uncertain geometry."""
@@ -2220,10 +2646,13 @@ class MapView(QGraphicsView):
             # A physical origin appearing on two sides is ambiguous.
             neighbors[key] = side if key not in neighbors else None
         sides = {}
-        for unit_id in attack["attacker_ids"]:
+        for unit_id in surviving_attackers(self, attack):
             unit = self.units.get(unit_id)
             if unit is None:
                 return None
+            if occupied_assault_site(unit, self.movement_window()) == target == unit["hex_key"]:
+                sides[unit_id] = None
+                continue
             side = neighbors.get(self.canonical_hex_key(unit["hex_key"]))
             if side is None:
                 return None
@@ -2232,19 +2661,75 @@ class MapView(QGraphicsView):
 
     def ground_combat_factors(self, attack, *, edges=None, assume_full_supply=False, other_fortification_level=None):
         """Calculate supported components and keep unresolved inputs visible."""
+        recce = recce_combat(self, attack)
+        attack = {**attack, "attacker_ids": surviving_attackers(self, attack)}
         target = tuple(attack["target_hex"])
         definitions = self.load_unit_definitions_lookup()
         props = self.map_definitions.get(target, {})
         weather_state = self.evaluate_hex_weather(target).get("value") or {}
         weather, temperature = weather_state.get("weather"), weather_state.get("temperature")
+        ice = sea_ice_conditions(self)
+        target_ice = ice.get(target) in FULL_ICE
         terrain = None
-        if terrain_component_verified(props) and weather_state.get("frozen_tier") is not None:
+        if target_ice:
+            terrain = "Sea Ice"
+        elif terrain_component_verified(props) and weather_state.get("frozen_tier") is not None:
             terrain = resolve_terrain_tec_key(props.get("terrain"), frozen_tier=weather_state["frozen_tier"])
         details, modifiers = [], []
+        ground_recce_delta = recce_cev(recce)
+        if recce:
+            a, d = recce["counts"]
+            details.append(f"Ground reconnaissance · {a} attacking / {d} defending equivalents.")
+            if recce["outcome"] == "contested":
+                details.append("Resolve contested ground reconnaissance before using the CRT.")
+            elif ground_recce_delta:
+                sign = "+" if ground_recce_delta > 0 else "−"
+                details.append(f"Ground reconnaissance applies {sign}{format_fraction(abs(ground_recce_delta))} attacker CEV.")
+            elif recce["outcome"] == "losses":
+                details.append("Ground recce losses applied. Factors use the surviving force.")
+        first_invasion_turn = guided_invasion_turn(self) == 1
+        commissar_cev = active_order_270(politics_history(self), self.turn_state["game_turn"], cev=True)
+        soviet_state = soviet_campaign_state(self)
+        capital_sites = capital_affected_sites(self, soviet_state)
+        loss_penalty = soviet_state.loss_penalty(self.turn_state["game_turn"])
+        national_cev = (Fraction(1, 10) if commissar_cev else 0) - loss_penalty
+        game_turn = self.turn_state["game_turn"]
+        recovery = soviet_recovery_state(self)
+        guided_campaign = self.campaign_metadata.get("opening_setup", {}).get("stage") == "complete"
+        base_cev = recovery.baseline_cev(game_turn, guided_campaign)
+        famine_factor = recovery.food_effects(game_turn).cev_factor
+
+        def soviet_cev_factor(unit, definition):
+            hq_penalty = Fraction(1, 4) if raid_hq_penalty(self, unit["unit_id"]) else 0
+            if hq_penalty:
+                details.append(f"{unit['name']}: −0.25 CEV after a partisan raid on its supplying Army HQ.")
+            if not soviet_ground(self, definition):
+                return 1 - hq_penalty
+            delta = national_cev
+            if unit["hex_key"] in capital_sites:
+                delta -= Fraction(1, 5)
+            if delta:
+                sign = "+" if delta > 0 else "−"
+                details.append(f"{unit['name']}: Soviet campaign CEV {sign}{format_fraction(abs(delta))}.")
+            cev = (base_cev + delta) * famine_factor
+            if base_cev != 1 or famine_factor != 1:
+                details.append(f"{unit['name']}: Soviet CEV ×{format_fraction(cev)} after weather and food supply.")
+            return cev - hq_penalty
+
+        surprise = recorded_tactical_surprise(self, attack)
+        if surprise:
+            label = ("airborne tactical surprise" if "commando_sp" not in surprise else
+                     "commando tactical surprise" if surprise["commando_sp"] else "ground tactical surprise")
+            modifiers.append((label, surprise["combat_drm"]))
+            details.append(f"{label.capitalize()} · {surprise['roll']['value']} {surprise['modifier']:+d} "
+                           f"on the Success Table · {surprise['combat_drm']:+d} combat DRM (C16 p11).")
+        elif airborne_surprise_options(self, attack):
+            details.append("Airborne tactical surprise is available. Resolve its Success Table roll before using the CRT.")
         works = FieldWorks(self)
         fort = works.level(target)
         field_level = fort
-        if fort and works.needs_combination(target, edges):
+        approaches = {uid: side for uid, side in edges.items() if side is not None} if edges is not None else None
+        if fort and works.needs_combination(target, approaches):
             field_level = (field_contribution(fort, other_fortification_level)
                            if other_fortification_level is not None else None)
         if field_level is None:
@@ -2258,10 +2743,17 @@ class MapView(QGraphicsView):
             modifiers.append(("freezing", freezing))
         else:
             details.append("Temperature is unresolved. Check the freezing DRM manually.")
-        if terrain in TERRAIN_DRMS and weather in ("G", "P", "S"):
-            modifiers.append((terrain, TERRAIN_DRMS[terrain]))
+        terrain_drm = -2 if target_ice else terrain_combat_drm(terrain, weather)
+        if terrain_drm is not None:
+            modifiers.append((terrain, terrain_drm))
         else:
             details.append("Check the target terrain and weather DRM manually.")
+        terrain_types = set(props.get("terrain") or ()) if terrain_component_verified(props) else set()
+        formation_modifiers = terrain_attack_modifiers(self, attack["attacker_ids"], definitions, terrain_types)
+        if formation_modifiers is None:
+            details.append("Verify attacking unit types and SP for the Mountain or Light Infantry majority DRM.")
+        else:
+            modifiers.extend(formation_modifiers)
 
         settlement = (props.get("settlement") or {}).get("type")
         city = CITY_ATTACK_FACTORS.get(settlement) if terrain_component_verified(props) else None
@@ -2270,6 +2762,27 @@ class MapView(QGraphicsView):
             modifiers.append((settlement, city[1]))
             details.append(f"{settlement}: attack strength × {format_fraction(city_factor)}, DRM {city[1]:+d} (Charts v1.6, p9).")
 
+        retreated = self.recorded_retreat_ids(target, include_river=True)
+        defenders = [uid for uid in stack_ids(self.units, target) if uid not in retreated
+                     and occupied_assault_site(self.units[uid], self.movement_window()) != target]
+        cavalry_eligible = cavalry_attack_eligible(self, defenders, definitions)
+        machine_gun_eligible = machine_gun_threshold(self, attack["attacker_ids"], definitions)
+        special, special_notes, assault_units = special_combat_effects(
+            self, attack, definitions, approaches, props, terrain, weather, fort, retreated)
+        modifiers.extend(special)
+        details.extend(special_notes)
+        attacker = phasing_side(self.turn_state)
+        defending_artillery, defender_support, heavy_defending, defender_review = artillery_stack(
+            self, target, non_phasing_side(self.turn_state), definitions, retreated)
+        if heavy_defending >= 2 and any(label == "river crossing engineers" for label, _ in special):
+            modifiers.append(("heavy artillery against engineered river crossing", -1))
+        artillery_stacks = {}
+        shock_cover = {}
+        if target_ice:
+            details.append("Full sea ice uses a 1.0 terrain factor, a −2 terrain DRM and double combat losses on both sides.")
+        elif any(ice.get(self.units.get(uid, {}).get("hex_key")) in FULL_ICE for uid in attack["attacker_ids"]):
+            details.append("Attacking counters on full sea ice take double combat losses.")
+
         def ground_rating(unit, attacking):
             definition = definitions.get(unit["type_id"], {})
             face = identified_face(unit, unit.get("face_assignment") or definition, self.counter_project_dir)
@@ -2277,6 +2790,25 @@ class MapView(QGraphicsView):
             if status is None and assume_full_supply:
                 status = "Offensive"
             factor = supply_adjusted_ground_strength(definition, face, status, attacking=attacking)
+            if factor is not None and landing_disrupted(unit, self.movement_window()):
+                factor /= 2
+            if first_invasion_turn and factor is not None and soviet_ground(self, definition):
+                site = unit["hex_key"]
+                if site not in shock_cover:
+                    if attacking:
+                        if site not in artillery_stacks:
+                            artillery_stacks[site] = artillery_stack(self, site, attacker, definitions)
+                        roles = artillery_stacks[site][0]
+                    else:
+                        roles = defending_artillery
+                    shock_cover[site] = shock_artillery_cover(self, roles, definitions)
+                cover = shock_cover[site]
+                if cover is None:
+                    details.append(f"{unit['name']}: verify the two artillery SP needed to avoid opening shock.")
+                    factor = None
+                elif not cover:
+                    factor /= 2
+                    details.append(f"{unit['name']} has half strength from opening shock (R16a 17.C.10.h.i.1).")
             printed = printed_ground_strength(definition, face, attacking=attacking)
             return definition, face, printed, factor
 
@@ -2303,11 +2835,33 @@ class MapView(QGraphicsView):
                 continue
             classification = classify_ground_unit_movement(definition, active_face=face)
             unit_class = (classification.get("value") or {}).get("tec_class")
-            terrain_factor = terrain_combat_factor(terrain, weather, unit_class)
+            mountain = mountain_face(definition, face)
+            if unit["hex_key"] not in artillery_stacks:
+                artillery_stacks[unit["hex_key"]] = artillery_stack(self, unit["hex_key"], attacker, definitions)
+            roles, support, _, support_review = artillery_stacks[unit["hex_key"]]
+            gun = roles.get(uid)
+            motorised_gun = gun and (classification.get("value") or {}).get("is_motorised")
+            if gun and gun != "coastal":
+                unit_class = "Others"
+            terrain_factor = Fraction(1) if target_ice else terrain_combat_factor(terrain, weather, unit_class)
+            if motorised_gun and terrain_factor is not None and not target_ice:
+                motorised_factor = terrain_combat_factor(terrain, weather, "Motorised")
+                if motorised_factor > terrain_factor:
+                    terrain_factor, unit_class = motorised_factor, "Motorised"
+            if (mountain and terrain_factor is not None and terrain_types & LIGHT_INFANTRY_TERRAIN
+                    and not terrain_types & MOUNTAIN_TERRAIN):
+                terrain_factor += Fraction(1, 4)
+                details.append(f"{name} adds 0.25 to the Mountain troop terrain multiplier (R16a 10.L.2.c).")
             edge = props.get("hexsides", {}).get(str(edges[uid]), {}) if edges is not None else {}
-            crossing = hexside_combat_factors(edge, weather, temperature, unit_class,
-                                              frozen=(weather_state.get("frozen_tier") or 0) >= 2)
-            side_modifiers.append(crossing[1] if crossing is not None else None)
+            same_hex = occupied_assault_site(unit, self.movement_window()) == target == unit["hex_key"]
+            if same_hex or target_ice:
+                crossing = (Fraction(1), 0)
+            else:
+                crossing = hexside_combat_factors(edge, weather, temperature, unit_class,
+                                                  frozen=(weather_state.get("frozen_tier") or 0) >= 2,
+                                                  mountain=mountain,
+                                                  light_infantry=active_kind(definition, face) == "Light Infantry")
+                side_modifiers.append(crossing[1] if crossing is not None else None)
             printed_attack.append(printed)
             works_factor = (Fraction(1) if field_level == 0 else None if field_level is None
                             else field_factor(field_level, weather, unit_class))
@@ -2317,30 +2871,89 @@ class MapView(QGraphicsView):
                                if printed is not None else f"{name}: verify printed attack and supply.")
                 has_unknown_attack = True
                 continue
+            river = river_landing(unit, self.movement_window())
+            if river.get("bonus") and river.get("target") == list(target):
+                supplied *= 2
+                details.append(f"{name} doubles its river assault strength (R16a 9.K.4.f.i.4).")
+            if mountain and terrain_types & MOUNTAIN_TERRAIN:
+                supplied *= 2
+                details.append(f"{name} doubles its attack strength into Mountain terrain (R16a 10.L.2.b).")
+            if uid in assault_units:
+                supplied += 1
+                details.append(f"{name} receives +1 combat strength for assault engineering (R16a 10.L.9.a.ii).")
+            if cavalry_face(definition, face):
+                if cavalry_eligible:
+                    supplied *= Fraction(3, 2)
+                    details.append(f"{name} receives ×1.5 cavalry attack strength (R16a 10.L.7).")
+                elif cavalry_eligible is None:
+                    attack_adjustments_known = False
+                    details.append(f"{name}: verify defending unit sizes and artillery for the cavalry bonus.")
+            local_city, local_crossing = city_factor, crossing[0] if crossing else 1
+            if gun:
+                major_fort = fort >= 3 or edge.get("fortification") == "Major Fortifications"
+                stack, target_multiplier, river = artillery_factors(
+                    gun, support=1 if support_review else support,
+                    city=city is not None and settlement in ("Great City", "Major City", "Small City"),
+                    major_fort=major_fort, ice=target_ice or terrain == "Frozen Lake",
+                    major_river=edge.get("waterway") == "Major River" and crossing is not None)
+                supplied *= stack * target_multiplier
+                if target_multiplier in (3, 4):
+                    local_city = Fraction(1)
+                    if major_fort and field_level and field_level >= 3:
+                        works_factor = Fraction(1)
+                if river is not None:
+                    local_crossing = river
+                if support_review and gun != "coastal" and support < 1:
+                    attack_adjustments_known = False
+                    details.append(f"{name} requires a stack-support review.")
+                details.append(f"{name} artillery support ×{format_fraction(stack)} and target ×{target_multiplier}.")
             subtotal = (supplied * (terrain_factor if terrain_factor is not None else 1)
-                        * (crossing[0] if crossing else 1) * city_factor * (works_factor if works_factor is not None else 1))
+                        * local_crossing * local_city * (works_factor if works_factor is not None else 1))
+            subtotal *= soviet_cev_factor(unit, definition) + ground_recce_delta
             attack_values.append(subtotal)
             terrain_label = format_fraction(terrain_factor) if terrain_factor is not None else "review"
-            crossing_label = format_fraction(crossing[0]) if crossing is not None else "review"
+            crossing_label = format_fraction(local_crossing) if crossing is not None else "review"
             work_label = format_fraction(works_factor) if works_factor is not None else "review"
             details.append(f"{name}: {format_fraction(supplied)} after supply × {terrain_label} terrain × "
-                           f"{crossing_label} hexside × {format_fraction(city_factor)} settlement × "
+                           f"{crossing_label} hexside × {format_fraction(local_city)} settlement × "
                            f"{work_label} field works = {format_fraction(subtotal)} so far.")
 
         if side_modifiers and None not in side_modifiers:
             modifiers.append(("strongest hexside", min(side_modifiers)))
-        else:
+        elif side_modifiers:
             details.append("Check unresolved hexsides before choosing the strongest hexside DRM.")
 
-        retreated = self.recorded_retreat_ids(target)
         defence_values = []
         has_unknown_defence = False
+        defending_side = non_phasing_side(self.turn_state)
+        defender_definitions = [definitions.get(self.units[uid]["type_id"], {}) for uid in defenders]
+        surface_defenders = any(definition.get("counter_category") == "Ground unit"
+                                and self.campaign_unit_side(definition) == defending_side
+                                for definition in defender_definitions)
+        river_defenders = []
         for uid in stack_ids(self.units, target):
             unit = self.units[uid]
+            if occupied_assault_site(unit, self.movement_window()) == target:
+                continue
             definition = definitions.get(unit["type_id"], {})
             category = definition.get("counter_category")
             if uid in retreated:
                 details.append(f"{unit['name']}: previously retreated here and contributes zero defence.")
+                continue
+            if (definition.get("unit_type") in RIVER_UNIT_TYPES
+                    and self.campaign_unit_side(definition) == defending_side):
+                ship = river_ship(self, unit, definition)
+                if not ship:
+                    has_unknown_defence = True
+                    details.append(f"{unit['name']}: review the river counter's defending face.")
+                    continue
+                river_defenders.append(ship)
+                base = river_defence(ship, 0)
+                supplied = (0 if ship == "River Shipping Points" and surface_defenders
+                            else river_defence(ship, unit.get("naval_hits", 0)))
+                printed_defence.append(base if supplied else 0)
+                defence_values.append(supplied)
+                details.append(f"{unit['name']}: {format_fraction(supplied)} river defence (R16a 14.H.9–10).")
                 continue
             if category and category not in ("Ground unit", "Unknown"):
                 continue
@@ -2348,7 +2961,7 @@ class MapView(QGraphicsView):
                     and (definition.get("unit_type") or "").endswith("HQ")):
                 continue
             try:
-                _, _, printed, supplied = ground_rating(unit, False)
+                _, face, printed, supplied = ground_rating(unit, False)
             except ValueError:
                 printed = supplied = None
             defending = self.campaign_unit_side(definition) == non_phasing_side(self.turn_state)
@@ -2359,18 +2972,64 @@ class MapView(QGraphicsView):
                                f"{unit['name']}: verify printed defence, supply and allegiance.")
                 has_unknown_defence = True
             else:
+                if active_kind(definition, face) in MG_OR_LIGHT_AA:
+                    if machine_gun_eligible:
+                        supplied *= Fraction(3, 2)
+                        details.append(f"{unit['name']} receives ×1.5 defence against Infantry and Cavalry (R16a 10.L.5).")
+                    elif machine_gun_eligible is None:
+                        has_unknown_defence = True
+                        details.append(f"{unit['name']}: verify attacking Infantry and Cavalry SP for the defence bonus.")
+                if (gun := defending_artillery.get(uid)) and gun != "coastal":
+                    if defender_review and defender_support < 1:
+                        details.append(f"{unit['name']} requires a stack-support review.")
+                        has_unknown_defence = True
+                    else:
+                        factor, _, _ = artillery_factors(gun, support=defender_support)
+                        supplied *= factor
+                        details.append(f"{unit['name']} artillery support ×{format_fraction(factor)}.")
+                supplied *= soviet_cev_factor(unit, definition)
                 defence_values.append(supplied)
                 details.append(f"{unit['name']}: {format_fraction(supplied)} defence after supply.")
         attack_total = sum(attack_values, Fraction(0)) if attack_values and not has_unknown_attack else None
         defence_total = sum(defence_values, Fraction(0)) if defence_values and not has_unknown_defence else None
+        for support in recorded_cas(self, attack["attack_id"]):
+            attacking = support["side"] == phasing_side(self.turn_state)
+            bonus = support["factors"] * to_fraction(support["terrain_multiplier"])
+            if attacking and attack_total is not None:
+                attack_total += bonus
+            elif not attacking and defence_total is not None:
+                defence_total += bonus
+            details.append(f"{support['side'].title()} CAS contributes {format_fraction(bonus)} combat factors (R16a 8.G.2.j).")
+        for allegiance in (attacker, non_phasing_side(self.turn_state)):
+            bonus = sum(to_fraction(row["strength"]) for row in recorded_naval_support(self, target, allegiance))
+            if not bonus:
+                continue
+            if allegiance == attacker and attack_total is not None:
+                attack_total += bonus
+            elif allegiance != attacker and defence_total is not None:
+                defence_total += bonus
+            details.append(f"{allegiance.title()} naval gunnery contributes {format_fraction(bonus)} combat factors (R16a 13.Q.4.b).")
+        if river_bonus := river_support_factors(self, attack):
+            if attack_total is not None:
+                attack_total += river_bonus
+            details.append(f"River flotillas contribute {river_bonus} artillery combat factors (R16a 14.H.7).")
+        if river_defenders == ["River Flotilla"] and not surface_defenders and not has_unknown_defence:
+            if attack_total is not None:
+                attack_total /= 2
+            details.append("Attack strength is halved against a lone River Flotilla (R16a 14.H.9).")
         if city is None:
             details.append("Check the target settlement class and its combat effects.")
-        details.append("Review CEV, national contingents, other fortifications, special units and optional Going.")
+        details.append("Review published base CEV, national contingents, other fortifications, special units and optional Going.")
+        exposed = len(attack["attacker_ids"]) if target_ice else sum(
+            ice.get(self.units.get(uid, {}).get("hex_key")) in FULL_ICE for uid in attack["attacker_ids"]
+        )
         return GroundCombatFactors(
             attack_total, defence_total, tuple(modifiers), tuple(details),
             sum(printed_attack, Fraction(0)) if printed_attack and None not in printed_attack else None,
             sum(printed_defence, Fraction(0)) if printed_defence and None not in printed_defence else None,
             attack_adjustments_known,
+            sea_ice_attackers=exposed, all_attackers_on_ice=bool(exposed) and exposed == len(attack["attacker_ids"]),
+            sea_ice_defenders=target_ice,
         )
 
     def complete_manual_ground_combat(self, attack_id, outcome, *, advance_ids=(), chart=None):
@@ -2379,13 +3038,14 @@ class MapView(QGraphicsView):
         outcome = " ".join(outcome.split())
         if not outcome:
             raise ValueError("Enter the manually resolved combat outcome.")
+        require_recce_resolution(self, attack_id)
         before = self.turn_state
         after = record_ground_combat_complete(before, attack_id)
         attack = next(item for item in after["declared_attacks"] if item["attack_id"] == attack_id)
         target = tuple(attack["target_hex"])
         reference = self.hex_reference(target)
-        if advance_ids:
-            advances, owners = self.prepare_combat_advance(attack_id, advance_ids)
+        advances, owners = self.prepare_combat_advance(attack_id, advance_ids)
+        if advances:
             pixmaps = {change["unit_id"]: face_pixmap(change["after"], self.counter_project_dir) for change in advances}
             payload = {"attack_id": attack_id, "before_turn": before, "after_turn": after,
                        "outcome": outcome, "advances": advances, "ownership_changes": owners}
@@ -2419,12 +3079,15 @@ class MapView(QGraphicsView):
             if self.campaign_unit_side(definition) != side and definition.get("counter_category") != "Marker":
                 return target, {}, "The attacked hex is not clear of opposing or unidentified counters."
         props = self.map_definitions.get(target, {})
-        if not terrain_component_verified(props) or props.get("surface") not in ("Land", "Mixed land/water"):
-            return target, {}, "The attacked hex needs verified land terrain."
+        ice = sea_ice_conditions(self)
+        target_ice = ice.get(target) in FULL_ICE
+        if not terrain_component_verified(props) or (
+                props.get("surface") not in ("Land", "Mixed land/water") and not target_ice):
+            return target, {}, "The attacked hex needs verified land or full sea ice."
         options = {}
         context = {"definitions": definitions, "mode": "Tactical", "unit_side": side, "ezoi": {},
                    "enemy_ground_hexes": self.enemy_ground_hexes(side, definitions) - {target},
-                   "ignore_zoi_cost": True}
+                   "ignore_zoi_cost": True, "ice_conditions": ice}
         neighbor_cache = {}
         for uid in attack["attacker_ids"]:
             unit = units.get(uid)
@@ -2444,24 +3107,72 @@ class MapView(QGraphicsView):
                 options[uid] = movement["explanation"]
                 continue
             origin = unit["hex_key"]
+            if occupied_assault_site(unit, self.movement_window()) == origin == target:
+                continue
+            if river_landing(unit, self.movement_window()).get("follow_through"):
+                options[uid] = "Tactical landing troops must remain in their landing hex until Pursuit."
+                continue
             edges = neighbor_cache.get(origin)
             if edges is None:
                 edges = neighbor_cache[origin] = dict(self.movement_neighbors(origin, {}))
             if target not in edges:
                 options[uid] = "Advance must start from an adjacent attacking hex."
                 continue
-            cost, _, reason = self.movement_edge_cost({**unit, "active_face": face}, origin, target, edges[target], context)
+            from_ice = ice.get(origin) in FULL_ICE
+            step_context = context
+            if target_ice:
+                if (ice[target] != "full" or any(ice.get(key) == "open" for key, _ in self.movement_neighbors(target, {}))
+                        or ice_exit_recovery(self, uid)):
+                    options[uid] = "Cannot advance onto this ice under the entry or recovery rules."
+                    continue
+                allowance = self.pursuit_allowance_for_unit(unit, definition)
+                budget = allowance["value"]["movement_points"] if allowance["status"] == "allowed" else 0
+                if self.current_overrun_effects(unit).get("pursuit_half"):
+                    budget = floor_whole(to_fraction(budget) / 2)
+                canonical = {}
+                routes = coastal_crossings(target, lambda site: self.movement_neighbors(site, canonical),
+                                          lambda site: reviewed_surface(self, site), ice, evacuating=True)
+                def exit_cost(route):
+                    current, spent = target, Fraction()
+                    for site, step_side, ice_mp in route:
+                        cost, _, _ = self.movement_edge_cost(
+                            {**unit, "hex_key": target, "active_face": face}, current, site, step_side,
+                            {**context, "mode": "Pursuit", "ignore_zoi_cost": False, "sea_ice_crossing": True,
+                             "sea_ice_mp": ice_mp, "landing_from_sea_ice": ice_mp is None and ice.get(site) == "coastal"},
+                        )
+                        if cost is None:
+                            return False
+                        current, spent = site, spent + cost
+                    return spent <= budget
+                if not budget or not any(exit_cost(route) for route in routes):
+                    options[uid] = "Advance onto ice requires an affordable exit during Pursuit (R16a 3.B.5.b.v.4)."
+                    continue
+                step_context = {**context, "sea_ice_crossing": True, "sea_ice_mp": 3 if from_ice else 4}
+            elif from_ice:
+                step_context = {**context, "sea_ice_crossing": True, "landing_from_sea_ice": ice.get(target) == "coastal"}
+            cost, _, reason = self.movement_edge_cost({**unit, "active_face": face}, origin, target, edges[target], step_context)
             options[uid] = "" if cost is not None else reason
         return target, options, "" if options else "No surviving declared attackers are available."
 
+    def ice_advance_candidates(self, target, options, units):
+        ice = sea_ice_conditions(self)
+        if ice.get(target) in FULL_ICE:
+            return set()
+        return {uid for uid, reason in options.items() if not reason and ice.get(units[uid]["hex_key"]) in FULL_ICE}
+
     def prepare_combat_advance(self, attack_id, advance_ids, *, units=None):
-        if not advance_ids:
+        if not advance_ids and not FULL_ICE.intersection(sea_ice_conditions(self).values()):
             return [], []
         if units is None:
             units = self.units
         target, options, issue = self.combat_advance_options(attack_id, units=units)
         if issue:
+            if not advance_ids:
+                return [], []
             raise ValueError(issue)
+        ice_candidates = self.ice_advance_candidates(target, options, units)
+        if not advance_ids and not ice_candidates:
+            return [], []
         if len(set(advance_ids)) != len(advance_ids):
             raise ValueError("Select each advancing counter only once.")
         definitions = self.load_unit_definitions_lookup()
@@ -2485,14 +3196,24 @@ class MapView(QGraphicsView):
             entries.append({"definition": definition, "active_face": face})
             projected[unit["unit_id"]] = {**unit, "active_face": face}
         props = {**self.map_definitions[target], "review_status": "Verified"}
-        stacking = evaluate_hex_stacking(props, entries)
+        if ice_candidates - set(advance_ids):
+            priority = [entry for unit, entry in zip(occupants, entries)
+                        if unit["hex_key"] == target and (unit["unit_id"] in ice_candidates
+                                                        or unit["unit_id"] not in advance_ids)]
+            for uid in ice_candidates - set(advance_ids):
+                unit = units[uid]
+                test_entry = {"definition": definitions[unit["type_id"]], "active_face": self.effective_unit_face(unit)}
+                if campaign_stacking(self, props, [*priority, test_entry])["status"] == "allowed":
+                    raise ValueError("An eligible attacker on sea ice must advance ashore if it fits.")
+        stacking = campaign_stacking(self, props, entries)
         if stacking["status"] != "allowed":
             raise ValueError(stacking["explanation"])
         _, owner = self.assess_hex_occupation(target, units_by_id=projected)
-        owners = [{"key": target, "before": self.hexes[target]["owner_side"], "after": owner}] if owner else []
+        owners = [{"key": target, "before": self.hexes.get(target, {}).get("owner_side"), "after": owner}] if owner else []
         return changes, owners
 
     def combat_attacker_loss_context(self, attack_id):
+        require_recce_resolution(self, attack_id)
         """Resolve the participants and their current stacking points for AH or AQ."""
         if not self.board_records or self.history_blocked():
             raise ValueError("Finish movement or map editing before resolving combat.")
@@ -2507,18 +3228,21 @@ class MapView(QGraphicsView):
         if defending_points <= 0:
             raise ValueError("This result needs a defending ground force with known, positive stacking points.")
 
-        for uid in attack["attacker_ids"]:
+        attackers = surviving_attackers(self, attack)
+        for uid in attackers:
             unit = self.units[uid]
             definition = definitions.get(unit["type_id"], {})
             if definition.get("counter_category") != "Ground unit" or self.campaign_unit_side(definition) != attacker_side:
                 raise ValueError(f"Cannot confirm {unit['name']} is an attacking ground counter.")
-        options = self.combat_casualty_options(attack["attacker_ids"], definitions)
+        options = self.combat_casualty_options(attackers, definitions, battle_hex=target)
         return target, after, defending_points, options
 
-    def combat_casualty_options(self, unit_ids, definitions, *, decisive=False, annihilated=False):
+    def combat_casualty_options(self, unit_ids, definitions, *, decisive=False, annihilated=False, battle_hex=None, units=None):
         options = []
+        units = self.units if units is None else units
+        ice = sea_ice_conditions(self) if battle_hex is not None else {}
         for uid in unit_ids:
-            unit = self.units[uid]
+            unit = units[uid]
             definition = definitions.get(unit["type_id"], {})
             assignment = unit.get("face_assignment") or definition
             face = identified_face(unit, assignment, self.counter_project_dir)
@@ -2539,7 +3263,8 @@ class MapView(QGraphicsView):
                 remaining = self.combat_stacking_points(definition, other, name)
                 if 0 < remaining < points:
                     reduced = points - remaining
-            options.append(CombatCasualty(uid, name, points, reduced))
+            scale = 2 if any(ice.get(site) in FULL_ICE for site in (battle_hex, unit["hex_key"])) else 1
+            options.append(CombatCasualty(uid, name, points, reduced, scale))
         return options
 
     def combat_defending_points(self, target):
@@ -2548,6 +3273,8 @@ class MapView(QGraphicsView):
         total = Fraction(0)
         for uid in stack_ids(self.units, target):
             unit = self.units[uid]
+            if occupied_assault_site(unit, self.movement_window()) == target:
+                continue
             definition = definitions.get(unit["type_id"], {})
             category = definition.get("counter_category")
             if not category or category == "Unknown":
@@ -2568,10 +3295,15 @@ class MapView(QGraphicsView):
         value = finding["value"]
         return to_fraction(value["sp"] if isinstance(value, dict) else value)
 
-    def recorded_retreat_ids(self, target):
+    def recorded_retreat_ids(self, target, *, include_river=False):
         ids = set()
         window = self.movement_window()[:2]
         for entry in self.action_history["entries"][:self.action_history["cursor"]]:
+            if include_river and entry["kind"] == RIVER_OPERATION:
+                operation = entry["payload"]
+                if (operation["operation"] == "retreat" and operation["window"][:2] == window
+                        and tuple(operation["path"][-1]) == target):
+                    ids.add(operation["unit_id"])
             if entry["kind"] not in ("combat_retreat", "combat_decisive") or entry["payload"].get("hold"):
                 continue
             payload = entry["payload"]
@@ -2608,6 +3340,8 @@ class MapView(QGraphicsView):
         defenders = []
         for uid in stack_ids(self.units, target):
             unit = self.units[uid]
+            if occupied_assault_site(unit, self.movement_window()) == target:
+                continue
             definition = definitions.get(unit["type_id"], {})
             category = definition.get("counter_category")
             if not category or category == "Unknown":
@@ -2623,8 +3357,10 @@ class MapView(QGraphicsView):
 
     def plan_combat_retreat(self, attack_id, *, result="DR", retreated_points=0,
                             selections=None, defender_selections=None, hold=False):
+        require_recce_resolution(self, attack_id)
         if result not in ("DR", "QR", "HR", "QH", "HQ", "DQ", "DH") or (hold and result != "HQ"):
             raise ValueError("Choose a supported result that requires a retreat.")
+        check_combat_withdrawal(self, attack_id)
         target, side, definitions, defenders = self.combat_retreat_context(attack_id)
         losses = None
         if result != "DR":
@@ -2633,8 +3369,11 @@ class MapView(QGraphicsView):
                                  result=result, losses=losses, hold=hold)
         if result in ("QH", "HQ", "DQ", "DH"):
             _, required, _ = ground_combat_losses(result, losses["defending_sp"], retreated_points, hold=hold)
-            options = self.combat_casualty_options(defenders, definitions)
+            options = self.combat_casualty_options(defenders, definitions, battle_hex=target)
             casualties, _ = self.prepare_combat_casualties(required, options, defender_selections)
+            if any(option.loss_scale == 2 for option in options):
+                plan.defender_ice_losses = {"capacity": str(sum(option.full_loss / option.loss_scale for option in options)),
+                                            "losses": {change["unit_id"]: change["sp"] for change in casualties}}
             for change in casualties:
                 uid = change["unit_id"]
                 if change["after"] is None:
@@ -2650,9 +3389,10 @@ class MapView(QGraphicsView):
         return plan
 
     def plan_decisive_combat(self, attack_id, result):
+        require_recce_resolution(self, attack_id)
         target, side, definitions, defenders = self.combat_retreat_context(attack_id)
         attack = next(item for item in pending_ground_attacks(self.turn_state) if item["attack_id"] == attack_id)
-        attackers = attack["attacker_ids"]
+        attackers = surviving_attackers(self, attack)
         if self.ground_attack_hexsides(attack) is None or any(
             self.campaign_unit_side(definitions.get(self.units[uid]["type_id"])) != phasing_side(self.turn_state)
             for uid in attackers
@@ -2662,9 +3402,9 @@ class MapView(QGraphicsView):
         prior = self.recorded_retreat_ids(target)
         forces = {
             "attacker": self.combat_casualty_options(attackers, definitions, decisive=True,
-                                                    annihilated=result in ("DE", "DA")),
+                                                    annihilated=result in ("DE", "DA"), battle_hex=target),
             "defender": self.combat_casualty_options(defenders, definitions, decisive=True,
-                                                    annihilated=result in ("AE", "DA")),
+                                                    annihilated=result in ("AE", "DA"), battle_hex=target),
         }
         attacking = sum(item.full_loss for item in forces["attacker"])
         defending = sum(item.full_loss for item in forces["defender"] if item.unit_id not in prior)
@@ -2675,6 +3415,8 @@ class MapView(QGraphicsView):
             "loss_side": loser, "attacker_ids": list(attackers), "defender_ids": list(defenders),
             "previously_retreated": sorted(prior), "initial_losses": {}, "exchange_losses": {},
         }
+        if removed := sorted(set(attack["attacker_ids"]) - set(attackers)):
+            plan.decisive["recce_removed"] = removed
         return plan
 
     def stage_decisive_casualties(self, plan, options, selections):
@@ -2702,7 +3444,7 @@ class MapView(QGraphicsView):
             raise ValueError("The eliminated force's losses have already been staged.")
         loser = plan.decisive["loss_side"]
         sides = ("attacker", "defender") if loser == "both" else (loser,)
-        options = [option for side in sides for option in plan.forces[side]]
+        options = [self.ice_initial_casualty(option) for side in sides for option in plan.forces[side]]
         if set(selections) != {item.unit_id for item in options}:
             raise ValueError("Choose elimination or a reviewed reduction for every counter in the eliminated force.")
         losses = dict(self.stage_decisive_casualties(plan, options, selections))
@@ -2710,8 +3452,13 @@ class MapView(QGraphicsView):
         if plan.result in ("EX", "HX") and loser != "both":
             prior = set(plan.decisive["previously_retreated"])
             actual = sum(to_fraction(sp) for uid, sp in losses.items() if uid not in prior)
-            return exchange_loss(plan.result, actual)
+            recipient = "defender" if loser == "attacker" else "attacker"
+            return ice_adjusted_loss_requirement(exchange_loss(plan.result, actual), plan.forces[recipient])
         return Fraction(0)
+
+    @staticmethod
+    def ice_initial_casualty(option):
+        return replace(option, reduction_loss=None) if option.loss_scale == 2 else option
 
     def finish_decisive_plan(self, plan, reciprocal, selections, *, defender_retires=False):
         loser = plan.decisive["loss_side"]
@@ -2725,6 +3472,14 @@ class MapView(QGraphicsView):
         elif selections:
             raise ValueError("This result has no reciprocal losses.")
         plan.decisive["required_exchange_sp"] = str(reciprocal)
+        ice_ids = sorted(option.unit_id for force in plan.forces.values() for option in force if option.loss_scale == 2)
+        if ice_ids:
+            plan.decisive["ice_loss_ids"] = ice_ids
+            if plan.result in ("EX", "HX") and loser != "both":
+                recipient = "defender" if loser == "attacker" else "attacker"
+                eligible = plan.forces[recipient]
+                if any(option.loss_scale == 2 for option in eligible):
+                    plan.decisive["ice_exchange_capacity"] = str(sum(option.full_loss / option.loss_scale for option in eligible))
         attacker_survives = any(uid in plan.units for uid in plan.decisive["attacker_ids"])
         may_retire = plan.result == "HX" and loser == "attacker" and not attacker_survives
         if defender_retires and not may_retire:
@@ -2747,17 +3502,18 @@ class MapView(QGraphicsView):
         """Preview forced losses and routes without committing any combat action."""
         try:
             _, _, points, attackers = self.combat_attacker_loss_context(attack_id)
-            _, _, definitions, defenders = self.combat_retreat_context(attack_id)
-            defending = self.combat_casualty_options(defenders, definitions)
+            target, _, definitions, defenders = self.combat_retreat_context(attack_id)
+            defending = self.combat_casualty_options(defenders, definitions, battle_hex=target)
             if len(attackers) != 1 or len(defending) != 1 or len(defenders) != 1:
                 return "Retreat survival depends on casualty selection and retreat order."
             attacker_loss, defender_loss, _ = ground_combat_losses("HQ", points, retreated_points)
             selections = []
             for options, required in ((attackers, attacker_loss), (defending, defender_loss)):
+                required = ice_adjusted_loss_requirement(required, options)
                 option = options[0]
                 if not required:
                     selections.append({})
-                elif option.reduction_loss is not None and option.reduction_loss >= required:
+                elif option.reduction_loss is not None and option.reduction_loss / option.loss_scale >= required:
                     selections.append({option.unit_id: "reduce"})
                 else:
                     selections.append({option.unit_id: "eliminate"})
@@ -2776,13 +3532,15 @@ class MapView(QGraphicsView):
         if (plan.view is not self or plan.pending or self.history_blocked()
                 or plan.turn != self.turn_state or plan.original != self.units):
             raise ValueError("Finish all retreat choices with the current combat and counter state.")
+        if plan.side == "allied" and any(len(path) > 1 for path in plan.paths.values()):
+            check_combat_withdrawal(self, plan.attack_id, paths=plan.paths.values())
         after_turn = record_ground_combat_complete(self.turn_state, plan.attack_id)
         decisive = plan.result in DECISIVE_GROUND_RESULTS
         if decisive and "required_exchange_sp" not in plan.decisive:
             raise ValueError("Finish choosing both sides' combat losses before applying the result.")
         if not plan.advance_allowed and advance_ids:
             raise ValueError("This result does not allow an advance.")
-        advances, owners = self.prepare_combat_advance(plan.attack_id, advance_ids, units=plan.units)
+        advances, owners = self.prepare_combat_advance(plan.attack_id, advance_ids, units=plan.units) if plan.advance_allowed else ([], [])
         changes, pixmaps, new_hexes = [], {}, {}
         for uid, path in plan.paths.items():
             before = self.units[uid]
@@ -2809,6 +3567,8 @@ class MapView(QGraphicsView):
             payload["hold"] = True
         if plan.losses is not None:
             payload["attacker_losses"] = plan.losses
+            if hasattr(plan, "defender_ice_losses"):
+                payload["defender_ice_losses"] = plan.defender_ice_losses
             actual = sum(to_fraction(change["sp"]) for change in plan.losses["counter_changes"])
             description += f", attacker lost {format_fraction(actual)} SP"
         kind = "combat_decisive" if decisive else "combat_retreat"
@@ -2882,15 +3642,21 @@ class MapView(QGraphicsView):
         if retreated_points < self.recorded_retreat_sp(target):
             raise ValueError("Previously retreated SP cannot be lower than the recorded retreat into this hex.")
         required, _, _ = ground_combat_losses(result, defending_points, retreated_points)
+        required = ice_adjusted_loss_requirement(required, options)
         changes, pixmaps = self.prepare_combat_casualties(required, options, selections)
         losses = {
             "required_sp": str(required),
             "defending_sp": str(defending_points), "retreated_sp": str(retreated_points),
             "counter_changes": changes,
         }
+        if any(option.loss_scale == 2 for option in options):
+            losses["ice_loss_ids"] = sorted(option.unit_id for option in options if option.loss_scale == 2)
+            losses["ice_loss_capacity"] = str(sum(option.full_loss / option.loss_scale for option in options))
         return target, after, losses, pixmaps
 
-    def prepare_combat_casualties(self, required, options, selections):
+    def prepare_combat_casualties(self, required, options, selections, *, units=None):
+        required = ice_adjusted_loss_requirement(required, options)
+        units = self.units if units is None else units
         choices = {option.unit_id: option for option in options}
         changes, pixmaps = [], {}
         if not isinstance(selections, dict) or selections.keys() - choices.keys():
@@ -2898,7 +3664,7 @@ class MapView(QGraphicsView):
         actual = Fraction(0)
         for uid, selection in selections.items():
             option = choices[uid]
-            before = self.units[uid]
+            before = units[uid]
             snapshot = None
             if selection == "reduce" and option.reduction_loss is not None:
                 points = option.reduction_loss
@@ -2910,7 +3676,7 @@ class MapView(QGraphicsView):
             else:
                 raise ValueError(f"That loss is unavailable for {option.name}.")
             changes.append({"unit_id": uid, "before": before, "after": snapshot, "sp": str(points)})
-            actual += points
+            actual += points / option.loss_scale
         validate_combat_loss_selection(required, actual, (option.possible_losses for option in options))
         return changes, pixmaps
 
@@ -2932,8 +3698,9 @@ class MapView(QGraphicsView):
             if snapshot is not None:
                 affected.add(snapshot["hex_key"])
                 self.units[uid] = deepcopy(snapshot)
-                self.render_counter(uid, pixmaps[uid])
-        for key in affected:
+                if snapshot["hex_key"] is not None:
+                    self.render_counter(uid, pixmaps[uid])
+        for key in affected - {None}:
             self.layout_stack(key)
         self.select_unit(selected if selected in self.units and self.units[selected]["hex_key"] == self.selected_hex_key else None)
 
@@ -3005,15 +3772,23 @@ class MapView(QGraphicsView):
             entries.append(entry)
         if not entries:
             return {"status": "allowed", "explanation": "No ground counters count toward this stack."}
-        return evaluate_hex_stacking(self.map_definitions.get(target), entries)
+        return campaign_stacking(self, self.map_definitions.get(target), entries)
 
     def campaign_stacking_findings(self):
         definitions = self.load_unit_definitions_lookup()
         occupied = {}
+        opposed = {}
+        window = self.movement_window()
         for uid, unit in self.units.items():
             if unit["hex_key"] is not None:
-                occupied.setdefault(unit["hex_key"], []).append(uid)
-        return {key: self.evaluate_stacking_at(key, occupied[key], definitions) for key in sorted(occupied)}
+                site = unit["hex_key"]
+                stacks = opposed if occupied_assault_site(unit, window) == site else occupied
+                stacks.setdefault(site, []).append(uid)
+        severity = {"allowed": 0, "insufficient_information": 1, "prohibited": 2}
+        return {site: max((self.evaluate_stacking_at(site, group, definitions)
+                           for group in (occupied.get(site, ()), opposed.get(site, ()))),
+                          key=lambda result: severity[result["status"]])
+                for site in sorted(occupied.keys() | opposed.keys())}
 
     def audit_campaign_stacking(self):
         overstacked = []
@@ -3150,8 +3925,23 @@ class MapView(QGraphicsView):
             self.selected_unit_id, self.msr_origin, national_source=self.national_supply_origin is not None,
         ).report
 
+    def soviet_attack_on_finland_recorded(self):
+        history = self.action_history
+        return any(entry["kind"] == "soviet_attack_on_finland" for entry in history["entries"][:history["cursor"]])
+
+    def record_soviet_attack_on_finland(self):
+        if (not self.board_records or self.history_blocked() or self.turn_state["at_game_turn_start"]
+                or current_substep(self.turn_state)["substep_id"] != "initial_supply_and_events"):
+            raise ValueError("Record the Soviet attack on Finland during Initial Phase supply review.")
+        if self.soviet_attack_on_finland_recorded():
+            return
+        date = {key: self.turn_state[key] for key in ("year", "month", "half")}
+        description = f"Confirmed Soviet attack on Finland · {turn_label(self.turn_state)}"
+        append_event(self.action_history, "soviet_attack_on_finland", date, description)
+        self.history_changed.emit()
+
     def trace_counter_supply(self, unit_id, source, *, national_source=False, hq_nation=None, adjacent_only=False,
-                             rail_gauge=None):
+                             rail_gauge=None, swedish_access=False):
         unit = self.units.get(unit_id)
         if source is None or unit is None or self.history_blocked():
             return ContinentalSupplyTrace("Choose a confirmed friendly LOC hex or national source and a ground counter.")
@@ -3162,26 +3952,76 @@ class MapView(QGraphicsView):
                 or side not in ("axis", "allied")):
             return ContinentalSupplyTrace("Trace needs a verified ground counter with known allegiance.")
         target = unit["hex_key"]
+        if target is None:
+            return ContinentalSupplyTrace("An off-map holding location requires separate supply review.")
+        nation = nationality_key(definition.get("nationality") or "")
+        if swedish_access:
+            if (nation not in ("finland", "finnish") or not national_source or hq_nation is not None
+                    or source not in SWEDISH_SOURCES):
+                return ContinentalSupplyTrace("Swedish access is for direct Finnish General Supply from a named source.",
+                                              blocked=True)
+            if not self.soviet_attack_on_finland_recorded():
+                return ContinentalSupplyTrace("Confirm the Soviet attack on Finland in the campaign before using Swedish supply.",
+                                              blocked=True)
+            eligibility = national_supply_status(self, "Sweden", source, "neutral")
+        else:
+            eligibility = (national_supply_status(self, nation, source, side, general_supply=True)
+                           if national_source else None)
+        supply_nation = nation
+        if national_source and not swedish_access:
+            history = self.action_history
+            sponsor = exiled_sponsor(history["entries"][:history["cursor"]], unit_id)
+            if sponsor and (not eligibility or eligibility[0] != "eligible"):
+                sponsor_result = national_supply_status(self, sponsor, source, side, general_supply=True)
+                if sponsor_result[0] == "eligible":
+                    supply_nation, eligibility = nationality_key(sponsor), sponsor_result
+        if eligibility and eligibility[0] in ("ineligible", "unknown"):
+            status, reason = eligibility
+            label = "Blocked" if status == "ineligible" else "Pending"
+            return ContinentalSupplyTrace(f"{label} — National supply source. {reason}",
+                                          blocked=status == "ineligible")
+        source_note = ""
+        if eligibility:
+            status, reason = eligibility
+            label = "National source eligible" if status == "eligible" else "National source requires player confirmation"
+            source_note = f"{label}. {reason}\n"
         water = WaterRoutes(self)
         network = water.rail
-        gauge = rail_gauge or NATIONAL_GAUGES.get(nationality_key(definition.get("nationality") or ""))
+        if swedish_access:
+            source_note += ("Player confirmed the Soviet attack on Finland and Swedish neutrality. "
+                            "Use Swedish rail to Haparanda, then cross to the Finnish gauge at Tornio "
+                            "(R16a 17.C.9.d.i and e.ii–iv, printed p155 / PDF p157).\n")
+        if supply_nation != nation:
+            source_note += f"Exile contingent uses its reviewed {sponsor} sponsor under Rule 15.Q.3.\n"
+        gauge = "broad" if swedish_access else rail_gauge or NATIONAL_GAUGES.get(supply_nation)
 
         weather_cache, zoi_cache, canonical_cache = {}, {}, {}
         influence_gaps = {}
         occupants = {}
         for resident in self.units.values():
             occupants.setdefault(resident["hex_key"], []).append(resident)
+        garrison_check = axis_rail_garrison_check(self, side, definitions, network, occupants)
         corridor = {}
         for link in self.transport_segments.values():
-            corridor.setdefault(frozenset((link["source_key"], link["target_key"])), []).append(link["type"])
+            if link["type"] not in RAIL_CAPACITY:
+                corridor.setdefault(frozenset((link["source_key"], link["target_key"])), set()).add(link["type"])
+        for start, links in network.links.items():
+            for end, kind in links:
+                corridor.setdefault(frozenset((start, end)), set()).add(kind)
 
-        def admissible(key):
+        def neutral_swedish(key):
+            return (self.hexes.get(key, {}).get("owner_side") == "neutral"
+                    and nationality_key(self.starting_nationality(key) or "") == "sweden")
+
+        def admissible(key, *, swedish_rail=False, onega_rail=False):
             owner = self.hexes.get(key, {}).get("owner_side")
             if owner not in ("axis", "allied", "neutral"):
                 return "Hex ownership is unknown.", False
-            if owner != side:
+            if owner != side and not (swedish_rail and neutral_swedish(key)):
                 return "Hex is outside friendly ownership.", True
             for resident in occupants.get(key, ()):
+                if landing_disrupted(resident, self.movement_window()):
+                    continue
                 resident_def = definitions.get(resident["type_id"], {})
                 if resident_def.get("review_status") != "Verified":
                     return "An occupying counter is unverified.", False
@@ -3193,18 +4033,21 @@ class MapView(QGraphicsView):
                         "axis", "allied"
                     ) else ("Occupying ground counter has unknown allegiance.", False)
             props = self.map_definitions.get(key, {})
-            if not terrain_component_verified(props) or props.get("surface") in (None, "Unknown"):
+            if (not (swedish_rail or onega_rail) and not terrain_component_verified(props)
+                    or props.get("surface") in (None, "Unknown")):
                 return "Land-bearing terrain is unverified.", False
             if props["surface"] not in ("Land", "Mixed land/water"):
                 return "Verified surface is outside the overland trace.", True
             return "", False
 
         for role, key in (("Source", source), ("Recipient", target)):
-            reason, blocked = admissible(key)
+            reason, blocked = admissible(key, swedish_rail=swedish_access and role == "Source")
+            if not reason and role == "Source" and hq_nation is None and not adjacent_only:
+                reason, blocked = garrison_check(key)
             if reason:
                 label = "Blocked" if blocked else "Pending"
                 return ContinentalSupplyTrace(
-                    f"{label} — {role} {self.mapped_hex_reference(key)}. {reason}\n"
+                    f"{source_note}{label} — {role} {self.mapped_hex_reference(key)}. {reason}\n"
                     "Supply status remains unresolved.", blocked=blocked,
                 )
 
@@ -3275,6 +4118,8 @@ class MapView(QGraphicsView):
 
         def step(start, end, edge):
             reason, blocked = admissible(end)
+            if not reason and end != target:
+                reason, blocked = garrison_check(end)
             if reason:
                 if blocked:
                     blocked_reasons.add(reason)
@@ -3329,7 +4174,41 @@ class MapView(QGraphicsView):
                     "Supply status remains unresolved.", blocked=permission == "blocked",
                 )
         if national_source:
+            def loc_admissible(key, *, onega_rail=False):
+                reason, blocked = admissible(key, onega_rail=onega_rail)
+                return (reason, blocked) if reason else garrison_check(key)
+
+            def swedish_rail_links(start):
+                for end, kind in network.links.get(start, ()):
+                    transfer = (start, end, kind) == (HAPARANDA, TORNIO, TORNIO_RAIL_TYPE)
+                    if not (transfer or neutral_swedish(end)):
+                        continue
+                    use = reviewed_supply_rail_use(network, start, end, kind)
+                    if use is None or use.pending:
+                        loc_notes.add("Swedish rail or the Tornio crossing needs transport review.")
+                        continue
+                    if use.supply or use.gauge != ("broad" if transfer else "standard"):
+                        continue
+                    reason, blocked = admissible(end, swedish_rail=True)
+                    if reason:
+                        if not blocked:
+                            loc_notes.add(f"{self.mapped_hex_reference(end)}: {reason}")
+                        continue
+                    level, permission = influence_permission(end)
+                    if permission != "allowed":
+                        notes = loc_notes if permission == "pending" else blocked_reasons
+                        notes.add(f"{self.mapped_hex_reference(end)}: {influence_issue(end, level, permission)}")
+                        continue
+                    temperature = conditions_at(end).get("temperature")
+                    if use.stage and temperature is None:
+                        loc_notes.add("Limited Swedish or border rail needs known temperature.")
+                        continue
+                    yield end, use.stage, temperature == "F"
+
             def usable_links(start):
+                if swedish_access and neutral_swedish(start):
+                    yield from swedish_rail_links(start)
+                    return
                 for end, edge in neighbors(start):
                     kinds = corridor.get(frozenset((start, end)), ())
                     lines = {kind for kind in kinds if kind in LOC_LINK_STAGE}
@@ -3344,12 +4223,15 @@ class MapView(QGraphicsView):
                                 "LOC transport review is incomplete."
                             )
                         continue
-                    reason, blocked = admissible(end)
+                    verified_onega = network.onega_crossing(start, end) is not None and network.onega_land(end)
+                    reason, blocked = loc_admissible(end, onega_rail=verified_onega)
                     if reason:
-                        if not blocked:
-                            loc_notes.add(f"{self.mapped_hex_reference(end)}: {reason}")
+                        notes = blocked_reasons if blocked else loc_notes
+                        notes.add(f"{self.mapped_hex_reference(end)}: {reason}")
                         continue
-                    if any(self.map_definitions[key].get("transport_review_status") != "Verified" for key in (start, end)):
+                    if network.onega_crossing(start, end) is None and any(
+                        self.map_definitions[key].get("transport_review_status") != "Verified" for key in (start, end)
+                    ):
                         loc_notes.add("LOC transport review is incomplete.")
                         continue
                     level, permission = influence_permission(end)
@@ -3383,19 +4265,30 @@ class MapView(QGraphicsView):
                             loc_notes.add("Limited LOC link needs known temperature.")
                             continue
                         yield end, stage, temperature == "F"
-                yield from self.ferry_loc_links(water, start, side, gauge, admissible, influence_permission, conditions_at,
+                yield from self.ferry_loc_links(water, start, side, gauge, loc_admissible, influence_permission, conditions_at,
                                                 loc_notes, blocked_reasons)
 
             endpoints, previous = continental_loc(source, usable_links)
+            if swedish_access:
+                if TORNIO not in endpoints:
+                    details = "\n".join(sorted(loc_notes | blocked_reasons)[:5])
+                    return ContinentalSupplyTrace(
+                        f"{source_note}Pending — no verified rail LOC reached Tornio from this Swedish source. "
+                        f"The reviewed Stockholm–Tornio route costs {STOCKHOLM_TORNIO_LOW_RAIL} low-rail points "
+                        f"in non-Freezing weather. R16a 15.C.2 allows 20.\n{details}"
+                    )
+                endpoints = {key: state for key, state in endpoints.items() if not neutral_swedish(key)}
         if hq_nation is None:
             for service in water.ledger.services.values():
                 if service["kind"] != "open_general" or not service["continental"] or service["side"] != side:
                     continue
                 ports = [tuple(key) for key in service["ends"]]
                 for start, end in (ports, ports[::-1]):
+                    if swedish_access and neutral_swedish(start):
+                        continue
                     if start != source and start not in endpoints:
                         continue
-                    if admissible(end)[0] or influence_permission(end)[1] != "allowed":
+                    if admissible(end)[0] or garrison_check(end)[0] or influence_permission(end)[1] != "allowed":
                         continue
                     if reason := water.issue(service, side, supply=True):
                         notes = blocked_reasons if water.ledger.hits(service) else loc_notes
@@ -3410,6 +4303,8 @@ class MapView(QGraphicsView):
         rule = ("R16a 15.C.1–3 (printed p115 / PDF p117), "
                 "15.G.3 (printed pp118–119 / PDF pp120–121), and C16 printed/PDF p14.")
         source_label = "National source" if national_source else "LOC point"
+        if eligibility:
+            rule = source_note + rule
         origin = f"{source_label}: {self.mapped_hex_reference(source)}"
         if result["path"] is None:
             blocked = not (loc_notes or result["unresolved"])
@@ -3418,7 +4313,7 @@ class MapView(QGraphicsView):
                 f"{label} — {origin}. No direct Continental MSR found within {limit_label} points. "
                 "Supply status remains unresolved."
             ]
-            if national_source:
+            if national_source and not swedish_access:
                 los_zoi = {}
 
                 def los_crossing(start, end, edge):
@@ -3537,7 +4432,8 @@ class MapView(QGraphicsView):
         result = {}
         for uid, unit in self.units.items():
             definition = definitions.get(unit["type_id"], {})
-            if (definition.get("review_status") == "Verified" and definition.get("counter_category") == "Ground unit"
+            if (unit["hex_key"] is not None and definition.get("review_status") == "Verified"
+                    and definition.get("counter_category") == "Ground unit"
                     and self.campaign_unit_side(definition) == side
                     and nationality_key(definition.get("nationality") or "") == nation):
                 face = self.effective_unit_face(unit)
@@ -3578,6 +4474,13 @@ class MapView(QGraphicsView):
         if national_source is None:
             return unresolved("Confirmed OP face. Select the nation's confirmed national supply source.")
         side = phasing_side(self.turn_state)
+        eligibility = national_supply_status(self, nation, national_source, side)
+        if eligibility and eligibility[0] in ("ineligible", "unknown"):
+            return unresolved(f"National supply source · {eligibility[1]}")
+        if eligibility:
+            status, reason = eligibility
+            label = "National source eligible" if status == "eligible" else "National source requires player confirmation"
+            rule = f"{label}. {reason}\n{rule}"
         enemies = self.enemy_ground_hexes(side, definitions)
         for key in (national_source, terminal_hex):
             if self.hexes.get(key, {}).get("owner_side") != side:
@@ -3587,6 +4490,7 @@ class MapView(QGraphicsView):
             return unresolved("Confirm the supply network gauge for this nation.")
         water = WaterRoutes(self)
         rail = water.rail
+        garrison_check = axis_rail_garrison_check(self, side, definitions, rail)
         issues = set()
         blocked = {}
         temperatures = {}
@@ -3597,6 +4501,8 @@ class MapView(QGraphicsView):
                     blocked[key] = "Some rail hexes lack confirmed friendly ownership."
                 elif key in enemies or self.get_hex_ezoi_level(key, side) != "None":
                     blocked[key] = "Enemy occupation or ZOI obstructs a rail hex. Review any permitted exception."
+                elif garrison_reason := garrison_check(key)[0]:
+                    blocked[key] = garrison_reason
                 elif self.map_definitions.get(key, {}).get("transport_review_status") != "Verified":
                     blocked[key] = "Some rail hexes have unresolved transport review."
                 else:
@@ -3627,6 +4533,9 @@ class MapView(QGraphicsView):
                     issues.add("Some low-capacity rail hexes need confirmed weather.")
                     continue
                 yield end, stage, temperatures.get(end) == "F"
+
+        def combined_links(key):
+            yield from usable_links(key)
             yield from self.ferry_loc_links(
                 water, key, side, gauge,
                 lambda end: ("" if can_use(end) else "Unreviewed rail port.", False),
@@ -3635,28 +4544,45 @@ class MapView(QGraphicsView):
                 issues,
             )
 
-        path = terminal_rail_path(national_source, terminal_hex, usable_links)
+        path = (terminal_rail_path(national_source, terminal_hex, combined_links)
+                if can_use(national_source) and can_use(terminal_hex) else ())
         if not path:
             return unresolved("\n".join(["OP face confirmed. No supported rail-only LOC was verified.",
                                          *sorted(issues), "Review missing links or unsupported exceptions before spending LP."]))
         props = self.map_definitions.get(terminal_hex, {})
+        route = " → ".join(self.mapped_hex_reference(key) for key in path)
+        route_report = f"OP face and rail-only LOC verified: {route}.\nGauge: {gauge}."
+        if nationality_key(nation) == "finland":
+            reviewed = "Verified" in (props.get("review_status"), props.get("details_review_status"))
+            settlement = (props.get("settlement") or {}).get("type") if reviewed else None
+            finnish = nationality_key(self.starting_nationality(terminal_hex) or "") == "finland"
+            viipuri = FINNISH_SOURCES.get(terminal_hex) == "Viipuri"
+            local_rail = [RAIL_CAPACITY[line][0] for end, line in rail.links.get(terminal_hex, ())
+                          if rail.reviewed(terminal_hex, end) and not rail.use(terminal_hex, end, line).supply]
+            eligible = (finnish or viipuri) and any(settlement in RMY_CITIES or settlement == "Large Town" and stage == 0
+                                                    for stage in local_rail)
+            site = ("New Finnish site criterion verified."
+                    if eligible else "New Finnish site eligibility remains unconfirmed. Existing OP terminals may remain.")
+            if eligible and viipuri:
+                site = "New Finnish site criterion requires confirmation of Finnish control of Viipuri."
+            source = "R16a 17.C.3.d.iii (printed p141 / PDF p143)."
+            return TerminalVerification(terminal, path, f"{route_report}\n{site}\n{source}\n{rule}")
 
         def is_yard(key):
             info = self.map_definitions.get(key, {})
             return info.get("review_status") == "Verified" and (info.get("settlement") or {}).get("type") in RMY_CITIES
 
         high_port = (is_yard(terminal_hex) and (props.get("port") or {}).get("type") in ("Large Port", "Great Port")
-                     and terminal_rail_path(national_source, terminal_hex, usable_links, high_only=True))
-        exits = rmy_exit_count(terminal_hex, lambda key: (end for end, _, _ in usable_links(key)), is_yard) if is_yard(terminal_hex) else 0
+                     and terminal_rail_path(national_source, terminal_hex, combined_links, high_only=True))
+        exits = rmy_exit_count(terminal_hex, lambda key: (end for end, _, _ in combined_links(key)), is_yard) if is_yard(terminal_hex) else 0
         if high_port:
             site = "New site criterion verified: city with a Large or Great Port on a high-capacity route."
         elif exits >= 3:
             site = f"New site criterion verified: {exits} distinct rail exits to other verified yards."
         else:
             site = f"New site eligibility remains unconfirmed ({exits} distinct rail exits to verified yards). Existing OP terminals may remain in place."
-        route = " → ".join(self.mapped_hex_reference(key) for key in path)
         return TerminalVerification(terminal, path,
-                                    f"OP face and rail-only LOC verified: {route}.\nGauge: {gauge}.\n{site}\n{rule}")
+                                    f"{route_report}\n{site}\n{rule}")
 
     def trace_continental_hq(self, nation, source, army_id, *, corps_ids=None, national_source=None,
                              require_terminal=False, rail_gauge=None):
@@ -3685,7 +4611,7 @@ class MapView(QGraphicsView):
 
     def record_supply_logistics(self, nation, key, operation, *, lp_thirds=0, gsp=0, unit_id=None,
                                 terminal_confirmed=False, army_id=None, corps_id=None, national_source=None,
-                                rail_gauge=None):
+                                rail_gauge=None, air_qualification=None):
         substep = current_substep(self.turn_state)["substep_id"]
         permitted = {
             "receipt": {"initial_supply_and_events", "initial_administration"},
@@ -3706,6 +4632,8 @@ class MapView(QGraphicsView):
         location = self.mapped_hex_reference(key)
         if operation == "receipt":
             logistics_delta(payload)
+            if air_qualification is not None:
+                payload["air_qualification"] = air_qualification
             description = f"Recorded {format_fraction(Fraction(lp_thirds, 3))} LP and {gsp} GSP received at {location}"
         elif operation == "convert":
             logistics_delta(payload)
@@ -3760,7 +4688,7 @@ class MapView(QGraphicsView):
             if rail_gauge is not None:
                 payload["rail_gauge"] = rail_gauge
             changes.append({"unit_id": unit_id, "before": recipient,
-                            "after": self._ground_supply_assessment(recipient, "Offensive")})
+                            "after": self._ground_supply_assessment(recipient, "Offensive", preferred_hq=corps_id or army_id)})
             description = f"Distributed Offensive Supply through {self.units[army_id]['name']} to {recipient['name']}"
         else:
             definitions = self.load_unit_definitions_lookup()
@@ -3794,11 +4722,90 @@ class MapView(QGraphicsView):
         self.history_changed.emit()
         return description
 
+    def finish_occupied_airborne_assaults(self):
+        window = self.movement_window()
+        if window[2] != "combat_resolution" or pending_ground_attacks(self.turn_state):
+            raise ValueError("Resolve the pending ground battles before settling occupied airborne landings.")
+        side = phasing_side(self.turn_state)
+        definitions = self.load_unit_definitions_lookup()
+        enemies = self.enemy_ground_hexes(side, definitions)
+        assaults = {}
+        for uid, unit in self.units.items():
+            if site := occupied_airborne_site(unit, window):
+                assaults.setdefault(site, []).append(uid)
+        for site, ids in assaults.items():
+            held = site in enemies
+            changes = []
+            resulting_units = self.units.copy()
+            for uid in ids:
+                before = self.units[uid]
+                landing = {key: value for key, value in before["airborne_landing"].items() if key != "assault_hex"}
+                after = None if held else {**before, "airborne_landing": landing}
+                if after is not None:
+                    resulting_units[uid] = after
+                else:
+                    del resulting_units[uid]
+                changes.append({"unit_id": uid, "before": before, "after": after})
+            owners = []
+            if not held:
+                _, claimant = self.assess_hex_occupation(site, units_by_id=resulting_units)
+                if claimant == side:
+                    owners.append({"key": list(site), "before": self.hexes[site]["owner_side"], "after": side})
+            payload = {"site": list(site), "side": side, "window": window, "defenders_held": held,
+                       "counter_changes": changes, "ownership_changes": owners,
+                       "ruling": "R16a 10.N.4.d.iii · resolve survivors after the ground combat outcome."}
+            images = {item["unit_id"]: face_pixmap(item["after"], self.counter_project_dir)
+                      for item in changes if item["after"]}
+            result = "defenders held and survivors were eliminated" if held else "the defenders vacated the hex"
+            append_event(self.action_history, "airborne_assault_result", payload, f"{self.mapped_hex_reference(site)} · {result}")
+            self.apply_combat_counter_snapshots(changes, "after", images)
+            self.apply_hex_ownership(owners, "after")
+        if assaults:
+            self.stack_changed.emit()
+            self.history_changed.emit()
+
     def advance_turn_phase(self, *, stacking_review=()):
         if self.campaign_metadata.get("opening_setup", {}).get("stage") not in (None, "complete"):
             raise ValueError("Finish the guided opening deployment before starting the first turn.")
         if not self.board_records or self.history_blocked():
             raise ValueError("Load a campaign and finish movement/mapping before advancing the phase.")
+        if NavalTaskGroups(self).engagements():
+            raise ValueError("Resolve all active naval transit combats before advancing.")
+        phase = current_substep(self.turn_state)["substep_id"]
+        ice = sea_ice_conditions(self)
+        side = phasing_side(self.turn_state)
+        if phase == "reaction_movement" and side == "axis" and guided_invasion_turn(self) == 1:
+            pending = self.pending_soviet_opening_reaction()
+            if pending:
+                raise ValueError("Finish mandatory Soviet Reaction Movement for " + ", ".join(pending[:4])
+                                 + (f" and {len(pending) - 4} more." if len(pending) > 4 else "."))
+        if phase == "initial_supply_and_events":
+            stale = {site for site, condition in last_ice_conditions(self).items()
+                     if condition in FULL_ICE and site not in ice}
+            if ground_on_ice(self, stale):
+                raise ValueError("Review this Game Turn's ice or thaw at every occupied full-ice hex before advancing.")
+        if phase == "combat_declare_all_attacks":
+            window = self.movement_window()
+            if missing := tactical_follow_through_missing(self, window):
+                sites = ", ".join(self.mapped_hex_reference(site) for site in sorted(missing))
+                raise ValueError(f"Declare the required tactical landing follow-through with additional friendly ground forces at {sites}.")
+            enemies = self.enemy_ground_hexes(phasing_side(self.turn_state), self.load_unit_definitions_lookup())
+            declared = {(uid, tuple(attack["target_hex"])) for attack in self.turn_state["declared_attacks"]
+                        for uid in attack["attacker_ids"]}
+            if any((site := occupied_airborne_site(unit, window)) is not None and site in enemies and (uid, site) not in declared
+                   for uid, unit in self.units.items()):
+                raise ValueError("Declare each occupied-hex airborne assault before advancing to air support.")
+            if any((site := occupied_river_assault(unit, window)) is not None and site in enemies and (uid, site) not in declared
+                   for uid, unit in self.units.items()):
+                raise ValueError("Declare each occupied-hex river assault before advancing to air support.")
+            if any(self.staged_sea_ice_assault(unit, ice) and not any(
+                    uid == unit["unit_id"] and reviewed_surface(self, site) in ("Land", "Mixed land/water")
+                    for uid, site in declared)
+                   for unit in ground_on_ice(self, {site for site, condition in ice.items() if condition in FULL_ICE}, side=side)):
+                raise ValueError("Declare a coastal attack for each staged sea-ice assault before advancing.")
+        if phase == "combat_resolution" and not pending_ground_attacks(self.turn_state):
+            self.finish_occupied_airborne_assaults()
+            finish_river_assaults(self)
         if current_substep(self.turn_state)["substep_id"] == "initial_supply_and_events":
             window = self.movement_window()[:2]
             unreviewed, pending = [], []
@@ -3840,9 +4847,26 @@ class MapView(QGraphicsView):
         ]
         if unresolved and list(stacking_review) != unresolved:
             raise StackingReviewRequired(unresolved)
+        if phase in ICE_MOVEMENT_PHASES:
+            stranded = [unit for unit in ground_on_ice(
+                self, {site for site, condition in ice.items() if condition in FULL_ICE}, side=side
+            ) if phase != ICE_MOVEMENT_PHASES[0] or not self.staged_sea_ice_assault(unit, ice)]
+            for unit in stranded:
+                if phase == "pursuit_movement" and self.pursuit_allowance_for_unit(unit)["status"] == "insufficient_information":
+                    raise ValueError(f"Review the Pursuit allowance for {unit['name']} before checking sea-ice survival.")
+                unknown_exits = {}
+                routes = self.calculate_movement_routes(unit, unknown=unknown_exits)
+                if any(reviewed_surface(self, site) in ("Land", "Mixed land/water") for site in routes):
+                    raise ValueError("Move the stranded ground counters off the sea ice while a legal exit is available.")
+                if unknown_exits:
+                    raise ValueError(f"Review evacuation routes for {unit['name']} before checking sea-ice survival.")
+            resolve_stranded_ice(self, stranded)
         after = advance_turn_state(before)
         sub = current_substep(after)
         payload = {"before_turn": before, "after_turn": after}
+        ssf_returns, ssf_pixmaps = norway_ssf_arrivals(self, after)
+        if ssf_returns:
+            payload["norway_ssf_returns"] = ssf_returns
         if field_decay:
             payload["field_decay"] = field_decay
         if unresolved:
@@ -3851,16 +4875,19 @@ class MapView(QGraphicsView):
             self.action_history,
             "turn_advance",
             payload,
-            f"Turn/Phase -> {turn_label(after)} | {phasing_side(after).title()} | {sub['phase']}: {sub['substep_id']}",
+            f"Turn/Phase -> {turn_label(after)} | {phasing_side(after).title()} | {sub['phase']}: {sub['substep_id']}"
+            + (f" | Norway SSF returns: {len(ssf_returns)}" if ssf_returns else ""),
         )
         self.turn_state = after
+        self.apply_combat_counter_snapshots(ssf_returns, "after", ssf_pixmaps)
         self.turn_changed.emit()
-        if field_decay:
+        if field_decay or ssf_returns:
             self.stack_changed.emit()
         self.history_changed.emit()
         if self.window() and self.window().statusBar():
             self.window().statusBar().showMessage(
                 f"{turn_label(after)} | {phasing_side(after).title()} | {sub['title']}"
+                + (f" | Norway SSF returns: {len(ssf_returns)}" if ssf_returns else "")
             )
         return after
 
@@ -3890,15 +4917,19 @@ class MapView(QGraphicsView):
                for change in changes):
             self.window().statusBar().showMessage("Cannot apply history: hex ownership has changed.")
             return False
-        if entry["kind"] in ("combat_losses", "combat_retreat", "combat_advance", "combat_decisive", "ground_overrun",
-                             "supply_collapse", "supply_batch", "supply_logistics",
-                             FIELD_EVENT, *REPLACEMENT_ACTIONS, *RAIL_EVENTS, *WATER_EVENTS):
+        if (entry["kind"] == "turn_advance" and counter_changes(entry)
+                or entry["kind"] in ("combat_losses", "combat_retreat", "combat_advance", "combat_decisive", "combat_stavka", "ground_overrun",
+                             "supply_collapse", "supply_batch", "supply_logistics", ORANIENBAUM_SUPPLY,
+                             FIELD_EVENT, *REPLACEMENT_ACTIONS, *RAIL_EVENTS, *WATER_EVENTS, *GROUND_MOVEMENT_EVENTS,
+                             *AIR_MOVEMENT_EVENTS, *FACILITY_COUNTER_EVENTS)):
             expected, target = ("before", "after") if redo else ("after", "before")
             payload = entry["payload"]
             losses = counter_changes(entry)
-            phase_local_action = entry["kind"] in ("supply_collapse", "supply_batch", "supply_logistics",
-                                                  FIELD_EVENT, *REPLACEMENT_ACTIONS, *RAIL_EVENTS, *WATER_EVENTS)
-            if entry["kind"] in RAIL_EVENTS + WATER_EVENTS + (FIELD_EVENT,):
+            phase_local_action = entry["kind"] in ("supply_collapse", "supply_batch", "supply_logistics", ORANIENBAUM_SUPPLY,
+                                                  FIELD_EVENT, *REPLACEMENT_ACTIONS, *RAIL_EVENTS, *WATER_EVENTS,
+                                                  *GROUND_MOVEMENT_EVENTS, *AIR_MOVEMENT_EVENTS, *FACILITY_COUNTER_EVENTS)
+            if entry["kind"] in (RAIL_EVENTS + WATER_EVENTS + GROUND_MOVEMENT_EVENTS + AIR_MOVEMENT_EVENTS
+                                 + FACILITY_COUNTER_EVENTS + (FIELD_EVENT,)):
                 wrong_turn = self.movement_window() != payload["window"]
             elif entry["kind"] in REPLACEMENT_ACTIONS:
                 wrong_turn = self.movement_window() != [*payload["player_turn"], "initial_administration"]
@@ -3910,7 +4941,7 @@ class MapView(QGraphicsView):
                     or any(self.units.get(change["unit_id"]) != change[expected] for change in losses)):
                 self.window().statusBar().showMessage("Cannot apply history: turn or counter state has changed.")
                 return False
-            if entry["kind"] in ("supply_batch", "supply_logistics"):
+            if entry["kind"] in ("supply_batch", "supply_logistics", ORANIENBAUM_SUPPLY):
                 self.units.update((change["unit_id"], deepcopy(change[target])) for change in losses)
                 self.action_history["cursor"] += 1 if redo else -1
                 self.stack_changed.emit()
@@ -3926,10 +4957,18 @@ class MapView(QGraphicsView):
                 self.turn_state = validate_turn_state(payload[f"{target}_turn"])
             self.apply_hex_ownership(changes, target_owner)
             self.action_history["cursor"] += 1 if redo else -1
-            if entry["kind"] in ("rail_move", WATER_MOVE):
-                self.selected_hex_key = losses[0][target]["hex_key"]
+            if losses and entry["kind"] in ("rail_move", "soviet_rail_transfer", "soviet_factory_evacuation", WATER_MOVE,
+                                           "stack_move", "motor_breakdown", "naval_task_group", RIVER_MOVE, RIVER_FERRY, RIVER_CARGO,
+                                           *AIR_MOVEMENT_EVENTS):
+                snapshot = losses[0][target] or losses[0][expected]
+                if snapshot["hex_key"] is not None:
+                    self.selected_hex_key = snapshot["hex_key"]
             self.apply_combat_counter_snapshots(losses, target, pixmaps)
-            if entry["kind"] in RAIL_EVENTS + WATER_EVENTS + (FIELD_EVENT,):
+            if entry["kind"] == "sea_ice_thaw":
+                self.movement_range_signature = None
+                self.refresh_movement_range()
+            if entry["kind"] in (RAIL_EVENTS + WATER_EVENTS + GROUND_MOVEMENT_EVENTS + AIR_MOVEMENT_EVENTS
+                                 + FACILITY_COUNTER_EVENTS + (FIELD_EVENT, "turn_advance")):
                 self.stack_changed.emit()
             self.turn_changed.emit()
             self.history_changed.emit()
@@ -3942,11 +4981,16 @@ class MapView(QGraphicsView):
                 self.turn_changed.emit()
                 if entry["payload"].get("field_decay"):
                     self.stack_changed.emit()
-            if entry["kind"] == "hex_ownership":
+            if entry["kind"] in ("hex_ownership", "ownership_ruling"):
                 self.apply_hex_ownership(changes, target_owner)
-                self.stack_changed.emit()
             # Results are stored facts: redo reactivates the record, never rerolls.
             self.action_history["cursor"] += 1 if redo else -1
+            if changes or entry["kind"] in ("national_operation", "order_227", "order_270", "stavka_withdrawal", OPENING_AIR_REVIEW,
+                                            SOVIET_NAVAL_MAINTENANCE, *BAKU_EVENTS):
+                self.stack_changed.emit()
+            if entry["kind"] == "sea_ice_review":
+                self.movement_range_signature = None
+                self.refresh_movement_range()
             self.history_changed.emit()
             self.window().statusBar().showMessage(
                 f"{'Redid' if redo else 'Undid'} record: {entry['description']}"
@@ -4599,15 +5643,25 @@ class MapView(QGraphicsView):
         if key in self.brush_touched:
             return
 
-        self.brush_touched.add(key)
-
         previous = self.map_definitions.get(key, {})
         updated = previous.copy()
-        if self.weather_brush_enabled:
+        if self.border_tool == "paint":
+            nation = self.border_nation_choice
+            if nation:
+                if nation not in self.border_nations():
+                    self.border_feedback_changed.emit("Choose a nation from the current player setup.", False)
+                    return
+                updated["starting_nation"] = nation
+            else:
+                updated.pop("starting_nation", None)
+            if updated == previous:
+                return
+        elif self.weather_brush_enabled:
             updated["weather_zone"] = self.weather_brush_zone
         else:
             updated.update(self.terrain_brush_properties)
             invalidate_terrain_component(previous, updated)
+        self.brush_touched.add(key)
         self.map_definitions[key] = updated
         self.overlay_cache.clear()
 
@@ -4648,7 +5702,6 @@ class MapView(QGraphicsView):
 
     def _write_mapping_file(self, path, data, snapshot):
         path = path.resolve()
-        self._check_mapping_snapshot(path, snapshot)
         payload = json.dumps(data, indent=2, ensure_ascii=False).encode("utf-8")
         temporary = None
         try:
@@ -4656,8 +5709,15 @@ class MapView(QGraphicsView):
                                     delete=False) as handle:
                 temporary = Path(handle.name)
                 handle.write(payload)
-            self._check_mapping_snapshot(path, snapshot)
-            temporary.replace(path)
+            for attempt in range(4):
+                try:
+                    self._check_mapping_snapshot(path, snapshot)
+                    temporary.replace(path)
+                    break
+                except PermissionError as error:
+                    if attempt == 3 or getattr(error, "winerror", None) not in (5, 32, 33):
+                        raise
+                    sleep(0.05 * (attempt + 1))
         finally:
             if temporary is not None:
                 temporary.unlink(missing_ok=True)
@@ -4691,17 +5751,27 @@ class MapView(QGraphicsView):
             self.write_terrain_records(self.map_definitions)
         except (OSError, ValueError, TypeError) as error:
             self.map_definitions = before
+            self.overlay_cache.clear()
+            message = f"Brush stroke was rolled back. {error}"
+            if self.border_tool == "paint":
+                self.border_feedback_changed.emit(message, True)
+            self.window().statusBar().showMessage(message)
             QMessageBox.critical(
                 self,
                 "Brush saving failed",
-                str(error),
+                message,
             )
         else:
             self.brush_undo_stack.append(before)
             if len(self.brush_undo_stack) > 20:
                 self.brush_undo_stack.pop(0)
             self.brush_undo = self.brush_undo_stack[-1]
-            if self.weather_brush_enabled:
+            if self.border_tool == "paint":
+                feedback = (f"Painted {count} hexes as {self.border_nation_choice}." if self.border_nation_choice
+                            else f"Cleared starting nationality in {count} hexes.")
+                self.border_feedback_changed.emit(feedback, False)
+                self.window().statusBar().showMessage(feedback)
+            elif self.weather_brush_enabled:
                 label = self.weather_brush_zone or "(Blank)"
                 self.window().statusBar().showMessage(
                     f"Set weather zone '{label}' on {count} hexes and saved."
@@ -4750,7 +5820,7 @@ class MapView(QGraphicsView):
     def mousePressEvent(self, event):
         self.update_opening_icon_cursor()
         if (
-            (self.terrain_brush_enabled or self.weather_brush_enabled)
+            (self.terrain_brush_enabled or self.weather_brush_enabled or self.border_tool == "paint")
             and event.button() == Qt.MouseButton.LeftButton
         ):
             if not self.board_records:
@@ -5434,13 +6504,13 @@ class MapView(QGraphicsView):
 
             seen.add(segment_key)
 
-            path = QPainterPath()
-            path.moveTo(sx, sy)
-            path.lineTo(
+            stroke = QPainterPath()
+            stroke.moveTo(sx, sy)
+            stroke.lineTo(
                 (mx + other_mx) / 2,
                 (my + other_my) / 2,
             )
-            path.lineTo(tx, ty)
+            stroke.lineTo(tx, ty)
 
             prepared.append((
                 segment_key,
@@ -5451,7 +6521,7 @@ class MapView(QGraphicsView):
                     "target_side" : target_side,
                     "type" : transport_type,
                 },
-                path,
+                stroke,
                 pen,
             ))
 
@@ -5461,8 +6531,8 @@ class MapView(QGraphicsView):
             self.map_scene.removeItem(segment["item"])
         self.transport_segments.clear()
 
-        for segment_key, segment, path, pen in prepared:
-            segment["item"] = self.add_transport_stroke(path, pen, segment["type"])
+        for segment_key, segment, stroke, pen in prepared:
+            segment["item"] = self.add_transport_stroke(stroke, pen, segment["type"])
             self.transport_segments[segment_key] = segment
         self._transport_snapshot = path, sha256(raw).digest()
         self.viewport().update()
@@ -5941,11 +7011,37 @@ class MapView(QGraphicsView):
         self.border_overlay_enabled = enabled
         self.viewport().update()
 
+    def set_starting_nation_overlay(self, enabled):
+        self.starting_nation_overlay_enabled = enabled
+        self.viewport().update()
+
+    def starting_nation_colors(self):
+        _, tiles, _, _ = self.overlay_paths("starting_nation")
+        names = sorted({nation for nation, _, _ in tiles})
+        return {name: QColor.fromHsv((index * 137) % 360, 170, 240, 115)
+                for index, name in enumerate(names)}
+
+    def starting_nationality(self, key):
+        explicit = self.map_definitions.get(key, {}).get("starting_nation")
+        if explicit or key is None or key[0] not in self.board_records:
+            return explicit
+        if self.nationality_geometry[0] is not self.board_records:
+            self.nationality_geometry = (self.board_records, {}, {})
+        _, rings, canonical = self.nationality_geometry
+
+        def neighbors(site):
+            if site not in rings:
+                rings[site] = tuple(self.movement_neighbors(site, canonical)) if is_playable_hex(*site) else ()
+            return rings[site]
+
+        return enclosed_water_nation(key, self.map_definitions, neighbors)
+
     def overlay_paths(self, mode):
         boards = tuple((key, record["origin"]) for key, record in self.board_records.items())
         links = tuple(self.transport_segments) if mode == "transport" else ()
-        token = (boards, links)
-        records = self.hexes if mode == "ownership" else self.map_definitions
+        painting = mode == "starting_nation" and self.brush_before is not None
+        token = (boards, links, painting)
+        records = {"ownership": self.hexes, "flag": self.map_review_flags}.get(mode, self.map_definitions)
         cached = self.overlay_cache.get(mode)
         if cached and cached[0] is records and cached[1] == token:
             return cached[2]
@@ -5959,7 +7055,7 @@ class MapView(QGraphicsView):
         labels = {}
         base = QPainterPath()
         base.setFillRule(Qt.FillRule.WindingFill)
-        if mode not in ("ownership", "border"):
+        if mode not in ("ownership", "border", "starting_nation", "flag"):
             for board, (ox, oy) in boards:
                 for region in barbarossa_grids[board]["regions"]:
                     base.addPolygon(QPolygonF([QPointF(ox + x, oy + y) for x, y in region["boundary"]]))
@@ -5980,9 +7076,13 @@ class MapView(QGraphicsView):
                 value = props.get("weather_zone", "").strip()
             elif mode == "ownership":
                 value = props.get("owner_side")
+            elif mode == "starting_nation":
+                value = props.get("starting_nation") if painting else self.starting_nationality(key)
+            elif mode == "flag":
+                value = "Flagged hex"
             else:
-                value = tuple(int(side) for side, entry in props.get("hexsides", {}).items()
-                              if side in "012345" and len(side) == 1 and entry.get("border") == "International Border")
+                value = tuple((int(side), entry["border"]) for side, entry in props.get("hexsides", {}).items()
+                              if side in "012345" and len(side) == 1 and entry.get("border") in BORDER_STYLES)
             if not value:
                 continue
             ox, oy = origins[key[0]]
@@ -5990,19 +7090,21 @@ class MapView(QGraphicsView):
             x, y = x + ox, y + oy
             tile = int(x // 1500), int(y // 1500)
             vertices = hex_vertices(grid, x, y)
-            style = "Border" if mode == "border" else value
-            layer_key = (*tile, style)
+            if mode == "border":
+                for side, kind in value:
+                    layer_key = (*tile, kind)
+                    if layer_key not in tiles:
+                        tiles[layer_key] = QPainterPath()
+                    tiles[layer_key].moveTo(*vertices[side])
+                    tiles[layer_key].lineTo(*vertices[(side + 1) % 6])
+                continue
+            layer_key = (*tile, value)
             layer = tiles.get(layer_key)
             if layer is None:
                 layer = tiles[layer_key] = QPainterPath()
                 layer.setFillRule(Qt.FillRule.WindingFill)
-            if mode == "border":
-                for side in value:
-                    layer.moveTo(*vertices[side])
-                    layer.lineTo(*vertices[(side + 1) % 6])
-            else:
-                layer.addPolygon(QPolygonF([QPointF(*vertex) for vertex in vertices]))
-                layer.closeSubpath()
+            layer.addPolygon(QPolygonF([QPointF(*vertex) for vertex in vertices]))
+            layer.closeSubpath()
             if mode == "weather":
                 labels.setdefault(tile, []).append((x, y, value))
 
@@ -6018,15 +7120,12 @@ class MapView(QGraphicsView):
         painter.setPen(Qt.PenStyle.NoPen)
         if background is not None:
             painter.fillPath(base, background)
-        if mode == "border":
-            pen = QPen(BORDER_COLOR, 2)
-            pen.setCosmetic(True)
-            painter.setPen(pen)
         clip = rect.adjusted(-2, -2, 2, 2)
         for index, (style, bounds, path) in enumerate(tiles):
             if not clip.intersects(bounds.adjusted(-1, -1, 1, 1)):
                 continue
             if mode == "border":
+                painter.setPen(border_pen(style))
                 painter.drawPath(path)
             elif overview:
                 if index not in rasters:
@@ -6078,8 +7177,43 @@ class MapView(QGraphicsView):
             self.draw_review_layer(painter, rect, "terrain", TERRAIN_COLORS, TERRAIN_UNREVIEWED)
         elif self.ownership_overlay_enabled:
             self.draw_review_layer(painter, rect, "ownership", OWNERSHIP_COLORS)
-        if self.border_tool or self.border_overlay_enabled:
+        if self.starting_nation_overlay_enabled or self.border_tool in ("paint", "paintfill"):
+            self.draw_review_layer(painter, rect, "starting_nation", self.starting_nation_colors())
+        if self.border_tool in ("mark", "erase", "fill", "enclave") or self.border_overlay_enabled:
             self.draw_review_layer(painter, rect, "border", {})
+        if self.map_review_flags_visible or self.border_tool == "flag":
+            self.draw_review_layer(painter, rect, "flag", {"Flagged hex": QColor(255, 105, 85, 140)})
+        if markers := visible_stack_markers(self):
+            painter.save()
+            for key, (face, _) in markers.items():
+                _, x, y = self.hex_key_geometry(key)
+                badge = QRectF(x + 29, y - 61, 38, 38)
+                if rect.intersects(badge):
+                    painter.setPen(QPen(QColor("#1e242a"), 3))
+                    painter.setBrush(QColor("#f2be55") if face == "R" else QColor("#e1e5e8"))
+                    painter.drawRoundedRect(badge, 5, 5)
+                    font = painter.font()
+                    font.setPixelSize(27)
+                    font.setBold(True)
+                    painter.setFont(font)
+                    painter.drawText(badge, Qt.AlignmentFlag.AlignCenter, face)
+            painter.restore()
+        if self.border_issue is not None:
+            key, side, neighbor = self.border_issue
+            grid, x, y = self.hex_key_geometry(key)
+            vertices = hex_vertices(grid, x, y)
+            painter.save()
+            pen = QPen(QColor("#ffaf25"), 4)
+            pen.setCosmetic(True)
+            painter.setPen(pen)
+            if side is not None:
+                painter.drawLine(QPointF(*vertices[side]), QPointF(*vertices[(side + 1) % 6]))
+            if neighbor is not None:
+                grid, x, y = self.hex_key_geometry(neighbor)
+                painter.drawPolygon(QPolygonF([QPointF(*point) for point in hex_vertices(grid, x, y)]))
+            elif side is None:
+                painter.drawPolygon(QPolygonF([QPointF(*point) for point in vertices]))
+            painter.restore()
 
     def paintEvent(self, event):
         super().paintEvent(event)
@@ -6115,8 +7249,13 @@ class MapView(QGraphicsView):
                 ("Low-capacity rail", "Low Capacity Railway"),
             )
             sections.append(("Saved transport lines", [(label, transport_pen(kind)) for label, kind in entries]))
-        if self.border_tool or self.border_overlay_enabled:
-            sections.append(("Borders", [("International border", QPen(BORDER_COLOR, 2))]))
+        if self.border_tool in ("mark", "erase", "fill", "enclave") or self.border_overlay_enabled:
+            sections.append(("Printed borders", [(kind, border_pen(kind)) for kind in BORDER_STYLES]))
+        if self.starting_nation_overlay_enabled or self.border_tool in ("paint", "paintfill"):
+            colors = self.starting_nation_colors()
+            sections.append(("Starting nationality", list(colors.items()) or [("No assigned hexes", None)]))
+        if self.map_review_flags_visible or self.border_tool == "flag":
+            sections.append(("Review flags", [("Flagged hex", QColor(255, 105, 85, 140))]))
         return sections
 
     def find_hex_at(self, point): 
@@ -6380,6 +7519,7 @@ class MapView(QGraphicsView):
         reduced = 0
         gaps = set()
         weather = None
+        invasion_turn = guided_invasion_turn(self) if projecting_side == "allied" else None
         verified_details = (target_props.get("review_status") == "Verified"
                             or target_props.get("details_review_status") == "Verified")
         for nkey, side_idx in dict([(target, None), *self.movement_neighbors(target, {})]).items():
@@ -6389,6 +7529,8 @@ class MapView(QGraphicsView):
             residents = (occupants.get(nkey, ()) if occupants is not None
                          else (units[uid] for uid in stack_ids(units, nkey)))
             for u in residents:
+                if landing_effect(u, self.movement_window()):
+                    continue
                 uid = u["unit_id"]
                 udef = defs.get(u["type_id"])
                 allegiance = self.campaign_unit_side(udef)
@@ -6420,6 +7562,8 @@ class MapView(QGraphicsView):
                     continue
                 is_arc = target_zone in ("A", "SA")
                 zoi = unit_projected_zoi(info, is_mountain_hex=is_target_mtn, is_arctic_zone=is_arc)
+                if invasion_turn and soviet_ground(self, udef):
+                    zoi = shock_zoi(invasion_turn, zoi, target_zone)
                 status = self.ground_supply_status(u)
                 _, supply_cap = ground_supply_effects(status)
                 committed = self.committed_movement(u)
@@ -6584,10 +7728,54 @@ class MapView(QGraphicsView):
             budget, mode = self.counter_movement_allowance(unit)
             budget -= self.movement_points_spent(unit)
         context = {"definitions": self.load_unit_definitions_lookup(), "ezoi": {}, "mode": mode}
+        phase = self.movement_window()[2]
+        conditions = sea_ice_conditions(self)
+        context["ice_conditions"] = conditions
+        current_site = unit["hex_key"]
+        on_ice = conditions.get(current_site) in FULL_ICE
+        evacuating = (on_ice and phase in ICE_MOVEMENT_PHASES
+                      and (phase != ICE_MOVEMENT_PHASES[0] or not self.staged_sea_ice_assault(unit, conditions))
+                      and (not active or self.move_origin_hex == current_site))
+        assault = None
+        recovering = bool(FULL_ICE.intersection(conditions.values())) and ice_exit_recovery(self, unit["unit_id"])
+        if (conditions and phase == ICE_MOVEMENT_PHASES[0] and not on_ice
+                and not recovering
+                and (not active or conditions.get(self.move_origin_hex) not in FULL_ICE)):
+            side = self.campaign_unit_side(context["definitions"].get(unit["type_id"], {}))
+            if side == phasing_side(self.turn_state):
+                enemies = self.enemy_ground_hexes(side, context["definitions"])
+                if enemies:
+                    assault = lambda site: self.sea_ice_assault_targets(
+                        unit, site, context["definitions"], conditions, enemies)
+        restrict_ice_entry = (on_ice or recovering
+                              or active and conditions.get(self.move_origin_hex) in FULL_ICE)
         canonical_cache = {}
         prohibited, uncalculated, passable = {}, {}, set()
+        breakdown = MotorBreakdown(self)
+        definition = context["definitions"].get(unit["type_id"], {})
+        candidate = breakdown.candidate(unit, definition)
+        breakdown_checks = {}
+
+        def can_depart(source):
+            if candidate and source != unit["hex_key"]:
+                if source not in breakdown_checks:
+                    props = self.map_definitions.get(source, {})
+                    zone = props.get("weather_zone", "")
+                    weather = context.setdefault("weather", {})
+                    if zone not in weather:
+                        weather[zone] = hex_weather_status(props, self.turn_state["weather_state"])
+                    breakdown_checks[source] = breakdown.needs_check(unit, source, weather=weather[zone], candidate=True)
+                return not breakdown_checks[source]
+            return True
+
+        context["allow_occupied_passage"] = True
 
         def cost(source, destination, side):
+            if not can_depart(source):
+                uncalculated[destination] = "Finish the move at the muddy hex and review motor breakdown before continuing."
+                return None
+            if conditions.get(source) in FULL_ICE:
+                return None
             mp, estimated, reason = self.movement_edge_cost(unit, source, destination, side, context)
             if reason.startswith("Cannot enter hex:"):
                 prohibited[destination] = reason
@@ -6597,17 +7785,56 @@ class MapView(QGraphicsView):
                 passable.add(destination)
             return None if reason else (mp, estimated)
 
+        neighbors = lambda key: self.movement_neighbors(key, canonical_cache)
+
+        def crossings(source):
+            if not can_depart(source):
+                return
+            leaving_ice = evacuating and source == current_site
+            if restrict_ice_entry and not leaving_ice:
+                return
+            for route in coastal_crossings(source, neighbors, lambda key: reviewed_surface(self, key), conditions,
+                                           assault=assault, evacuating=leaving_ice):
+                current = source
+                path, legs = [], []
+                for destination, side, ice_mp in route:
+                    step_context = {**context, "sea_ice_crossing": True, "sea_ice_mp": ice_mp,
+                                    "landing_from_sea_ice": ice_mp is None and conditions.get(destination) == "coastal"}
+                    mp, estimated, reason = self.movement_edge_cost(unit, current, destination, side, step_context)
+                    if reason:
+                        if leaving_ice and not reason.startswith("Cannot enter hex:"):
+                            uncalculated[route[-1][0]] = reason
+                        break
+                    path.append(destination)
+                    legs.append((mp, estimated))
+                    current = destination
+                else:
+                    yield path, legs
+
         routes = reachable_routes(
             unit["hex_key"], budget,
-            lambda key: self.movement_neighbors(key, canonical_cache), cost,
+            neighbors, cost,
             allow_first_hex=self.allows_minimum_move(unit),
+            crossings=crossings if FULL_ICE.intersection(conditions.values()) else None,
         )
+        if is_dovator(context["definitions"].get(unit["type_id"], {})) or soviet_partisan(
+            self, unit, context["definitions"].get(unit["type_id"], {})
+        ):
+            enemies = self.enemy_ground_hexes("allied", context["definitions"])
+            for site in enemies.intersection(routes) - {unit["hex_key"]}:
+                del routes[site]
         if blocked is not None:
             blocked.update({key: reason for key, reason in prohibited.items()
                             if key not in routes and key not in passable})
         if unknown is not None:
             unknown.update({key: reason for key, reason in uncalculated.items()
                             if key not in routes and key not in prohibited and key not in passable})
+        if stavka := stavka_constraint(self, unit["unit_id"], active_steps=max(0, len(self.move_path) - 1) if active else 0):
+            for key, route in tuple(routes.items()):
+                if reason := stavka(route["path"]):
+                    if blocked is not None:
+                        blocked[key] = reason
+                    del routes[key]
         return routes
 
     def movement_range_report(self):
@@ -6620,7 +7847,7 @@ class MapView(QGraphicsView):
         if self.moving_unit_id == unit["unit_id"]:
             allowance, mode, spent = self.move_total_mps, self.movement_mode, self.move_spent_mps
         definition = self.load_unit_definitions_lookup().get(unit["type_id"])
-        classification = classify_ground_unit_movement(definition, active_face=self.effective_unit_face(unit))
+        classification = classify_campaign_movement(definition, unit, active_face=self.effective_unit_face(unit))
         reason = self.move_unavailable_reason() if self.moving_unit_id is None else ""
         blocked, unknown = {}, {}
         routes = {} if reason else self.calculate_movement_routes(unit, blocked, unknown)
@@ -6709,6 +7936,9 @@ class MapView(QGraphicsView):
         destination = self.canonical_hex_key(destination)
         unit = self.units[uid]
         origin = unit["hex_key"]
+        if origin != self.move_origin_hex and MotorBreakdown(self).needs_check(unit, origin):
+            self.report_move_feedback("Finish the move here and review motor breakdown before continuing.", rejected=True)
+            return False
         if destination == origin:
             self.report_move_feedback("This is the current hex. Click a highlighted destination.", rejected=True)
             return False
@@ -6788,7 +8018,24 @@ class MapView(QGraphicsView):
         u_side = context["unit_side"]
         if "enemy_ground_hexes" not in context:
             context["enemy_ground_hexes"] = self.enemy_ground_hexes(u_side, defs)
-        if destination in context["enemy_ground_hexes"]:
+        if (self.movement_window()[2] == "movement_ground_and_air" and not context.get("retreat_check")
+                and ground_spotting_used(self, unit["unit_id"])):
+            return None, False, "Cannot enter hex: This unit finished movement when it spotted an enemy stack."
+        if is_dovator(udef or {}) and context.get("allow_occupied_passage"):
+            if "dovator_finished" not in context:
+                context["dovator_finished"] = any(
+                    row["operation"] == "recon" and row["unit_id"] == unit["unit_id"] and row["window"] == self.movement_window()
+                    for row in special_action_entries(self)
+                )
+            if context["dovator_finished"]:
+                return None, False, "Cannot enter hex: Dovator finished movement when it spotted an enemy stack."
+        partisan = u_side == "allied" and soviet_partisan(self, unit, udef or {})
+        if partisan and context["mode"] != "Tactical":
+            return None, False, "Cannot enter hex: Partisans use Tactical Movement only (R16a 14.G.4)."
+        if destination in context["enemy_ground_hexes"] and not (
+            context.get("allow_occupied_passage") and occupied_passage(
+                self, unit, curr, destination, defs, context["enemy_ground_hexes"], context["mode"], self.units)
+        ):
             # R16a 7.C.2.c, printed p38 / PDF p40. Overruns and assaults
             # use separate procedures from the normal movement tools.
             return None, False, "Cannot enter hex: An enemy ground force occupies it (R16a 7.C.2.c)."
@@ -6796,8 +8043,10 @@ class MapView(QGraphicsView):
             if "reaction_distances" not in context:
                 context["reaction_distances"] = self.reaction_distances(unit, defs)
             distances = context["reaction_distances"]
-            if distances.get(destination, 8) >= distances.get(curr, 8):
-                return None, False, "Cannot enter hex: Reaction must move toward a qualifying attack hex (R16a 7.C.2.h)."
+            if distances.get(destination, float("inf")) >= distances.get(curr, float("inf")):
+                goal = ("the nearest Axis force (R16a 17.C.10.h.i.6)" if self.soviet_opening_reaction(unit, defs)
+                        else "a qualifying attack hex (R16a 7.C.2.h)")
+                return None, False, f"Cannot enter hex: Reaction must move toward {goal}."
         if context["mode"] == "Administrative":
             owners = [self.hexes.get(key, {}).get("owner_side") for key in (curr, destination)]
             if u_side in ("axis", "allied") and any(owner is not None and owner != u_side for owner in owners):
@@ -6812,7 +8061,7 @@ class MapView(QGraphicsView):
             if "unknown" in proximity:
                 return None, False, "Cannot calculate movement cost: Verify nearby counters and their allegiance for Administrative Movement (R16a 7.D.2.c.i)."
         if udef:
-            u_res = classify_ground_unit_movement(udef, active_face=self.effective_unit_face(unit))
+            u_res = classify_campaign_movement(udef, unit, active_face=self.effective_unit_face(unit))
             u_info = u_res["value"] if u_res["status"] == "allowed" else {
                 "tec_class": "Others", "is_motorised": False, "is_cavalry": False,
                 "is_special_forces": False, "is_ski_unit": False, "is_mountain_unit": False,
@@ -6833,6 +8082,23 @@ class MapView(QGraphicsView):
             return None, False, f"Cannot enter hex: {entry['explanation']}"
         curr_props = self.map_definitions.get(curr, {})
         hs = context.get("overrun_crossing", curr_props.get("hexsides", {}).get(str(step_side), {}))
+        if not context.get("sea_ice_crossing") and "Water" in (curr_props.get("surface"), dest_props.get("surface")):
+            ice = context["ice_conditions"] if "ice_conditions" in context else sea_ice_conditions(self)
+            if ice.get(curr) in FULL_ICE:
+                return None, False, "Cannot leave full sea ice except by a reviewed evacuation route."
+            if ice.get(destination) in FULL_ICE:
+                return None, False, "Cannot enter full sea ice except on a reviewed crossing or assault route."
+        if (not context.get("sea_ice_crossing") and terrain_component_verified(dest_props)
+                and dest_props.get("surface") == "Water" and set(dest_props.get("terrain") or ()) != {"Lakes"}):
+            return None, False, "Cannot enter hex: Ground movement on Sea Ice requires a confirmed route that reaches land."
+        if context.get("sea_ice_crossing"):
+            for props in (curr_props, dest_props):
+                climate = props.get("weather_zone", "")
+                if climate not in weather_cache:
+                    weather_cache[climate] = hex_weather_status(props, self.turn_state["weather_state"])
+                weather = weather_cache[climate].get("value") or {}
+                if weather.get("weather") not in ("G", "P"):
+                    return None, False, "Cannot cross Sea Ice without confirmed Good or Poor weather (R16a 3.B.5.b.v)."
 
         # Transport along edge
         conns = [s["type"] for s in self.transport_segments.values()
@@ -6869,7 +8135,11 @@ class MapView(QGraphicsView):
             return None, False, "Cannot enter hex: High Mountain hexsides are prohibited to ground units (C16 p8)."
         # Unreviewed terrain stays unknown for calculated range. Never replace
         # missing movement information with an invented 1-MP cost.
-        if dest_props.get("terrain"):
+        if context.get("sea_ice_mp") is not None:
+            if u_info.get("is_rail_only"):
+                return None, False, "Cannot enter hex: Rail-only units cannot cross Sea Ice (R16a 7.G.7)."
+            step_mp = Fraction(context["sea_ice_mp"])
+        elif dest_props.get("terrain"):
             if zone not in weather_cache:
                 weather_cache[zone] = hex_weather_status(dest_props, self.turn_state["weather_state"])
             cost_res = evaluate_ground_step_cost(
@@ -6879,6 +8149,8 @@ class MapView(QGraphicsView):
                 hexside_properties=hs,
                 crossed_transports=conns,
                 weather_result=weather_cache[zone],
+                landing_from_sea_ice=context.get("landing_from_sea_ice", False),
+                waive_river_mp=context.get("river_ferry") == "river",
             )
             if cost_res["status"] == "prohibited":
                 return None, False, f"Cannot enter hex: {cost_res['explanation']}"
@@ -6907,10 +8179,32 @@ class MapView(QGraphicsView):
             if key not in context["ezoi"]:
                 context["ezoi"][key] = self.get_hex_ezoi_level(key, u_side, supply_evidence=context["zoi_evidence"])
             return context["ezoi"][key]
-        ignore_zoi = context["mode"] == "Administrative" or context.get("ignore_zoi_cost")
-        curr_ezoi, dest_ezoi = ("None", "None") if ignore_zoi else (ezoi(curr), ezoi(destination))
+        ignore_zoi = (context["mode"] == "Administrative" or context.get("ignore_zoi_cost")
+                      or (u_side == "allied" and is_dovator(udef or {})))
+        if partisan and not context.get("retreat_check"):
+            supported = omsbon_support(self, curr, defs, self.units)
+            curr_ezoi, dest_ezoi = (
+                "Full" if not supported and partisan_zone(self, site, defs, self.units) else "None"
+                for site in (curr, destination)
+            )
+        else:
+            curr_ezoi, dest_ezoi = ("None", "None") if ignore_zoi else (ezoi(curr), ezoi(destination))
         if "Unknown" in (curr_ezoi, dest_ezoi):
             return None, False, "Cannot calculate movement cost: enemy influence needs verified counters, supply, and crossings."
+        if u_info["is_ski_unit"] and not context.get("retreat_check"):
+            # R16a 7.G.3, printed p44 / PDF p46. Apply the snow exception
+            # to each hex using its own weather, including across zone boundaries.
+            if curr_ezoi == "Reduced":
+                origin_zone = curr_props.get("weather_zone", "")
+                if origin_zone not in weather_cache:
+                    weather_cache[origin_zone] = hex_weather_status(curr_props, self.turn_state["weather_state"])
+                origin_weather = weather_cache[origin_zone]
+                if origin_weather["status"] != "allowed":
+                    return None, False, "Cannot calculate movement cost: Ski movement out of a Reduced enemy ZOI needs confirmed starting-hex weather (R16a 7.G.3)."
+                if origin_weather["value"]["snow"]:
+                    curr_ezoi = "None"
+            if dest_ezoi == "Reduced" and weather_cache[zone]["value"]["snow"]:
+                dest_ezoi = "None"
         if context["mode"] == "Operational" and dest_ezoi != "None" and not context.get("overrun_entry"):
             # R16a 7.D.2.b.i, printed p39 / PDF p41. The exception opens
             # the destination to entry; normal EZOI MP charges still apply.
@@ -6924,10 +8218,14 @@ class MapView(QGraphicsView):
         zoi_mp = Fraction(0)
         if zoi_action:
             zoi_level = "Full" if "Full" in (curr_ezoi, dest_ezoi) else "Reduced"
-            zoi_res = evaluate_zoi_movement_cost(zoi_action, zoi_level, is_special_forces=u_info["is_special_forces"])
+            zoi_res = evaluate_zoi_movement_cost(zoi_action, zoi_level, is_special_forces=u_info["is_special_forces"] or partisan)
             zoi_mp = to_fraction(zoi_res["value"])
+            if partisan:
+                zoi_mp *= 2
 
-        estimated = not udef or udef.get("review_status") != "Verified" or dest_props.get("review_status") != "Verified"
+        terrain_verified = (terrain_component_verified(dest_props) if context.get("sea_ice_mp") is not None
+                            else dest_props.get("review_status") == "Verified")
+        estimated = not udef or udef.get("review_status") != "Verified" or not terrain_verified
         return step_mp + zoi_mp, estimated, ""
 
     def operational_entry_status(self, moving_unit, destination, side, context):
@@ -6993,7 +8291,7 @@ class MapView(QGraphicsView):
             distances.update(dict.fromkeys(frontier, distance))
         return distances
 
-    def reaction_targets(self, unit, definitions):
+    def reaction_operation_targets(self, unit, definitions):
         # Only resolved attacks from this Player Turn can qualify. Ignore units
         # that entered an already cleared hex during this Reaction window.
         resolved = set(self.turn_state["resolved_attack_ids"])
@@ -7016,13 +8314,68 @@ class MapView(QGraphicsView):
         from_start = self.hex_distances({self.reaction_origin(unit)}, 7)
         return {key: from_start[key] for key in sorted(targets) if 3 <= from_start.get(key, 8) <= 7}
 
+    def soviet_opening_reaction(self, unit, definitions):
+        return (guided_invasion_turn(self) == 1 and phasing_side(self.turn_state) == "axis"
+                and soviet_ground(self, definitions.get(unit["type_id"], {})))
+
+    def reaction_targets(self, unit, definitions):
+        qualifying = self.reaction_operation_targets(unit, definitions)
+        if not qualifying or not self.soviet_opening_reaction(unit, definitions):
+            return qualifying
+        enemy = self.enemy_ground_hexes("allied", definitions)
+        if not enemy:
+            return {}
+        origin = self.reaction_origin(unit)
+        cache, seen = {}, {origin}
+        frontier, distance = {origin}, 0
+        while frontier:
+            nearest = frontier.intersection(enemy)
+            if nearest:
+                return dict.fromkeys(sorted(nearest), distance)
+            frontier = {key for start in frontier for key, _ in self.movement_neighbors(start, cache)} - seen
+            seen.update(frontier)
+            distance += 1
+        return {}
+
     def reaction_distances(self, unit, definitions):
         eligible = self.reaction_targets(unit, definitions)
         selected = self.reaction_target_draft if self.moving_unit_id == unit["unit_id"] else None
         selected = selected or self.confirmed_reaction_target(unit)
         if selected is not None:
-            return self.hex_distances({selected}, 7) if selected in eligible else {}
-        return self.hex_distances(eligible, 7)
+            return self.hex_distances({selected}, max(7, eligible[selected])) if selected in eligible else {}
+        return self.hex_distances(eligible, max(7, max(eligible.values(), default=0)))
+
+    def pending_soviet_opening_reaction(self):
+        definitions = self.load_unit_definitions_lookup()
+        enemies = self.enemy_ground_hexes("allied", definitions)
+        pending = []
+        for unit in self.units.values():
+            site = unit["hex_key"]
+            if (site is None or not soviet_ground(self, definitions.get(unit["type_id"], {}))
+                    or unit.get("entrained") or unit.get("naval_cargo")
+                    or factory_engineer_assignment_issue(self, unit["unit_id"])
+                    or opening_movement_restriction(unit, self.turn_state) or self.overrun_movement_ended(unit)
+                    or national_movement_stop(self, unit["unit_id"])
+                    or self.ground_supply_status(unit) not in ("General", "Offensive")
+                    or self.reaction_start_proximity(self.reaction_origin(unit), "allied", definitions) != "clear"):
+                continue
+            movement = classify_campaign_movement(definitions[unit["type_id"]], unit, active_face=self.effective_unit_face(unit))
+            if movement["status"] != "allowed" or movement["value"].get("is_rail_only"):
+                continue
+            allowance, _ = self.counter_movement_allowance(unit)
+            left = allowance - self.movement_points_spent(unit)
+            if left <= 0:
+                continue
+            distances = self.reaction_distances(unit, definitions)
+            if site not in distances:
+                continue
+            context = {"definitions": definitions, "mode": "Reaction", "unit_side": "allied", "ezoi": {},
+                       "enemy_ground_hexes": enemies, "reaction_distances": distances}
+            if any(cost is not None and cost <= left for destination, edge in self.movement_neighbors(site, {})
+                   if distances.get(destination, float("inf")) < distances[site]
+                   for cost, _, _ in (self.movement_edge_cost(unit, site, destination, edge, context),)):
+                pending.append(unit["name"])
+        return pending
 
     def administrative_enemy_proximity(self, key, side, context):
         cache = context.setdefault("administrative_proximity", {})
@@ -7057,6 +8410,12 @@ class MapView(QGraphicsView):
                     return "enemy"
         return cache[key]
 
+    def passage_only_destination(self, unit, destination):
+        definitions = self.load_unit_definitions_lookup()
+        definition = definitions.get(unit["type_id"], {})
+        return ((is_dovator(definition) or soviet_partisan(self, unit, definition))
+                and destination in self.enemy_ground_hexes("allied", definitions))
+
     def step_counter_move(self, destination):
         """Step moving counter into an adjacent hex, deducting exact MP cost."""
         uid = self.moving_unit_id
@@ -7082,12 +8441,20 @@ class MapView(QGraphicsView):
             self.report_move_feedback("Must move to an immediately adjacent hex (step by step).", rejected=True)
             return False
 
-        context = {"definitions": self.load_unit_definitions_lookup(), "ezoi": {}, "mode": self.movement_mode}
+        stavka = stavka_constraint(self, uid, active_steps=max(0, len(self.move_path) - 1))
+        if stavka and (reason := stavka((curr, destination))):
+            self.report_move_feedback(reason, rejected=True)
+            return False
+        context = {"definitions": self.load_unit_definitions_lookup(), "ezoi": {}, "mode": self.movement_mode,
+                   "allow_occupied_passage": True}
         total_step_cost, estimated, reason = self.movement_edge_cost(unit, curr, destination, step_side, context)
         if reason:
             self.report_move_feedback(reason, rejected=True)
             return False
         rem_mps = self.move_total_mps - self.move_spent_mps
+        if self.passage_only_destination(unit, destination) and rem_mps <= total_step_cost:
+            self.report_move_feedback("Passage requires enough MPs to leave the enemy-occupied hex.", rejected=True)
+            return False
 
         # R16a 7.C.2.a Minimum Movement: can always move 1 hex into permitted terrain if it lacks MPs
         if rem_mps < total_step_cost and not self.allows_minimum_move(unit):

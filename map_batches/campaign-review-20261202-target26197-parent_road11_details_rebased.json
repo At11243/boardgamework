@@ -1,0 +1,572 @@
+{
+  "source": "native_visual_20261202_target26197",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Each included native panel was visually checked against UICFB PDF page 4 for source ground, any visible settlements and shared features, and each of the six crossing approaches. The existing data and reciprocal endpoint guards remain active.",
+  "manifest": "tmp\\target26197\\fresh-route-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 25745,
+    "terrain_verified": 26324,
+    "details_verified": 25771,
+    "transport_verified": 28890
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 25747,
+    "terrain_verified": 26326,
+    "details_verified": 25773,
+    "transport_verified": 28890
+  },
+  "backup": "mapping_backups\\before-native-20261202-target26197-parent_road11_details_rebased-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        2,
+        37
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "hexsides": {
+          "0": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "1": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Croatia"
+      },
+      "after": {
+        "weather_zone": "MW",
+        "hexsides": {
+          "0": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "1": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "2": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Croatia"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        3,
+        37
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Serbia",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "MW",
+        "starting_nation": "Serbia",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target26197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target26197",
+        "hexsides": {
+          "5": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        20,
+        40
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Greece"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "starting_nation": "Greece",
+        "hexsides": {
+          "3": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        21,
+        39
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Albania",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "starting_nation": "Albania",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target26197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target26197",
+        "settlement": {
+          "name": "Korca",
+          "type": "Large Town"
+        },
+        "hexsides": {
+          "0": {
+            "border": "International Border"
+          },
+          "1": {
+            "border": "International Border"
+          },
+          "2": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        21,
+        40
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "2": {
+            "border": "Internal Border"
+          }
+        },
+        "starting_nation": "Greece",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "2": {
+            "border": "Internal Border"
+          },
+          "4": {
+            "border": "International Border"
+          }
+        },
+        "starting_nation": "Greece",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        22,
+        40
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Greece"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "border": "International Border"
+          }
+        },
+        "starting_nation": "Greece"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        3,
+        37
+      ],
+      "panel": 11,
+      "sheet": "roadsfreshroute11-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "5936858b6b3321801ccbd32c7b9567482f66f83be58b8e854ac5088edde3935a",
+      "terrain": [
+        "Hills"
+      ],
+      "surface": "Land",
+      "borders": {
+        "5": "Internal Border"
+      },
+      "widths": [
+        2,
+        2,
+        5,
+        1,
+        1,
+        8
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "5": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [
+        {
+          "side": 5,
+          "neighbor_key": [
+            "Map 11",
+            "MN-OE",
+            2,
+            37
+          ],
+          "neighbor_side": 2,
+          "label": "Internal Border"
+        }
+      ],
+      "observations": [
+        {
+          "side": 5,
+          "neighbor_key": [
+            "Map 11",
+            "MN-OE",
+            2,
+            37
+          ],
+          "neighbor_side": 2,
+          "field": "waterway",
+          "value": "Minor River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        21,
+        39
+      ],
+      "panel": 12,
+      "sheet": "roadsfreshroute11-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "5936858b6b3321801ccbd32c7b9567482f66f83be58b8e854ac5088edde3935a",
+      "terrain": [
+        "Hills"
+      ],
+      "surface": "Land",
+      "borders": {
+        "0": "International Border",
+        "1": "International Border",
+        "2": "International Border"
+      },
+      "widths": [
+        13,
+        12,
+        13,
+        2,
+        5,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Korca",
+        "Large Town"
+      ],
+      "paired": [
+        {
+          "side": 0,
+          "neighbor_key": [
+            "Map 11",
+            "MN-OE",
+            20,
+            40
+          ],
+          "neighbor_side": 3,
+          "label": "International Border"
+        },
+        {
+          "side": 1,
+          "neighbor_key": [
+            "Map 11",
+            "MN-OE",
+            21,
+            40
+          ],
+          "neighbor_side": 4,
+          "label": "International Border"
+        },
+        {
+          "side": 2,
+          "neighbor_key": [
+            "Map 11",
+            "MN-OE",
+            22,
+            40
+          ],
+          "neighbor_side": 5,
+          "label": "International Border"
+        }
+      ],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "c97c167b25df5c4480ca41e7bd310d44f0f854f2aec98635991f3b5a8d8294f0",
+  "transport_sha256": "3d3de046bbf49897a8ce2438df26934ab1e4e4a6e49525d6b63c847e48251ae4",
+  "reviews": [
+    {
+      "sheet": "parent-road-context-11-1.png",
+      "image_sha256": "273d15dd712b6923713dc699636ba1ba360d5d1664420d1b90b68f327b6566dc"
+    },
+    {
+      "sheet": "parent-road-context-11-2.png",
+      "image_sha256": "b04797e01a5078510feb1ddc6910602433ed04ede3758419fcb079ad5da9fbf8"
+    }
+  ],
+  "native_positive_border_pigment_checks": [
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        3,
+        37
+      ],
+      "positive_checks": [
+        {
+          "side": 5,
+          "border": "Internal Border",
+          "accepted": true,
+          "coverage": 0.8933333333333333,
+          "native_span_pixels": [
+            44,
+            1,
+            1,
+            21
+          ],
+          "source_strip_sha256": "43525f3504c2e588bf2df114dbb3ec76f4231ac79b8ae91161a066fc5abf15af"
+        }
+      ]
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        21,
+        39
+      ],
+      "positive_checks": [
+        {
+          "side": 0,
+          "border": "International Border",
+          "accepted": true,
+          "coverage": 1.0,
+          "native_span_pixels": [
+            75
+          ],
+          "source_strip_sha256": "a41a80fc946b8dfe418c350e478b216c174ca96113ab2520c70c3751beaa25f0"
+        },
+        {
+          "side": 1,
+          "border": "International Border",
+          "accepted": true,
+          "coverage": 1.0,
+          "native_span_pixels": [
+            75
+          ],
+          "source_strip_sha256": "6619ba423cd3ecdca042cacc39e2248bd175d94c0129f2c0877a9e80b60f4eff"
+        },
+        {
+          "side": 2,
+          "border": "International Border",
+          "accepted": true,
+          "coverage": 0.6666666666666666,
+          "native_span_pixels": [
+            15,
+            1,
+            28,
+            2,
+            4
+          ],
+          "source_strip_sha256": "ad9ad2dcc70be1bda4defdaaa7638caf1bad9246ed4e6e2fa7c717ca787a5116"
+        }
+      ]
+    }
+  ],
+  "native_centerline_rechecks": [
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        21,
+        39
+      ],
+      "proofs": [
+        {
+          "accepted": false,
+          "coverage": 0.08,
+          "native_span_pixels": [
+            6
+          ],
+          "source_strip_sha256": "5901a711f5bbf9003a06e050d44629f37a49cbbd00c6e8bd958e7bbae8d49462",
+          "side": 3,
+          "native_width": 2,
+          "review": "Visually read as an ordinary grid line."
+        }
+      ]
+    }
+  ]
+}

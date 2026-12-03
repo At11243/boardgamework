@@ -1,0 +1,359 @@
+{
+  "source": "native_visual_20261129_target20197",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Each included native panel was visually checked against UICFB PDF page 4 for source ground, any visible settlements and shared features, and each of the six crossing approaches. The existing data and reciprocal endpoint guards remain active.",
+  "manifest": "tmp\\target20197\\clear12-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 19904,
+    "terrain_verified": 21102,
+    "details_verified": 20011,
+    "transport_verified": 22346
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 19906,
+    "terrain_verified": 21104,
+    "details_verified": 20013,
+    "transport_verified": 22348
+  },
+  "backup": "mapping_backups\\before-native-20261130-target20197-map12_salt_d-20261128.zip",
+  "deferred": [
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        2,
+        65
+      ],
+      "panel": 17,
+      "sheet": "fresh-clear12-04.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "572a80c14796ba5f1c2bf5bd45f63f424942022f9042a441e0317fd1588db24d",
+      "terrain": [
+        "Salt Lake"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "reasons": [
+        "Side 2: continuous water ink needs a supported artwork interpretation."
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        35,
+        62
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "hexsides": {
+          "2": {
+            "waterway": "Wadi"
+          }
+        }
+      },
+      "after": {
+        "weather_zone": "CD",
+        "hexsides": {
+          "2": {
+            "waterway": "Wadi"
+          },
+          "1": {
+            "waterway": "Wadi"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        35,
+        63
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "after": {
+        "weather_zone": "CD",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe",
+          "Salt Lake"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target20197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target20197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target20197",
+        "hexsides": {
+          "4": {
+            "waterway": "Wadi"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        41,
+        70
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "after": {
+        "weather_zone": "CD",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Sandy Desert",
+          "Salt Lake"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target20197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target20197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target20197"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        35,
+        63
+      ],
+      "panel": 8,
+      "sheet": "fresh-clear12-04.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "572a80c14796ba5f1c2bf5bd45f63f424942022f9042a441e0317fd1588db24d",
+      "terrain": [
+        "Steppe",
+        "Salt Lake"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "4": "Wadi"
+      },
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [
+        {
+          "side": 4,
+          "neighbor_key": [
+            "Map 12",
+            "FB-SE",
+            35,
+            62
+          ],
+          "neighbor_side": 1,
+          "field": "waterway",
+          "value": "Wadi"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        41,
+        70
+      ],
+      "panel": 13,
+      "sheet": "fresh-clear12-04.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "572a80c14796ba5f1c2bf5bd45f63f424942022f9042a441e0317fd1588db24d",
+      "terrain": [
+        "Sandy Desert",
+        "Salt Lake"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        1,
+        2,
+        2,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "965e8e92533fa3b901642176c859cd4e96563fdb12bb7bd11475d1caccec3123",
+  "transport_sha256": "26b53b186d2abceb18a5e18f930ce0435763d364e4821d066da9c3d4c82113b1"
+}

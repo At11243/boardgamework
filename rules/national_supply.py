@@ -20,20 +20,27 @@ def source_eligibility(candidate, cities, rail_links, *, capital=None,
         peers, required = political_rule
         peers = set(peers)
     else:
-        if not roster_complete:
+        sizes = {"Major City", "Great City", "Small City", "Large Town", "Town", "Point of Interest", "None"}
+        majors = {key for key, city in cities.items() if city.get("size") in ("Major City", "Great City")}
+        urban = majors | {key for key, city in cities.items() if city.get("size") == "Small City"}
+        if len(majors) >= 3:
+            # A reviewed lower bound of three fixes the threshold even
+            # when other home cities and off-map areas are still unreviewed.
+            peers, required = majors, 2
+            if candidate not in cities and not roster_complete:
+                return "unknown", "The source city is not yet in the reviewed home-city roster."
+            if candidate in cities and cities[candidate].get("size") not in sizes:
+                return "unknown", "The source city's settlement size is unresolved."
+        elif not roster_complete:
             return "unknown", "The national city roster is incomplete."
-        if any(city.get("size") not in {"Major City", "Great City", "Small City",
-                                      "Large Town", "Town", "Point of Interest", "None"}
-               for city in cities.values()):
+        elif any(city.get("size") not in sizes for city in cities.values()):
             return "unknown", "Some settlement sizes are unresolved."
-        majors = {key for key, city in cities.items() if city["size"] in ("Major City", "Great City")}
-        urban = majors | {key for key, city in cities.items() if city["size"] == "Small City"}
-        if len(urban) <= 1:
+        elif len(urban) <= 1:
             if capital is None:
                 return "unknown", "The capital has not been identified."
             peers, required = {capital}, 0
         elif len(majors) >= 2:
-            peers, required = majors, min(len(majors) - 1, 2)
+            peers, required = majors, 1
         elif not majors:
             peers, required = urban, 1
         else:
@@ -49,7 +56,10 @@ def source_eligibility(candidate, cities, rail_links, *, capital=None,
                  and frozenset((key, candidate)) in rail_links}
     if len(connected) >= required:
         return "eligible", f"Confirmed {len(connected)} friendly rail-linked peer cities; {required} required."
-    unknown_ownership = any(cities.get(key, {}).get("friendly") is None for key in peers - {candidate})
+    peer_owners = [cities.get(key, {}).get("friendly") for key in peers - {candidate}]
+    if (political_rule is not None or roster_complete) and sum(owner is not False for owner in peer_owners) < required:
+        return "ineligible", f"The nation no longer holds enough peer cities; {required} required."
+    unknown_ownership = None in peer_owners
     if not rail_complete or unknown_ownership:
         return "unknown", "Friendly ownership or rail connectivity is incomplete."
     return "ineligible", f"Confirmed {len(connected)} friendly rail-linked peer cities; {required} required."

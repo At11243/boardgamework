@@ -1,0 +1,65 @@
+{
+  "artwork": {
+    "file": "assets\\maps\\Map 12.FBMN.png",
+    "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+  },
+  "chart": "UICFB PDF page 4",
+  "expanded_native_evidence": "tmp\\target23697\\berd-track-recheck.png",
+  "expanded_native_sha256": "dac04f9405f5a0d1f860e89cbda328e9793bdb981d9433f4dfa59380ad412fb2",
+  "prior_transport_receipt": "map_batches\\campaign-review-20261130-target23697-southshore9_12a_routes_rebased.json",
+  "prior_detail_receipt": "map_batches\\campaign-review-20261130-target23697-southshore9_12a_details_rebased.json",
+  "corrected_observation": {
+    "key": [
+      "Map 12",
+      "FB-RE",
+      20,
+      26
+    ],
+    "side": 2,
+    "physical_edge": [
+      "Map 12",
+      [
+        3307.225,
+        2350.694
+      ],
+      [
+        3372.017,
+        2313.248
+      ]
+    ],
+    "artwork": "assets\\maps\\Map 12.FBMN.png",
+    "sheet": "sls12-01.png",
+    "panel": 20,
+    "sheet_sha256": "cf895e2e1f7c122ce390e6f76315645cbc451d2f94ad0f4eee17bd06ade9eae6",
+    "observation": "No crossing"
+  },
+  "appended_connection": {
+    "source_key": [
+      "Map 12",
+      "FB-RE",
+      20,
+      26
+    ],
+    "source_side": 2,
+    "target_key": [
+      "Map 12",
+      "FB-RE",
+      21,
+      26
+    ],
+    "target_side": 5,
+    "type": "Track"
+  },
+  "backup": "mapping_backups\\before-target23697-berd-track.zip",
+  "after_snapshot": "tmp\\target23697\\berd-track-after.zip",
+  "terrain_sha256": "0f6bddfee7b9772cd805e12224fa9a161bd6e46c1a16a34851320ffe4c9e219a",
+  "transport_before_sha256": "488f7b4e4b182a8d41a106f99ff46f0738d1833691d8a71ad1044c6f17bd1075",
+  "transport_after_sha256": "8ed467bb2d68f97e133a19e2132bf10f9ef85a9a045cfab362dde8fa9978f87e",
+  "counts": {
+    "total": 34302,
+    "fully_verified": 23314,
+    "terrain_verified": 24107,
+    "details_verified": 23349,
+    "transport_verified": 26695
+  }
+}

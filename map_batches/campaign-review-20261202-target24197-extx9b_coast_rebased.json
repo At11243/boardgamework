@@ -1,0 +1,157 @@
+{
+  "source": "native_visual_20261202_target24197",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Each included native panel was visually checked against UICFB PDF page 4. The selected shoreline approaches show extended filled water. Printed rivers, borders, and land features outside those shores were reviewed separately. Existing component and reciprocal endpoint guards remain active.",
+  "manifest": "tmp\\target24197\\extra-native-raw-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 24110,
+    "terrain_verified": 24801,
+    "details_verified": 24145,
+    "transport_verified": 27946
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 24111,
+    "terrain_verified": 24802,
+    "details_verified": 24146,
+    "transport_verified": 27946
+  },
+  "backup": "mapping_backups\\before-native-20261202-target24197-extx9b_coast_rebased-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 9",
+        "FB-RE",
+        53,
+        27
+      ],
+      "before": {
+        "weather_zone": "CD1",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target24197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target24197",
+        "settlement": {
+          "name": "Koktyubey",
+          "type": "Point of Interest"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 9",
+        "FB-RE",
+        53,
+        27
+      ],
+      "panel": 20,
+      "sheet": "extx9-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "2d5899e5ea8c8ea5b1f9b312d3d14d96102a6467af41b5a618b173e986a80eda",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Koktyubey",
+        "Point of Interest"
+      ],
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "688814d665735eb5c13190f60ac788ffbaf0af33c828ae26043a81944befbec3",
+  "transport_sha256": "306d9c8d29a46b6e70e3f444a653d8e9fe099aa6f5c41ec83304db279cdd5b39",
+  "shoreline_signoffs": "tmp\\target24197\\extx9b_coast_rebased.json",
+  "shoreline_checks": [
+    {
+      "key": [
+        "Map 9",
+        "FB-RE",
+        53,
+        27
+      ],
+      "native_water_percentage_by_side": {
+        "0": 100
+      }
+    }
+  ]
+}

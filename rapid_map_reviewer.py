@@ -1,4 +1,5 @@
 from datetime import datetime
+from hashlib import sha256
 import json
 import math
 from pathlib import Path
@@ -995,6 +996,10 @@ class RapidMapReviewer(QMainWindow):
             data = json.loads(Path(filename).read_text(encoding="utf-8"))
             if data.get("status") != "review_required":
                 raise ValueError("Select a campaign review queue or map vision proposals file.")
+            if data.get("dino_crossing_review") == 1:
+                for field, path in (("terrain_sha256", self.terrain_path), ("transport_sha256", self.transport_path)):
+                    if sha256(path.read_bytes()).hexdigest() != data[field]:
+                        raise ValueError("DINO suggestions refer to an older map save. Load a new review queue.")
             proposals = {tuple(row["key"]): row for row in data["hexes"]}
         except (OSError, TypeError, KeyError, ValueError) as error:
             QMessageBox.warning(self, "Model suggestions", str(error))

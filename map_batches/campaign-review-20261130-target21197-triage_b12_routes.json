@@ -1,0 +1,732 @@
+{
+  "source": "native_named_land_routes_20261128",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 21177,
+    "terrain_verified": 22166,
+    "details_verified": 21216,
+    "transport_verified": 23836
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 21177,
+    "terrain_verified": 22166,
+    "details_verified": 21216,
+    "transport_verified": 23840
+  },
+  "edits": [
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        44,
+        61
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        43,
+        60
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-QE",
+        1,
+        7
+      ],
+      "before": {
+        "weather_zone": "ST7"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QD",
+        46,
+        5
+      ],
+      "before": {
+        "weather_zone": "HC"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    }
+  ],
+  "deferred": [],
+  "added_connections": [
+    {
+      "source_key": [
+        "Map 12",
+        "FB-QE",
+        1,
+        7
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 12",
+        "FB-QE",
+        2,
+        8
+      ],
+      "target_side": 5,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 12",
+        "FB-QE",
+        1,
+        7
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 12",
+        "FB-QE",
+        0,
+        7
+      ],
+      "target_side": 2,
+      "type": "Low Capacity Railway"
+    }
+  ],
+  "backup": "mapping_backups\\before-native-20261130-target21197-triage_b12_routes-20261130.zip",
+  "artwork_observations": [
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        44,
+        61
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 12",
+        [
+          7841.619,
+          4895.735
+        ],
+        [
+          7906.362,
+          4933.149
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "triage-blank12-01.png",
+      "panel": 1,
+      "sheet_sha256": "752173cf8d161d743dd38f67b90c656a5f373c48d51a2291c27f92842bee5301",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        44,
+        61
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 12",
+        [
+          7906.362,
+          4933.149
+        ],
+        [
+          7906.362,
+          5007.975
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "triage-blank12-01.png",
+      "panel": 1,
+      "sheet_sha256": "752173cf8d161d743dd38f67b90c656a5f373c48d51a2291c27f92842bee5301",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        44,
+        61
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 12",
+        [
+          7841.619,
+          5045.389
+        ],
+        [
+          7906.362,
+          5007.975
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "triage-blank12-01.png",
+      "panel": 1,
+      "sheet_sha256": "752173cf8d161d743dd38f67b90c656a5f373c48d51a2291c27f92842bee5301",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        44,
+        61
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 12",
+        [
+          7776.876,
+          5007.975
+        ],
+        [
+          7841.619,
+          5045.389
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "triage-blank12-01.png",
+      "panel": 1,
+      "sheet_sha256": "752173cf8d161d743dd38f67b90c656a5f373c48d51a2291c27f92842bee5301",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        44,
+        61
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 12",
+        [
+          7776.876,
+          4933.149
+        ],
+        [
+          7776.876,
+          5007.975
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "triage-blank12-01.png",
+      "panel": 1,
+      "sheet_sha256": "752173cf8d161d743dd38f67b90c656a5f373c48d51a2291c27f92842bee5301",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        44,
+        61
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 12",
+        [
+          7776.876,
+          4933.149
+        ],
+        [
+          7841.619,
+          4895.735
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "triage-blank12-01.png",
+      "panel": 1,
+      "sheet_sha256": "752173cf8d161d743dd38f67b90c656a5f373c48d51a2291c27f92842bee5301",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        43,
+        60
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 12",
+        [
+          7776.876,
+          4783.495
+        ],
+        [
+          7841.619,
+          4820.909
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "triage-blank12-01.png",
+      "panel": 2,
+      "sheet_sha256": "752173cf8d161d743dd38f67b90c656a5f373c48d51a2291c27f92842bee5301",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        43,
+        60
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 12",
+        [
+          7841.619,
+          4820.909
+        ],
+        [
+          7841.619,
+          4895.735
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "triage-blank12-01.png",
+      "panel": 2,
+      "sheet_sha256": "752173cf8d161d743dd38f67b90c656a5f373c48d51a2291c27f92842bee5301",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        43,
+        60
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 12",
+        [
+          7776.876,
+          4933.149
+        ],
+        [
+          7841.619,
+          4895.735
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "triage-blank12-01.png",
+      "panel": 2,
+      "sheet_sha256": "752173cf8d161d743dd38f67b90c656a5f373c48d51a2291c27f92842bee5301",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        43,
+        60
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 12",
+        [
+          7712.134,
+          4895.735
+        ],
+        [
+          7776.876,
+          4933.149
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "triage-blank12-01.png",
+      "panel": 2,
+      "sheet_sha256": "752173cf8d161d743dd38f67b90c656a5f373c48d51a2291c27f92842bee5301",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        43,
+        60
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 12",
+        [
+          7712.134,
+          4820.909
+        ],
+        [
+          7712.134,
+          4895.735
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "triage-blank12-01.png",
+      "panel": 2,
+      "sheet_sha256": "752173cf8d161d743dd38f67b90c656a5f373c48d51a2291c27f92842bee5301",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        43,
+        60
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 12",
+        [
+          7712.134,
+          4820.909
+        ],
+        [
+          7776.876,
+          4783.495
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "triage-blank12-01.png",
+      "panel": 2,
+      "sheet_sha256": "752173cf8d161d743dd38f67b90c656a5f373c48d51a2291c27f92842bee5301",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-QE",
+        1,
+        7
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 12",
+        [
+          911.892,
+          66.447
+        ],
+        [
+          976.684,
+          103.893
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "triage-blank12-01.png",
+      "panel": 6,
+      "sheet_sha256": "752173cf8d161d743dd38f67b90c656a5f373c48d51a2291c27f92842bee5301",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-QE",
+        1,
+        7
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 12",
+        [
+          976.684,
+          103.893
+        ],
+        [
+          976.684,
+          178.787
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "triage-blank12-01.png",
+      "panel": 6,
+      "sheet_sha256": "752173cf8d161d743dd38f67b90c656a5f373c48d51a2291c27f92842bee5301",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-QE",
+        1,
+        7
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 12",
+        [
+          911.892,
+          216.233
+        ],
+        [
+          976.684,
+          178.787
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "triage-blank12-01.png",
+      "panel": 6,
+      "sheet_sha256": "752173cf8d161d743dd38f67b90c656a5f373c48d51a2291c27f92842bee5301",
+      "observation": "Crossing",
+      "subtype": "Low Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-QE",
+        1,
+        7
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 12",
+        [
+          847.099,
+          178.787
+        ],
+        [
+          911.892,
+          216.233
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "triage-blank12-01.png",
+      "panel": 6,
+      "sheet_sha256": "752173cf8d161d743dd38f67b90c656a5f373c48d51a2291c27f92842bee5301",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-QE",
+        1,
+        7
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 12",
+        [
+          847.099,
+          103.893
+        ],
+        [
+          847.099,
+          178.787
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "triage-blank12-01.png",
+      "panel": 6,
+      "sheet_sha256": "752173cf8d161d743dd38f67b90c656a5f373c48d51a2291c27f92842bee5301",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-QE",
+        1,
+        7
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 12",
+        [
+          847.099,
+          103.893
+        ],
+        [
+          911.892,
+          66.447
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "triage-blank12-01.png",
+      "panel": 6,
+      "sheet_sha256": "752173cf8d161d743dd38f67b90c656a5f373c48d51a2291c27f92842bee5301",
+      "observation": "Crossing",
+      "subtype": "Low Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QD",
+        46,
+        5
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 12",
+        [
+          587.928,
+          5121.749
+        ],
+        [
+          652.721,
+          5159.196
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "triage-blank12-01.png",
+      "panel": 8,
+      "sheet_sha256": "752173cf8d161d743dd38f67b90c656a5f373c48d51a2291c27f92842bee5301",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QD",
+        46,
+        5
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 12",
+        [
+          652.721,
+          5159.196
+        ],
+        [
+          652.721,
+          5234.089
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "triage-blank12-01.png",
+      "panel": 8,
+      "sheet_sha256": "752173cf8d161d743dd38f67b90c656a5f373c48d51a2291c27f92842bee5301",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QD",
+        46,
+        5
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 12",
+        [
+          587.928,
+          5271.536
+        ],
+        [
+          652.721,
+          5234.089
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "triage-blank12-01.png",
+      "panel": 8,
+      "sheet_sha256": "752173cf8d161d743dd38f67b90c656a5f373c48d51a2291c27f92842bee5301",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QD",
+        46,
+        5
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 12",
+        [
+          523.135,
+          5234.089
+        ],
+        [
+          587.928,
+          5271.536
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "triage-blank12-01.png",
+      "panel": 8,
+      "sheet_sha256": "752173cf8d161d743dd38f67b90c656a5f373c48d51a2291c27f92842bee5301",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QD",
+        46,
+        5
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 12",
+        [
+          523.135,
+          5159.196
+        ],
+        [
+          523.135,
+          5234.089
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "triage-blank12-01.png",
+      "panel": 8,
+      "sheet_sha256": "752173cf8d161d743dd38f67b90c656a5f373c48d51a2291c27f92842bee5301",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QD",
+        46,
+        5
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 12",
+        [
+          523.135,
+          5159.196
+        ],
+        [
+          587.928,
+          5121.749
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "triage-blank12-01.png",
+      "panel": 8,
+      "sheet_sha256": "752173cf8d161d743dd38f67b90c656a5f373c48d51a2291c27f92842bee5301",
+      "observation": "No crossing"
+    }
+  ],
+  "terrain_sha256": "69a899e3a0a06231a011606c8cc30cdb7f774be43072b1240bb47a6aaa606103",
+  "transport_sha256": "c5f746d0814608b36962b69a11d8e40e3dd89f209186f6a82e5d30373bf3f8d8",
+  "review_notes": "The original native approaches and their reciprocal crossings were visually checked against UICFB PDF page 4. Terrain and settlement fields in the complete group were checked on the same panels.",
+  "signoffs": "tmp\\target21197\\triage_b12_routes.json"
+}

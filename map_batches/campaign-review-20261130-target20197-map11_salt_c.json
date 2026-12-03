@@ -1,0 +1,132 @@
+{
+  "source": "native_visual_20261129_target20197",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Each included native panel was visually checked against UICFB PDF page 4 for source ground, any visible settlements and shared features, and each of the six crossing approaches. The existing data and reciprocal endpoint guards remain active.",
+  "manifest": "tmp\\target20197\\clear11-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 19780,
+    "terrain_verified": 20981,
+    "details_verified": 19887,
+    "transport_verified": 22252
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 19781,
+    "terrain_verified": 20982,
+    "details_verified": 19888,
+    "transport_verified": 22253
+  },
+  "backup": "mapping_backups\\before-native-20261130-target20197-map11_salt_c-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        34,
+        83
+      ],
+      "before": {
+        "weather_zone": "HC"
+      },
+      "after": {
+        "weather_zone": "HC",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Salt Lake"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target20197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target20197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target20197"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        34,
+        83
+      ],
+      "panel": 32,
+      "sheet": "fresh-clear11-03.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "4ccf0ff833069ead4cff2eed2ab4b85fbc8ff83ba0cb78c26589ba9f8206a046",
+      "terrain": [
+        "Salt Lake"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        2,
+        2,
+        1,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "57b119d34bfd28d6be67890913d7d27dac0dc90565daaee40f8a477c50c8cd66",
+  "transport_sha256": "d987456a927f4c2d3d40af4751bda3565ee2ec3a73790fd879775d35a03076ce"
+}

@@ -1,0 +1,113 @@
+{
+  "recorded_pending_keys": 6,
+  "current_complete": 26100,
+  "stage": "in progress",
+  "reason_counts": {
+    "Artwork transport review is still pending.": 1,
+    "Saved positive detail or route requires separate reconciliation.": 1,
+    "Side 2: A verified transport record lacks the observed crossing.": 1,
+    "Side 0: opposite has verified details but lacks the border.": 1,
+    "Side 1: ink-width check flags the artwork interpretation.": 1,
+    "Side 2: opposite has verified details but lacks the border.": 1,
+    "Side 4: opposite has verified details but lacks the border.": 1,
+    "Side 2: a protected waterway value is 'None'.": 2,
+    "Side 2: a verified endpoint lacks Major River.": 2,
+    "Side 3: a protected waterway value is 'None'.": 1,
+    "Side 3: a verified endpoint lacks Major River.": 1
+  },
+  "hexes": [
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        26,
+        53
+      ],
+      "components_pending": [
+        "terrain",
+        "details",
+        "transport"
+      ],
+      "review_reasons": [
+        "Artwork transport review is still pending.",
+        "Saved positive detail or route requires separate reconciliation.",
+        "Side 2: A verified transport record lacks the observed crossing."
+      ]
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-QG",
+        50,
+        6
+      ],
+      "components_pending": [
+        "details"
+      ],
+      "review_reasons": [
+        "Side 0: opposite has verified details but lacks the border."
+      ]
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        60,
+        60
+      ],
+      "components_pending": [
+        "details"
+      ],
+      "review_reasons": [
+        "Side 1: ink-width check flags the artwork interpretation.",
+        "Side 2: opposite has verified details but lacks the border."
+      ]
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        62,
+        57
+      ],
+      "components_pending": [
+        "details"
+      ],
+      "review_reasons": [
+        "Side 4: opposite has verified details but lacks the border."
+      ]
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SH",
+        14,
+        61
+      ],
+      "components_pending": [
+        "details"
+      ],
+      "review_reasons": [
+        "Side 2: a protected waterway value is 'None'.",
+        "Side 2: a verified endpoint lacks Major River."
+      ]
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SH",
+        14,
+        62
+      ],
+      "components_pending": [
+        "details"
+      ],
+      "review_reasons": [
+        "Side 2: a protected waterway value is 'None'.",
+        "Side 2: a verified endpoint lacks Major River.",
+        "Side 3: a protected waterway value is 'None'.",
+        "Side 3: a verified endpoint lacks Major River."
+      ]
+    }
+  ]
+}

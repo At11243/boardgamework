@@ -1,0 +1,115 @@
+{
+  "source": "native_visual_20261202_target26197",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Each included native panel was visually checked against UICFB PDF page 4 for source ground, any visible settlements and shared features, and each of the six crossing approaches. The existing data and reciprocal endpoint guards remain active.",
+  "manifest": "tmp\\target26197\\fresh-ground-details-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 25718,
+    "terrain_verified": 26299,
+    "details_verified": 25744,
+    "transport_verified": 28873
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 25719,
+    "terrain_verified": 26300,
+    "details_verified": 25745,
+    "transport_verified": 28873
+  },
+  "backup": "mapping_backups\\before-native-20261202-target26197-parent_mirtoo_rebased-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        41,
+        47
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target26197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target26197"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        41,
+        47
+      ],
+      "panel": 13,
+      "sheet": "nativenewcoast11-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "b3bf7f27f99764005de1d890a0ccebcb829e493da7c745af48f85d945b9194d3",
+      "terrain": [
+        "Lake/Sea"
+      ],
+      "surface": "Water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "28e7dfac24611cd5470e39a07bb75c679af9547c5eee9c7d90b04c4d6646dc65",
+  "transport_sha256": "d88da77f72b70d0d6156e5b790ad351bd030f3bd4acd644a6415cb3831e6ae8a",
+  "reviews": [
+    {
+      "sheet": "parent-native-context-coast11.png",
+      "image_sha256": "c65d028e9bc119cd97bfaf65400dd189910a7aac74fde6fe145d042467e8eab9"
+    }
+  ]
+}

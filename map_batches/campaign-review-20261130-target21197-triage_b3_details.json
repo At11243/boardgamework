@@ -1,0 +1,134 @@
+{
+  "source": "native_visual_20261129_target21197",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Each included native panel was visually checked against UICFB PDF page 4 for source ground, any visible settlements and shared features, and each of the six crossing approaches. The existing data and reciprocal endpoint guards remain active.",
+  "manifest": "tmp\\target21197\\plain-triage-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 21181,
+    "terrain_verified": 22170,
+    "details_verified": 21220,
+    "transport_verified": 23841
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 21182,
+    "terrain_verified": 22171,
+    "details_verified": 21221,
+    "transport_verified": 23841
+  },
+  "backup": "mapping_backups\\before-native-20261130-target21197-triage_b3_details-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        64,
+        39
+      ],
+      "before": {
+        "weather_zone": "A56",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "A56",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Mountain"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target21197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target21197"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        64,
+        39
+      ],
+      "panel": 4,
+      "sheet": "triage-blank3-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "07c5fd4556c33d102ba52ceb0baf1c53ea4a343d1bc8f1c117a7ab92aa8aefe2",
+      "terrain": [
+        "Mountain"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        2,
+        3,
+        1,
+        5
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "b89287b57aad3dbad555236b5834d89882b7090a8d146e11e945e995fa0f04f1",
+  "transport_sha256": "8e57ad94329ff8bc4a7ec62d589d5903d0050bbd4a0a4693c171dcd1c94b10b9"
+}

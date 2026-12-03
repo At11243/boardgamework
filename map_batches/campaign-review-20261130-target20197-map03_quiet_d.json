@@ -1,0 +1,312 @@
+{
+  "source": "native_visual_20261129_target20197",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Each included native panel was visually checked against UICFB PDF page 4 for source ground, any visible settlements and shared features, and each of the six crossing approaches. The existing data and reciprocal endpoint guards remain active.",
+  "manifest": "tmp\\target20197\\clear03-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 19894,
+    "terrain_verified": 21094,
+    "details_verified": 20001,
+    "transport_verified": 22336
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 19896,
+    "terrain_verified": 21095,
+    "details_verified": 20003,
+    "transport_verified": 22338
+  },
+  "backup": "mapping_backups\\before-native-20261130-target20197-map03_quiet_d-20261128.zip",
+  "deferred": [
+    {
+      "key": [
+        "Map 3",
+        "FB-QH",
+        71,
+        5
+      ],
+      "panel": 17,
+      "sheet": "fresh-clear03-04.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "0d8ed66200f4cd25e8b08c5e70e04244ef7d319357dacb9850a610c2d93f89cb",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        3,
+        2,
+        2,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "reasons": [
+        "Side 2: continuous water ink needs a supported artwork interpretation."
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        61,
+        38
+      ],
+      "before": {
+        "weather_zone": "A56"
+      },
+      "after": {
+        "weather_zone": "A56",
+        "surface": "Land",
+        "terrain": [
+          "Mountain"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target20197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target20197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target20197"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        74,
+        39
+      ],
+      "before": {
+        "weather_zone": "SA33",
+        "surface": "Land",
+        "terrain": [
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "campaign_woods_artwork_and_visual_20261126"
+      },
+      "after": {
+        "weather_zone": "SA33",
+        "surface": "Land",
+        "terrain": [
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "campaign_woods_artwork_and_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target20197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target20197"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        61,
+        38
+      ],
+      "panel": 14,
+      "sheet": "fresh-clear03-04.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "0d8ed66200f4cd25e8b08c5e70e04244ef7d319357dacb9850a610c2d93f89cb",
+      "terrain": [
+        "Mountain"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        1,
+        5,
+        1,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        74,
+        39
+      ],
+      "panel": 18,
+      "sheet": "fresh-clear03-04.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "0d8ed66200f4cd25e8b08c5e70e04244ef7d319357dacb9850a610c2d93f89cb",
+      "terrain": [
+        "Woods"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        2,
+        2,
+        2,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "54abdeb3793bf5e39a9726c4d816b3e6a65be830379c80e8560e7913e1953183",
+  "transport_sha256": "26b53b186d2abceb18a5e18f930ce0435763d364e4821d066da9c3d4c82113b1"
+}

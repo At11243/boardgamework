@@ -1,5 +1,7 @@
 # Counter metadata review status
 
+The saved definitions contain **6,932 Verified and 36 In progress** out of 6,968. The v1.7g catalog supplies the stable counter IDs. The four v1.73b PNGs assigned to Monte Cervino and Rotta are missing from this desktop's image folder. See [the exact paths and restore instructions](docs/source-artwork.md#counter-catalog-and-supplemental-faces). The November 12 [full definition audit](audits/20261112/counters_full_check/REPORT.md) records its own earlier findings and totals.
+
 ## Recovered mountain and ski faces - 2026-11-27
 
 Barbarossa v1.73b supplied both explicitly paired faces for Monte Cervino (133:238354) and Rotta (133:238666). Both faces print 1-6. The mountain face is the default, and the ski face is a full-strength alternate. Editor validation and face-specific movement classification passed. Totals: **6,932 Verified / 36 In progress** out of 6,968. Module-specific configuration timing remains a player check. See [counter art questions](demo/Counter-Art-Questions.md) for the remaining source issues.

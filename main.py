@@ -14,10 +14,12 @@ from PySide6.QtWidgets import (
     QMessageBox,
     QDockWidget,
     QFrame,
+    QInputDialog,
     QScrollArea,
 )
 
 from maps.terrain_editor import TerrainEditor
+from maps.border_editor import BorderEditor
 from maps.map_view import MapView
 from maps.campaign_layout import barbarossa_boards
 from counters.counter_browser import CounterBrowser
@@ -27,6 +29,27 @@ from game.dice_dialog import DiceDialog
 from game.player_setup_dialog import PlayerSetupDialog
 from game.turn_panel import TurnPanel, OptionalRulesDialog
 from game.opening_review_dialog import OpeningReviewDialog
+from game.national_rules import record_axis_rail_boundary
+from game.national_campaign_dialogs import NorwaySSFLossDialog, SovietYardCaptureDialog
+from game.soviet_northern_supply_dialog import SovietNorthernSupplyDialog
+from game.soviet_rail_dialog import SovietRailDialog
+from game.soviet_politics_dialog import SovietPoliticalOrdersDialog
+from game.soviet_recovery_dialog import SovietRecoveryDialog
+from game.soviet_special_dialog import SovietSpecialDialog
+from game.partisan_dialog import PartisanDialog
+from game.stack_reveal_dialog import StackRevealDialog
+from game.barbarossa_victory_dialog import BarbarossaVictoryDialog
+from game.national_surrender_dialog import NationalSurrenderDialog
+from game.strategic_strike_dialog import StrategicStrikeDialog
+from game.river_movement_dialog import RiverFerryDialog, RiverMovementDialog, RiverSupportDialog
+from game.river_cargo_dialog import RiverCargoDialog
+from game.amphibious_evacuation_dialog import AmphibiousEvacuationDialog
+from game.river_battle_dialog import RiverBattleDialog
+from game.river_operations_dialog import RiverOperationsDialog
+from game.romanian_defection_dialog import RomanianDefectionDialog
+from game.soviet_naval_maintenance_dialog import SovietNavalMaintenanceDialog
+from game.national_operations_dialog import NationalOperationsDialog
+from game.swedish_transit_dialog import SwedishTransitDialog
 from rules.opening_setup import opening_icon_links
 from game.window_style import apply_campaign_style
 
@@ -112,6 +135,10 @@ class MainWindow(QMainWindow):
         self.board_records = {}
 
         self.map_view.terrain_brush_path = self.terrain_path
+        try:
+            self.map_view.load_map_review_flags(self.terrain_path.with_name("map_review_flags.json"))
+        except (OSError, ValueError) as error:
+            self.statusBar().showMessage(f"Map review flags could not be loaded: {error}")
 
         self.terrain_editor.terrain_brush_changed.connect(
             self.change_terrain_brush
@@ -192,11 +219,15 @@ class MainWindow(QMainWindow):
         self.statusBar().setVisible(True)
         self.statusBar().showMessage("Open the campaign or a Kerch scenario from File.")
 
-    def open_border_tool(self, tool):
-        if not self.terrain_storage_ready:
+    def open_border_tool(self, tool, nation=None, border_kind="International Border"):
+        if tool and tool != "flag" and not self.terrain_storage_ready:
             self.statusBar().showMessage("Resolve the terrain loading error before editing borders.")
             return
-        self.map_view.set_border_tool(tool)
+        self.map_view.set_border_tool(tool, nation, border_kind)
+
+    def border_editor_visibility_changed(self, visible):
+        if not visible:
+            self.map_view.stop_border_tool()
 
     def change_terrain_brush(self, enabled, properties):
         if enabled and not self.terrain_storage_ready:
@@ -304,6 +335,78 @@ class MainWindow(QMainWindow):
         optional_rules_action = QAction("Optional Rules...", self)
         optional_rules_action.triggered.connect(self.open_optional_rules)
         game_menu.addAction(optional_rules_action)
+        swedish_transit = QAction("German Transit Through Sweden...", self)
+        swedish_transit.triggered.connect(self.open_swedish_transit)
+        game_menu.addAction(swedish_transit)
+        rail_boundary = QAction("Review Inter-Polish Rail Boundary...", self)
+        rail_boundary.triggered.connect(self.review_axis_rail_boundary)
+        game_menu.addAction(rail_boundary)
+        national_operations = QAction("National Operations Review...", self)
+        national_operations.triggered.connect(self.open_national_operations)
+        game_menu.addAction(national_operations)
+        yard_capture = QAction("Captured Soviet Rail Capacity...", self)
+        yard_capture.triggered.connect(lambda: self.open_national_campaign_review(SovietYardCaptureDialog))
+        game_menu.addAction(yard_capture)
+        norway_ssf = QAction("Norway SSF Loss and Return...", self)
+        norway_ssf.triggered.connect(lambda: self.open_national_campaign_review(NorwaySSFLossDialog))
+        game_menu.addAction(norway_ssf)
+        northern_supply = QAction("Northern Soviet Supply...", self)
+        northern_supply.triggered.connect(lambda: self.open_national_campaign_review(SovietNorthernSupplyDialog))
+        game_menu.addAction(northern_supply)
+        soviet_rail = QAction("Soviet Strategic Rail...", self)
+        soviet_rail.triggered.connect(lambda: self.open_national_campaign_review(SovietRailDialog))
+        game_menu.addAction(soviet_rail)
+        soviet_orders = QAction("Soviet Political Orders...", self)
+        soviet_orders.triggered.connect(lambda: self.open_national_campaign_review(SovietPoliticalOrdersDialog))
+        game_menu.addAction(soviet_orders)
+        soviet_recovery = QAction("Soviet Recovery and Manpower...", self)
+        soviet_recovery.triggered.connect(lambda: self.open_national_campaign_review(SovietRecoveryDialog))
+        game_menu.addAction(soviet_recovery)
+        soviet_special = QAction("Soviet Guards and Special Operations...", self)
+        soviet_special.triggered.connect(lambda: self.open_national_campaign_review(SovietSpecialDialog))
+        game_menu.addAction(soviet_special)
+        partisan = QAction("Soviet Partisan Operations...", self)
+        partisan.triggered.connect(lambda: self.open_national_campaign_review(PartisanDialog))
+        game_menu.addAction(partisan)
+        stack_reveal = QAction("Ground Stack Reveals...", self)
+        stack_reveal.triggered.connect(lambda: self.open_national_campaign_review(StackRevealDialog))
+        game_menu.addAction(stack_reveal)
+        victory = QAction("Standalone Barbarossa Victory...", self)
+        victory.triggered.connect(lambda: self.open_national_campaign_review(BarbarossaVictoryDialog))
+        national_surrender = QAction("Government and National Surrender...", self)
+        national_surrender.triggered.connect(lambda: self.open_national_campaign_review(NationalSurrenderDialog))
+        game_menu.addAction(victory)
+        game_menu.addAction(national_surrender)
+        strategic_strike = QAction("Strategic Bombing and Oil Repairs...", self)
+        strategic_strike.triggered.connect(lambda: self.open_national_campaign_review(StrategicStrikeDialog))
+        game_menu.addAction(strategic_strike)
+        romanian_peace = QAction("Romanian Instability and Defection...", self)
+        romanian_peace.triggered.connect(lambda: self.open_national_campaign_review(RomanianDefectionDialog))
+        game_menu.addAction(romanian_peace)
+        river_movement = QAction("River Flotilla and RSP Movement...", self)
+        river_movement.triggered.connect(lambda: self.open_national_campaign_review(RiverMovementDialog))
+        game_menu.addAction(river_movement)
+        river_ferry = QAction("River Flotilla and RSP Ferry Service...", self)
+        river_ferry.triggered.connect(lambda: self.open_national_campaign_review(RiverFerryDialog))
+        game_menu.addAction(river_ferry)
+        river_cargo = QAction("River Cargo and Amphibious Landing...", self)
+        river_cargo.triggered.connect(lambda: self.open_national_campaign_review(RiverCargoDialog))
+        game_menu.addAction(river_cargo)
+        evacuation = QAction("Amphibious Evacuation...", self)
+        evacuation.triggered.connect(lambda: self.open_national_campaign_review(AmphibiousEvacuationDialog))
+        game_menu.addAction(evacuation)
+        river_hull = QAction("River Flotilla Damage and Repair...", self)
+        river_hull.triggered.connect(lambda: self.open_national_campaign_review(RiverBattleDialog))
+        game_menu.addAction(river_hull)
+        river_operations = QAction("River Combat and Shipping...", self)
+        river_operations.triggered.connect(lambda: self.open_national_campaign_review(RiverOperationsDialog))
+        game_menu.addAction(river_operations)
+        river_artillery = QAction("River Flotilla Artillery Support...", self)
+        river_artillery.triggered.connect(lambda: self.open_national_campaign_review(RiverSupportDialog))
+        game_menu.addAction(river_artillery)
+        soviet_navy = QAction("Soviet Naval Maintenance...", self)
+        soviet_navy.triggered.connect(lambda: self.open_national_campaign_review(SovietNavalMaintenanceDialog))
+        game_menu.addAction(soviet_navy)
         advance_action = QAction("Advance Substep", self)
         advance_action.setShortcut("F9")
         advance_action.triggered.connect(self.turn_panel.advance_clicked)
@@ -345,16 +448,35 @@ class MainWindow(QMainWindow):
         view_menu.addSeparator()
 
         borders_menu = self.menuBar().addMenu("Borders")
+        self.border_dock = QDockWidget("Border Editor", self)
+        self.border_dock.setMinimumWidth(250)
+        self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.border_dock)
+        self.tabifyDockWidget(self.terrain_dock, self.border_dock)
+        self.border_dock.hide()
+        borders_menu.addAction(self.border_dock.toggleViewAction())
+        view_menu.insertAction(self.terrain_dock.toggleViewAction(), self.border_dock.toggleViewAction())
+        borders_menu.addSeparator()
         for label, tool in (("Mark International Border", "mark"), ("Erase International Border", "erase"),
                             ("Fill Starting Nationality", "fill"), ("Exit Border Editing", None)):
             action = borders_menu.addAction(label)
             action.triggered.connect(lambda _checked=False, mode=tool: self.open_border_tool(mode))
         borders_menu.addSeparator()
         borders_menu.addAction("Undo Last Map Edit", self.map_view.undo_terrain_brush)
-        borders_overlay = borders_menu.addAction("Show International Borders")
+        borders_overlay = borders_menu.addAction("Show Printed Borders")
         borders_overlay.setCheckable(True)
         borders_overlay.toggled.connect(self.map_view.set_border_overlay)
         self.borders_overlay_action = borders_overlay
+        self.nationality_overlay_action = borders_menu.addAction("Show Starting Nationality")
+        self.nationality_overlay_action.setCheckable(True)
+        self.nationality_overlay_action.toggled.connect(self.map_view.set_starting_nation_overlay)
+        self.border_editor = BorderEditor(
+            self.map_view, self.open_border_tool, borders_overlay, self.nationality_overlay_action, self,
+        )
+        border_scroll = QScrollArea(self.border_dock)
+        border_scroll.setWidgetResizable(True)
+        border_scroll.setWidget(self.border_editor)
+        self.border_dock.setWidget(border_scroll)
+        self.border_dock.visibilityChanged.connect(self.border_editor_visibility_changed)
 
         audit_action = QAction("Audit Shared Hexsides...", self)
         audit_action.triggered.connect(
@@ -444,6 +566,38 @@ class MainWindow(QMainWindow):
             return
         PlayerSetupDialog(self.map_view, self).exec()
 
+    def open_swedish_transit(self):
+        if not self.map_view.board_records or self.map_view.history_blocked():
+            QMessageBox.information(self, "German Transit Through Sweden", "Open the campaign and finish active map tools first.")
+            return
+        SwedishTransitDialog(self.map_view, self).exec()
+
+    def review_axis_rail_boundary(self):
+        view = self.map_view
+        key = view.selected_hex_key
+        title = "Review Inter-Polish Rail Boundary"
+        if key not in view.hexes or view.history_blocked():
+            QMessageBox.information(self, title, "Select a playable campaign hex and finish active map tools first.")
+            return
+        choice, accepted = QInputDialog.getItem(
+            self, title, f"Position of {view.mapped_hex_reference(key)} relative to the 1939 occupation boundary",
+            ["East", "West"], editable=False,
+        )
+        if accepted:
+            record_axis_rail_boundary(view, key, choice.lower())
+
+    def open_national_operations(self):
+        if not self.map_view.board_records or self.map_view.history_blocked():
+            QMessageBox.information(self, "National Operations Review", "Open the campaign and finish active map tools first.")
+            return
+        NationalOperationsDialog(self.map_view, self).exec()
+
+    def open_national_campaign_review(self, dialog):
+        if not self.map_view.board_records or self.map_view.history_blocked():
+            QMessageBox.information(self, "National Campaign Review", "Open the campaign and finish active map tools first.")
+            return
+        dialog(self.map_view, self).exec()
+
     def open_optional_rules(self):
         if not self.map_view.board_records or self.map_view.history_blocked():
             QMessageBox.information(self, "Optional Rules", "Load a campaign and finish movement/mapping first.")
@@ -471,6 +625,10 @@ class MainWindow(QMainWindow):
             return
 
         self.terrain_storage_ready = True
+        try:
+            view.load_map_review_flags(self.terrain_path.with_name("map_review_flags.json"))
+        except (OSError, ValueError) as error:
+            QMessageBox.warning(self, "Map review flags reload failed", str(error))
         view.brush_undo = None
         view.brush_undo_stack.clear()
         view.refresh_selected_terrain()
@@ -545,6 +703,7 @@ class MainWindow(QMainWindow):
         self.counter_dock.hide()
         self.map_view.stop_border_tool()
         self.borders_overlay_action.setChecked(False)
+        self.nationality_overlay_action.setChecked(False)
         for action in self.map_overlay_group.actions():
             action.setChecked(False)
         self.transport_lines_action.setChecked(True)
@@ -693,6 +852,9 @@ class MainWindow(QMainWindow):
             project_dir / "maps" / "campaign_grid_definitions.py",
             project_dir / "maps" / "campaign_layout.py",
         ]
+        flags_path = self.terrain_path.with_name("map_review_flags.json")
+        if flags_path.is_file():
+            source_paths.append(flags_path)
 
         if not self.terrain_path.is_file():
             QMessageBox.information(

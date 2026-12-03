@@ -1,0 +1,187 @@
+{
+  "source": "native_visual_20261202_target25807",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Each included native panel was visually checked against UICFB PDF page 4 for source ground, any visible settlements and shared features, and each of the six crossing approaches. The existing data and reciprocal endpoint guards remain active.",
+  "manifest": "tmp\\target25807\\fresh-route-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 25797,
+    "terrain_verified": 26376,
+    "details_verified": 25823,
+    "transport_verified": 28918
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 25798,
+    "terrain_verified": 26377,
+    "details_verified": 25824,
+    "transport_verified": 28919
+  },
+  "backup": "mapping_backups\\before-native-20261202-target25807-dry8_ussr_next_rebased-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        50,
+        70
+      ],
+      "before": {
+        "weather_zone": "ST1",
+        "starting_nation": "Soviet Union"
+      },
+      "after": {
+        "weather_zone": "ST1",
+        "starting_nation": "Soviet Union",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target25807",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261202_target25807",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target25807"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        50,
+        70
+      ],
+      "panel": 3,
+      "sheet": "roadsfreshroute8-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "106262e75e7b3f0b0853fc0ff15e0150c44ebaae35c4624180ca26fc33cfa9ac",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        4
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "5622e04c77170fa7342e40a04b0f334acb3cd572681241fbb26d37f093ab9362",
+  "transport_sha256": "3d3de046bbf49897a8ce2438df26934ab1e4e4a6e49525d6b63c847e48251ae4",
+  "reviews": [
+    {
+      "sheet": "inland-last-8-01.png",
+      "image_sha256": "8fd442c628d6c6448e4c4d14de946576fbb970a49b15267fbdfd9de4c7023d53"
+    },
+    {
+      "sheet": "inland-last-8-02.png",
+      "image_sha256": "1e742b642cac583884444496fde4b712499e9d238b38a2ed6957c1c8cd14069a"
+    },
+    {
+      "sheet": "names-roadsfreshroute8-01.png",
+      "image_sha256": "aafd6dda56bf1e6d36be7a3d38c69ee7251cd8421bf35303dad686d7eb5b980d"
+    }
+  ],
+  "native_centerline_rechecks": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        50,
+        70
+      ],
+      "proofs": [
+        {
+          "accepted": false,
+          "coverage": 0.0,
+          "native_span_pixels": [],
+          "source_strip_sha256": "dbbb8e15a19de0d41d5ea326cb975a19302903c26cf731a522162cf5036877b2",
+          "side": 4,
+          "native_width": 2,
+          "review": "Visually read as an ordinary grid line."
+        }
+      ]
+    }
+  ],
+  "native_no_route_strip_hashes": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        50,
+        70
+      ],
+      "edge_source_hashes": [
+        "54b4b628ae1a96b2b43e2371844d6fbecd9a9d85dc5cac758ae8c72f1ccf88c4",
+        "37474bdde3b71eeb547806c7fc3cc986542a6941b180f27f71f5db4a9c67000e",
+        "9a2a5e090afadb05c5e7e2e04a0ca09a776f065d1af1c668dccb5913df9f6494",
+        "797001b5bab8e2e37fbf783bd35a75eab382cd30a6b6304ab580a718c32c7517",
+        "bd68483e9ec5abefd53810980e6985fed69b05602cd181748ca5fccb32079bdc",
+        "394bda2b66dbc2abc0c6ed75cf28d872802933995725d3271d2cb0b1b03aaccc"
+      ]
+    }
+  ]
+}

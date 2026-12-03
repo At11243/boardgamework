@@ -4,11 +4,13 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
 from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import QColor, QImage, QPainter, QPixmap
-from PySide6.QtWidgets import QApplication, QMainWindow
+from PySide6.QtTest import QTest
+from PySide6.QtWidgets import QApplication, QInputDialog, QMainWindow, QMessageBox
 from main import MainWindow
 from maps.campaign_grid_definitions import barbarossa_grids
 from maps.hex_model import hex_center
@@ -21,6 +23,184 @@ class MapReviewStatusTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.app = QApplication.instance() or QApplication([])
+
+    def test_border_panel_tools_overlays_and_fill_confirmation(self):
+        window = MainWindow()
+        self.addCleanup(window.close)
+        view, panel = window.map_view, window.border_editor
+        window.show()
+        window.border_dock.toggleViewAction().trigger()
+        self.assertTrue(window.border_dock.isVisible())
+        for name in ("Albania", "Croatia", "Denmark", "Iran", "Iraq", "Netherlands", "Serbia", "Sweden", "Syria", "Turkey", "Yugoslavia"):
+            self.assertGreaterEqual(panel.nation.findData(name), 0, name)
+        key = ("Map 8", "FB-OF", 4, 49)
+        view.board_records = {"Map 8": {"origin": (0, 0)}}
+        window.terrain_storage_ready = True
+        view.terrain_brush_path = Path("unused")
+        terrain = {"weather_zone": "A", "custom": True, "review_status": "Verified", "surface": "Mixed land/water"}
+        view.map_definitions = {key: terrain}
+        panel.tool_buttons["mark"].click()
+        self.assertEqual(view.border_tool, "mark")
+        panel.kind.setCurrentText("Future Border")
+        self.assertEqual(view.border_kind, "Future Border")
+        view.stop_border_tool()
+        self.assertFalse(panel.tool_buttons["mark"].isChecked())
+        window.borders_overlay_action.setChecked(True)
+        self.assertTrue(view.border_overlay_enabled)
+        window.nationality_overlay_action.setChecked(True)
+        self.assertTrue(view.starting_nation_overlay_enabled)
+        nation = "Turkey"
+        panel.nation.setCurrentIndex(panel.nation.findData(nation))
+        panel.tool_buttons["fill"].click()
+        with (patch.object(view, "find_hex_at", return_value={"key": key}),
+              patch.object(view, "starting_region", return_value=([key], "")),
+              patch.object(view, "write_terrain_records") as save,
+              patch.object(QMessageBox, "question", return_value=QMessageBox.StandardButton.No) as confirm):
+            view.click_border_tool(QPointF())
+            save.assert_not_called()
+            confirm.return_value = QMessageBox.StandardButton.Yes
+            view.click_border_tool(QPointF())
+            save.assert_called_once()
+            self.assertEqual(view.map_definitions[key], {**terrain, "starting_nation": nation})
+            self.assertIn(nation, view.starting_nation_colors())
+            view.undo_terrain_brush()
+            self.assertNotIn("starting_nation", view.map_definitions[key])
+            panel.tool_buttons["single"].click()
+            view.click_border_tool(QPointF())
+            self.assertEqual(view.map_definitions[key]["starting_nation"], nation)
+            view.map_definitions = {}
+            view.click_border_tool(QPointF())
+            self.assertEqual(view.map_definitions[key], {"starting_nation": nation})
+        window.border_dock.hide()
+        self.assertIsNone(view.border_tool)
+
+    def test_border_review_flag_survives_reload_without_changing_verified_terrain(self):
+        window = MainWindow()
+        self.addCleanup(window.close)
+        view, panel = window.map_view, window.border_editor
+        key = ("Map 8", "FB-OF", 4, 49)
+        view.board_records = {"Map 8": {"origin": (0, 0)}}
+        terrain = {"review_status": "Verified", "surface": "Water", "terrain": ["Lake/Sea"], "unknown_field": 5}
+        view.map_definitions = {key: terrain}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "review-flags.json"
+            view.load_map_review_flags(path)
+            panel.flag_button.click()
+            with (patch.object(view, "find_hex_at", return_value={"key": key}),
+                  patch.object(QInputDialog, "getMultiLineText", return_value=("Possible island on source artwork.", True)),
+                  patch.object(view, "write_terrain_records") as terrain_save):
+                view.click_border_tool(QPointF())
+                terrain_save.assert_not_called()
+            self.assertEqual(view.map_definitions[key], terrain)
+            self.assertTrue(path.exists())
+            self.assertEqual(len(view.overlay_paths("flag")[1]), 1)
+            view.load_map_review_flags(path)
+            self.assertEqual(panel.flags.currentData(), key)
+            self.assertIn("Possible island", panel.flag_note.text())
+            panel.resolve_flag.click()
+            self.assertEqual(json.loads(path.read_text())["flags"], [])
+            self.assertEqual(view.map_definitions[key]["review_status"], "Verified")
+
+    def test_enclave_partial_fill_confirms_before_saving_verified_land_only(self):
+        window = MainWindow()
+        self.addCleanup(window.close)
+        view, panel = window.map_view, window.border_editor
+        land = ("Map 8", "FB-OF", 4, 49)
+        skipped = ("Map 8", "FB-OF", 4, 50)
+        view.board_records = {"Map 8": {"origin": (0, 0)}}
+        view.map_definitions = {
+            land: {"review_status": "Verified", "surface": "Land"},
+            skipped: {"review_status": "Suggested", "surface": "Mixed land/water"},
+        }
+        panel.nation.setCurrentIndex(1)
+        nation = panel.nation.currentData()
+        panel.tool_buttons["enclave"].click()
+
+        def preview(key, *, locate_issue, through_water, report_unverified):
+            self.assertTrue(locate_issue and through_water)
+            report_unverified((skipped,))
+            view.border_issue = (land, 0, skipped)
+            return {land}, ""
+
+        with (patch.object(view, "find_hex_at", return_value={"key": land}),
+              patch.object(view, "starting_region", side_effect=preview),
+              patch.object(view, "write_terrain_records") as save,
+              patch.object(QMessageBox, "question", return_value=QMessageBox.StandardButton.No) as confirm):
+            view.click_border_tool(QPointF())
+            save.assert_not_called()
+            self.assertIn(view.mapped_hex_reference(skipped), panel.feedback.text())
+            confirm.return_value = QMessageBox.StandardButton.Yes
+            view.click_border_tool(QPointF())
+            save.assert_called_once()
+        self.assertEqual(view.map_definitions[land]["starting_nation"], nation)
+        self.assertNotIn("starting_nation", view.map_definitions[skipped])
+        self.assertIn("still need terrain review", panel.feedback.text())
+
+    def test_nationality_brush_paints_independently_of_terrain_and_saves_on_release(self):
+        window = MainWindow()
+        self.addCleanup(window.close)
+        view, panel = window.map_view, window.border_editor
+        land = ("Map 8", "FB-OF", 4, 49)
+        sea = ("Map 8", "FB-OF", 4, 50)
+        view.board_records = {"Map 8": {"origin": (0, 0)}}
+        view.map_definitions = {
+            land: {"review_status": "Suggested", "surface": "Mixed land/water", "weather_zone": "CC16"},
+            sea: {"review_status": "Verified", "surface": "Water"},
+        }
+        panel.nation.setCurrentIndex(panel.nation.findData("Sweden"))
+        panel.tool_buttons["paint"].click()
+        self.assertEqual(view.border_tool, "paint")
+        with tempfile.TemporaryDirectory() as directory:
+            view.terrain_brush_path = Path(directory) / "terrain.json"
+            with (patch.object(view, "find_hex_at", side_effect=[{"key": land}, {"key": sea}]),
+                  patch.object(view, "write_terrain_records", wraps=view.write_terrain_records) as save):
+                QTest.mousePress(view.viewport(), Qt.MouseButton.LeftButton)
+                save.assert_not_called()
+                QTest.mouseRelease(view.viewport(), Qt.MouseButton.LeftButton)
+                save.assert_called_once()
+            view.load_map_definitions(view.terrain_brush_path)
+            self.assertEqual(view.map_definitions[land], {
+                "review_status": "Suggested", "surface": "Mixed land/water", "weather_zone": "CC16", "starting_nation": "Sweden",
+            })
+            self.assertEqual(view.map_definitions[sea], {"review_status": "Verified", "surface": "Water", "starting_nation": "Sweden"})
+            view.undo_terrain_brush()
+            self.assertNotIn("starting_nation", view.map_definitions[land])
+            self.assertNotIn("starting_nation", view.map_definitions[sea])
+
+    def test_blank_territory_fill_saves_unreviewed_hexes_inside_painted_ring(self):
+        window = MainWindow()
+        self.addCleanup(window.close)
+        view, panel = window.map_view, window.border_editor
+        view.board_records = {"Map 5": {"origin": (12894, 8473), "size": (12895, 8000)}}
+        start = ("Map 5", "HP-A", 10, 43)
+        neighbors = {key for key, _ in view.movement_neighbors(start, {})}
+        self.assertEqual(len(neighbors), 6)
+        wet = min(neighbors)
+        ring = (neighbors | {key for key, _ in view.movement_neighbors(wet, {})}) - {start, wet}
+        view.map_definitions = {key: {"starting_nation": "Finland"} for key in ring}
+        view.map_definitions[wet] = {"review_status": "Verified", "surface": "Water", "terrain": ["Lake/Sea"]}
+        view.map_definitions[min(ring)]["starting_nation"] = "Soviet Union"
+        panel.nation.setCurrentIndex(panel.nation.findData("Finland"))
+        panel.tool_buttons["paintfill"].click()
+        _, x, y = view.hex_key_geometry(start)
+        with tempfile.TemporaryDirectory() as directory:
+            view.terrain_brush_path = Path(directory) / "terrain.json"
+            with patch.object(QMessageBox, "question", return_value=QMessageBox.StandardButton.No) as confirm:
+                view.click_border_tool(QPointF(x, y))
+                self.assertIn("2 hexes", confirm.call_args.args[2])
+                self.assertIn("even water", confirm.call_args.args[2])
+                self.assertFalse(view.terrain_brush_path.exists())
+                confirm.return_value = QMessageBox.StandardButton.Yes
+                view.click_border_tool(QPointF(x, y))
+            view.load_map_definitions(view.terrain_brush_path)
+            self.assertEqual(view.map_definitions[start], {"starting_nation": "Finland"})
+            self.assertEqual(view.map_definitions[wet], {
+                "starting_nation": "Finland", "review_status": "Verified", "surface": "Water", "terrain": ["Lake/Sea"],
+            })
+            self.assertEqual(view.map_definitions[min(ring)], {"starting_nation": "Soviet Union"})
+            view.undo_terrain_brush()
+            self.assertNotIn(start, view.map_definitions)
+            self.assertNotIn("starting_nation", view.map_definitions[wet])
 
     def test_konigsberg_display_fits_the_visible_part_of_its_original_hex(self):
         view = MapView()
@@ -133,6 +313,39 @@ class MapReviewStatusTests(unittest.TestCase):
                     save()
                     self.assertEqual(json.loads(path.read_bytes()), data)
 
+    def test_atomic_map_write_retries_temporary_lock_and_still_checks_for_newer_data(self):
+        view = MapView()
+        self.addCleanup(view.close)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "terrain.json"
+            path.write_text('{"format":"tsww-barbarossa-map-terrain","version":1,"hexes":[]}', encoding="utf-8")
+            view.load_map_definitions(path)
+            original_replace = Path.replace
+            lock = PermissionError("File is in use")
+            lock.winerror = 32
+            attempts = []
+
+            def replace_once_locked(source, target):
+                attempts.append(source)
+                if len(attempts) == 1:
+                    raise lock
+                return original_replace(source, target)
+
+            with patch.object(Path, "replace", replace_once_locked):
+                view._terrain_snapshot = view._write_mapping_file(path, {"new": True}, view._terrain_snapshot)
+            self.assertEqual(len(attempts), 2)
+            self.assertEqual(json.loads(path.read_bytes()), {"new": True})
+
+            def replace_after_external_edit(source, target):
+                target.write_text('{"external": true}', encoding="utf-8")
+                raise lock
+
+            with patch.object(Path, "replace", replace_after_external_edit):
+                with self.assertRaisesRegex(ValueError, "Reload Map Data"):
+                    view._write_mapping_file(path, {"new": False}, view._terrain_snapshot)
+            self.assertEqual(json.loads(path.read_bytes()), {"external": True})
+            self.assertEqual(list(path.parent.glob("*.tmp")), [])
+
     def test_draft_and_legacy_statuses_survive_editor_and_temp_save(self):
         key = ('Map 2', 'HP-ZF', 27, 63)
         view = MapView()
@@ -225,6 +438,10 @@ class MapReviewStatusTests(unittest.TestCase):
             self.assertFalse(item.isVisible())
             view.set_transport_lines_visible(True)
             self.assertTrue(item.isVisible())
+            view.save_transport_connections()
+            saved_connections = json.loads(view.transport_path.read_bytes())["connections"]
+            self.assertEqual(len(saved_connections), 1)
+            self.assertEqual(saved_connections[0]["type"], "Broad Gauge High Cap RR")
 
             transport['connections'] = []
             view.transport_path.write_text(json.dumps(transport), encoding='utf-8')

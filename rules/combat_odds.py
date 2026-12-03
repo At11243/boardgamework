@@ -211,3 +211,10 @@ def validate_combat_loss_selection(required, selected, unit_options):
             break
     if required in reachable:
         raise ValueError("An exact loss is available. Use the manual outcome if a required loss prevents that selection.")
+
+
+def ice_adjusted_loss_requirement(required, options):
+    """A doubled loss cannot exceed the entire exposed force."""
+    if any(option.loss_scale == 2 for option in options):
+        return min(required, sum(option.full_loss / option.loss_scale for option in options))
+    return required

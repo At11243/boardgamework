@@ -5,9 +5,13 @@ from PySide6.QtWidgets import (
     QHBoxLayout, QLabel, QLineEdit, QPushButton, QScrollArea, QSpinBox, QVBoxLayout, QWidget,
 )
 
+from game.ground_movement import MotorBreakdown
 from game.overrun import GroundOverrun, overrun_strength_input
+from game.soviet_opening import guided_invasion_turn
 from game.window_style import rule_dialog_layout
 from rules.foundations import format_fraction
+from rules.overrun import OPENING_SHOCK_WINDOWS
+from rules.turn_sequence import phasing_side
 
 
 class GroundOverrunDialog(QDialog):
@@ -59,9 +63,14 @@ class GroundOverrunDialog(QDialog):
         self.river = QCheckBox("Participating Special Forces scored S for the Major River crossing")
         self.retreat_first = QCheckBox("Defending player elects retreat before combat for the whole stack")
         self.retreat_first.setToolTip("Confirm every defending counter has the ability and has passed any required national or unit-specific check.")
+        invasion = guided_invasion_turn(view)
+        self.opening_shock = QCheckBox("Use a July Axis shock overrun · 3 ASE required" if invasion in (2, 3)
+                                      else "Use an Axis opening shock stack · 2 ASE required")
+        self.opening_shock.setVisible(invasion is not None and phasing_side(view.turn_state) == "axis"
+                                      and view.movement_window()[2] in OPENING_SHOCK_WINDOWS)
         self.reviewed = QCheckBox("I confirmed the strength inputs and relevant national, airborne and retreat rulings")
         for field in (self.line_usable, self.road, self.hq, self.blockade, self.river,
-                      self.retreat_first, self.reviewed):
+                      self.retreat_first, self.opening_shock, self.reviewed):
             options.addWidget(field)
         layout.addLayout(options)
         dice = QFormLayout()
@@ -146,6 +155,8 @@ class GroundOverrunDialog(QDialog):
             exceptions_reviewed=self.reviewed.isChecked(),
             airborne_stop=[uid for uid in selected if self.airborne[uid].isChecked()],
             retreat_first=self.retreat_first.isChecked(),
+            opening_shock=self.opening_shock.isChecked() and guided_invasion_turn(self.view) == 1,
+            july_shock=self.opening_shock.isChecked() and guided_invasion_turn(self.view) in (2, 3),
         )
         if check and plan.river_required:
             plan.review["river_check"] = check
@@ -182,6 +193,12 @@ class GroundOverrunDialog(QDialog):
             for uid, cost in plan.costs.items()
         )
         fate = ", movement ends" if plan.ends_movement else ""
+        if plan.opening_shock:
+            fate += ", opening shock · no attacker losses"
+        elif plan.loss_odds != plan.odds:
+            fate += " · Axis losses at 10:1"
+            if plan.defenders_hold:
+                fate += " · defending force of 2 SP or less holds"
         if plan.attack_id:
             costs = "Combat advance, half Pursuit allowance for survivors"
         dice = f"{plan.roll_type} roll" if plan.roll_type else "no attacker loss roll"
@@ -194,6 +211,17 @@ class GroundOverrunDialog(QDialog):
         digits = self.faces.text().strip()
         if digits and (not self.plan.roll_type or len(digits) != 2 or any(c not in "0123456789" for c in digits)):
             self.finding.setText("Enter two die digits for a required roll, or leave the field empty.")
+            return
+        breakdown = MotorBreakdown(self.view)
+        try:
+            for uid in self.plan.attackers:
+                if not breakdown.confirm(self.view.units[uid]):
+                    return
+        except ValueError as error:
+            self.finding.setText(str(error))
+            return
+        self.preview_overrun()
+        if self.plan is None:
             return
         self.roll = (self.view.dice_service.roll(self.plan.roll_type, manual_faces=list(map(int, digits)) if digits else None,
                                                 purpose="Ground overrun") if self.plan.roll_type else None)

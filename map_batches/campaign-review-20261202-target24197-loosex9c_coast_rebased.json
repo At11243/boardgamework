@@ -1,0 +1,1126 @@
+{
+  "source": "native_visual_20261202_target24197",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Each included native panel was visually checked against UICFB PDF page 4. The selected shoreline approaches show extended filled water. Printed rivers, borders, and land features outside those shores were reviewed separately. Existing component and reciprocal endpoint guards remain active.",
+  "manifest": "tmp\\target24197\\complex-native-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 24053,
+    "terrain_verified": 24753,
+    "details_verified": 24088,
+    "transport_verified": 27864
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 24060,
+    "terrain_verified": 24760,
+    "details_verified": 24095,
+    "transport_verified": 27864
+  },
+  "backup": "mapping_backups\\before-native-20261202-target24197-loosex9c_coast_rebased-20261128.zip",
+  "deferred": [
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        41,
+        67
+      ],
+      "panel": 8,
+      "sheet": "loosex9-03.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "0c10cc6a9144fcd5dddb63a54580524d8f663762ea39429c368c4f7b61025fee",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        0,
+        2,
+        3,
+        4,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Mujnak",
+        "Point of Interest"
+      ],
+      "reasons": [
+        "Saved positive detail or route requires separate reconciliation.",
+        "Artwork transport review is still pending."
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "key": [
+        "Map 9",
+        "FB-RE",
+        51,
+        27
+      ],
+      "before": {
+        "weather_zone": "CD1",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target24197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target24197"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        42,
+        32
+      ],
+      "before": {
+        "weather_zone": "CD1",
+        "starting_nation": "Soviet Union"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        43,
+        31
+      ],
+      "before": {
+        "weather_zone": "CD1",
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        43,
+        32
+      ],
+      "before": {
+        "weather_zone": "CD1",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target24197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target24197",
+        "hexsides": {
+          "4": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        45,
+        41
+      ],
+      "before": {
+        "weather_zone": "CD1",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target24197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target24197"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        28,
+        67
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CD",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target24197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target24197"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        28,
+        68
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CD",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target24197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target24197"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        28,
+        69
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CD",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target24197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target24197"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        32,
+        66
+      ],
+      "before": {
+        "weather_zone": "CD2",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CD2",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target24197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target24197",
+        "settlement": {
+          "name": "Kulandy",
+          "type": "Point of Interest"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        33,
+        65
+      ],
+      "before": {
+        "weather_zone": "CD2",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Sandy Desert"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target23697",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target23697",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "after": {
+        "weather_zone": "CD2",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Sandy Desert"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target23697",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target23697",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        28,
+        67
+      ],
+      "panel": 6,
+      "sheet": "loosex9-03.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "0c10cc6a9144fcd5dddb63a54580524d8f663762ea39429c368c4f7b61025fee",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        0,
+        1,
+        1,
+        1,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        32,
+        66
+      ],
+      "panel": 10,
+      "sheet": "loosex9-03.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "0c10cc6a9144fcd5dddb63a54580524d8f663762ea39429c368c4f7b61025fee",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        3,
+        1,
+        2,
+        3,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "3": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Kulandy",
+        "Point of Interest"
+      ],
+      "paired": [],
+      "observations": [
+        {
+          "side": 3,
+          "neighbor_key": [
+            "Map 9",
+            "FB-SF",
+            33,
+            65
+          ],
+          "neighbor_side": 0,
+          "field": "waterway",
+          "value": "Minor River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        28,
+        69
+      ],
+      "panel": 13,
+      "sheet": "loosex9-03.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "0c10cc6a9144fcd5dddb63a54580524d8f663762ea39429c368c4f7b61025fee",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        45,
+        41
+      ],
+      "panel": 16,
+      "sheet": "loosex9-03.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "0c10cc6a9144fcd5dddb63a54580524d8f663762ea39429c368c4f7b61025fee",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        1,
+        3,
+        1,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RE",
+        51,
+        27
+      ],
+      "panel": 19,
+      "sheet": "loosex9-03.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "0c10cc6a9144fcd5dddb63a54580524d8f663762ea39429c368c4f7b61025fee",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        28,
+        68
+      ],
+      "panel": 20,
+      "sheet": "loosex9-03.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "0c10cc6a9144fcd5dddb63a54580524d8f663762ea39429c368c4f7b61025fee",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        43,
+        32
+      ],
+      "panel": 22,
+      "sheet": "loosex9-03.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "0c10cc6a9144fcd5dddb63a54580524d8f663762ea39429c368c4f7b61025fee",
+      "terrain": [
+        "Swamp"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        3,
+        1,
+        2,
+        2,
+        1,
+        3
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "4": "Minor River",
+        "5": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          9
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [
+        {
+          "side": 4,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            43,
+            31
+          ],
+          "neighbor_side": 1,
+          "field": "waterway",
+          "value": "Minor River"
+        },
+        {
+          "side": 5,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            42,
+            32
+          ],
+          "neighbor_side": 2,
+          "field": "waterway",
+          "value": "Minor River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "ee946a5e64e85a18ca7e8ec7cdae76d38a0210c40109b851b18d5abdd6bdcad9",
+  "transport_sha256": "5911cf0f472fbdf666da5fbd76f67ceb663d013b576878cf31762c404ff5102f",
+  "reviews": [
+    {
+      "sheet": "names-loosex9-03.png",
+      "image_sha256": "0005d6c2521d901962d876c39d36366e78797af3405955474ae0ce4ee48ac66d"
+    }
+  ],
+  "shoreline_signoffs": "tmp\\target24197\\loosex9c_coast_rebased.json",
+  "shoreline_checks": [
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        28,
+        67
+      ],
+      "native_water_percentage_by_side": {
+        "2": 81,
+        "3": 100,
+        "4": 54
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        32,
+        66
+      ],
+      "native_water_percentage_by_side": {
+        "0": 83,
+        "1": 100,
+        "2": 89
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        28,
+        69
+      ],
+      "native_water_percentage_by_side": {
+        "1": 47,
+        "2": 100,
+        "3": 100,
+        "4": 54
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        45,
+        41
+      ],
+      "native_water_percentage_by_side": {
+        "3": 37,
+        "4": 98,
+        "5": 100
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RE",
+        51,
+        27
+      ],
+      "native_water_percentage_by_side": {
+        "1": 100,
+        "2": 100,
+        "3": 42
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        28,
+        68
+      ],
+      "native_water_percentage_by_side": {
+        "0": 77,
+        "1": 54,
+        "2": 100,
+        "3": 100,
+        "5": 100
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        43,
+        32
+      ],
+      "native_water_percentage_by_side": {
+        "0": 54,
+        "1": 54,
+        "2": 62,
+        "3": 81
+      }
+    }
+  ]
+}

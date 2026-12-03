@@ -1,0 +1,132 @@
+{
+  "source": "native_visual_20261129_target19197",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Each included native panel was visually checked against UICFB PDF page 4 for source ground, any visible settlements and shared features, and each of the six crossing approaches. The existing data and reciprocal endpoint guards remain active.",
+  "manifest": "tmp\\target19197\\long09-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 18933,
+    "terrain_verified": 20145,
+    "details_verified": 19040,
+    "transport_verified": 21422
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 18934,
+    "terrain_verified": 20146,
+    "details_verified": 19041,
+    "transport_verified": 21423
+  },
+  "backup": "mapping_backups\\before-native-20261129-target19197-map09_quiet_f-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        10,
+        21
+      ],
+      "before": {
+        "weather_zone": "CC31"
+      },
+      "after": {
+        "weather_zone": "CC31",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target19197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target19197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target19197"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        10,
+        21
+      ],
+      "panel": 35,
+      "sheet": "fresh-long09-06.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "0b1dd6bbaca8976200bee089d15ef7f19ecc1d3d2401f7a16a64c04bf3ba6ee7",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "19fd14b46f3379adcb3ea871e8be334e8c71a8d57bd152c4625fa3229810b4cf",
+  "transport_sha256": "2a3234ede6ab00309185fa8ea97fd376c47a522eb0dd02860ce9deb4db16889e"
+}

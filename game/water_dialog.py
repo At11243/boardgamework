@@ -179,6 +179,9 @@ class WaterTransportDialog(QDialog):
         text += f" · {left} SP available" if left is not None else " · Uses the reviewed rail network"
         if "mp" in row:
             text += f"\nMovement · {row['mp']} MP"
+            if row["mode_mp"] != row["mp"]:
+                mode = row["counter_change"]["after"]["ground_movement"]["mode"]
+                text += f" tactical ({row['mode_mp']} {mode} MP)"
         if "river_sides" in row:
             text += f" · {row['river_sides']} navigable hexsides"
         if "capacity_charges" in row:

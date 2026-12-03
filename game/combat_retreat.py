@@ -5,7 +5,11 @@ from dataclasses import dataclass
 
 from counters.counter_faces import flipped_instance, identified_face
 from counters.counter_state import stack_ids
-from rules import evaluate_hex_stacking
+from game.ground_special_effects import COMMANDO, active_kind
+from game.sea_ice import reviewed_surface, sea_ice_conditions
+from game.soviet_opening import campaign_stacking
+from rules.sea_ice import FULL_ICE
+from rules.soviet_special_units import is_dovator
 
 
 @dataclass(frozen=True)
@@ -53,7 +57,7 @@ class CombatRetreatPlan:
                 resident, resident.get("face_assignment") or definition, self.view.counter_project_dir,
             )
             entries.append({"definition": definition, "active_face": active})
-        return evaluate_hex_stacking(self.view.map_definitions.get(destination), entries)["status"]
+        return campaign_stacking(self.view, self.view.map_definitions.get(destination), entries)["status"]
 
     def choices(self, uid, *, allow_ezoi=False):
         if uid not in self.pending or self.current not in (None, uid):
@@ -65,6 +69,8 @@ class CombatRetreatPlan:
         face = identified_face(unit, assignment, self.view.counter_project_dir)
         other = "back" if face == "front" else "front"
         faces = definition.get("faces", {})
+        commando = definition.get("review_status") == "Verified" and active_kind(definition, face) == COMMANDO
+        ignores_axis_zoi = self.side == "allied" and is_dovator(definition)
         can_reduce = (assignment.get("back_appearance") == "Printed image"
                       and faces.get(face, {}).get("status") == "Full strength"
                       and faces.get(other, {}).get("status") == "Reduced")
@@ -72,6 +78,7 @@ class CombatRetreatPlan:
         uncertain = False
         context = {"definitions": self.definitions, "mode": "Tactical", "ezoi": {}, "unit_side": self.side,
                    "retreat_check": True}
+        ice = sea_ice_conditions(self.view, self.turn["game_turn"])
         if self.losses is not None or self.result in ("AE", "EX", "HX", "DE", "DA"):
             context["enemy_ground_hexes"] = self.view.enemy_ground_hexes(self.side, self.definitions, units=self.units)
             context["zoi_units"] = self.units
@@ -86,7 +93,12 @@ class CombatRetreatPlan:
                 # ferry embarkation or rail entrainment is a separate movement operation.
                 if not any(kind.endswith("RR") or kind.endswith("Road") for kind in connecting):
                     continue
-            for resident_id in stack_ids(self.units, key):
+            residents = stack_ids(self.units, key)
+            empty_for_commando = commando and all(
+                self.definitions.get(self.units[resident_id]["type_id"], {}).get("counter_category") == "Marker"
+                for resident_id in residents
+            )
+            for resident_id in residents:
                 resident = self.units[resident_id]
                 resident_def = self.definitions.get(resident["type_id"], {})
                 category = resident_def.get("counter_category")
@@ -103,10 +115,16 @@ class CombatRetreatPlan:
                     self.view.get_hex_ezoi_level(key, self.side, units=self.units) if "zoi_units" in context
                     else self.view.get_hex_ezoi_level(key, self.side)
                 )
-            enemy_zoi = context["ezoi"][key] != "None"
+            commando_exception = empty_for_commando and context["ezoi"][key] != "None"
+            enemy_zoi = context["ezoi"][key] != "None" and not (commando_exception or ignores_axis_zoi)
             if enemy_zoi and not allow_ezoi:
                 continue
-            cost, _, reason = self.view.movement_edge_cost({**unit, "active_face": face}, origin, key, side, context)
+            step_context = {**context, "ignore_zoi_cost": True} if empty_for_commando else context
+            if ice.get(origin) in FULL_ICE:
+                if reviewed_surface(self.view, key) not in ("Land", "Mixed land/water"):
+                    continue
+                step_context = {**step_context, "sea_ice_crossing": True, "landing_from_sea_ice": ice.get(key) == "coastal"}
+            cost, _, reason = self.view.movement_edge_cost({**unit, "active_face": face}, origin, key, side, step_context)
             if cost is None:
                 uncertain |= not reason.startswith("Cannot enter hex:")
                 continue
@@ -117,14 +135,15 @@ class CombatRetreatPlan:
             overstacked = stacking == "prohibited"
             # R16a 10.G.2.a.ii ranks the destination before applying losses.
             rank = 2 * enemy_zoi + overstacked
-            if enemy_zoi and (not can_reduce or "enemy ZOI reduction" in self.effects[uid]):
+            if enemy_zoi and (not can_reduce or ice.get(origin) in FULL_ICE or "enemy ZOI reduction" in self.effects[uid]):
                 candidates.append((rank, RetreatChoice(key, "enemy ZOI elimination")))
                 continue
             if enemy_zoi:
                 still_overstacked = overstacked and self.stacking(unit, key, other) != "allowed"
                 candidates.append((rank, RetreatChoice(key, "enemy ZOI reduction", still_overstacked)))
             else:
-                candidates.append((rank, RetreatChoice(key, "retreat", overstacked)))
+                effect = "commando retreat" if commando_exception else "retreat"
+                candidates.append((rank, RetreatChoice(key, effect, overstacked)))
                 if overstacked and can_reduce and self.stacking(unit, key, other) == "allowed":
                     candidates.append((rank, RetreatChoice(key, "stacking reduction")))
         if not candidates:

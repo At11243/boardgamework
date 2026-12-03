@@ -1,0 +1,1856 @@
+{
+  "source": "native_visual_20261129_target23697",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Each included native panel was visually checked against UICFB PDF page 4. The selected shoreline approaches show extended filled water. Printed rivers, borders, and land features outside those shores were reviewed separately. Existing component and reciprocal endpoint guards remain active.",
+  "manifest": "tmp\\target23697\\south-fresh-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 23152,
+    "terrain_verified": 23967,
+    "details_verified": 23187,
+    "transport_verified": 26243
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 23159,
+    "terrain_verified": 23974,
+    "details_verified": 23194,
+    "transport_verified": 26243
+  },
+  "backup": "mapping_backups\\before-native-20261130-target23697-south_coast_v11bc_rebased-20261128.zip",
+  "deferred": [
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        35,
+        46
+      ],
+      "panel": 2,
+      "sheet": "sfv11-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "9ebbbb1b075a42100cb0b1ec962f24883733bf0d02d0b13cdd86d4a02f463651",
+      "terrain": [
+        "Mountain"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        6
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "reasons": [
+        "Side 5: ink-width check flags the artwork interpretation."
+      ]
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        21,
+        55
+      ],
+      "panel": 17,
+      "sheet": "sfv11-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "9ebbbb1b075a42100cb0b1ec962f24883733bf0d02d0b13cdd86d4a02f463651",
+      "terrain": [
+        "Clear"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        6,
+        3,
+        2,
+        2,
+        4
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Komotini",
+        "Large Town"
+      ],
+      "reasons": [
+        "Side 1: ink-width check flags the artwork interpretation."
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        20,
+        63
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Turkey"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Turkey"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        21,
+        63
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Turkey"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Turkey",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target23697",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target23697",
+        "settlement": {
+          "name": "Çorlu",
+          "type": "Town"
+        },
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        21,
+        35
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "0": {
+            "border": "Internal Border"
+          },
+          "3": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Albania",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target22697",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target22697",
+        "settlement": {
+          "name": "Penokove",
+          "type": "Point of Interest"
+        }
+      },
+      "after": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "0": {
+            "border": "Internal Border"
+          },
+          "3": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Albania",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target22697",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target22697",
+        "settlement": {
+          "name": "Penokove",
+          "type": "Point of Interest"
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        22,
+        35
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Albania"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Albania",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Mountain"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target23697",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target23697"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        22,
+        36
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "2": {
+            "border": "Future Border"
+          },
+          "3": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Mountain"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target20197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target20197",
+        "settlement": {
+          "name": "Mavrove",
+          "type": "Point of Interest"
+        },
+        "starting_nation": "Albania"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "2": {
+            "border": "Future Border"
+          },
+          "3": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Mountain"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target20197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target20197",
+        "settlement": {
+          "name": "Mavrove",
+          "type": "Point of Interest"
+        },
+        "starting_nation": "Albania"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        23,
+        35
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "1": {
+            "border": "Future Border",
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Albania",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "1": {
+            "border": "Future Border",
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "border": "Future Border"
+          }
+        },
+        "starting_nation": "Albania",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Mountain"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target23697",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target23697"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        23,
+        36
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "surface": "Land",
+        "terrain": [
+          "Mountain"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "cnn_relief_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_second_campaign_review_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_second_campaign_review_20261128",
+        "hexsides": {
+          "0": {
+            "border": "Future Border"
+          },
+          "4": {
+            "border": "Future Border",
+            "waterway": "Minor River"
+          },
+          "5": {
+            "border": "Future Border"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Albania"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "surface": "Land",
+        "terrain": [
+          "Mountain"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "cnn_relief_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_second_campaign_review_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_second_campaign_review_20261128",
+        "hexsides": {
+          "0": {
+            "border": "Future Border"
+          },
+          "4": {
+            "border": "Future Border",
+            "waterway": "Minor River"
+          },
+          "5": {
+            "border": "Future Border"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Albania"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        24,
+        36
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Albania",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "border": "Future Border"
+          }
+        },
+        "starting_nation": "Albania",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        41,
+        43
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_second_campaign_review_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_second_campaign_review_20261128",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Greece"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_second_campaign_review_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_second_campaign_review_20261128",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Greece"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        41,
+        44
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "4": {
+            "waterway": "Minor River"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Greece"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "4": {
+            "waterway": "Minor River"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Greece",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Mountain"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target23697",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target23697"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        34,
+        60
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Turkey"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Turkey",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target23697",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target23697",
+        "settlement": {
+          "name": "Menemen",
+          "type": "Town"
+        },
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        35,
+        60
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Turkey"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Turkey"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        42,
+        92
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_second_campaign_review_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_second_campaign_review_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_second_campaign_review_20261128",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Turkey"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_second_campaign_review_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_second_campaign_review_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_second_campaign_review_20261128",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Turkey"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        42,
+        93
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_second_campaign_review_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_second_campaign_review_20261128",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Turkey"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_second_campaign_review_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_second_campaign_review_20261128",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Turkey"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        43,
+        91
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target21197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target21197",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Turkey"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target21197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target21197",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Turkey"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        43,
+        92
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Turkey",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Turkey",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target23697",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target23697",
+        "settlement": {
+          "name": "Ceyhan",
+          "type": "Town"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        43,
+        93
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Turkey",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Turkey",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target23697",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target23697",
+        "settlement": {
+          "name": "Dortoyal",
+          "type": "Point of Interest"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        43,
+        93
+      ],
+      "panel": 8,
+      "sheet": "sfv11-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "9ebbbb1b075a42100cb0b1ec962f24883733bf0d02d0b13cdd86d4a02f463651",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        3,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "5": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          8
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Dortoyal",
+        "Point of Interest"
+      ],
+      "paired": [],
+      "observations": [
+        {
+          "side": 5,
+          "neighbor_key": [
+            "Map 11",
+            "MN-QE",
+            42,
+            93
+          ],
+          "neighbor_side": 2,
+          "field": "waterway",
+          "value": "Minor River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        43,
+        92
+      ],
+      "panel": 31,
+      "sheet": "sfv11-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "9ebbbb1b075a42100cb0b1ec962f24883733bf0d02d0b13cdd86d4a02f463651",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "0": "Minor River",
+        "4": "Minor River",
+        "5": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          8
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Ceyhan",
+        "Town"
+      ],
+      "paired": [],
+      "observations": [
+        {
+          "side": 0,
+          "neighbor_key": [
+            "Map 11",
+            "MN-QE",
+            42,
+            93
+          ],
+          "neighbor_side": 3,
+          "field": "waterway",
+          "value": "Minor River"
+        },
+        {
+          "side": 4,
+          "neighbor_key": [
+            "Map 11",
+            "MN-QE",
+            43,
+            91
+          ],
+          "neighbor_side": 1,
+          "field": "waterway",
+          "value": "Minor River"
+        },
+        {
+          "side": 5,
+          "neighbor_key": [
+            "Map 11",
+            "MN-QE",
+            42,
+            92
+          ],
+          "neighbor_side": 2,
+          "field": "waterway",
+          "value": "Minor River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        41,
+        44
+      ],
+      "panel": 11,
+      "sheet": "sfv11-03.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "f28d16410fabf5cf39687eeda4982359799d15bf17a8f3cf80085c784112bd54",
+      "terrain": [
+        "Mountain"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        3,
+        1,
+        2,
+        2,
+        1,
+        4
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "4": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [
+        {
+          "side": 4,
+          "neighbor_key": [
+            "Map 11",
+            "MN-OE",
+            41,
+            43
+          ],
+          "neighbor_side": 1,
+          "field": "waterway",
+          "value": "Minor River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        34,
+        60
+      ],
+      "panel": 13,
+      "sheet": "sfv11-03.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "f28d16410fabf5cf39687eeda4982359799d15bf17a8f3cf80085c784112bd54",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        3,
+        2,
+        3,
+        4,
+        2,
+        3
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "2": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Menemen",
+        "Town"
+      ],
+      "paired": [],
+      "observations": [
+        {
+          "side": 2,
+          "neighbor_key": [
+            "Map 11",
+            "MN-PE",
+            35,
+            60
+          ],
+          "neighbor_side": 5,
+          "field": "waterway",
+          "value": "Minor River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        21,
+        63
+      ],
+      "panel": 14,
+      "sheet": "sfv11-03.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "f28d16410fabf5cf39687eeda4982359799d15bf17a8f3cf80085c784112bd54",
+      "terrain": [
+        "Clear"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        1,
+        1,
+        2,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "5": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          7
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Çorlu",
+        "Town"
+      ],
+      "paired": [],
+      "observations": [
+        {
+          "side": 5,
+          "neighbor_key": [
+            "Map 11",
+            "FB-PE",
+            20,
+            63
+          ],
+          "neighbor_side": 2,
+          "field": "waterway",
+          "value": "Minor River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        23,
+        35
+      ],
+      "panel": 19,
+      "sheet": "sfv11-03.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "f28d16410fabf5cf39687eeda4982359799d15bf17a8f3cf80085c784112bd54",
+      "terrain": [
+        "Mountain"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {
+        "1": "Future Border",
+        "2": "Future Border"
+      },
+      "widths": [
+        2,
+        2,
+        12,
+        1,
+        1,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "0": "Minor River",
+        "1": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [
+        {
+          "side": 1,
+          "neighbor_key": [
+            "Map 11",
+            "MN-OE",
+            23,
+            36
+          ],
+          "neighbor_side": 4,
+          "label": "Future Border"
+        },
+        {
+          "side": 2,
+          "neighbor_key": [
+            "Map 11",
+            "MN-OE",
+            24,
+            36
+          ],
+          "neighbor_side": 5,
+          "label": "Future Border"
+        }
+      ],
+      "observations": [
+        {
+          "side": 0,
+          "neighbor_key": [
+            "Map 11",
+            "MN-OE",
+            22,
+            36
+          ],
+          "neighbor_side": 3,
+          "field": "waterway",
+          "value": "Minor River"
+        },
+        {
+          "side": 1,
+          "neighbor_key": [
+            "Map 11",
+            "MN-OE",
+            23,
+            36
+          ],
+          "neighbor_side": 4,
+          "field": "waterway",
+          "value": "Minor River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        22,
+        35
+      ],
+      "panel": 20,
+      "sheet": "sfv11-03.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "f28d16410fabf5cf39687eeda4982359799d15bf17a8f3cf80085c784112bd54",
+      "terrain": [
+        "Mountain"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        1,
+        2,
+        0,
+        3
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "0": "Minor River",
+        "1": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [
+        {
+          "side": 0,
+          "neighbor_key": [
+            "Map 11",
+            "MN-OE",
+            21,
+            35
+          ],
+          "neighbor_side": 3,
+          "field": "waterway",
+          "value": "Minor River"
+        },
+        {
+          "side": 1,
+          "neighbor_key": [
+            "Map 11",
+            "MN-OE",
+            22,
+            36
+          ],
+          "neighbor_side": 4,
+          "field": "waterway",
+          "value": "Minor River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "df9decf65ba19ccba8cef8dffc2ffbe9ab656e232077128781332cc6bb4bd85a",
+  "transport_sha256": "3d61264be199b3c57d53f278f05f8c2765ad456a270ef05b29deae51cda15366",
+  "shoreline_signoffs": "tmp\\target23697\\south_coast_v11bc_rebased.json",
+  "shoreline_checks": [
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        43,
+        93
+      ],
+      "native_water_percentage_by_side": {
+        "3": 79
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        43,
+        92
+      ],
+      "native_water_percentage_by_side": {
+        "2": 83
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        41,
+        44
+      ],
+      "native_water_percentage_by_side": {
+        "0": 100,
+        "1": 100
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        34,
+        60
+      ],
+      "native_water_percentage_by_side": {
+        "3": 88,
+        "4": 94
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        21,
+        63
+      ],
+      "native_water_percentage_by_side": {
+        "2": 81,
+        "3": 79
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        23,
+        35
+      ],
+      "native_water_percentage_by_side": {
+        "3": 81,
+        "4": 100
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        22,
+        35
+      ],
+      "native_water_percentage_by_side": {
+        "3": 81,
+        "4": 100
+      }
+    }
+  ]
+}

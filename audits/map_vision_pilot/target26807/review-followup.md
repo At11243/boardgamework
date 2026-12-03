@@ -1,0 +1,10 @@
+# Map cases that need a ruling
+
+The current checkpoint preserves the saved values on these examples. The referenced panels are private native artwork in `tmp/target26807/`.
+
+- **Directional relief on Map 9.** FB-SF 2108, canonical key `["Map 9", "FB-SF", 42, 63]`, shows a brown hatched escarpment in panel 16 of `tranchenewland9-01.png`. The line bends across the interior. The visible trace does not establish a unique hexside and higher bank for the saved movement fields. See the UICFB terrain key on PDF p4 and C16 pp7–8.
+- **Different saved readings of a shared waterway on Map 12.** FB-SE 2802, key `["Map 12", "FB-SE", 44, 70]`, shows a Wadi on side 0 in panel 12 of `psurvey12-01.png`. The reciprocal side 3 of FB-SE 2803, key `["Map 12", "FB-SE", 43, 70]`, already has Verified details and no Wadi recorded. The preview `parent_desert_wadis-preview.json` records this and five related deferrals. A future paired review needs to resolve the existing Verified value before saving the shared feature.
+- **Different transport readings on Map 6.** FB-RG, key `["Map 6", "FB-RG", 65, 40]`, has a saved Broad Gauge High Capacity connection on side 1. The newer image reading proposed a different subtype and also encountered a missing Verified opposite connection on side 5. The `parent_m6_track_omission_pilot_rebased-preview.json` receipt preserves the exact old route row and names both unresolved approaches.
+- **Water stipple and ferries on Map 11.** MN-PE 0814, key `["Map 11", "MN-PE", 32, 59]`, shows a curved dashed ferry in panel 1 of `nphazardsea11-01.png`. The early pixel shortlist flagged the dashes as possible navigation hazard stipple. The full panel was held. The approved navigation-hazard cases show a spatially scattered pattern, checked under UICFB p4 and R16a 9.F.1, printed p63 / PDF p65.
+
+The native relief screen found 341 unfinished land panels with a substantial narrow brown trace. On 15 panels the largest continuous trace lies completely inside the tested interior. These figures count candidate images. The screen leaves terrain, sides and verification status unchanged.

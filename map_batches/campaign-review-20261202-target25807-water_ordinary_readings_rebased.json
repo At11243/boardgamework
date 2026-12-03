@@ -1,0 +1,1611 @@
+{
+  "source": "native_visual_20261202_target25807",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Each original source panel was visually read against UICFB page 4. Labels and sea or weather zone lines are identifiable, with no printed approach route, ferry, port, restricted water, land, or unresolved coastal shape on the signed hexes. Reciprocal stored fields and all guards remain active.",
+  "manifest": "tmp\\target25807\\pending-route-label-water-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 25770,
+    "terrain_verified": 26349,
+    "details_verified": 25796,
+    "transport_verified": 28890
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 25782,
+    "terrain_verified": 26361,
+    "details_verified": 25808,
+    "transport_verified": 28902
+  },
+  "backup": "mapping_backups\\before-native-20261202-target25807-water_ordinary_readings_rebased-20261128.zip",
+  "deferred": [
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        44,
+        56
+      ],
+      "panel": 18,
+      "sheet": "pendinglabel11-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "0940afd808a12863040f155cef311c9579c831f48f857ca2240fdb69068f0eae",
+      "terrain": [
+        "Lake/Sea"
+      ],
+      "surface": "Water",
+      "borders": {
+        "1": "International Border",
+        "2": "International Border"
+      },
+      "widths": [
+        1,
+        12,
+        13,
+        1,
+        1,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "reasons": [
+        "Side 2: opposite has verified details but lacks the border."
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        10,
+        65
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Bulgaria"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "starting_nation": "Bulgaria",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target25807",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261202_target25807",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target25807"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        24,
+        56
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "3": {
+            "border": "International Border"
+          }
+        },
+        "starting_nation": "Greece"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "3": {
+            "border": "International Border"
+          },
+          "1": {
+            "border": "International Border"
+          }
+        },
+        "starting_nation": "Greece"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        24,
+        57
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target25807",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261202_target25807",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target25807",
+        "hexsides": {
+          "4": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        38,
+        60
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target25807",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261202_target25807",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target25807",
+        "hexsides": {
+          "2": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        39,
+        60
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Turkey"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "starting_nation": "Turkey",
+        "hexsides": {
+          "5": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        45,
+        58
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target25807",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261202_target25807",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target25807"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        9,
+        52
+      ],
+      "before": {
+        "weather_zone": "CD"
+      },
+      "after": {
+        "weather_zone": "CD",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target25807",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261202_target25807",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target25807"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        58,
+        36
+      ],
+      "before": {
+        "weather_zone": "A56"
+      },
+      "after": {
+        "weather_zone": "A56",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target25807",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261202_target25807",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target25807"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        64,
+        24
+      ],
+      "before": {
+        "weather_zone": "A54"
+      },
+      "after": {
+        "weather_zone": "A54",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target25807",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261202_target25807",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target25807"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        1,
+        42
+      ],
+      "before": {
+        "weather_zone": "GP5"
+      },
+      "after": {
+        "weather_zone": "GP5",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target25807",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261202_target25807",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target25807"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        49,
+        78
+      ],
+      "before": {
+        "weather_zone": "ST1"
+      },
+      "after": {
+        "weather_zone": "ST1",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target25807",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261202_target25807",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target25807"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        52,
+        96
+      ],
+      "before": {
+        "weather_zone": "CC"
+      },
+      "after": {
+        "weather_zone": "CC",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target25807",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261202_target25807",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target25807"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        44,
+        99
+      ],
+      "before": {
+        "weather_zone": "ST5"
+      },
+      "after": {
+        "weather_zone": "ST5",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target25807",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261202_target25807",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target25807"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        51,
+        82
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Soviet Union"
+      },
+      "after": {
+        "weather_zone": "CC",
+        "starting_nation": "Soviet Union",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target25807",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261202_target25807",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target25807"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        58,
+        36
+      ],
+      "panel": 1,
+      "sheet": "pendinglabel3-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "d564bd2ae954feb450594645e02461ed532f53c03859c12f18efca76bb5972e6",
+      "terrain": [
+        "Lake/Sea"
+      ],
+      "surface": "Water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        64,
+        24
+      ],
+      "panel": 2,
+      "sheet": "pendinglabel3-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "d564bd2ae954feb450594645e02461ed532f53c03859c12f18efca76bb5972e6",
+      "terrain": [
+        "Lake/Sea"
+      ],
+      "surface": "Water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        1,
+        42
+      ],
+      "panel": 1,
+      "sheet": "pendinglabel8-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "fbda5012946b1b21f766496b77225fca6ebfbd4ebf982cfa7339f6bb1b563f28",
+      "terrain": [
+        "Lake/Sea"
+      ],
+      "surface": "Water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        2,
+        5,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        49,
+        78
+      ],
+      "panel": 3,
+      "sheet": "pendinglabel8-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "fbda5012946b1b21f766496b77225fca6ebfbd4ebf982cfa7339f6bb1b563f28",
+      "terrain": [
+        "Lake/Sea"
+      ],
+      "surface": "Water",
+      "borders": {},
+      "widths": [
+        4,
+        1,
+        1,
+        1,
+        1,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        52,
+        96
+      ],
+      "panel": 4,
+      "sheet": "pendinglabel8-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "fbda5012946b1b21f766496b77225fca6ebfbd4ebf982cfa7339f6bb1b563f28",
+      "terrain": [
+        "Lake/Sea"
+      ],
+      "surface": "Water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        44,
+        99
+      ],
+      "panel": 5,
+      "sheet": "pendinglabel8-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "fbda5012946b1b21f766496b77225fca6ebfbd4ebf982cfa7339f6bb1b563f28",
+      "terrain": [
+        "Lake/Sea"
+      ],
+      "surface": "Water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        51,
+        82
+      ],
+      "panel": 6,
+      "sheet": "pendinglabel8-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "fbda5012946b1b21f766496b77225fca6ebfbd4ebf982cfa7339f6bb1b563f28",
+      "terrain": [
+        "Lake/Sea"
+      ],
+      "surface": "Water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        3,
+        1,
+        1,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        10,
+        65
+      ],
+      "panel": 1,
+      "sheet": "pendinglabel11-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "0940afd808a12863040f155cef311c9579c831f48f857ca2240fdb69068f0eae",
+      "terrain": [
+        "Lake/Sea"
+      ],
+      "surface": "Water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        0,
+        0,
+        2,
+        3
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        24,
+        57
+      ],
+      "panel": 14,
+      "sheet": "pendinglabel11-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "0940afd808a12863040f155cef311c9579c831f48f857ca2240fdb69068f0eae",
+      "terrain": [
+        "Lake/Sea"
+      ],
+      "surface": "Water",
+      "borders": {
+        "4": "International Border"
+      },
+      "widths": [
+        1,
+        1,
+        1,
+        1,
+        14,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [
+        {
+          "side": 4,
+          "neighbor_key": [
+            "Map 11",
+            "MN-PE",
+            24,
+            56
+          ],
+          "neighbor_side": 1,
+          "label": "International Border"
+        }
+      ],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        38,
+        60
+      ],
+      "panel": 17,
+      "sheet": "pendinglabel11-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "0940afd808a12863040f155cef311c9579c831f48f857ca2240fdb69068f0eae",
+      "terrain": [
+        "Lake/Sea"
+      ],
+      "surface": "Water",
+      "borders": {
+        "2": "International Border"
+      },
+      "widths": [
+        1,
+        1,
+        13,
+        3,
+        1,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [
+        {
+          "side": 2,
+          "neighbor_key": [
+            "Map 11",
+            "MN-PE",
+            39,
+            60
+          ],
+          "neighbor_side": 5,
+          "label": "International Border"
+        }
+      ],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        45,
+        58
+      ],
+      "panel": 19,
+      "sheet": "pendinglabel11-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "0940afd808a12863040f155cef311c9579c831f48f857ca2240fdb69068f0eae",
+      "terrain": [
+        "Lake/Sea"
+      ],
+      "surface": "Water",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        1,
+        2,
+        1,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        9,
+        52
+      ],
+      "panel": 1,
+      "sheet": "pendinglabel12-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "41804957e4f90896a3fa50c9e7e14a1e462aa1877fbaaa3c8b005cd5bd32a85a",
+      "terrain": [
+        "Lake/Sea"
+      ],
+      "surface": "Water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "9502750cdaf202354a7d38d7b2101246b166b7296f0e9d3820b96c924a206520",
+  "transport_sha256": "3d3de046bbf49897a8ce2438df26934ab1e4e4a6e49525d6b63c847e48251ae4",
+  "native_positive_border_pigment_checks": [
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        24,
+        57
+      ],
+      "positive_checks": [
+        {
+          "side": 4,
+          "border": "International Border",
+          "accepted": true,
+          "coverage": 0.6133333333333333,
+          "native_span_pixels": [
+            3,
+            23,
+            1,
+            1,
+            1,
+            1,
+            1,
+            15
+          ],
+          "source_strip_sha256": "45d91d89ad90d80f5ec92cd35b6e707d77fc64396a46ee470ed5c28ce37b5d39"
+        }
+      ]
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        38,
+        60
+      ],
+      "positive_checks": [
+        {
+          "side": 2,
+          "border": "International Border",
+          "accepted": true,
+          "coverage": 1.0,
+          "native_span_pixels": [
+            75
+          ],
+          "source_strip_sha256": "cb590be57c4c6cd8575ee29f5ab4e0981a501a708cf38304747c597c7ab3e863"
+        }
+      ]
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        44,
+        56
+      ],
+      "positive_checks": [
+        {
+          "side": 1,
+          "border": "International Border",
+          "accepted": true,
+          "coverage": 1.0,
+          "native_span_pixels": [
+            75
+          ],
+          "source_strip_sha256": "bf0453c3a197535fc3d03a7c0e80bfead2860eb65e5e980b5b122484a47e376f"
+        },
+        {
+          "side": 2,
+          "border": "International Border",
+          "accepted": true,
+          "coverage": 1.0,
+          "native_span_pixels": [
+            75
+          ],
+          "source_strip_sha256": "d80ce8c73fef4b4c4a021841d0bb7456b943b2bf948474640e6f7067a14dd924"
+        }
+      ]
+    }
+  ],
+  "native_centerline_rechecks": [
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        1,
+        42
+      ],
+      "proofs": [
+        {
+          "accepted": false,
+          "coverage": 0.013333333333333334,
+          "native_span_pixels": [
+            1
+          ],
+          "source_strip_sha256": "7a21e2930ad0184dab2863cf291a6456d41cc327f9891d43cb3e6ba0b55bf40f",
+          "side": 4,
+          "native_width": 2,
+          "review": "Visually read as an ordinary grid line."
+        }
+      ]
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        10,
+        65
+      ],
+      "proofs": [
+        {
+          "accepted": false,
+          "coverage": 0.08,
+          "native_span_pixels": [
+            1,
+            1,
+            4
+          ],
+          "source_strip_sha256": "e9d402214be1ba06a4c14526508f8493a0d76d4d9dd140dd327a67526817f32d",
+          "side": 4,
+          "native_width": 2,
+          "review": "Visually read as an ordinary grid line."
+        }
+      ]
+    }
+  ],
+  "native_water_without_crossings": [
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        10,
+        65
+      ],
+      "water_reaches_side": [
+        88,
+        100,
+        100,
+        100,
+        64,
+        81
+      ],
+      "source_strip_hashes": [
+        "662028d8cff9bb41e1622a295b343de8369a6144709594cc3d9648590491f1f1",
+        "50c857bb992d21566a6bc5d6629d82add3ca4c5030160ea85e2ab9ea60be8701",
+        "9708a596581e51dcc041f989b80c4d9c02c094641dc596722df1f9b9a8b68e53",
+        "39978e9de9f64991bc4c73a2d06f7e2b3cd666a7bbbc06adaef4f1d9326fb023",
+        "e054e41bace42a6928c33e8b21076ed541ef26269016b0d4e125e3a9b8a44c7e",
+        "65281f25e38d079484af696b87f9ff532cfb60c3d58ae21123bf7b0cdec743d4"
+      ],
+      "no_crossing_approaches": [
+        "214e8f3f070ec25df2c2b2c6a1667e7519db27f38d748a4989c552be24c84c8c",
+        "ec5804472c9a024a47242392e3ad9809f2796174b9cf70373f4096fb9710f551",
+        "a0f86c0e3ad9025c5abde275451f00671a38f4cdcf171468e52d515a1e718431",
+        "bf0020ca48abb1904f5e40fc99babd08d8920dbcfd230748e92dd81a348953be",
+        "faa1f61bc84e05993af7dbfec5a31da4790f53cef88257d8ba17f9f0a92287cd",
+        "4aa20ecefe7ba8ebbff77c8b8f3818df0f494fa736bbb4a02f1ac4a939bb8dec"
+      ]
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        24,
+        57
+      ],
+      "water_reaches_side": [
+        96,
+        100,
+        96,
+        84,
+        52,
+        100
+      ],
+      "source_strip_hashes": [
+        "4c3fd71153ab48a6085090e161ca4c745974e2770a3f8d6f68826285ec230f5e",
+        "e0f9a1ad323f22b0132a1f76e528a8a9007749666b8d13efc264597e86c1fda8",
+        "de8f4243eee81c51a0a3858c8e58611418189bc5f41e7a195d1ca3ce627589a8",
+        "2dba199c6bb4296d278119c09748c5a1959c561a5b563bf83735fee5717c9c89",
+        "82c18277c1a6523f3c35746815549567c1d1575e97114a351ba754b8ef56bb9c",
+        "8b00e39f729df7e1cfbc9d4cf154de9674f48dff91b59a3c1c0a1ccfe0f53a94"
+      ],
+      "no_crossing_approaches": [
+        "9a9fe8c0ed148c34a49ffdba00b2d5a8215444bbb5564cf8107b1605231800be",
+        "af7fde2956d4261a22c43d05fe8b2f595039b282f01d82e25e777a124150e4ab",
+        "4ed14c64ddd75a106b497cc50b52644449933f765dfed1ac598a0099aa24af41",
+        "179ff5ee0c0dd7776b1c13f3f3c56fdae3796e55d48281ed602ad6417533a75f",
+        "3131a4ca4d8f61037b9a0822c385ab2f80b885daf347d9022d31582eb62d16fe",
+        "d4bc356115fae05e20d19688be3318fa36ec8ae19244135203a6441b88aa75e7"
+      ]
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        38,
+        60
+      ],
+      "water_reaches_side": [
+        93,
+        100,
+        62,
+        69,
+        77,
+        93
+      ],
+      "source_strip_hashes": [
+        "064b4eebd476705b2b2e7b00900b68c8a80130982d25067cde5a4f68bfc52d2a",
+        "d1328267f7d75e55748f24d135d598d14ded7bd04c024638aa88d784f012b483",
+        "e262c1382ccaea9391da91133bb25b63ac2c40fc2f40c15c65518a1ee809bcfe",
+        "556125d41e0dfab27e09ce2284e102c6e8888baf1877ad369338832780a61d41",
+        "2609a5b705bc73f793c5f2c48fd5811c93ce40ae031fa621d94b58212d590f71",
+        "e1e7168331998a847b724645e64b191d65506fc20a9acccd7d5b5ef9aef02f9e"
+      ],
+      "no_crossing_approaches": [
+        "c488cd5e4f44ca4897e20f0c81c035b7d0919fe80fa68c7b022df396a82214e3",
+        "2c7ec73c849627ec2567102de5c710d836bc62e843941778ca658712820e0faa",
+        "9eee6cc624b9f440425924b2273e01266f2f027bdbabfbbca6e556e1f5665fb9",
+        "6848c57f84eb65679ac747bf00c4cd13462dee01f5f76bbbef6eab5145b310fa",
+        "2c8fecdf3f8b83ed61cec1035c38a8bd8fae504c3cd5d26c46eb02dd3a040101",
+        "52bfce5c7863e3edb2cbcb9552603aba68ec98f7c7214099d2e1b58646f203a0"
+      ]
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        45,
+        58
+      ],
+      "water_reaches_side": [
+        37,
+        88,
+        100,
+        96,
+        66,
+        96
+      ],
+      "source_strip_hashes": [
+        "8d678d22032db29a43b789615d6039756e9c2dbd7f427782c7a8f6b373a6f8da",
+        "dfd8abd7d5ecb45190030650df18be515406e0b73da63744044f78058696245f",
+        "4419fc6c4b55e43cb9ef835b6d90c08f0384999e0b6b5ef432f1abcf125363a9",
+        "4617accb06d3c4623dcbe8a1c4316a5ffcd8cb73c49da57da9c5fc882b7462ec",
+        "e7e2f2527d31b58c4efc6a609ed8aaa3a1018816a0485c7b55c20479af3e4a2b",
+        "cd2f42f1fda488425f7627604b5d0212d3b8c12dec29428e544ef5865123214b"
+      ],
+      "no_crossing_approaches": [
+        "8a6869d3c0e6492f2694d745ef4494c482c072f8963364cc9fc6e54282fbc8d0",
+        "cb78ba5483eb4e20b970e778139ce6699032c303a38ef381af3c393daf04d775",
+        "a27e03716b570df4662bc38096b314b559a2ced65ff233de7962a3781333be31",
+        "dc0050a5c92b11b23b417ccc999d188bd0a1c7ad3d00dc425393880b4a7babfd",
+        "b12f3769a8e1bc9426a1278c2ed2e13132fcc500853d505dc44033f3fc106576",
+        "904f06ba9861be6c94ebfbfbd53d6af4b4f11bd76e6c1fefe8c6c6800f946b65"
+      ]
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        9,
+        52
+      ],
+      "water_reaches_side": [
+        96,
+        57,
+        94,
+        100,
+        98,
+        100
+      ],
+      "source_strip_hashes": [
+        "879a98d3d705ed80a829482258f4699dc96dd4bccc1a6fe03ae4995d4d5ee8ef",
+        "ec3cdfa6830807acc6c8c2e157485bfa150360efd2a20ad49cdc2b4af2eeca4f",
+        "6df1f3bdc5e52d167fec0d850d01a6c3fee4798da77ba59b29efb74378705d1b",
+        "6e36082cbe7a3217231ee3c73dddc779d0b1211476873e31da351bdcf5cf8bd2",
+        "cdcc36c5b96e59c041de4d800cbdb898b55468afe1843a9652e0f07f98b03928",
+        "eb2600d2c717b7c0fe41bacd600b512923c9c6f9e45960e6531e2f8299e3ed1d"
+      ],
+      "no_crossing_approaches": [
+        "cfba4c1eb305b0c4e1f08f8effa63160c35c7988391ba570ba6fb4c2d1d3c09c",
+        "d5b0610c826e776c31569186a3bf28114871dce3a2aeff7a14f821e170d107cf",
+        "ea4379bc8b8de672217ca3a2dd4f7ebea7944c89d6e34f141457cef9d0e8bd08",
+        "708f60956a66f40730d88a03dc5bf7a85b06686be23c9faf2780742452733496",
+        "0ae87a929ade87094cfbf10b6b89bb172cfef33a7e2a04939dc44823fb63e7e1",
+        "77030295e1d017e7ec34667fd8a2620ad0da6605b1bead55f031ce81db7d9b8e"
+      ]
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        58,
+        36
+      ],
+      "water_reaches_side": [
+        96,
+        64,
+        100,
+        94,
+        64,
+        100
+      ],
+      "source_strip_hashes": [
+        "9c4164fc0a8d4b881f0b160c709a5c9c66e519b84f6e9c9590716441e2527bfc",
+        "2897388cd7ff7ea35e4c0e1def04e7fa8e44ca20f541a5fef1251298f740129c",
+        "2ff96e23580d7452be86f6cb3ea8f7648374c61dedbbacca626066ccb9ae7d1c",
+        "2af9287c1a75a46f09545c058f6ab68cd5002258a09775e4f92c0b591087aead",
+        "aa0f640444d2c5cff9e9be08776f766a43e1474b0611ec13ffd1965a5cf54a04",
+        "6cf9f51886749a733bf6abec287658579334b7ee400877966db3edab0fc9598f"
+      ],
+      "no_crossing_approaches": [
+        "be0ab76ae38def2248490001b901904a587f1be1a6da5f65b911c6fda7259cf5",
+        "09dc99aef478274ac441e6cbc2fb9011d48ebe9e597373c0bd725745c2c317f4",
+        "b47ad7b4929461c058f400f2f2a5ef85186809e522ab52e24bae970f266fe052",
+        "3007e0545e8a2350dd088484de03502e0c8f53d0644a511f2ba94c4c7a68d51e",
+        "48ca02193389dfc56293e5065d90948b7ed5cc546658672e0a384ae4856158ab",
+        "795a62249cbada30d2316991acc9060b7d0ad1762a6eac76dfee5a4057c59df7"
+      ]
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        64,
+        24
+      ],
+      "water_reaches_side": [
+        100,
+        57,
+        100,
+        100,
+        100,
+        100
+      ],
+      "source_strip_hashes": [
+        "f89c30632b5eb5083030d7e5ac98e644c81a3503636d57323651685023430d0c",
+        "ebd2dc0cacdad28245ce7c743fb13f7dbebcca4f3f4f787717b094dcf7f6b558",
+        "2f9648411b403f02329d91bbe40f0488e6919f347fb99e45593df8ae8be01294",
+        "9a6cd52d6c78a2f3560145ca6b8016d9a6488ab70c918b8a6beb9566d74ce355",
+        "5d582bda467f6db46565f50a1a8d9da47230c140cdc96b9c6556646353f615f3",
+        "178abcb4d259580a48100a95e26761b100f8c959c03fcf86b8b234a68f790ee5"
+      ],
+      "no_crossing_approaches": [
+        "b51ad3623d53c13509296b1feb96feb895934369caf9b2acd66c8a9e4ccaccc2",
+        "7afbaf26b1222a3b1913f1c07b5531cb5c7bc0ddcb3e3ab7c90f881188b9421b",
+        "4a30fc5ac7888fcf5dbdfe57e2bfe2bcd4f2f6c1466ce90938ce919a911f8a5c",
+        "9ec870eec13a17cb15df8428b4f2e73c388478084130518d11dfb182b1753244",
+        "51ddcaadffd33535411bd1dba0f74a8ce340f990d3ef83223154b93f86e866a4",
+        "eb059baccf0609140db39c47b7cda0b90207bc34c5d3ad9f48e94ea5fcfb4620"
+      ]
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        1,
+        42
+      ],
+      "water_reaches_side": [
+        100,
+        64,
+        100,
+        100,
+        100,
+        100
+      ],
+      "source_strip_hashes": [
+        "7c0668e7d867e46dd3b6ad5c2e5046c20bbeaf8fe840d3d675edb76c2ec7f44f",
+        "42a58bbfbb0e16b9ce8901bc1d9ca5ce26875ea5d0eede6183b3c07329dae13c",
+        "b45d89c34bc901f4c8f2ac91f394e3bac23e62b0c577b09f5e97edfe61b81af1",
+        "ac96959a5e6b8da863a03a022671344d5d374088d07c0e794260873b0a46e5be",
+        "c8212f9bb3274f8f6f69d9f36c77cfda1f4ad6114a408f50ec754484d0686d68",
+        "6552b08c08bfc685fb3ea38e3fd6eee37e27316e4bc11c824d97d3497eab38c7"
+      ],
+      "no_crossing_approaches": [
+        "bb87ee3457f44b00aa5b1674f9548b6c16c80d7ef6f06fdea0f09bf57d0e8ec1",
+        "f70a00b8e1d369bb56543abd708a6213868dbf94775be9e1c163d2df4d7c95f3",
+        "8971708668d77c9d930193753bc7d912efce7c213af67870a067c4b453f3dc1a",
+        "9af6560fb804429bb7a29a3cce608641fce33ab2b4e911a39a95754bb4355f5a",
+        "cdd259d73fcd01b27eef30e8f7151c2f4d936a0ee3b363730606e032fc89523d",
+        "339a120a279b80278541365e9d696cd1ed1630a5f2871316ec6569de19b3495d"
+      ]
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        49,
+        78
+      ],
+      "water_reaches_side": [
+        66,
+        100,
+        100,
+        100,
+        100,
+        76
+      ],
+      "source_strip_hashes": [
+        "91d7672fa221ab8414d63d268433f40e10242fb32ef87586a2954ab64c4e963c",
+        "70415b6ba6f4be1057e4e9177e0f91758e1830acbf3961e23a7c31635bda1633",
+        "0bcaa70ff3643c52f98d6e9ebdc8b99884014d306175eb74d080992d5c9edf90",
+        "90afba2d183e0c0362fdf8d53fd7ea061c65e733b639ba758070f58edeb82068",
+        "0d3535c9d1091ea5cc293c3ef9eb4ea644cbf0bc4cbb9ec802c2dc49b598a470",
+        "8717f05afd0f9751b473e3d21e76e399344cbf72da5d3cea28c2b7890556c67d"
+      ],
+      "no_crossing_approaches": [
+        "ae83e32b2b2bc6545a48b63486a2e2be13d6598a97c56459bfd050c78c8c07a1",
+        "6e495de521df63da57ad5883579f8e9fcce4d2816804079426ba0f248854333b",
+        "d1e1881172a45a1f577de3486a9dc28ef26e829210eee6053858747e7bc6b35a",
+        "52ab1e8ebafa73e76f85c7f82746990c35f0c84f61abcbc4036c9c5527d215ac",
+        "aabcfa7bf67e942b018eb565a62c6cb7aa819c1317d32579718e4733558ec386",
+        "ffedd43e272fe7d1e6bc69d923d84dd64d8e2c05a41e15d13fe1fa28ab61cd7e"
+      ]
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        52,
+        96
+      ],
+      "water_reaches_side": [
+        100,
+        98,
+        88,
+        81,
+        76,
+        100
+      ],
+      "source_strip_hashes": [
+        "1edcbf6eaf8f6750971cb140a0fac7ffb6b60a3b0de6fbfe3fa4bae92885b688",
+        "b7e810b99117024658b8edb8cf7e99a5a7e664dc1eb90fd3e7cc612e460e8afa",
+        "c8567fbbd66fbe536138340ed3bf735123040d16ce64bc0dd88885b38274ce00",
+        "c27949542b418a2cbbe967dcf59149ca7a0b61b0e5162eee32e6389f9d5f6d1e",
+        "ae369ebb487fe91b5f26a78579fe2cb01bac09fabb494d85a36472c247790857",
+        "f4757c1fb6aeb53ba2e0c58b312b80958c1e1a327c4f5937fbfb7ff774b35d0a"
+      ],
+      "no_crossing_approaches": [
+        "db3e25c4c80324a88ea018c32d9b00c064c382e5eafef33aaa3d8ff2b261cc63",
+        "50c0f4b7feadf63df3285bbb7b79f37adfa1b8ff12f7a815e2353564c4159a03",
+        "2ad2f7849646c5055d88b1d052a55ac2607985a888ddc74347c50e5c1e139588",
+        "6fde9b24932a6b6ebde016eca18c9f55e7a6effd01a27b7b1d82bd03307d7578",
+        "d8d7fc9dc0443e073aeb3fe33ef469403d4c9fb100aea6b9a74b2ad1231a6bde",
+        "03e0f82a1a87b3c6688c715b49b9ec2500985e438fa576777be6d5fa64c7ee00"
+      ]
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        44,
+        99
+      ],
+      "water_reaches_side": [
+        86,
+        71,
+        100,
+        96,
+        100,
+        84
+      ],
+      "source_strip_hashes": [
+        "5fe1c2b67a848eed2e9382a18c9e615287081db5cc8c259287d43659572a922d",
+        "13d07784eab5a8eb5d3c3e9579c9c0af54a70c36318049d4384d142a608e303f",
+        "8efa7341cc4b440599e4dca9918762b6b6cad0bee5e0c3d9e2ba6be28163b328",
+        "52f00a40e07dd6ff757238c10ddd6597eba281ad4eb4986bb01929e50b8fd948",
+        "d98e81f7cec99aae4dc1ee1356f361717804c7f839e26568dcbe9bccb69f3d72",
+        "b629dbee2fcaf03d4195312712ba9641539512cf0a6b2d14b769691b21b714e0"
+      ],
+      "no_crossing_approaches": [
+        "08ef8d76a7da748148187b31e9e64c0b7a573910b4fc472aac40bbe98d834fa8",
+        "c1ac7896957066d66d1bea34fff176c337751cf89cc14c2d02f8f09947d4a8cb",
+        "3ea1cad4067eba2491c5fa7a267617fe3c6dd684830c0fa68c25bbf5056e5217",
+        "ae49f2563e92143da0591a952afc76255a475ba2832676e51a0889afccb6a5ad",
+        "d9424d2aae540015ccfab3f47e1ea99d79964aebdf8c78457bc2a0c9cbfe9844",
+        "bccc91c745dd97dd85818abf84c4c2cd11a7d52b4bfa4c32cde7c8cfc77cc672"
+      ]
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        51,
+        82
+      ],
+      "water_reaches_side": [
+        100,
+        100,
+        81,
+        94,
+        100,
+        81
+      ],
+      "source_strip_hashes": [
+        "9ae292e9a237b7819e0a20a8ac89ed856970e79a9702e9dde455e7e0f31fbdd1",
+        "3cdd0eaa106b292b045dd28abf3f14ba71ddcc3b4e320c129a88bd6482b72c60",
+        "a29d5abf98f52e37322eaca80db88197ff1872152d55087f044788c55486ac03",
+        "cf598e8afdbc2a0b99a69f9676b30ca2162fdd0c6ba2dbd88c97aabfe60808a8",
+        "7c2294e343f308b6fa1f9028dd8880684a72b2cea280cb8cbea7317756a72426",
+        "fbfd199e80c4ca3cfb4ad3fe54c95c2855eebd7135436edd827aca6ec46bd16a"
+      ],
+      "no_crossing_approaches": [
+        "a60ad6c8e8a9a6fb14445c9b15201ea563abb2a5d6dc25c21c44e537d3841240",
+        "50fd288bd769569ed9b681d4e98ca098e624e99d6b2b6f900a37a5e751118472",
+        "c6becf15fccac1971ec5794abdbbbc726400bab82208e159bf390716375ad85a",
+        "21dad7f9552b81951886fe9005d66f12b1bde6eec4681b07fb6f38f411d30370",
+        "478ab85d657b711ab7e6d870cd4753038be065ace3b1e76cbff017765f48365f",
+        "ac1b99543b97d6cec26a1dda386b6076cf78a85b3b4b8cce759539da041a1ed2"
+      ]
+    }
+  ]
+}

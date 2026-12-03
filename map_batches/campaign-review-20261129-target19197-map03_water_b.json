@@ -1,0 +1,100 @@
+{
+  "source": "native_visual_20261129_target19197",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Open sea across each approach on the printed native Gulf of Ob panel, with no shoreline, border or crossing glyph in the target.",
+  "manifest": "tmp\\target19197\\long03-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 18488,
+    "terrain_verified": 19703,
+    "details_verified": 18595,
+    "transport_verified": 20967
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 18489,
+    "terrain_verified": 19704,
+    "details_verified": 18596,
+    "transport_verified": 20968
+  },
+  "backup": "mapping_backups\\before-native-20261129-target19197-map03_water_b-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        57,
+        48
+      ],
+      "before": {
+        "weather_zone": "A57"
+      },
+      "after": {
+        "weather_zone": "A57",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target19197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target19197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target19197"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        57,
+        48
+      ],
+      "panel": 45,
+      "sheet": "fresh-long03-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "6cacaee000845ff06daf5179c378735eafe86efdf81177394dd3b34692e8b9fa",
+      "terrain": [
+        "Lake/Sea"
+      ],
+      "surface": "Water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        2,
+        1,
+        0,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [],
+      "waterways": {},
+      "water_widths": [],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "64b83be613e3e4bc9bbbbff70b2b52d4a80c9128d005cb370295dbe5dc981bad",
+  "transport_sha256": "15bf0c5fa33f2ce8aabce916c4191ff06c448f7a154f61d6592228150267f542"
+}

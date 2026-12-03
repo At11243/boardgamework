@@ -1,0 +1,147 @@
+{
+  "source": "native_visual_20261202_target24197",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Previously read original artwork was signed field by field. The flagged shared sides were reread on the attached separate source strips. The ordinary-grid observation has a fresh native pigment and saved-endpoint guard. Other earlier component guards are still required.",
+  "manifest": "tmp\\target24197\\older86_combined-combined-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 25125,
+    "terrain_verified": 25735,
+    "details_verified": 25159,
+    "transport_verified": 28726
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 25126,
+    "terrain_verified": 25736,
+    "details_verified": 25160,
+    "transport_verified": 28726
+  },
+  "backup": "mapping_backups\\before-native-20261202-target24197-older86_combined_02_rebased-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        53,
+        73
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "MW",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target24197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target24197"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        53,
+        73
+      ],
+      "panel": 44,
+      "sheet": "p23697-sls8-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "425769295170b15c57ce7bec26a77e3d298dbd6fd0720358ff71bf4c97b70540",
+      "terrain": [
+        "Lake/Sea"
+      ],
+      "surface": "Water",
+      "borders": {},
+      "widths": [
+        1,
+        2,
+        1,
+        1,
+        2,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "095ff2a46dfc8280681c533abc3e4d093b6bcbcac0169afaaaeeb6a09dd1e219",
+  "transport_sha256": "c5dd5a0556a715afbde1fbb688413473dfb28faea219544874d7acb70e013de3",
+  "reviews": [
+    {
+      "sheet": "older-width-8-02.png",
+      "image_sha256": "d6a2b8f8a366aa9d71456d4c74c76fccab2a2beb508c2b62d2930dec5b50e8d1"
+    }
+  ],
+  "native_centerline_rechecks": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        53,
+        73
+      ],
+      "proofs": [
+        {
+          "accepted": false,
+          "coverage": 0.013333333333333334,
+          "native_span_pixels": [
+            1
+          ],
+          "source_strip_sha256": "737c57b3a1fc6323d9f47d887a4d3996b43531ad8915c6325f19f1698b7ff514",
+          "side": 1,
+          "native_width": 2,
+          "review": "Visually read as an ordinary grid line."
+        },
+        {
+          "accepted": false,
+          "coverage": 0.0,
+          "native_span_pixels": [],
+          "source_strip_sha256": "17fa2988c456f68ee9cd56df6df424c22d6f692a99ebe5f5b86b5e1e627e4512",
+          "side": 4,
+          "native_width": 2,
+          "review": "Visually read as an ordinary grid line."
+        }
+      ]
+    }
+  ]
+}

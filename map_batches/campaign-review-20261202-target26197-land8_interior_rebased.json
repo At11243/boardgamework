@@ -1,0 +1,437 @@
+{
+  "source": "native_visual_20261202_target26197",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Each included native panel was visually checked against UICFB PDF page 4 for source ground, any visible settlements and shared features, and each of the six crossing approaches. The existing data and reciprocal endpoint guards remain active.",
+  "manifest": "tmp\\target26197\\fresh-ground-details-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 25704,
+    "terrain_verified": 26286,
+    "details_verified": 25730,
+    "transport_verified": 28873
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 25705,
+    "terrain_verified": 26287,
+    "details_verified": 25731,
+    "transport_verified": 28873
+  },
+  "backup": "mapping_backups\\before-native-20261202-target26197-land8_interior_rebased-20261128.zip",
+  "deferred": [
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        43,
+        43
+      ],
+      "panel": 24,
+      "sheet": "nativenewland8-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "e32f6afa294f18df6ebf75374d4e857741113f3401ec1183b709528d5438978d",
+      "terrain": [
+        "Clear"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        1,
+        2,
+        1,
+        4
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "1": "Minor River",
+        "2": "Minor River",
+        "5": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          7
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "BÃ©kÃ©scsaba",
+        "Small City"
+      ],
+      "reasons": [
+        "Saved positive detail or route requires separate reconciliation.",
+        "Side 0: continuous water ink needs a supported artwork interpretation.",
+        "Side 2: continuous water ink needs a supported artwork interpretation."
+      ]
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        6,
+        95
+      ],
+      "panel": 42,
+      "sheet": "nativenewland8-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "e32f6afa294f18df6ebf75374d4e857741113f3401ec1183b709528d5438978d",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        3,
+        7,
+        2,
+        3,
+        1,
+        5
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "3": "Minor River",
+        "4": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Bolokhovo",
+        "Point of Interest"
+      ],
+      "reasons": [
+        "Side 1: ink-width check flags the artwork interpretation."
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        20,
+        95
+      ],
+      "before": {
+        "weather_zone": "CC27",
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target22697",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target22697"
+      },
+      "after": {
+        "weather_zone": "CC27",
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target22697",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target22697"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        21,
+        94
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target26197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target26197"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        21,
+        95
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "after": {
+        "weather_zone": "CC",
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        21,
+        94
+      ],
+      "panel": 44,
+      "sheet": "nativenewland8-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "e32f6afa294f18df6ebf75374d4e857741113f3401ec1183b709528d5438978d",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        3,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "0": "Minor River",
+        "1": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [
+        {
+          "side": 0,
+          "neighbor_key": [
+            "Map 8",
+            "FB-QF",
+            20,
+            95
+          ],
+          "neighbor_side": 3,
+          "field": "waterway",
+          "value": "Minor River"
+        },
+        {
+          "side": 1,
+          "neighbor_key": [
+            "Map 8",
+            "FB-QF",
+            21,
+            95
+          ],
+          "neighbor_side": 4,
+          "field": "waterway",
+          "value": "Minor River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "eca81fa1a40f4797fe056731fae2655c9f7d3fd90112bb68042b117dd0b348e7",
+  "transport_sha256": "d88da77f72b70d0d6156e5b790ad351bd030f3bd4acd644a6415cb3831e6ae8a",
+  "reviews": [
+    {
+      "sheet": "names-native-map8-deep.png",
+      "image_sha256": "82b2377de86871eca0185ead4e2b74b706bd35c6112dd437a51fcec09094252f"
+    },
+    {
+      "sheet": "names-nativenewland8-01.png",
+      "image_sha256": "754e223fc51978376c7be39f4f4c7d7aa8ff6d9ded94cd8263057b71e4b1c11d"
+    }
+  ],
+  "native_centerline_rechecks": []
+}

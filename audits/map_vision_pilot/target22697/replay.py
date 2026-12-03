@@ -1,0 +1,241 @@
+"""Recount the live batch chain and verify review snapshots byte for byte."""
+import argparse
+from collections import Counter
+from hashlib import sha256
+import json
+from pathlib import Path
+from zipfile import ZipFile
+
+from audit_tools.campaign_review import campaign_cells, pending_components
+from audit_tools.complete_hex_pass import counts
+from rapid_map_reviewer import canonical_hex_key
+
+ROOT = Path("audits/map_vision_pilot/target22697")
+PATHS = Path("map_terrain.json"), Path("map_transport.json")
+TERRAIN_KEY = Path("reference/charts/UICFB.pdf")
+TERRAIN_KEY_SHA256 = "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4"
+
+
+def digest(data):
+    return sha256(data).hexdigest()
+
+
+def file_check(file, expected):
+    key = Path(file)
+    assert key.is_file() and digest(key.read_bytes()) == expected, key
+
+
+def check_preserved(previous, changes):
+    assert previous.keys() <= changes.keys()
+    for field in ("starting_nation", "control"):
+        assert previous.get(field) == changes.get(field)
+    protected = {
+        "terrain": ("surface", "terrain", "terrain_review_status"),
+        "details": ("hexsides", "settlement", "port", "review_status"),
+        "transport": ("transport_review_status",),
+    }
+    for component, fields in protected.items():
+        if not pending_components(previous)[component]:
+            assert all(previous.get(field) == changes.get(field) for field in fields)
+    for field, value in previous.items():
+        if isinstance(value, dict):
+            check_preserved_fields(value, changes[field])
+
+
+def check_preserved_fields(previous, changes):
+    assert previous.keys() <= changes.keys()
+    for key, value in previous.items():
+        if isinstance(value, dict):
+            check_preserved_fields(value, changes[key])
+
+
+def snapshot(path):
+    with ZipFile(path) as checkpoint:
+        return tuple(checkpoint.read(item.as_posix()) for item in PATHS)
+
+
+def manual_boundary(before_path, after_path, keys):
+    before, previous_graph = snapshot(before_path)
+    after, revised_graph = snapshot(after_path)
+    old, next_map = json.loads(before), json.loads(after)
+    fields = Counter()
+    old_props = {tuple(row["key"]): row["properties"] for row in old["hexes"]}
+    new_props = {tuple(row["key"]): row["properties"] for row in next_map["hexes"]}
+    for key in old_props.keys() | new_props.keys():
+        old_values, new_values = old_props.get(key, {}), new_props.get(key, {})
+        fields.update(field for field in old_values.keys() | new_values.keys()
+                      if old_values.get(field) != new_values.get(field))
+    earlier, later = counts(old, keys), counts(next_map, keys)
+    report = dict(before_snapshot=str(before_path), after_snapshot=str(after_path),
+                  terrain_before_sha256=digest(before), terrain_after_sha256=digest(after),
+                  transport_before_sha256=digest(previous_graph), transport_after_sha256=digest(revised_graph),
+                  changed_fields=fields, before=earlier, after=later,
+                  gain=later["fully_verified"] - earlier["fully_verified"])
+    return before, previous_graph, after, revised_graph, report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--snapshot", type=Path,
+                        help="Read terrain, transport and queue from this saved checkpoint.")
+    parser.add_argument("--output", type=Path, default=ROOT / "integrity-recount.json")
+    parser.add_argument("--rebase", action="append", default=[], nargs=2, type=Path,
+                        metavar=("BEFORE", "AFTER"),
+                        help="Link exact snapshots taken before and after an external edit window.")
+    args = parser.parse_args()
+    receipts = sorted(Path("map_batches").glob("campaign-review-20261130-target22697-*.json"))
+    assert receipts
+    source_files, evidence_hashes = {}, {}
+    chain = {}
+    queue_path = Path("AI/verification-queue.json")
+    if args.snapshot:
+        with ZipFile(args.snapshot) as checkpoint:
+            current, network, queue_bytes = (
+                checkpoint.read(path.as_posix()) for path in (*PATHS, queue_path)
+            )
+    else:
+        current, network, queue_bytes = (path.read_bytes() for path in (*PATHS, queue_path))
+    keys = set(campaign_cells(Path("assets/maps")))
+    boundaries = {}
+    for before_path, after_path in args.rebase:
+        boundary = manual_boundary(before_path, after_path, keys)
+        assert digest(boundary[0]) not in boundaries
+        boundaries[digest(boundary[0])] = boundary
+    expected = None
+    expected_network = None
+    initial_network = None
+    edits_seen, restored = Counter(), []
+    for receipt_path in receipts:
+        r = json.loads(receipt_path.read_bytes())
+        with ZipFile(r["backup"]) as backup:
+            assert backup.testzip() is None
+            initial = backup.read(PATHS[0].name)
+            graph = backup.read(PATHS[1].name)
+        assert r["transport_sha256"] == digest(graph)
+        assert digest(initial) == r["terrain_sha256"]
+        roots = r.get("source_artwork", {})
+        for board, reference in roots.items():
+            source_files[Path(reference["file"])] = reference["sha256"]
+        for reference in r.get("approvals", []):
+            source = reference["artwork"]
+            source_files[Path(source["file"])] = source["sha256"]
+            folder = Path(r["manifest"]).parent
+            evidence_hashes[folder / reference["sheet"]] = reference["sheet_sha256"]
+        for _, reference in r.get("reviewed_panels", {}).items():
+            evidence_hashes[Path(reference["path"])] = reference["sha256"]
+        for reference in r.get("reviews", []):
+            evidence_hashes[Path(r["manifest"]).parent / reference["sheet"]] = reference["image_sha256"]
+        if r.get("artwork_observations"):
+            signs = Path(r["signoffs"])
+            manifest = json.loads((signs.parent / json.loads(signs.read_bytes())["manifest"]).read_bytes())
+            for reference in r["artwork_observations"]:
+                source = manifest["source_artwork"][reference["key"][0]]
+                source_files[Path(source["file"])] = source["sha256"]
+                evidence_hashes[signs.parent / reference["sheet"]] = reference["sheet_sha256"]
+        chain[r["terrain_sha256"]] = (r, initial, graph, receipt_path)
+    file_check(TERRAIN_KEY, TERRAIN_KEY_SHA256)
+    for file, checksum in (source_files | evidence_hashes).items():
+        file_check(file, checksum)
+    baseline_path = Path("tmp/target22697/baseline-21697.zip")
+    baseline_terrain, baseline_transport = snapshot(baseline_path)
+    baseline = json.loads(baseline_path.with_suffix(".json").read_bytes())
+    cursor = digest(baseline_terrain)
+    assert cursor in chain and baseline["counts"]["fully_verified"] == 21697
+    assert baseline["sha256"]["map_terrain.json"] == cursor
+    assert baseline["sha256"]["map_transport.json"] == digest(baseline_transport)
+    assert chain[cursor][1] == baseline_terrain and chain[cursor][2] == baseline_transport
+    assert chain[cursor][0]["before"] == baseline["counts"]
+    earlier_path = ROOT.parent / "target21697" / "integrity-recount.json"
+    earlier_report = json.loads(earlier_path.read_bytes())
+    assert baseline["counts"] == earlier_report["current"]
+    old_path = Path("tmp/target21697/complete-21697.zip")
+    _, previous_graph = snapshot(old_path)
+    assert digest(previous_graph) == earlier_report["transport_sha256"]
+    previous_links = json.loads(previous_graph)["connections"]
+    baseline_links = json.loads(baseline_transport)["connections"]
+    assert baseline_links[:len(previous_links)] == previous_links
+    assert len(baseline_links) - len(previous_links) == 51
+    before = None
+    encountered = []
+    while cursor in chain or cursor in boundaries:
+        if cursor in boundaries:
+            old, old_graph, new, new_graph, boundary_report = boundaries.pop(cursor)
+            assert expected == old and expected_network == old_graph
+            expected, expected_network = new, new_graph
+            cursor = digest(new)
+            encountered.append(boundary_report)
+            continue
+        r, initial, graph, path = chain.pop(cursor)
+        if expected is not None:
+            assert expected == initial
+        if expected_network is not None:
+            assert expected_network == graph
+        else:
+            initial_network = json.loads(graph)["connections"]
+        expected_network = graph
+        additions = r.get("added_connections", [])
+        if additions:
+            updated_graph = json.loads(graph)
+            updated_graph["connections"].extend(additions)
+            expected_network = (json.dumps(updated_graph, indent=2, ensure_ascii=False) + "\n").encode()
+        data = json.loads(initial)
+        assert counts(data,keys) == r["before"]
+        if before is None:before = r["before"]
+        raw_rows = {tuple(item["key"]):item for item in data["hexes"]}
+        for edit in r["edits"]:
+            k = tuple(edit["key"])
+            assert k in keys and k == canonical_hex_key(k)
+            previous = raw_rows.get(k,{}).get("properties",{})
+            assert previous == edit["before"]
+            changes = edit.get("after") if "after" in edit else {**previous, **edit["patch"]}
+            check_preserved(previous, changes)
+            if k not in raw_rows:
+                raw_rows[k] = {"key":list(k), "properties":changes}
+                data["hexes"].append(raw_rows[k])
+            else:
+                raw_rows[k]["properties"] = changes
+            edits_seen[k] += 1
+        for approved in r.get("approvals", []):
+            key = tuple(approved["key"])
+            for edge in approved.get("observations", []) + approved.get("paired", []):
+                field = edge.get("field", "border")
+                value = edge.get("value", edge.get("label"))
+                endpoints = ((key, edge["side"]), (tuple(edge["neighbor_key"]), edge["neighbor_side"]))
+                for endpoint, side in endpoints:
+                    properties = raw_rows[endpoint]["properties"]
+                    assert properties["hexsides"][str(side)][field] == value
+        assert counts(data,keys) == r["after"]
+        # Same bytes as atomic backup helper, which writes indent=2 JSON.
+        encoded = json.dumps(data,indent=2,ensure_ascii=False)
+        expected = encoded.replace("\n","\r\n").encode() if b"\r\n" in current else encoded.encode()
+        cursor = digest(expected)
+        restored.append(dict(receipt=str(path), backup=r["backup"], gain=r["after"]["fully_verified"]-r["before"]["fully_verified"],
+                             terrain_sha256=cursor, appended_transport_records=len(additions)))
+    assert not chain and not boundaries and expected == current and before is not None
+    assert initial_network is not None and expected_network == network
+    current_network = json.loads(network)["connections"]
+    original_transport_unchanged = current_network[:len(initial_network)] == initial_network
+    external_graph_edits = any(r["transport_before_sha256"] != r["transport_after_sha256"] for r in encountered)
+    assert original_transport_unchanged
+    after = counts(json.loads(current),keys)
+    queue = json.loads(queue_bytes)
+    assert queue["terrain_sha256"]==digest(current) and queue["totals"]["complete"]==after["fully_verified"]
+    report = dict(baseline=before,current=after,goal_complete=22697,
+                  gain=after["fully_verified"]-before["fully_verified"],
+                  remaining=22697-after["fully_verified"], receipts=restored,
+                  verification_gain=sum(r["gain"] for r in restored), external_edits=encountered,
+                  edited_unique_keys=len(edits_seen), art_sources_verified=len(source_files),
+                  artwork_panels_verified=len(evidence_hashes), original_transport_unchanged=original_transport_unchanged,
+                  archived_transport_records=len(initial_network),
+                  appended_transport_records=sum(r["appended_transport_records"] for r in restored),
+                  verified_baseline_archive=str(baseline_path),
+                  carried_in_nordic_links=len(baseline_links)-len(previous_links),
+                  terrain_key_sha256=TERRAIN_KEY_SHA256,
+                  current_terrain_sha256=digest(current), transport_sha256=digest(network))
+    args.output.write_text(json.dumps(report,indent=2),encoding="utf-8")
+    print(json.dumps(report,indent=2))
+
+
+if __name__=="__main__":
+    main()
+

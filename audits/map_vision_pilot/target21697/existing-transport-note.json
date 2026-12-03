@@ -1,0 +1,36 @@
+{
+  "status": "Deferred existing transport for independent review",
+  "source": {
+    "board": "assets\\maps\\Map 08.HFB.png",
+    "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003",
+    "terrain_key": "reference/charts/UICFB.pdf page 4"
+  },
+  "evidence": {
+    "both_endpoints_panel": "tmp\\target21697\\map08-fbpf-edge-31-52-to-32-53.png",
+    "sha256": "e404bc231a6b32e8a45863b65d43d12df19e06d249c1a7a5a8ec31b86b5218fe"
+  },
+  "endpoints": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        31,
+        52
+      ],
+      "printed_hex": "0119",
+      "side": 2
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        32,
+        53
+      ],
+      "printed_hex": "0218",
+      "side": 5
+    }
+  ],
+  "finding": "The saved graph has two identical Low Capacity Railway records. In the original artwork the rail runs through 0218 near this shared edge and passes the eastern endpoint. The drawn rail does not visibly enter 0119 on this edge.",
+  "edit": "The existing rail records were preserved in this pass."
+}

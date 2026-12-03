@@ -1,0 +1,219 @@
+{
+  "source": "native_visual_20261202_target25807",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "UICFB p4. Native map shows the connected gulf touching side 3 at its coastal vertex, with no independently printed river stroke. Source port and settlement were separately read on the same panel.",
+  "manifest": "tmp\\target25807\\parent-native-port-review-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 25802,
+    "terrain_verified": 26380,
+    "details_verified": 25828,
+    "transport_verified": 28924
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 25803,
+    "terrain_verified": 26381,
+    "details_verified": 25829,
+    "transport_verified": 28924
+  },
+  "backup": "mapping_backups\\before-native-20261202-target25807-parent_karayilan_rebased-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        44,
+        94
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Turkey",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "starting_nation": "Turkey",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target25807",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target25807",
+        "settlement": {
+          "name": "Karayilan",
+          "type": "Large Town"
+        },
+        "port": {
+          "type": "Small Port",
+          "name": "Karayilan",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        44,
+        94
+      ],
+      "panel": 23,
+      "sheet": "nativenewcoast11-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "b3bf7f27f99764005de1d890a0ccebcb829e493da7c745af48f85d945b9194d3",
+      "terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        2,
+        4,
+        4,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Karayilan",
+        "Large Town"
+      ],
+      "reviewed_port": {
+        "fields": {
+          "type": "Small Port",
+          "name": "Karayilan",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "native_anchor_center": [
+          12183,
+          4958
+        ],
+        "native_hex_crop_sha256": "f9ba681804fbf75dd70a99386a96c311fefae7d88b7bdc0ffe1a8600be6362d2"
+      },
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "88457640ebeed849ba121859f129404c995d5ab0f33b99afbf44f9fa80cb3c35",
+  "transport_sha256": "baef354aab4a158d39db20a0fe9cdab42fc8da196c2d48e093772d33ab471c68",
+  "reviews": [
+    {
+      "sheet": "parent-context-coast11-23.png",
+      "image_sha256": "2cbcd6cfd121c9d5071a1cf820173862eb3f5264189f6f635ce203bf8f675344"
+    }
+  ],
+  "shoreline_signoffs": "tmp\\target25807\\parent_karayilan_rebased.json",
+  "shoreline_checks": [
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        44,
+        94
+      ],
+      "native_water_percentage_by_side": {
+        "3": 37,
+        "4": 64
+      }
+    }
+  ],
+  "native_centerline_rechecks": [],
+  "native_gulf_corner_proof": {
+    "key": [
+      "Map 11",
+      "MN-QE",
+      44,
+      94
+    ],
+    "side": 3,
+    "sea_extent": 27,
+    "native_strip_sha256": "29af5ca08f3bd0c490ab987414eb7b9efa067bbb012ea1a76d103f02b72784d5",
+    "components": [
+      {
+        "near_pixels": 203,
+        "far_pixels": 0,
+        "near_bounds": [
+          47,
+          74
+        ]
+      },
+      {
+        "near_pixels": 324,
+        "far_pixels": 591,
+        "near_bounds": [
+          38,
+          74
+        ]
+      }
+    ]
+  }
+}

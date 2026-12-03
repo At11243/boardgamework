@@ -1,0 +1,327 @@
+{
+  "source": "native_visual_20261202_target26807",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Historical exact terrain signoffs reread in native full-size source. Coast fill and weather overprint are measured independently and protected paired fields remain active.",
+  "manifest": "tmp\\target26807\\parent-historic-water-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 26005,
+    "terrain_verified": 26537,
+    "details_verified": 26029,
+    "transport_verified": 29141
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 26007,
+    "terrain_verified": 26539,
+    "details_verified": 26031,
+    "transport_verified": 29141
+  },
+  "backup": "mapping_backups\\before-native-20261202-target26807-parent_archive_coast_recheck_rebased-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 2",
+        "FB-PH",
+        62,
+        65
+      ],
+      "before": {
+        "weather_zone": "A37",
+        "starting_nation": "Norway",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "A37",
+        "starting_nation": "Norway",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Mountain"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target26807",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target26807"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        71,
+        17
+      ],
+      "before": {
+        "weather_zone": "SA26",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "SA26",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target26807",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target26807"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 2",
+        "FB-PH",
+        62,
+        65
+      ],
+      "panel": 1,
+      "sheet": "histweatherarchwater2-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 02.HAB.png",
+        "sha256": "39058285481001ea3149d47c74ec41ec034408c45bb4311796318cd4d9b52dda"
+      },
+      "sheet_sha256": "ccf4a5695224cc283c125b06e8531d13b747fd185bf185207714cc8073c5e958",
+      "terrain": [
+        "Mountain"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        3,
+        2,
+        2,
+        1,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        71,
+        17
+      ],
+      "panel": 4,
+      "sheet": "histweatherarchwater3-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "acc96da806d78d918c64b3ea66549c9229a13058c3e3094503beeaa871bec6e2",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        3,
+        2,
+        1,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "aa047c0392eed649a03f6d706330610e4527a32c748326da9a281de31ab2efca",
+  "transport_sha256": "8dc00262a074eeb1602672d524f12af5f35d1e47ad3571302a88bd5f4e0b3fb5",
+  "shoreline_signoffs": "tmp\\target26807\\parent_archive_coast_recheck_rebased.json",
+  "shoreline_checks": [
+    {
+      "key": [
+        "Map 2",
+        "FB-PH",
+        62,
+        65
+      ],
+      "native_water_percentage_by_side": {
+        "0": 100,
+        "1": 37,
+        "3": 79,
+        "4": 100,
+        "5": 100
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        71,
+        17
+      ],
+      "native_water_percentage_by_side": {
+        "2": 37,
+        "4": 74,
+        "5": 100
+      }
+    }
+  ],
+  "native_connected_bank_checks": [
+    {
+      "key": [
+        "Map 2",
+        "FB-PH",
+        62,
+        65
+      ],
+      "side": 1,
+      "depth": 37,
+      "endpoint_margin": 3,
+      "banks": [
+        {
+          "flank": 0,
+          "near_pixels": 349,
+          "far_pixels": 206,
+          "max_depth": 37,
+          "far_span": 54
+        },
+        {
+          "flank": 1,
+          "near_pixels": 201,
+          "far_pixels": 247,
+          "max_depth": 37,
+          "far_span": 37
+        }
+      ],
+      "source_strip_sha256": "25f8efc09a6ce375ecd4909d8fba562c64fbf4c8dc39a5e0be48b49f4c37fa31",
+      "ordinary_extent": 6
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        71,
+        17
+      ],
+      "side": 2,
+      "depth": 37,
+      "endpoint_margin": 3,
+      "banks": [
+        {
+          "flank": 1,
+          "near_pixels": 398,
+          "far_pixels": 457,
+          "max_depth": 37,
+          "far_span": 58
+        }
+      ],
+      "source_strip_sha256": "ea56ebda64ea347251f1877862b10401bf4747670a2a868678f4ac66f1ef7dfc",
+      "ordinary_extent": 0
+    }
+  ],
+  "native_centerline_rechecks": []
+}

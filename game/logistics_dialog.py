@@ -8,6 +8,7 @@ from PySide6.QtWidgets import (
 )
 
 from rules.foundations import format_fraction, to_fraction
+from rules.logistics import italian_ob_lp_thirds
 from rules.sides import nationality_key
 from rules.rail import GAUGES
 from rules.turn_sequence import current_substep, phasing_side
@@ -36,6 +37,14 @@ class LogisticsDialog(QDialog):
         for gauge in GAUGES:
             self.rail_gauge.addItem(gauge.title(), gauge)
         self.lp, self.gsp = QLineEdit("0"), QLineEdit("0")
+        self.italian_allowance = QPushButton("Fill Italian OB Allowance")
+        self.italian_allowance.clicked.connect(self.fill_italian_allowance)
+        self.air_qualification = QComboBox()
+        self.air_qualification.addItem("Ordinary receipt", None)
+        self.air_qualification.addItem("Confirmed at the airbase at turn start", "start")
+        self.air_qualification.addItem("Confirmed arrival by rail", "rail")
+        self.air_qualification.addItem("Confirmed arrival by Quartermaster", "qm")
+        self.air_evidence = QLineEdit()
         side = phasing_side(view.turn_state)
         step = current_substep(view.turn_state)["substep_id"]
         if step == "combat_declare_all_attacks":
@@ -69,8 +78,10 @@ class LogisticsDialog(QDialog):
                              ("National supply source", self.national_source),
                              ("National rail gauge ruling", self.rail_gauge),
                              ("Paid Army HQ", self.army), ("Corps HQ", self.corps),
-                             ("LP amount", self.lp), ("GSP amount", self.gsp)):
+                             ("LP amount", self.lp), ("GSP amount", self.gsp),
+                             ("Air supply eligibility", self.air_qualification), ("Air supply evidence", self.air_evidence)):
             self.form.addRow(label, field)
+        self.form.addRow(self.italian_allowance)
         input_layout.addLayout(self.form)
         self.stock = QLabel()
         self.stock.setWordWrap(True)
@@ -147,6 +158,7 @@ class LogisticsDialog(QDialog):
             (self.rail_gauge, terminal_operation),
             (self.army, distribution), (self.corps, distribution),
             (self.lp, operation in ("receipt", "convert")), (self.gsp, operation == "receipt"),
+            (self.air_qualification, operation == "receipt"), (self.air_evidence, operation == "receipt"),
         ):
             self.form.setRowVisible(field, visible)
         self.preview.setVisible(terminal_operation)
@@ -158,6 +170,9 @@ class LogisticsDialog(QDialog):
         self.terminal.setVisible(terminal_operation)
         self.terminal.setChecked(False)
         self.record.setEnabled(key is not None and nation is not None)
+        italian_receipt = operation == "receipt" and nation == "italy"
+        amount = italian_ob_lp_thirds(self.view.turn_state) if italian_receipt else None
+        self.form.setRowVisible(self.italian_allowance, italian_receipt and bool(amount))
         notes = {
             "receipt": "Enter the LP and GSP already delivered here under your scenario or supply rules.",
             "convert": "Enter LP in thirds, such as 1/3 or 2/3. Each third converts to 7 GSP.",
@@ -166,7 +181,25 @@ class LogisticsDialog(QDialog):
             "gsp_offensive": "The recipient must already have General Supply and stack with or be adjacent to the stockpile.",
             "hq_offensive": "Select a paid Army HQ and a ground counter in General Supply. Use the Army HQ directly in its own hex or choose an in-range Corps HQ for an eligible stack.",
         }
-        self.report.setPlainText(notes[operation])
+        note = notes[operation]
+        if operation == "receipt" and nation == "slovakia":
+            note += ("\n\nBratislava (off map) provides 1/3 LP per month under the Minor Axis order of battle "
+                     "(printed p. 38). Enter the amount at this stockpile once its delivery is confirmed.")
+        if italian_receipt:
+            if amount is None:
+                note += ("\n\nReview the withdrawal and any continued allotment with the order of battle. "
+                         "The logistics schedule and the withdrawal instructions overlap (printed pp. 19, 21–22).")
+            elif amount:
+                note += (f"\n\nItalian OB allowance: {format_fraction(Fraction(amount, 3))} LP, including any extra due "
+                         "this Game Turn. Confirm delivery and any receipts already recorded this month (printed p. 19).")
+            else:
+                note += "\n\nThe Italian order of battle makes no logistics allotment before July I 1941 (printed p. 19)."
+        self.report.setPlainText(note)
+
+    def fill_italian_allowance(self):
+        amount = italian_ob_lp_thirds(self.view.turn_state)
+        if amount:
+            self.lp.setText(format_fraction(Fraction(amount, 3)))
 
     def preview_chain(self):
         army_id = self.army.currentData() if self.operation.currentData() == "hq_offensive" else self.target.currentData()
@@ -200,12 +233,14 @@ class LogisticsDialog(QDialog):
             if lp_thirds != int(lp_thirds):
                 raise ValueError("Enter LP as whole points or exact thirds, such as 2/3.")
             gsp = to_fraction(self.gsp.text()) if operation == "receipt" else 0
+            air_kind = self.air_qualification.currentData() if operation == "receipt" else None
+            air_qualification = {"kind": air_kind, "ruling": self.air_evidence.text().strip()} if air_kind else None
             message = self.view.record_supply_logistics(
                 self.nation.currentData(), self.hex.currentData(), operation, lp_thirds=int(lp_thirds),
                 gsp=gsp, unit_id=self.target.currentData(), terminal_confirmed=self.terminal.isChecked(),
                 army_id=self.army.currentData(), corps_id=self.corps.currentData(),
                 national_source=self.national_source.currentData(),
-                rail_gauge=self.rail_gauge.currentData(),
+                rail_gauge=self.rail_gauge.currentData(), air_qualification=air_qualification,
             )
         except ValueError as error:
             self.report.setPlainText(str(error))

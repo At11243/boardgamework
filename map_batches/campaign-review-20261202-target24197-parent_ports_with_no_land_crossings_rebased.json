@@ -1,0 +1,1215 @@
+{
+  "source": "native_visual_20261202_target24197",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Native printed port anchor and frame read against UICFB PDF p4, with the exact shape and location independently reproduced in the original board. Place names, terrain and shared sides were inspected. Saved port attributes and network data remain protected. These specific anchors have no printed road, track, railway or ferry continuation. All six source approaches were visually read and independently checked for crossing strokes and retained landmarks.",
+  "manifest": "tmp\\target24197\\parent-port-no-route-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 24808,
+    "terrain_verified": 25446,
+    "details_verified": 24842,
+    "transport_verified": 28688
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 24813,
+    "terrain_verified": 25451,
+    "details_verified": 24847,
+    "transport_verified": 28693
+  },
+  "backup": "mapping_backups\\before-native-20261202-target24197-parent_ports_with_no_land_crossings_rebased-20261128.zip",
+  "deferred": [
+    {
+      "key": [
+        "Map 6",
+        "FB-SH",
+        17,
+        55
+      ],
+      "panel": 1,
+      "sheet": "parentfreeportmap6-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 06.FB.png",
+        "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+      },
+      "sheet_sha256": "75665ba7c08161b4be8b640b64d7713b7f172f250bebc2a17812166d4aedcec1",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "0": "Major River",
+        "1": "Major River",
+        "5": "Major River"
+      },
+      "water_widths": [
+        [
+          0,
+          15
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          15
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Sukhorukova",
+        "Point of Interest"
+      ],
+      "reviewed_port": {
+        "fields": {
+          "type": "Small Port",
+          "name": "Sukhorukova",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "native_anchor_center": [
+          7203,
+          1958
+        ],
+        "native_hex_crop_sha256": "e4f3145567421915d2c3ea97878d6f8ad1a0d0fa83837234d7f4bc53f604c97d",
+        "native_no_crossing_strip_hashes": [
+          "111544161ad544c80366ef9964a01f7ef0f43d9ac92db9316c773e5542030190",
+          "a2785e394974b16e8f7f7a5f0c38801462380c50006db10af5d3eaf283350b19",
+          "1254480e61c217aaa08dc9ff0c250b0c7adec4b9df3c0498892a346b56a0ab2d",
+          "16de8c2f7bc168201da175dcc525625b54f50e580d35bf9320f57f62fa6fba00",
+          "e67be3258226d3715958d46d7d16942d4e9e4169f5209e007411bf3f63f9c831",
+          "39aafc993d1950f4176464d58d4f1fd798c81da52132788e1091d9f715801e18"
+        ]
+      },
+      "reasons": [
+        "Side 1: a protected waterway value is 'None'.",
+        "Side 1: a verified endpoint lacks Major River.",
+        "Side 5: a protected waterway value is 'None'.",
+        "Side 5: a verified endpoint lacks Major River."
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        48,
+        40
+      ],
+      "before": {
+        "weather_zone": "A57",
+        "starting_nation": "Soviet Union"
+      },
+      "after": {
+        "weather_zone": "A57",
+        "starting_nation": "Soviet Union",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target24197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261202_target24197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target24197",
+        "settlement": {
+          "name": "Seyakha",
+          "type": "Point of Interest"
+        },
+        "port": {
+          "type": "Small Port",
+          "name": "Seyakha",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        65,
+        22
+      ],
+      "before": {
+        "weather_zone": "A54",
+        "starting_nation": "Soviet Union"
+      },
+      "after": {
+        "weather_zone": "A54",
+        "starting_nation": "Soviet Union",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Lakes"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target24197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261202_target24197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target24197",
+        "settlement": {
+          "name": "Varandey",
+          "type": "Point of Interest"
+        },
+        "port": {
+          "type": "Small Port",
+          "name": "Varandey",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        72,
+        17
+      ],
+      "before": {
+        "weather_zone": "SA26",
+        "hexsides": {
+          "4": {
+            "waterway": "Major River"
+          },
+          "3": {
+            "waterway": "Major River"
+          },
+          "5": {
+            "waterway": "Major River"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target24197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target24197"
+      },
+      "after": {
+        "weather_zone": "SA26",
+        "hexsides": {
+          "4": {
+            "waterway": "Major River"
+          },
+          "3": {
+            "waterway": "Major River"
+          },
+          "5": {
+            "waterway": "Major River"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target24197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target24197"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        73,
+        15
+      ],
+      "before": {
+        "weather_zone": "SA26",
+        "hexsides": {
+          "4": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Major River"
+          },
+          "0": {
+            "waterway": "Major River"
+          },
+          "1": {
+            "waterway": "Major River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "surface": "Land",
+        "terrain": [
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target19197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target19197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target19197",
+        "starting_nation": "Soviet Union"
+      },
+      "after": {
+        "weather_zone": "SA26",
+        "hexsides": {
+          "4": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Major River"
+          },
+          "0": {
+            "waterway": "Major River"
+          },
+          "1": {
+            "waterway": "Major River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "surface": "Land",
+        "terrain": [
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target19197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target19197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target19197",
+        "starting_nation": "Soviet Union"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        73,
+        16
+      ],
+      "before": {
+        "weather_zone": "SA26",
+        "hexsides": {
+          "4": {
+            "waterway": "Major River"
+          },
+          "1": {
+            "waterway": "Major River"
+          },
+          "0": {
+            "waterway": "Major River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "after": {
+        "weather_zone": "SA26",
+        "hexsides": {
+          "4": {
+            "waterway": "Major River"
+          },
+          "1": {
+            "waterway": "Major River"
+          },
+          "0": {
+            "waterway": "Major River"
+          },
+          "2": {
+            "waterway": "Major River"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "surface": "Land",
+        "terrain": [
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target24197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261202_target24197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target24197",
+        "settlement": {
+          "name": "Oskolkovo",
+          "type": "Point of Interest"
+        },
+        "port": {
+          "type": "Small Port",
+          "name": "Oskolkovo",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        73,
+        17
+      ],
+      "before": {
+        "weather_zone": "SA26",
+        "surface": "Land",
+        "terrain": [
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target20197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target20197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target20197",
+        "hexsides": {
+          "4": {
+            "waterway": "Major River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "after": {
+        "weather_zone": "SA26",
+        "surface": "Land",
+        "terrain": [
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target20197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target20197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target20197",
+        "hexsides": {
+          "4": {
+            "waterway": "Major River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        74,
+        17
+      ],
+      "before": {
+        "weather_zone": "SA26",
+        "hexsides": {
+          "4": {
+            "waterway": "Major River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "after": {
+        "weather_zone": "SA26",
+        "hexsides": {
+          "4": {
+            "waterway": "Major River"
+          },
+          "5": {
+            "waterway": "Major River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        55,
+        46
+      ],
+      "before": {
+        "weather_zone": "A57",
+        "starting_nation": "Soviet Union"
+      },
+      "after": {
+        "weather_zone": "A57",
+        "starting_nation": "Soviet Union",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target24197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261202_target24197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target24197",
+        "settlement": {
+          "name": "Mys Kamennyy",
+          "type": "Point of Interest"
+        },
+        "port": {
+          "type": "Small Port",
+          "name": "Mys Kamennyy",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        60,
+        47
+      ],
+      "before": {
+        "weather_zone": "A57",
+        "starting_nation": "Soviet Union"
+      },
+      "after": {
+        "weather_zone": "A57",
+        "starting_nation": "Soviet Union",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target24197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261202_target24197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target24197",
+        "settlement": {
+          "name": "Novy Port",
+          "type": "Point of Interest"
+        },
+        "port": {
+          "type": "Small Port",
+          "name": "Novy Port",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        48,
+        40
+      ],
+      "panel": 1,
+      "sheet": "parentfreeportmap3-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "e60cda90b95938c953cbed167895f8848ccb78edd17f43a3c571dd0083c4d997",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        3,
+        1,
+        2,
+        2,
+        1,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Seyakha",
+        "Point of Interest"
+      ],
+      "reviewed_port": {
+        "fields": {
+          "type": "Small Port",
+          "name": "Seyakha",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "native_anchor_center": [
+          5026,
+          5371
+        ],
+        "native_hex_crop_sha256": "2ce17847cd9ee145d4aeee93fdec7306c93f530978797272c07bd5e3b74e7434",
+        "native_no_crossing_strip_hashes": [
+          "03cd13f841bf46dec9ac7b768487b3888bd83c5e492ffa67e8472691b81f6a15",
+          "d97a08c6fbafd603e792b92d0d0890454a2e08d205074d419ef0854914128074",
+          "0bc2d5dbc685d29ed8e696a262cdc2c5a93f22ae0e7d864220f74509fa2bfe8c",
+          "7a6d7718206dfb9c2da6a5682e8e3d088f9b063c7578e3a6a1f3805376943a04",
+          "bdaf753f069707dc8226c5d39cbf93818a1e539b0632d37759ec9ae98d71cb26",
+          "89f07fcb18952cb7174e1f4dabde2775cc55d1dbf0f5f0cafad4c308df51be6b"
+        ]
+      },
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        65,
+        22
+      ],
+      "panel": 2,
+      "sheet": "parentfreeportmap3-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "e60cda90b95938c953cbed167895f8848ccb78edd17f43a3c571dd0083c4d997",
+      "terrain": [
+        "Lakes"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        2,
+        3,
+        2,
+        1,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [
+        72.82938992150838,
+        23.0,
+        11.930281243171223,
+        47.737609288562176,
+        72.0,
+        28.20605800029277
+      ],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Varandey",
+        "Point of Interest"
+      ],
+      "reviewed_port": {
+        "fields": {
+          "type": "Small Port",
+          "name": "Varandey",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "native_anchor_center": [
+          2762,
+          7268
+        ],
+        "native_hex_crop_sha256": "828130bf4479103f920dfef0dd373478a2eaa33a23171ecec149cb8d9b1e1c72",
+        "native_no_crossing_strip_hashes": [
+          "8f589cd29d387aa9299f4af01ee73363bfcc43725f2dbf30ddece0aed8ef5e11",
+          "cd1460a8ea9e5db9f1cb45e8ce0091cdc5179b46631d8654c128aa5d4215c520",
+          "28643e4ca07d2bcbb5c28332b2db20a0ba6dc666d2467be31c4990b6592486e1",
+          "6a8c48c29b94b53b844cff33eb02b5f3e67704662443739870e1ebc29b4ce1be",
+          "8f155e638be5471758737be21fd7eac8e6649a167c00a45ccaa2a6caad1ee00f",
+          "cd999817b0a5253810c2032ae740ef4048cf997e43067b93354fe28684466a89"
+        ]
+      },
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        73,
+        16
+      ],
+      "panel": 3,
+      "sheet": "parentfreeportmap3-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "e60cda90b95938c953cbed167895f8848ccb78edd17f43a3c571dd0083c4d997",
+      "terrain": [
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "0": "Major River",
+        "1": "Major River",
+        "2": "Major River",
+        "4": "Major River"
+      },
+      "water_widths": [
+        [
+          0,
+          15
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          0,
+          14
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Oskolkovo",
+        "Point of Interest"
+      ],
+      "reviewed_port": {
+        "fields": {
+          "type": "Small Port",
+          "name": "Oskolkovo",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "native_anchor_center": [
+          2027,
+          8187
+        ],
+        "native_hex_crop_sha256": "346741f4ea14fbf1f4e4a6f9ec077ca132d696927609ecf8680992ce7c33ea61",
+        "native_no_crossing_strip_hashes": [
+          "80c1b0226c81d119c2c40f02879307fdda2a33af142ede281b78136ec6d9a6b8",
+          "587993c1a16d1b81d32ae44f8855a224c547da159516222b1a50eba0b7f8930c",
+          "a1c6ad62706e1429fe2b706dc5f51c72ed35ebc276ade48cf96ed811da0fba5a",
+          "8466eb733615a3fbc8edbe55493219265f4bcc12d34c9d2fa02db0eae80594d3",
+          "cae99e47e362b8ef35084ee65d5d392f3d9a3c8a434a3cfb86930305362b421f",
+          "e52560a559da10ed30798b45ce595f2b3cb46af8472bb211559f2b27d9818400"
+        ]
+      },
+      "paired": [],
+      "observations": [
+        {
+          "side": 0,
+          "neighbor_key": [
+            "Map 3",
+            "FB-RH",
+            72,
+            17
+          ],
+          "neighbor_side": 3,
+          "field": "waterway",
+          "value": "Major River"
+        },
+        {
+          "side": 1,
+          "neighbor_key": [
+            "Map 3",
+            "FB-RH",
+            73,
+            17
+          ],
+          "neighbor_side": 4,
+          "field": "waterway",
+          "value": "Major River"
+        },
+        {
+          "side": 2,
+          "neighbor_key": [
+            "Map 3",
+            "FB-RH",
+            74,
+            17
+          ],
+          "neighbor_side": 5,
+          "field": "waterway",
+          "value": "Major River"
+        },
+        {
+          "side": 4,
+          "neighbor_key": [
+            "Map 3",
+            "FB-RH",
+            73,
+            15
+          ],
+          "neighbor_side": 1,
+          "field": "waterway",
+          "value": "Major River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        55,
+        46
+      ],
+      "panel": 4,
+      "sheet": "parentfreeportmap3-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "e60cda90b95938c953cbed167895f8848ccb78edd17f43a3c571dd0083c4d997",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        1,
+        3,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Mys Kamennyy",
+        "Point of Interest"
+      ],
+      "reviewed_port": {
+        "fields": {
+          "type": "Small Port",
+          "name": "Mys Kamennyy",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "native_anchor_center": [
+          6031,
+          6171
+        ],
+        "native_hex_crop_sha256": "eb53287dbe728d5761e2f092891f7d1833b4784cdadb68edaae655011e688d2c",
+        "native_no_crossing_strip_hashes": [
+          "093d47675b0a4b6759772af88f93cb88469a9f19f63c6aba5511ce77a28b1326",
+          "76e1e698dfd20fb8ea64bfaf7f8528c772b10bf606aaee2585498714dfaaaef4",
+          "18db9bc0b599afa6b96022c6e542dceee9ac8a3c8637c4cca57a56d3aceedd55",
+          "6c31df72dd5c748cd036286d491f48bf1d4f47061371a68c761b2b4ba0a5850c",
+          "5dd65ac565e23aa27a34751caf2cefe4f1ab60e75869ab6550c3bbdce75784a2",
+          "ffa5023eca4e0e7942ac3e80a0c79615cb9b83bf1a8808abcbd8d9bffb035100"
+        ]
+      },
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        60,
+        47
+      ],
+      "panel": 5,
+      "sheet": "parentfreeportmap3-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "e60cda90b95938c953cbed167895f8848ccb78edd17f43a3c571dd0083c4d997",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Novy Port",
+        "Point of Interest"
+      ],
+      "reviewed_port": {
+        "fields": {
+          "type": "Small Port",
+          "name": "Novy Port",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "native_anchor_center": [
+          6083,
+          6691
+        ],
+        "native_hex_crop_sha256": "634c273d891e869e11f0091c7a3af1aca15ba2435fdf694e8624143d2ec1e095",
+        "native_no_crossing_strip_hashes": [
+          "a82e2f09d94a57f2012fc23b896d9de2d621d0cd337e3baa32e47aec8b2d155e",
+          "a54cb82c2530bef78eabcbb98846f2ae7309d932a52cb5d5319bb87968401b7e",
+          "547344d68356f432c70cd521f40a45c7d916f99bdc4b5a9cbe338852d2d420fe",
+          "848f3464d174f10cbf59d5110de398909ef25dc7a1ece707cfe620f13477a5b0",
+          "cc0eafccfad592e496b370a767743c0f1b3806232cdda0e10cf36f33cfdf054c",
+          "47cf2462532dc06c94c69ae86d6d5175fa805e546dd4b9fa14a56cabc73a80fe"
+        ]
+      },
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "d09b74ac4ec291a6e95d8d86f35af0a41814b1a975d047a239659ad3e5491ea1",
+  "transport_sha256": "333d909d98b9715a4d663391a0fe1c067587b2ad7fcf5e9915d0a17d4298d6bb",
+  "reviews": [
+    {
+      "sheet": "parent-checked-port-names-01.png",
+      "image_sha256": "39ce5fd68faed2260b87821a5e32b9abe2140b868b6017e6fe48ae00a2544f39"
+    },
+    {
+      "sheet": "parent-checked-port-names-02.png",
+      "image_sha256": "e61b5baad7a6b54263e12cff78a2907e2f1af3f2f163659e730a0317e87a5f2a"
+    }
+  ],
+  "shoreline_signoffs": "tmp\\target24197\\parent_ports_with_no_land_crossings_rebased.json",
+  "shoreline_checks": [
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        48,
+        40
+      ],
+      "native_water_percentage_by_side": {
+        "0": 55
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        65,
+        22
+      ],
+      "native_water_percentage_by_side": {
+        "0": 100,
+        "3": 67,
+        "4": 100,
+        "5": 96
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        73,
+        16
+      ],
+      "native_water_percentage_by_side": {}
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        55,
+        46
+      ],
+      "native_water_percentage_by_side": {
+        "0": 100,
+        "1": 74,
+        "2": 100,
+        "3": 37,
+        "5": 47
+      }
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-SH",
+        60,
+        47
+      ],
+      "native_water_percentage_by_side": {
+        "1": 100
+      }
+    }
+  ]
+}

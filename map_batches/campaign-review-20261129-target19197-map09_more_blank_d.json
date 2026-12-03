@@ -1,0 +1,228 @@
+{
+  "source": "native_visual_20261129_target19197",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Each included native panel was visually checked against UICFB PDF page 4 for source ground, any visible settlements and shared features, and each of the six crossing approaches. The existing data and reciprocal endpoint guards remain active.",
+  "manifest": "tmp\\target19197\\long09later-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 19183,
+    "terrain_verified": 20395,
+    "details_verified": 19290,
+    "transport_verified": 21766
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 19184,
+    "terrain_verified": 20396,
+    "details_verified": 19291,
+    "transport_verified": 21767
+  },
+  "backup": "mapping_backups\\before-native-20261129-target19197-map09_more_blank_d-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        1,
+        45
+      ],
+      "before": {
+        "weather_zone": "CC37",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "after": {
+        "weather_zone": "CC37",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        2,
+        45
+      ],
+      "before": {
+        "weather_zone": "CC37"
+      },
+      "after": {
+        "weather_zone": "CC37",
+        "surface": "Land",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target19197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target19197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target19197",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        3,
+        44
+      ],
+      "before": {
+        "weather_zone": "CC35",
+        "hexsides": {
+          "2": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "after": {
+        "weather_zone": "CC35",
+        "hexsides": {
+          "2": {
+            "border": "Internal Border"
+          },
+          "0": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        2,
+        45
+      ],
+      "panel": 34,
+      "sheet": "fresh-long09later-04.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "34cab9750b0be1d535d7b5c064622d6e6a1b41219a8b3e947f1308e060fff82e",
+      "terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        2,
+        1,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "0": "Minor River",
+        "3": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [
+        {
+          "side": 0,
+          "neighbor_key": [
+            "Map 9",
+            "FB-SF",
+            1,
+            45
+          ],
+          "neighbor_side": 3,
+          "field": "waterway",
+          "value": "Minor River"
+        },
+        {
+          "side": 3,
+          "neighbor_key": [
+            "Map 9",
+            "FB-SF",
+            3,
+            44
+          ],
+          "neighbor_side": 0,
+          "field": "waterway",
+          "value": "Minor River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "96ec64126f073472cec2a3acf2e98c6e0eb5f3e1169027611e95a98e4c4eb9ab",
+  "transport_sha256": "12a7079005580980f679b47345ec9495f7fd53487e6c2aed529a099b3355f8e4"
+}

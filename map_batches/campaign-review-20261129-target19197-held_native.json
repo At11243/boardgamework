@@ -1,0 +1,138 @@
+{
+  "source": "native_visual_20261129_target19197",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Native direct review of Steppe texture, ordinary sides and empty crossings against UICFB PDF page 4. This one ready native panel was held at the prior checkpoint cap.",
+  "manifest": "tmp\\target19197\\held-native-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 18197,
+    "terrain_verified": 19449,
+    "details_verified": 18304,
+    "transport_verified": 20683
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 18198,
+    "terrain_verified": 19449,
+    "details_verified": 18305,
+    "transport_verified": 20684
+  },
+  "backup": "mapping_backups\\before-native-20261129-target19197-held_native-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        3,
+        56
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126"
+      },
+      "after": {
+        "weather_zone": "CC",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target19197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target19197"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        3,
+        56
+      ],
+      "panel": 48,
+      "sheet": "dino11-route-candidate-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "fbb4d3de656cd5adb1f54379f7110511808ca092587637d24510482722cfaed5",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        3,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "3819cfafc599b1bce3dc4a41e4b80930944f058c9c6f31dca5898e870d405af3",
+  "transport_sha256": "0bcc71ee65699951b2372ad3ec85be498fac7201f61ebdb597ab649b80e2d221"
+}

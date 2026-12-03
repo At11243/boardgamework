@@ -1,0 +1,831 @@
+{
+  "source": "native_visual_20261129_target21697",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Each included native panel was visually checked against UICFB PDF page 4 for source ground, any visible settlements and shared features, and each of the six crossing approaches. The existing data and reciprocal endpoint guards remain active.",
+  "manifest": "tmp\\target21697\\quiet-final-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 21692,
+    "terrain_verified": 22636,
+    "details_verified": 21731,
+    "transport_verified": 24349
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 21694,
+    "terrain_verified": 22638,
+    "details_verified": 21733,
+    "transport_verified": 24349
+  },
+  "backup": "mapping_backups\\before-native-20261130-target21697-last_ready_details_rebased-20261128.zip",
+  "deferred": [
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        75,
+        31
+      ],
+      "panel": 1,
+      "sheet": "finishlastvold-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "73e002a87bce4f25d9aefd21e8cfbdfe261d0392fc25bb94a761d47ab2e6ba0d",
+      "terrain": [
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        1,
+        2,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "1": "Minor River",
+        "2": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "reasons": [
+        "Side 2: a protected waterway value is 'None'.",
+        "Side 2: a verified endpoint lacks Minor River."
+      ]
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        44,
+        59
+      ],
+      "panel": 2,
+      "sheet": "finishlastvold-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "73e002a87bce4f25d9aefd21e8cfbdfe261d0392fc25bb94a761d47ab2e6ba0d",
+      "terrain": [
+        "Desert"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        3,
+        2,
+        2,
+        2,
+        1,
+        6
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "reasons": [
+        "Side 5: ink-width check flags the artwork interpretation."
+      ]
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        39,
+        44
+      ],
+      "panel": 5,
+      "sheet": "finishlastvold-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "73e002a87bce4f25d9aefd21e8cfbdfe261d0392fc25bb94a761d47ab2e6ba0d",
+      "terrain": [
+        "Hills"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        7,
+        1,
+        2,
+        2,
+        1,
+        7
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "reasons": [
+        "Side 0: ink-width check flags the artwork interpretation.",
+        "Side 5: ink-width check flags the artwork interpretation."
+      ]
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        30,
+        29
+      ],
+      "panel": 8,
+      "sheet": "finishlastvold-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "73e002a87bce4f25d9aefd21e8cfbdfe261d0392fc25bb94a761d47ab2e6ba0d",
+      "terrain": [
+        "Hills"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        8,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "3": "Wadi",
+        "4": "Wadi"
+      },
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "reasons": [
+        "Side 3: ink-width check flags the artwork interpretation."
+      ]
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        23,
+        13
+      ],
+      "panel": 9,
+      "sheet": "finishlastvold-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "73e002a87bce4f25d9aefd21e8cfbdfe261d0392fc25bb94a761d47ab2e6ba0d",
+      "terrain": [
+        "Mountain"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        2,
+        2,
+        8,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "5": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "reasons": [
+        "Side 4: ink-width check flags the artwork interpretation."
+      ]
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        41,
+        43
+      ],
+      "panel": 10,
+      "sheet": "finishlastvold-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "73e002a87bce4f25d9aefd21e8cfbdfe261d0392fc25bb94a761d47ab2e6ba0d",
+      "terrain": [
+        "Mountain"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        6,
+        2,
+        2,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "5": "Minor River",
+        "2": "Wadi",
+        "3": "Wadi"
+      },
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          7
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "reasons": [
+        "Side 2: ink-width check flags the artwork interpretation."
+      ]
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        31,
+        39
+      ],
+      "panel": 12,
+      "sheet": "finishlastvold-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 06.FB.png",
+        "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+      },
+      "sheet_sha256": "73e002a87bce4f25d9aefd21e8cfbdfe261d0392fc25bb94a761d47ab2e6ba0d",
+      "terrain": [
+        "Mountain"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        1,
+        6,
+        1,
+        2,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "4": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "reasons": [
+        "Side 1: ink-width check flags the artwork interpretation."
+      ]
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-QE",
+        21,
+        8
+      ],
+      "panel": 14,
+      "sheet": "finishlastvold-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "73e002a87bce4f25d9aefd21e8cfbdfe261d0392fc25bb94a761d47ab2e6ba0d",
+      "terrain": [
+        "Mountain"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        1,
+        1,
+        2,
+        7
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [
+        2
+      ],
+      "high_band_check": [
+        2
+      ],
+      "settlement": null,
+      "reasons": [
+        "Side 5: ink-width check flags the artwork interpretation."
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        30,
+        21
+      ],
+      "before": {
+        "weather_zone": "HC",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Turkey"
+      },
+      "after": {
+        "weather_zone": "HC",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Turkey",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target21697",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target21697"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-SD",
+        47,
+        61
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Iran"
+      },
+      "after": {
+        "weather_zone": "CD",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Iran",
+        "surface": "Land",
+        "terrain": [
+          "Stony Desert"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target21697",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target21697"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 12",
+        "MN-SD",
+        47,
+        61
+      ],
+      "panel": 3,
+      "sheet": "finishlastvold-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "73e002a87bce4f25d9aefd21e8cfbdfe261d0392fc25bb94a761d47ab2e6ba0d",
+      "terrain": [
+        "Stony Desert"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        2,
+        2,
+        2,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        30,
+        21
+      ],
+      "panel": 6,
+      "sheet": "finishlastvold-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "73e002a87bce4f25d9aefd21e8cfbdfe261d0392fc25bb94a761d47ab2e6ba0d",
+      "terrain": [
+        "Hills"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        4
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "43bbd1b97362ec341567969917af648e7f2ec3f43d45d22e61dbdd09b9bdc729",
+  "transport_sha256": "709e38c44d97859b41cdc1c0eaf3508f1a057e6a55bd5f607ca9304e62bc5612"
+}

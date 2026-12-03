@@ -4,12 +4,21 @@ from fractions import Fraction
 
 from counters.counter_faces import identified_face
 from counters.counter_state import stack_ids
+from game.artillery_effects import artillery_stack
+from game.ground_special_effects import active_kind
+from game.soviet_opening import campaign_stacking, guided_invasion_turn, shock_artillery_cover
+from game.soviet_politics import politics_history, soviet_ground
+from rules.armour_engineers import combat_points
 from rules.combat_odds import printed_ground_strength, supply_adjusted_ground_strength
 from rules.foundations import to_fraction
-from rules.movement import classify_ground_unit_movement, resolve_terrain_tec_key
-from rules.overrun import OVERRUN_WINDOWS, overrun_loss, overrun_odds, overrun_roll_type, overrun_surcharge
+from rules.movement import classify_campaign_movement, resolve_terrain_tec_key
+from rules.overrun import (
+    OVERRUN_WINDOWS, july_shock_review, opening_shock_odds, opening_shock_usage, overrun_loss, overrun_odds, overrun_roll_type,
+    overrun_surcharge,
+)
+from rules.weather import parse_climate_zone
 from rules.opening_setup import opening_movement_restriction
-from rules.turn_sequence import current_substep, evaluate_hex_stacking, phasing_side
+from rules.turn_sequence import current_substep, phasing_side
 from maps.mapping_fields import terrain_component_verified
 
 ROAD_TYPES = {"Tarmac Road", "Metalled Road", "Gravel Road"}
@@ -22,7 +31,8 @@ OVERRUN_SETTLEMENTS = {"None", "Town", "Large Town", "Point of Interest", "Small
 class GroundOverrun:
     def __init__(self, view, target, attacker_ids, *, attack_values, defence, settlement=None, fort=None,
                  use_road=False, line_usable=False, river_success=False, blockade=False,
-                 hq_supply=False, exceptions_reviewed=False, airborne_stop=(), retreat_first=False):
+                 hq_supply=False, exceptions_reviewed=False, airborne_stop=(), retreat_first=False,
+                 opening_shock=False, july_shock=False):
         self.turn = deepcopy(view.turn_state)
         self.original = deepcopy(view.units)
         self.root = view.counter_project_dir
@@ -84,7 +94,7 @@ class GroundOverrun:
         self.modes = {}
         self.entry = {}
         attackers_sp = Fraction(0)
-        attack = Fraction(0)
+        attack, ase = Fraction(0), Fraction(0)
         river = False
         for uid in self.attackers:
             unit = self.original[uid]
@@ -96,7 +106,7 @@ class GroundOverrun:
             if view.overrun_movement_ended(unit):
                 raise ValueError(f"{unit['name']} must finish this movement window.")
             face = identified_face(unit, unit.get("face_assignment") or definition, view.counter_project_dir)
-            info = classify_ground_unit_movement(definition, active_face=face)
+            info = classify_campaign_movement(definition, unit, active_face=face)
             if info["status"] != "allowed" or info["value"].get("is_rail_only"):
                 raise ValueError(f"{unit['name']} needs a verified overland movement allowance.")
             self.info[uid] = info["value"]
@@ -133,7 +143,12 @@ class GroundOverrun:
             uphill = (crossing["coastal_cliff"] == "Present" or
                       crossing["escarpment"] == "Present" and crossing["higher_ground"] == "Neighbor hex")
             attack += rating / (2 if settlement in ("Town", "Large Town") or uphill else 1)
-            attackers_sp += view.combat_stacking_points(definition, face, unit["name"])
+            points = view.combat_stacking_points(definition, face, unit["name"])
+            attackers_sp += points
+            if opening_shock or july_shock:
+                descriptors = (definition.get("ground", {}).get(face, {}).get("descriptors")
+                               or definition.get("faces", {}).get(face, {}).get("descriptors") or ())
+                ase += combat_points(active_kind(definition, face), "Heavy" in descriptors, points, (1941, 6, 2))[0]
             context = {"definitions": self.definitions, "unit_side": self.side, "mode": mode, "ezoi": {},
                        "enemy_ground_hexes": view.enemy_ground_hexes(self.side, self.definitions) - {target},
                        "zoi_units": {k: u for k, u in self.original.items() if k not in self.defenders},
@@ -163,14 +178,36 @@ class GroundOverrun:
         base_defence = to_fraction(defence)
         defence = base_defence * (2 if fort >= 2 else 1)
         self.odds = overrun_odds(attack, defence, operational="Operational" in self.modes.values())
-        if 1 <= self.odds <= 6 and any(not (info["is_motorised"] or info["is_semi_motorised"])
+        if 1 <= self.odds <= 6 and not opening_shock and any(
+                                     not (info["is_motorised"] or info["is_semi_motorised"])
                                      for info in self.info.values()):
             raise ValueError("At 6:1 or less every overrunning unit must be Motorised or Semi-Motorised.")
         if 1 <= self.odds < 4 and not blockade:
             raise ValueError("The 1:1 through 3:1 bands require a confirmed qualifying blockade relief.")
         self.weak_defence = not defence or all(self.weak_unit(uid) for uid in self.defenders)
-        self.roll_type = overrun_roll_type(self.odds, weak_defence=self.weak_defence)
-        if retreat_first:
+        self.opening_shock = opening_shock
+        self.defenders_hold = False
+        shock_evidence = {}
+        if opening_shock or july_shock:
+            allowed_turns = (1,) if opening_shock else (2, 3)
+            if (opening_shock and july_shock or guided_invasion_turn(view) not in allowed_turns or retreat_first or not all(
+                soviet_ground(view, self.definitions[self.original[uid]["type_id"]]) for uid in self.defenders
+            )):
+                raise ValueError("Apply the dated Axis shock option against a Soviet stack in the guided invasion.")
+        if opening_shock:
+            self.odds = opening_shock_odds(self.turn, self.odds, ase)
+            shock_evidence["opening_shock_ase"] = str(ase)
+        if july_shock:
+            defender_sp = sum(
+                view.combat_stacking_points(self.definitions[unit["type_id"]], view.effective_unit_face(unit), unit["name"])
+                for unit in (self.original[uid] for uid in self.defenders)
+            )
+            review = {"ase": str(ase), "zone": parse_climate_zone(props.get("weather_zone")), "defender_sp": str(defender_sp)}
+            self.defenders_hold = july_shock_review(self.turn, self.odds, review)
+            shock_evidence["july_shock"] = review
+        self.loss_odds = Fraction(10) if july_shock else self.odds
+        self.roll_type = overrun_roll_type(self.loss_odds, weak_defence=self.weak_defence)
+        if retreat_first or opening_shock:
             self.roll_type = None
         self.attacking_sp = attackers_sp
         self.factors = (attack, defence)
@@ -179,6 +216,11 @@ class GroundOverrun:
                        "blockade": blockade, "hq_supply": hq_supply,
                        "attack_inputs": {uid: str(to_fraction(attack_values[uid])) for uid in self.attackers},
                        "defence_input": str(base_defence)}
+        if shock_evidence:
+            self.review.update(shock_evidence)
+            candidate = {"kind": "ground_overrun", "payload": {"before_turn": self.turn, "attackers": self.attackers,
+                                                              "review": self.review}}
+            opening_shock_usage([*politics_history(view), candidate])
         self.costs = {}
         for uid in self.attackers:
             entry, remaining = self.entry[uid]
@@ -187,7 +229,8 @@ class GroundOverrun:
             if not self.attack_id and (total > remaining or remaining <= 0):
                 raise ValueError(f"{self.original[uid]['name']} needs {total} MP and has {remaining} MP remaining.")
             self.costs[uid] = {"entry": str(entry), "surcharge": surcharge, "total": str(total)}
-        self.check_stacking(view, self.attackers)
+        if not self.defenders_hold:
+            self.check_stacking(view, self.attackers)
 
     def crossing(self, view, origin, props):
         source = view.map_definitions.get(origin, {})
@@ -235,20 +278,27 @@ class GroundOverrun:
         units = self.original if units is None else units
         entries = [{"definition": self.definitions[units[uid]["type_id"]],
                     "active_face": view.effective_unit_face(units[uid])} for uid in attackers]
-        result = evaluate_hex_stacking(view.map_definitions.get(self.target), entries)
+        result = campaign_stacking(view, view.map_definitions.get(self.target), entries)
         if result["status"] != "allowed":
             raise ValueError(result["explanation"])
 
     def losses(self, roll):
-        if self.retreat_first:
+        if self.retreat_first or self.opening_shock:
             return Fraction(0), False
-        return overrun_loss(self.odds, self.attacking_sp, roll, weak_defence=self.weak_defence)
+        return overrun_loss(self.loss_odds, self.attacking_sp, roll, weak_defence=self.weak_defence)
 
 
 def overrun_strength_input(view, unit, definition, *, attacking):
     """Populate the reviewed starting factor. The player confirms Rule 10 adjustments."""
     face = identified_face(unit, unit.get("face_assignment") or definition, view.counter_project_dir)
     supplied = supply_adjusted_ground_strength(definition, face, view.ground_supply_status(unit), attacking=attacking)
-    if supplied is not None:
-        return supplied
-    return printed_ground_strength(definition, face, attacking=attacking)
+    value = supplied if supplied is not None else printed_ground_strength(definition, face, attacking=attacking)
+    if value is not None and guided_invasion_turn(view) == 1 and soviet_ground(view, definition):
+        definitions = view.load_unit_definitions_lookup()
+        roles = artillery_stack(view, unit["hex_key"], "allied", definitions)[0]
+        cover = shock_artillery_cover(view, roles, definitions)
+        if cover is None:
+            return None
+        if not cover:
+            value /= 2
+    return value

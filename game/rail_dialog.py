@@ -6,8 +6,9 @@ from PySide6.QtWidgets import (QAbstractItemView, QCheckBox, QComboBox, QDialog,
                               QVBoxLayout, QWidget)
 
 from game.rail_work import RailNetwork, RailWork
+from rules.movement import MOVEMENT_MODE_MULTIPLIERS
 from rules.rail import BRIDGE_RULINGS, GAUGES, NATIONAL_GAUGES, rail_segment, rail_trip_cost
-from rules.rail_capacity import CHART_NETWORKS, CapacityLedger, network_label
+from rules.rail_capacity import CAPTURED_SOVIET_RAIL, CHART_NETWORKS, CapacityLedger, network_label
 from rules.sides import nationality_key
 from rules.turn_sequence import phasing_side
 
@@ -15,7 +16,7 @@ from rules.turn_sequence import phasing_side
 class RailOperationsDialog(QDialog):
     def __init__(self, view, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("Railway Operations")
+        self.setWindowTitle("Railway & Port Operations")
         self.resize(700, 495)
         self.view, self.rail = view, RailWork(view)
         layout = QVBoxLayout(self)
@@ -26,7 +27,7 @@ class RailOperationsDialog(QDialog):
         layout.addWidget(self.tabs)
         travel, work, networks = QWidget(), QWidget(), QWidget()
         self.tabs.addTab(travel, "Rail Movement")
-        self.tabs.addTab(work, "Rail Work")
+        self.tabs.addTab(work, "Rail & Port Work")
         self.tabs.addTab(networks, "Network Review")
         if selected is None:
             self.tabs.setCurrentWidget(work)
@@ -65,6 +66,8 @@ class RailOperationsDialog(QDialog):
             ("Break rail through this hex (1 MP)", "break"),
             ("Record a resolved break from air, naval fire or partisan action", "record_break"),
             ("Railway Engineer repairs break (½ MP)", "repair"),
+            ("Engineer repairs a marshalling-yard hit", "yard_repair"),
+            ("Engineer repairs a port hit", "port_repair"),
             ("Railway Engineer regauges one line", "regauge"),
             ("Record a rail bridge ruling", "bridge"),
         ):
@@ -75,16 +78,20 @@ class RailOperationsDialog(QDialog):
         for condition, description in BRIDGE_RULINGS.items():
             self.bridge.addItem(description, condition)
         self.cost = QLineEdit()
+        self.port_weather = QComboBox()
+        for label, code in (("Use recorded weather", None), ("Good", "G"), ("Poor", "P"), ("Severe", "S")):
+            self.port_weather.addItem(label, code)
         self.work_note = QLineEdit()
         self.work_note.setPlaceholderText("Record eligibility, national limits, completed work or the resolved bridge result")
         self.work_status = QLabel()
         self.work_status.setWordWrap(True)
-        self.work_button = QPushButton("Record Rail Work")
+        self.work_button = QPushButton("Record Work")
         work_form.addRow("Action", self.operation)
         work_form.addRow("Adjoining line", self.segment)
         work_form.addRow("New gauge", self.work_gauge)
         work_form.addRow("Bridge status", self.bridge)
-        work_form.addRow("Additional MP if P&E rate needs a ruling", self.cost)
+        work_form.addRow("MP contribution or reviewed cost", self.cost)
+        work_form.addRow("Port weather if unresolved", self.port_weather)
         work_form.addRow("Player ruling / evidence", self.work_note)
         work_form.addRow(self.work_status)
         work_form.addRow(self.work_button)
@@ -168,8 +175,10 @@ class RailOperationsDialog(QDialog):
             path, _, points = self.routes[tuple(destination)]
             rate, bank, rail_only, mode, capacity = self.travel_inputs
             spent, remaining = rail_trip_cost(sum(points), rate, bank, rail_only)
+            mode_spent = spent * MOVEMENT_MODE_MULTIPLIERS[mode]
+            charge = f"{spent} MP" if mode_spent == spent else f"{spent} tactical MP ({mode_spent} {mode} MP)"
             lines = [" → ".join(self.view.mapped_hex_reference(key) for key in path),
-                     f"{mode} · {spent} MP · {remaining} rail points left on this train",
+                     f"{mode} · {charge} · {remaining} rail points left on this train",
                      f"Train load · {capacity if capacity is not None else 'SP review needed'} SP"]
             quote = self.rail.assess_capacity(path, self.gauge.currentData(), capacity)
             if quote["rows"]:
@@ -200,7 +209,9 @@ class RailOperationsDialog(QDialog):
         self.network_selection.addItem("Choose a network", None)
         for network, (label, nation, size, limit) in CHART_NETWORKS.items():
             if nation in friendly and size == gauge:
-                self.network_selection.addItem(f"{label} · chart {limit} SP", network)
+                summary = (f"{ledger.limit(view.turn_state['game_turn'], network)} SP"
+                           if network == CAPTURED_SOVIET_RAIL else f"chart {limit} SP")
+                self.network_selection.addItem(f"{label} · {summary}", network)
         for network, identity in sorted(ledger.identity.items()):
             if identity == (gauge, side):
                 self.network_selection.addItem(network_label(network), network)
@@ -235,7 +246,7 @@ class RailOperationsDialog(QDialog):
             return
         ledger = CapacityLedger(RailNetwork(self.view).entries)
         turn = self.view.turn_state["game_turn"]
-        limit = ledger.limit(turn, network)
+        limit = ledger.limit(turn, network, window=self.view.movement_window())
         used = ledger.spent(turn, network)
         self.network_status.setText(f"Game Turn {turn} · {used} SP spent · "
                                     + (f"{limit - used} SP left" if limit is not None else "capacity needs review"))
@@ -293,11 +304,16 @@ class RailOperationsDialog(QDialog):
         self.segment.setEnabled(operation in ("regauge", "bridge"))
         self.work_gauge.setEnabled(operation == "regauge")
         self.bridge.setEnabled(operation == "bridge")
-        self.cost.setEnabled(operation == "regauge" and self.rail.selected_nation() not in ("germany", "german", "italy", "italian"))
+        self.cost.setEnabled(operation == "port_repair" or
+                             operation == "regauge" and self.rail.selected_nation() not in ("germany", "german", "italy", "italian"))
+        self.port_weather.setEnabled(operation == "port_repair")
         network = RailNetwork(self.view)
         notes = [network.state.hex_break(self.view.selected_hex_key)]
         if operation in ("regauge", "repair"):
             notes.append("Completed work becomes available at the start of the next owning Player Turn.")
+        if operation == "port_repair":
+            notes = ["Completed port repairs restore capacity next Game Turn. Leave MP blank to use the available "
+                     "whole MPs needed for the hit, or enter a contribution to combine with another engineer this phase."]
         if operation == "regauge":
             notes.append("Review P&E authority, route and annual limits, and any RMY or Rail HQ conditions before recording.")
         if self.segment.isEnabled() and (segment := self.segment.currentData()):
@@ -310,7 +326,8 @@ class RailOperationsDialog(QDialog):
         try:
             self.rail.work(self.operation.currentData(), self.work_note.text(),
                            segment=(tuple(segment[0]), tuple(segment[1]), segment[2]) if segment else None,
-                           gauge=self.work_gauge.currentData(), bridge=self.bridge.currentData(), cost=self.cost.text())
+                           gauge=self.work_gauge.currentData(), bridge=self.bridge.currentData(), cost=self.cost.text(),
+                           reviewed_weather=self.port_weather.currentData())
         except ValueError as error:
             self.work_status.setText(str(error))
             return

@@ -1,0 +1,126 @@
+"""R16a 13.D and 13.M.5, printed pp87 and 91 / PDF pp89 and 93."""
+from fractions import Fraction
+from math import ceil, lcm
+
+from rules.foundations import to_fraction
+from rules.naval_cargo import convoy_load
+from rules.naval_combat import damage_adjusted_gunnery, naval_success, transit_weather_effects
+from rules.naval_night import night_check
+
+
+def scatter_losses(gunnery, rounds, evaded, night, radar):
+    gunnery = to_fraction(gunnery)
+    if (gunnery < 0 or type(rounds) is not int or not 0 <= rounds <= 4
+            or any(type(flag) is not bool for flag in (evaded, night, radar)) or (evaded and rounds)):
+        raise ValueError("Review the attacking gunnery, screening rounds and escort outcome.")
+    losses = gunnery * Fraction(50 if evaded else 20 - 5 * rounds, 100)
+    return ceil(losses / (2 if night and not radar else 1))
+
+
+def scatter_gunnery(profiles):
+    """R16a 13.D.1.a, 13.M.1 and 13.N.2. Total effective fleet gunnery."""
+    if not isinstance(profiles, dict) or any(not isinstance(profile, dict) for profile in profiles.values()):
+        raise ValueError("Record the attacking ships' gunnery evidence.")
+    return {uid: damage_adjusted_gunnery(profile, profile.get("protection"))
+            * (Fraction(1, 5) if profile["ngs_spent"] else 1) for uid, profile in profiles.items()}
+
+
+def scattering_light(order, month, zone, roll):
+    if (not isinstance(order, dict) or order.get("mode") not in ("default", "attempt", "reviewed")
+            or any(type(order.get(key)) is not bool for key in ("night", "radar", "nnct"))
+            or type(order.get("polar_modifier")) is not int or type(month) is not int or not 1 <= month <= 12):
+        raise ValueError("Review the convoy's light conditions, radar, and night training.")
+    if order["mode"] == "reviewed":
+        die, active = None, order["night"]
+    else:
+        die, active = night_check(order["mode"] == "attempt", month, zone, order["polar_modifier"], roll)
+    return {"order": order, "month": month, "zone": zone, "roll": die, "active": active,
+            "exempt": order["radar"] or order["nnct"]}
+
+
+def escort_evasion(speeds, source, convoy, lift, sea, modifier, die):
+    """R16a 13.C and 13.D.1.d use the slowest escort, ignoring the transported NSPs."""
+    if type(modifier) is not int or not isinstance(speeds, list) or len(speeds) != 2:
+        raise ValueError("Record reviewed evasion modifiers and the escort and attacker speeds.")
+    expected = [set(source["members"]), set(convoy["members"]) - set(lift)]
+    limits = []
+    for manifest, members, group in zip(speeds, expected, (source, convoy)):
+        if not members or not isinstance(manifest, dict) or set(manifest) != members:
+            raise ValueError("Escort evasion needs the attacker's ships and at least one reviewed escort.")
+        speed = list(map(to_fraction, manifest.values()))
+        if min(speed) < 0:
+            raise ValueError("Record nonnegative damage-adjusted naval speeds.")
+        limits.append(min(speed) / (4 if group["fuel"] == 0 else 1))
+    difference = limits[1] - limits[0]
+    _, weather_bonus = transit_weather_effects(None, sea)
+    return {"speed_drm": str(difference), "result": naval_success(die, modifier + difference + weather_bonus)}
+
+
+def weighted_draw(weights, digit):
+    """Draw in sorted order so campaign JSON key ordering cannot change the result."""
+    denominator = lcm(*(weight.denominator for weight in weights.values()))
+    slots = [(key, int(weight * denominator)) for key, weight in sorted(weights.items()) if weight > 0]
+    size = sum(count for _, count in slots)
+    if size == 1:
+        return slots[0][0]
+    digits = len(str(size - 1))
+    limit = 10 ** digits
+    value = limit
+    while value >= limit - limit % size:
+        value = 0
+        for _ in range(digits):
+            value = value * 10 + digit()
+    value %= size
+    for key, count in slots:
+        if value < count:
+            return key
+        value -= count
+
+
+def scatter_manifest(lift, cargo, count, digit, ground_loss):
+    remaining = dict(lift)
+    cargo = dict(cargo)
+    capacity = sum(lift.values())
+    for _ in range(min(count, capacity)):
+        ship = weighted_draw({uid: Fraction(points) for uid, points in remaining.items()}, digit)
+        remaining[ship] -= 1
+        lose_lift_step(cargo, capacity, digit, ground_loss)
+        capacity -= 1
+    return remaining, cargo
+
+
+def lose_lift_step(cargo, capacity, digit, ground_loss):
+    weights = {ref: convoy_load(item)[0] for ref, item in cargo.items()}
+    spare = capacity - sum(weights.values())
+    if spare < 0 or capacity < 1:
+        raise ValueError("The manifest exceeds its recorded lift before the loss.")
+    if spare:
+        weights[""] = spare
+    if selected := weighted_draw(weights, digit):
+        lose_cargo(cargo, selected, ground_loss)
+    while sum(convoy_load(item)[0] for item in cargo.values()) > capacity - 1:
+        selected = weighted_draw({ref: convoy_load(item)[0] for ref, item in cargo.items()}, digit)
+        lose_cargo(cargo, selected, ground_loss)
+
+
+def lose_cargo(cargo, key, ground_loss):
+    item = cargo[key]
+    if item["kind"] == "unit":
+        result = ground_loss(item)
+        if result and (companion := result.get("companion_srp")):
+            cargo[f"{key}:srp"] = companion
+            result = {field: value for field, value in result.items() if field != "companion_srp"}
+    elif item["kind"] == "srp":
+        points = to_fraction(item["sp"]) - 1
+        result = {**item, "sp": str(points)} if points > 0 else None
+    else:
+        gsp, thirds = to_fraction(item["gsp"]), item["lp_thirds"]
+        if gsp:
+            gsp = max(0, gsp - 4)
+        else:
+            thirds -= 1
+        result = {**item, "gsp": str(gsp), "lp_thirds": thirds} if gsp or thirds else None
+    if result is None:
+        del cargo[key]
+    else:
+        cargo[key] = result

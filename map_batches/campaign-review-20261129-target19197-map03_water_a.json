@@ -1,0 +1,170 @@
+{
+  "source": "native_visual_20261129_target19197",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Native open water clear of coastline, crossings or boundary marks in each selected hex. Printed bay captions identify the surrounding water without changing its terrain.",
+  "manifest": "tmp\\target19197\\long03-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 18451,
+    "terrain_verified": 19666,
+    "details_verified": 18558,
+    "transport_verified": 20930
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 18453,
+    "terrain_verified": 19668,
+    "details_verified": 18560,
+    "transport_verified": 20932
+  },
+  "backup": "mapping_backups\\before-native-20261129-target19197-map03_water_a-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        58,
+        37
+      ],
+      "before": {
+        "weather_zone": "A56"
+      },
+      "after": {
+        "weather_zone": "A56",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target19197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target19197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target19197"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        69,
+        17
+      ],
+      "before": {
+        "weather_zone": "A54"
+      },
+      "after": {
+        "weather_zone": "A54",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target19197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target19197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target19197"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        58,
+        37
+      ],
+      "panel": 15,
+      "sheet": "fresh-long03-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "5009e984e185a6f71ba01c585008961554c69c64d9fcecb1bc33098c639d830b",
+      "terrain": [
+        "Lake/Sea"
+      ],
+      "surface": "Water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [],
+      "waterways": {},
+      "water_widths": [],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        69,
+        17
+      ],
+      "panel": 41,
+      "sheet": "fresh-long03-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "5009e984e185a6f71ba01c585008961554c69c64d9fcecb1bc33098c639d830b",
+      "terrain": [
+        "Lake/Sea"
+      ],
+      "surface": "Water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [],
+      "waterways": {},
+      "water_widths": [],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "399dd3834a5f5aa9e6f8d6f1b4a6350b6e68b63fbb2e8a9669b60dcab8335133",
+  "transport_sha256": "15bf0c5fa33f2ce8aabce916c4191ff06c448f7a154f61d6592228150267f542"
+}

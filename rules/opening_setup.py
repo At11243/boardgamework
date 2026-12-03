@@ -6,6 +6,7 @@ from itertools import chain
 from maps.campaign_grid_definitions import barbarossa_grids
 from maps.hex_model import printed_hex_number
 from rules.dice import validate_roll
+from rules.coastal_artillery import emplacement_movement_reason
 from rules.turn_sequence import phasing_side
 
 
@@ -76,6 +77,9 @@ def validate_opening_state(state):
     if (not isinstance(state, dict) or state.get("stage") not in OPENING_STAGES
             or not isinstance(state.get("fortified_regions"), dict)):
         raise ValueError("Invalid campaign opening setup progress.")
+    count = state.get("opening_control_hexes", 0)
+    if type(count) is not int or count < 0:
+        raise ValueError("Invalid opening control hex count.")
     for entry_id, result in state["fortified_regions"].items():
         if validate_fortified_region_event(result)["entry_id"] != entry_id:
             raise ValueError("A fortified-region result is assigned to the wrong opening entry.")
@@ -89,6 +93,8 @@ def opening_movement_lock_active(unit, turn):
 
 
 def opening_movement_restriction(unit, turn, *, by_rail=False):
+    if reason := emplacement_movement_reason(unit):
+        return reason
     if unit.get("airfield"):
         return "An airfield stays in its setup hex."
     release = unit.get("opening_manual_release")
@@ -314,15 +320,20 @@ def opening_river_basing(properties, entries):
     return ("Ready" if total <= 5 else "Review"), reason
 
 
-def opening_port_basing(properties, entries):
+def opening_port_basing(properties, entries, *, capacity_override=None):
     """Check normal in-port naval setup under R16a 4.C.8 and C16 printed/PDF p10."""
     port = properties.get("port") or {}
     capacity = PORT_BASING_CAPACITY.get(port.get("type"))
     if capacity is None or not properties.get("port_component_verification_source"):
         return "Review", "This placement needs a port confirmed against the map artwork."
+    if capacity_override is not None:
+        capacity = capacity_override
 
-    sizes = {"CA": 1, "CL": 1, "CLM": 1, "CVS": 1, "SSF": 2, "BD": 2, "BB": 3, "LC": Fraction(1, 10)}
-    sizes.update(dict.fromkeys(("DD", "DE", "DEF", "FAS", "GBF", "ML", "MSF", "TBF"), Fraction(1, 6)))
+    sizes = {"CA": 1, "CL": 1, "CLM": 1, "CVE": 1, "CVF": 1, "CVS": 1, "AO": 1,
+             "ASR": 1, "ASO": 1, "AD": 1, "ST": 1,
+             "SSF": 2, "BD": 2, "CVL": 2, "SL": 2, "BB": 3, "BC": 3, "CV": 3,
+             "LC": Fraction(1, 10), "LB": Fraction(1, 10)}
+    sizes.update(dict.fromkeys(("DD", "DE", "DAV", "DEF", "FAS", "GBF", "ML", "MSF", "TBF"), Fraction(1, 6)))
     total = Fraction()
     for entry in entries:
         definition = entry["definition"]
@@ -332,8 +343,8 @@ def opening_port_basing(properties, entries):
         face = definition.get("naval", {}).get(entry["active_face"], {})
         if definition.get("unit_type") == NAVAL_SHIPPING_POINTS:
             count = face.get("capacity_code")
-            if (face.get("ship_type") != "NSP" or not isinstance(count, str)
-                    or not count.isascii() or not count.isdecimal() or int(count) <= 0):
+            count = count.removesuffix("D") if isinstance(count, str) else ""
+            if (face.get("ship_type") != "NSP" or not count.isascii() or not count.isdecimal() or int(count) <= 0):
                 return "Review", "An NSP counter in this port needs a confirmed number of shipping points."
             total += Fraction(int(count), 10)
             continue

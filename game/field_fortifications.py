@@ -10,10 +10,11 @@ from game.action_history import append_event, field_fortifications
 from maps.mapping_fields import terrain_component_verified
 from rules.field_fortifications import FIELD_EVENT, FIELD_PHASE, construction_rate
 from rules.foundations import to_fraction
-from rules.movement import classify_ground_unit_movement, movement_allowance_for_mode
+from rules.movement import classify_ground_unit_movement
 from rules.opening_setup import opening_movement_restriction
 from rules.sides import nationality_key
 from rules.supply import ground_supply_effects
+from rules.soviet_rail import assigned_factory_engineers
 from rules.turn_sequence import non_phasing_side, phasing_side, unit_stacking_points
 
 
@@ -65,6 +66,7 @@ class FieldWorks:
         side = phasing_side(view.turn_state)
         definitions = view.load_unit_definitions_lookup()
         spent_engineering = self.contributions_this_phase()
+        reserved = assigned_factory_engineers(view.units)
         candidates = {}
         for uid in stack_ids(view.units, site):
             unit = view.units[uid]
@@ -79,6 +81,8 @@ class FieldWorks:
             if (definition.get("review_status") != "Verified" or definition.get("counter_category") != "Ground unit"
                     or view.campaign_unit_side(definition) != side):
                 reason = "Verify the engineer's type and acting side."
+            elif uid in reserved:
+                reason = "This engineer is assigned to Soviet factory commissioning."
             elif reason := opening_movement_restriction(unit, view.turn_state):
                 pass
             elif view.overrun_movement_ended(unit):
@@ -90,10 +94,11 @@ class FieldWorks:
                 finding = classify_ground_unit_movement(definition, active_face=face)
                 if finding["status"] != "allowed" or finding["value"].get("is_rail_only"):
                     reason = "Review the engineer's printed ground movement allowance."
+                elif view.counter_movement_allowance(unit)[1] != "Tactical":
+                    reason = "Construction MPs require Tactical Movement (R16a 7.D.2.b.iii, 7.D.2.c)."
                 else:
                     info = finding["value"]
-                    _, mode = view.counter_movement_allowance(unit)
-                    allowance = to_fraction(movement_allowance_for_mode(info["effective_base_ma"], mode)["value"])
+                    allowance = to_fraction(info["effective_base_ma"])
                     allowance *= ground_supply_effects(supply or unresolved_supply)[0]
                     available = max(0, min(to_fraction(info["printed_ma"]) - spent_engineering[uid],
                                            allowance - view.movement_points_spent(unit)) // 1)

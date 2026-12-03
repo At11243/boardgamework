@@ -1,0 +1,412 @@
+{
+  "source": "native_visual_20261202_target25807",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Each included native panel was visually checked against UICFB PDF page 4 for source ground, any visible settlements and shared features, and each of the six crossing approaches. The existing data and reciprocal endpoint guards remain active.",
+  "manifest": "tmp\\target25807\\further-forts-native-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 25762,
+    "terrain_verified": 26341,
+    "details_verified": 25788,
+    "transport_verified": 28890
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 25763,
+    "terrain_verified": 26342,
+    "details_verified": 25789,
+    "transport_verified": 28890
+  },
+  "backup": "mapping_backups\\before-native-20261202-target25807-next_directional11_rebased-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        18,
+        52
+      ],
+      "before": {
+        "weather_zone": "SA",
+        "hexsides": {
+          "1": {
+            "border": "Future Border"
+          },
+          "0": {
+            "border": "Future Border"
+          },
+          "5": {
+            "border": "Future Border"
+          },
+          "3": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Greece",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Mountain"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target21697",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target21697"
+      },
+      "after": {
+        "weather_zone": "SA",
+        "hexsides": {
+          "1": {
+            "border": "Future Border"
+          },
+          "0": {
+            "border": "Future Border"
+          },
+          "5": {
+            "border": "Future Border"
+          },
+          "3": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Greece",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Mountain"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target21697",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target21697"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        19,
+        51
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Greece",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC",
+        "starting_nation": "Greece",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "fortification": "Fortifications"
+          },
+          "1": {
+            "waterway": "Minor River"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Mountain"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target25807",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target25807"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        19,
+        52
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "hexsides": {
+          "0": {
+            "border": "Future Border"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Greece"
+      },
+      "after": {
+        "weather_zone": "CC",
+        "hexsides": {
+          "0": {
+            "border": "Future Border"
+          },
+          "3": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Greece"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        19,
+        51
+      ],
+      "panel": 1,
+      "sheet": "morefort11-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "6575cdc12714e42a1a3947fbcdd1c6bb14fdebc04551682d05ed5080b27d04ec",
+      "terrain": [
+        "Mountain"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        2,
+        3,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "0": "Minor River",
+        "1": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "reviewed_directional_fortifications": {
+        "5": {
+          "value": "Fortifications",
+          "sources": [
+            {
+              "key": [
+                "Map 11",
+                "FB-PE",
+                19,
+                51
+              ],
+              "side": 5,
+              "protected_bank": "local",
+              "sample_depth": 30,
+              "endpoint_margin": 3,
+              "teeth": [
+                {
+                  "left": 7,
+                  "near": 0,
+                  "width": 10,
+                  "height": 10,
+                  "solid_pixels": 61,
+                  "base_pixels": 26,
+                  "tip_pixels": 13
+                },
+                {
+                  "left": 19,
+                  "near": 0,
+                  "width": 11,
+                  "height": 11,
+                  "solid_pixels": 67,
+                  "base_pixels": 22,
+                  "tip_pixels": 14
+                },
+                {
+                  "left": 33,
+                  "near": 1,
+                  "width": 10,
+                  "height": 10,
+                  "solid_pixels": 53,
+                  "base_pixels": 18,
+                  "tip_pixels": 13
+                }
+              ],
+              "native_strip_sha256": "16ebfd5fa08e7dc3a3837bc29cc2d24d522431336638dc85ba759bec6ecea0a4"
+            },
+            {
+              "key": [
+                "Map 11",
+                "FB-PE",
+                18,
+                51
+              ],
+              "side": 2,
+              "protected_bank": "opposite",
+              "sample_depth": 30,
+              "endpoint_margin": 3,
+              "teeth": [
+                {
+                  "left": 0,
+                  "near": 2,
+                  "width": 10,
+                  "height": 10,
+                  "solid_pixels": 56,
+                  "base_pixels": 22,
+                  "tip_pixels": 13
+                },
+                {
+                  "left": 13,
+                  "near": 0,
+                  "width": 9,
+                  "height": 12,
+                  "solid_pixels": 59,
+                  "base_pixels": 24,
+                  "tip_pixels": 9
+                },
+                {
+                  "left": 26,
+                  "near": 1,
+                  "width": 10,
+                  "height": 10,
+                  "solid_pixels": 53,
+                  "base_pixels": 18,
+                  "tip_pixels": 13
+                }
+              ],
+              "native_strip_sha256": "7df24ab4840a12491128bc7bd9fb24373ecb4a29076d7c41aeb9247211ac0d84"
+            }
+          ],
+          "reference": "UICFB page 4 and R16a 4.A.2"
+        }
+      },
+      "paired": [],
+      "observations": [
+        {
+          "side": 0,
+          "neighbor_key": [
+            "Map 11",
+            "FB-PE",
+            18,
+            52
+          ],
+          "neighbor_side": 3,
+          "field": "waterway",
+          "value": "Minor River"
+        },
+        {
+          "side": 1,
+          "neighbor_key": [
+            "Map 11",
+            "FB-PE",
+            19,
+            52
+          ],
+          "neighbor_side": 4,
+          "field": "waterway",
+          "value": "Minor River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "2511cbe8d8b63dfb905c6448dbadba686b1f15791ebd1adb64cce2fdd91bee17",
+  "transport_sha256": "3d3de046bbf49897a8ce2438df26934ab1e4e4a6e49525d6b63c847e48251ae4",
+  "reviews": [
+    {
+      "sheet": "further-fort-strips-11-01.png",
+      "image_sha256": "36170871f8626ed6f21e7f3c7fc7e547faae56b7da586d56e1c4934f4e8c25d2"
+    },
+    {
+      "sheet": "names-morefort11-01.png",
+      "image_sha256": "5df0b0c10c706156216876aad547d23152e87e2899be80621c4843807fb67efe"
+    }
+  ],
+  "native_centerline_rechecks": [
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        19,
+        51
+      ],
+      "proofs": [
+        {
+          "accepted": false,
+          "coverage": 0.0,
+          "native_span_pixels": [],
+          "source_strip_sha256": "343c180e4ae0e4a9d34f36555e069498904c1755a18ddfba3aaad15227430db7",
+          "side": 5,
+          "native_width": 2,
+          "review": "Visually read as an ordinary grid line."
+        }
+      ]
+    }
+  ]
+}

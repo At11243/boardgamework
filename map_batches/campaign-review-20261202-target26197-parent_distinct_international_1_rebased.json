@@ -1,0 +1,260 @@
+{
+  "source": "native_visual_20261202_target26197",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Visually unambiguous thick continuous International Border. The normal wider stamp includes a neighboring river stroke or artwork. Exact original pigment and native thickness confirm the independent border centerline.",
+  "manifest": "tmp\\target26197\\parent_distinct_international_1-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 25697,
+    "terrain_verified": 26281,
+    "details_verified": 25723,
+    "transport_verified": 28873
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 25698,
+    "terrain_verified": 26281,
+    "details_verified": 25724,
+    "transport_verified": 28873
+  },
+  "backup": "mapping_backups\\before-native-20261202-target26197-parent_distinct_international_1_rebased-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        6,
+        53
+      ],
+      "before": {
+        "weather_zone": "CC14",
+        "hexsides": {
+          "3": {
+            "border": "International Border"
+          }
+        },
+        "starting_nation": "Germany"
+      },
+      "after": {
+        "weather_zone": "CC14",
+        "hexsides": {
+          "3": {
+            "border": "International Border"
+          },
+          "2": {
+            "border": "International Border"
+          }
+        },
+        "starting_nation": "Germany"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        7,
+        53
+      ],
+      "before": {
+        "weather_zone": "CC14",
+        "surface": "Land",
+        "terrain": [
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "after": {
+        "weather_zone": "CC14",
+        "surface": "Land",
+        "terrain": [
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Soviet Union",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target26197",
+        "settlement": {
+          "name": "Dabrowa Bialostocka",
+          "type": "Point of Interest"
+        },
+        "hexsides": {
+          "5": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        7,
+        53
+      ],
+      "panel": 10,
+      "sheet": "parentonly8-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "def71230796e144548f8554fff24e1e63d89bea0ed74ccc831dfeb4a043057f3",
+      "terrain": [
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {
+        "5": "International Border"
+      },
+      "widths": [
+        2,
+        1,
+        2,
+        2,
+        5,
+        13
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Dabrowa Bialostocka",
+        "Point of Interest"
+      ],
+      "paired": [
+        {
+          "side": 5,
+          "neighbor_key": [
+            "Map 8",
+            "FB-PF",
+            6,
+            53
+          ],
+          "neighbor_side": 2,
+          "label": "International Border"
+        }
+      ],
+      "observations": [],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "893e592579e924b80de071b612c29ee69a888bae4cc792301d71045ac51eeba1",
+  "transport_sha256": "d88da77f72b70d0d6156e5b790ad351bd030f3bd4acd644a6415cb3831e6ae8a",
+  "reviews": [
+    {
+      "sheet": "parent-more-obscured-print-picks-map8-1.png",
+      "image_sha256": "4773ed82a4c21984271d79c4cacf3ba7796cd73e5122a371ea231cc4cc2be291"
+    }
+  ],
+  "native_positive_border_pigment_checks": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        7,
+        53
+      ],
+      "positive_checks": [
+        {
+          "side": 5,
+          "border": "International Border",
+          "accepted": true,
+          "coverage": 0.9333333333333333,
+          "native_span_pixels": [
+            53,
+            2,
+            1,
+            14
+          ],
+          "source_strip_sha256": "e2e810b227506f3e1bcf3b5f7c9fe9c4ca35e3549b19eb891170f9ccd0fdacc6"
+        }
+      ]
+    }
+  ],
+  "original_international_stroke_checks": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        7,
+        53
+      ],
+      "proofs": [
+        {
+          "accepted": true,
+          "coverage": 0.9333333333333333,
+          "native_span_pixels": [
+            53,
+            2,
+            1,
+            14
+          ],
+          "source_strip_sha256": "e2e810b227506f3e1bcf3b5f7c9fe9c4ca35e3549b19eb891170f9ccd0fdacc6",
+          "side": 5,
+          "native_width": 13,
+          "width_quartiles": [
+            13.0,
+            13.0,
+            14.0
+          ]
+        }
+      ]
+    }
+  ]
+}

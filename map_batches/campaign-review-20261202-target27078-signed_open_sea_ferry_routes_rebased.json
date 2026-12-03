@@ -1,0 +1,758 @@
+{
+  "source": "native_named_land_routes_20261128",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 26095,
+    "terrain_verified": 26601,
+    "details_verified": 26111,
+    "transport_verified": 29239
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 26095,
+    "terrain_verified": 26601,
+    "details_verified": 26111,
+    "transport_verified": 29242
+  },
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        44,
+        42
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        23,
+        54
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        38,
+        58
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    }
+  ],
+  "deferred": [],
+  "added_connections": [
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PE",
+        23,
+        54
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        24,
+        55
+      ],
+      "target_side": 5,
+      "type": "Ferry"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PE",
+        38,
+        58
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        38,
+        59
+      ],
+      "target_side": 4,
+      "type": "Ferry"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PE",
+        38,
+        58
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        39,
+        57
+      ],
+      "target_side": 0,
+      "type": "Ferry"
+    }
+  ],
+  "backup": "mapping_backups\\before-native-20261202-target27078-signed_open_sea_ferry_routes_rebased-20261202.zip",
+  "artwork_observations": [
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        44,
+        42
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 11",
+        [
+          5451.844,
+          4897.522
+        ],
+        [
+          5516.604,
+          4934.972
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "candferry11-01.png",
+      "panel": 26,
+      "sheet_sha256": "533af79012ef859e1aba842db9462f2a0aa5e7cce613121b0100e88078aa7639",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        44,
+        42
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 11",
+        [
+          5516.604,
+          4934.972
+        ],
+        [
+          5516.604,
+          5009.873
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "candferry11-01.png",
+      "panel": 26,
+      "sheet_sha256": "533af79012ef859e1aba842db9462f2a0aa5e7cce613121b0100e88078aa7639",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        44,
+        42
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 11",
+        [
+          5451.844,
+          5047.323
+        ],
+        [
+          5516.604,
+          5009.873
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "candferry11-01.png",
+      "panel": 26,
+      "sheet_sha256": "533af79012ef859e1aba842db9462f2a0aa5e7cce613121b0100e88078aa7639",
+      "observation": "Crossing",
+      "subtype": "Ferry"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        44,
+        42
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 11",
+        [
+          5387.084,
+          5009.873
+        ],
+        [
+          5451.844,
+          5047.323
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "candferry11-01.png",
+      "panel": 26,
+      "sheet_sha256": "533af79012ef859e1aba842db9462f2a0aa5e7cce613121b0100e88078aa7639",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        44,
+        42
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 11",
+        [
+          5387.084,
+          4934.972
+        ],
+        [
+          5387.084,
+          5009.873
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "candferry11-01.png",
+      "panel": 26,
+      "sheet_sha256": "533af79012ef859e1aba842db9462f2a0aa5e7cce613121b0100e88078aa7639",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        44,
+        42
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 11",
+        [
+          5387.084,
+          4934.972
+        ],
+        [
+          5451.844,
+          4897.522
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "candferry11-01.png",
+      "panel": 26,
+      "sheet_sha256": "533af79012ef859e1aba842db9462f2a0aa5e7cce613121b0100e88078aa7639",
+      "observation": "Crossing",
+      "subtype": "Ferry"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        23,
+        54
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 11",
+        [
+          7070.845,
+          2538.161
+        ],
+        [
+          7135.605,
+          2575.612
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "candferry11-01.png",
+      "panel": 32,
+      "sheet_sha256": "533af79012ef859e1aba842db9462f2a0aa5e7cce613121b0100e88078aa7639",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        23,
+        54
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 11",
+        [
+          7135.605,
+          2575.612
+        ],
+        [
+          7135.605,
+          2650.512
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "candferry11-01.png",
+      "panel": 32,
+      "sheet_sha256": "533af79012ef859e1aba842db9462f2a0aa5e7cce613121b0100e88078aa7639",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        23,
+        54
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 11",
+        [
+          7070.845,
+          2687.962
+        ],
+        [
+          7135.605,
+          2650.512
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "candferry11-01.png",
+      "panel": 32,
+      "sheet_sha256": "533af79012ef859e1aba842db9462f2a0aa5e7cce613121b0100e88078aa7639",
+      "observation": "Crossing",
+      "subtype": "Ferry"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        23,
+        54
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 11",
+        [
+          7006.085,
+          2650.512
+        ],
+        [
+          7070.845,
+          2687.962
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "candferry11-01.png",
+      "panel": 32,
+      "sheet_sha256": "533af79012ef859e1aba842db9462f2a0aa5e7cce613121b0100e88078aa7639",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        23,
+        54
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 11",
+        [
+          7006.085,
+          2575.612
+        ],
+        [
+          7006.085,
+          2650.512
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "candferry11-01.png",
+      "panel": 32,
+      "sheet_sha256": "533af79012ef859e1aba842db9462f2a0aa5e7cce613121b0100e88078aa7639",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        23,
+        54
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 11",
+        [
+          7006.085,
+          2575.612
+        ],
+        [
+          7070.845,
+          2538.161
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "candferry11-01.png",
+      "panel": 32,
+      "sheet_sha256": "533af79012ef859e1aba842db9462f2a0aa5e7cce613121b0100e88078aa7639",
+      "observation": "Crossing",
+      "subtype": "Ferry"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        38,
+        58
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 11",
+        [
+          7524.166,
+          4223.419
+        ],
+        [
+          7588.926,
+          4260.869
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "candferry11-01.png",
+      "panel": 41,
+      "sheet_sha256": "533af79012ef859e1aba842db9462f2a0aa5e7cce613121b0100e88078aa7639",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        38,
+        58
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 11",
+        [
+          7588.926,
+          4260.869
+        ],
+        [
+          7588.926,
+          4335.77
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "candferry11-01.png",
+      "panel": 41,
+      "sheet_sha256": "533af79012ef859e1aba842db9462f2a0aa5e7cce613121b0100e88078aa7639",
+      "observation": "Crossing",
+      "subtype": "Ferry"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        38,
+        58
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 11",
+        [
+          7524.166,
+          4373.22
+        ],
+        [
+          7588.926,
+          4335.77
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "candferry11-01.png",
+      "panel": 41,
+      "sheet_sha256": "533af79012ef859e1aba842db9462f2a0aa5e7cce613121b0100e88078aa7639",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        38,
+        58
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 11",
+        [
+          7459.406,
+          4335.77
+        ],
+        [
+          7524.166,
+          4373.22
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "candferry11-01.png",
+      "panel": 41,
+      "sheet_sha256": "533af79012ef859e1aba842db9462f2a0aa5e7cce613121b0100e88078aa7639",
+      "observation": "Crossing",
+      "subtype": "Ferry"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        38,
+        58
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 11",
+        [
+          7459.406,
+          4260.869
+        ],
+        [
+          7459.406,
+          4335.77
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "candferry11-01.png",
+      "panel": 41,
+      "sheet_sha256": "533af79012ef859e1aba842db9462f2a0aa5e7cce613121b0100e88078aa7639",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        38,
+        58
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 11",
+        [
+          7459.406,
+          4260.869
+        ],
+        [
+          7524.166,
+          4223.419
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "candferry11-01.png",
+      "panel": 41,
+      "sheet_sha256": "533af79012ef859e1aba842db9462f2a0aa5e7cce613121b0100e88078aa7639",
+      "observation": "Crossing",
+      "subtype": "Ferry"
+    }
+  ],
+  "terrain_sha256": "a24e08885aac616911bd4d46ec1717c0a1e3d89f7d99b7dccf1e5aa9d92fe986",
+  "transport_sha256": "b9ef227bf62afb23caaa24e3d3e66e3cc0baa42785cb449eb4a0bcad7001c717",
+  "review_notes": "Each original panel shows an unambiguous ferry path in open sea. All listed crossings are visible on both original approaches and passed the matching exact native dash-pair checks. The full panels have no other crossing.",
+  "signoffs": "tmp\\target27078\\signed_open_sea_ferry_routes_rebased.json",
+  "native_ferry_approach_proof": [
+    {
+      "endpoints": [
+        {
+          "key": [
+            "Map 11",
+            "MN-PE",
+            23,
+            54
+          ],
+          "side": 2,
+          "source": {
+            "approaches": [
+              [
+                26.0,
+                -12.0,
+                17
+              ],
+              [
+                26.0,
+                12.0,
+                20
+              ]
+            ],
+            "center_intercept": 26.0,
+            "columns": 99,
+            "sha256": "c68d02e2e9d8ff8f29a21ca83c6675e5c1863b860ba98bf418bf88f38116d749"
+          }
+        },
+        {
+          "key": [
+            "Map 11",
+            "MN-PE",
+            24,
+            55
+          ],
+          "side": 5,
+          "source": {
+            "approaches": [
+              [
+                72.0,
+                -12.0,
+                20
+              ],
+              [
+                72.0,
+                12.0,
+                17
+              ]
+            ],
+            "center_intercept": 72.0,
+            "columns": 99,
+            "sha256": "a9fa843f69365f20792f3276205c062dceb6cd47f7fbdb3ef775ec9ef020d1a8"
+          }
+        }
+      ]
+    },
+    {
+      "endpoints": [
+        {
+          "key": [
+            "Map 11",
+            "MN-PE",
+            38,
+            58
+          ],
+          "side": 1,
+          "source": {
+            "approaches": [
+              [
+                43.0,
+                -12.0,
+                19
+              ],
+              [
+                35.5,
+                11.5,
+                20
+              ]
+            ],
+            "center_intercept": 39.170212765957444,
+            "columns": 99,
+            "sha256": "ed6d0aebf11a5b73faec3e35dfb37806615e539df799ed8fe0af8bc0068f19d9"
+          }
+        },
+        {
+          "key": [
+            "Map 11",
+            "MN-PE",
+            38,
+            59
+          ],
+          "side": 4,
+          "source": {
+            "approaches": [
+              [
+                62.5,
+                -11.5,
+                20
+              ],
+              [
+                55.0,
+                12.0,
+                19
+              ]
+            ],
+            "center_intercept": 58.829787234042556,
+            "columns": 99,
+            "sha256": "dc29f5cebe81df0b8803ea8ff7d5bcc52d4f679549f79144a67a10b7fe6b2684"
+          }
+        }
+      ]
+    },
+    {
+      "endpoints": [
+        {
+          "key": [
+            "Map 11",
+            "MN-PE",
+            38,
+            58
+          ],
+          "side": 3,
+          "source": {
+            "approaches": [
+              [
+                18.0,
+                -9.0,
+                22
+              ],
+              [
+                21.0,
+                15.0,
+                18
+              ]
+            ],
+            "center_intercept": 19.125,
+            "columns": 99,
+            "sha256": "1fda2daf0656ed46bfc8e7c4fddbe663a048228960dfb045e7f0484ffa3dc81f"
+          }
+        },
+        {
+          "key": [
+            "Map 11",
+            "MN-PE",
+            39,
+            57
+          ],
+          "side": 0,
+          "source": {
+            "approaches": [
+              [
+                77.0,
+                -15.0,
+                18
+              ],
+              [
+                80.0,
+                9.0,
+                22
+              ]
+            ],
+            "center_intercept": 78.875,
+            "columns": 99,
+            "sha256": "8e4990711331b0f0a866f626f3604d864461f0332239ffaa0a68650706e6dc9d"
+          }
+        }
+      ]
+    }
+  ]
+}

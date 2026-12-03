@@ -1,0 +1,238 @@
+{
+  "source": "native_visual_20261202_target26807",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Exact archived hand-read native artwork and original receipt references. All current component and provenance guards run again after route review.",
+  "manifest": "tmp\\target26807\\archive_retained_details_2-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 26053,
+    "terrain_verified": 26575,
+    "details_verified": 26077,
+    "transport_verified": 29206
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 26054,
+    "terrain_verified": 26576,
+    "details_verified": 26078,
+    "transport_verified": 29206
+  },
+  "backup": "mapping_backups\\before-native-20261202-target26807-archive_retained_details_2_rebased-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        3,
+        29
+      ],
+      "before": {
+        "weather_zone": "CC33",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC33",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target26807",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target26807",
+        "settlement": {
+          "name": "Sukhodol",
+          "type": "Point of Interest"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        4,
+        30
+      ],
+      "before": {
+        "weather_zone": "CC33",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target20197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target20197",
+        "settlement": {
+          "name": "Krasnyy Yar",
+          "type": "Point of Interest"
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "after": {
+        "weather_zone": "CC33",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target20197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target20197",
+        "settlement": {
+          "name": "Krasnyy Yar",
+          "type": "Point of Interest"
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        3,
+        29
+      ],
+      "panel": 13,
+      "sheet": "fresh-long09-03.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "8417c071e140fe3deaece6f27135d566f12c703602dff84f44ef339838cecdca",
+      "terrain": [
+        "Hills",
+        "Woods"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        2,
+        2,
+        2,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "2": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Sukhodol",
+        "Point of Interest"
+      ],
+      "paired": [],
+      "observations": [
+        {
+          "side": 2,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            4,
+            30
+          ],
+          "neighbor_side": 5,
+          "field": "waterway",
+          "value": "Minor River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "c660c728517f0bf54b195e66c5151d0e1bd15843799f5038bd293e510ae24f8a",
+  "transport_sha256": "24d98dd602eeae34df9258bb1d99ba31ceb7e52d2c0ca30b750a214c4de65cae"
+}

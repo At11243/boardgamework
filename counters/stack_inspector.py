@@ -24,8 +24,33 @@ from rules.movement import MOVEMENT_MODES
 from game.rail_dialog import RailOperationsDialog
 from game.water_dialog import WaterTransportDialog
 from game.field_fortification_dialog import FieldFortificationDialog
+from game.ground_replacements import GroundReplacements
+from game.territory_dialog import TerritoryDialog
+from game.sea_ice import ground_on_ice, last_ice_conditions, record_sea_ice, reviewed_surface
+from game.air_readiness_dialog import AirReadinessDialog
+from game.air_transfer_dialog import AirTransferDialog
+from game.air_transport_dialog import AirTransportDialog
+from game.air_supply import AirSupply
+from game.air_supply_dialog import AirSupplyDialog, InfantryAirStockDialog
+from game.airbase_operations_dialog import AirbaseOperationsDialog
+from game.air_replacements_dialog import AirReplacementsDialog
+from game.naval_task_group_dialog import NavalRouteDialog, NavalTaskGroupDialog
+from game.naval_intelligence_dialog import NavalIntelligenceDialog
+from rules.naval_intelligence import NIM_PHASE
+from game.naval_port_service_dialog import NavalPortServiceDialog
+from game.coastal_artillery import CoastalArtillery
+from game.coastal_supply import coastal_profile
+from game.coastal_supply_dialog import CoastalSupplyDialog
+from game.naval_routes import NavalRoutes
+from game.naval_task_groups import NavalTaskGroups
+from rules.naval_task_groups import TASK_GROUP_WINDOWS
+from rules.coastal_artillery import COASTAL_EMPLACEMENT_PHASE, coastal_artillery_faces
+from game.air_defense import AIR_DEFENSE_WINDOWS
+from game.air_defense_dialog import AirDefenseDialog
+from rules.air_operations import AIR_READINESS_PHASE, AIR_TRANSFER_PHASE
+from rules.sea_ice import ICE_CONDITIONS
 from rules.field_fortifications import FIELD_LEVELS, FIELD_PHASE
-from rules.turn_sequence import GROUND_SUPPLY_STATES, current_substep
+from rules.turn_sequence import GROUND_SUPPLY_STATES, current_substep, phasing_side
 
 
 class StackInspector(QWidget):
@@ -94,11 +119,14 @@ class StackInspector(QWidget):
         self.move_button.setProperty("primary", True)
         self.move_button.clicked.connect(view.begin_counter_move)
         layout.addWidget(self.move_button)
+        self.stack_move_button = QPushButton("Move Stack One Hex…")
+        self.stack_move_button.clicked.connect(view.choose_stack_step)
+        layout.addWidget(self.stack_move_button)
         self.detrain_button = QPushButton("Record Detraining…")
         self.detrain_button.clicked.connect(view.detrain_selected_counter)
         self.detrain_button.hide()
         layout.addWidget(self.detrain_button)
-        self.rail_button = QPushButton("Railway Operations")
+        self.rail_button = QPushButton("Railway & Port Operations")
         self.rail_button.clicked.connect(lambda: RailOperationsDialog(view, self).exec())
         layout.addWidget(self.rail_button)
         self.water_button = QPushButton("River and Ferry Transport")
@@ -107,6 +135,62 @@ class StackInspector(QWidget):
         self.field_button = QPushButton("Field Fortifications")
         self.field_button.clicked.connect(lambda: FieldFortificationDialog(view, self).exec())
         layout.addWidget(self.field_button)
+        self.air_readiness_button = QPushButton("Airbase Readiness…")
+        self.air_readiness_button.clicked.connect(lambda: AirReadinessDialog(view, self).exec())
+        self.air_readiness_button.hide()
+        layout.addWidget(self.air_readiness_button)
+        self.air_replacements_button = QPushButton("Air Replacements…")
+        self.air_replacements_button.clicked.connect(lambda: AirReplacementsDialog(view, self).exec())
+        self.air_replacements_button.hide()
+        layout.addWidget(self.air_replacements_button)
+        self.naval_intelligence_button = QPushButton("Naval Intelligence…")
+        self.naval_intelligence_button.clicked.connect(lambda: NavalIntelligenceDialog(view, self).exec())
+        self.naval_intelligence_button.hide()
+        layout.addWidget(self.naval_intelligence_button)
+        self.airbase_ops_button = QPushButton("Airbase Operations…")
+        self.airbase_ops_button.clicked.connect(lambda: AirbaseOperationsDialog(view, self).exec())
+        self.airbase_ops_button.hide()
+        layout.addWidget(self.airbase_ops_button)
+        self.naval_task_groups_button = QPushButton("Naval Task Groups…")
+        self.naval_task_groups_button.clicked.connect(lambda: NavalTaskGroupDialog(view, self).exec())
+        self.naval_task_groups_button.hide()
+        layout.addWidget(self.naval_task_groups_button)
+        self.naval_port_service_button = QPushButton("Naval Port Service…")
+        self.naval_port_service_button.clicked.connect(lambda: NavalPortServiceDialog(view, self).exec())
+        self.naval_port_service_button.hide()
+        layout.addWidget(self.naval_port_service_button)
+        self.coastal_artillery_button = QPushButton("Coastal Artillery")
+        self.coastal_artillery_button.clicked.connect(self.operate_coastal_artillery)
+        self.coastal_artillery_button.hide()
+        layout.addWidget(self.coastal_artillery_button)
+        self.coastal_supply_button = QPushButton("Coastal Battery Supply…")
+        self.coastal_supply_button.clicked.connect(self.open_coastal_supply)
+        self.coastal_supply_button.hide()
+        layout.addWidget(self.coastal_supply_button)
+        self.naval_routes_button = QPushButton("Review Sea-Zone Route…")
+        self.naval_routes_button.clicked.connect(lambda: NavalRouteDialog(view, self).exec())
+        self.naval_routes_button.hide()
+        layout.addWidget(self.naval_routes_button)
+        self.air_transfer_button = QPushButton("Transfer Aircraft…")
+        self.air_transfer_button.clicked.connect(lambda: AirTransferDialog(view, self).exec())
+        self.air_transfer_button.hide()
+        layout.addWidget(self.air_transfer_button)
+        self.air_transport_button = QPushButton("Airlift Ground Unit…")
+        self.air_transport_button.clicked.connect(lambda: AirTransportDialog(view, self).exec())
+        self.air_transport_button.hide()
+        layout.addWidget(self.air_transport_button)
+        self.air_supply_button = QPushButton("Fly Air Supplies…")
+        self.air_supply_button.clicked.connect(lambda: AirSupplyDialog(view, self).exec())
+        self.air_supply_button.hide()
+        layout.addWidget(self.air_supply_button)
+        self.infantry_air_stock_button = QPushButton("Infantry SRPs at Airbase…")
+        self.infantry_air_stock_button.clicked.connect(lambda: InfantryAirStockDialog(view, self).exec())
+        self.infantry_air_stock_button.hide()
+        layout.addWidget(self.infantry_air_stock_button)
+        self.air_defense_button = QPushButton("Review Air Defense…")
+        self.air_defense_button.clicked.connect(lambda: AirDefenseDialog(view, self).exec())
+        self.air_defense_button.hide()
+        layout.addWidget(self.air_defense_button)
 
         move_row = QHBoxLayout()
         self.done_move_button = QPushButton("Done Move")
@@ -131,6 +215,10 @@ class StackInspector(QWidget):
         counter_row.addWidget(self.flip_button)
         counter_row.addWidget(self.confirm_supply_button)
         layout.addLayout(counter_row)
+        self.restore_motor_button = QPushButton("Restore Motorisation…")
+        self.restore_motor_button.clicked.connect(self.restore_motorisation)
+        self.restore_motor_button.hide()
+        layout.addWidget(self.restore_motor_button)
 
         self.flip_reason = QLabel()
         self.stacking_label = QLabel()
@@ -170,6 +258,12 @@ class StackInspector(QWidget):
         owner_row.addWidget(self.owner_combo, 1)
         owner_row.addWidget(self.set_owner_button)
         layout.addLayout(owner_row)
+        self.review_ownership_button = QPushButton("Review Ownership…")
+        self.review_ownership_button.clicked.connect(lambda: TerritoryDialog(view, self).exec())
+        layout.addWidget(self.review_ownership_button)
+        self.sea_ice_button = QPushButton("Record Sea Ice…")
+        self.sea_ice_button.clicked.connect(self.review_sea_ice)
+        layout.addWidget(self.sea_ice_button)
         self.preview_region_button = QPushButton("Preview Starting Territory")
         self.preview_region_button.clicked.connect(
             lambda: QMessageBox.information(self, "Starting Territory", view.starting_region_report())
@@ -219,10 +313,70 @@ class StackInspector(QWidget):
             except ValueError as error:
                 QMessageBox.warning(self, "Cannot Record Supply", str(error))
 
+    def restore_motorisation(self):
+        view = self.view
+        uid = view.selected_unit_id
+        unit = view.units.get(uid)
+        if unit is None:
+            return
+        actions = GroundReplacements(view)
+        pools = actions.motor_pools(unit)
+        if not pools:
+            QMessageBox.information(self, "Restore Motorisation", "No matching theatre pool has Armour SRPs available.")
+            return
+        choices = {f"{scope[3]} · {format_fraction(balance)} Armour SRPs": scope for scope, balance in pools.items()}
+        choice, accepted = QInputDialog.getItem(self, "Restore Motorisation", "Confirm this counter's theatre pool",
+                                                list(choices), editable=False)
+        if not accepted:
+            return
+        value, accepted = QInputDialog.getText(
+            self, "Restore Motorisation", "Enter the counter's full Armour SRP value. The pool pays half this amount.")
+        if accepted:
+            try:
+                actions.restore_motorisation(uid, choices[choice], value,
+                                             ruling="Player confirmed the theatre and full Armour SRP value.")
+            except ValueError as error:
+                QMessageBox.warning(self, "Cannot Restore Motorisation", str(error))
+
+    def review_sea_ice(self):
+        view = self.view
+        site = view.selected_hex_key
+        options = ICE_CONDITIONS.get(reviewed_surface(view, site), {})
+        if not options:
+            return
+        label, accepted = QInputDialog.getItem(self, "Record Sea Ice", "Condition for this Game Turn",
+                                                list(options.values()), editable=False)
+        if not accepted:
+            return
+        condition = next(value for value, name in options.items() if name == label)
+        prompt = "Enter the ice marker or other reviewed evidence."
+        if (condition == "open" and last_ice_conditions(view).get(site) in ("full", "edge")
+                and ground_on_ice(view, {site})):
+            prompt += " Recording the thaw eliminates the ground counters on this hex without SRPs."
+        ruling, accepted = QInputDialog.getText(self, "Record Sea Ice", prompt)
+        if accepted:
+            try:
+                record_sea_ice(view, site, condition, ruling)
+            except ValueError as error:
+                QMessageBox.warning(self, "Cannot Record Sea Ice", str(error))
+
+    def operate_coastal_artillery(self):
+        try:
+            message = CoastalArtillery(self.view).record(self.view.selected_unit_id)
+        except ValueError as error:
+            message = str(error)
+        self.view.window().statusBar().showMessage(message)
+
+    def open_coastal_supply(self):
+        uid = self.view.selected_unit_id
+        if uid in self.view.units:
+            CoastalSupplyDialog(self.view, uid, self).exec()
+
     def refresh(self):
         view = self.view
         key = view.selected_hex_key
-        ids = [uid for uid in stack_ids(view.units, key) if not view.counter_housed(view.units[uid])]
+        ids = [uid for uid in stack_ids(view.units, key)
+               if not view.counter_housed(view.units[uid]) and not view.counter_screened_by_fog(view.units[uid])]
         props = view.map_definitions.get(key, {})
         reference = view.hexes.get(key, {}).get("game_reference", "")
         settlement = (props.get("settlement") or {}).get("name", "").strip()
@@ -243,9 +397,10 @@ class StackInspector(QWidget):
         current_control = controller or owner
         self.control.setText((current_control or "Unknown").title() if has_hex else "—")
         ownership = [f"Owner: {(owner or 'unknown').title()}"] if controller and controller != owner else []
-        starting_nation = props.get("starting_nation")
+        starting_nation = view.starting_nationality(key)
         if starting_nation:
-            ownership.append(f"Starting nationality: {starting_nation}")
+            designation = "Starting nationality" if props.get("starting_nation") else "Inherited starting nationality"
+            ownership.append(f"{designation}: {starting_nation}")
         if controller:
             ownership.append(f"Temporary control: {controller.title()}")
         if claimant:
@@ -256,6 +411,8 @@ class StackInspector(QWidget):
         self.owner_combo.setCurrentIndex(self.owner_combo.findData(owner))
         self.owner_combo.setEnabled(has_hex and not view.history_blocked())
         self.set_owner_button.setEnabled(self.owner_combo.isEnabled())
+        self.review_ownership_button.setEnabled(self.owner_combo.isEnabled())
+        self.sea_ice_button.setEnabled(not view.history_blocked() and reviewed_surface(view, key) in ICE_CONDITIONS)
         self.preview_region_button.setEnabled(has_hex and not view.history_blocked())
         self.set_loc_button.setEnabled(owner in ("axis", "allied") and not view.history_blocked())
         self.set_source_button.setEnabled(self.set_loc_button.isEnabled())
@@ -318,6 +475,64 @@ class StackInspector(QWidget):
         self.cancel_move_button.setEnabled(is_moving)
         committed = view.committed_movement(unit) if unit else None
         phase = current_substep(view.turn_state)["substep_id"]
+        has_aircraft = any((view.units[uid].get("air_base") or {}).get("kind") == "airbase"
+                           for uid in stack_ids(view.units, key))
+        self.air_readiness_button.setVisible(has_aircraft and phase == AIR_READINESS_PHASE)
+        self.air_readiness_button.setEnabled(not view.history_blocked())
+        self.air_replacements_button.setVisible(phase == AIR_READINESS_PHASE)
+        self.air_replacements_button.setEnabled(not view.history_blocked())
+        self.naval_intelligence_button.setVisible(phase == NIM_PHASE and bool(view.board_records))
+        self.naval_intelligence_button.setEnabled(not view.history_blocked())
+        self.airbase_ops_button.setVisible(key in view.hexes and reviewed_surface(view, key) in ("Land", "Mixed land/water"))
+        self.airbase_ops_button.setEnabled(not view.history_blocked())
+        naval = NavalTaskGroups(view)
+        self.naval_task_groups_button.setVisible(phase in TASK_GROUP_WINDOWS and
+                                                  (any(tuple(row["site"]) == key for row in naval.states().values())
+                                                   or any(naval.candidates(key))))
+        self.naval_task_groups_button.setEnabled(not view.history_blocked())
+        self.naval_port_service_button.setVisible(
+            bool(ids) and phase in (*TASK_GROUP_WINDOWS, "initial_administration")
+            and owner in ("axis", "allied") and naval.verified_port(key, owner))
+        self.naval_port_service_button.setEnabled(not view.history_blocked())
+        definition = view.load_unit_definitions_lookup().get(unit["type_id"], {}) if unit else {}
+        self.coastal_supply_button.setVisible(bool(unit and phase == COASTAL_EMPLACEMENT_PHASE
+                                                   and coastal_profile(view, unit, definition)))
+        self.coastal_supply_button.setEnabled(owner == phasing_side(view.turn_state)
+                                              and view.campaign_unit_side(definition) == owner and not view.history_blocked())
+        coastal_faces = coastal_artillery_faces(definition)
+        self.coastal_artillery_button.setVisible(coastal_faces is not None)
+        if coastal_faces:
+            work = unit.get("coastal_emplacement", {})
+            ready = work.get("ready_turn", 0)
+            labels = {"emplacing": "Complete coastal emplacement", "unemplacing": "Complete coastal un-emplacement",
+                      "emplaced": "Begin coastal un-emplacement"}
+            fallback = ("Begin coastal un-emplacement" if view.effective_unit_face(unit) == coastal_faces["coastal"]
+                        else "Begin coastal emplacement")
+            self.coastal_artillery_button.setText(labels.get(work.get("state"), fallback))
+            available = (phase == COASTAL_EMPLACEMENT_PHASE and owner == phasing_side(view.turn_state)
+                         and view.campaign_unit_side(definition) == owner and reviewed_surface(view, key) == "Mixed land/water"
+                         and not unit.get("entrained") and not view.counter_housed(unit) and not view.history_blocked())
+            self.coastal_artillery_button.setEnabled(available and view.turn_state["game_turn"] >= ready)
+            self.coastal_artillery_button.setToolTip(f"Ready on game turn {ready}." if ready > view.turn_state["game_turn"]
+                                                     else "Requires friendly Initial Administration on a reviewed coast.")
+        self.naval_routes_button.setVisible(NavalRoutes(view).anchor_available(key))
+        self.naval_routes_button.setEnabled(not view.history_blocked())
+        self.air_transfer_button.setVisible(has_aircraft and phase == AIR_TRANSFER_PHASE)
+        self.air_transfer_button.setEnabled(not view.history_blocked())
+        self.air_transport_button.setVisible(has_aircraft and bool(ids) and phase == AIR_TRANSFER_PHASE)
+        self.air_transport_button.setEnabled(not view.history_blocked())
+        self.air_supply_button.setVisible(has_aircraft and phase == AIR_TRANSFER_PHASE)
+        self.air_supply_button.setEnabled(not view.history_blocked())
+        self.infantry_air_stock_button.setVisible(phase == "initial_administration" and key in AirSupply(view).airbases())
+        self.infantry_air_stock_button.setEnabled(not view.history_blocked())
+        self.air_defense_button.setVisible(key in view.hexes and phase in AIR_DEFENSE_WINDOWS)
+        self.air_defense_button.setEnabled(not view.history_blocked())
+        demotorised = unit.get("demotorised") if unit else None
+        self.restore_motor_button.setVisible(bool(demotorised) and phase == "initial_administration")
+        self.restore_motor_button.setEnabled(not view.history_blocked())
+        self.stack_move_button.setEnabled(
+            not view.history_blocked() and unit is not None and len(stack_ids(view.units, key)) >= 2
+            and phase in ("movement_ground_and_air", "pursuit_movement"))
         if phase == "reaction_movement":
             modes = ["Reaction"]
         elif phase == "pursuit_movement":
@@ -350,6 +565,8 @@ class StackInspector(QWidget):
         else:
             self.movement.setText("—")
             self.movement.setToolTip("")
+        if demotorised:
+            self.movement.setToolTip(f"De-motorised · Infantry MA {demotorised['infantry_ma']}")
         self.move_button.setVisible(not is_moving)
         self.done_move_button.setVisible(is_moving)
         self.cancel_move_button.setVisible(is_moving)

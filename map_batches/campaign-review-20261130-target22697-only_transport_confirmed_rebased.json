@@ -1,0 +1,1838 @@
+{
+  "source": "native_named_land_routes_20261128",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 22559,
+    "terrain_verified": 23396,
+    "details_verified": 22598,
+    "transport_verified": 25564
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 22563,
+    "terrain_verified": 23396,
+    "details_verified": 22598,
+    "transport_verified": 25568
+  },
+  "edits": [
+    {
+      "key": [
+        "Map 2",
+        "FB-PH",
+        65,
+        63
+      ],
+      "before": {
+        "review_status": "Verified",
+        "settlement": {
+          "name": "Kokelv",
+          "type": "Point of Interest"
+        },
+        "terrain": [
+          "Lakes"
+        ],
+        "weather_zone": "A37",
+        "starting_nation": "Norway"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        52,
+        43
+      ],
+      "before": {
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "surface": "Water",
+        "review_status": "Verified",
+        "weather_zone": "CC",
+        "starting_nation": "Serbia"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        34,
+        55
+      ],
+      "before": {
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "surface": "Water",
+        "review_status": "Verified",
+        "weather_zone": "CC17",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        53,
+        90
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "kerch_context_visual_20261126",
+        "review_status": "Verified",
+        "detail_verification_source": "kerch_context_visual_20261126",
+        "hexsides": {
+          "3": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent"
+          },
+          "2": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent"
+          }
+        }
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    }
+  ],
+  "deferred": [
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        30,
+        24
+      ],
+      "reasons": [
+        {
+          "side": 4,
+          "reason": "A verified transport record lacks the observed crossing.",
+          "existing_connections": []
+        }
+      ]
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        54,
+        16
+      ],
+      "reasons": [
+        {
+          "side": 3,
+          "reason": "A verified transport record lacks the observed crossing.",
+          "existing_connections": []
+        }
+      ]
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        63,
+        20
+      ],
+      "reasons": [
+        {
+          "side": 1,
+          "reason": "Saved transport subtype or endpoint conflicts with artwork.",
+          "existing_connections": [
+            {
+              "source_key": [
+                "Map 6",
+                "FB-RG",
+                63,
+                21
+              ],
+              "source_side": 4,
+              "target_key": [
+                "Map 6",
+                "FB-RG",
+                63,
+                20
+              ],
+              "target_side": 1,
+              "type": "High Capacity Railway"
+            },
+            {
+              "source_key": [
+                "Map 6",
+                "FB-RG",
+                63,
+                21
+              ],
+              "source_side": 4,
+              "target_key": [
+                "Map 6",
+                "FB-RG",
+                63,
+                20
+              ],
+              "target_side": 1,
+              "type": "High Capacity Railway"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RH",
+        14,
+        20
+      ],
+      "reasons": [
+        {
+          "side": 2,
+          "reason": "A verified transport record lacks the observed crossing.",
+          "existing_connections": []
+        }
+      ]
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        56,
+        69
+      ],
+      "reasons": [
+        {
+          "side": 4,
+          "reason": "A verified transport record lacks the observed crossing.",
+          "existing_connections": []
+        }
+      ]
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        64,
+        57
+      ],
+      "reasons": [
+        {
+          "side": 5,
+          "reason": "A verified transport record lacks the observed crossing.",
+          "existing_connections": []
+        }
+      ]
+    }
+  ],
+  "added_connections": [
+    {
+      "source_key": [
+        "Map 2",
+        "FB-PH",
+        65,
+        63
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 2",
+        "FB-PH",
+        66,
+        64
+      ],
+      "target_side": 5,
+      "type": "Gravel Road"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OE",
+        52,
+        43
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 8",
+        "FB-OE",
+        53,
+        43
+      ],
+      "target_side": 5,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OE",
+        52,
+        43
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 8",
+        "FB-OE",
+        52,
+        42
+      ],
+      "target_side": 1,
+      "type": "Low Capacity Railway"
+    }
+  ],
+  "backup": "mapping_backups\\before-native-20261130-target22697-only_transport_confirmed_rebased-20261130.zip",
+  "artwork_observations": [
+    {
+      "key": [
+        "Map 2",
+        "FB-PH",
+        65,
+        63
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 2",
+        [
+          8172.333,
+          7189.21
+        ],
+        [
+          8237.076,
+          7226.656
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 02.HAB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 1,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 2",
+        "FB-PH",
+        65,
+        63
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 2",
+        [
+          8237.076,
+          7226.656
+        ],
+        [
+          8237.076,
+          7301.55
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 02.HAB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 1,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 2",
+        "FB-PH",
+        65,
+        63
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 2",
+        [
+          8172.333,
+          7338.997
+        ],
+        [
+          8237.076,
+          7301.55
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 02.HAB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 1,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "Crossing",
+      "subtype": "Gravel Road"
+    },
+    {
+      "key": [
+        "Map 2",
+        "FB-PH",
+        65,
+        63
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 2",
+        [
+          8107.59,
+          7301.55
+        ],
+        [
+          8172.333,
+          7338.997
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 02.HAB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 1,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 2",
+        "FB-PH",
+        65,
+        63
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 2",
+        [
+          8107.59,
+          7226.656
+        ],
+        [
+          8107.59,
+          7301.55
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 02.HAB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 1,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 2",
+        "FB-PH",
+        65,
+        63
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 2",
+        [
+          8107.59,
+          7226.656
+        ],
+        [
+          8172.333,
+          7189.21
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 02.HAB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 1,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        30,
+        24
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 6",
+        [
+          2984.053,
+          3320.308
+        ],
+        [
+          3048.846,
+          3357.755
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 12,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        30,
+        24
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 6",
+        [
+          3048.846,
+          3357.755
+        ],
+        [
+          3048.846,
+          3432.648
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 12,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        30,
+        24
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 6",
+        [
+          2984.053,
+          3470.095
+        ],
+        [
+          3048.846,
+          3432.648
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 12,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        30,
+        24
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 6",
+        [
+          2919.261,
+          3432.648
+        ],
+        [
+          2984.053,
+          3470.095
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 12,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        30,
+        24
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 6",
+        [
+          2919.261,
+          3357.755
+        ],
+        [
+          2919.261,
+          3432.648
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 12,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        30,
+        24
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 6",
+        [
+          2919.261,
+          3357.755
+        ],
+        [
+          2984.053,
+          3320.308
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 12,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        54,
+        16
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 6",
+        [
+          1947.369,
+          6016.469
+        ],
+        [
+          2012.162,
+          6053.916
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 13,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        54,
+        16
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 6",
+        [
+          2012.162,
+          6053.916
+        ],
+        [
+          2012.162,
+          6128.809
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 13,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        54,
+        16
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 6",
+        [
+          1947.369,
+          6166.256
+        ],
+        [
+          2012.162,
+          6128.809
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 13,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        54,
+        16
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 6",
+        [
+          1882.576,
+          6128.809
+        ],
+        [
+          1947.369,
+          6166.256
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 13,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        54,
+        16
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 6",
+        [
+          1882.576,
+          6053.916
+        ],
+        [
+          1882.576,
+          6128.809
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 13,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        54,
+        16
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 6",
+        [
+          1882.576,
+          6053.916
+        ],
+        [
+          1947.369,
+          6016.469
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 13,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        63,
+        20
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 6",
+        [
+          2530.504,
+          7027.53
+        ],
+        [
+          2595.297,
+          7064.976
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 14,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        63,
+        20
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 6",
+        [
+          2595.297,
+          7064.976
+        ],
+        [
+          2595.297,
+          7139.87
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 14,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "Crossing",
+      "subtype": "Broad Gauge High Cap RR"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        63,
+        20
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 6",
+        [
+          2530.504,
+          7177.316
+        ],
+        [
+          2595.297,
+          7139.87
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 14,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        63,
+        20
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 6",
+        [
+          2465.711,
+          7139.87
+        ],
+        [
+          2530.504,
+          7177.316
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 14,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        63,
+        20
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 6",
+        [
+          2465.711,
+          7064.976
+        ],
+        [
+          2465.711,
+          7139.87
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 14,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "Crossing",
+      "subtype": "Broad Gauge High Cap RR"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        63,
+        20
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 6",
+        [
+          2465.711,
+          7064.976
+        ],
+        [
+          2530.504,
+          7027.53
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 14,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RH",
+        14,
+        20
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 6",
+        [
+          2465.711,
+          1524.867
+        ],
+        [
+          2530.454,
+          1562.314
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 15,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RH",
+        14,
+        20
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 6",
+        [
+          2530.454,
+          1562.314
+        ],
+        [
+          2530.454,
+          1637.207
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 15,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RH",
+        14,
+        20
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 6",
+        [
+          2465.711,
+          1674.654
+        ],
+        [
+          2530.454,
+          1637.207
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 15,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RH",
+        14,
+        20
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 6",
+        [
+          2400.968,
+          1637.207
+        ],
+        [
+          2465.711,
+          1674.654
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 15,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RH",
+        14,
+        20
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 6",
+        [
+          2400.968,
+          1562.314
+        ],
+        [
+          2400.968,
+          1637.207
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 15,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RH",
+        14,
+        20
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 6",
+        [
+          2400.968,
+          1562.314
+        ],
+        [
+          2465.711,
+          1524.867
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 15,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        56,
+        69
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 6",
+        [
+          8813.404,
+          6242.149
+        ],
+        [
+          8878.196,
+          6279.596
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 17,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        56,
+        69
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 6",
+        [
+          8878.196,
+          6279.596
+        ],
+        [
+          8878.196,
+          6354.489
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 17,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        56,
+        69
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 6",
+        [
+          8813.404,
+          6391.936
+        ],
+        [
+          8878.196,
+          6354.489
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 17,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        56,
+        69
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 6",
+        [
+          8748.611,
+          6354.489
+        ],
+        [
+          8813.404,
+          6391.936
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 17,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        56,
+        69
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 6",
+        [
+          8748.611,
+          6279.596
+        ],
+        [
+          8748.611,
+          6354.489
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 17,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        56,
+        69
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 6",
+        [
+          8748.611,
+          6279.596
+        ],
+        [
+          8813.404,
+          6242.149
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 17,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        64,
+        57
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 6",
+        [
+          7258.377,
+          7140.87
+        ],
+        [
+          7323.17,
+          7178.316
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 18,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        64,
+        57
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 6",
+        [
+          7323.17,
+          7178.316
+        ],
+        [
+          7323.17,
+          7253.21
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 18,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        64,
+        57
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 6",
+        [
+          7258.377,
+          7290.656
+        ],
+        [
+          7323.17,
+          7253.21
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 18,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        64,
+        57
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 6",
+        [
+          7193.584,
+          7253.21
+        ],
+        [
+          7258.377,
+          7290.656
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 18,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        64,
+        57
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 6",
+        [
+          7193.584,
+          7178.316
+        ],
+        [
+          7193.584,
+          7253.21
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 18,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        64,
+        57
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 6",
+        [
+          7193.584,
+          7178.316
+        ],
+        [
+          7258.377,
+          7140.87
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 18,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        52,
+        43
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          5580.879,
+          5766.656
+        ],
+        [
+          5645.622,
+          5804.069
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 19,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "Crossing",
+      "subtype": "Low Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        52,
+        43
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          5645.622,
+          5804.069
+        ],
+        [
+          5645.622,
+          5878.896
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 19,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        52,
+        43
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          5580.879,
+          5916.309
+        ],
+        [
+          5645.622,
+          5878.896
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 19,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "Crossing",
+      "subtype": "Low Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        52,
+        43
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          5516.136,
+          5878.896
+        ],
+        [
+          5580.879,
+          5916.309
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 19,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        52,
+        43
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          5516.136,
+          5804.069
+        ],
+        [
+          5516.136,
+          5878.896
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 19,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "Crossing",
+      "subtype": "Low Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OE",
+        52,
+        43
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          5516.136,
+          5804.069
+        ],
+        [
+          5580.879,
+          5766.656
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 19,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        34,
+        55
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          7135.206,
+          3745.668
+        ],
+        [
+          7199.999,
+          3783.115
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 20,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        34,
+        55
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          7199.999,
+          3783.115
+        ],
+        [
+          7199.999,
+          3858.008
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 20,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        34,
+        55
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          7135.206,
+          3895.455
+        ],
+        [
+          7199.999,
+          3858.008
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 20,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        34,
+        55
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          7070.413,
+          3858.008
+        ],
+        [
+          7135.206,
+          3895.455
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 20,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        34,
+        55
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          7070.413,
+          3783.115
+        ],
+        [
+          7070.413,
+          3858.008
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 20,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        34,
+        55
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          7070.413,
+          3783.115
+        ],
+        [
+          7135.206,
+          3745.668
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 20,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        53,
+        90
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          11669.443,
+          5766.896
+        ],
+        [
+          11734.186,
+          5804.309
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 21,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        53,
+        90
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          11734.186,
+          5804.309
+        ],
+        [
+          11734.186,
+          5879.136
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 21,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        53,
+        90
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          11669.443,
+          5916.549
+        ],
+        [
+          11734.186,
+          5879.136
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 21,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        53,
+        90
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          11604.7,
+          5879.136
+        ],
+        [
+          11669.443,
+          5916.549
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 21,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        53,
+        90
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          11604.7,
+          5804.309
+        ],
+        [
+          11604.7,
+          5879.136
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 21,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        53,
+        90
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          11604.7,
+          5804.309
+        ],
+        [
+          11669.443,
+          5766.896
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "existingtransport-01.png",
+      "panel": 21,
+      "sheet_sha256": "b0021770033fa431c41c6321641ee942c9bb38eca853cff9fe0efa603e78d7e3",
+      "observation": "No crossing"
+    }
+  ],
+  "terrain_sha256": "5ee4c01d1955a2cedf8f7f446b27cb4d8ff99b16468b052e4abcf89285cfe843",
+  "transport_sha256": "8685c3cb4ff3a83437059c4a439ac2534cfa5b477e93997c061bb1cc63374327",
+  "review_notes": "The original native approaches and their reciprocal crossings were visually checked against UICFB PDF page 4. Terrain and settlement fields in the complete group were checked on the same panels.",
+  "signoffs": "tmp\\target22697\\only_transport_confirmed_rebased.json"
+}

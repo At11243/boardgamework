@@ -1,0 +1,173 @@
+{
+  "source": "native_visual_20261202_target27078",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "The original panel shows open sea crossed by the confirmed ferry. The thick solid International Border on side 0 and the absence of any other printed local features were checked from the original source.",
+  "manifest": "tmp\\target27078\\hazard-pending-route-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 26090,
+    "terrain_verified": 26600,
+    "details_verified": 26109,
+    "transport_verified": 29236
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 26091,
+    "terrain_verified": 26601,
+    "details_verified": 26110,
+    "transport_verified": 29236
+  },
+  "backup": "mapping_backups\\before-native-20261202-target27078-direct_water_ferry_map11_details_rebased-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        31,
+        59
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Turkey"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "starting_nation": "Turkey",
+        "hexsides": {
+          "3": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        32,
+        59
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target27078",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target27078",
+        "hexsides": {
+          "0": {
+            "border": "International Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        32,
+        59
+      ],
+      "panel": 1,
+      "sheet": "nphazardsea11-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "04f468df596c31ef0e343fcd12c43425601247a3b8172c73ab991b3ae57e094d",
+      "terrain": [
+        "Lake/Sea"
+      ],
+      "surface": "Water",
+      "borders": {
+        "0": "International Border"
+      },
+      "widths": [
+        12,
+        2,
+        1,
+        1,
+        2,
+        3
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [
+        {
+          "side": 0,
+          "neighbor_key": [
+            "Map 11",
+            "MN-PE",
+            31,
+            59
+          ],
+          "neighbor_side": 3,
+          "label": "International Border"
+        }
+      ],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "803d7ddbd58d662afd6dd8fdd138ba626f0f34d12a69c46b9f262397bffd5646",
+  "transport_sha256": "b9ef227bf62afb23caaa24e3d3e66e3cc0baa42785cb449eb4a0bcad7001c717",
+  "native_positive_border_pigment_checks": [
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        32,
+        59
+      ],
+      "positive_checks": [
+        {
+          "side": 0,
+          "border": "International Border",
+          "accepted": true,
+          "coverage": 0.9866666666666667,
+          "native_span_pixels": [
+            74
+          ],
+          "source_strip_sha256": "1bd5edcabb5195f6377abf7687a09a43fd11393d5ffaf93dccf5fd5f9f8e8853"
+        }
+      ]
+    }
+  ]
+}

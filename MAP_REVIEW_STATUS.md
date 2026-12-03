@@ -1,5 +1,11 @@
 # Map metadata review
 
+## Current campaign checkpoint
+
+The live save has **26,129 of 34,302** canonical playable hexes Verified for terrain, map details and transport. The pass added **29** from **26,100** and has **971** remaining toward **27,100**. The saved component totals are **26,632** terrain, **26,145** map details and **29,244** transport. [Verification plan](AI/verification-plan.md) · [Integrity recount](audits/map_vision_pilot/target27100/integrity-recount.json)
+
+All eight native board PNGs and the matching UICFB chart are present on this desktop. Use the terrain key on PDF page 4 for visual checks. [Source artwork guide](docs/source-artwork.md)
+
 ## Maps 2 & 3 Comprehensive Verification & Terrain Correction Pass - 2026-11-03
 
 Executed a comprehensive rule-aligned overhaul of **Map 2** (Continental Strip in `FB-PH` and `FB-QH`: 341 hexes) and **Map 3** (Kola Peninsula, White Sea, and Arkhangelsk in `FB-RH`, `FB-SH`, and `FB-QH`: 1,439 hexes) against native map artwork (`assets/maps/Map 02.HAB.png` and `assets/maps/Map 03.FB.png`), the UICFB p4 Terrain Key, and the TSWW General Charts v1.6 (p7):
@@ -18,11 +24,11 @@ Executed a comprehensive rule-aligned overhaul of **Map 2** (Continental Strip i
 
 3. **Complete Settlement Cataloging Across Maps 2 & 3**:
    - Extracted and cataloged all 34 printed settlements, naval bases, and ports across Map 2 and Map 3 with verified names, symbols, and facilities:
-     - **Map 2 (Northern Norway & Finland)**: Hammerfest (`FB-PH:1132`: Point of Interest, Small Port), Vardø (`FB-PH:2230`: Point of Interest, Small Port), Vadsø (`FB-PH:2029`: Point of Interest, General Port, Naval Base Type 3), Kirkenes (`FB-PH:2525`: Town, General Port), Liinakhamari (`FB-PH:2623`: Town, General Port), Petsamo (`FB-PH:2523`: Town), Salmijärvi (`FB-PH:2423`: Town), Jäniskoski (`FB-PH:2124`: Point of Interest), Børselv (`FB-PH:0830`: Point of Interest), Bossekop / Alta (`FB-PH:0429`: Town), Karasjok (`FB-PH:1426`: Town), Kautokeino (`FB-PH:0225`: Town), Inari (`FB-PH:1823`: Point of Interest), Ivalo (`FB-PH:2022`: Town).
+     - **Map 2 (Northern Norway & Finland)**: Hammerfest (`FB-PH:1132`: Point of Interest, Small Port), VardÃ¸ (`FB-PH:2230`: Point of Interest, Small Port), VadsÃ¸ (`FB-PH:2029`: Point of Interest, General Port, Naval Base Type 3), Kirkenes (`FB-PH:2525`: Town, General Port), Liinakhamari (`FB-PH:2623`: Town, General Port), Petsamo (`FB-PH:2523`: Town), SalmijÃ¤rvi (`FB-PH:2423`: Town), JÃ¤niskoski (`FB-PH:2124`: Point of Interest), BÃ¸rselv (`FB-PH:0830`: Point of Interest), Bossekop / Alta (`FB-PH:0429`: Town), Karasjok (`FB-PH:1426`: Town), Kautokeino (`FB-PH:0225`: Town), Inari (`FB-PH:1823`: Point of Interest), Ivalo (`FB-PH:2022`: Town).
      - **Map 3 (Kola, White Sea, Karelia, Arkhangelsk)**: Murmansk (`FB-RH:1043` & `1143`: Major City, Great Port, Naval Base Type 1, Kirov Railway terminus), Polyarny (`FB-RH:1044`: Town, Large Port, Naval Base Type 1), Severomorsk (`FB-RH:1243`: Town, Large Port, Naval Base Type 2), Kola (`FB-RH:1042`: Town), Monchegorsk (`FB-RH:1936`: Town), Kirovsk (`FB-RH:2038`: Town), Kandalaksha (`FB-RH:2633`: Town, General Port), Alakurtti (`FB-RH:2425`: Town), Kovda (`FB-RH:2831`: Town, Small Port), Chupa (`FB-RH:3026`: Town, Small Port), Loukhi (`FB-RH:3124`: Town), Solovki (`FB-RH:3828`: Point of Interest, Small Port, Rule 2.8.a Limited Land Mass), Kem (`FB-RH:4322`: Town, General Port), Belomorsk (`FB-RH:4621`: Town, General Port, White Sea Canal), Arkhangelsk (`FB-SH:1439` & `1339`: Major City, Great Port), Molotovsk / Severodvinsk (`FB-SH:0330`: Small City, Large Port, Naval Base Type 2), Onega (`FB-SH:0128`: Town, General Port), Mezen (`FB-SH:2028`: Town, General Port).
 
 4. **TSWW Rule 2.8.a Limited Land Mass**:
-   - Enforced the 4 SP + 2 SP Artillery stacking limit constraint on all small islands and peninsulas occupying < 25% of their hex (e.g. North Cape `FB-PH:1435`, Rolvsøya `FB-PH:1134`, Solovetsky Islands `FB-RH:3828`, and coastal islets).
+   - Enforced the 4 SP + 2 SP Artillery stacking limit constraint on all small islands and peninsulas occupying < 25% of their hex (e.g. North Cape `FB-PH:1435`, RolvsÃ¸ya `FB-PH:1134`, Solovetsky Islands `FB-RH:3828`, and coastal islets).
 
 5. **Updated Confidence Metrics & Dataset Status**:
    - Total hex definitions: **10,087** (was 8,307).

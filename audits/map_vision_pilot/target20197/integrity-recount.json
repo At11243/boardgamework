@@ -1,0 +1,688 @@
+{
+  "baseline": {
+    "total": 34302,
+    "fully_verified": 19197,
+    "terrain_verified": 20409,
+    "details_verified": 19304,
+    "transport_verified": 21793
+  },
+  "current": {
+    "total": 34302,
+    "fully_verified": 20197,
+    "terrain_verified": 21383,
+    "details_verified": 20304,
+    "transport_verified": 22785
+  },
+  "goal_complete": 20197,
+  "gain": 1000,
+  "remaining": 0,
+  "receipts": [
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map09_a_routes.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map09_a_routes-20261130.zip",
+      "gain": 0,
+      "terrain_sha256": "32e4447e78b0465d969a513accc63e3fe730a542acd2b610030fd5e44d192510",
+      "appended_transport_records": 41
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map09_a_details.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map09_a_details-20261128.zip",
+      "gain": 32,
+      "terrain_sha256": "ec2b14f85cb201f757aff9fa35136c631193d84c616cd1b79e67bc76ec0fe29e",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map12_a_routes.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map12_a_routes-20261130.zip",
+      "gain": 0,
+      "terrain_sha256": "2d58875cc364df747dd198caa7aeabb96681f9b7c40ed2f58e170e1451c2e1b1",
+      "appended_transport_records": 40
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map12_a_details.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map12_a_details-20261128.zip",
+      "gain": 21,
+      "terrain_sha256": "04cda8585c16b093deca945cb369b89c7b4de2c4d4ddd909075067779eec978b",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map09_b_routes.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map09_b_routes-20261130.zip",
+      "gain": 0,
+      "terrain_sha256": "ede805dfaabcd48db3e3b0a5696095c4b10c1eb5b13a89887467723209faa078",
+      "appended_transport_records": 49
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map09_b_details.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map09_b_details-20261128.zip",
+      "gain": 26,
+      "terrain_sha256": "52acc2fe55a8d6d9bd3385c0775ecf90f184946d8b2cfe2f59d9ce78ea6e7e4c",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map06_a_details.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map06_a_details-20261128.zip",
+      "gain": 7,
+      "terrain_sha256": "bf4d9870806f4bd69ad87a17c3ae3e43b2e8fd8e3832c7a19bc9eb7079393131",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map05_clean_a.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map05_clean_a-20261128.zip",
+      "gain": 32,
+      "terrain_sha256": "6b23fb056aa6ccd3cdb47f33cbce5fe91c79c83699ddcbec293d39440c78b476",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map06_clean_a.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map06_clean_a-20261128.zip",
+      "gain": 23,
+      "terrain_sha256": "236161a50ab8786ebb5712a34625ec95c5880a62b651721b7749f5fc9ccb5ba3",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map05_clean_b.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map05_clean_b-20261128.zip",
+      "gain": 24,
+      "terrain_sha256": "8dd0556d639b31e754de81aa372fe377a8339d44d9c34a8582445502ec9ee1b5",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map06_clean_b.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map06_clean_b-20261128.zip",
+      "gain": 10,
+      "terrain_sha256": "1977941847320b31fc29bfa03ceacb378ddd8cf305d52dfd2ad4aaa807a032bd",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map05_clean_c.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map05_clean_c-20261128.zip",
+      "gain": 19,
+      "terrain_sha256": "0063aab7de755eadd8e8d8691d7e32ac3e3f74296fff46e853633a20d869c2fb",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map06_clean_c.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map06_clean_c-20261128.zip",
+      "gain": 17,
+      "terrain_sha256": "8dc216f097f116744c054dfd01cbdd6961273e0bbab94bf2b1ccfe694e5e3203",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map05_clean_d.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map05_clean_d-20261128.zip",
+      "gain": 21,
+      "terrain_sha256": "117ae1cca5bbc2f58e2dead5f7b7396d4fbc53f6eeee240ff3288dceed07fe53",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map05_clean_e.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map05_clean_e-20261128.zip",
+      "gain": 16,
+      "terrain_sha256": "4a94575c40249766d12c52421c22eb7b61c7bbc37ffff7344b2c6ffd2f1d4ba3",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map03_quiet_a.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map03_quiet_a-20261128.zip",
+      "gain": 17,
+      "terrain_sha256": "0620915b3bdfba5bdc41508e457a832ffe6a00d9dcb445dbae0699a65b75942d",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map03_quiet_b.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map03_quiet_b-20261128.zip",
+      "gain": 23,
+      "terrain_sha256": "b0cea6f76788149c805301210c9603d973fbbedbb69f820a21e1c4996060fe88",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map03_quiet_c.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map03_quiet_c-20261128.zip",
+      "gain": 4,
+      "terrain_sha256": "b4f69a94b2f0d6e0b8bf23dbecc7f2ca6136de06876eb1a01bd8d77b2b8ae9cd",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map03_coast_c.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map03_coast_c-20261128.zip",
+      "gain": 23,
+      "terrain_sha256": "d0d959fe3cebbdaf2a1ec552aeae016ecd2828266059926382ecf5fcfe4dd817",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map08_quiet_a.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map08_quiet_a-20261128.zip",
+      "gain": 17,
+      "terrain_sha256": "f1bfe4761e4c24e20e54e155c850ef789c01b566a66fc3ee0e5f02483cff6184",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map08_quiet_b.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map08_quiet_b-20261128.zip",
+      "gain": 23,
+      "terrain_sha256": "c9d5ba109684c536a28f5042fddb5ee72128885f59e2a9cf6e41e2cc8bfd0ecd",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map09_quiet_a.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map09_quiet_a-20261128.zip",
+      "gain": 35,
+      "terrain_sha256": "e6dffb008e2220cee2e69d327b4307d034f18c6947467e1f2d6efbdd5ad578b4",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map09_quiet_b.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map09_quiet_b-20261128.zip",
+      "gain": 22,
+      "terrain_sha256": "69e72c23c8375e37c4c79874aa3c3afb62e7106af74c0d32f08484834a105961",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map09_coast_b.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map09_coast_b-20261128.zip",
+      "gain": 8,
+      "terrain_sha256": "02e1c10c72b2d7b386843abda7e18531cf2e0ed987d3ed4c2effb1c3ff68db75",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map09_quiet_c.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map09_quiet_c-20261128.zip",
+      "gain": 10,
+      "terrain_sha256": "3d2ecd883e0d59e41dd79d7af0fa8206cc1c5da50f77bdf6bb00cbb572764625",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map09_clear_c_routes.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map09_clear_c_routes-20261130.zip",
+      "gain": 0,
+      "terrain_sha256": "e2b0319d06e3a5a078855aad716c6d615596b9ecc08a78f93675180bdfc0f03d",
+      "appended_transport_records": 44
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map09_clear_c_details.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map09_clear_c_details-20261128.zip",
+      "gain": 13,
+      "terrain_sha256": "4c7f374cc2dc81fad8c235b3270ad4cc853be9bc583782ecd13c1b61778f16d9",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map09_quiet_d.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map09_quiet_d-20261128.zip",
+      "gain": 7,
+      "terrain_sha256": "73113cff0e2e61e43825e554ab83a96ebb62a62cc00c1e3932132ab212a9e461",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map09_clear_d_routes.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map09_clear_d_routes-20261130.zip",
+      "gain": 0,
+      "terrain_sha256": "461041dea72438f81258e1fbb061378c9bcafa5c68939192ad2a11d17589cde4",
+      "appended_transport_records": 10
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map09_clear_d_details.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map09_clear_d_details-20261128.zip",
+      "gain": 4,
+      "terrain_sha256": "94d44808cd3e3587bdbb6ca99fc5843c7ced2a23ac1da7a2cc368932802b1447",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map12_quiet_a.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map12_quiet_a-20261128.zip",
+      "gain": 28,
+      "terrain_sha256": "ad8a0ba4de7982dd0afe21664f5f6b44628fd171550c9a2ccdcff99047a8f69f",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map12_quiet_b.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map12_quiet_b-20261128.zip",
+      "gain": 26,
+      "terrain_sha256": "d72c004fed163b6d01222a1ca88ba9d448ad2e4ea9ba353d67c2505807ebf22e",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map12_quiet_c.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map12_quiet_c-20261128.zip",
+      "gain": 16,
+      "terrain_sha256": "eb2024b10fd00d23abdf4ab1caf0b9ada3b58ac22508f601743131542d5a0baa",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map12_salt_c.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map12_salt_c-20261128.zip",
+      "gain": 5,
+      "terrain_sha256": "bfd9a23ac50df0ea4ed537983f260f91c5088ffce9ba23af4475480d6abc50bd",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map11_quiet_a.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map11_quiet_a-20261128.zip",
+      "gain": 31,
+      "terrain_sha256": "23c2a38fecb0087bb11ab89f7d5f84802c2cf18aef1df6e4464ea61e43089602",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map11_quiet_b.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map11_quiet_b-20261128.zip",
+      "gain": 8,
+      "terrain_sha256": "33ed064b11f7f4e926aa91d2dc168db67c2e95de5714b68a69caf91ac38ac0c4",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map11_coast_b.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map11_coast_b-20261128.zip",
+      "gain": 3,
+      "terrain_sha256": "42bcd5f9a35c31669e57e0a37f341f5b3a70b3bff75730854334c2c5e9008620",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map11_lake_b.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map11_lake_b-20261128.zip",
+      "gain": 2,
+      "terrain_sha256": "77b3917184529426c46e5397784c32ca68bc733ff1ef1e03ee6dc8efb255d3f5",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map11_quiet_c.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map11_quiet_c-20261128.zip",
+      "gain": 5,
+      "terrain_sha256": "fa458fa150df214bc89ab1b0849dd03e29b7136b2fbe09413bfa9feee7817971",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map11_coast_c.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map11_coast_c-20261128.zip",
+      "gain": 5,
+      "terrain_sha256": "57b119d34bfd28d6be67890913d7d27dac0dc90565daaee40f8a477c50c8cd66",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map11_salt_c.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map11_salt_c-20261128.zip",
+      "gain": 1,
+      "terrain_sha256": "d274e8f3a45272c0986df1c22cb97f1a6d11bf4a88013f0900258718fde67224",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map11_a_routes.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map11_a_routes-20261130.zip",
+      "gain": 0,
+      "terrain_sha256": "6861ed12254859b0351c756d61ad35389267e083c3fade99b2ee63979bbbceb7",
+      "appended_transport_records": 17
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map11_a_details.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map11_a_details-20261128.zip",
+      "gain": 7,
+      "terrain_sha256": "9ee1f6e7f21af1ce2a667b68d0bad542cfee4dbf0e7a9ff2f06f40a896114d9f",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map08_quiet_c.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map08_quiet_c-20261128.zip",
+      "gain": 10,
+      "terrain_sha256": "1b87b8e445a206de9bd166c60463ea5d9b5183f3f54556da22e70e582a15abe3",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map08_a_routes.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map08_a_routes-20261130.zip",
+      "gain": 0,
+      "terrain_sha256": "77ffd4b52940a2b1c32f8bf5b05eef5709ed08a51f2f09ab034d0cde661fbd7e",
+      "appended_transport_records": 24
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map08_a_details.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map08_a_details-20261128.zip",
+      "gain": 8,
+      "terrain_sha256": "cbbad0f486e381bc1db060b50307210397594f33e213c36ed12e60dee46714cb",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map05_clean_f.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map05_clean_f-20261128.zip",
+      "gain": 12,
+      "terrain_sha256": "d3262e121f44bcd45be456532244ce96a8804a4afc3ea9634be973d8214558a6",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map05_clean_g.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map05_clean_g-20261128.zip",
+      "gain": 15,
+      "terrain_sha256": "6d35708469cfe12a8480858578a5fe82c724ad25b0bf51abfcac356e3c1708bd",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map08_quiet_d.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map08_quiet_d-20261128.zip",
+      "gain": 6,
+      "terrain_sha256": "00ba00c4694e301801dfc83f877da9992bf11369776fc11a67c3d6b3b7a947ab",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map08_b_routes.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map08_b_routes-20261130.zip",
+      "gain": 0,
+      "terrain_sha256": "3566a865165624ae90d3375e4bf6eb86d7ee3ca9fa12d9860b8fcfd55d9c891f",
+      "appended_transport_records": 26
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map08_b_details.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map08_b_details-20261128.zip",
+      "gain": 10,
+      "terrain_sha256": "0fb0da769e23241e29965eea79aafcb7c79a5136bd7c9632aeab609e9591ae14",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map06_clean_d.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map06_clean_d-20261128.zip",
+      "gain": 14,
+      "terrain_sha256": "00078984bd31fc142315d95566593679ceff5afc12ee5516be6fcfa73765aeb3",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map02_quiet_a.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map02_quiet_a-20261128.zip",
+      "gain": 30,
+      "terrain_sha256": "587973e46ebfe62d26611864b276c3dfce5ed4889a1d5ef318d52e0e3ac3ecd0",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map02_quiet_b.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map02_quiet_b-20261128.zip",
+      "gain": 1,
+      "terrain_sha256": "54abdeb3793bf5e39a9726c4d816b3e6a65be830379c80e8560e7913e1953183",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map03_quiet_d.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map03_quiet_d-20261128.zip",
+      "gain": 2,
+      "terrain_sha256": "d21b1c899822a4884d63677e603f880ff92373b9f48cc07a1b0e0313704d7c4d",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map03_coast_d.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map03_coast_d-20261128.zip",
+      "gain": 3,
+      "terrain_sha256": "d9a232f09180452f65f26c3ff19fdad1e4880d30ae3ee2e6ae5708bbbc9d6719",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map12_quiet_d.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map12_quiet_d-20261128.zip",
+      "gain": 5,
+      "terrain_sha256": "965e8e92533fa3b901642176c859cd4e96563fdb12bb7bd11475d1caccec3123",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map12_salt_d.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map12_salt_d-20261128.zip",
+      "gain": 2,
+      "terrain_sha256": "ee4fd997e269100468ccfa2c7ebf1a516fd44ed1235887071bb8e2793a71edec",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map12_d_routes.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map12_d_routes-20261130.zip",
+      "gain": 0,
+      "terrain_sha256": "ae8d77459097dbd5596c8a84c6385ee221a734e3832fa752fec53ad3d97d2eb0",
+      "appended_transport_records": 14
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map12_d_details.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map12_d_details-20261128.zip",
+      "gain": 4,
+      "terrain_sha256": "8da9e4014e0bd928050e4ed804ca0ed1d2ceb6035c6aeb4640a6a8a33783bd0c",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map05_quiet_a.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map05_quiet_a-20261128.zip",
+      "gain": 5,
+      "terrain_sha256": "71fcb52f7570ef2da598d18e097bcaba56f480871f90ad7e88601525c6d2d5c5",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map06_quiet_a.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map06_quiet_a-20261128.zip",
+      "gain": 3,
+      "terrain_sha256": "1133220b7a38a036898fa3f7277d20ff93d54abc9c70dd0d042fc1bf65aa18dc",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map06_a_routes.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map06_a_routes-20261130.zip",
+      "gain": 0,
+      "terrain_sha256": "c3669b72ac5775dec9052e00c713e5075c683175a8a496a09aca6772677d7e34",
+      "appended_transport_records": 21
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map06_b_details.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map06_b_details-20261128.zip",
+      "gain": 9,
+      "terrain_sha256": "18a1380563add071c5a0b4ad0ae43a7ae56f5acd497badb5f68464ce4d0000a3",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map12_more_a_routes.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map12_more_a_routes-20261130.zip",
+      "gain": 0,
+      "terrain_sha256": "dc0e2786e0c7ab61ae2cb7e7597ab1d75f47142a79c2c83c8282be595de0b7de",
+      "appended_transport_records": 53
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map12_more_a_details.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map12_more_a_details-20261128.zip",
+      "gain": 28,
+      "terrain_sha256": "2dfef124d835e43d45e89f0b5615bd7cd776241a77ca86549218151096b44f2e",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map12_more_b_routes.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map12_more_b_routes-20261130.zip",
+      "gain": 0,
+      "terrain_sha256": "602164a4e641359b4239670161d42dde9ffc01f22efe0367ca7b163ab371270c",
+      "appended_transport_records": 45
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map12_more_b_details.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map12_more_b_details-20261128.zip",
+      "gain": 16,
+      "terrain_sha256": "86decfe2fee2ceeea8997bd8902b7ac3ca01f546156a8c6068a58a6ffd35245f",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map11_more_a_routes.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map11_more_a_routes-20261130.zip",
+      "gain": 0,
+      "terrain_sha256": "619511925ea3ce58d64571f24ad1b5c856bc606f4910ddbfcd99119b857cb65f",
+      "appended_transport_records": 64
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map11_more_a_details.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map11_more_a_details-20261128.zip",
+      "gain": 16,
+      "terrain_sha256": "1f0ef7e2652b1d2031f0e82213d320420c9143f72b3afb4a582d0041d97a0a2a",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map12_more_c_routes.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map12_more_c_routes-20261130.zip",
+      "gain": 0,
+      "terrain_sha256": "51385c219baa88e361cff9ae8848180fb9ace462a1e5fbb159f7c1d3279f68e7",
+      "appended_transport_records": 47
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map12_more_c_details.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map12_more_c_details-20261128.zip",
+      "gain": 29,
+      "terrain_sha256": "88a528dc0cff5a6c1687d8235b637602dc9bc31d47d9507b4e7c78b80169980b",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map12_more_d_routes.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map12_more_d_routes-20261130.zip",
+      "gain": 0,
+      "terrain_sha256": "3d47d02cefe2570c9b40a7972ebc44cfeac8077da7c9bd16d30ad9a884952c88",
+      "appended_transport_records": 26
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map12_more_d_details.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map12_more_d_details-20261128.zip",
+      "gain": 13,
+      "terrain_sha256": "592c3769a71041dc58b9e4b0786d3e0774cf62a4c2af472458c95603cc8ea0e1",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map09_more_a_routes.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map09_more_a_routes-20261130.zip",
+      "gain": 0,
+      "terrain_sha256": "c968b3021ce289d3330e3049c4e9bc81cd50024ee4a5893958f6ba03a7c7236f",
+      "appended_transport_records": 48
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map09_more_a_details.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map09_more_a_details-20261128.zip",
+      "gain": 26,
+      "terrain_sha256": "e2059015ab68a1b54b7dcbbfb5ebc8ebfec7a1c68dbb41306f23d832a3da233f",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map09_more_b_routes.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map09_more_b_routes-20261130.zip",
+      "gain": 0,
+      "terrain_sha256": "4fddfd0f9107f87130db8a2d158c53451917e89b8765729890ecae079a27ff0d",
+      "appended_transport_records": 44
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map09_more_b_details.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map09_more_b_details-20261128.zip",
+      "gain": 19,
+      "terrain_sha256": "a2d22385618bcf15f98bd488bb391010e75fd5b6f2cf02f7336f5b5cb0673e83",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map09_more_c_routes.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map09_more_c_routes-20261130.zip",
+      "gain": 0,
+      "terrain_sha256": "97bbbeb90e31b2b2385f01e43edfaad081b87d9878bcda901a6590e86229a97e",
+      "appended_transport_records": 43
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map09_more_c_details.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map09_more_c_details-20261128.zip",
+      "gain": 21,
+      "terrain_sha256": "2bff99db7a8c4ded08d2735a698c62b017e76e3572767b359b8b0125cc72d9de",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map09_more_d_routes.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map09_more_d_routes-20261130.zip",
+      "gain": 0,
+      "terrain_sha256": "16f16fa4c437aeaaf17755bc68f28bb9d35023f316785c84beb8dcd7597e75f8",
+      "appended_transport_records": 47
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map09_more_d_details.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map09_more_d_details-20261128.zip",
+      "gain": 30,
+      "terrain_sha256": "a3c9d58f0b7aed1d9aac2ad8b689ba887dfad17e3fe6356dc5a44c635213d7e8",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map11_more_b_routes.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map11_more_b_routes-20261130.zip",
+      "gain": 0,
+      "terrain_sha256": "4528baa1b4535725fdc604a5ae6af1091b752f5e3dd1409aa890c5b1d5f86e5f",
+      "appended_transport_records": 52
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map11_more_b_details.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map11_more_b_details-20261128.zip",
+      "gain": 16,
+      "terrain_sha256": "a3cbc3c877df137dd51a90d943a1fd4be192c191ce0ae1e92d91593634a5a240",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map09_more_e_routes.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map09_more_e_routes-20261130.zip",
+      "gain": 0,
+      "terrain_sha256": "409a7ffdc1c77bd8b60245f71eb117737b36bc950dae004c089af0064160f428",
+      "appended_transport_records": 8
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map09_more_e_details.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map09_more_e_details-20261128.zip",
+      "gain": 3,
+      "terrain_sha256": "71fbfbb2f4e3a1f31d2542576472c8f86436890c002429e1f598086360b95923",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map08_clear_e_details.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map08_clear_e_details-20261128.zip",
+      "gain": 9,
+      "terrain_sha256": "e23382dff330c4c37a522c8b5be6fcfe182fa1b0d3cb61514a350722f28dc11c",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map11_more_c_routes.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map11_more_c_routes-20261130.zip",
+      "gain": 0,
+      "terrain_sha256": "1424dbf7405946bc9d7667a774ffcd7ebe3980a5dd9e4d967eb3286fb75aaf58",
+      "appended_transport_records": 23
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map11_more_c_details.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map11_more_c_details-20261128.zip",
+      "gain": 12,
+      "terrain_sha256": "00c49d09404e82c05009933fb1a2784c34730025c87855d28845299b33fd268e",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map08_more_a_routes.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map08_more_a_routes-20261130.zip",
+      "gain": 0,
+      "terrain_sha256": "ef2aceff2db06c05f6966255da84ff4f7641584655811214aa7c38b18a477c3b",
+      "appended_transport_records": 40
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map08_more_a_details.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map08_more_a_details-20261128.zip",
+      "gain": 12,
+      "terrain_sha256": "1d15b47c7138fe86407fa0f88c4626fa166561339374d0a6d2af3afe28f04071",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map06_clean_e_details.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map06_clean_e_details-20261128.zip",
+      "gain": 14,
+      "terrain_sha256": "5f9a0b7c7d027baeaea95467a59232fcb4e09c33ee9b359b754f536dda1e8ae1",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-map06_clean_f_details.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-map06_clean_f_details-20261128.zip",
+      "gain": 3,
+      "terrain_sha256": "8c011778e6b82a733d84f211b2867ef51f3d75af75f7f17dc1bdebe6b0a8d50c",
+      "appended_transport_records": 0
+    },
+    {
+      "receipt": "map_batches\\campaign-review-20261130-target20197-exact_final_native.json",
+      "backup": "mapping_backups\\before-native-20261130-target20197-exact_final_native-20261128.zip",
+      "gain": 3,
+      "terrain_sha256": "7ea4338e53dc4c33132c16c745d268be813e221ea9cab255d4f40624556282f9",
+      "appended_transport_records": 0
+    }
+  ],
+  "edited_unique_keys": 2368,
+  "art_sources_verified": 8,
+  "artwork_panels_verified": 55,
+  "original_transport_unchanged": true,
+  "archived_transport_records": 4272,
+  "appended_transport_records": 826,
+  "terrain_key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "current_terrain_sha256": "7ea4338e53dc4c33132c16c745d268be813e221ea9cab255d4f40624556282f9",
+  "transport_sha256": "2a8994950f34ee0e4fff4d49ec56c1a89da9e7f93c41e557be4567d70578cfe8"
+}

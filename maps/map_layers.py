@@ -18,6 +18,18 @@ OWNERSHIP_COLORS = {
     "neutral": QColor(179, 176, 193, 125),
 }
 BORDER_COLOR = QColor(238, 173, 71)
+BORDER_STYLES = {
+    "International Border": (BORDER_COLOR, Qt.PenStyle.SolidLine),
+    "Internal Border": (QColor("#dd97ef"), Qt.PenStyle.SolidLine),
+    "Future Border": (QColor("#f1e7c2"), Qt.PenStyle.DashLine),
+}
+
+
+def border_pen(kind):
+    color, style = BORDER_STYLES[kind]
+    pen = QPen(color, 2, style)
+    pen.setCosmetic(True)
+    return pen
 WEATHER_UNMAPPED = QColor(220, 65, 65, 35)
 WEATHER_COLORS = {
     "A": QColor(120, 220, 255, 95), "SA": QColor(70, 140, 255, 95),

@@ -115,7 +115,40 @@ def visible_campaign_rim(image, key):
     return True
 
 
-def main(*, legacy_suggestion_check=None, legacy_side_check=None):
+def reviewed_weather_absences(key, selected, selections, cells, current, provenance):
+    """Resolve only a visually signed false river on a shared weather-band edge."""
+    errors, observations = [], []
+    for side in selected.get("weather_false_river_sides", ()):
+        pair = editor_neighbor(key, side)
+        if pair is None or pair[0] not in cells:
+            errors.append(f"Side {side}: no reciprocal playable weather-band endpoint.")
+            continue
+        neighbor, reverse = pair
+        if reverse in selections.get(neighbor, {}).get("waterways", {}):
+            errors.append(f"Side {side}: opposite artwork has a waterway.")
+            continue
+        widths = selected["water_widths"][side]
+        if widths[0] >= 3 or widths[1] >= 3:
+            errors.append(f"Side {side}: native ink does not support an empty weather-band edge.")
+            continue
+        target = current.get(key, {})
+        opposite = current.get(neighbor, {})
+        before = target.get("hexsides", {}).get(str(side), {}).get("waterway")
+        other_before = opposite.get("hexsides", {}).get(str(reverse), {}).get("waterway")
+        if (not provenance(key, target, side, artwork=True)
+                or other_before != "None" and not provenance(neighbor, opposite, reverse, artwork=False)):
+            errors.append(f"Side {side}: weather-band removal lacks exact provenance at both endpoints.")
+            continue
+        observations.append(dict(side=side, neighbor_key=neighbor, neighbor_side=reverse,
+                                 field="waterway", value="None", chart_observation="Weather zone only",
+                                 previous_endpoint_values=[before, other_before]))
+    return errors, observations
+
+
+def main(*, legacy_suggestion_check=None, legacy_side_check=None, legacy_surface_check=None,
+         weather_false_river_check=None, reviewed_ports=None, reviewed_legacy_waterways=None,
+         reviewed_directional_fortifications=None, reviewed_navigation_hazards=None,
+         reviewed_coastal_waterway_absences=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("decisions", type=Path)
     parser.add_argument("--apply", action="store_true")
@@ -176,6 +209,19 @@ def main(*, legacy_suggestion_check=None, legacy_side_check=None):
                                    high_mountains=relief,
                                    high_band_check=sorted(high_mountain_sides(pixels, key, panel)) if relief else [],
                                    settlement=signoffs.get("settlements", {}).get(sheet, {}).get(str(panel)))
+            if reviewed_ports and key in reviewed_ports:
+                selections[key]["reviewed_port"] = reviewed_ports[key]
+            if reviewed_directional_fortifications and key in reviewed_directional_fortifications:
+                selections[key]["reviewed_directional_fortifications"] = reviewed_directional_fortifications[key]
+            if reviewed_navigation_hazards and key in reviewed_navigation_hazards:
+                selections[key]["reviewed_navigation_hazard"] = reviewed_navigation_hazards[key]
+            weather_sides = signoffs.get("weather_false_river_sides", {}).get(sheet, {}).get(str(panel))
+            if weather_sides:
+                weather_sides = list(map(int, weather_sides))
+                assert (weather_false_river_check and not rim and signoffs.get("waterways")
+                        and surface == "Land" and len(set(weather_sides)) == len(weather_sides)
+                        and set(weather_sides) <= set(range(6)) - set(waterways))
+                selections[key]["weather_false_river_sides"] = weather_sides
     accepted = {}
     for key, selected in selections.items():
         props = current.get(key, {})
@@ -188,7 +234,9 @@ def main(*, legacy_suggestion_check=None, legacy_side_check=None):
                          and pending["terrain"] and not pending["transport"]
                          and legacy_suggestion_check(key, props))):
             reasons.append("Existing terrain differs from the artwork interpretation.")
-        if props.get("surface") not in (None, "", "Unknown", selected["surface"]):
+        if (props.get("surface") not in (None, "", "Unknown", selected["surface"])
+                and not (legacy_surface_check and pending["terrain"] and not pending["transport"]
+                         and legacy_surface_check(key, props, selected["surface"]))):
             reasons.append("Existing surface differs from the artwork interpretation.")
         other_details = deepcopy(props)
         old_deferral = other_details.get("details_review_deferred_reason", "")
@@ -201,10 +249,31 @@ def main(*, legacy_suggestion_check=None, legacy_side_check=None):
                 edge = other_details.get("hexsides", {}).get(str(side), {})
                 if edge.get("border") == label:
                     edge.pop("border")
+        legacy_waterway_evidence = {}
         for side, label in selected["waterways"].items():
             edge = other_details.get("hexsides", {}).get(str(side), {})
             if edge.get("waterway") == label:
                 edge.pop("waterway")
+            proof = (reviewed_legacy_waterways or {}).get((key, side))
+            if proof is None:
+                continue
+            neighbor = editor_neighbor(key, side)
+            assert neighbor and proof["class"] == label
+            assert proof["endpoint_keys"] == [list(key), list(neighbor[0])]
+            replacements = {}
+            for patch in proof["original_machine_fields"]:
+                endpoint, direction = tuple(patch["key"]), patch["side"]
+                assert (endpoint, direction) in {(key, side), neighbor}
+                before = current.get(endpoint, {})
+                fields = before.get("hexsides", {}).get(str(direction), {})
+                assert before.get("review_status") == "Suggested" and not before.get("details_verification_source")
+                assert fields == patch["before_hexside"]
+                assert fields["waterway"] in ("Minor River", "Major River") and fields["waterway"] != label
+                replacements[(endpoint, direction)] = fields["waterway"]
+            assert replacements
+            if (key, side) in replacements:
+                edge.pop("waterway")
+            legacy_waterway_evidence[side] = (proof, replacements)
         for side in selected["high_mountains"]:
             edge = other_details.get("hexsides", {}).get(str(side), {})
             if edge.get("high_mountain") == "Present":
@@ -215,6 +284,63 @@ def main(*, legacy_suggestion_check=None, legacy_side_check=None):
             if existing.get("name") == name and existing.get("type") == kind:
                 existing.pop("name")
                 existing.pop("type")
+        if selected.get("reviewed_port"):
+            existing = other_details.get("port") or {}
+            imported_default = selected["reviewed_port"].get("legacy_empty_port_before") == existing
+            for field, value in selected["reviewed_port"]["fields"].items():
+                current_value = existing.get(field)
+                old_default_flag = imported_default and field in ("facilities", "anchorage") and current_value == "Absent"
+                if old_default_flag or current_value in (None, "", "None", "Unknown") or current_value == value:
+                    existing.pop(field, None)
+                else:
+                    reasons.append(f"Saved port {field} conflicts with the reviewed native anchor.")
+        if selected.get("reviewed_navigation_hazard"):
+            if selected["surface"] not in ("Water", "Mixed land/water") or props.get("navigation_hazard") not in (
+                None, "Unknown", "Present"
+            ):
+                reasons.append("The printed navigation hazard conflicts with the saved classification or surface.")
+            else:
+                other_details.pop("navigation_hazard", None)
+        for side, proof in selected.get("reviewed_directional_fortifications", {}).items():
+            assert side in range(6) and proof["value"] in ("Fortifications", "Major Fortifications")
+            sides = other_details.get("hexsides", {})
+            values = sides.get(str(side), {})
+            if values.get("fortification") not in (None, "Unknown", proof["value"]):
+                reasons.append(f"Side {side}: saved directional fortification differs from the artwork.")
+            else:
+                values.pop("fortification", None)
+        observations = []
+        if selected.get("weather_false_river_sides"):
+            weather_errors, observations = reviewed_weather_absences(
+                key, selected, selections, cells, current, weather_false_river_check)
+            reasons.extend(weather_errors)
+            for edge in observations:
+                other_details["hexsides"][str(edge["side"])].pop("waterway")
+        for side, proof in (reviewed_coastal_waterway_absences or {}).get(key, {}).items():
+            pair = editor_neighbor(key, side)
+            assert pair and pair[0] in cells and selected["surface"] == "Mixed land/water"
+            neighbor, reverse = pair
+            assert side not in selected["waterways"]
+            if reverse in selections.get(neighbor, {}).get("waterways", {}):
+                reasons.append(f"Side {side}: opposite artwork has a waterway.")
+                continue
+            if max(selected["water_widths"][side]) >= 3:
+                reasons.append(f"Side {side}: native ink does not support a coastline without a river.")
+                continue
+            replaced = set()
+            for patch in proof["original_machine_fields"]:
+                endpoint, direction = tuple(patch["key"]), patch["side"]
+                assert (endpoint, direction) in ((key, side), pair)
+                before = current[endpoint]
+                assert before.get("review_status") == "Suggested" and not before.get("details_verification_source")
+                fields = before.get("hexsides", {}).get(str(direction), {})
+                assert fields == patch["before_hexside"] and fields["waterway"] in ("Minor River", "Major River")
+                replaced.add((endpoint, direction))
+            assert replaced
+            if (key, side) in replaced:
+                other_details["hexsides"][str(side)].pop("waterway")
+            observations.append(dict(side=side, neighbor_key=neighbor, neighbor_side=reverse,
+                                     field="waterway", value="None", coastal_legacy_absence=proof))
         if has_positive_details(other_details) or (pending["transport"] and key in occupied):
             reasons.append("Saved positive detail or route requires separate reconciliation.")
         if signoffs.get("transport_already_verified") and pending["transport"]:
@@ -244,7 +370,6 @@ def main(*, legacy_suggestion_check=None, legacy_side_check=None):
                 if other.get("review_status") == "Verified" and existing != label:
                     reasons.append(f"Side {side}: opposite has verified details but lacks the border.")
             pairs.append(dict(side=side, neighbor_key=neighbor, neighbor_side=reverse, label=label))
-        observations = []
         if sorted(selected["high_mountains"]) != selected["high_band_check"]:
             reasons.append("The native brown band does not support the same set of High Mountain sides.")
         for side in selected["high_mountains"]:
@@ -290,7 +415,10 @@ def main(*, legacy_suggestion_check=None, legacy_side_check=None):
                 unchanged_legacy_absence = (signoffs.get("correct_legacy_waterway_defaults")
                                             and legacy_side_check and existing == "None"
                                             and legacy_side_check(endpoint, other, edge, "waterway"))
-                if existing not in (None, "Unknown", waterway) and not unchanged_legacy_absence:
+                corrections = legacy_waterway_evidence.get(side, (None, {}))[1]
+                supported_legacy_change = (endpoint, edge) in corrections
+                if (existing not in (None, "Unknown", waterway) and not unchanged_legacy_absence
+                        and not supported_legacy_change):
                     reasons.append(f"Side {side}: a protected waterway value is {existing!r}.")
                 if other.get("review_status") == "Verified" and existing != waterway:
                     reasons.append(f"Side {side}: a verified endpoint lacks {waterway}.")
@@ -301,6 +429,8 @@ def main(*, legacy_suggestion_check=None, legacy_side_check=None):
         else:
             accepted[key] = dict(**selected, paired=pairs, observations=observations, pending=pending,
                                  resolved_border_deferral=resolved_border_deferral)
+            if legacy_waterway_evidence:
+                accepted[key]["legacy_waterway_corrections"] = [proof for proof, _ in legacy_waterway_evidence.values()]
 
     updated = deepcopy(old)
     table = {tuple(r["key"]): r["properties"] for r in updated["hexes"]}
@@ -327,11 +457,23 @@ def main(*, legacy_suggestion_check=None, legacy_side_check=None):
             label, kind = review["settlement"]
             old_settlement = props.get("settlement") or {}
             props["settlement"] = {**old_settlement, "name": label, "type": kind}
+        if review.get("reviewed_port"):
+            props["port"] = {**(props.get("port") or {}), **review["reviewed_port"]["fields"]}
+        if review.get("reviewed_navigation_hazard"):
+            props["navigation_hazard"] = "Present"
+        for side, proof in review.get("reviewed_directional_fortifications", {}).items():
+            values = props.setdefault("hexsides", {}).setdefault(str(side), {})
+            values["fortification"] = proof["value"]
         for edge in review["paired"]:
             for endpoint, side in ((key, edge["side"]), (edge["neighbor_key"], edge["neighbor_side"])):
                 properties(endpoint).setdefault("hexsides", {}).setdefault(str(side), {})["border"] = edge["label"]
         for edge in review["observations"]:
             for endpoint, side in ((key, edge["side"]), (edge["neighbor_key"], edge["neighbor_side"])):
+                if (absence := edge.get("coastal_legacy_absence")) and not any(
+                    (tuple(patch["key"]), patch["side"]) == (endpoint, side)
+                    for patch in absence["original_machine_fields"]
+                ):
+                    continue
                 fields = properties(endpoint).setdefault("hexsides", {}).setdefault(str(side), {})
                 fields[edge["field"]] = edge["value"]
     edits = []

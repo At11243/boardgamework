@@ -1,0 +1,186 @@
+{
+  "source": "native_visual_20261202_target26807",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Native map displays a lobe of Lake Urmia crossing the northern corner of this shore hex. UICFB p4. The source shows water fill on both sides of the grid, with no distinct river stroke along the edge.",
+  "manifest": "tmp\\target26807\\fresh-ground-details-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 25807,
+    "terrain_verified": 26385,
+    "details_verified": 25833,
+    "transport_verified": 28924
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 25808,
+    "terrain_verified": 26386,
+    "details_verified": 25834,
+    "transport_verified": 28924
+  },
+  "backup": "mapping_backups\\before-native-20261202-target26807-parent_urmia_bay_rebased-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        33,
+        26
+      ],
+      "before": {
+        "weather_zone": "HC",
+        "starting_nation": "Iran",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "HC",
+        "starting_nation": "Iran",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target26807",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target26807"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        33,
+        26
+      ],
+      "panel": 3,
+      "sheet": "nativenewcoast12-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "8696c8536be91b086a105658785522a9313fdc37e07ea72eb1ebada1defe17cd",
+      "terrain": [
+        "Hills"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "217aa9ae470641917c15a7257b3bf6b02161951a8c2f6735874a47f85778e384",
+  "transport_sha256": "baef354aab4a158d39db20a0fe9cdab42fc8da196c2d48e093772d33ab471c68",
+  "reviews": [
+    {
+      "sheet": "parent-context-coast12-3.png",
+      "image_sha256": "84b3f94be60ae633615efb8f97728c2cf593ca9ae82ad0876551ac9e8465ab7b"
+    }
+  ],
+  "shoreline_signoffs": "tmp\\target26807\\parent_urmia_bay_rebased.json",
+  "shoreline_checks": [
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        33,
+        26
+      ],
+      "native_water_percentage_by_side": {
+        "0": 100,
+        "1": 100,
+        "2": 88,
+        "5": 37
+      }
+    }
+  ],
+  "native_lake_corner_proof": {
+    "key": [
+      "Map 12",
+      "FB-RE",
+      33,
+      26
+    ],
+    "side": 5,
+    "source_strip_sha256": "46225b81229689b712cbf2951607eda89d373bea7ff4f7ad15d9b595c8b877d7",
+    "near": [
+      {
+        "near_pixels": 246,
+        "fill": 0.8854766474728087,
+        "right": 158
+      },
+      {
+        "near_pixels": 202,
+        "fill": 0.86697965571205,
+        "right": 154
+      }
+    ],
+    "lake": {
+      "left": 137,
+      "far_pixels": 2391,
+      "fill": 0.9626509407469812
+    }
+  }
+}

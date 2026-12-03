@@ -1,0 +1,150 @@
+{
+  "source": "native_visual_20261129_target21697",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Each included native panel was visually checked against UICFB PDF page 4 for source ground, any visible settlements and shared features, and each of the six crossing approaches. The existing data and reciprocal endpoint guards remain active.",
+  "manifest": "tmp\\target21697\\quiet-final-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 21696,
+    "terrain_verified": 22640,
+    "details_verified": 21735,
+    "transport_verified": 24356
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 21697,
+    "terrain_verified": 22641,
+    "details_verified": 21736,
+    "transport_verified": 24356
+  },
+  "backup": "mapping_backups\\before-native-20261130-target21697-exact_final_native-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 3",
+        "FB-QH",
+        73,
+        10
+      ],
+      "before": {
+        "weather_zone": "SA26",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "SA26",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target21697",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target21697"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 3",
+        "FB-QH",
+        73,
+        10
+      ],
+      "panel": 5,
+      "sheet": "finishlastxold-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "f12f4bebc093fa8a8a6f7df27da8f08a6f6ebeeaabedbba6befa7f94f1bbf8d9",
+      "terrain": [
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "5c5b56d06096cfd7354f066c6bb8710da56c4188a0222a346f4f9681654c0de2",
+  "transport_sha256": "709e38c44d97859b41cdc1c0eaf3508f1a057e6a55bd5f607ca9304e62bc5612",
+  "shoreline_signoffs": "tmp\\target21697\\exact_final_native.json",
+  "shoreline_checks": [
+    {
+      "key": [
+        "Map 3",
+        "FB-QH",
+        73,
+        10
+      ],
+      "native_water_percentage_by_side": {
+        "5": 100
+      }
+    }
+  ]
+}

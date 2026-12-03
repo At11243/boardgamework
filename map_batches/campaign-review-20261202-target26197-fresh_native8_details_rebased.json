@@ -1,0 +1,999 @@
+{
+  "source": "native_visual_20261202_target26197",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Each included native panel was visually checked against UICFB PDF page 4 for source ground, any visible settlements and shared features, and each of the six crossing approaches. The existing data and reciprocal endpoint guards remain active.",
+  "manifest": "tmp\\target26197\\fresh-route-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 25738,
+    "terrain_verified": 26318,
+    "details_verified": 25764,
+    "transport_verified": 28890
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 25743,
+    "terrain_verified": 26322,
+    "details_verified": 25769,
+    "transport_verified": 28890
+  },
+  "backup": "mapping_backups\\before-native-20261202-target26197-fresh_native8_details_rebased-20261128.zip",
+  "deferred": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        37,
+        79
+      ],
+      "panel": 16,
+      "sheet": "roadsfreshroute8-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "106262e75e7b3f0b0853fc0ff15e0150c44ebaae35c4624180ca26fc33cfa9ac",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        5,
+        2,
+        3
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Kirovograd",
+        "Major City"
+      ],
+      "reasons": [
+        "Existing terrain differs from the artwork interpretation."
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        18,
+        47
+      ],
+      "before": {
+        "weather_zone": "CC13",
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_fixed_multi_nation_20261128",
+        "starting_nation": "Poland",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC13",
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_fixed_multi_nation_20261128",
+        "starting_nation": "Poland",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target26197",
+        "settlement": {
+          "name": "Radom",
+          "type": "Small City"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        21,
+        35
+      ],
+      "before": {
+        "weather_zone": "CC5",
+        "starting_nation": "Germany",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC5",
+        "starting_nation": "Germany",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target26197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target26197",
+        "settlement": {
+          "name": "Neisse",
+          "type": "Large Town"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        13,
+        79
+      ],
+      "before": {
+        "weather_zone": "CC21",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC21",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target26197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target26197",
+        "settlement": {
+          "name": "Klintsy",
+          "type": "Large Town"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        33,
+        63
+      ],
+      "before": {
+        "weather_zone": "ST",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "ST",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target26197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target26197",
+        "settlement": {
+          "name": "Novaya Ushitsa",
+          "type": "Point of Interest"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        31,
+        98
+      ],
+      "before": {
+        "weather_zone": "ST6",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "after": {
+        "weather_zone": "ST6",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        32,
+        98
+      ],
+      "before": {
+        "weather_zone": "ST5",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target22697",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target22697",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "after": {
+        "weather_zone": "ST5",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target22697",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target22697",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        32,
+        99
+      ],
+      "before": {
+        "weather_zone": "ST5",
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "ST5",
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target26197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target26197",
+        "settlement": {
+          "name": "Starobilsk",
+          "type": "Town"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        33,
+        98
+      ],
+      "before": {
+        "weather_zone": "ST5",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target21197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target21197",
+        "settlement": {
+          "name": "Pryvol",
+          "type": "Point of Interest"
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Major River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "after": {
+        "weather_zone": "ST5",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target21197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target21197",
+        "settlement": {
+          "name": "Pryvol",
+          "type": "Point of Interest"
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Major River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        33,
+        63
+      ],
+      "panel": 6,
+      "sheet": "roadsfreshroute8-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "106262e75e7b3f0b0853fc0ff15e0150c44ebaae35c4624180ca26fc33cfa9ac",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        3,
+        2,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Novaya Ushitsa",
+        "Point of Interest"
+      ],
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        32,
+        99
+      ],
+      "panel": 18,
+      "sheet": "roadsfreshroute8-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "106262e75e7b3f0b0853fc0ff15e0150c44ebaae35c4624180ca26fc33cfa9ac",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        3,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "3": "Minor River",
+        "4": "Minor River",
+        "5": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Starobilsk",
+        "Town"
+      ],
+      "paired": [],
+      "observations": [
+        {
+          "side": 3,
+          "neighbor_key": [
+            "Map 8",
+            "FB-QF",
+            33,
+            98
+          ],
+          "neighbor_side": 0,
+          "field": "waterway",
+          "value": "Minor River"
+        },
+        {
+          "side": 4,
+          "neighbor_key": [
+            "Map 8",
+            "FB-QF",
+            32,
+            98
+          ],
+          "neighbor_side": 1,
+          "field": "waterway",
+          "value": "Minor River"
+        },
+        {
+          "side": 5,
+          "neighbor_key": [
+            "Map 8",
+            "FB-QF",
+            31,
+            98
+          ],
+          "neighbor_side": 2,
+          "field": "waterway",
+          "value": "Minor River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        13,
+        79
+      ],
+      "panel": 21,
+      "sheet": "roadsfreshroute8-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "106262e75e7b3f0b0853fc0ff15e0150c44ebaae35c4624180ca26fc33cfa9ac",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        1,
+        2,
+        1,
+        2,
+        3,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Klintsy",
+        "Large Town"
+      ],
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        21,
+        35
+      ],
+      "panel": 23,
+      "sheet": "roadsfreshroute8-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "106262e75e7b3f0b0853fc0ff15e0150c44ebaae35c4624180ca26fc33cfa9ac",
+      "terrain": [
+        "Clear"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        2,
+        4,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Neisse",
+        "Large Town"
+      ],
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        18,
+        47
+      ],
+      "panel": 25,
+      "sheet": "roadsfreshroute8-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "106262e75e7b3f0b0853fc0ff15e0150c44ebaae35c4624180ca26fc33cfa9ac",
+      "terrain": [
+        "Clear"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        3,
+        2,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Radom",
+        "Small City"
+      ],
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "3a8dd2893dc768ef50418b653db901c4b20a1784e3614461677c8a7f599fcd66",
+  "transport_sha256": "3d3de046bbf49897a8ce2438df26934ab1e4e4a6e49525d6b63c847e48251ae4",
+  "reviews": [
+    {
+      "sheet": "names-roadsfreshroute8-01.png",
+      "image_sha256": "aafd6dda56bf1e6d36be7a3d38c69ee7251cd8421bf35303dad686d7eb5b980d"
+    },
+    {
+      "sheet": "fresh-route-strips-8-01.png",
+      "image_sha256": "020c10b5fe7195b0667528e7f2f24c40f878d5e7eaa88da49bfdfb3f13ef97b0"
+    },
+    {
+      "sheet": "fresh-route-strips-8-02.png",
+      "image_sha256": "4bd19de78d44030d8f5f9f03ee2b26a329e4d27b451d91a26280a93206b5e449"
+    }
+  ],
+  "native_centerline_rechecks": [
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        32,
+        99
+      ],
+      "proofs": [
+        {
+          "accepted": false,
+          "coverage": 0.013333333333333334,
+          "native_span_pixels": [
+            1
+          ],
+          "source_strip_sha256": "e1f42f779f02d7e8f49bf604c9fbe891c75e9ed25354135b4b5d456c28f3855b",
+          "side": 2,
+          "native_width": 2,
+          "review": "Visually read as an ordinary grid line."
+        }
+      ]
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        13,
+        79
+      ],
+      "proofs": [
+        {
+          "accepted": false,
+          "coverage": 0.05333333333333334,
+          "native_span_pixels": [
+            1,
+            2,
+            1
+          ],
+          "source_strip_sha256": "7a634a89b493644ec9a006aa3861392253cbeecae7ffad11b6c984b5290c239f",
+          "side": 3,
+          "native_width": 2,
+          "review": "Visually read as an ordinary grid line."
+        }
+      ]
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        21,
+        35
+      ],
+      "proofs": [
+        {
+          "accepted": false,
+          "coverage": 0.08,
+          "native_span_pixels": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "source_strip_sha256": "5bbcfeb5ea0b9e98dcb99241ba55a21eb74328909f3f37847e9f69d340262c60",
+          "side": 4,
+          "native_width": 2,
+          "review": "Visually read as an ordinary grid line."
+        }
+      ]
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        18,
+        47
+      ],
+      "proofs": [
+        {
+          "accepted": false,
+          "coverage": 0.05333333333333334,
+          "native_span_pixels": [
+            4
+          ],
+          "source_strip_sha256": "8059035a033066cf3769f08df36ac4a124ce4ec987b6e458964110dbd95d9bf4",
+          "side": 3,
+          "native_width": 2,
+          "review": "Visually read as an ordinary grid line."
+        },
+        {
+          "accepted": false,
+          "coverage": 0.06666666666666667,
+          "native_span_pixels": [
+            1,
+            1,
+            3
+          ],
+          "source_strip_sha256": "ee228df5c5c13906b02b89120488bee213ad5febc4a1b92bc4ea8e8b23cbc57c",
+          "side": 4,
+          "native_width": 2,
+          "review": "Visually read as an ordinary grid line."
+        }
+      ]
+    }
+  ]
+}

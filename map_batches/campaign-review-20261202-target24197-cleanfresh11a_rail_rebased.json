@@ -1,0 +1,433 @@
+{
+  "source": "native_named_land_routes_20261128",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 24813,
+    "terrain_verified": 25451,
+    "details_verified": 24847,
+    "transport_verified": 28693
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 24813,
+    "terrain_verified": 25451,
+    "details_verified": 24847,
+    "transport_verified": 28695
+  },
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        35,
+        69
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "starting_nation": "Turkey"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        23,
+        83
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Turkey"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    }
+  ],
+  "deferred": [],
+  "added_connections": [
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PE",
+        35,
+        69
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        34,
+        70
+      ],
+      "target_side": 3,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PE",
+        35,
+        69
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        35,
+        68
+      ],
+      "target_side": 1,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-QE",
+        23,
+        83
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 11",
+        "MN-QE",
+        24,
+        84
+      ],
+      "target_side": 5,
+      "type": "Tarmac Road"
+    }
+  ],
+  "backup": "mapping_backups\\before-native-20261202-target24197-cleanfresh11a_rail_rebased-20261202.zip",
+  "artwork_observations": [
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        35,
+        69
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 11",
+        [
+          9013.647,
+          3886.368
+        ],
+        [
+          9078.407,
+          3923.818
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "freshx11-01.png",
+      "panel": 15,
+      "sheet_sha256": "16e00e98145f52a055627bf57455b57ee84215375bcecb26491bcaaad6d866c4",
+      "observation": "Crossing",
+      "subtype": "Low Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        35,
+        69
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 11",
+        [
+          9078.407,
+          3923.818
+        ],
+        [
+          9078.407,
+          3998.718
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "freshx11-01.png",
+      "panel": 15,
+      "sheet_sha256": "16e00e98145f52a055627bf57455b57ee84215375bcecb26491bcaaad6d866c4",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        35,
+        69
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 11",
+        [
+          9013.647,
+          4036.168
+        ],
+        [
+          9078.407,
+          3998.718
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "freshx11-01.png",
+      "panel": 15,
+      "sheet_sha256": "16e00e98145f52a055627bf57455b57ee84215375bcecb26491bcaaad6d866c4",
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        35,
+        69
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 11",
+        [
+          8948.887,
+          3998.718
+        ],
+        [
+          9013.647,
+          4036.168
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "freshx11-01.png",
+      "panel": 15,
+      "sheet_sha256": "16e00e98145f52a055627bf57455b57ee84215375bcecb26491bcaaad6d866c4",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        35,
+        69
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 11",
+        [
+          8948.887,
+          3923.818
+        ],
+        [
+          8948.887,
+          3998.718
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "freshx11-01.png",
+      "panel": 15,
+      "sheet_sha256": "16e00e98145f52a055627bf57455b57ee84215375bcecb26491bcaaad6d866c4",
+      "observation": "Crossing",
+      "subtype": "Low Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        35,
+        69
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 11",
+        [
+          8948.887,
+          3923.818
+        ],
+        [
+          9013.647,
+          3886.368
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "freshx11-01.png",
+      "panel": 15,
+      "sheet_sha256": "16e00e98145f52a055627bf57455b57ee84215375bcecb26491bcaaad6d866c4",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        23,
+        83
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 11",
+        [
+          10827.278,
+          2538.161
+        ],
+        [
+          10892.088,
+          2575.612
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "freshx11-01.png",
+      "panel": 34,
+      "sheet_sha256": "16e00e98145f52a055627bf57455b57ee84215375bcecb26491bcaaad6d866c4",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        23,
+        83
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 11",
+        [
+          10892.088,
+          2575.612
+        ],
+        [
+          10892.088,
+          2650.512
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "freshx11-01.png",
+      "panel": 34,
+      "sheet_sha256": "16e00e98145f52a055627bf57455b57ee84215375bcecb26491bcaaad6d866c4",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        23,
+        83
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 11",
+        [
+          10827.278,
+          2687.962
+        ],
+        [
+          10892.088,
+          2650.512
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "freshx11-01.png",
+      "panel": 34,
+      "sheet_sha256": "16e00e98145f52a055627bf57455b57ee84215375bcecb26491bcaaad6d866c4",
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        23,
+        83
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 11",
+        [
+          10762.468,
+          2650.512
+        ],
+        [
+          10827.278,
+          2687.962
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "freshx11-01.png",
+      "panel": 34,
+      "sheet_sha256": "16e00e98145f52a055627bf57455b57ee84215375bcecb26491bcaaad6d866c4",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        23,
+        83
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 11",
+        [
+          10762.468,
+          2575.612
+        ],
+        [
+          10762.468,
+          2650.512
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "freshx11-01.png",
+      "panel": 34,
+      "sheet_sha256": "16e00e98145f52a055627bf57455b57ee84215375bcecb26491bcaaad6d866c4",
+      "observation": "Crossing",
+      "subtype": "Low Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QE",
+        23,
+        83
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 11",
+        [
+          10762.468,
+          2575.612
+        ],
+        [
+          10827.278,
+          2538.161
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "freshx11-01.png",
+      "panel": 34,
+      "sheet_sha256": "16e00e98145f52a055627bf57455b57ee84215375bcecb26491bcaaad6d866c4",
+      "observation": "No crossing"
+    }
+  ],
+  "terrain_sha256": "cefc2a5967c4f0ed4ffdd9b4dd0c00023d6ca11ed91f9396003bf3ac3b16bed3",
+  "transport_sha256": "333d909d98b9715a4d663391a0fe1c067587b2ad7fcf5e9915d0a17d4298d6bb",
+  "review_notes": "The original native approaches and their reciprocal crossings were visually checked against UICFB PDF page 4. Terrain and settlement fields in the complete group were checked on the same panels.",
+  "signoffs": "tmp\\target24197\\cleanfresh11a_rail_rebased.json"
+}

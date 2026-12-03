@@ -8,7 +8,7 @@ Backup: `mapping_backups\before-map3-sector-20261030-134630.zip`. Source: origin
 
 - **183 placeholder `Unknown` hexes** on Map 3 (regions `FB-QH` and `FB-RH`) were inspected and resolved.
 - **247 pure open sea hexes** (>95% sea pixels, zero land, zero settlements/ports) were added to complete Arctic Ocean / White Sea navigation.
-- All classifications strictly follow the TSWW Terrain Effects Chart ([UICFB.pdf p4](reference/charts/UICFB.pdf)): land types exceeding 20% are recorded; coastal hexes where land area is below 20% are staged as `In progress` with the standardized rationale `Small land area: no individual land type confidently exceeds 20% of whole hex`.
+- All classifications strictly follow the TSWW Terrain Effects Chart ([UICFB PDF page 4](../REFERENCE_SOURCES.md#inventory)): land types exceeding 20% are recorded; coastal hexes where land area is below 20% are staged as `In progress` with the standardized rationale `Small land area: no individual land type confidently exceeds 20% of whole hex`.
 - All 41 existing ferry and track transport connections in `map_transport.json` on Map 3 were preserved byte-for-byte.
 
 ## Classification Summary

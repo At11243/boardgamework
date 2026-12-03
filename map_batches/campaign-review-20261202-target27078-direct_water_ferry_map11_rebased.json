@@ -1,0 +1,348 @@
+{
+  "source": "native_named_land_routes_20261128",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 26090,
+    "terrain_verified": 26600,
+    "details_verified": 26109,
+    "transport_verified": 29235
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 26090,
+    "terrain_verified": 26600,
+    "details_verified": 26109,
+    "transport_verified": 29236
+  },
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        32,
+        59
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    }
+  ],
+  "deferred": [],
+  "added_connections": [
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PE",
+        32,
+        59
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        32,
+        58
+      ],
+      "target_side": 1,
+      "type": "Ferry"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PE",
+        32,
+        59
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        31,
+        58
+      ],
+      "target_side": 2,
+      "type": "Ferry"
+    }
+  ],
+  "backup": "mapping_backups\\before-native-20261202-target27078-direct_water_ferry_map11_rebased-20261202.zip",
+  "artwork_observations": [
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        32,
+        59
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 11",
+        [
+          7653.686,
+          3549.316
+        ],
+        [
+          7718.446,
+          3586.766
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "nphazardsea11-01.png",
+      "panel": 1,
+      "sheet_sha256": "04f468df596c31ef0e343fcd12c43425601247a3b8172c73ab991b3ae57e094d",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        32,
+        59
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 11",
+        [
+          7718.446,
+          3586.766
+        ],
+        [
+          7718.446,
+          3661.667
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "nphazardsea11-01.png",
+      "panel": 1,
+      "sheet_sha256": "04f468df596c31ef0e343fcd12c43425601247a3b8172c73ab991b3ae57e094d",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        32,
+        59
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 11",
+        [
+          7653.686,
+          3699.117
+        ],
+        [
+          7718.446,
+          3661.667
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "nphazardsea11-01.png",
+      "panel": 1,
+      "sheet_sha256": "04f468df596c31ef0e343fcd12c43425601247a3b8172c73ab991b3ae57e094d",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        32,
+        59
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 11",
+        [
+          7588.926,
+          3661.667
+        ],
+        [
+          7653.686,
+          3699.117
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "nphazardsea11-01.png",
+      "panel": 1,
+      "sheet_sha256": "04f468df596c31ef0e343fcd12c43425601247a3b8172c73ab991b3ae57e094d",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        32,
+        59
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 11",
+        [
+          7588.926,
+          3586.766
+        ],
+        [
+          7588.926,
+          3661.667
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "nphazardsea11-01.png",
+      "panel": 1,
+      "sheet_sha256": "04f468df596c31ef0e343fcd12c43425601247a3b8172c73ab991b3ae57e094d",
+      "observation": "Crossing",
+      "subtype": "Ferry"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        32,
+        59
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 11",
+        [
+          7588.926,
+          3586.766
+        ],
+        [
+          7653.686,
+          3549.316
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "nphazardsea11-01.png",
+      "panel": 1,
+      "sheet_sha256": "04f468df596c31ef0e343fcd12c43425601247a3b8172c73ab991b3ae57e094d",
+      "observation": "Crossing",
+      "subtype": "Ferry"
+    }
+  ],
+  "terrain_sha256": "1379a092d766e84dbc15eb070dfd4ee65863f97e1725a5d113ed5a7961d0d50b",
+  "transport_sha256": "fe97cacc742fe12eff7719b2538148392ac3c70eb4d123c0de5764bd53d0de61",
+  "review_notes": "The original blue-water hex has one curved dashed ferry crossing sides 4 and 5. Wider original artwork and each opposite approach show the two exact crossings. Keep earlier map-component fields until separately confirmed and retain all saved graph rows.",
+  "signoffs": "tmp\\target27078\\direct_water_ferry_map11_rebased.json",
+  "native_ferry_approach_proof": [
+    {
+      "endpoints": [
+        {
+          "key": [
+            "Map 11",
+            "MN-PE",
+            32,
+            59
+          ],
+          "side": 4,
+          "source": {
+            "approaches": [
+              [
+                28.0,
+                -10.0,
+                20
+              ],
+              [
+                35.5,
+                12.5,
+                16
+              ]
+            ],
+            "center_intercept": 31.333333333333332,
+            "columns": 99,
+            "sha256": "a99592ce3f1825936b0a3d464d74b72e89d806f6eba1f48fefe503710405f569"
+          }
+        },
+        {
+          "key": [
+            "Map 11",
+            "MN-PE",
+            32,
+            58
+          ],
+          "side": 1,
+          "source": {
+            "approaches": [
+              [
+                62.5,
+                -12.5,
+                16
+              ],
+              [
+                70.0,
+                10.0,
+                20
+              ]
+            ],
+            "center_intercept": 66.66666666666667,
+            "columns": 99,
+            "sha256": "b553db68567a93931cb226b1ffe6126009abc90990d10baa7313cf04c8b8a8e6"
+          }
+        }
+      ]
+    },
+    {
+      "endpoints": [
+        {
+          "key": [
+            "Map 11",
+            "MN-PE",
+            32,
+            59
+          ],
+          "side": 5,
+          "source": {
+            "approaches": [
+              [
+                57.0,
+                -10.0,
+                19
+              ],
+              [
+                69.0,
+                11.0,
+                17
+              ]
+            ],
+            "center_intercept": 62.714285714285715,
+            "columns": 99,
+            "sha256": "a5958f3739308901392f2d82e830aa5b0da7e20c0606db201ec35265bee5a021"
+          }
+        },
+        {
+          "key": [
+            "Map 11",
+            "MN-PE",
+            31,
+            58
+          ],
+          "side": 2,
+          "source": {
+            "approaches": [
+              [
+                29.0,
+                -11.0,
+                17
+              ],
+              [
+                41.0,
+                10.0,
+                19
+              ]
+            ],
+            "center_intercept": 35.285714285714285,
+            "columns": 99,
+            "sha256": "e92bc5e054ce3efa0494d0cb818fcd45323ca9ca1816f2cdfb31bdb528cfed23"
+          }
+        }
+      ]
+    }
+  ]
+}

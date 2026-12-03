@@ -2,11 +2,13 @@
 
 from dataclasses import dataclass
 from fractions import Fraction
+from rules.partisans import PARTISAN_ACTION
 from heapq import heappop, heappush
 from math import ceil
 
 from rules.foundations import to_fraction
-from rules.rail_capacity import CAPACITY_EVENT
+from rules.infrastructure_strike import is_yard_strike
+from rules.rail_capacity import CAPACITY_EVENT, SOVIET_FACTORY_EVACUATION, SOVIET_RAIL_CAPTURE, SOVIET_RAIL_TRANSFER
 
 
 RAIL_TYPES = {
@@ -14,7 +16,7 @@ RAIL_TYPES = {
     "Broad Gauge High Cap RR": (0, "broad"), "Broad Gauge Low Cap RR": (1, "broad"),
 }
 GAUGES = ("standard", "broad", "narrow", "meter", "cape")
-RAIL_EVENTS = ("rail_work", "rail_move", CAPACITY_EVENT)
+RAIL_EVENTS = ("rail_work", "rail_move", CAPACITY_EVENT, SOVIET_RAIL_CAPTURE, SOVIET_RAIL_TRANSFER, SOVIET_FACTORY_EVACUATION)
 BRIDGE_RULINGS = {
     "intact": "Roadbed and rail crossing confirmed operational",
     "partial": "Major bridge partly damaged (rail movement uses low-capacity cost)",
@@ -23,7 +25,8 @@ BRIDGE_RULINGS = {
     "special": "Engineer-assisted or exceptional crossing requires a separate ruling",
 }
 RAIL_POINTS = (400, 200, 133, 100, 80, 67, 57, 50, 44, 40, 36, 33, 31, 29, 27, 25, 24, 22, 21, 20)
-NATIONAL_GAUGES = dict.fromkeys(("germany", "german", "romania", "rumania", "hungary", "bulgaria", "slovakia"), "standard")
+NATIONAL_GAUGES = dict.fromkeys(
+    ("germany", "german", "romania", "rumania", "hungary", "bulgaria", "slovakia", "sweden", "swedish"), "standard")
 NATIONAL_GAUGES.update(dict.fromkeys(("soviet union", "soviet", "ussr", "the soviet union", "finland", "finnish"), "broad"))
 
 
@@ -47,7 +50,7 @@ def rail_trip_cost(points, rate, bank, rail_only):
     return Fraction(purchased), bank + purchased * rate - points
 
 
-def rail_paths(origin, edges, budget):
+def rail_paths(origin, edges, budget, *, destination=None):
     """Cheapest rail-point path per hex on a single gauge."""
     queue = [(0, origin)]
     costs = {origin: 0}
@@ -56,6 +59,8 @@ def rail_paths(origin, edges, budget):
         cost, vertex = heappop(queue)
         if cost != costs[vertex]:
             continue
+        if vertex == destination:
+            break
         for neighbor, kind, points in edges(vertex):
             total = cost + points
             if total <= budget and (neighbor not in costs or total < costs[neighbor]):
@@ -63,14 +68,15 @@ def rail_paths(origin, edges, budget):
                 previous[neighbor] = vertex, kind, points
                 heappush(queue, (total, neighbor))
     results = {}
-    for destination in previous:
-        path, links, points = [destination], [], []
+    destinations = previous if destination is None else (destination,) if destination in previous else ()
+    for target in destinations:
+        path, links, points = [target], [], []
         while path[-1] != origin:
             start, kind, price = previous[path[-1]]
             path.append(start)
             links.append(kind)
             points.append(price)
-        results[destination] = (tuple(reversed(path)), tuple(reversed(links)), tuple(reversed(points)))
+        results[target] = (tuple(reversed(path)), tuple(reversed(links)), tuple(reversed(points)))
     return results
 
 
@@ -93,10 +99,19 @@ class RailState:
 
     def __init__(self, entries, turn):
         self.breaks, self.gauges, self.bridges, self.turn_starts = {}, {}, {}, {}
+        self.yard_breaks = set()
         for entry in entries:
             kind, payload = entry["kind"], entry.get("payload", {})
             if kind == "turn_advance":
                 self.note_turn(payload["after_turn"])
+            if kind == "infrastructure_strike" and payload["target_kind"] == "rail" and payload["hits"]:
+                self.breaks[tuple(payload["site"])] = {"operation": "break"}
+            if kind == PARTISAN_ACTION and payload.get("outcome") == "rail_hit":
+                self.breaks[tuple(payload["site"])] = {"operation": "break"}
+            if is_yard_strike(entry) and payload["yard_break"] and tuple(payload["window"][:2]) == player_window(turn):
+                self.yard_breaks.add(tuple(payload["site"]))
+            if kind == "yard_repair" and tuple(payload["window"][:2]) == player_window(turn):
+                self.yard_breaks.discard(tuple(payload["site"]))
             if kind != "rail_work":
                 continue
             operation = payload["operation"]
@@ -116,6 +131,8 @@ class RailState:
         return self.turn_starts.get(record["side"], (0, 0)) > tuple(record["window"][:2])
 
     def hex_break(self, key):
+        if key in self.yard_breaks:
+            return "Rail break from this Player Turn's marshalling-yard strike."
         row = self.breaks.get(key)
         if not row:
             return ""
@@ -125,8 +142,9 @@ class RailState:
             return "Rail repair unavailable until the next owning Player Turn."
         return ""
 
-    def use(self, a, b, kind, *, crossing):
+    def use(self, a, b, kind, *, crossing, printed_bridge=None, printed_gauge=None):
         stage, gauge = RAIL_TYPES[kind]
+        gauge = printed_gauge or gauge
         key = rail_segment(a, b, kind)
         price = 4 if stage else 1
         regauge = self.gauges.get(key)
@@ -138,7 +156,7 @@ class RailState:
         reason = self.hex_break(a) or self.hex_break(b)
         if reason:
             return RailUse(stage, gauge, reason, reason, movement_cost=price)
-        bridge = self.bridges.get(key, {}).get("bridge")
+        bridge = self.bridges.get(key, {}).get("bridge", printed_bridge)
         if crossing == "prohibited":
             reason = "High Mountain hexside blocks the supported rail crossing."
             return RailUse(stage, gauge, reason, reason, movement_cost=price)

@@ -1,0 +1,217 @@
+{
+  "source": "native_named_land_routes_20261128",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 18696,
+    "terrain_verified": 19911,
+    "details_verified": 18803,
+    "transport_verified": 21176
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 18696,
+    "terrain_verified": 19911,
+    "details_verified": 18803,
+    "transport_verified": 21177
+  },
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        16,
+        70
+      ],
+      "before": {
+        "weather_zone": "CC17"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    }
+  ],
+  "deferred": [],
+  "added_connections": [
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        16,
+        70
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        17,
+        70
+      ],
+      "target_side": 5,
+      "type": "Track"
+    }
+  ],
+  "backup": "mapping_backups\\before-native-20261129-target19197-map08_route_c-20261129.zip",
+  "artwork_observations": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        16,
+        70
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 8",
+        [
+          9078.989,
+          1723.547
+        ],
+        [
+          9143.782,
+          1760.994
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "fresh-long08-03.png",
+      "panel": 30,
+      "sheet_sha256": "0f367dcf57f3488dc3887ab71a6786ed29c73be64c4aa71301f84e0533db7689",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        16,
+        70
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 8",
+        [
+          9143.782,
+          1760.994
+        ],
+        [
+          9143.782,
+          1835.887
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "fresh-long08-03.png",
+      "panel": 30,
+      "sheet_sha256": "0f367dcf57f3488dc3887ab71a6786ed29c73be64c4aa71301f84e0533db7689",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        16,
+        70
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 8",
+        [
+          9078.989,
+          1873.334
+        ],
+        [
+          9143.782,
+          1835.887
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "fresh-long08-03.png",
+      "panel": 30,
+      "sheet_sha256": "0f367dcf57f3488dc3887ab71a6786ed29c73be64c4aa71301f84e0533db7689",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        16,
+        70
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 8",
+        [
+          9014.196,
+          1835.887
+        ],
+        [
+          9078.989,
+          1873.334
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "fresh-long08-03.png",
+      "panel": 30,
+      "sheet_sha256": "0f367dcf57f3488dc3887ab71a6786ed29c73be64c4aa71301f84e0533db7689",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        16,
+        70
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 8",
+        [
+          9014.196,
+          1760.994
+        ],
+        [
+          9014.196,
+          1835.887
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "fresh-long08-03.png",
+      "panel": 30,
+      "sheet_sha256": "0f367dcf57f3488dc3887ab71a6786ed29c73be64c4aa71301f84e0533db7689",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        16,
+        70
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 8",
+        [
+          9014.196,
+          1760.994
+        ],
+        [
+          9078.989,
+          1723.547
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "sheet": "fresh-long08-03.png",
+      "panel": 30,
+      "sheet_sha256": "0f367dcf57f3488dc3887ab71a6786ed29c73be64c4aa71301f84e0533db7689",
+      "observation": "Crossing",
+      "subtype": "Track"
+    }
+  ],
+  "terrain_sha256": "c3ce1dee418cede0dfac48ce52aae78afd4bc7215e0a6ef0336fec3e9585e09e",
+  "transport_sha256": "4d6997a52867d87fdff9183cf286e5c1ad302c4ff05ceaef13ac255ec9164e7d",
+  "review_notes": "Direct read of the native dashed Track approaches, all six sides, and, where applicable, the readable settlement diamond and marsh ferns, using UICFB PDF page 4.",
+  "signoffs": "tmp\\target19197\\map08_route_c.json"
+}

@@ -1,0 +1,140 @@
+"""Recorded oil stocks and group replenishment at an underway rendezvous."""
+from game.naval_task_groups import NavalTaskGroups
+from rules.foundations import to_fraction
+from rules.naval_ras import capital_ras_navy, capital_ras_transfer, oiler_stock, ras_navy, replenish_receiver, replenish_torpedoes
+
+
+class NavalReplenishment:
+    def __init__(self, view):
+        self.view = view
+        self.groups = NavalTaskGroups(view)
+
+    def oiler(self, source, uid):
+        view = self.view
+        unit = view.units.get(uid)
+        if not unit or uid not in source["members"] or unit["hex_key"] != tuple(source["site"]):
+            raise ValueError("Choose an oiler traveling with this task group.")
+        definition = view.load_unit_definitions_lookup().get(unit["type_id"], {})
+        face = definition.get("naval", {}).get(view.effective_unit_face(unit), {})
+        kind = (face.get("ship_type") or "").strip().upper()
+        if (kind not in ("AO", "ASR") or definition.get("review_status") != "Verified"
+                or unit.get("naval_port_work")):
+            raise ValueError("Choose a verified Type AO or ASR available for service.")
+        return unit, ras_navy(definition.get("nationality") or ""), kind
+
+    def ship_profile(self, group):
+        view = self.view
+        if len(group["members"]) != 1:
+            raise ValueError("Track the supplying capital ship and escorting destroyer in their own groups.")
+        uid = group["members"][0]
+        unit = view.units.get(uid)
+        definition = view.load_unit_definitions_lookup().get(unit["type_id"], {}) if unit else {}
+        if (not unit or unit["hex_key"] != tuple(group["site"]) or unit.get("naval_port_work")
+                or definition.get("review_status") != "Verified" or self.groups.needs_emergency([unit])):
+            raise ValueError("Choose available ships with reviewed naval definitions at the rendezvous.")
+        face = definition.get("naval", {}).get(view.effective_unit_face(unit), {})
+        return {"nation": definition.get("nationality") or "", "code": (face.get("ship_type") or "").strip().upper(),
+                "name": face.get("ship_name") or definition.get("designation") or ""}
+
+    def capital_oiler_candidate(self, group):
+        if not group or group["port"] or len(group["members"]) != 1:
+            return False
+        try:
+            profile = self.ship_profile(group)
+            capital_ras_navy({**profile, "carrier_class": "Essex"}, self.view.turn_state["year"])
+        except ValueError:
+            return False
+        return True
+
+    def record_capital_transfer(self, source_id, target_id, *, ruling, sea, source_full, escort_full, target_fuel,
+                                carrier_class=""):
+        view, window = self.view, self.groups.require_window()
+        states = self.groups.states()
+        source, target = states.get(source_id), states.get(target_id)
+        sides = {row["group_id"]: row["side"] for row in self.groups.entries()}
+        if (not source or not target or source_id == target_id or sides[source_id] != sides[target_id]
+                or tuple(source["site"]) != view.selected_hex_key or not ruling.strip()):
+            raise ValueError("Choose friendly rendezvous groups and confirm the destroyer is escorting the supplying ship.")
+        side = sides[source_id]
+        self.groups.check_side_order(side, window)
+        if {source_id, target_id}.intersection(self.groups.engagements()):
+            raise ValueError("Resolve transit combat before replenishment.")
+        conditions = view.evaluate_hex_weather(tuple(source["site"])).get("value") or {}
+        sea = conditions.get("sea_condition") or sea
+        provider = {**self.ship_profile(source), "carrier_class": carrier_class}
+        escort = self.ship_profile(target)
+        year = view.turn_state["year"]
+        donor, receiver, amounts = capital_ras_transfer(source, target, window, year=year, provider=provider, escort=escort,
+                                                        source_full=source_full, escort_full=escort_full, target_fuel=target_fuel,
+                                                        sea=sea)
+        before, after = {source_id: source, target_id: target}, {source_id: donor, target_id: receiver}
+        self.groups.record_group_change("naval_ras", window, side, before, after, [], ruling,
+                                        f"{source['name']} refueled {target['name']}", operation="capital_transfer",
+                                        source=source_id, target=target_id, year=year, provider=provider, escort=escort,
+                                        source_full=source_full, escort_full=escort_full, target_fuel=target_fuel,
+                                        sea=sea, **amounts)
+        return amounts
+
+    def record(self, source_id, uid, *, ruling, target_id=None, sea=None, points=None, target_fuel=None,
+               named=False, capacity=1, supplied=False, rearm_torpedoes=False):
+        view, window = self.view, self.groups.require_window()
+        states = self.groups.states()
+        source = states.get(source_id)
+        if not source or tuple(source["site"]) != view.selected_hex_key or not ruling.strip():
+            raise ValueError("Select the oiler's task group and record the replenishment evidence.")
+        sides = {row["group_id"]: row["side"] for row in self.groups.entries()}
+        side = sides[source_id]
+        self.groups.check_side_order(side, window)
+        engagements = self.groups.engagements()
+        if source_id in engagements or target_id in engagements:
+            raise ValueError("Resolve transit combat before replenishment.")
+        unit, navy, kind = self.oiler(source, uid)
+        if type(rearm_torpedoes) is not bool or rearm_torpedoes and (kind != "ASR" or target_id is None):
+            raise ValueError("Only a Type ASR refueling a receiving group at sea can replenish torpedoes.")
+        before, after = {source_id: source}, {source_id: source}
+        torpedo_changes = []
+        if target_id is None:
+            if not source["port"] or source.get("refueling") or supplied is not True or not self.groups.verified_port(view.selected_hex_key, side):
+                raise ValueError("Load reviewed oiler stock at a supplied friendly port.")
+            updated = {**unit, "naval_oiler": oiler_stock(named, capacity, points, kind=kind)}
+            evidence = {"operation": "load", "supplied": True}
+        else:
+            target = states.get(target_id)
+            if (target_id == source_id or not target or sides.get(target_id) != side or source["port"] or target["port"]
+                    or target["zone"].upper() != source["zone"].upper() or sea not in ("Calm", "Rough")):
+                raise ValueError("Rendezvous with a friendly group in the same sea zone in Calm or Rough conditions.")
+            weather = view.evaluate_hex_weather(tuple(source["site"])).get("value") or {}
+            if weather.get("sea_condition") == "Stormy":
+                raise ValueError("The recorded sea conditions are Stormy. Replenishment requires Calm or Rough.")
+            ships = [view.units.get(ship) for ship in target["members"]]
+            if not ships or any(not ship or ship["hex_key"] != tuple(target["site"]) or ship.get("naval_task_group") != target_id for ship in ships):
+                raise ValueError("Replenishing requires an intact receiving group.")
+            definitions = view.load_unit_definitions_lookup()
+            if any(ras_navy(definitions.get(ship["type_id"], {}).get("nationality") or "") != navy for ship in ships):
+                raise ValueError("The receiving ships must use the same eligible replenishment procedure.")
+            if {"FAS", "SSF"}.intersection(self.groups.ship_codes(ships)):
+                raise ValueError("Fast attack and submarine replenishment uses separate rules.")
+            stock = unit.get("naval_oiler")
+            amount = to_fraction(points)
+            if not stock or stock.get("kind", "AO") != kind or not 0 < amount <= to_fraction(stock["fuel"]):
+                raise ValueError("The transfer exceeds the oiler's remaining Fuel Points.")
+            changed, smp, idle = replenish_receiver(target, window, navy, stock["named"], target_fuel)
+            updated = {**unit, "naval_oiler": {**stock, "fuel": str(to_fraction(stock["fuel"]) - amount)}}
+            before[target_id], after[target_id] = target, changed
+            evidence = {"operation": "transfer", "target": target_id, "sea": sea, "points": str(amount),
+                        "target_fuel": target_fuel, "smp": smp, "idle": idle}
+            if rearm_torpedoes:
+                torpedo_changes = [{"unit_id": ship["unit_id"], "before": ship, "after": replenish_torpedoes(ship)}
+                                   for ship in ships if ship.get("naval_torpedo_spent")]
+                if not torpedo_changes:
+                    raise ValueError("The receiving group has no recorded torpedo expenditure.")
+                evidence["torpedoes"] = [change["unit_id"] for change in torpedo_changes]
+        if updated == unit:
+            raise ValueError("The oiler's recorded fuel stock is already at that level.")
+        if kind == "ASR":
+            evidence["supply_kind"] = kind
+        self.groups.record_group_change("naval_ras", window, side, before, after,
+                                       [{"unit_id": uid, "before": unit, "after": updated}, *torpedo_changes], ruling,
+                                       f"{unit['name']} · {'loaded fuel' if target_id is None else 'replenished at sea'}",
+                                       source=source_id, navy=navy, **evidence)
+        return after

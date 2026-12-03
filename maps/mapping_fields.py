@@ -36,6 +36,10 @@ hex_options = {
         "Restricted waters", 
         presence,
     ),
+    "navigation_hazard": (
+        "Printed navigation hazard",
+        presence,
+    ),
 }
 
 hex_text_fields = {

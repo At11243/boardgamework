@@ -1,0 +1,1388 @@
+{
+  "source": "native_named_land_routes_20261128",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 22563,
+    "terrain_verified": 23396,
+    "details_verified": 22598,
+    "transport_verified": 25568
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 22563,
+    "terrain_verified": 23396,
+    "details_verified": 22598,
+    "transport_verified": 25573
+  },
+  "edits": [
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        39,
+        3
+      ],
+      "before": {
+        "weather_zone": "ST5",
+        "hexsides": {
+          "2": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "3": {
+            "border": "Internal Border"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        19,
+        10
+      ],
+      "before": {
+        "weather_zone": "ST9",
+        "hexsides": {
+          "2": {
+            "border": "Internal Border"
+          },
+          "4": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "border": "Internal Border"
+          },
+          "0": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        50,
+        71
+      ],
+      "before": {
+        "weather_zone": "CD2",
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        49,
+        3
+      ],
+      "before": {
+        "weather_zone": "ST7",
+        "hexsides": {
+          "5": {
+            "waterway": "Wadi"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Wadi"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        27,
+        68
+      ],
+      "before": {
+        "weather_zone": "ST",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    }
+  ],
+  "deferred": [
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        37,
+        3
+      ],
+      "reasons": [
+        {
+          "side": 1,
+          "reason": "Saved transport subtype or endpoint conflicts with artwork.",
+          "existing_connections": [
+            {
+              "source_key": [
+                "Map 9",
+                "FB-QF",
+                37,
+                4
+              ],
+              "source_side": 4,
+              "target_key": [
+                "Map 9",
+                "FB-QF",
+                37,
+                3
+              ],
+              "target_side": 1,
+              "type": "Broad Gauge High Cap RR"
+            },
+            {
+              "source_key": [
+                "Map 9",
+                "FB-QF",
+                37,
+                4
+              ],
+              "source_side": 4,
+              "target_key": [
+                "Map 9",
+                "FB-QF",
+                37,
+                3
+              ],
+              "target_side": 1,
+              "type": "Broad Gauge High Cap RR"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        5,
+        3
+      ],
+      "reasons": [
+        {
+          "side": 3,
+          "reason": "A verified transport record lacks the observed crossing.",
+          "existing_connections": []
+        }
+      ]
+    }
+  ],
+  "added_connections": [
+    {
+      "source_key": [
+        "Map 9",
+        "FB-QF",
+        39,
+        3
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 9",
+        "FB-QF",
+        39,
+        4
+      ],
+      "target_side": 4,
+      "type": "Tarmac Road"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-QF",
+        39,
+        3
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 9",
+        "FB-QF",
+        38,
+        3
+      ],
+      "target_side": 2,
+      "type": "Broad Gauge High Cap RR"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SF",
+        50,
+        71
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 9",
+        "FB-SF",
+        50,
+        72
+      ],
+      "target_side": 4,
+      "type": "Broad Gauge Low Cap RR"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-QF",
+        49,
+        3
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 9",
+        "FB-QF",
+        48,
+        4
+      ],
+      "target_side": 3,
+      "type": "Broad Gauge High Cap RR"
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SF",
+        27,
+        68
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 9",
+        "FB-SF",
+        27,
+        69
+      ],
+      "target_side": 4,
+      "type": "Track"
+    }
+  ],
+  "backup": "mapping_backups\\before-native-20261130-target22697-third9_c_routes_rebased-20261130.zip",
+  "artwork_observations": [
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        39,
+        3
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 9",
+        [
+          328.549,
+          4195.369
+        ],
+        [
+          393.342,
+          4232.815
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 3,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        39,
+        3
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 9",
+        [
+          393.342,
+          4232.815
+        ],
+        [
+          393.342,
+          4307.709
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 3,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        39,
+        3
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 9",
+        [
+          328.549,
+          4345.155
+        ],
+        [
+          393.342,
+          4307.709
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 3,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        39,
+        3
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 9",
+        [
+          263.757,
+          4307.709
+        ],
+        [
+          328.549,
+          4345.155
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 3,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        39,
+        3
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 9",
+        [
+          263.757,
+          4232.815
+        ],
+        [
+          263.757,
+          4307.709
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 3,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        39,
+        3
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 9",
+        [
+          263.757,
+          4232.815
+        ],
+        [
+          328.549,
+          4195.369
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 3,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "Crossing",
+      "subtype": "Broad Gauge High Cap RR"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        19,
+        10
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 9",
+        [
+          1235.648,
+          1948.568
+        ],
+        [
+          1300.441,
+          1986.014
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 4,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        19,
+        10
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 9",
+        [
+          1300.441,
+          1986.014
+        ],
+        [
+          1300.441,
+          2060.908
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 4,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "Crossing",
+      "subtype": "Broad Gauge High Cap RR"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        19,
+        10
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 9",
+        [
+          1235.648,
+          2098.354
+        ],
+        [
+          1300.441,
+          2060.908
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 4,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        19,
+        10
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 9",
+        [
+          1170.856,
+          2060.908
+        ],
+        [
+          1235.648,
+          2098.354
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 4,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "Crossing",
+      "subtype": "Broad Gauge High Cap RR"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        19,
+        10
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 9",
+        [
+          1170.856,
+          1986.014
+        ],
+        [
+          1170.856,
+          2060.908
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 4,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        19,
+        10
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 9",
+        [
+          1170.856,
+          1986.014
+        ],
+        [
+          1235.648,
+          1948.568
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 4,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        37,
+        3
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 9",
+        [
+          328.549,
+          3970.688
+        ],
+        [
+          393.342,
+          4008.135
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 5,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        37,
+        3
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 9",
+        [
+          393.342,
+          4008.135
+        ],
+        [
+          393.342,
+          4083.028
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 5,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "Crossing",
+      "subtype": "Broad Gauge Low Cap RR"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        37,
+        3
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 9",
+        [
+          328.549,
+          4120.475
+        ],
+        [
+          393.342,
+          4083.028
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 5,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        37,
+        3
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 9",
+        [
+          263.757,
+          4083.028
+        ],
+        [
+          328.549,
+          4120.475
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 5,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "Crossing",
+      "subtype": "Broad Gauge Low Cap RR"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        37,
+        3
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 9",
+        [
+          263.757,
+          4008.135
+        ],
+        [
+          263.757,
+          4083.028
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 5,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        37,
+        3
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 9",
+        [
+          263.757,
+          4008.135
+        ],
+        [
+          328.549,
+          3970.688
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 5,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "Crossing",
+      "subtype": "Broad Gauge Low Cap RR"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        50,
+        71
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 9",
+        [
+          9137.575,
+          5543.109
+        ],
+        [
+          9202.368,
+          5580.556
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 7,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        50,
+        71
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 9",
+        [
+          9202.368,
+          5580.556
+        ],
+        [
+          9202.368,
+          5655.449
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 7,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "Crossing",
+      "subtype": "Broad Gauge Low Cap RR"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        50,
+        71
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 9",
+        [
+          9137.575,
+          5692.896
+        ],
+        [
+          9202.368,
+          5655.449
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 7,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        50,
+        71
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 9",
+        [
+          9072.782,
+          5655.449
+        ],
+        [
+          9137.575,
+          5692.896
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 7,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "Crossing",
+      "subtype": "Broad Gauge Low Cap RR"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        50,
+        71
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 9",
+        [
+          9072.782,
+          5580.556
+        ],
+        [
+          9072.782,
+          5655.449
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 7,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        50,
+        71
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 9",
+        [
+          9072.782,
+          5580.556
+        ],
+        [
+          9137.575,
+          5543.109
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 7,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "Crossing",
+      "subtype": "Broad Gauge Low Cap RR"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        5,
+        3
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 9",
+        [
+          328.549,
+          375.807
+        ],
+        [
+          393.342,
+          413.254
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 8,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        5,
+        3
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 9",
+        [
+          393.342,
+          413.254
+        ],
+        [
+          393.342,
+          488.147
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 8,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "Crossing",
+      "subtype": "Broad Gauge High Cap RR"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        5,
+        3
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 9",
+        [
+          328.549,
+          525.594
+        ],
+        [
+          393.342,
+          488.147
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 8,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        5,
+        3
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 9",
+        [
+          263.757,
+          488.147
+        ],
+        [
+          328.549,
+          525.594
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 8,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        5,
+        3
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 9",
+        [
+          263.757,
+          413.254
+        ],
+        [
+          263.757,
+          488.147
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 8,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "Crossing",
+      "subtype": "Broad Gauge High Cap RR"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        5,
+        3
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 9",
+        [
+          263.757,
+          413.254
+        ],
+        [
+          328.549,
+          375.807
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 8,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        49,
+        3
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 9",
+        [
+          328.549,
+          5318.769
+        ],
+        [
+          393.342,
+          5356.216
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 11,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "Crossing",
+      "subtype": "Broad Gauge High Cap RR"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        49,
+        3
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 9",
+        [
+          393.342,
+          5356.216
+        ],
+        [
+          393.342,
+          5431.109
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 11,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        49,
+        3
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 9",
+        [
+          328.549,
+          5468.556
+        ],
+        [
+          393.342,
+          5431.109
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 11,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        49,
+        3
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 9",
+        [
+          263.757,
+          5431.109
+        ],
+        [
+          328.549,
+          5468.556
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 11,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "Crossing",
+      "subtype": "Broad Gauge High Cap RR"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        49,
+        3
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 9",
+        [
+          263.757,
+          5356.216
+        ],
+        [
+          263.757,
+          5431.109
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 11,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        49,
+        3
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 9",
+        [
+          263.757,
+          5356.216
+        ],
+        [
+          328.549,
+          5318.769
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 11,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        27,
+        68
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 9",
+        [
+          8813.611,
+          2959.288
+        ],
+        [
+          8878.404,
+          2996.735
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 12,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        27,
+        68
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 9",
+        [
+          8878.404,
+          2996.735
+        ],
+        [
+          8878.404,
+          3071.628
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 12,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        27,
+        68
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 9",
+        [
+          8813.611,
+          3109.075
+        ],
+        [
+          8878.404,
+          3071.628
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 12,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        27,
+        68
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 9",
+        [
+          8748.818,
+          3071.628
+        ],
+        [
+          8813.611,
+          3109.075
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 12,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        27,
+        68
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 9",
+        [
+          8748.818,
+          2996.735
+        ],
+        [
+          8748.818,
+          3071.628
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 12,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        27,
+        68
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 9",
+        [
+          8748.818,
+          2996.735
+        ],
+        [
+          8813.611,
+          2959.288
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 09.FB.png",
+      "sheet": "thirdx9-03.png",
+      "panel": 12,
+      "sheet_sha256": "4e4927aa7fa0bb28ee18a630b6efbea9b9b56701771ba28c6158bca3e9fd98fd",
+      "observation": "No crossing"
+    }
+  ],
+  "terrain_sha256": "76c3c5073564f0acef42457706d95bdb8aed72c78595d850fe8df9c7e379984b",
+  "transport_sha256": "ad5f82ece140756978fedabee1207357b2c4868c65a9944b86646efa18f6aa04",
+  "review_notes": "The original native approaches and their reciprocal crossings were visually checked against UICFB PDF page 4. Terrain and settlement fields in the complete group were checked on the same panels.",
+  "signoffs": "tmp\\target22697\\third9_c_routes_rebased.json"
+}

@@ -125,6 +125,52 @@ class GroundMovementTests(unittest.TestCase):
             "1",
         )
 
+    def test_arctic_motorised_off_road_exceptions_use_normal_terrain_costs(self):
+        armour = classify_ground_unit_movement(_unit("Armour", "16"))["value"]
+        freezing = _weather(1, 1, 1)
+        for terrain, expected in (("Clear", "1"), ("Steppe", "1")):
+            with self.subTest(terrain=terrain):
+                props = {"review_status": "Verified", "terrain": [terrain], "weather_zone": "SA"}
+                self.assertEqual(evaluate_ground_step_cost(armour, props, freezing)["value"]["total_mp"], expected)
+        for _ in range(2):
+            freezing = advance_weather_state(freezing, 1, faces=[1, 1])
+        lake = {"review_status": "Verified", "terrain": ["Lakes"], "weather_zone": "SA"}
+        result = evaluate_ground_step_cost(armour, lake, freezing)
+        self.assertEqual(result["value"]["tec_terrain"], "Frozen Lake")
+        self.assertEqual(result["value"]["total_mp"], "2")
+
+    def test_arctic_off_road_doubles_terrain_and_crossing_but_effective_roads_do_not(self):
+        infantry = classify_ground_unit_movement(_unit())["value"]
+        weather = _weather(6, 5, 1)
+        edge = {"relief": "Hill"}
+        for zone, links, expected in (("CC", [], ("1", "1", "2")),
+                                      ("SA", [], ("2", "2", "4")),
+                                      ("SA", ["Tarmac Road"], ("1", "1", "2"))):
+            with self.subTest(zone=zone, links=links):
+                props = {"review_status": "Verified", "terrain": ["Clear"], "weather_zone": zone}
+                cost = evaluate_ground_step_cost(infantry, props, weather, hexside_properties=edge,
+                                                 crossed_transports=links)["value"]
+                self.assertEqual(tuple(cost[field] for field in ("hex_mp", "hexside_mp", "total_mp")), expected)
+
+    def test_escarpment_remains_pending_when_uphill_cost_is_unknown(self):
+        infantry = classify_ground_unit_movement(_unit())["value"]
+        mountain = classify_ground_unit_movement(_unit(descriptors=["Mountain"]))["value"]
+        clear = {"review_status": "Verified", "terrain": ["Clear"], "weather_zone": "CC"}
+        weather = _weather(6, 5, 1)
+        for higher, expected in (("This hex", "1"), ("Neighbor hex", "2"), ("Level", "1")):
+            with self.subTest(higher=higher):
+                edge = {"escarpment": "Present", "higher_ground": higher}
+                self.assertEqual(
+                    evaluate_ground_step_cost(infantry, clear, weather, hexside_properties=edge)["value"]["total_mp"],
+                    expected,
+                )
+        edge = {"escarpment": "Present", "higher_ground": "Unknown"}
+        self.assertEqual(
+            evaluate_ground_step_cost(infantry, clear, weather, hexside_properties=edge)["status"],
+            "insufficient_information",
+        )
+        self.assertEqual(evaluate_ground_step_cost(mountain, clear, weather, hexside_properties=edge)["value"]["total_mp"], "1")
+
 
 if __name__ == "__main__":
     unittest.main()

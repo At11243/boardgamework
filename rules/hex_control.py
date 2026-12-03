@@ -5,7 +5,7 @@ SIDES = ("axis", "allied", "neutral")
 # First implemented occupation slice covers explicitly identified regular
 # combat types. Other ground types require an assessment by the player.
 REGULAR_COMBAT_TYPES = frozenset({
-    "Infantry", "Light Infantry", "Mountain Infantry", "Motorized Infantry",
+    "Infantry", "Light Infantry", "Mountain Infantry", "Motorized Infantry", "Airborne",
     "Armour", "Light Armour", "Heavy Armour", "Mechanised", "Cavalry", "Penal",
 })
 

@@ -4,6 +4,17 @@ from collections import defaultdict
 from fractions import Fraction
 
 from rules.foundations import to_fraction
+from rules.rail_marshalling import is_yard_work, yard_capacity_loss
+
+
+CAPACITY_EVENT = "rail_capacity_ruling"
+SOVIET_RAIL_CAPTURE = "soviet_rail_capture"
+SOVIET_RAIL_TRANSFER = "soviet_rail_transfer"
+SOVIET_FACTORY_EVACUATION = "soviet_factory_evacuation"
+SOVIET_FACTORY_CAPTURE = "soviet_factory_capture"
+SOVIET_FACTORY_CAPACITY = 20
+CAPTURED_SOVIET_RAIL = "germany_ussr_broad"
+CAPTURED_YARD_SP = Fraction(3, 2)  # R16a 7.F.2.f.iv.3.a, printed p41 / PDF p43.
 
 
 # Label, native roster ID, gauge, and SP per Game Turn.
@@ -17,8 +28,20 @@ CHART_NETWORKS = {
     "ussr_on_map": ("USSR on map", "ussr", "broad", 65),
     "ussr_off_map": ("USSR off map", "ussr", "broad", 14),
     "ussr_poland": ("USSR in Poland", "ussr", "standard", 10),
+    CAPTURED_SOVIET_RAIL: ("German broad gauge in the USSR", "germany", "broad", 0),
 }
-CAPACITY_EVENT = "rail_capacity_ruling"
+
+
+def half_month_index(year, month, half):
+    return (year * 12 + month - 1) * 2 + (half == "II")
+
+
+def soviet_rail_recovery_through(calendar_turn):
+    """Count scheduled Soviet recovery through this half-month, inclusive."""
+    monthly = half_month_index(1941, 9, "I")
+    every_turn = half_month_index(1942, 11, "I")
+    monthly_credits = max(0, (min(calendar_turn, every_turn - 1) - monthly) // 2 + 1)
+    return monthly_credits + max(0, calendar_turn - every_turn + 1)
 
 
 def network_label(network):
@@ -61,24 +84,102 @@ class CapacityLedger:
         self.used = defaultdict(Fraction)
         self.legacy = set()
         self.identity = {}
+        self.yard_strikes = []
+        self.soviet_captures = {}
+        self.soviet_capture_calendar = None
+        self.factory_reservations = {}
+        self.soviet_handoffs = set()
         for entry in entries:
             if entry["kind"] == CAPACITY_EVENT:
                 self.record_ruling(entry["payload"])
-            elif entry["kind"] in ("rail_move", "water_move", "water_cargo"):
+            elif entry["kind"] == SOVIET_RAIL_CAPTURE:
+                row = entry["payload"]
+                site = tuple(row["site"])
+                if site in self.soviet_captures:
+                    raise ValueError("This Soviet yard has already transferred broad-gauge capacity.")
+                calendar = half_month_index(*row["date"]) - row["window"][0]
+                if self.soviet_capture_calendar is not None and self.soviet_capture_calendar != calendar:
+                    raise ValueError("Soviet rail captures must use the same campaign calendar.")
+                self.soviet_capture_calendar = calendar
+                self.soviet_captures[site] = row
+            elif is_yard_work(entry):
+                self.yard_strikes.append(entry["payload"])
+            elif entry["kind"] == SOVIET_FACTORY_EVACUATION:
+                self.record_factory_work(entry["payload"])
+            elif entry["kind"] == SOVIET_FACTORY_CAPTURE:
+                row = entry["payload"]
+                change = row["counter_changes"][0]
+                if (change["before"].get("soviet_factory_evacuation") or {}).get("stage") == "in_transit":
+                    self.record_factory_work({**row, "counter_change": change, "operation": "cancel"})
+            elif entry["kind"] in ("rail_move", "water_move", "water_cargo", SOVIET_RAIL_TRANSFER):
                 payload = entry["payload"]
+                if entry["kind"] == SOVIET_RAIL_TRANSFER:
+                    stamp = tuple(payload["window"]), payload["counter_change"]["unit_id"]
+                    if stamp in self.soviet_handoffs:
+                        raise ValueError("A unit can make only one Soviet strategic rail handoff this Movement Phase.")
+                    self.soviet_handoffs.add(stamp)
                 if "capacity_networks" in payload:
                     self.book(payload)
                 elif entry["kind"] == "rail_move" and to_fraction(payload["capacity_sp"]):
                     self.legacy.add((payload["window"][0], payload["side"]))
 
-    def limit(self, turn, network):
+    def limit(self, turn, network, *, window=None):
         if network in CHART_NETWORKS:
-            return self.limits.get((turn, network), Fraction(CHART_NETWORKS[network][3]))
-        return self.limits.get((turn, network))
+            limit = Fraction(CHART_NETWORKS[network][3])
+            if network in ("ussr_on_map", CAPTURED_SOVIET_RAIL):
+                limit += self.capture_adjustment(turn, network)
+            limit = self.limits.get((turn, network), limit)
+        else:
+            limit = self.limits.get((turn, network))
+        if window is not None and limit is not None and self.yard_strikes:
+            return max(0, limit - yard_capacity_loss(self.yard_strikes, network, window))
+        return limit
+
+    def capture_adjustment(self, turn, network):
+        captures = defaultdict(Fraction)
+        for row in self.soviet_captures.values():
+            booked = row["window"][0]
+            if booked <= turn:
+                captures[booked] += CAPTURED_YARD_SP
+        if not captures:
+            return Fraction()
+        if network == CAPTURED_SOVIET_RAIL:
+            return sum(captures.values(), Fraction())
+        missing = Fraction()
+        prior_credits = 0
+        for game_turn in sorted(captures):
+            credits = soviet_rail_recovery_through(self.soviet_capture_calendar + game_turn)
+            missing = max(Fraction(), missing - (credits - prior_credits))
+            missing += captures[game_turn]
+            prior_credits = credits
+        credits = soviet_rail_recovery_through(self.soviet_capture_calendar + turn)
+        missing = max(Fraction(), missing - (credits - prior_credits))
+        return -min(Fraction(CHART_NETWORKS["ussr_on_map"][3]), missing)
 
     def spent(self, turn, network):
         key = turn, network
-        return self.used.get(key, 0) + self.carry_in.get(key, 0)
+        reserved = (sum(SOVIET_FACTORY_CAPACITY for periods in self.factory_reservations.values()
+                        for start, end in periods if start <= turn and (end is None or turn <= end))
+                    if network == "ussr_on_map" else 0)
+        return self.used.get(key, 0) + self.carry_in.get(key, 0) + reserved
+
+    def record_factory_work(self, row):
+        turn = row["window"][0]
+        uid = row["counter_change"]["unit_id"]
+        operation = row["operation"]
+        periods = self.factory_reservations.setdefault(uid, [])
+        active = bool(periods and periods[-1][1] is None)
+        if operation == "entrain":
+            if active or periods and periods[-1][1] >= turn:
+                raise ValueError("This factory already used Soviet rail capacity this Game Turn.")
+            if reason := self.reason(turn, "allied", "ussr_on_map", SOVIET_FACTORY_CAPACITY, window=row["window"]):
+                raise ValueError(reason)
+            periods.append([turn, None])
+        else:
+            if not active or turn < periods[-1][0]:
+                raise ValueError("Factory rail work must follow a recorded entrainment.")
+            if operation in ("arrive", "cancel"):
+                periods[-1][1] = turn
 
     def record_ruling(self, row):
         turn = row["window"][0]
@@ -100,14 +201,14 @@ class CapacityLedger:
         for site in row["sites"]:
             self.assignments[(tuple(site), row["gauge"])] = network, row["side"]
 
-    def reason(self, turn, side, network, spend):
-        limit = self.limit(turn, network)
+    def reason(self, turn, side, network, spend, *, window=None):
+        limit = self.limit(turn, network, window=window)
         if limit is None:
             return f"{network_label(network)} needs a capacity ruling for this Game Turn."
         if spend and (turn, side) in self.legacy and (turn, network) not in self.carry_in:
             return f"{network_label(network)} needs a prior-spending ruling for earlier rail moves."
         left = limit - self.spent(turn, network)
-        if spend > left:
+        if spend and spend > left:
             return f"{network_label(network)} has {left} SP left and needs {spend} SP for this move."
         return ""
 
@@ -130,7 +231,7 @@ class CapacityLedger:
             if not self.permits(turn, side, network, row["capacity_nation"]):
                 raise ValueError(f"{network_label(network)} requires a network access ruling for this nation.")
             spend = amount if network in row["capacity_charges"] else Fraction(0)
-            if reason := self.reason(turn, side, network, spend):
+            if reason := self.reason(turn, side, network, spend, window=row["window"]):
                 raise ValueError(reason)
         for network in row["capacity_charges"]:
             self.used[(turn, network)] += amount

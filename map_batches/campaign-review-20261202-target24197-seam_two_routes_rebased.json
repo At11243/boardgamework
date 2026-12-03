@@ -1,0 +1,311 @@
+{
+  "source": "native_named_land_routes_20261128",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 25680,
+    "terrain_verified": 26264,
+    "details_verified": 25706,
+    "transport_verified": 28855
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 25680,
+    "terrain_verified": 26264,
+    "details_verified": 25706,
+    "transport_verified": 28856
+  },
+  "edits": [
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        0,
+        47
+      ],
+      "before": {
+        "weather_zone": "CD1",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    }
+  ],
+  "deferred": [],
+  "added_connections": [
+    {
+      "source_key": [
+        "Map 12",
+        "FB-SE",
+        0,
+        47
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 12",
+        "FB-SE",
+        0,
+        48
+      ],
+      "target_side": 4,
+      "type": "Broad Gauge Low Cap RR"
+    },
+    {
+      "source_key": [
+        "Map 12",
+        "FB-SE",
+        0,
+        47
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 12",
+        "FB-SE",
+        0,
+        46
+      ],
+      "target_side": 1,
+      "type": "Broad Gauge Low Cap RR"
+    }
+  ],
+  "backup": "mapping_backups\\before-native-20261202-target24197-seam_two_routes_rebased-20261202.zip",
+  "artwork_observations": [
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        0,
+        47
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 12",
+        [
+          6028.821,
+          -42.827
+        ],
+        [
+          6093.564,
+          -5.413
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "parentseamroute-02.png",
+      "panel": 20,
+      "sheet_sha256": "ea854c47bcf2af124370f14b434b7f2c39863d3c6b110f5662cb5859cc565c43",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        0,
+        47
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 12",
+        [
+          6093.564,
+          -5.413
+        ],
+        [
+          6093.564,
+          69.413
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "parentseamroute-02.png",
+      "panel": 20,
+      "sheet_sha256": "ea854c47bcf2af124370f14b434b7f2c39863d3c6b110f5662cb5859cc565c43",
+      "observation": "Crossing",
+      "subtype": "Broad Gauge Low Cap RR"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        0,
+        47
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 12",
+        [
+          6028.821,
+          106.827
+        ],
+        [
+          6093.564,
+          69.413
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "parentseamroute-02.png",
+      "panel": 20,
+      "sheet_sha256": "ea854c47bcf2af124370f14b434b7f2c39863d3c6b110f5662cb5859cc565c43",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        0,
+        47
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 12",
+        [
+          5964.079,
+          69.413
+        ],
+        [
+          6028.821,
+          106.827
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "parentseamroute-02.png",
+      "panel": 20,
+      "sheet_sha256": "ea854c47bcf2af124370f14b434b7f2c39863d3c6b110f5662cb5859cc565c43",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        0,
+        47
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 12",
+        [
+          5964.079,
+          -5.413
+        ],
+        [
+          5964.079,
+          69.413
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "parentseamroute-02.png",
+      "panel": 20,
+      "sheet_sha256": "ea854c47bcf2af124370f14b434b7f2c39863d3c6b110f5662cb5859cc565c43",
+      "observation": "Crossing",
+      "subtype": "Broad Gauge Low Cap RR"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        0,
+        47
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 12",
+        [
+          5964.079,
+          -5.413
+        ],
+        [
+          6028.821,
+          -42.827
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "parentseamroute-02.png",
+      "panel": 20,
+      "sheet_sha256": "ea854c47bcf2af124370f14b434b7f2c39863d3c6b110f5662cb5859cc565c43",
+      "observation": "No crossing"
+    }
+  ],
+  "terrain_sha256": "40fb65f7c56e4e621f179e896988c69d108ed7ca15b8ce731794911c4aa152de",
+  "transport_sha256": "2fb7615e2f38d1bf2c1619068a48afd3ee1e8d970d14c9123a9dc7745d24ab4c",
+  "review_notes": "The original native approaches and their reciprocal crossings were visually checked against UICFB PDF page 4. Terrain and settlement fields in the complete group were checked on the same panels.",
+  "signoffs": "tmp\\target24197\\seam_two_routes_rebased.json",
+  "source_artwork": {
+    "Map 9": {
+      "file": "assets\\maps\\Map 09.FB.png",
+      "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+    },
+    "Map 12": {
+      "file": "assets\\maps\\Map 12.FBMN.png",
+      "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+    }
+  },
+  "stitched_crossing_artwork": [
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        0,
+        47
+      ],
+      "sides": [
+        {
+          "side": 0,
+          "expected_crossing": false,
+          "accepted": true,
+          "solid": null,
+          "vertex": 0.0,
+          "possible_ferry": false,
+          "source_strip_sha256": "724b9c51fc21470cac8961aa0299056be9553f58c16cc9cf3a8db506edf2d890"
+        },
+        {
+          "side": 1,
+          "expected_crossing": true,
+          "accepted": true,
+          "solid": "Possible continuous crossing",
+          "vertex": 0.23076923076923078,
+          "possible_ferry": false,
+          "source_strip_sha256": "9406363d22475e752c7910d2c869702ade9b7fed3904cb735e2fb3ebc615fcad"
+        },
+        {
+          "side": 2,
+          "expected_crossing": false,
+          "accepted": true,
+          "solid": null,
+          "vertex": 0.07692307692307693,
+          "possible_ferry": false,
+          "source_strip_sha256": "2da8753a51fc4612b0b479d10171c98885116065eebbc929f3c5b77a236f304c"
+        },
+        {
+          "side": 3,
+          "expected_crossing": false,
+          "accepted": true,
+          "solid": null,
+          "vertex": 0.07692307692307693,
+          "possible_ferry": false,
+          "source_strip_sha256": "0575a03dd107187a15839561454a6aab5582ea6f81db0c40193f76ea08355856"
+        },
+        {
+          "side": 4,
+          "expected_crossing": true,
+          "accepted": true,
+          "solid": "Possible continuous crossing",
+          "vertex": 0.38461538461538464,
+          "possible_ferry": false,
+          "source_strip_sha256": "786cb3d46de86dff418df8ae079eac75a82de5709cd4b4668613c0cc659f145f"
+        },
+        {
+          "side": 5,
+          "expected_crossing": false,
+          "accepted": true,
+          "solid": null,
+          "vertex": 0.15384615384615385,
+          "possible_ferry": false,
+          "source_strip_sha256": "db75925bc90a3125c14f6c0fc6324e320855f2aa2f89732550cecad6b5b3e4fa"
+        }
+      ]
+    }
+  ]
+}

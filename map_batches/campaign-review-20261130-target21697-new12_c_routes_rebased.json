@@ -1,0 +1,1191 @@
+{
+  "source": "native_named_land_routes_20261128",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 21687,
+    "terrain_verified": 22631,
+    "details_verified": 21726,
+    "transport_verified": 24338
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 21687,
+    "terrain_verified": 22631,
+    "details_verified": 21726,
+    "transport_verified": 24342
+  },
+  "edits": [
+    {
+      "key": [
+        "Map 12",
+        "FB-QE",
+        3,
+        5
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        34,
+        20
+      ],
+      "before": {
+        "weather_zone": "HC",
+        "starting_nation": "Turkey"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        25,
+        10
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Turkey"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        29,
+        13
+      ],
+      "before": {
+        "weather_zone": "HC",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Turkey"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    }
+  ],
+  "deferred": [
+    {
+      "key": [
+        "Map 12",
+        "MN-RD",
+        47,
+        20
+      ],
+      "reasons": [
+        {
+          "side": 0,
+          "reason": "Saved transport subtype or endpoint conflicts with artwork.",
+          "existing_connections": [
+            {
+              "source_key": [
+                "Map 12",
+                "FB-RE",
+                46,
+                21
+              ],
+              "source_side": 3,
+              "target_key": [
+                "Map 12",
+                "MN-RD",
+                47,
+                20
+              ],
+              "target_side": 0,
+              "type": "Low Capacity Railway"
+            },
+            {
+              "source_key": [
+                "Map 12",
+                "FB-RE",
+                46,
+                21
+              ],
+              "source_side": 3,
+              "target_key": [
+                "Map 12",
+                "MN-RD",
+                47,
+                20
+              ],
+              "target_side": 0,
+              "type": "Low Capacity Railway"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        30,
+        2
+      ],
+      "reasons": [
+        {
+          "side": 5,
+          "reason": "A verified transport record lacks the observed crossing.",
+          "existing_connections": []
+        }
+      ]
+    }
+  ],
+  "added_connections": [
+    {
+      "source_key": [
+        "Map 12",
+        "FB-QE",
+        3,
+        5
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 12",
+        "FB-QE",
+        2,
+        6
+      ],
+      "target_side": 3,
+      "type": "Tarmac Road"
+    },
+    {
+      "source_key": [
+        "Map 12",
+        "FB-QE",
+        3,
+        5
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 12",
+        "FB-QE",
+        4,
+        6
+      ],
+      "target_side": 5,
+      "type": "Tarmac Road"
+    },
+    {
+      "source_key": [
+        "Map 12",
+        "MN-QE",
+        25,
+        10
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 12",
+        "MN-QE",
+        25,
+        11
+      ],
+      "target_side": 4,
+      "type": "Tarmac Road"
+    },
+    {
+      "source_key": [
+        "Map 12",
+        "MN-QE",
+        25,
+        10
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 12",
+        "MN-QE",
+        25,
+        9
+      ],
+      "target_side": 1,
+      "type": "Tarmac Road"
+    },
+    {
+      "source_key": [
+        "Map 12",
+        "FB-RE",
+        29,
+        13
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 12",
+        "FB-RE",
+        28,
+        14
+      ],
+      "target_side": 3,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 12",
+        "FB-RE",
+        29,
+        13
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 12",
+        "FB-RE",
+        30,
+        13
+      ],
+      "target_side": 0,
+      "type": "Track"
+    }
+  ],
+  "backup": "mapping_backups\\before-native-20261130-target21697-new12_c_routes_rebased-20261130.zip",
+  "artwork_observations": [
+    {
+      "key": [
+        "Map 12",
+        "MN-RD",
+        47,
+        20
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 12",
+        [
+          2594.504,
+          5234.089
+        ],
+        [
+          2659.297,
+          5271.536
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 1,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "Crossing",
+      "subtype": "Broad Gauge Low Cap RR"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-RD",
+        47,
+        20
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 12",
+        [
+          2659.297,
+          5271.536
+        ],
+        [
+          2659.297,
+          5346.429
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 1,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-RD",
+        47,
+        20
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 12",
+        [
+          2594.504,
+          5383.876
+        ],
+        [
+          2659.297,
+          5346.429
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 1,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "Crossing",
+      "subtype": "Broad Gauge Low Cap RR"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-RD",
+        47,
+        20
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 12",
+        [
+          2529.711,
+          5346.429
+        ],
+        [
+          2594.504,
+          5383.876
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 1,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-RD",
+        47,
+        20
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 12",
+        [
+          2529.711,
+          5271.536
+        ],
+        [
+          2529.711,
+          5346.429
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 1,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-RD",
+        47,
+        20
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 12",
+        [
+          2529.711,
+          5271.536
+        ],
+        [
+          2594.504,
+          5234.089
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 1,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-QE",
+        3,
+        5
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 12",
+        [
+          652.721,
+          291.127
+        ],
+        [
+          717.513,
+          328.573
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 7,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-QE",
+        3,
+        5
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 12",
+        [
+          717.513,
+          328.573
+        ],
+        [
+          717.513,
+          403.467
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 7,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-QE",
+        3,
+        5
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 12",
+        [
+          652.721,
+          440.914
+        ],
+        [
+          717.513,
+          403.467
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 7,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-QE",
+        3,
+        5
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 12",
+        [
+          587.928,
+          403.467
+        ],
+        [
+          652.721,
+          440.914
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 7,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-QE",
+        3,
+        5
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 12",
+        [
+          587.928,
+          328.573
+        ],
+        [
+          587.928,
+          403.467
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 7,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-QE",
+        3,
+        5
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 12",
+        [
+          587.928,
+          328.573
+        ],
+        [
+          652.721,
+          291.127
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 7,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        34,
+        20
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 12",
+        [
+          2529.711,
+          3773.668
+        ],
+        [
+          2594.504,
+          3811.115
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 13,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        34,
+        20
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 12",
+        [
+          2594.504,
+          3811.115
+        ],
+        [
+          2594.504,
+          3886.008
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 13,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        34,
+        20
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 12",
+        [
+          2529.711,
+          3923.455
+        ],
+        [
+          2594.504,
+          3886.008
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 13,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        34,
+        20
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 12",
+        [
+          2464.918,
+          3886.008
+        ],
+        [
+          2529.711,
+          3923.455
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 13,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        34,
+        20
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 12",
+        [
+          2464.918,
+          3811.115
+        ],
+        [
+          2464.918,
+          3886.008
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 13,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        34,
+        20
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 12",
+        [
+          2464.918,
+          3811.115
+        ],
+        [
+          2529.711,
+          3773.668
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 13,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        25,
+        10
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 12",
+        [
+          1300.648,
+          2762.608
+        ],
+        [
+          1365.441,
+          2800.055
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 21,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        25,
+        10
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 12",
+        [
+          1365.441,
+          2800.055
+        ],
+        [
+          1365.441,
+          2874.948
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 21,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        25,
+        10
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 12",
+        [
+          1300.648,
+          2912.395
+        ],
+        [
+          1365.441,
+          2874.948
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 21,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        25,
+        10
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 12",
+        [
+          1235.856,
+          2874.948
+        ],
+        [
+          1300.648,
+          2912.395
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 21,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        25,
+        10
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 12",
+        [
+          1235.856,
+          2800.055
+        ],
+        [
+          1235.856,
+          2874.948
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 21,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        25,
+        10
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 12",
+        [
+          1235.856,
+          2800.055
+        ],
+        [
+          1300.648,
+          2762.608
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 21,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        29,
+        13
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 12",
+        [
+          1687.405,
+          3211.968
+        ],
+        [
+          1752.198,
+          3249.415
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 44,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        29,
+        13
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 12",
+        [
+          1752.198,
+          3249.415
+        ],
+        [
+          1752.198,
+          3324.308
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 44,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        29,
+        13
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 12",
+        [
+          1687.405,
+          3361.755
+        ],
+        [
+          1752.198,
+          3324.308
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 44,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        29,
+        13
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 12",
+        [
+          1622.612,
+          3324.308
+        ],
+        [
+          1687.405,
+          3361.755
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 44,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        29,
+        13
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 12",
+        [
+          1622.612,
+          3249.415
+        ],
+        [
+          1622.612,
+          3324.308
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 44,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        29,
+        13
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 12",
+        [
+          1622.612,
+          3249.415
+        ],
+        [
+          1687.405,
+          3211.968
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 44,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        30,
+        2
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 12",
+        [
+          199.171,
+          3324.308
+        ],
+        [
+          263.964,
+          3361.755
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 47,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        30,
+        2
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 12",
+        [
+          263.964,
+          3361.755
+        ],
+        [
+          263.964,
+          3436.648
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 47,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        30,
+        2
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 12",
+        [
+          199.171,
+          3474.095
+        ],
+        [
+          263.964,
+          3436.648
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 47,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        30,
+        2
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 12",
+        [
+          134.378,
+          3436.648
+        ],
+        [
+          199.171,
+          3474.095
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 47,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        30,
+        2
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 12",
+        [
+          134.378,
+          3361.755
+        ],
+        [
+          134.378,
+          3436.648
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 47,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        30,
+        2
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 12",
+        [
+          134.378,
+          3361.755
+        ],
+        [
+          199.171,
+          3324.308
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "native-x12-03.png",
+      "panel": 47,
+      "sheet_sha256": "99850fde2218adc7bc506a3dd6412a35c8bbb2d87fae5757a671e19c38d129e2",
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    }
+  ],
+  "terrain_sha256": "1dba077e1e7b886640bfbd1f4ddbc111a80652b4c0c436e98a111df6571ad062",
+  "transport_sha256": "75959fea7ccf44a351fe4bbb0b9dd2aba4d78aaccbeb8045cca7847b2b5d828c",
+  "review_notes": "The original native approaches and their reciprocal crossings were visually checked against UICFB PDF page 4. Terrain and settlement fields in the complete group were checked on the same panels.",
+  "signoffs": "tmp\\target21697\\new12_c_routes_rebased.json"
+}

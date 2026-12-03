@@ -1,0 +1,212 @@
+{
+  "source": "native_visual_20261202_target24197",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Each included native panel was visually checked against UICFB PDF page 4 for source ground, any visible settlements and shared features, and each of the six crossing approaches. The existing data and reciprocal endpoint guards remain active.",
+  "manifest": "tmp\\target24197\\parent-seam-route-native-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 25680,
+    "terrain_verified": 26264,
+    "details_verified": 25706,
+    "transport_verified": 28867
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 25681,
+    "terrain_verified": 26265,
+    "details_verified": 25707,
+    "transport_verified": 28867
+  },
+  "backup": "mapping_backups\\before-native-20261202-target24197-seam_two_details_rebased-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        0,
+        47
+      ],
+      "before": {
+        "weather_zone": "CD1",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CD1",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target24197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target24197"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        0,
+        47
+      ],
+      "panel": 20,
+      "sheet": "parentseamroute-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "ea854c47bcf2af124370f14b434b7f2c39863d3c6b110f5662cb5859cc565c43",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        2,
+        2,
+        1,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "bd93af594b95b4a56bf4d2dae5fb0aee34188a931554bf343762343a5514cc89",
+  "transport_sha256": "d88da77f72b70d0d6156e5b790ad351bd030f3bd4acd644a6415cb3831e6ae8a",
+  "source_artwork": {
+    "Map 9": {
+      "file": "assets\\maps\\Map 09.FB.png",
+      "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+    },
+    "Map 12": {
+      "file": "assets\\maps\\Map 12.FBMN.png",
+      "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+    }
+  },
+  "stitched_crossing_artwork": [
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        0,
+        47
+      ],
+      "sides": [
+        {
+          "side": 0,
+          "expected_crossing": false,
+          "accepted": true,
+          "solid": null,
+          "vertex": 0.0,
+          "possible_ferry": false,
+          "source_strip_sha256": "724b9c51fc21470cac8961aa0299056be9553f58c16cc9cf3a8db506edf2d890"
+        },
+        {
+          "side": 1,
+          "expected_crossing": true,
+          "accepted": true,
+          "solid": "Possible continuous crossing",
+          "vertex": 0.23076923076923078,
+          "possible_ferry": false,
+          "source_strip_sha256": "9406363d22475e752c7910d2c869702ade9b7fed3904cb735e2fb3ebc615fcad"
+        },
+        {
+          "side": 2,
+          "expected_crossing": false,
+          "accepted": true,
+          "solid": null,
+          "vertex": 0.07692307692307693,
+          "possible_ferry": false,
+          "source_strip_sha256": "2da8753a51fc4612b0b479d10171c98885116065eebbc929f3c5b77a236f304c"
+        },
+        {
+          "side": 3,
+          "expected_crossing": false,
+          "accepted": true,
+          "solid": null,
+          "vertex": 0.07692307692307693,
+          "possible_ferry": false,
+          "source_strip_sha256": "0575a03dd107187a15839561454a6aab5582ea6f81db0c40193f76ea08355856"
+        },
+        {
+          "side": 4,
+          "expected_crossing": true,
+          "accepted": true,
+          "solid": "Possible continuous crossing",
+          "vertex": 0.38461538461538464,
+          "possible_ferry": false,
+          "source_strip_sha256": "786cb3d46de86dff418df8ae079eac75a82de5709cd4b4668613c0cc659f145f"
+        },
+        {
+          "side": 5,
+          "expected_crossing": false,
+          "accepted": true,
+          "solid": null,
+          "vertex": 0.15384615384615385,
+          "possible_ferry": false,
+          "source_strip_sha256": "db75925bc90a3125c14f6c0fc6324e320855f2aa2f89732550cecad6b5b3e4fa"
+        }
+      ]
+    }
+  ]
+}

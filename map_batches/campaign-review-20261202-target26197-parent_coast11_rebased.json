@@ -1,0 +1,181 @@
+{
+  "source": "native_visual_20261202_target26197",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Each included native panel was visually checked against UICFB PDF page 4. The selected shoreline approaches show extended filled water. Printed rivers, borders, and land features outside those shores were reviewed separately. Existing component and reciprocal endpoint guards remain active.",
+  "manifest": "tmp\\target26197\\fresh-ground-details-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 25737,
+    "terrain_verified": 26317,
+    "details_verified": 25763,
+    "transport_verified": 28873
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 25738,
+    "terrain_verified": 26318,
+    "details_verified": 25764,
+    "transport_verified": 28873
+  },
+  "backup": "mapping_backups\\before-native-20261202-target26197-parent_coast11_rebased-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "FB-QE",
+        3,
+        82
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "MW",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target26197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target26197"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 11",
+        "FB-QE",
+        3,
+        82
+      ],
+      "panel": 6,
+      "sheet": "nativenewcoast11-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "b3bf7f27f99764005de1d890a0ccebcb829e493da7c745af48f85d945b9194d3",
+      "terrain": [
+        "Hills"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        4,
+        2,
+        3,
+        1,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "dcb7ae10f61330f65c940eefbe6ba2ba2dfa4343e33edeefd7619ccbcb5d2490",
+  "transport_sha256": "d88da77f72b70d0d6156e5b790ad351bd030f3bd4acd644a6415cb3831e6ae8a",
+  "reviews": [
+    {
+      "sheet": "parent-native-context-coast11.png",
+      "image_sha256": "c65d028e9bc119cd97bfaf65400dd189910a7aac74fde6fe145d042467e8eab9"
+    }
+  ],
+  "shoreline_signoffs": "tmp\\target26197\\parent_coast11_rebased.json",
+  "shoreline_checks": [
+    {
+      "key": [
+        "Map 11",
+        "FB-QE",
+        3,
+        82
+      ],
+      "native_water_percentage_by_side": {
+        "0": 91,
+        "2": 54,
+        "3": 88,
+        "4": 100,
+        "5": 100
+      }
+    }
+  ],
+  "native_centerline_rechecks": [
+    {
+      "key": [
+        "Map 11",
+        "FB-QE",
+        3,
+        82
+      ],
+      "proofs": [
+        {
+          "accepted": false,
+          "coverage": 0.0,
+          "native_span_pixels": [],
+          "source_strip_sha256": "fced4dc0c1e62d17701878fb3d64f9f8ed18686e1f7c47f5ec0d662cae664bb7",
+          "side": 2,
+          "native_width": 2,
+          "review": "Visually read as an ordinary grid line."
+        }
+      ]
+    }
+  ]
+}

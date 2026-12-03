@@ -1,0 +1,332 @@
+{
+  "source": "native_visual_20261129_target18197",
+  "references": {
+    "chart": "reference/charts/UICFB.pdf",
+    "pdf_page": 4,
+    "sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4"
+  },
+  "source_artwork": {
+    "Map 11": {
+      "file": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+    },
+    "Map 12": {
+      "file": "assets\\maps\\Map 12.FBMN.png",
+      "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+    },
+    "Map 8": {
+      "file": "assets\\maps\\Map 08.HFB.png",
+      "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+    },
+    "Map 9": {
+      "file": "assets\\maps\\Map 09.FB.png",
+      "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+    }
+  },
+  "reviewed_panels": {
+    "pass-seafinal-1.png": {
+      "sha256": "37efbe610bc6275c713f79d1891d7b6a10efa926afc7cd9f74c8b2bb47b8d63d",
+      "path": "tmp\\target18197\\pass-seafinal-1.png"
+    },
+    "pass-seafinal-2.png": {
+      "sha256": "0264e5902941b91318ae4befde6df35d78b0877c84011021771d3a85ee03ba47",
+      "path": "tmp\\target18197\\pass-seafinal-2.png"
+    },
+    "pass-seafinal-3.png": {
+      "sha256": "0d9e7cd70c434211047a418daf094854339049998c62714c02cd25bcd807e684",
+      "path": "tmp\\target18197\\pass-seafinal-3.png"
+    },
+    "pass-seafinal-4.png": {
+      "sha256": "4cc578a0ed57563b09f3adf5c6eebca721d7c4c2a6820f0dac5a8ec26a6dcb37",
+      "path": "tmp\\target18197\\pass-seafinal-4.png"
+    }
+  },
+  "observations": [
+    {
+      "key": [
+        "Map 11",
+        "MN-OD",
+        48,
+        36
+      ],
+      "sheet": "pass-seafinal-1.png",
+      "panel": 2,
+      "decision": "approved"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OD",
+        48,
+        39
+      ],
+      "sheet": "pass-seafinal-1.png",
+      "panel": 3,
+      "decision": "approved"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OD",
+        48,
+        48
+      ],
+      "sheet": "pass-seafinal-1.png",
+      "panel": 4,
+      "decision": "approved"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        53,
+        71
+      ],
+      "sheet": "pass-seafinal-1.png",
+      "panel": 33,
+      "decision": "approved"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        33,
+        27
+      ],
+      "sheet": "pass-seafinal-2.png",
+      "panel": 1,
+      "decision": "approved"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        48,
+        98
+      ],
+      "sheet": "pass-seafinal-3.png",
+      "panel": 43,
+      "decision": "approved"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        44,
+        32
+      ],
+      "sheet": "pass-seafinal-4.png",
+      "panel": 1,
+      "decision": "approved"
+    }
+  ],
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "MN-OD",
+        48,
+        36
+      ],
+      "sheet": "pass-seafinal-1.png",
+      "panel": 2,
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "surface": "Water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target18197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target18197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target18197"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OD",
+        48,
+        39
+      ],
+      "sheet": "pass-seafinal-1.png",
+      "panel": 3,
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "surface": "Water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target18197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target18197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target18197"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OD",
+        48,
+        48
+      ],
+      "sheet": "pass-seafinal-1.png",
+      "panel": 4,
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "surface": "Water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target18197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target18197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target18197"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        53,
+        71
+      ],
+      "sheet": "pass-seafinal-1.png",
+      "panel": 33,
+      "before": {
+        "weather_zone": "MW"
+      },
+      "patch": {
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "surface": "Water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target18197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target18197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target18197"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        33,
+        27
+      ],
+      "sheet": "pass-seafinal-2.png",
+      "panel": 1,
+      "before": {
+        "weather_zone": "HC",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "open_water_terrain_v1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target18197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target18197"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        48,
+        98
+      ],
+      "sheet": "pass-seafinal-3.png",
+      "panel": 43,
+      "before": {
+        "weather_zone": "ST5",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "open_water_terrain_v1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target18197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target18197"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        44,
+        32
+      ],
+      "sheet": "pass-seafinal-4.png",
+      "panel": 1,
+      "before": {
+        "weather_zone": "CD1",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "open_water_terrain_v1"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target18197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target18197"
+      },
+      "new_record": false,
+      "scope": "Explicit full-target terrain, empty details and empty-crossing visual review."
+    }
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 18099,
+    "terrain_verified": 19379,
+    "details_verified": 18206,
+    "transport_verified": 20651
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 18106,
+    "terrain_verified": 19383,
+    "details_verified": 18213,
+    "transport_verified": 20658
+  },
+  "backup": "mapping_backups\\before-native-20261129-target18197-final_water.zip",
+  "link_count": 3511,
+  "terrain_sha256": "94b39819c7ccb167288a909be011a8d75c21b29cea2408100c482fff5741f8ad",
+  "transport_sha256": "556fa733ca367307d9d20f4168e4a1caf121ef52e2cf8e588c68b3c34f6899a6"
+}

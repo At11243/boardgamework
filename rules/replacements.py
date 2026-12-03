@@ -4,11 +4,53 @@ from collections import defaultdict
 from fractions import Fraction
 
 from rules.foundations import to_fraction
+from rules.ground_reconnaissance import GROUND_RECCE
+from rules.partisans import PARTISAN_ALLOCATION
+from rules.soviet_fuel import baku_fuel_active
 
 
 BRANCHES = ("infantry", "armour", "artillery", "heavy_armour")
-LOSS_ACTIONS = ("combat_losses", "combat_retreat", "combat_decisive", "ground_overrun")
-REPLACEMENT_ACTIONS = ("replacement_post", "replacement_rebuild", "replacement_donation")
+LOSS_ACTIONS = ("combat_losses", "combat_retreat", "combat_decisive", "combat_stavka", "ground_overrun", GROUND_RECCE)
+FACTORY_SRP_PRODUCTION = "soviet_factory_srp"
+REPLACEMENT_ACTIONS = ("replacement_post", "replacement_rebuild", "replacement_donation", "motor_restore", FACTORY_SRP_PRODUCTION)
+CARRIED_REDUCED = "carried-reduced"
+SOVIET_SRP_FACTORIES = {"Armour Factory": "armour", "Artillery Arsenal": "artillery"}
+
+
+def cargo_replacement_losses(entry):
+    if entry["kind"] == "convoy_engagement":
+        losses = defaultdict(Fraction)
+        for loss in entry["payload"].get("ground_losses", ()):
+            if "sp" in loss:
+                losses[loss["unit_id"]] += to_fraction(loss["sp"])
+        return losses
+    if entry["kind"] != PARTISAN_ALLOCATION:
+        return {}
+    losses = defaultdict(Fraction)
+    for convoy in entry["payload"].get("cargo_results", {}).values():
+        for loss in convoy["ground"]:
+            losses[loss["unit_id"]] += to_fraction(loss["sp"])
+    return losses
+
+
+def casualty_window(entry):
+    payload = entry["payload"]
+    if entry["kind"] in (PARTISAN_ALLOCATION, "convoy_engagement", "amphibious_evacuation"):
+        return payload["window"][:2]
+    turn = payload["before_turn"]
+    return [turn["game_turn"], turn["player_turn_index"]]
+
+
+def soviet_factory_credit(basis, player_turn, date, *, baku_capture=None, don_shortfall=False):
+    gross = to_fraction(basis)
+    if gross <= 0:
+        raise ValueError("Enter the factory's positive, reviewed Armour or Artillery SRP capacity.")
+    factor = Fraction(3, 4) if player_turn[0] == 1 and date == [1941, 6, "II"] else Fraction(1)
+    if baku_fuel_active(baku_capture, player_turn[0]):
+        factor /= 2
+    if don_shortfall:
+        factor /= 2
+    return gross * factor
 
 
 def donation_amounts(payload):

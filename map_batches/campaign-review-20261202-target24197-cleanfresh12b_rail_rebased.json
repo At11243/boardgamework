@@ -1,0 +1,206 @@
+{
+  "source": "native_named_land_routes_20261128",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 24813,
+    "terrain_verified": 25451,
+    "details_verified": 24847,
+    "transport_verified": 28695
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 24813,
+    "terrain_verified": 25451,
+    "details_verified": 24847,
+    "transport_verified": 28696
+  },
+  "edits": [
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        35,
+        11
+      ],
+      "before": {
+        "weather_zone": "HC",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "common_terrain_visual_20261126",
+        "starting_nation": "Turkey"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    }
+  ],
+  "deferred": [],
+  "added_connections": [],
+  "backup": "mapping_backups\\before-native-20261202-target24197-cleanfresh12b_rail_rebased-20261202.zip",
+  "artwork_observations": [
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        35,
+        11
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 12",
+        [
+          1430.234,
+          3886.008
+        ],
+        [
+          1495.027,
+          3923.455
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "freshx12-02.png",
+      "panel": 8,
+      "sheet_sha256": "d33467f4606522a1d3d49acb439c3a0f970aafb2035eba60839bd5a14907923b",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        35,
+        11
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 12",
+        [
+          1495.027,
+          3923.455
+        ],
+        [
+          1495.027,
+          3998.348
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "freshx12-02.png",
+      "panel": 8,
+      "sheet_sha256": "d33467f4606522a1d3d49acb439c3a0f970aafb2035eba60839bd5a14907923b",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        35,
+        11
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 12",
+        [
+          1430.234,
+          4035.795
+        ],
+        [
+          1495.027,
+          3998.348
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "freshx12-02.png",
+      "panel": 8,
+      "sheet_sha256": "d33467f4606522a1d3d49acb439c3a0f970aafb2035eba60839bd5a14907923b",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        35,
+        11
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 12",
+        [
+          1365.441,
+          3998.348
+        ],
+        [
+          1430.234,
+          4035.795
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "freshx12-02.png",
+      "panel": 8,
+      "sheet_sha256": "d33467f4606522a1d3d49acb439c3a0f970aafb2035eba60839bd5a14907923b",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        35,
+        11
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 12",
+        [
+          1365.441,
+          3923.455
+        ],
+        [
+          1365.441,
+          3998.348
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "freshx12-02.png",
+      "panel": 8,
+      "sheet_sha256": "d33467f4606522a1d3d49acb439c3a0f970aafb2035eba60839bd5a14907923b",
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    },
+    {
+      "key": [
+        "Map 12",
+        "MN-QE",
+        35,
+        11
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 12",
+        [
+          1365.441,
+          3923.455
+        ],
+        [
+          1430.234,
+          3886.008
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "freshx12-02.png",
+      "panel": 8,
+      "sheet_sha256": "d33467f4606522a1d3d49acb439c3a0f970aafb2035eba60839bd5a14907923b",
+      "observation": "No crossing"
+    }
+  ],
+  "terrain_sha256": "001e923912076717c259928fd6869ce8cf231ceb36c12769c2d4e63fa3338ae8",
+  "transport_sha256": "c5dd5a0556a715afbde1fbb688413473dfb28faea219544874d7acb70e013de3",
+  "review_notes": "The original native approaches and their reciprocal crossings were visually checked against UICFB PDF page 4. Terrain and settlement fields in the complete group were checked on the same panels.",
+  "signoffs": "tmp\\target24197\\cleanfresh12b_rail_rebased.json"
+}

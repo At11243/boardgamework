@@ -6,6 +6,8 @@ from PySide6.QtWidgets import (
     QListWidget, QListWidgetItem, QPlainTextEdit, QPushButton, QSpinBox, QVBoxLayout,
 )
 
+from game.swedish_supply_data import SWEDISH_SOURCES
+from rules.sides import nationality_key
 from rules.supply import MARKER_COLOURS, SUPPLY_FINDINGS, assess_supply_marker, collapse_modifiers, supply_marker_status
 from rules.rail import GAUGES
 from game.window_style import rule_dialog_layout
@@ -114,6 +116,10 @@ class SupplyReviewDialog(QDialog):
         self.source_kind = QComboBox()
         self.source_kind.addItem("Confirmed LOC hex", False)
         self.source_kind.addItem("Confirmed national supply source", True)
+        self.finland_attack = QPushButton("Record Soviet Attack on Finland")
+        self.finland_attack.setToolTip("Record this dated campaign ruling under R16a 17.C.9.e.ii.")
+        self.swedish_access = QCheckBox("Confirm Sweden remains neutral")
+        self.neutral_swedish_sources = set()
         self.rail_gauge = QComboBox()
         self.rail_gauge.addItem("Use the reviewed national gauge", None)
         for gauge in GAUGES:
@@ -121,6 +127,8 @@ class SupplyReviewDialog(QDialog):
         form.addRow("Friendly source hex", self.source)
         form.addRow("Trace starts from", self.source_kind)
         form.addRow("National rail gauge ruling", self.rail_gauge)
+        form.addRow(self.finland_attack)
+        form.addRow(self.swedish_access)
         source_layout.addLayout(form)
         self.trace = QPushButton("Trace Selected Counter")
         self.trace_side = QPushButton("Trace This Side")
@@ -203,9 +211,11 @@ class SupplyReviewDialog(QDialog):
         self.active_side = None
         self.finding = None
         self.units.currentItemChanged.connect(self.unit_changed)
-        self.source.currentIndexChanged.connect(self.source_changed)
+        self.source.currentIndexChanged.connect(self.source_hex_changed)
         self.source_kind.currentIndexChanged.connect(self.source_changed)
         self.rail_gauge.currentIndexChanged.connect(self.source_changed)
+        self.swedish_access.toggled.connect(self.source_changed)
+        self.finland_attack.clicked.connect(self.record_finland_attack)
         self.trace.clicked.connect(self.trace_selected)
         self.trace_side.clicked.connect(self.trace_selected_side)
         self.record.clicked.connect(self.record_selected)
@@ -225,7 +235,12 @@ class SupplyReviewDialog(QDialog):
             status += f" ({MARKER_COLOURS[marker['phase_side']]})"
             if unit.get("ground_supply", {}).get("player_turn") != self.view.movement_window()[:2]:
                 status += " · reassessment due"
-        location = self.view.mapped_hex_reference(unit["hex_key"])
+        key = unit["hex_key"]
+        if key is None:
+            location = (unit.get("off_map_location") or {}).get("name") or "Holding area"
+            location = f"{location} (off map)"
+        else:
+            location = self.view.mapped_hex_reference(key)
         self.rows[uid].setText(f"{unit['name']}\n{side.title() if side else 'Side unknown'} · {location} · {status}")
 
     def selected_uid(self):
@@ -240,10 +255,12 @@ class SupplyReviewDialog(QDialog):
         self.finding = None
         self.route_confirmed.setChecked(False)
         verified = False
+        nation = ""
         if unit is not None:
             definition = self.view.load_unit_definitions_lookup().get(unit["type_id"], {})
             verified = definition.get("review_status") == "Verified"
-        self.status.setEnabled(verified and side is not None)
+            nation = nationality_key(definition.get("nationality") or "")
+        self.status.setEnabled(verified and side is not None and unit["hex_key"] is not None)
         self.select_existing_status(unit)
         self.source.blockSignals(True)
         self.source_kind.blockSignals(True)
@@ -255,15 +272,25 @@ class SupplyReviewDialog(QDialog):
             self.source.addItem(f"{reference} ({key[0]})", key)
             if key == source_key:
                 source_index = index
+        self.neutral_swedish_sources.clear()
+        if verified and nation in ("finland", "finnish"):
+            for key, name in sorted(SWEDISH_SOURCES.items(), key=lambda row: row[1]):
+                if self.view.hexes.get(key, {}).get("owner_side") == "neutral":
+                    reference = self.view.mapped_hex_reference(key)
+                    self.source.addItem(f"{name} ({reference}, neutral Sweden)", key)
+                    self.neutral_swedish_sources.add(key)
         self.source.setCurrentIndex(source_index)
         self.source_kind.setCurrentIndex(int(national))
         self.source.blockSignals(False)
         self.source_kind.blockSignals(False)
+        self.swedish_access.setChecked(False)
         self.feedback.clear()
         self.source_changed()
         self.refresh_marker()
         if unit is None:
             self.report.setPlainText("No ground counters are available to review.")
+        elif unit["hex_key"] is None:
+            self.report.setPlainText("This counter is off map. Review its supply and entry using the order of battle.")
         elif not self.status.isEnabled():
             self.report.setPlainText("Confirm this counter’s definition and allegiance before reviewing supply.")
         elif (unit.get("ground_supply", {}).get("player_turn") == self.view.movement_window()[:2]
@@ -309,29 +336,58 @@ class SupplyReviewDialog(QDialog):
         else:
             self.marker_note.clear()
 
+    def source_hex_changed(self):
+        if self.swedish_access.isChecked():
+            self.swedish_access.setChecked(False)
+        else:
+            self.source_changed()
+
+    def record_finland_attack(self):
+        try:
+            self.view.record_soviet_attack_on_finland()
+        except ValueError as error:
+            self.feedback.setText(str(error))
+        else:
+            self.source_changed()
+
     def source_changed(self):
         source = self.source.currentData()
-        self.rail_gauge.setEnabled(bool(self.source_kind.currentData()))
-        if self.active_side is not None:
+        swedish = source in self.neutral_swedish_sources
+        attacked = swedish and self.view.soviet_attack_on_finland_recorded()
+        self.finland_attack.setVisible(swedish and not attacked)
+        self.swedish_access.setVisible(swedish)
+        self.swedish_access.setEnabled(attacked)
+        self.source_kind.setEnabled(not swedish)
+        self.rail_gauge.setEnabled(not swedish and bool(self.source_kind.currentData()))
+        if self.active_side is not None and not swedish:
             self.preferred_source[self.active_side] = (source, self.source_kind.currentData())
-        self.trace.setEnabled(source is not None and self.status.isEnabled())
-        self.trace_side.setEnabled(source is not None and self.active_side is not None)
+        self.trace.setEnabled(source is not None and self.status.isEnabled()
+                              and (not swedish or attacked and self.swedish_access.isChecked()))
+        self.trace_side.setEnabled(not swedish and source is not None and self.active_side is not None)
         if self.finding is not None:
             self.finding = None
             self.select_existing_status(self.view.units.get(self.selected_uid()))
             self.feedback.clear()
         self.route_confirmed.setChecked(False)
         self.refresh_confirmation()
-        self.report.setPlainText("Trace from a confirmed source to check this counter’s direct Continental route."
-                                 if self.trace.isEnabled() else "Choose a confirmed friendly source to trace supply.")
+        if swedish:
+            note = "Review Finnish General Supply through neutral Sweden via Haparanda and Tornio."
+        elif self.trace.isEnabled():
+            note = "Trace from a confirmed source to check this counter’s direct Continental route."
+        else:
+            note = "Choose a confirmed friendly source to trace supply."
+        self.report.setPlainText(note)
 
     def trace_selected(self):
         uid = self.selected_uid()
         source = self.source.currentData()
         if uid is None or source is None:
             return
-        trace = self.view.trace_counter_supply(uid, source, national_source=self.source_kind.currentData(),
-                                               rail_gauge=self.rail_gauge.currentData())
+        swedish = source in self.neutral_swedish_sources
+        if swedish and not self.swedish_access.isChecked():
+            return
+        trace = self.view.trace_counter_supply(uid, source, national_source=swedish or self.source_kind.currentData(),
+                                               rail_gauge=self.rail_gauge.currentData(), swedish_access=swedish)
         self.finding = trace
         self.route_confirmed.setChecked(False)
         self.report.setPlainText(trace.report)
@@ -343,16 +399,20 @@ class SupplyReviewDialog(QDialog):
             self.feedback.setText("Offensive Supply is already recorded for this counter.")
         else:
             self.status.setCurrentIndex(self.status.findData(None))
-            self.feedback.setText("No status recorded. An independently adjudicated status can still be entered manually.")
+            self.feedback.setText(
+                "No status recorded. Clear the Swedish source to enter an independently adjudicated status."
+                if swedish else "No status recorded. An independently adjudicated status can still be entered manually."
+            )
         self.refresh_confirmation()
 
     def refresh_confirmation(self):
         status = self.status.currentData()
         traced = self.finding is not None and self.finding.found and status == "General"
+        swedish = self.source.currentData() in self.neutral_swedish_sources
         self.route_confirmed.setVisible(traced)
         self.record.setText("Record Status" if traced or self.finding is None else "Record Manual Status")
         self.record.setEnabled(self.status.isEnabled() and (
-            self.route_confirmed.isChecked() if traced else self.finding is None or status is not None
+            self.route_confirmed.isChecked() if traced else not swedish and (self.finding is None or status is not None)
         ))
 
     def record_selected(self):

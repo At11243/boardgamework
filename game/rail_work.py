@@ -2,19 +2,26 @@
 
 from copy import deepcopy
 from fractions import Fraction
+from itertools import pairwise
 
 from counters.counter_faces import face_pixmap
 from counters.counter_state import stack_ids
 from game.action_history import append_event, ownership_changes
+from game.soviet_politics import stavka_constraint
 from maps.mapping_fields import terrain_component_verified
 from rules.foundations import to_fraction
-from rules.movement import classify_ground_unit_movement
+from rules.infrastructure_strike import port_damage_history, port_repair_rate
+from rules.movement import MOVEMENT_MODE_MULTIPLIERS, classify_ground_unit_movement
 from rules.opening_setup import opening_movement_restriction
 from rules.rail import (BRIDGE_RULINGS, GAUGES, NATIONAL_GAUGES, RAIL_TYPES, RailState, player_window,
                         rail_paths, rail_points_per_mp, rail_segment, rail_trip_cost)
-from rules.rail_capacity import (CAPACITY_EVENT, CHART_NETWORKS, CapacityLedger, capacity_load, charged_networks,
+from rules.rail_capacity import (CAPACITY_EVENT, CAPTURED_SOVIET_RAIL, CHART_NETWORKS, SOVIET_RAIL_CAPTURE,
+                                 CapacityLedger, capacity_load, charged_networks,
                                  compact_networks, extend_journey, network_label, valid_network)
+from rules.rail_marshalling import is_yard_work, yard_hits_remaining, yard_repair_cost
 from rules.sides import nationality_key
+from rules.soviet_northern_supply import ONEGA_CROSSINGS, ONEGA_RAIL, ONEGA_ROUTE, onega_project
+from rules.soviet_rail import factory_engineer_assignment_issue
 from rules.supply import ground_supply_effects
 from rules.turn_sequence import phasing_side, unit_stacking_points
 
@@ -49,12 +56,28 @@ class RailNetwork:
         self.entries = history["entries"][:history["cursor"]]
         self.state = RailState(self.entries, view.turn_state)
         self.links, self.geometry = {}, {}
+        project_map = getattr(view, "map_definitions", {})
+        self.onega_ready = all(site in project_map for site in ONEGA_ROUTE) and onega_project(view.turn_state)["ready"]
         for segment in view.transport_segments.values():
             kind = segment.get("type")
             if kind in RAIL_TYPES:
                 a, b = segment["source_key"], segment["target_key"]
-                self.links.setdefault(a, set()).add((b, kind))
-                self.links.setdefault(b, set()).add((a, kind))
+                if frozenset((a, b)) not in ONEGA_CROSSINGS:
+                    self.add_link(a, b, kind)
+        if self.onega_ready:
+            for a, b in pairwise(ONEGA_ROUTE):
+                self.add_link(a, b, ONEGA_RAIL)
+
+    def add_link(self, a, b, kind):
+        self.links.setdefault(a, set()).add((b, kind))
+        self.links.setdefault(b, set()).add((a, kind))
+
+    def onega_crossing(self, a, b):
+        return ONEGA_CROSSINGS.get(frozenset((a, b))) if self.onega_ready else None
+
+    def onega_land(self, site):
+        return (self.onega_ready and site in ONEGA_ROUTE
+                and self.view.map_definitions.get(site, {}).get("surface") in ("Land", "Mixed land/water"))
 
     def neighbors(self, key):
         if key not in self.geometry:
@@ -62,9 +85,9 @@ class RailNetwork:
         return self.geometry[key]
 
     def reviewed(self, a, b):
-        return b in self.neighbors(a) and all(
+        return b in self.neighbors(a) and (self.onega_crossing(a, b) is not None or all(
             self.view.map_definitions.get(key, {}).get("transport_review_status") == "Verified" for key in (a, b)
-        )
+        ))
 
     def crossing(self, a, b):
         sides = []
@@ -87,6 +110,8 @@ class RailNetwork:
         return "pending"
 
     def use(self, a, b, kind):
+        if (crossing := self.onega_crossing(a, b)) is not None and kind == ONEGA_RAIL:
+            return self.state.use(a, b, kind, crossing=crossing, printed_bridge="intact")
         return self.state.use(a, b, kind, crossing=self.crossing(a, b))
 
     def start_owners(self):
@@ -126,6 +151,9 @@ class RailWork:
         if (assignment := ledger.assignments.get((site, gauge))) and assignment[1] == side:
             return assignment[0]
         nation = self.roster_id(self.view.map_definitions.get(site, {}).get("starting_nation"))
+        if (side == "axis" and gauge == "broad" and nation == "ussr"
+                and self.view.hexes.get(site, {}).get("owner_side") == "axis" and ledger.soviet_captures):
+            return CAPTURED_SOVIET_RAIL
         if nation is None or not any(row["nation_id"] == nation and row["allegiance"] == side
                                      for row in self.view.player_setup["nations"]):
             return None
@@ -133,6 +161,31 @@ class RailWork:
         if network in CHART_NETWORKS and CHART_NETWORKS[network][2] == gauge:
             return network
         return None
+
+    def record_soviet_yard_capture(self, *, isolated_turn, capture_turn, ruling):
+        view = self.view
+        turn = view.turn_state
+        site = view.selected_hex_key
+        if (not view.board_records or not site or view.history_blocked() or turn["at_game_turn_start"]
+                or phasing_side(turn) != "axis" or view.hexes.get(site, {}).get("owner_side") != "axis"):
+            raise ValueError("Select a captured, Axis-controlled yard during the Axis Player Turn.")
+        props = view.map_definitions.get(site, {})
+        city = (props.get("settlement") or {}).get("type")
+        if (self.roster_id(view.starting_nationality(site)) != "ussr"
+                or "Verified" not in (props.get("review_status"), props.get("details_review_status"))
+                or city not in ("Major City", "Great City")):
+            raise ValueError("The yard must be in a verified Major or Great City in the USSR.")
+        rail = RailNetwork(view)
+        if not any(rail.reviewed(site, end) and rail.use(site, end, kind).gauge == "broad"
+                   for end, kind in rail.links.get(site, ())):
+            raise ValueError("Confirm at least one reviewed broad-gauge rail crossing at the yard.")
+        row = {"side": "axis", "window": view.movement_window(), "site": list(site), "city": city,
+               "date": [turn[field] for field in ("year", "month", "half")],
+               "isolated_turn": isolated_turn, "capture_turn": capture_turn, "ruling": ruling.strip()}
+        append_event(view.action_history, SOVIET_RAIL_CAPTURE, row,
+                     f"Captured Soviet rail capacity · {view.mapped_hex_reference(site)} · 1½ SP")
+        view.history_changed.emit()
+        view.stack_changed.emit()
 
     def rule_network(self, network, gauge, sites, *, limit=None, carry_in=None, grant_access=False, ruling):
         view = self.view
@@ -155,7 +208,8 @@ class RailWork:
                                for end, kind in rail.links.get(site, ()))):
                 raise ValueError(f"{view.mapped_hex_reference(site)} needs friendly ownership and reviewed rail on this gauge.")
             native = self.roster_id(view.map_definitions[site].get("starting_nation"))
-            if chart and native is not None and native != chart[1] and (network, native) != ("ussr_poland", "poland"):
+            if (chart and native is not None and native != chart[1]
+                    and (network, native) not in (("ussr_poland", "poland"), (CAPTURED_SOVIET_RAIL, "ussr"))):
                 raise ValueError("The starting nation differs from this chart network. Record invaded rail as a reviewed network.")
         access = self.roster_id(self.selected_nation()) if grant_access else None
         if grant_access and not any(row["nation_id"] == access and row["allegiance"] == side
@@ -234,9 +288,9 @@ class RailWork:
                 if network in networks and not ledger.permits(turn, side, network, nation):
                     problems.append(f"{network_label(network)} needs a network access ruling for this nation.")
                 spend = load if network in charges else Fraction(0)
-                if network in networks and (reason := ledger.reason(turn, side, network, spend)):
+                if network in networks and (reason := ledger.reason(turn, side, network, spend, window=window)):
                     problems.append(reason)
-                rows.append((network, ledger.limit(turn, network), ledger.spent(turn, network), spend))
+                rows.append((network, ledger.limit(turn, network, window=window), ledger.spent(turn, network), spend))
         return {
             "problems": problems, "rows": rows, "capacity_networks": networks,
             "capacity_charges": charges, "capacity_nation": nation, "journey": journey,
@@ -248,6 +302,8 @@ class RailWork:
         if not view.board_records or view.history_blocked() or view.movement_window()[2] != "movement_ground_and_air":
             raise ValueError("Select and operate a ground counter during its owning Movement Phase.")
         unit = self.selected()
+        if unit and (reason := factory_engineer_assignment_issue(view, unit["unit_id"])):
+            raise ValueError(reason)
         definitions = view.load_unit_definitions_lookup()
         definition = definitions.get(unit["type_id"], {}) if unit else {}
         side = phasing_side(view.turn_state)
@@ -273,7 +329,12 @@ class RailWork:
                 raise ValueError("This rail-only unit has no reviewed railway work capability.")
         elif work and unit.get("entrained"):
             raise ValueError("Detrain before spending ground MPs on railway work.")
-        return unit, definition, info, kind, side, mode, allowance - view.movement_points_spent(unit)
+        if work and mode != "Tactical":
+            raise ValueError("Railway work needs Tactical Movement (R16a 7.D.2.b.iii, 7.D.2.c).")
+        # Rail uses tactical MPs even when combined with a higher ground mode.
+        # R16a 7.D.2.b.iv–v and c.ii, iv, printed p39 / PDF p41.
+        available = (allowance - view.movement_points_spent(unit)) / MOVEMENT_MODE_MULTIPLIERS[mode]
+        return unit, definition, info, kind, side, mode, available
 
     def preview(self, gauge, *, confirm_start=False):
         view = self.view
@@ -318,7 +379,8 @@ class RailWork:
                     return "Administrative Movement cannot pass adjacent to enemy forces."
                 if proximity == "unknown":
                     return "Verify nearby counter allegiance for Administrative Movement."
-            if not terrain_component_verified(props) or props.get("surface") not in ("Land", "Mixed land/water"):
+            if (props.get("surface") not in ("Land", "Mixed land/water")
+                    or not (terrain_component_verified(props) or network.onega_land(key))):
                 return "Rail hex needs verified land-bearing terrain."
             return rail_influence_issue(view, key, side, definitions, occupants, moving_id=unit["unit_id"])
 
@@ -341,6 +403,11 @@ class RailWork:
         if initial := permission(origin):
             raise ValueError(initial)
         routes = rail_paths(origin, edges, budget)
+        if stavka := stavka_constraint(view, unit["unit_id"]):
+            for destination, (path, _, _) in tuple(routes.items()):
+                if reason := stavka(path):
+                    issues.add((destination, reason))
+                    del routes[destination]
         stacking = unit_stacking_points(definition, active_face=view.effective_unit_face(unit))
         capacity = None
         if kind == "Railway Engineer" or rail_only:
@@ -365,14 +432,16 @@ class RailWork:
         if quote["problems"]:
             raise ValueError("\n".join(quote["problems"]))
         mp, bank = rail_trip_cost(sum(points), rate, prior_bank, rail_only)
-        after = self.spend(unit, mode, mp)
+        mode_mp = mp * MOVEMENT_MODE_MULTIPLIERS[mode]
+        after = self.spend(unit, mode, mode_mp)
         stack = stack_ids(view.units, destination)
         order = max((view.units[uid]["stack_order"] for uid in stack), default=-1) + 1
         after.update(hex_key=destination, stack_order=order, entrained=True,
                      rail_travel={"gauge": gauge, "window": view.movement_window(), "bank": bank,
                                   "networks": quote["journey"], "load_sp": str(capacity)})
         payload = {"path": path, "lines": lines, "points": points, "rate": rate, "rail_only": rail_only,
-                   "gauge": gauge, "capacity_sp": str(capacity), "start_ruling": confirm_start}
+                   "gauge": gauge, "capacity_sp": str(capacity), "start_ruling": confirm_start,
+                   "mode_mp": str(mode_mp)}
         payload.update({field: quote[field] for field in ("capacity_nation", "capacity_networks", "capacity_charges")})
         if quote["legacy_networks"]:
             payload["legacy_networks"] = quote["legacy_networks"]
@@ -383,7 +452,67 @@ class RailWork:
         return {**unit, "ground_movement": {"window": self.view.movement_window(), "mode": mode,
                                            "spent": str(self.view.movement_points_spent(unit) + mp)}}
 
-    def work(self, operation, ruling, *, segment=None, gauge=None, bridge=None, cost=None):
+    def repair_yard(self, ruling):
+        view, window = self.view, self.view.movement_window()
+        unit, _, info, kind, side, mode, available = self.counter(work=True)
+        site = view.selected_hex_key
+        rail = RailNetwork(view)
+        if (not ruling.strip() or unit["hex_key"] != site or view.hexes.get(site, {}).get("owner_side") != side
+                or not yard_hits_remaining([entry["payload"] for entry in rail.entries if is_yard_work(entry)], site, window)):
+            raise ValueError("Select a damaged friendly rail marshalling yard occupied by an eligible engineer.")
+        rail_only = bool(info.get("is_rail_only"))
+        allowance = available + view.movement_points_spent(unit)
+        cost = yard_repair_cost(kind, rail_only, allowance)
+        if available < cost:
+            raise ValueError(f"The selected engineer needs {cost} Tactical MP to repair a yard hit.")
+        after = self.spend(unit, mode, cost)
+        change = {"unit_id": unit["unit_id"], "before": unit, "after": after}
+        row = {"site": list(site), "window": window, "side": side, "repair_yard": True,
+               "engineer": kind, "rail_only": rail_only, "allowance": str(allowance), "mp": str(cost),
+               "ruling": ruling.strip(), "counter_changes": [change]}
+        pixmap = face_pixmap(after, view.counter_project_dir)
+        append_event(view.action_history, "yard_repair", row, f"Marshalling-yard hit repaired at {view.mapped_hex_reference(site)}")
+        view.apply_combat_counter_snapshots([change], "after", {unit["unit_id"]: pixmap})
+        view.stack_changed.emit()
+        view.history_changed.emit()
+
+    def repair_port(self, ruling, *, mp=None, reviewed_weather=None):
+        view, window = self.view, self.view.movement_window()
+        unit, _, info, kind, side, mode, available = self.counter(work=True)
+        site = view.selected_hex_key
+        from game.naval_task_groups import NavalTaskGroups
+        if (not ruling.strip() or unit["hex_key"] != site or not NavalTaskGroups(view).verified_port(site, side)):
+            raise ValueError("Select a verified friendly port occupied by the engineer and record repair evidence.")
+        size = info.get("unit_size_symbol")
+        weather = (view.evaluate_hex_weather(site).get("value") or {}).get("weather") or reviewed_weather
+        rate = port_repair_rate(kind, size, weather)
+        history = view.action_history
+        ledger = port_damage_history(history["entries"][:history["cursor"]])
+        outstanding, progress = ledger.repair_quote(site, window)
+        if not outstanding:
+            raise ValueError("This port has no hits awaiting repair.")
+        required = (1 - progress) * rate
+        amount = to_fraction(mp) if mp and str(mp).strip() else min(available // 1, required)
+        if amount.denominator != 1 or not 1 <= amount <= min(available, required):
+            raise ValueError(f"Contribute whole Tactical MPs. {required} MP at this engineer's rate completes the hit.")
+        amount = int(amount)
+        after = self.spend(unit, mode, amount)
+        change = {"unit_id": unit["unit_id"], "before": unit, "after": after}
+        row = {"site": list(site), "window": window, "side": side, "engineer": kind, "size": size,
+               "allowance": str(available + view.movement_points_spent(unit)), "mp": amount, "rate": rate, "weather": weather,
+               "ruling": ruling.strip(), "counter_changes": [change]}
+        picture = face_pixmap(after, view.counter_project_dir)
+        description = ("Port hit repaired for next Game Turn" if amount == required else "Port repair work contributed")
+        append_event(history, "port_repair", row, f"{description} at {view.mapped_hex_reference(site)}")
+        view.apply_combat_counter_snapshots([change], "after", {unit["unit_id"]: picture})
+        view.stack_changed.emit()
+        view.history_changed.emit()
+
+    def work(self, operation, ruling, *, segment=None, gauge=None, bridge=None, cost=None, reviewed_weather=None):
+        if operation == "yard_repair":
+            return self.repair_yard(ruling)
+        if operation == "port_repair":
+            return self.repair_port(ruling, mp=cost, reviewed_weather=reviewed_weather)
         view = self.view
         if not view.board_records or view.history_blocked() or view.turn_state["at_game_turn_start"]:
             raise ValueError("Open a campaign and finish any map action before reviewing rail work.")

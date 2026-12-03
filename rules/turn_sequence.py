@@ -719,7 +719,7 @@ def unit_stacking_points(definition, *, active_face="front"):
     )
 
 
-def evaluate_hex_stacking(hex_properties, unit_entries):
+def evaluate_hex_stacking(hex_properties, unit_entries, *, national_limit=None, national_source=None):
     """Evaluate phase-end hex stacking limits per R16a 5.A.7-8 and C16 p9.
 
     - Limited Land Mass (<1/4 hex island/peninsula or Salt Marsh): 4 SP any + 2 SP Artillery (max 6 SP total).
@@ -755,6 +755,14 @@ def evaluate_hex_stacking(hex_properties, unit_entries):
     else:
         regime = "All Other"
         normal_cap, art_bonus_cap = Fraction(44), Fraction(12)
+    total_cap = normal_cap + art_bonus_cap
+    if national_limit is not None:
+        national_normal, national_artillery = national_limit
+        normal_cap = min(normal_cap, national_normal)
+        total_cap = min(total_cap, national_normal + national_artillery)
+        art_bonus_cap = total_cap - normal_cap
+        regime += " · Soviet opening"
+        sources.append(national_source)
 
     normal_sp = Fraction(0)
     artillery_sp = Fraction(0)
@@ -777,7 +785,6 @@ def evaluate_hex_stacking(hex_properties, unit_entries):
                 normal_sp += sp
 
     total_sp = normal_sp + artillery_sp
-    total_cap = normal_cap + art_bonus_cap
     # Normal units cannot exceed normal_cap; total units (normal + artillery) cannot exceed total_cap.
     allowed = (normal_sp <= normal_cap) and (total_sp <= total_cap)
     if allowed and unresolved:

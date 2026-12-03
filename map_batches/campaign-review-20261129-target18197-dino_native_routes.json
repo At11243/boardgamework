@@ -1,0 +1,1359 @@
+{
+  "source": "native_named_land_routes_20261128",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 18172,
+    "terrain_verified": 19449,
+    "details_verified": 18279,
+    "transport_verified": 20658
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 18178,
+    "terrain_verified": 19449,
+    "details_verified": 18285,
+    "transport_verified": 20664
+  },
+  "edits": [
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        11,
+        69
+      ],
+      "before": {
+        "weather_zone": "CD2",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_steppe_v2"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        38,
+        12
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "shared_edge_relief_visual_20261126"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        4,
+        26
+      ],
+      "before": {
+        "weather_zone": "CD1",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_steppe_v2"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        24,
+        60
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_steppe_v2"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        17,
+        57
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_steppe_v2"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        24,
+        38
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_steppe_v2"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "review_status": "Verified",
+        "details_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    }
+  ],
+  "deferred": [
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        13,
+        69
+      ],
+      "reasons": [
+        {
+          "side": 0,
+          "reason": "Saved transport subtype or endpoint conflicts with artwork.",
+          "existing_connections": [
+            {
+              "source_key": [
+                "Map 12",
+                "FB-SE",
+                12,
+                70
+              ],
+              "source_side": 3,
+              "target_key": [
+                "Map 12",
+                "FB-SE",
+                13,
+                69
+              ],
+              "target_side": 0,
+              "type": "Track"
+            },
+            {
+              "source_key": [
+                "Map 12",
+                "FB-SE",
+                12,
+                70
+              ],
+              "source_side": 3,
+              "target_key": [
+                "Map 12",
+                "FB-SE",
+                13,
+                69
+              ],
+              "target_side": 0,
+              "type": "Track"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "added_connections": [
+    {
+      "source_key": [
+        "Map 12",
+        "FB-SE",
+        11,
+        69
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 12",
+        "FB-SE",
+        10,
+        70
+      ],
+      "target_side": 3,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 12",
+        "FB-RE",
+        38,
+        12
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 12",
+        "MN-QE",
+        39,
+        11
+      ],
+      "target_side": 0,
+      "type": "Tarmac Road"
+    },
+    {
+      "source_key": [
+        "Map 12",
+        "FB-RE",
+        4,
+        26
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 12",
+        "FB-RE",
+        4,
+        25
+      ],
+      "target_side": 1,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 12",
+        "FB-SE",
+        24,
+        60
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 12",
+        "FB-SE",
+        25,
+        59
+      ],
+      "target_side": 0,
+      "type": "Track"
+    }
+  ],
+  "backup": "mapping_backups\\before-native-20261129-target18197-dino_native_routes-20261129.zip",
+  "artwork_observations": [
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        11,
+        69
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 12",
+        [
+          8942.246,
+          1191.814
+        ],
+        [
+          9006.989,
+          1229.227
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 9,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        11,
+        69
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 12",
+        [
+          9006.989,
+          1229.227
+        ],
+        [
+          9006.989,
+          1304.054
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 9,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        11,
+        69
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 12",
+        [
+          8942.246,
+          1341.467
+        ],
+        [
+          9006.989,
+          1304.054
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 9,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        11,
+        69
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 12",
+        [
+          8877.504,
+          1304.054
+        ],
+        [
+          8942.246,
+          1341.467
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 9,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        11,
+        69
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 12",
+        [
+          8877.504,
+          1229.227
+        ],
+        [
+          8877.504,
+          1304.054
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 9,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        11,
+        69
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 12",
+        [
+          8877.504,
+          1229.227
+        ],
+        [
+          8942.246,
+          1191.814
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 9,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        13,
+        69
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 12",
+        [
+          8942.246,
+          1416.294
+        ],
+        [
+          9006.989,
+          1453.707
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 16,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "Crossing",
+      "subtype": "Broad Gauge Low Cap RR"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        13,
+        69
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 12",
+        [
+          9006.989,
+          1453.707
+        ],
+        [
+          9006.989,
+          1528.534
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 16,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        13,
+        69
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 12",
+        [
+          8942.246,
+          1565.947
+        ],
+        [
+          9006.989,
+          1528.534
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 16,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "Crossing",
+      "subtype": "Broad Gauge Low Cap RR"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        13,
+        69
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 12",
+        [
+          8877.504,
+          1528.534
+        ],
+        [
+          8942.246,
+          1565.947
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 16,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        13,
+        69
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 12",
+        [
+          8877.504,
+          1453.707
+        ],
+        [
+          8877.504,
+          1528.534
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 16,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        13,
+        69
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 12",
+        [
+          8877.504,
+          1453.707
+        ],
+        [
+          8942.246,
+          1416.294
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 16,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        38,
+        12
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 12",
+        [
+          1493.027,
+          4223.028
+        ],
+        [
+          1557.82,
+          4260.475
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 17,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        38,
+        12
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 12",
+        [
+          1557.82,
+          4260.475
+        ],
+        [
+          1557.82,
+          4335.369
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 17,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        38,
+        12
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 12",
+        [
+          1493.027,
+          4372.815
+        ],
+        [
+          1557.82,
+          4335.369
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 17,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        38,
+        12
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 12",
+        [
+          1428.234,
+          4335.369
+        ],
+        [
+          1493.027,
+          4372.815
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 17,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        38,
+        12
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 12",
+        [
+          1428.234,
+          4260.475
+        ],
+        [
+          1428.234,
+          4335.369
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 17,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        38,
+        12
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 12",
+        [
+          1428.234,
+          4260.475
+        ],
+        [
+          1493.027,
+          4223.028
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 17,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        4,
+        26
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 12",
+        [
+          3307.225,
+          403.467
+        ],
+        [
+          3372.017,
+          440.914
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 19,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        4,
+        26
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 12",
+        [
+          3372.017,
+          440.914
+        ],
+        [
+          3372.017,
+          515.807
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 19,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        4,
+        26
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 12",
+        [
+          3307.225,
+          553.254
+        ],
+        [
+          3372.017,
+          515.807
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 19,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        4,
+        26
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 12",
+        [
+          3242.432,
+          515.807
+        ],
+        [
+          3307.225,
+          553.254
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 19,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        4,
+        26
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 12",
+        [
+          3242.432,
+          440.914
+        ],
+        [
+          3242.432,
+          515.807
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 19,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        4,
+        26
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 12",
+        [
+          3242.432,
+          440.914
+        ],
+        [
+          3307.225,
+          403.467
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 19,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        24,
+        60
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 12",
+        [
+          7712.134,
+          2650.934
+        ],
+        [
+          7776.876,
+          2688.348
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 20,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        24,
+        60
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 12",
+        [
+          7776.876,
+          2688.348
+        ],
+        [
+          7776.876,
+          2763.175
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 20,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        24,
+        60
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 12",
+        [
+          7712.134,
+          2800.588
+        ],
+        [
+          7776.876,
+          2763.175
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 20,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        24,
+        60
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 12",
+        [
+          7647.391,
+          2763.175
+        ],
+        [
+          7712.134,
+          2800.588
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 20,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        24,
+        60
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 12",
+        [
+          7647.391,
+          2688.348
+        ],
+        [
+          7647.391,
+          2763.175
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 20,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        24,
+        60
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 12",
+        [
+          7647.391,
+          2688.348
+        ],
+        [
+          7712.134,
+          2650.934
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 20,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        17,
+        57
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 12",
+        [
+          7388.42,
+          1865.254
+        ],
+        [
+          7453.163,
+          1902.667
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 23,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        17,
+        57
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 12",
+        [
+          7453.163,
+          1902.667
+        ],
+        [
+          7453.163,
+          1977.494
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 23,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        17,
+        57
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 12",
+        [
+          7388.42,
+          2014.908
+        ],
+        [
+          7453.163,
+          1977.494
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 23,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        17,
+        57
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 12",
+        [
+          7323.677,
+          1977.494
+        ],
+        [
+          7388.42,
+          2014.908
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 23,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        17,
+        57
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 12",
+        [
+          7323.677,
+          1902.667
+        ],
+        [
+          7323.677,
+          1977.494
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 23,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        17,
+        57
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 12",
+        [
+          7323.677,
+          1902.667
+        ],
+        [
+          7388.42,
+          1865.254
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 23,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        24,
+        38
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 12",
+        [
+          4862.251,
+          2650.268
+        ],
+        [
+          4927.044,
+          2687.714
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 26,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        24,
+        38
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 12",
+        [
+          4927.044,
+          2687.714
+        ],
+        [
+          4927.044,
+          2762.608
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 26,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "Crossing",
+      "subtype": "Track"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        24,
+        38
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 12",
+        [
+          4862.251,
+          2800.055
+        ],
+        [
+          4927.044,
+          2762.608
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 26,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        24,
+        38
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 12",
+        [
+          4797.459,
+          2762.608
+        ],
+        [
+          4862.251,
+          2800.055
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 26,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        24,
+        38
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 12",
+        [
+          4797.459,
+          2687.714
+        ],
+        [
+          4797.459,
+          2762.608
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 26,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        24,
+        38
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 12",
+        [
+          4797.459,
+          2687.714
+        ],
+        [
+          4862.251,
+          2650.268
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 12.FBMN.png",
+      "sheet": "dino-route-candidate-01.png",
+      "panel": 26,
+      "sheet_sha256": "f381b43f55fec8165575ba1c3c9a7528a347c66a387b71f98ac77a2cda02a847",
+      "observation": "Crossing",
+      "subtype": "Track"
+    }
+  ],
+  "terrain_sha256": "28bd7d9c5c06f0f0d246148d47c64897021d002f070553e8f67d48f492a89fb5",
+  "transport_sha256": "556fa733ca367307d9d20f4168e4a1caf121ef52e2cf8e588c68b3c34f6899a6",
+  "review_notes": "DINO suggestions only prioritized native panel retrieval. Track dashes, rail ties and road edge paint were individually read on both approaches against UICFB PDF page 4.",
+  "signoffs": "tmp\\target18197\\dino-native-route-review.json"
+}

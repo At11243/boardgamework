@@ -16,6 +16,8 @@
 
 ## Review scope
 
+For setup, the project keeps the v1.7g catalog and stores recovered face art alongside it. The four v1.73b PNGs for Monte Cervino and Rotta require a separate transfer on the audited desktop. [Exact filenames and saved IDs](../docs/source-artwork.md#counter-catalog-and-supplemental-faces)
+
 Compared the downloaded TSWW 1.7g and 1.73c bundles, including the core modules, Barbarossa counter extensions and other bundled counter extensions. Also checked Player Symbols v1.7g and v1.73. Each contains the same 20 colored player-token images and no matching unresolved counter artwork. Searched text layers of six KIC scan PDFs and visually checked shipping-point crops from KIC 108. An image-only sheet and unclear printed markings can be missed by text search. No exact scan cell was confirmed for German 28 or Soviet 56. Only the Monte Cervino and Rotta definitions were updated. The other 36 records remain In progress.
 
 ## Saved review queue

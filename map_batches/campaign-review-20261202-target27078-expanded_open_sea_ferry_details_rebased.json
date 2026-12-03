@@ -1,0 +1,236 @@
+{
+  "source": "native_visual_20261202_target27078",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "The original full panels and all six route approaches were reread against UICFB p4. Visible ferry dashes were matched against native source at both endpoints. The highlighted water zones contain no land or port.",
+  "manifest": "tmp\\target27078\\native-ferry-candidate-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 26098,
+    "terrain_verified": 26604,
+    "details_verified": 26114,
+    "transport_verified": 29244
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 26100,
+    "terrain_verified": 26606,
+    "details_verified": 26116,
+    "transport_verified": 29244
+  },
+  "backup": "mapping_backups\\before-native-20261202-target27078-expanded_open_sea_ferry_details_rebased-20261128.zip",
+  "deferred": [
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        26,
+        53
+      ],
+      "panel": 35,
+      "sheet": "candferry11-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "533af79012ef859e1aba842db9462f2a0aa5e7cce613121b0100e88078aa7639",
+      "terrain": [
+        "Lake/Sea"
+      ],
+      "surface": "Water",
+      "borders": {},
+      "widths": [
+        2,
+        3,
+        1,
+        2,
+        1,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "reasons": [
+        "Saved positive detail or route requires separate reconciliation.",
+        "Artwork transport review is still pending."
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        35,
+        36
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target27078",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target27078"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        43,
+        48
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target27078",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target27078"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        35,
+        36
+      ],
+      "panel": 12,
+      "sheet": "candferry11-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "533af79012ef859e1aba842db9462f2a0aa5e7cce613121b0100e88078aa7639",
+      "terrain": [
+        "Lake/Sea"
+      ],
+      "surface": "Water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        2,
+        1,
+        1,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        43,
+        48
+      ],
+      "panel": 24,
+      "sheet": "candferry11-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "533af79012ef859e1aba842db9462f2a0aa5e7cce613121b0100e88078aa7639",
+      "terrain": [
+        "Lake/Sea"
+      ],
+      "surface": "Water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "cabebb589fb1de6d5d6c797bbfad8196eec1775d71ace0dcaf7d7ade53c56dc3",
+  "transport_sha256": "a6d651b7d50a61e14ffa29766f00ab1cdea07a608efbf367715877fcdc536ddd"
+}

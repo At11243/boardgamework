@@ -2,10 +2,12 @@
 from fractions import Fraction
 
 from game.action_history import append_event
+from maps.hex_model import is_playable_hex
 from rules.opening_setup import (
     OPENING_STAGES, fortified_region_result, opening_destination_key, opening_destinations,
     opening_step, validate_fortified_region_event,
 )
+from rules.sides import ALLEGIANCES, nationality_key
 
 
 class OpeningCampaign:
@@ -27,7 +29,46 @@ class OpeningCampaign:
                 raise ValueError("Guided setup starts on the campaign map before the first June II 1941 turn.")
             if self.view.history_blocked():
                 raise ValueError("Finish the active movement or map editing tool before starting setup.")
+            control = self.opening.get("opening_control")
+            if control is not None and not self.view.map_definitions:
+                raise ValueError("Load the campaign's map data before assigning opening territory.")
+            count = self.assign_opening_control(control) if control is not None else 0
             self.view.campaign_metadata["opening_setup"] = {"stage": 2, "fortified_regions": {}}
+            if count:
+                self.state["opening_control_hexes"] = count
+
+    def assign_opening_control(self, control):
+        """Seed opening ownership once, before any guided placement."""
+        view = self.view
+        territories = {nationality_key(nation): side for side, nations in control["territories"].items()
+                       for nation in nations}
+        regions = {(entry["board"], region, nationality_key(entry["territory"])): entry["side"]
+                   for entry in control.get("regional_overrides", ()) for region in entry["regions"]}
+        overrides = {tuple(entry["hex"]): entry["side"] for entry in control.get("hex_overrides", ())}
+        if (set(territories.values()) | set(regions.values()) | set(overrides.values())) - set(ALLEGIANCES):
+            raise ValueError("Opening territory control must be Axis, Allied or Neutral.")
+        if any(key[0] not in view.board_records or not is_playable_hex(*key)
+               or view.canonical_hex_key(key) != key or view.campaign_hex_display_area(key) is None
+               for key in overrides):
+            raise ValueError("An opening territory control exception does not match the loaded map.")
+
+        updates = {}
+        for key in sorted(view.map_definitions.keys() | overrides.keys()):
+            current = view.hexes.get(key)
+            if key[0] not in view.board_records or not is_playable_hex(*key) or (current and "owner_side" in current):
+                continue
+            nation = nationality_key(view.starting_nationality(key) or "")
+            side = overrides.get(key, regions.get((*key[:2], nation), territories.get(nation)))
+            if side and view.canonical_hex_key(key) == key and view.campaign_hex_display_area(key) is not None:
+                record = current if current is not None else view.movement_hex_record(key)
+                updates[key] = {**record, "owner_side": side}
+
+        view.hexes.update(updates)
+        if updates:
+            view.overlay_cache.pop("ownership", None)
+            view.stack_changed.emit()
+            view.viewport().update()
+        return len(updates)
 
     def can_choose(self, row):
         return self.stage is not None and not row.get("fortified_region") and opening_step(row) == self.stage

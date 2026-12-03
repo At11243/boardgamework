@@ -10,8 +10,9 @@ from game.action_history import append_event
 from game.rail_work import RailNetwork, RailWork, rail_influence_issue
 from maps.mapping_fields import terrain_component_verified
 from rules.foundations import to_fraction
-from rules.movement import classify_ground_unit_movement, movement_allowance_for_mode
+from rules.movement import MOVEMENT_MODE_MULTIPLIERS, classify_ground_unit_movement, movement_allowance_for_mode
 from rules.opening_setup import opening_movement_restriction
+from rules.soviet_rail import factory_engineer_assignment_issue
 from rules.rail import GAUGES
 from rules.rail_capacity import CapacityLedger, capacity_load, extend_journey
 from rules.sides import nationality_key
@@ -299,6 +300,8 @@ class WaterTransport:
             unit = view.units.get(view.selected_unit_id)
             if not unit or unit["hex_key"] != origin:
                 raise ValueError("Select a ground counter at the departure port.")
+            if reason := factory_engineer_assignment_issue(view, unit["unit_id"]):
+                raise ValueError(reason)
             if kind in OPEN_WATER and any(
                 entry["kind"] == WATER_MOVE and entry["payload"]["window"] == window
                 and entry["payload"]["counter_change"]["unit_id"] == unit["unit_id"] for entry in routes.rail.entries
@@ -352,13 +355,14 @@ class WaterTransport:
                 price = Fraction(2 if routes.river_edge(origin, target)[0] == "Major River" else 1)
             else:
                 price = Fraction(0) if positional_aa else Fraction(2)
-            if total - spent < price:
-                raise ValueError(f"The trip costs {price} MP and the counter has {total - spent} MP left.")
+            mode_mp = price * MOVEMENT_MODE_MULTIPLIERS[mode]
+            if total - spent < mode_mp:
+                raise ValueError(f"The trip costs {mode_mp} {mode} MP and the counter has {total - spent} MP left.")
             before, after = deepcopy(unit), deepcopy(unit)
             order = max((view.units[uid]["stack_order"] for uid in stack_ids(view.units, target)), default=-1) + 1
             after.update(hex_key=target, stack_order=order,
-                         ground_movement={"window": ground_window, "mode": mode, "spent": str(spent + price)})
-            row.update(mp=str(price), ground_window=ground_window, positional_aa=positional_aa)
+                         ground_movement={"window": ground_window, "mode": mode, "spent": str(spent + mode_mp)})
+            row.update(mp=str(price), mode_mp=str(mode_mp), ground_window=ground_window, positional_aa=positional_aa)
             if kind in RAIL_FERRIES:
                 gauge = service["gauge"]
                 travel = unit.get("rail_travel", {})

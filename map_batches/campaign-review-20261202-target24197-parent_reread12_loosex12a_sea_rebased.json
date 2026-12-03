@@ -1,0 +1,256 @@
+{
+  "source": "native_visual_20261202_target24197",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Each included native panel was visually checked against UICFB PDF page 4 for source ground, any visible settlements and shared features, and each of the six crossing approaches. The existing data and reciprocal endpoint guards remain active.",
+  "manifest": "tmp\\target24197\\complex-native-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 25073,
+    "terrain_verified": 25685,
+    "details_verified": 25107,
+    "transport_verified": 28726
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 25075,
+    "terrain_verified": 25687,
+    "details_verified": 25109,
+    "transport_verified": 28726
+  },
+  "backup": "mapping_backups\\before-native-20261202-target24197-parent_reread12_loosex12a_sea_rebased-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        11,
+        40
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CD",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target24197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target24197"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        11,
+        43
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CD",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target24197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target24197"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        11,
+        43
+      ],
+      "panel": 30,
+      "sheet": "loosex12-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "656edbd188fe71fa1edc78835ff91c8ded562cb8c954bb3abac6c8c6cb5526ec",
+      "terrain": [
+        "Lake/Sea"
+      ],
+      "surface": "Water",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        1,
+        1,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        11,
+        40
+      ],
+      "panel": 32,
+      "sheet": "loosex12-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "656edbd188fe71fa1edc78835ff91c8ded562cb8c954bb3abac6c8c6cb5526ec",
+      "terrain": [
+        "Lake/Sea"
+      ],
+      "surface": "Water",
+      "borders": {},
+      "widths": [
+        1,
+        2,
+        1,
+        1,
+        2,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "6ac390443c3b12207e12a3f287a6445b36e1b803602b694f86013f1cc914547b",
+  "transport_sha256": "c5dd5a0556a715afbde1fbb688413473dfb28faea219544874d7acb70e013de3",
+  "reviews": [
+    {
+      "sheet": "names-loosex12-01.png",
+      "image_sha256": "8611d491a2e420ccb5f9d905b7fcee9baa797cee65797be7e3c1d948df5ccb6e"
+    }
+  ],
+  "native_centerline_rechecks": [
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        11,
+        43
+      ],
+      "proofs": [
+        {
+          "accepted": false,
+          "coverage": 0.013333333333333334,
+          "native_span_pixels": [
+            1
+          ],
+          "source_strip_sha256": "ccdb7fc96d7202d23d08bb597f5a0c54e17cab113c2acca4415ef8a7ef272266",
+          "side": 4,
+          "native_width": 2,
+          "review": "Visually read as an ordinary grid line."
+        },
+        {
+          "accepted": false,
+          "coverage": 0.0,
+          "native_span_pixels": [],
+          "source_strip_sha256": "2ea9c92fac960bf4e26a4c06784d7318c121a7705c406ddaba140f447f49ef1d",
+          "side": 1,
+          "native_width": 2,
+          "review": "Visually read as an ordinary grid line."
+        }
+      ]
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        11,
+        40
+      ],
+      "proofs": [
+        {
+          "accepted": false,
+          "coverage": 0.0,
+          "native_span_pixels": [],
+          "source_strip_sha256": "2eb17f1247bfb00c72643eaa76f59897839a39a86ff9e2cbec58a48ebd36ef8c",
+          "side": 1,
+          "native_width": 2,
+          "review": "Visually read as an ordinary grid line."
+        },
+        {
+          "accepted": false,
+          "coverage": 0.013333333333333334,
+          "native_span_pixels": [
+            1
+          ],
+          "source_strip_sha256": "9db68bfe4eaed9a942ad02d028a0477492922b5cecd8f873300c26d30a864481",
+          "side": 4,
+          "native_width": 2,
+          "review": "Visually read as an ordinary grid line."
+        }
+      ]
+    }
+  ]
+}

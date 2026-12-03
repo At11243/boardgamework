@@ -1,4 +1,5 @@
 from copy import deepcopy
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -300,6 +301,50 @@ class RapidReviewQueueTests(unittest.TestCase):
         self.assertEqual(saved["review_status"], "In progress")
         self.assertEqual(saved["transport_review_status"], "Verified")
         self.assertEqual(view.queue[0]["key"], priority)
+
+    def test_dino_proposals_require_current_snapshots_and_keep_edges_pending(self):
+        from audit_tools.preview_dino_crossings import review_rows
+        from audit_tools.review_training import edge_id
+
+        quiet = ("Map 5", "HP-A", 10, 41)
+        partial = ("Map 5", "HP-A", 10, 45)
+        crossing = ("Map 5", "HP-A", 10, 49)
+        edge_scores = {edge_id(key, side): -2.0 for key, count in ((quiet, 6), (partial, 5))
+                       for side in range(count)}
+        edge_scores[edge_id(crossing, 0)] = 2.5
+        rows = review_rows([partial, crossing, quiet], edge_scores, 1.0, "quiet")
+        self.assertEqual(rows[0]["key"], quiet)
+        self.assertFalse(next(row for row in rows if row["key"] == partial)["model_quiet_candidate"])
+        self.assertTrue(all(edge["suggestion"] == "Deferred" for row in rows for edge in row["edges"]))
+        self.assertEqual(review_rows([quiet, crossing], edge_scores, 1.0, "crossings")[0]["key"], crossing)
+
+        with patch.object(RapidMapReviewer, "load_saved_terrain"), patch.object(RapidMapReviewer, "load_saved_transport"):
+            view = RapidMapReviewer()
+        self.addCleanup(view.close)
+        view.blind_review = False
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            view.terrain_path, view.transport_path = root / "terrain.json", root / "transport.json"
+            for path in (view.terrain_path, view.transport_path):
+                path.write_bytes(b"original")
+            proposal = root / "dino.json"
+            proposal.write_text(json.dumps({
+                "status": "review_required", "campaign_review": 1, "dino_crossing_review": 1,
+                "terrain_sha256": sha256(b"original").hexdigest(), "transport_sha256": sha256(b"original").hexdigest(),
+                "hexes": rows,
+            }), encoding="utf-8")
+            with (patch("rapid_map_reviewer.QFileDialog.getOpenFileName", return_value=(str(proposal), "")),
+                  patch("rapid_map_reviewer.QMessageBox.warning") as warning,
+                  patch.object(view, "rebuild_queue_from_cache"), patch.object(view, "write_all_records") as save):
+                view.load_model_proposals()
+                self.assertTrue(view.model_proposals[quiet]["model_quiet_candidate"])
+                warning.assert_not_called()
+                view.transport_path.write_bytes(b"newer")
+                view.model_proposals = {}
+                view.load_model_proposals()
+                self.assertFalse(view.model_proposals)
+                self.assertIn("older map save", warning.call_args.args[2])
+                save.assert_not_called()
 
     def test_unfinished_queue_includes_water_and_independent_statuses(self):
         with patch.object(RapidMapReviewer, "load_saved_terrain"), patch.object(RapidMapReviewer, "load_saved_transport"):

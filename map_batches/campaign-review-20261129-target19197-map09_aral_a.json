@@ -1,0 +1,158 @@
+{
+  "source": "native_visual_20261129_target19197",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Native Aral Sea water covers the individual targets and each marked political boundary is dark outlined in the original. The water surface, internal border symbol and six quiet crossing approaches were directly checked against UICFB PDF page 4.",
+  "manifest": "tmp\\target19197\\long09-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 18769,
+    "terrain_verified": 19984,
+    "details_verified": 18876,
+    "transport_verified": 21251
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 18770,
+    "terrain_verified": 19985,
+    "details_verified": 18877,
+    "transport_verified": 21252
+  },
+  "backup": "mapping_backups\\before-native-20261129-target19197-map09_aral_a-20261128.zip",
+  "deferred": [
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        37,
+        66
+      ],
+      "panel": 4,
+      "sheet": "fresh-long09-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "13af3b0125d08835638f1fbf76f123ef1484ba4f13aeb2ac2cc7d224885bdb35",
+      "terrain": [
+        "Lake/Sea"
+      ],
+      "surface": "Water",
+      "borders": {
+        "0": "Internal Border",
+        "5": "Internal Border"
+      },
+      "widths": [
+        8,
+        5,
+        1,
+        1,
+        1,
+        8
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "reasons": [
+        "Side 0: opposite has verified details but lacks the border.",
+        "Side 5: opposite has verified details but lacks the border."
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        37,
+        67
+      ],
+      "before": {
+        "weather_zone": "CD2"
+      },
+      "after": {
+        "weather_zone": "CD2",
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261129_target19197",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261129_target19197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261129_target19197"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        37,
+        67
+      ],
+      "panel": 11,
+      "sheet": "fresh-long09-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "13af3b0125d08835638f1fbf76f123ef1484ba4f13aeb2ac2cc7d224885bdb35",
+      "terrain": [
+        "Lake/Sea"
+      ],
+      "surface": "Water",
+      "borders": {},
+      "widths": [
+        1,
+        0,
+        1,
+        1,
+        4,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "2a0b13ff51ef6479eef1b4d67705903550a32115db8df9e5d98c380b139d702b",
+  "transport_sha256": "354cbbb9d40069e9b13ba23a4b67f597783918c1f4846337c40e0c5f1fcd2ddd"
+}

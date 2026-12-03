@@ -112,7 +112,7 @@ def main():
                 pending = pending_components(props)
                 assert pending["transport"] and (transport_only or pending["details"])
                 checked_terrain = signs.get("terrain_signoffs", {}).get(sheet, {}).get(str(n))
-                if pending["terrain"]:
+                if pending["terrain"] and not transport_only:
                     assert checked_terrain and props.get("terrain") in (None, [], checked_terrain)
                     assert props.get("surface") in (None, "", "Unknown", "Land")
                     terrain_signoffs[key] = checked_terrain
@@ -131,7 +131,7 @@ def main():
     paired = {}
     for decision in decisions:
         edge = decision["physical_edge"]
-        label = decision["observation"]
+        label = decision["observation"], decision.get("subtype")
         if edge in paired and paired[edge] != label:
             raise ValueError(f"Shared route edge disagrees across targets: {decision}")
         paired[edge] = label

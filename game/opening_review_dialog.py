@@ -179,6 +179,8 @@ class OpeningReviewDialog(QDialog):
         if stage is None:
             return
         message = OPENING_STAGES[stage]
+        if count := self.campaign.state.get("opening_control_hexes"):
+            message += f"\nOpening control assigned to {count:,} map hexes."
         if changes is not None:
             placed, _, pending = changes
             message += f" · {len(placed)} automatically placed · {len(pending)} need review"

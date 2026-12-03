@@ -1,0 +1,1437 @@
+{
+  "source": "native_named_land_routes_20261128",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 21000,
+    "terrain_verified": 22022,
+    "details_verified": 21039,
+    "transport_verified": 23779
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 21000,
+    "terrain_verified": 22022,
+    "details_verified": 21039,
+    "transport_verified": 23784
+  },
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        4,
+        57
+      ],
+      "before": {
+        "weather_zone": "CC"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        33,
+        44
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        34,
+        46
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        10,
+        63
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        3,
+        51
+      ],
+      "before": {
+        "weather_zone": "MW"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false
+    }
+  ],
+  "deferred": [
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        28,
+        71
+      ],
+      "reasons": [
+        {
+          "side": 4,
+          "reason": "A verified transport record lacks the observed crossing.",
+          "existing_connections": []
+        }
+      ]
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        26,
+        45
+      ],
+      "reasons": [
+        {
+          "side": 5,
+          "reason": "Saved crossing conflicts with the visually empty side.",
+          "existing_connections": [
+            {
+              "source_key": [
+                "Map 11",
+                "MN-OE",
+                25,
+                44
+              ],
+              "source_side": 2,
+              "target_key": [
+                "Map 11",
+                "MN-OE",
+                26,
+                45
+              ],
+              "target_side": 5,
+              "type": "High Capacity Railway"
+            },
+            {
+              "source_key": [
+                "Map 11",
+                "MN-OE",
+                25,
+                44
+              ],
+              "source_side": 2,
+              "target_key": [
+                "Map 11",
+                "MN-OE",
+                26,
+                45
+              ],
+              "target_side": 5,
+              "type": "High Capacity Railway"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "added_connections": [
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        4,
+        57
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        5,
+        57
+      ],
+      "target_side": 5,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-OE",
+        33,
+        44
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 11",
+        "MN-OE",
+        33,
+        43
+      ],
+      "target_side": 1,
+      "type": "Tarmac Road"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-OE",
+        33,
+        44
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 11",
+        "MN-OE",
+        32,
+        44
+      ],
+      "target_side": 2,
+      "type": "High Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-OE",
+        34,
+        46
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 11",
+        "MN-OE",
+        34,
+        47
+      ],
+      "target_side": 4,
+      "type": "High Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-OE",
+        34,
+        46
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 11",
+        "MN-OE",
+        35,
+        46
+      ],
+      "target_side": 5,
+      "type": "Tarmac Road"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        10,
+        63
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        9,
+        63
+      ],
+      "target_side": 3,
+      "type": "High Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        10,
+        63
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        10,
+        64
+      ],
+      "target_side": 4,
+      "type": "High Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        10,
+        63
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        10,
+        62
+      ],
+      "target_side": 1,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        3,
+        51
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        2,
+        52
+      ],
+      "target_side": 3,
+      "type": "High Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        3,
+        51
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        4,
+        51
+      ],
+      "target_side": 0,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        3,
+        51
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        2,
+        51
+      ],
+      "target_side": 2,
+      "type": "High Capacity Railway"
+    }
+  ],
+  "backup": "mapping_backups\\before-native-20261130-target21197-linked11_high_a_routes-20261130.zip",
+  "artwork_observations": [
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        28,
+        71
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 11",
+        [
+          9207.927,
+          3099.914
+        ],
+        [
+          9272.687,
+          3137.364
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 1,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        28,
+        71
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 11",
+        [
+          9272.687,
+          3137.364
+        ],
+        [
+          9272.687,
+          3212.265
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 1,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        28,
+        71
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 11",
+        [
+          9207.927,
+          3249.715
+        ],
+        [
+          9272.687,
+          3212.265
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 1,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        28,
+        71
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 11",
+        [
+          9143.167,
+          3212.265
+        ],
+        [
+          9207.927,
+          3249.715
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 1,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        28,
+        71
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 11",
+        [
+          9143.167,
+          3137.364
+        ],
+        [
+          9143.167,
+          3212.265
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 1,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        28,
+        71
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 11",
+        [
+          9143.167,
+          3137.364
+        ],
+        [
+          9207.927,
+          3099.914
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 1,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        4,
+        57
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 11",
+        [
+          7395.677,
+          404.467
+        ],
+        [
+          7460.42,
+          441.914
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 2,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        4,
+        57
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 11",
+        [
+          7460.42,
+          441.914
+        ],
+        [
+          7460.42,
+          516.807
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 2,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        4,
+        57
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 11",
+        [
+          7395.677,
+          554.254
+        ],
+        [
+          7460.42,
+          516.807
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 2,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "Crossing",
+      "subtype": "Low Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        4,
+        57
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 11",
+        [
+          7330.934,
+          516.807
+        ],
+        [
+          7395.677,
+          554.254
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 2,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        4,
+        57
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 11",
+        [
+          7330.934,
+          441.914
+        ],
+        [
+          7330.934,
+          516.807
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 2,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        4,
+        57
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 11",
+        [
+          7330.934,
+          441.914
+        ],
+        [
+          7395.677,
+          404.467
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 2,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        33,
+        44
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 11",
+        [
+          5775.644,
+          3661.667
+        ],
+        [
+          5840.404,
+          3699.117
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 3,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        33,
+        44
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 11",
+        [
+          5840.404,
+          3699.117
+        ],
+        [
+          5840.404,
+          3774.017
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 3,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        33,
+        44
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 11",
+        [
+          5775.644,
+          3811.467
+        ],
+        [
+          5840.404,
+          3774.017
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 3,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        33,
+        44
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 11",
+        [
+          5710.884,
+          3774.017
+        ],
+        [
+          5775.644,
+          3811.467
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 3,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        33,
+        44
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 11",
+        [
+          5710.884,
+          3699.117
+        ],
+        [
+          5710.884,
+          3774.017
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 3,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        33,
+        44
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 11",
+        [
+          5710.884,
+          3699.117
+        ],
+        [
+          5775.644,
+          3661.667
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 3,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        34,
+        46
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 11",
+        [
+          5969.925,
+          3774.017
+        ],
+        [
+          6034.685,
+          3811.467
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 4,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        34,
+        46
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 11",
+        [
+          6034.685,
+          3811.467
+        ],
+        [
+          6034.685,
+          3886.368
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 4,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        34,
+        46
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 11",
+        [
+          5969.925,
+          3923.818
+        ],
+        [
+          6034.685,
+          3886.368
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 4,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "Crossing",
+      "subtype": "Tarmac Road"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        34,
+        46
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 11",
+        [
+          5905.165,
+          3886.368
+        ],
+        [
+          5969.925,
+          3923.818
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 4,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        34,
+        46
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 11",
+        [
+          5905.165,
+          3811.467
+        ],
+        [
+          5905.165,
+          3886.368
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 4,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        34,
+        46
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 11",
+        [
+          5905.165,
+          3811.467
+        ],
+        [
+          5969.925,
+          3774.017
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 4,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        10,
+        63
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 11",
+        [
+          8172.59,
+          1078.507
+        ],
+        [
+          8237.333,
+          1115.954
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 5,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        10,
+        63
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 11",
+        [
+          8237.333,
+          1115.954
+        ],
+        [
+          8237.333,
+          1190.847
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 5,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        10,
+        63
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 11",
+        [
+          8172.59,
+          1228.294
+        ],
+        [
+          8237.333,
+          1190.847
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 5,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        10,
+        63
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 11",
+        [
+          8107.848,
+          1190.847
+        ],
+        [
+          8172.59,
+          1228.294
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 5,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        10,
+        63
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 11",
+        [
+          8107.848,
+          1115.954
+        ],
+        [
+          8107.848,
+          1190.847
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 5,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "Crossing",
+      "subtype": "Low Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        10,
+        63
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 11",
+        [
+          8107.848,
+          1115.954
+        ],
+        [
+          8172.59,
+          1078.507
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 5,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        26,
+        45
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 11",
+        [
+          5840.404,
+          2875.213
+        ],
+        [
+          5905.165,
+          2912.663
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 6,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        26,
+        45
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 11",
+        [
+          5905.165,
+          2912.663
+        ],
+        [
+          5905.165,
+          2987.564
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 6,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        26,
+        45
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 11",
+        [
+          5840.404,
+          3025.014
+        ],
+        [
+          5905.165,
+          2987.564
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 6,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        26,
+        45
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 11",
+        [
+          5775.644,
+          2987.564
+        ],
+        [
+          5840.404,
+          3025.014
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 6,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        26,
+        45
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 11",
+        [
+          5775.644,
+          2912.663
+        ],
+        [
+          5775.644,
+          2987.564
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 6,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        26,
+        45
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 11",
+        [
+          5775.644,
+          2912.663
+        ],
+        [
+          5840.404,
+          2875.213
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 6,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        3,
+        51
+      ],
+      "side": 0,
+      "physical_edge": [
+        "Map 11",
+        [
+          6683.506,
+          292.127
+        ],
+        [
+          6748.249,
+          329.573
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 7,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        3,
+        51
+      ],
+      "side": 1,
+      "physical_edge": [
+        "Map 11",
+        [
+          6748.249,
+          329.573
+        ],
+        [
+          6748.249,
+          404.467
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 7,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        3,
+        51
+      ],
+      "side": 2,
+      "physical_edge": [
+        "Map 11",
+        [
+          6683.506,
+          441.914
+        ],
+        [
+          6748.249,
+          404.467
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 7,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        3,
+        51
+      ],
+      "side": 3,
+      "physical_edge": [
+        "Map 11",
+        [
+          6618.764,
+          404.467
+        ],
+        [
+          6683.506,
+          441.914
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 7,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "Crossing",
+      "subtype": "Low Capacity Railway"
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        3,
+        51
+      ],
+      "side": 4,
+      "physical_edge": [
+        "Map 11",
+        [
+          6618.764,
+          329.573
+        ],
+        [
+          6618.764,
+          404.467
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 7,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "No crossing"
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        3,
+        51
+      ],
+      "side": 5,
+      "physical_edge": [
+        "Map 11",
+        [
+          6618.764,
+          329.573
+        ],
+        [
+          6683.506,
+          292.127
+        ]
+      ],
+      "artwork": "assets\\maps\\Map 11.FBMNMKx.png",
+      "sheet": "rank-linked11-high-01.png",
+      "panel": 7,
+      "sheet_sha256": "3d240f9bd6d4cd4d6021674166e6ae0efbf6bc56f91a4cf5c9fa232d08573e80",
+      "observation": "Crossing",
+      "subtype": "High Capacity Railway"
+    }
+  ],
+  "terrain_sha256": "48177bf2462eb253b590c3a8542598f9a39818ea52b549fc3dd3d05e5fb09829",
+  "transport_sha256": "477b4e37c102a6e1fd887648fd9aa4b12c2805af0148ae6ae314a16b0034861c",
+  "review_notes": "The original native approaches and their reciprocal crossings were visually checked against UICFB PDF page 4. Terrain and settlement fields in the complete group were checked on the same panels.",
+  "signoffs": "tmp\\target21197\\linked11_high_a_routes.json"
+}

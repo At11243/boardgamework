@@ -4,6 +4,12 @@ from copy import deepcopy
 from dataclasses import dataclass
 from fractions import Fraction
 from functools import partial
+from game.close_air_support_dialog import CloseAirSupportDialog
+from game.airborne import airborne_surprise_options, resolve_airborne_surprise
+from game.tactical_surprise import ground_surprise_plan, recorded_tactical_surprise, resolve_ground_surprise
+from game.ground_reconnaissance import recce_combat, resolve_recce
+from game.airborne_dialog import AirborneDialog
+from rules.airborne import AIRBORNE_PLANNING, AIRBORNE_WINDOW
 from typing import Callable
 import re
 
@@ -43,6 +49,7 @@ from rules.combat_odds import (
     ground_combat_odds,
     ground_combat_row,
     ground_combat_result,
+    ice_adjusted_loss_requirement,
     validate_combat_loss_selection,
 )
 from rules.turn_sequence import (
@@ -57,6 +64,9 @@ from rules.turn_sequence import (
     pending_ground_attacks,
     turn_label,
 )
+from game.soviet_politics import politics_history, recorded_combat_withdrawal
+from game.stavka_combat import StavkaCombat
+from rules.soviet_politics import active_order_227, active_order_270
 from rules.weather import TEMPERATURE_LABELS, WEATHER_LABELS
 from game.supply_review import SupplyReviewDialog
 from game.combat_retreat import CombatRetreatPlan
@@ -746,7 +756,18 @@ class GroundCombatOddsDialog(QDialog):
             return
         self.apply_result.setEnabled(bool(target and target.attack_id and code == self.calculated_result))
         instruction = "Defender must retreat." if retreat else "Defender holds the hex."
-        message = f"Minimum losses: attacker {attacker} SP, defender {defender} SP. {instruction}"
+        ice_note = ""
+        if target and target.factors:
+            factors = target.factors
+            if factors.all_attackers_on_ice:
+                attacker *= 2
+            elif factors.sea_ice_attackers:
+                ice_note = " Double losses apply to the attacking counters on ice."
+            if factors.sea_ice_defenders:
+                defender *= 2
+            if factors.all_attackers_on_ice or factors.sea_ice_defenders:
+                ice_note = " Sea-ice losses are limited to the strength available."
+        message = f"Minimum losses: attacker {attacker} SP, defender {defender} SP. {instruction}{ice_note}"
         if is_hq and retreat and target and target.retreat_warning is not None:
             basis = to_fraction(retreated or "0")
             key = (target.attack_id, basis)
@@ -810,7 +831,7 @@ class DecisiveCasualtyDialog(QDialog):
             self.confirm.setEnabled(len(selected) == len(self.options))
             self.summary.setText("Choose a loss for each counter in the affected force.")
             return
-        actual = sum((item.reduction_loss if selected[item.unit_id] == "reduce" else item.full_loss)
+        actual = sum((item.reduction_loss if selected[item.unit_id] == "reduce" else item.full_loss) / item.loss_scale
                      for item in self.options if item.unit_id in selected)
         note = f"Selected {format_fraction(actual)} SP of {format_fraction(self.required)} SP required."
         try:
@@ -870,7 +891,7 @@ class GroundCombatLossDialog(QDialog):
                 if option.reduction_loss is not None:
                     combo.addItem(f"Reduce ({format_fraction(option.reduction_loss)} SP)", "reduce")
                 combo.addItem(f"Eliminate ({format_fraction(option.full_loss)} SP)", "eliminate")
-                label = QLabel(option.name)
+                label = QLabel(f"{option.name} · double losses on sea ice" if option.loss_scale == 2 else option.name)
                 label.setTextFormat(Qt.TextFormat.PlainText)
                 label.setWordWrap(True)
                 choices_form.addRow(label, combo)
@@ -909,7 +930,7 @@ class GroundCombatLossDialog(QDialog):
     def refresh(self):
         selected = self.selections()
         actual = sum(
-            option.reduction_loss if selected[option.unit_id] == "reduce" else option.full_loss
+            (option.reduction_loss if selected[option.unit_id] == "reduce" else option.full_loss) / option.loss_scale
             for option in self.options if option.unit_id in selected
         )
         self.apply_button.setEnabled(False)
@@ -918,16 +939,20 @@ class GroundCombatLossDialog(QDialog):
             if retreated < self.previously_retreated:
                 raise ValueError("Previously retreated SP cannot be below the recorded total.")
             required, defender_required, _ = ground_combat_losses(self.result_code, self.defending_points, retreated, hold=self.hold)
+            required = ice_adjusted_loss_requirement(required, self.options)
+            defender_required = ice_adjusted_loss_requirement(defender_required, self.defender_options)
         except (ValueError, ZeroDivisionError) as error:
             self.summary.setText(str(error))
             return
         message = f"Required {format_fraction(required)} SP. Selected {format_fraction(actual)} SP."
+        if any(option.loss_scale == 2 for option in (*self.options, *self.defender_options)):
+            message += " Each point lost by an ice-exposed counter counts as half toward this requirement."
         try:
             validate_combat_loss_selection(required, actual, (option.possible_losses for option in self.options))
             if self.result_code in ("QH", "HQ", "DQ", "DH"):
                 choices = self.defender_selections()
                 defender_loss = sum(
-                    option.reduction_loss if choices[option.unit_id] == "reduce" else option.full_loss
+                    (option.reduction_loss if choices[option.unit_id] == "reduce" else option.full_loss) / option.loss_scale
                     for option in self.defender_options if option.unit_id in choices
                 )
                 message += f" Defender required {defender_required} SP, selected {format_fraction(defender_loss)} SP."
@@ -959,10 +984,13 @@ class CombatAdvanceChoices(QGroupBox):
             return
         self.initialized = True
         try:
-            _, options, issue = self.view.combat_advance_options(self.attack_id, units=self.units)
+            target, options, issue = self.view.combat_advance_options(self.attack_id, units=self.units)
         except ValueError as error:
-            options, issue = {}, str(error)
+            target, options, issue = None, {}, str(error)
         units = self.view.units if self.units is None else self.units
+        required = self.view.ice_advance_candidates(target, options, units) if options else set()
+        if required:
+            self.setTitle("Advance After Combat")
         for uid, reason in options.items():
             unit = units[uid]
             text = f"{unit['name']} ({self.view.mapped_hex_reference(unit['hex_key'])})"
@@ -971,10 +999,11 @@ class CombatAdvanceChoices(QGroupBox):
             if reason:
                 item.setFlags(item.flags() & ~Qt.ItemFlag.ItemIsEnabled)
             else:
-                item.setCheckState(Qt.CheckState.Unchecked)
+                item.setCheckState(Qt.CheckState.Checked if uid in required else Qt.CheckState.Unchecked)
             self.choices.addItem(item)
         self.choices.setVisible(bool(options))
-        self.note.setText(issue or "Select participating counters to enter the attacked hex. Leave all unchecked to decline.")
+        self.note.setText(issue or ("Attackers on full sea ice must advance if they fit ashore."
+                                    if required else "Select participating counters to enter the attacked hex. Leave all unchecked to decline."))
 
     def selected_ids(self):
         return [self.choices.item(i).data(Qt.ItemDataRole.UserRole) for i in range(self.choices.count())
@@ -1157,6 +1186,18 @@ class TurnPanel(QWidget):
         self.field_maintenance = QPushButton("Field Fortification Maintenance")
         self.declare_button = QPushButton("Declare Attack")
         self.combat_odds_button = QPushButton("Preview Combat Chart")
+        self.surprise_button = QPushButton("Attempt Tactical Surprise…")
+        self.surprise_button.clicked.connect(self.roll_tactical_surprise)
+        self.recce_button = QPushButton("Resolve Ground Reconnaissance…")
+        self.recce_button.clicked.connect(self.roll_ground_recce)
+        self.cas_button = QPushButton("Record Close Air Support…")
+        self.cas_button.clicked.connect(lambda: CloseAirSupportDialog(self.view, self).exec())
+        self.airbase_strike_button = QPushButton("Resolve Airbase Attack…")
+        self.airbase_strike_button.clicked.connect(lambda: CloseAirSupportDialog(self.view, self, bombing=True).exec())
+        self.infrastructure_strike_button = QPushButton("Bomb Port or Railway…")
+        self.infrastructure_strike_button.clicked.connect(lambda: CloseAirSupportDialog(self.view, self, infrastructure=True).exec())
+        self.airborne_button = QPushButton("Airborne Landing…")
+        self.airborne_button.clicked.connect(lambda: AirborneDialog(self.view, self).exec())
         self.advance_button = QPushButton("Advance Substep (F9)")
         self.overrun_button = QPushButton("Record Cleared Overrun")
         self.resolve_overrun_button = QPushButton("Resolve Ground Overrun")
@@ -1167,7 +1208,8 @@ class TurnPanel(QWidget):
             self.logistics_button, self.replacements_button, self.field_maintenance,
             self.resolve_overrun_button, self.overrun_button,
             self.declare_button,
-            self.combat_odds_button, self.advance_button,
+            self.cas_button, self.airbase_strike_button, self.infrastructure_strike_button, self.airborne_button,
+            self.surprise_button, self.recce_button, self.combat_odds_button, self.advance_button,
         ):
             layout.addWidget(widget)
         self.next_label = QLabel()
@@ -1310,6 +1352,8 @@ class TurnPanel(QWidget):
         self.declare_button.setEnabled(ready and declaring and bool(self.view.ground_attack_findings()))
         can_resolve = ready and substep == "combat_resolution" and bool(pending_ground_attacks(state))
         self.combat_odds_button.setEnabled(can_resolve)
+        self.surprise_button.setEnabled(can_resolve and bool(self.surprise_targets()))
+        self.recce_button.setEnabled(can_resolve and bool(self.recce_targets()))
         for button in self.combat_result_buttons:
             button.setEnabled(can_resolve)
         if can_roll_weather:
@@ -1432,6 +1476,16 @@ class TurnPanel(QWidget):
         self.combat_box.setVisible(sub["phase"] == "Combat Phase")
         self.declare_button.setVisible(declaring)
         self.combat_odds_button.setVisible(resolving)
+        self.surprise_button.setVisible(resolving and bool(self.surprise_targets()))
+        self.recce_button.setVisible(resolving and bool(self.recce_targets()))
+        self.cas_button.setVisible(substep == "combat_cas_and_carpet_bombing")
+        self.airbase_strike_button.setVisible(substep == "movement_pre_airbase_attacks")
+        self.infrastructure_strike_button.setVisible(substep in ("movement_naval_segments", "movement_ground_and_air"))
+        self.infrastructure_strike_button.setEnabled(not self.view.history_blocked())
+        self.airborne_button.setVisible(substep in (*AIRBORNE_PLANNING, AIRBORNE_WINDOW))
+        self.airborne_button.setEnabled(not self.view.history_blocked())
+        self.airbase_strike_button.setEnabled(not self.view.history_blocked())
+        self.cas_button.setEnabled(bool(pending_ground_attacks(self.view.turn_state)) and not self.view.history_blocked())
         for button in self.combat_result_buttons:
             button.setVisible(resolving)
         if state["at_game_turn_start"]:
@@ -1453,11 +1507,18 @@ class TurnPanel(QWidget):
             )
             self.combat_summary.setText(f"{declared} targets declared · {pending} awaiting resolution\n{instructions}")
 
-        step = (state["game_turn"], state["player_turn_index"], substep)
+        soviet_breakout = False
+        if substep == "movement_ground_and_air" and phasing == "Allied":
+            records = politics_history(self.view)
+            soviet_breakout = bool(active_order_227(records) or active_order_270(records, state["game_turn"]))
+        step = (state["game_turn"], state["player_turn_index"], substep, soviet_breakout)
         if self.reminder_step != step:
             self.reminder_step = step
             self.reminders_list.clear()
-            for reminder in sub.get("manual_reminders", ()):
+            reminders = list(sub.get("manual_reminders", ()))
+            if soviet_breakout:
+                reminders.append("The active Soviet political order requires surrounded units to attempt to reach un-isolated forces in General Supply.")
+            for reminder in reminders:
                 item = QListWidgetItem(reminder)
                 item.setFlags(item.flags() | Qt.ItemFlag.ItemIsUserCheckable)
                 item.setCheckState(Qt.CheckState.Unchecked)
@@ -1588,7 +1649,8 @@ class TurnPanel(QWidget):
                 selections = casualties.selections()
             result = (f"Roll {roll['value']}. Attacker losses: {format_fraction(required)} SP." if roll
                       else "No attacker loss roll required.")
-            defenders = "The defenders retreat before combat." if retreat else "The defending force is annihilated."
+            defenders = ("The defenders retain the hex without losses." if plan.defenders_hold else
+                         "The defenders retreat before combat." if retreat else "The defending force is annihilated.")
             if QMessageBox.question(self, "Apply Ground Overrun", f"{result} {defenders} Apply this overrun?",
                                     QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel,
                                     QMessageBox.StandardButton.Cancel) != QMessageBox.StandardButton.Yes:
@@ -1597,8 +1659,9 @@ class TurnPanel(QWidget):
         except (ValueError, ZeroDivisionError) as error:
             QMessageBox.warning(self, "Cannot Apply Ground Overrun", str(error))
 
-    def choose_ground_attack(self):
-        attacks = pending_ground_attacks(self.view.turn_state)
+    def choose_ground_attack(self, attacks=None):
+        if attacks is None:
+            attacks = pending_ground_attacks(self.view.turn_state)
         if not attacks:
             return None
         if len(attacks) == 1:
@@ -1607,6 +1670,54 @@ class TurnPanel(QWidget):
                    for i, a in enumerate(attacks, 1)]
         choice, accepted = QInputDialog.getItem(self, "Resolve Declared Target", "Target hex", choices, editable=False)
         return attacks[choices.index(choice)] if accepted else None
+
+    def surprise_targets(self):
+        return [attack for attack in pending_ground_attacks(self.view.turn_state)
+                if not recorded_tactical_surprise(self.view, attack)]
+
+    def roll_tactical_surprise(self):
+        attack = self.choose_ground_attack(self.surprise_targets())
+        if attack is None:
+            return
+        try:
+            airborne = airborne_surprise_options(self.view, attack)
+            if airborne:
+                row = resolve_airborne_surprise(self.view, attack["attack_id"])
+            else:
+                commandos, _, modifier = ground_surprise_plan(self.view, attack)
+                summary = (f"Commando attempt at {modifier:+d} on the Success Table. Failure costs 0 combat DRM."
+                           if commandos else "Regular ground attempt. Failure applies −4 combat DRM.")
+                if QMessageBox.question(self, "Attempt Tactical Surprise", f"{summary}\nRoll now?",
+                                        QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                                        QMessageBox.StandardButton.No) != QMessageBox.StandardButton.Yes:
+                    return
+                row = resolve_ground_surprise(self.view, attack["attack_id"])
+        except ValueError as error:
+            QMessageBox.warning(self, "Cannot Roll Tactical Surprise", str(error))
+            return
+        QMessageBox.information(self, "Tactical Surprise",
+                                f"D10 {row['roll']['value']} {row['modifier']:+d}. "
+                                f"Combat DRM {row['combat_drm']:+d}.")
+
+    def recce_targets(self):
+        return [attack for attack in pending_ground_attacks(self.view.turn_state)
+                if (review := recce_combat(self.view, attack)) and review["outcome"] == "contested"]
+
+    def roll_ground_recce(self):
+        attack = self.choose_ground_attack(self.recce_targets())
+        if attack is None:
+            return
+        try:
+            row = resolve_recce(self.view, attack["attack_id"])
+        except ValueError as error:
+            QMessageBox.warning(self, "Ground Reconnaissance", str(error))
+            return
+        outcome = {
+            "attacker": "Attacker CEV +0.1.", "defender": "Attacker CEV −0.2.",
+            "losses": f"Removed {len(row['counter_changes'])} standalone recce counters. Recalculate with the remaining force.",
+            "none": "No combat effect.",
+        }[row["outcome"]]
+        QMessageBox.information(self, "Ground Reconnaissance", f"D10 {row['roll']['value']} · {outcome}")
 
     def record_combat(self, *_, attack=None, chart=None):
         attack = attack or self.choose_ground_attack()
@@ -1648,12 +1759,16 @@ class TurnPanel(QWidget):
         if attack is None:
             return
         attack_id = attack["attack_id"]
+        if result in ("QR", "HR", "QH", "HQ", "DQ", "DH") and self.resolve_stavka_if_denied(
+            attack_id, result, chart=chart, retreated_points=retreated_points,
+        ):
+            return
         try:
             target, _, defending_points, options = self.view.combat_attacker_loss_context(attack_id)
             defenders = []
             if result in ("QH", "HQ", "DQ", "DH"):
                 _, _, definitions, defending_ids = self.view.combat_retreat_context(attack_id)
-                defenders = self.view.combat_casualty_options(defending_ids, definitions)
+                defenders = self.view.combat_casualty_options(defending_ids, definitions, battle_hex=target)
             dialog = GroundCombatLossDialog(self.view.hex_reference(target), defending_points, options, self,
                                             result=result, previously_retreated=self.view.recorded_retreat_sp(target),
                                             defender_options=defenders, hold=hold)
@@ -1679,6 +1794,8 @@ class TurnPanel(QWidget):
         attack = attack or self.choose_ground_attack()
         if attack is None:
             return
+        if self.resolve_stavka_if_denied(attack["attack_id"], "DR", chart=chart):
+            return
         try:
             plan = self.view.plan_combat_retreat(attack["attack_id"])
             self.resolve_retreat_plan(plan, chart=chart)
@@ -1689,6 +1806,49 @@ class TurnPanel(QWidget):
         dialog = GroundCombatRetreatDialog(plan, self)
         if dialog.exec():
             self.view.apply_combat_retreat(plan, advance_ids=dialog.advance.selected_ids(), chart=chart)
+
+    def resolve_stavka_if_denied(self, attack_id, result, *, chart=None, retreated_points=None, decisive=None):
+        record = recorded_combat_withdrawal(self.view, attack_id)
+        if record is None or record["roll"]["value"] < 4:
+            return False
+        labels = {
+            "axis_crt": "Ordinary Axis losses", "soviet_crt": "Ordinary Soviet losses",
+            "axis_order": "Additional Axis losses among non-artillery, non-support units",
+            "soviet_order": "Additional Soviet losses",
+        }
+        try:
+            plan = StavkaCombat(self.view, attack_id, result, retreated_points, decisive=decisive)
+            for _ in plan.requirements:
+                stage, required, options = plan.choices()
+                selections = {}
+                if required:
+                    dialog = DecisiveCasualtyDialog("Order No. 270", labels[stage], options, self, required=required)
+                    if not dialog.exec():
+                        return True
+                    selections = dialog.selections()
+                plan.stage(selections)
+            advance_ids = []
+            if all(uid not in plan.units for uid in plan.defenders):
+                dialog = QDialog(self)
+                dialog.setWindowTitle("Order No. 270 · Resolve Advance")
+                layout = QVBoxLayout(dialog)
+                advance = CombatAdvanceChoices(self.view, attack_id, units=plan.units, parent=dialog)
+                advance.populate()
+                layout.addWidget(advance)
+                buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
+                layout.addWidget(buttons)
+                buttons.accepted.connect(dialog.accept)
+                buttons.rejected.connect(dialog.reject)
+                confirm = buttons.button(QDialogButtonBox.StandardButton.Ok)
+                confirm.setEnabled(advance.validate_selection())
+                advance.choices.itemChanged.connect(lambda *_: confirm.setEnabled(advance.validate_selection()))
+                if not dialog.exec():
+                    return True
+                advance_ids = advance.selected_ids()
+            plan.commit(advance_ids=advance_ids, chart=chart)
+        except ValueError as error:
+            QMessageBox.warning(self, "Cannot Apply Order No. 270", str(error))
+        return True
 
     def choose_decisive_result(self, *_):
         attack = self.choose_ground_attack()
@@ -1705,7 +1865,7 @@ class TurnPanel(QWidget):
             decision = plan.decisive
             loser = decision["loss_side"]
             sides = ("attacker", "defender") if loser == "both" else (loser,)
-            options = [option for side in sides for option in plan.forces[side]]
+            options = [self.view.ice_initial_casualty(option) for side in sides for option in plan.forces[side]]
             force = "Both forces" if loser == "both" else f"The {loser}"
             summary = (f"Attacker {format_fraction(decision['attacking_sp'])} SP. "
                        f"Contributing defender {format_fraction(decision['contributing_defending_sp'])} SP. "
@@ -1736,6 +1896,10 @@ class TurnPanel(QWidget):
                     return
                 retire = ruling == "Retreat"
             self.view.finish_decisive_plan(plan, required, reciprocal, defender_retires=retire)
+            if plan.decisive["loss_side"] == "defender" and plan.pending and self.resolve_stavka_if_denied(
+                attack["attack_id"], result, chart=chart, decisive=plan,
+            ):
+                return
             self.resolve_retreat_plan(plan, chart=chart)
         except (ValueError, ZeroDivisionError) as error:
             QMessageBox.warning(self, f"Cannot Apply {result}", str(error))
@@ -1743,8 +1907,18 @@ class TurnPanel(QWidget):
     def open_combat_preview(self, *_):
         targets = []
         attacks = pending_ground_attacks(self.view.turn_state)
+        awaiting_recce = self.recce_targets()
+        if attacks and len(attacks) == len(awaiting_recce):
+            QMessageBox.information(self, "Ground Reconnaissance", "Resolve contested ground reconnaissance before previewing these attacks.")
+            return
+        awaiting_surprise = [attack for attack in self.surprise_targets() if airborne_surprise_options(self.view, attack)]
+        if attacks and len(awaiting_surprise) == len(attacks):
+            QMessageBox.information(self, "Airborne Tactical Surprise", "Use Attempt Tactical Surprise before previewing these attacks.")
+            return
         if attacks and self.view.board_records and not self.view.history_blocked():
             for attack in attacks:
+                if attack in awaiting_surprise or attack in awaiting_recce:
+                    continue
                 key = tuple(attack["target_hex"])
                 label = f"{self.view.hex_reference(key)} ({key[0]})"
                 try:

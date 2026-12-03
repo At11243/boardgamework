@@ -26,7 +26,8 @@ def has_positive_details(props):
         if any(v not in (None, "None", "Unknown", "Absent", "", [], {})
                for name, v in values.items() if name != "type"):
             return True
-    if any(props.get(f) == "Present" for f in ("port_fortification", "rocky_coast", "reefs", "restricted_waters")):
+    if any(props.get(f) == "Present" for f in
+           ("port_fortification", "rocky_coast", "reefs", "restricted_waters", "navigation_hazard")):
         return True
     absent = (None, "None", "Unknown", "Absent", "Level", "", [], {})
     return any(v not in absent for side in props.get("hexsides", {}).values() for v in side.values())

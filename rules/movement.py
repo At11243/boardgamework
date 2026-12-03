@@ -11,10 +11,12 @@ from fractions import Fraction
 import re
 
 from maps.mapping_fields import terrain_component_verified
+from .coastal_artillery import emplacement_movement_reason
 from .foundations import decision_result, source_locator, to_fraction, format_fraction
 from .weather import hex_weather_status, parse_climate_zone
 
 MOVEMENT_SOURCE = source_locator("R16a", "7.C-D", printed_page=37, pdf_page=39)
+MOVEMENT_MODE_SOURCE = source_locator("R16a", "7.D.2", printed_page=39, pdf_page=41)
 ROADS_SOURCE = source_locator("R16a", "7.F.3-5", printed_page=42, pdf_page=44)
 SPECIAL_UNITS_SOURCE = source_locator("R16a", "7.G", printed_page=44, pdf_page=46)
 ARCTIC_MOVEMENT_SOURCE = source_locator("R16a", "3.B.1", printed_page=16, pdf_page=18)
@@ -23,7 +25,8 @@ TEC_1_SOURCE = source_locator("C16", "Terrain Effects Chart Part 1", printed_pag
 TEC_2_SOURCE = source_locator("C16", "Terrain Effects Chart Part 2", printed_page=8, pdf_page=8)
 TEC_3_SOURCE = source_locator("C16", "Terrain Effects Chart Part 3", printed_page=9, pdf_page=9)
 
-MOVEMENT_MODES = ("Tactical", "Operational", "Administrative")
+MOVEMENT_MODE_MULTIPLIERS = {"Tactical": Fraction(1), "Operational": Fraction(3, 2), "Administrative": Fraction(2)}
+MOVEMENT_MODES = tuple(MOVEMENT_MODE_MULTIPLIERS)
 
 MOTORISED_UNIT_TYPES = frozenset({
     "Armour",
@@ -396,15 +399,30 @@ def movement_allowance_for_mode(base_ma, mode):
     if mode not in MOVEMENT_MODES:
         raise ValueError(f"Unknown movement mode: {mode}")
     ma = to_fraction(base_ma)
-    mult = {"Tactical": Fraction(1), "Operational": Fraction(3, 2), "Administrative": Fraction(2)}[mode]
+    mult = MOVEMENT_MODE_MULTIPLIERS[mode]
     total = ma * mult
     return decision_result(
         "allowed",
         f"{mode} movement allowance: {format_fraction(ma)} × {format_fraction(mult)} = {format_fraction(total)} MP (R16a 7.D.2).",
         value=total,
         inputs={"base_ma": format_fraction(ma), "mode": mode},
-        sources=[MOVEMENT_SOURCE],
+        sources=[MOVEMENT_MODE_SOURCE],
     )
+
+
+def classify_campaign_movement(definition, unit, *, active_face):
+    """Apply the saved movement-only effects without changing the counter definition."""
+    if reason := emplacement_movement_reason(unit):
+        return decision_result("prohibited", reason, sources=[
+            source_locator("R16a", "10.L.10.c.i.3", printed_page=78, pdf_page=80),
+        ])
+    classification = classify_ground_unit_movement(definition, active_face=active_face)
+    if classification["status"] != "allowed" or not unit.get("demotorised"):
+        return classification
+    ma = format_fraction(to_fraction(unit["demotorised"]["infantry_ma"]))
+    value = {**classification["value"], "tec_class": "Others", "effective_base_ma": ma,
+             "is_motorised": False, "is_semi_motorised": False, "is_cavalry": False}
+    return {**classification, "value": value, "explanation": f"De-motorised; infantry movement allowance {ma} MP."}
 
 
 def resolve_terrain_tec_key(terrain_list, *, frozen_tier=0):
@@ -497,6 +515,8 @@ def evaluate_ground_step_cost(
     eastern_front_mud=True,
     bridge_destroyed=False,
     weather_result=None,
+    landing_from_sea_ice=False,
+    waive_river_mp=False,
 ):
     """Evaluate exact MP cost and legality of entering an adjacent hex (G02, M03)."""
     sources = [MOVEMENT_SOURCE, ROADS_SOURCE, TEC_1_SOURCE, TEC_2_SOURCE, TEC_3_SOURCE]
@@ -537,6 +557,8 @@ def evaluate_ground_step_cost(
     flooding = w_val["flooding"]
     frozen_tier = w_val["frozen_tier"]
     arctic = w_val["arctic_restrictions"]
+    if arctic:
+        sources.append(ARCTIC_MOVEMENT_SOURCE)
 
     tec_class = unit_class_info["tec_class"]
     is_special_forces = unit_class_info["is_special_forces"]
@@ -568,15 +590,25 @@ def evaluate_ground_step_cost(
     road_used = _best_road_or_track(crossed_transports)
     has_road_or_track = road_used is not None
     has_paved_road = road_used in ("Tarmac Road", "Metalled Road")
+    road_effective = (
+        road_used in ("Tarmac Road", "Metalled Road")
+        or (road_used == "Gravel Road" and weather in ("G", "P"))
+        or (road_used == "Track" and weather == "G")
+    )
+    arctic_terrain_exception = (
+        tec_key == "Frozen Lake" or landing_from_sea_ice
+        or (is_ski and snow)
+        or (tec_key in ("Clear", "Steppe") and weather == "G" and temperature == "F")
+    )
     manual_checks = []
     modifiers = []
 
     # R16a 3.B.1.a: Motorised units in A/SA may only move along roads/tracks or rail.
-    if arctic and tec_class == "Motorised" and not has_road_or_track:
+    if arctic and tec_class == "Motorised" and not arctic_terrain_exception and not has_road_or_track:
         return decision_result(
             "prohibited",
             "Motorised units in Arctic/Sub-Arctic zones (A/SA) may only move along roads/tracks or use rail (R16a 3.B.1.a).",
-            sources=sources + [ARCTIC_MOVEMENT_SOURCE],
+            sources=sources,
         )
 
     # 1. Base Hex Terrain MP Cost (C16 p7 & p9)
@@ -651,24 +683,6 @@ def evaluate_ground_step_cost(
             hex_mp += 2
             modifiers.append({"name": "Flooded swamp (R16a 3.A.8.c.iv.2)", "delta": "+2"})
 
-        # R16a 3.B.1.a: Arctic (A/SA) doubling when NOT along an effective road/track/rail
-        # Wait: 3.B.1.a says roads/tracks having NO effect due to current weather still double!
-        road_effective = (
-            road_used == "Tarmac Road"
-            or (road_used == "Metalled Road")
-            or (road_used == "Gravel Road" and weather in ("G", "P"))
-            or (road_used == "Track" and weather == "G")
-        )
-        arctic_exempt = (
-            road_effective
-            or tec_key == "Frozen Lake"
-            or (is_ski and snow)
-            or (tec_key in ("Clear", "Steppe") and weather == "G" and temperature == "F")
-        )
-        if arctic and not arctic_exempt:
-            hex_mp *= 2
-            modifiers.append({"name": "Arctic/Sub-Arctic terrain doubling (R16a 3.B.1.a)", "multiplier": "2"})
-
     # 2. Hexside Additional MP Costs (C16 p8)
     side_mp = Fraction(0)
     hs = hexside_properties or {}
@@ -676,7 +690,9 @@ def evaluate_ground_step_cost(
 
     waterway = hs.get("waterway", "None")
     if waterway in ("Minor River", "Canal", "Wadi", "Major River"):
-        if frozen_tier >= 2:
+        if waive_river_mp:
+            modifiers.append({"name": "River ferry (R16a 14.H.8.b)", "delta": "+0"})
+        elif frozen_tier >= 2:
             modifiers.append({"name": f"Frozen {waterway} (R16a 3.A.8.b.iii.2)", "delta": "+0"})
         elif has_road_bridge:
             modifiers.append({"name": f"Bridge over {waterway} (R16a 7.F.5.a)", "delta": "+0"})
@@ -717,17 +733,30 @@ def evaluate_ground_step_cost(
                 rcost = max(Fraction(0), rcost - 1)
         side_mp += rcost
 
-    if hs.get("escarpment") == "Present" or hs.get("coastal_cliff") == "Present":
+    cliff = hs.get("coastal_cliff") == "Present"
+    if hs.get("escarpment") == "Present" or cliff:
+        ecost = Fraction(TEC_HEXSIDE_MP["Escarpment"][weather][tec_class])
+        if is_mountain_unit or is_light_inf:
+            ecost = max(Fraction(0), ecost - 1)
         hg = hs.get("higher_ground", "Unknown")
-        if hg == "Neighbor hex" or hs.get("coastal_cliff") == "Present":
-            ecost = Fraction(TEC_HEXSIDE_MP["Escarpment"][weather][tec_class])
-            if is_mountain_unit or is_light_inf:
-                ecost = max(Fraction(0), ecost - 1)
+        if hg == "Neighbor hex" or cliff:
             side_mp += ecost
+        elif ecost and hg not in ("This hex", "Level"):
+            return decision_result(
+                "insufficient_information",
+                "Confirm the higher side of the escarpment to calculate its uphill cost (C16 p8).",
+                sources=sources,
+            )
 
     if hs.get("fortification") == "Major Fortifications":
         side_mp += 1
 
+    # The C16 p7 Arctic note applies the penalty to all movement costs on the
+    # affected terrain step. ZOI costs are evaluated separately by the caller.
+    if arctic and not (road_effective or arctic_terrain_exception):
+        hex_mp *= 2
+        side_mp *= 2
+        modifiers.append({"name": "Arctic terrain and hexside doubling (R16a 3.B.1.a, C16 p7)", "multiplier": "2"})
     total_mp = hex_mp + side_mp
 
     # 3. Eastern Front Mud multiplier (R16a 3.A.8.d.iii.2.a)
@@ -739,11 +768,6 @@ def evaluate_ground_step_cost(
             manual_checks.append(
                 "Axis motorised/semi-motorised in Mud (non-rail hex): check 1D10 >= 6 breakdown roll (R16a 3.A.8.d.iii.2.a.i)."
             )
-
-    if arctic and not is_ski:
-        # Note: hexsides crossed off-road in A/SA are already captured if arctic applied to terrain;
-        # R16a 3.B.1 says 'all movement costs not along a road or using rail are doubled'
-        pass
 
     return decision_result(
         "allowed",

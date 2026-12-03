@@ -7,9 +7,14 @@ from counters.counter_faces import face_pixmap, identified_face, validate_assign
 from counters.counter_state import stack_ids
 from game.action_history import append_event, counter_changes, replacement_history
 from maps.mapping_fields import terrain_component_verified
-from rules.replacements import LOSS_ACTIONS, chart_cost, loss_disposition, serialized
+from rules.foundations import to_fraction
+from rules.national_operations import political_rebuild_priority
+from rules.replacements import CARRIED_REDUCED, LOSS_ACTIONS, cargo_replacement_losses, casualty_window, chart_cost, loss_disposition, serialized
+from rules.ground_reconnaissance import GROUND_RECCE
 from rules.sides import nationality_key
+from rules.romanian_defection import ROMANIAN_DEFECTION, ROMANIAN_NAMES
 from rules.turn_sequence import non_phasing_side, phasing_side
+from rules.amphibious_evacuation import EVACUATION
 
 
 class GroundReplacements:
@@ -30,7 +35,38 @@ class GroundReplacements:
     def friendly_nations(self):
         side = phasing_side(self.view.turn_state)
         return {nationality_key(row["name"]): row["name"] for row in self.view.player_setup["nations"]
-                if row["allegiance"] == side}
+                if self.view.campaign_unit_side({"nationality": row["name"]}) == side}
+
+    def motor_pools(self, unit):
+        view = self.view
+        definition = view.load_unit_definitions_lookup().get(unit["type_id"], {})
+        if (not self.available() or phasing_side(view.turn_state) != "axis" or not unit.get("demotorised")
+                or view.campaign_unit_side(definition) != "axis" or not unit.get("hex_key")):
+            return {}
+        identity = "axis", nationality_key(definition.get("nationality") or ""), nationality_key(definition.get("service") or "")
+        pools, _, _ = self.ledger()
+        return {scope: amounts["armour"] for scope, amounts in pools.items()
+                if scope[:3] == identity and amounts["armour"] > 0}
+
+    def restore_motorisation(self, uid, scope, armour_value, *, ruling):
+        view = self.view
+        unit = view.units[uid]
+        pools = self.motor_pools(unit)
+        value = to_fraction(armour_value)
+        if scope not in pools or value <= 0 or not ruling.strip():
+            raise ValueError("Confirm this Axis counter's theatre pool and its positive Armour SRP value.")
+        if pools[scope] < value / 2:
+            raise ValueError("The selected theatre pool has insufficient Armour SRPs.")
+        side, nation, service, theatre = scope
+        after = {key: item for key, item in unit.items() if key != "demotorised"}
+        append_event(view.action_history, "motor_restore", {
+            "side": side, "nation": nation, "service": service, "theatre": theatre,
+            "unit_id": uid, "player_turn": view.movement_window()[:2], "armour_value": str(value),
+            "ruling": ruling.strip(), "counter_change": {"unit_id": uid, "before": unit, "after": after},
+        }, f"Restored motorisation for {unit['name']} for {value / 2} Armour SRP")
+        view.units[uid] = after
+        view.stack_changed.emit()
+        view.history_changed.emit()
 
     def donate(self, scope, *, recipient, service, basis, ruling):
         view = self.view
@@ -54,17 +90,27 @@ class GroundReplacements:
         side = phasing_side(view.turn_state)
         definitions = view.load_unit_definitions_lookup()
         losses = {}
+        arrivals = {entry["payload"]["reference"] for entry in self.entries()
+                    if entry["kind"] == EVACUATION and entry["payload"]["operation"] == "arrive"}
+        romanian_side = "axis" if any(entry["kind"] == ROMANIAN_DEFECTION and entry["payload"].get("result") == "defected"
+                                      for entry in self.entries()) else None
         for entry in self.entries():
-            if entry["kind"] not in LOSS_ACTIONS:
+            if entry["kind"] == ROMANIAN_DEFECTION and entry["payload"].get("result") == "defected":
+                romanian_side = "allied"
+            embarked = cargo_replacement_losses(entry)
+            payload = entry["payload"] if entry["kind"] == EVACUATION else entry.get("payload", {})
+            evacuated = entry["kind"] == EVACUATION and payload["operation"] == "embark" and payload["reference"] in arrivals
+            if entry["kind"] not in LOSS_ACTIONS and not embarked and not evacuated:
                 continue
             payload = entry["payload"]
-            turn = payload["before_turn"]
-            window = [turn["game_turn"], turn["player_turn_index"]]
+            turn = payload.get("before_turn", {})
+            window = casualty_window(entry)
             if window >= current:
                 continue
-            attack = next((attack for attack in turn["declared_attacks"]
+            attack = next((attack for attack in turn.get("declared_attacks", ())
                            if attack["attack_id"] == payload.get("attack_id")), {})
             attackers = payload.get("attackers", attack.get("attacker_ids", ()))
+            partisans = {uid for group in payload["groups"] for uid in group["partisans"]} if entry["kind"] == GROUND_RECCE else set()
             for change in counter_changes(entry):
                 before, after = change["before"], change["after"]
                 if after and all(before.get(field) == after.get(field) for field in ("active_face", "image_path")):
@@ -74,17 +120,29 @@ class GroundReplacements:
                 if category not in (None, "", "Unknown", "Ground unit"):
                     continue
                 uid = change["unit_id"]
-                actor_index = turn["player_turn_index"] if uid in attackers else 1 - turn["player_turn_index"]
-                historic_side = turn["side_order"][actor_index]
-                if (view.campaign_unit_side(definition) or historic_side) != side:
+                if uid in partisans or (embarked and uid not in embarked):
+                    continue
+                actor_index = window[1] if uid in attackers else 1 - window[1]
+                if turn:
+                    historic_side = turn["side_order"][actor_index]
+                elif evacuated:
+                    historic_side = payload["side"]
+                elif entry["kind"] == "convoy_engagement":
+                    historic_side = next((form["payload"]["side"] for form in self.entries()
+                                          if form["kind"] == "naval_task_group"
+                                          and form["payload"]["group_id"] == payload["groups"][1]), None)
+                else:
+                    historic_side = "axis"
+                label = nationality_key(definition.get("nationality") or "")
+                affiliation = romanian_side if romanian_side and label in ROMANIAN_NAMES else view.campaign_unit_side(definition)
+                if (affiliation or historic_side) != side:
                     continue
                 evidence = next((row for row in (*payload.get("replacement_losses", []), *payload.get("casualties", []))
                                  if row["unit_id"] == uid), change)
-                label = nationality_key(definition.get("nationality") or "")
                 nation = next((row["name"] for row in view.player_setup["nations"]
                                if any(nationality_key(name) == label for name in (row["name"], *row.get("aliases", [])))), "")
                 loss_id = entry["action_id"], uid
-                price, status, actual = self.loss_ratings(definition, before, after, evidence.get("sp"))
+                price, status, actual = self.loss_ratings(definition, before, after, embarked.get(uid, evidence.get("sp")))
                 losses[loss_id] = {
                     "change": change, "window": window, "description": entry["description"],
                     "definition": definition, "nation": nationality_key(nation),
@@ -144,6 +202,52 @@ class GroundReplacements:
                 ready[loss_id] = losses[loss_id]
         return ready
 
+    def political_priority(self, losses, posts, rebuilt):
+        view = self.view
+        state = view.turn_state
+        if phasing_side(state) != "axis" or (state["year"], state["month"], state["half"]) <= (1944, 7, "II"):
+            return {}
+        definitions = view.load_unit_definitions_lookup()
+        pending = {}
+        for uid, unit in view.units.items():
+            definition = definitions.get(unit["type_id"], {})
+            if (unit["hex_key"] is not None and political_rebuild_priority(definition)
+                    and view.campaign_unit_side(definition) == "axis"):
+                try:
+                    _, status = self.face_status(unit, definition)
+                except ValueError:
+                    continue
+                if status == "Reduced":
+                    pending[uid] = unit["name"]
+        latest = {loss_id[1]: loss_id for loss_id in losses}
+        for uid, loss_id in latest.items():
+            loss = losses[loss_id]
+            post = posts.get(loss_id)
+            if (uid not in view.units and political_rebuild_priority(loss["definition"])
+                    and loss["change"]["after"] is None and loss_id not in rebuilt
+                    and (post is None or post[0]["replaceable"])):
+                pending[uid] = loss["change"]["before"]["name"]
+        return pending
+
+    def carried_priority_losses(self, losses, posts, rebuilt):
+        """Expose opening or imported reduced formations with no combat loss event."""
+        view = self.view
+        definitions = view.load_unit_definitions_lookup()
+        known = {loss_id[1] for loss_id in losses}
+        candidates = {}
+        for uid in self.political_priority(losses, posts, rebuilt).keys() - known:
+            unit = view.units.get(uid)
+            key = CARRIED_REDUCED, uid
+            if unit is None or unit["hex_key"] is None or key in rebuilt:
+                continue
+            definition = definitions[unit["type_id"]]
+            price, status, _ = self.loss_ratings(definition, unit, unit, "0")
+            candidates[key] = {"change": {"before": unit, "after": unit}, "definition": definition, "price": price,
+                               "description": "Carried reduced priority formation", "window": view.movement_window()[:2],
+                               "nation": "germany", "service": definition.get("service") or "",
+                               "status": status, "needs_definition": False}
+        return candidates
+
     def post(self, loss_id, *, service, theatre, basis, divisor, share, mode, replaceable, penal, ruling):
         if not self.available():
             raise ValueError("Review combat replacements in the owning Initial Phase administration substep.")
@@ -168,19 +272,37 @@ class GroundReplacements:
                      f"Ground replacement loss reviewed: {name}")
         self.view.history_changed.emit()
 
-    def rebuild(self, loss_id, *, target_status, basis, heavy, heavy_class, ruling):
+    def rebuild(self, loss_id, *, target_status, basis, heavy, heavy_class, ruling, carried_scope=None):
         if not self.available():
             raise ValueError("Rebuild ground counters in the owning Initial Phase administration substep.")
         view = self.view
-        _, posts, rebuilt = self.ledger()
-        loss = self.ready_to_rebuild(self.losses(), posts, rebuilt).get(loss_id)
+        pools, posts, rebuilt = self.ledger()
+        losses = self.losses()
+        carried = loss_id[0] == CARRIED_REDUCED
+        if carried:
+            loss = self.carried_priority_losses(losses, posts, rebuilt).get(loss_id)
+        else:
+            loss = self.ready_to_rebuild(losses, posts, rebuilt).get(loss_id)
         if loss is None:
             raise ValueError("Select a reviewed and still available casualty.")
-        post, change = posts[loss_id]
+        if carried:
+            if (carried_scope not in pools
+                    or carried_scope[:3] != ("axis", "germany", nationality_key(loss["service"]))):
+                raise ValueError("Choose a recorded theatre pool for this formation's German service.")
+            post = dict(zip(("side", "nation", "service", "theatre"), carried_scope))
+            post.update(source_id=CARRIED_REDUCED, unit_id=loss_id[1], penal=False)
+            change = loss["change"]
+        else:
+            post, change = posts[loss_id]
         uid = loss_id[1]
         live = view.units.get(uid)
         old = live or change["before"]
         definition = loss["definition"]
+        if post["nation"] == "germany" and not political_rebuild_priority(definition):
+            pending = self.political_priority(losses, posts, rebuilt)
+            if pending:
+                names = ", ".join(sorted(set(pending.values())))
+                raise ValueError(f"Political Reliability (17.C.4.f) requires rebuilding these formations first: {names}.")
         key = live["hex_key"] if live else view.selected_hex_key
         props = view.map_definitions.get(key, {})
         if (view.hexes.get(key, {}).get("owner_side") != post["side"] or not terrain_component_verified(props)

@@ -1,0 +1,218 @@
+{
+  "source": "native_visual_20261202_target24197",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Each included native panel was visually checked against UICFB PDF page 4. The selected shoreline approaches show extended filled water. Printed rivers, borders, and land features outside those shores were reviewed separately. Existing component and reciprocal endpoint guards remain active.",
+  "manifest": "tmp\\target24197\\source-port8-proof-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 25523,
+    "terrain_verified": 26110,
+    "details_verified": 25549,
+    "transport_verified": 28830
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 25524,
+    "terrain_verified": 26111,
+    "details_verified": 25550,
+    "transport_verified": 28830
+  },
+  "backup": "mapping_backups\\before-native-20261202-target24197-source_port8_rebased-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        48,
+        73
+      ],
+      "before": {
+        "weather_zone": "ST1",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "ST1",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261202_target24197",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261202_target24197",
+        "settlement": {
+          "name": "Cetatea Alba",
+          "type": "Large Town"
+        },
+        "port": {
+          "type": "General Port",
+          "name": "Cetatea Alba",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        48,
+        73
+      ],
+      "panel": 5,
+      "sheet": "coastlandlandcoast8-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "65e6dc34d6643918fb78af424f65d5a056ae5d4abeee9a9b218a951b7a4a1b16",
+      "terrain": [
+        "Clear"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        3,
+        3,
+        3,
+        2,
+        2,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Cetatea Alba",
+        "Large Town"
+      ],
+      "reviewed_port": {
+        "fields": {
+          "type": "General Port",
+          "name": "Cetatea Alba",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "native_anchor_center": [
+          9484,
+          5418
+        ],
+        "native_hex_crop_sha256": "fcaab370a40b7f7e9456201a3393897dbb765b33dc61de373c68b6cf11f0aacb"
+      },
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "7598369b5629cf754d0c0bc4d12f66e9457e7be9c8ec0d1ca4182e1a91a37eda",
+  "transport_sha256": "404e13b3776c3b2a70c804973a01eec4e829065f5c4a5ecc6bf6f3b3b3298772",
+  "reviews": [
+    {
+      "sheet": "coast-hard-8-01.png",
+      "image_sha256": "f68d446bb8c65fdf97036b6421b22b0bc214bd565461bf1695d7ad8b83dc11de"
+    },
+    {
+      "sheet": "names-coastlandlandcoast8-01.png",
+      "image_sha256": "ef9d00c7b2fad0f6569ce8055e5e88b45038908dcd781b4b8844d259f25b17de"
+    }
+  ],
+  "shoreline_signoffs": "tmp\\target24197\\source_port8_rebased.json",
+  "shoreline_checks": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        48,
+        73
+      ],
+      "native_water_percentage_by_side": {
+        "0": 84,
+        "1": 100,
+        "5": 84
+      }
+    }
+  ],
+  "native_centerline_rechecks": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        48,
+        73
+      ],
+      "proofs": [
+        {
+          "accepted": false,
+          "coverage": 0.09333333333333334,
+          "native_span_pixels": [
+            2,
+            2,
+            1,
+            2
+          ],
+          "source_strip_sha256": "5b0b9dd0196e159f8142f3eb328dff37a5faf7ec1367f232d6c9349cdf8099f4",
+          "side": 3,
+          "native_width": 2,
+          "review": "Visually read as an ordinary grid line."
+        }
+      ]
+    }
+  ]
+}
