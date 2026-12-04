@@ -49,7 +49,7 @@ def replenish_torpedoes(unit):
     return after
 
 
-def replenish_receiver(before, window, navy, named, target_fuel):
+def replenish_receiver(before, window, navy, named, target_fuel, *, provisions=False):
     segment = naval_segment(window)
     cost = 2 if navy == "japan" else 0 if named else 1
     idle = max(0, segment - before["segment"] - 1) * group_station_cost(before)
@@ -58,6 +58,9 @@ def replenish_receiver(before, window, navy, named, target_fuel):
             or spent > cruising_allowance(before) or not sea_time_available(before, segment)):
         raise ValueError("The receiving group needs available movement, time at sea, and a higher reviewed SMA.")
     result = {**with_fuel(before, target_fuel), "segment": segment, "spent": spent}
+    if provisions and not (before.get("extended_supply") or before.get("long_sea_time")):
+        result["at_sea_since"] = segment
+        result.pop("ship_sea_start", None)
     return result, cost, idle
 
 

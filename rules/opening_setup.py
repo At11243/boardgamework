@@ -18,6 +18,11 @@ AIRFIELD_MARKER_DEFINITION = {
     "faces": {"front": {"status": "Other", "printed_size_status": ""}},
 }
 PORT_BASING_CAPACITY = {"Great Port": 56, "Large Port": 23, "General Port": 12, "Small Port": 6}
+NAVAL_BASING_SIZES = {"CA": 1, "CL": 1, "CLM": 1, "CVE": 1, "CVF": 1, "CVS": 1, "AO": 1,
+                     "ASR": 1, "ASO": 1, "AD": 1, "ST": 1,
+                     "SSF": 2, "BD": 2, "CVL": 2, "SL": 2, "BB": 3, "BC": 3, "CV": 3,
+                     "LC": Fraction(1, 10), "LB": Fraction(1, 10),
+                     **dict.fromkeys(("DD", "DE", "DAV", "DEF", "FAS", "GBF", "ML", "MSF", "TBF"), Fraction(1, 6))}
 RIVER_UNIT_TYPES = {"River Flotilla": "RF", "River Shipping Points": "RSP"}
 NAVAL_SHIPPING_POINTS = "Naval Shipping Points"
 NAVAL_READINESS_LABELS = {
@@ -109,8 +114,11 @@ def opening_movement_restriction(unit, turn, *, by_rail=False):
 
 def opening_destinations(row):
     if row.get("fixed_hex"):
-        return [{"hex": row["fixed_hex"], "reference": row["printed_hex"], "label": row.get("place", ""),
-                 "require_verified_land": row.get("require_verified_land", False)}]
+        option = {"hex": row["fixed_hex"], "reference": row["printed_hex"], "label": row.get("place", ""),
+                  "require_verified_land": row.get("require_verified_land", False)}
+        if "map_reference" in row:
+            option["map_reference"] = row["map_reference"]
+        return [option]
     return row.get("destinations", [])
 
 
@@ -281,15 +289,15 @@ def setup_location_instances(location, units, definitions):
 
 
 def opening_seaplane_basing(properties, definition, active_face):
-    """Check the naval-facility port route for an OB-assigned Code F aircraft."""
+    """Check the naval-facility port route for a reviewed flying boat or amphibian."""
     code = definition.get("aircraft", {}).get(active_face, {}).get("capacity_code") or ""
-    if definition.get("counter_category") != "Air unit" or "F" not in code:
-        return "Review", "This port assignment requires a reviewed Code F aircraft."
+    if definition.get("counter_category") != "Air unit" or not {"F", "Q"}.intersection(code):
+        return "Review", "This port assignment requires a reviewed Code F or Code Q aircraft."
     port = properties.get("port") or {}
     if (not properties.get("port_component_verification_source") or port.get("type") not in PORT_BASING_CAPACITY
             or port.get("facilities") != "Present"):
         return "Review", "This assignment requires a map-verified port with a naval facility."
-    return "Ready", "This flying boat uses the port facility and leaves city airbase capacity available (R16a 5.B.4.f)."
+    return "Ready", "This aircraft uses the port facility and leaves city airbase capacity available (R16a 5.B.4.f, n)."
 
 
 def opening_river_basing(properties, entries):
@@ -329,11 +337,6 @@ def opening_port_basing(properties, entries, *, capacity_override=None):
     if capacity_override is not None:
         capacity = capacity_override
 
-    sizes = {"CA": 1, "CL": 1, "CLM": 1, "CVE": 1, "CVF": 1, "CVS": 1, "AO": 1,
-             "ASR": 1, "ASO": 1, "AD": 1, "ST": 1,
-             "SSF": 2, "BD": 2, "CVL": 2, "SL": 2, "BB": 3, "BC": 3, "CV": 3,
-             "LC": Fraction(1, 10), "LB": Fraction(1, 10)}
-    sizes.update(dict.fromkeys(("DD", "DE", "DAV", "DEF", "FAS", "GBF", "ML", "MSF", "TBF"), Fraction(1, 6)))
     total = Fraction()
     for entry in entries:
         definition = entry["definition"]
@@ -348,7 +351,7 @@ def opening_port_basing(properties, entries, *, capacity_override=None):
                 return "Review", "An NSP counter in this port needs a confirmed number of shipping points."
             total += Fraction(int(count), 10)
             continue
-        points = sizes.get(face.get("ship_type"))
+        points = NAVAL_BASING_SIZES.get(face.get("ship_type"))
         if definition.get("review_status") != "Verified" or points is None:
             return "Review", "A naval counter in this port needs a reviewed basing size."
         total += points

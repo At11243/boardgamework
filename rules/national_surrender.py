@@ -8,6 +8,7 @@ from rules.foundations import to_fraction
 NATIONAL_SURRENDER = "national_surrender"
 GOVERNMENT_SETTLEMENTS = {"Great City", "Major City", "Small City", "Large Town", "Town", "Small Town"}
 SURRENDER_RESULTS = {"exile", "unconditional", "armistice", "national_terms"}
+FINNISH_TERRITORIAL_DECISIONS = ("petsamo", "finnish_neutrality")
 COUNTRY_TERMS = {
     "finland": {"finnish_surrender", "finnish_armistice"},
     "hungary": {"hungary_soviet", "hungary_western"},
@@ -18,14 +19,26 @@ COUNTRY_TERMS = {
 POOL_CLOSURES = {"finnish_armistice", "slovakia_entry"}
 
 
+def finnish_internment(entry):
+    return entry["kind"] == NATIONAL_SURRENDER and entry["payload"]["operation"] == "finnish_internment"
+
+
+def finnish_armistice_evidence(evidence, date):
+    if victory_date(date) < (1943, 1, 1):
+        raise ValueError("The Finnish armistice is available from January I 1943.")
+    if (not isinstance(evidence.get("sites"), list) or len(evidence["sites"]) < 4
+            or evidence.get("supplied") is not True or evidence.get("complete") is not True):
+        raise ValueError("Review all Leningrad Military District cities and four qualifying supplied objectives.")
+
+
 def national_terms(nation, evidence, date):
     policy = evidence.get("policy")
     if policy not in COUNTRY_TERMS.get(nation, ()):
         raise ValueError("Choose a printed surrender provision for the selected nation.")
     if policy.startswith("romania_") and victory_date(date) > (1942, 12, 2):
         raise ValueError("The Romanian early-surrender provision ends after December II 1942.")
-    if policy == "finnish_armistice" and victory_date(date) < (1943, 1, 1):
-        raise ValueError("The Finnish armistice is available from January I 1943.")
+    if policy == "finnish_armistice":
+        finnish_armistice_evidence(evidence, date)
     sites = evidence.get("sites")
     if not isinstance(sites, list):
         raise ValueError("Record the reviewed map evidence for this provision.")
@@ -35,7 +48,7 @@ def national_terms(nation, evidence, date):
         raise ValueError("Confirm all required General Supply traces before applying the provision.")
     if policy == "finnish_surrender" and (len(sites) != 3 or to_fraction(evidence.get("replacement_sp")) < 25):
         raise ValueError("Finland requires Helsinki, Turku and Tampere and at least 25 Finnish SP in the replacement pool.")
-    if policy == "finnish_armistice" and (len(sites) < 4 or evidence.get("both_accept") is not True):
+    if policy == "finnish_armistice" and evidence.get("both_accept") is not True:
         raise ValueError("The mutual Finnish armistice requires four qualifying supplied objectives and both approvals.")
     if policy in ("romania_cities", "hungary_soviet") and len(sites) < (3 if policy == "romania_cities" else 1):
         raise ValueError("Enter the reviewed city locations for the applicable surrender condition.")
@@ -88,6 +101,7 @@ def pending_naval_orders(entries):
 
 def validate_government_history(entries):
     seats, outcomes, used, arrivals = {}, {}, set(), set()
+    finnish_steps = {}
     precedents = {}
     for entry in entries:
         if entry["kind"] != NATIONAL_SURRENDER:
@@ -95,6 +109,30 @@ def validate_government_history(entries):
             continue
         row = entry["payload"]
         nation, operation = row["nation"], row["operation"]
+        if operation == "finnish_internment":
+            outcome = outcomes.get(nation)
+            prior = outcome["payload"] if outcome else {}
+            area = {tuple(key) for key in prior.get("terms", {}).get("withdrawal_sites", ())}
+            if (not area or row["cause"] != outcome["action_id"] or row["window"][0] != prior["window"][0]
+                    or operation in finnish_steps or any(tuple(change["before"]["hex_key"]) not in area
+                                                        for change in row["counter_changes"])):
+                raise ValueError("German internment applies once in the reviewed zone on the armistice turn.")
+            finnish_steps[operation] = area
+            continue
+        if operation in FINNISH_TERRITORIAL_DECISIONS:
+            outcome = outcomes.get(nation)
+            prior = outcome["payload"] if outcome else {}
+            if (not outcome or row.get("cause") != outcome["action_id"]
+                    or prior.get("terms", {}).get("policy") != "finnish_armistice"
+                    or row["side"] != prior["side"] or row["window"][:2] < prior["window"][:2]
+                    or operation in finnish_steps):
+                raise ValueError("Apply each reviewed territorial step once after the mutual Finnish armistice.")
+            if operation == "finnish_neutrality" and (
+                    "petsamo" not in finnish_steps or row["window"][0] < prior["window"][0] + 6
+                    or {tuple(site) for site in row["territory"]} & finnish_steps["petsamo"]):
+                raise ValueError("Settle Finnish neutrality after six Game Turns and exclude the recorded Petsamo cession.")
+            finnish_steps[operation] = {tuple(site) for site in row["territory"]}
+            continue
         if operation == "fleet_arrival":
             outcome = outcomes.get(nation)
             uid = row["fleet_unit"]

@@ -15,6 +15,7 @@ from rules.stack_reveals import STACK_REVEAL, fortification_disclosure
 from rules.ground_intelligence import GROUND_NIM_CONTACT
 from rules.soviet_special_units import SOVIET_SPECIAL_ACTION
 from rules.turn_sequence import non_phasing_side, phasing_side
+from rules.foundations import effective_option
 
 
 def ground_stack(view, site, side, definitions):
@@ -36,7 +37,7 @@ def stack_history(view):
 
 
 def visible_stack_markers(view):
-    if view.turn_state["rules_profile"]["options"]["fog_of_war"] == "off":
+    if effective_option(view.turn_state["rules_profile"]["options"], "fog_of_war") == "off":
         return {}
     latest = {tuple(row["marker_site"]): row for row in stack_history(view)}
     if not latest:
@@ -52,7 +53,7 @@ def visible_stack_markers(view):
 
 
 def stack_marker_owners(view):
-    if view.turn_state["rules_profile"]["options"]["fog_of_war"] not in ("foggy", "pea_souper"):
+    if effective_option(view.turn_state["rules_profile"]["options"], "fog_of_war") not in ("foggy", "pea_souper"):
         return {}
     return {tuple(row["marker_site"]): row["owner"] for row in stack_history(view)}
 
@@ -87,9 +88,16 @@ def build_reveal(view, destination, category, *, manual_faces=None):
     reviewed = "Verified" in (props.get("review_status"), props.get("details_review_status"))
     structures = ["Field works"] if works else []
     if reviewed:
-        if props.get("port_fortification") == "Present":
+        from game.fortification_operations import port_fort_intact
+
+        if port_fort_intact(view, destination):
             structures.append("Port fortifications")
-        marks = [props.get("fortification"), *((edge or {}).get("fortification") for edge in (props.get("hexsides") or {}).values())]
+        from rules.combat_modifiers import reduced_printed_fortifications
+
+        history = view.action_history
+        reduced = reduced_printed_fortifications(history["entries"][:history["cursor"]])
+        marks = [] if destination in reduced else [
+            props.get("fortification"), *((edge or {}).get("fortification") for edge in (props.get("hexsides") or {}).values())]
         structures.extend(mark for mark in marks if mark not in (None, "", "None", "Absent", "Unknown"))
     roll = view.dice_service.roll("1D10", purpose="Ground spotting fortification disclosure", manual_faces=manual_faces)
     disclosure = fortification_disclosure(roll["value"], bool(works), structures)
@@ -109,7 +117,8 @@ def ground_spotting_used(view, uid):
 def record_stack_reveal(view, *, mode, destination, category, confirmed, ruling, manual_faces=None):
     window = view.movement_window()
     if (not view.board_records or view.history_blocked() or not confirmed or not ruling.strip()
-            or view.turn_state["at_game_turn_start"] or view.turn_state["rules_profile"]["options"]["fog_of_war"] == "off"):
+            or view.turn_state["at_game_turn_start"]
+            or effective_option(view.turn_state["rules_profile"]["options"], "fog_of_war") == "off"):
         raise ValueError("Confirm the stack operation in an active Player Turn with Fog of War enabled.")
     site = view.selected_hex_key
     if site is None:
@@ -121,7 +130,7 @@ def record_stack_reveal(view, *, mode, destination, category, confirmed, ruling,
         raise ValueError("The selected hex needs a friendly ground stack.")
     row = {"window": window, "site": list(site), "ruling": ruling.strip(), "counter_changes": []}
     if mode == "hide":
-        if view.turn_state["rules_profile"]["options"]["fog_of_war"] not in ("foggy", "pea_souper"):
+        if effective_option(view.turn_state["rules_profile"]["options"], "fog_of_war") not in ("foggy", "pea_souper"):
             raise ValueError("Hidden stacking markers are available in Foggy or Pea Souper mode.")
         if not view.hex_distances((site,), 20).keys() & view.enemy_ground_hexes(side, definitions):
             raise ValueError("Place a stacking replacement marker within twenty hexes of an enemy unit.")

@@ -173,12 +173,16 @@ class SovietRailDialog(QDialog):
         self.production_basis, self.production_evidence = QLineEdit(), QLineEdit()
         self.production_basis.setPlaceholderText("Enter ordinary Armour or Artillery SRPs before turn modifiers")
         self.production_service, self.production_theatre = QLineEdit("Red Army"), QLineEdit()
-        self.production_confirmed = QCheckBox("Confirm the active capacity and friendly rail connection to the receiving pool")
+        self.production_confirmed = QCheckBox("Confirm the active capacity and reviewed rail supply status")
+        self.production_isolated = QSpinBox()
+        self.production_isolated.setRange(0, self.view.turn_state["game_turn"])
+        self.production_isolated.setSpecialValueText("Connected to National Supply Source")
         self.production_status = self.status_label()
         form.addRow("Operating factory", self.producer)
         form.addRow("Reviewed SRP capacity", self.production_basis)
         form.addRow("Receiving service", self.production_service)
         form.addRow("Receiving theatre", self.production_theatre)
+        form.addRow("Isolated since Game Turn", self.production_isolated)
         form.addRow(self.production_confirmed)
         form.addRow("Capacity and rail evidence", self.production_evidence)
         form.addRow(self.production_status)
@@ -192,7 +196,7 @@ class SovietRailDialog(QDialog):
             row = self.rail.production(
                 self.producer.currentData(), basis=self.production_basis.text(), service=self.production_service.text(),
                 theatre=self.production_theatre.text(), confirmed=self.production_confirmed.isChecked(),
-                ruling=self.production_evidence.text(),
+                ruling=self.production_evidence.text(), isolated_since=self.production_isolated.value() or None,
             )
         except ValueError as error:
             self.production_status.setText(str(error))
@@ -200,7 +204,8 @@ class SovietRailDialog(QDialog):
         don = " Don Basin Lend-Lease shortfall halved Armour output." if (
             row["don_shortfall"] and row["factory_type"] == "Armour Factory"
         ) else ""
-        self.production_status.setText(f"Posted {row['credit']} SRP from reviewed capacity {row['basis']}.{don}")
+        destination = "local factory stock" if row.get("isolated_since") else "replacement pool"
+        self.production_status.setText(f"Recorded {row['credit']} SRP for {destination}.{don}")
         self.production_confirmed.setChecked(False)
 
     def add_air_production(self, tab):
@@ -210,18 +215,24 @@ class SovietRailDialog(QDialog):
             place = ((unit.get("off_map_location") or {}).get("name") if unit["hex_key"] is None
                      else self.view.mapped_hex_reference(unit["hex_key"]))
             self.air_producer.addItem(f"{unit['name']} · {place}", uid)
-        minimum = self.rail.active_engine_factory_count()
+        minimum = len(self.rail.connected_engine_factories(self.air_producer.currentData()))
         self.active_engines = QSpinBox()
         self.active_engines.setRange(minimum, max(20, minimum))
-        self.active_engines.setToolTip("Include active engine factories listed by the OB that lack a placed campaign counter.")
+        self.active_engines.setToolTip("Confirm connected engines in General Supply. Count Omsk only with a high-capacity rail connection.")
+        self.air_producer.currentIndexChanged.connect(lambda *_: self.active_engines.setMinimum(
+            len(self.rail.connected_engine_factories(self.air_producer.currentData()))))
         self.air_model, self.air_service, self.air_theatre, self.air_evidence = QLineEdit(), QLineEdit(), QLineEdit(), QLineEdit()
         self.air_confirmed = QCheckBox("Confirm factory operation, engine availability and the variant in the OB or OA")
+        self.air_isolated = QSpinBox()
+        self.air_isolated.setRange(0, self.view.turn_state["game_turn"])
+        self.air_isolated.setSpecialValueText("Connected to National Supply Source")
         self.air_status = self.status_label()
         form.addRow("Aircraft factory", self.air_producer)
-        form.addRow("Reviewed active engine factories", self.active_engines)
+        form.addRow("Connected engines in General Supply", self.active_engines)
         form.addRow("Aircraft variant", self.air_model)
         form.addRow("Receiving service", self.air_service)
         form.addRow("Receiving theatre", self.air_theatre)
+        form.addRow("Isolated since Game Turn", self.air_isolated)
         form.addRow(self.air_confirmed)
         form.addRow("OB or OA evidence", self.air_evidence)
         form.addRow(self.air_status)
@@ -235,13 +246,14 @@ class SovietRailDialog(QDialog):
             row = self.rail.air_production(
                 self.air_producer.currentData(), model=self.air_model.text(), service=self.air_service.text(),
                 theatre=self.air_theatre.text(), engines=self.active_engines.value(), confirmed=self.air_confirmed.isChecked(),
-                ruling=self.air_evidence.text(),
+                ruling=self.air_evidence.text(), isolated_since=self.air_isolated.value() or None,
             )
         except ValueError as error:
             self.air_status.setText(str(error))
             return
         don = " Don Basin Lend-Lease shortfall halved aircraft output." if row["don_shortfall"] else ""
-        self.air_status.setText(f"Posted {row['amount']} ARP for {self.air_model.text().strip()}.{don}")
+        destination = "local factory stock" if row.get("isolated_since") else "replacement pool"
+        self.air_status.setText(f"Recorded {row['amount']} ARP for {destination}.{don}")
         self.air_confirmed.setChecked(False)
 
     def add_capture(self, tab):

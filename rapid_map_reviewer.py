@@ -6,7 +6,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, BadZipFile, ZipFile
 import numpy as np
 
-from PySide6.QtCore import QPointF, Qt, Signal
+from PySide6.QtCore import QIODevice, QLockFile, QPointF, QSaveFile, Qt, Signal
 from PySide6.QtGui import (
     QColor,
     QFont,
@@ -517,6 +517,70 @@ class HexGridCard(QWidget):
         self.terr_btn.setStyleSheet(f"background-color: {color}; color: white; font-weight: bold;")
 
 
+def priority_findings(data):
+    """One stop per finding, with playable endpoints in saved order."""
+    if data.get("status") != "review_required" or not isinstance(data.get("groups"), list):
+        raise ValueError("Choose a grouped review action queue.")
+    findings = []
+    for group in sorted(data["groups"], key=lambda g: int(g["priority"])):
+        for row in group["items"]:
+            ends, refs = [], []
+            for board, sector, col, line in (row["keys"] if "keys" in row else [row["key"]]):
+                key = board, sector, col, line
+                region = next((r for r in barbarossa_grids[board]["regions"] if r["name"] == sector), None)
+                if region is None or type(col) is not int or type(line) is not int:
+                    raise ValueError(f"Invalid queue location {key}")
+                reference = f"{sector}:{printed_hex_number(region, col, line)}"
+                refs.append(f"{board} {reference}")
+                if is_playable_hex(*key):
+                    grid = region["grid"]
+                    ends.append(dict(key=key, ref=reference, grid=grid, center=hex_center(grid, col, line)))
+            if not ends:
+                raise ValueError(f"No playable endpoint for {refs}")
+            notes = [f"Priority {group['priority']} · {group['category'].replace('_', ' ')}", " ↔ ".join(refs)]
+            notes.extend(flag.replace("_", " ") for flag in row.get("flags", []))
+            if row.get("types"):
+                notes.append("Saved " + ", ".join(row["types"]))
+            if "missing" in row:
+                notes.append("Missing " + ", ".join(row["missing"]))
+            if "visual" in row:
+                notes.append(f"Saved {', '.join(row['saved'])} · visual {row['visual']} · graph {row['graph']}")
+            for bank in row.get("sides", []):
+                notes.append(f"Side {bank['side']} waterway {(bank.get('evidence') or {}).get('waterway', 'unrecorded')}")
+            findings.append(dict(ends=ends, priority=int(group["priority"]), note=" | ".join(notes),
+                                 refs=refs, prediction=row if group["category"] == "model_disagreement" else None))
+    if not findings:
+        raise ValueError("This queue contains no findings.")
+    return findings
+
+
+def record_model_review(path, finding, observed, queue_name):
+    """Upsert an explicit artwork verdict for this crossing and prediction pair."""
+    row = finding["prediction"]
+    record = dict(locations=finding["refs"], **row, observed=observed, queue=queue_name,
+                  reviewed_at=datetime.now().astimezone().isoformat(timespec="seconds"),
+                  wrong_models=[m for m in ("visual", "graph") if row[m] != observed])
+    def identity(entry):
+        return sorted(map(tuple, entry["keys"])), entry["visual"], entry["graph"]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    lock = QLockFile(str(path) + ".lock")
+    if not lock.tryLock(1000):
+        raise OSError("Another reviewer is saving the model-error report. Try again.")
+    try:
+        doc = json.loads(path.read_bytes()) if path.exists() else {"format": "reviewed-transport-model-errors",
+                                                                   "version": 1, "reviews": []}
+        if doc.get("format") != "reviewed-transport-model-errors" or doc.get("version") != 1:
+            raise ValueError("Unexpected model-error report format")
+        doc["reviews"] = [e for e in doc["reviews"] if identity(e) != identity(record)] + [record]
+        output = QSaveFile(str(path))
+        payload = json.dumps(doc, indent=2, ensure_ascii=False).encode("utf-8")
+        if not output.open(QIODevice.OpenModeFlag.WriteOnly) or output.write(payload) != len(payload) or not output.commit():
+            raise OSError(output.errorString())
+    finally:
+        lock.unlock()
+    return record
+
+
 class RapidMapReviewer(QMainWindow):
     def __init__(self, *, assisted_review=False, blind_review=False):
         super().__init__()
@@ -529,6 +593,7 @@ class RapidMapReviewer(QMainWindow):
         self.load_saved_terrain()
         self.load_saved_transport()
 
+        self.action_findings = []
         self.current_board_id = None
         self.current_board_image = None
         self.queue = []
@@ -605,6 +670,21 @@ class RapidMapReviewer(QMainWindow):
         review_bar = QHBoxLayout()
         review_bar.addWidget(self.status_label, 1)
         review_bar.addWidget(self.proposal_btn)
+        action_button = QPushButton("Load Priority Queue…")
+        action_button.clicked.connect(self.choose_action_queue)
+        review_bar.addWidget(action_button)
+        self.priority_combo = QComboBox()
+        self.priority_combo.activated.connect(lambda i: self.select_finding(self.priority_combo.itemData(i)))
+        self.priority_combo.hide()
+        review_bar.addWidget(self.priority_combo)
+        self.endpoint_btn = QPushButton("Other endpoint")
+        self.endpoint_btn.clicked.connect(lambda: self.select_finding(self.index, 1 - self.endpoint_index))
+        self.endpoint_btn.hide()
+        review_bar.addWidget(self.endpoint_btn)
+        self.verdict_btn = QPushButton("Record model result…")
+        self.verdict_btn.clicked.connect(self.review_model_result)
+        self.verdict_btn.hide()
+        review_bar.addWidget(self.verdict_btn)
         self.blind_review = blind_review
         self.proposal_btn.setVisible(not blind_review)
         self.assisted_review = assisted_review and not blind_review
@@ -984,6 +1064,85 @@ class RapidMapReviewer(QMainWindow):
 
         self.transport_connections = new_conns
 
+    def choose_action_queue(self):
+        default = project_dir / "audits/edge_transport_net/rapid_review_queue.json"
+        filename, _ = QFileDialog.getOpenFileName(self, "Load priority review queue", str(default), "JSON (*.json)")
+        if filename:
+            self.load_action_queue(filename)
+
+    def set_queue_controls(self, active):
+        self.verdict_btn.hide()
+        for control in (self.filter_combo, self.jump_input, self.proposal_btn):
+            control.setEnabled(not active)
+        self.endpoint_btn.hide()
+        if active:
+            self.mode_btn.setEnabled(False)
+            self.bulk_btn.setEnabled(False)
+        self.priority_combo.setVisible(active)
+
+    def load_action_queue(self, filename):
+        try:
+            findings = priority_findings(json.loads(Path(filename).read_text(encoding="utf-8-sig")))
+        except (AttributeError, KeyError, TypeError, ValueError, OSError) as error:
+            QMessageBox.warning(self, "Priority queue", str(error))
+            return
+        self.mode_btn.setChecked(False)
+        self.filter_combo.setCurrentIndex(6)
+        self.all_board_predictions = []
+        self.action_findings = findings
+        self.action_queue_name = Path(filename).name
+        self.queue = [f["ends"][0] for f in findings]
+        self.priority_combo.clear()
+        for i, finding in enumerate(findings):
+            if i == 0 or finding["priority"] != findings[i-1]["priority"]:
+                self.priority_combo.addItem(f"Priority {finding['priority']}", i)
+        self.set_queue_controls(True)
+        self.select_finding(0)
+
+    def select_finding(self, index, endpoint=0):
+        finding = self.action_findings[index]
+        item = finding["ends"][endpoint]
+        board, _, col, row = item["key"]
+        if self.current_board_id != board or self.current_board_image is None:
+            path = project_dir / "assets/maps" / barbarossa_grids[board]["filename"]
+            image = QImage(str(path))
+            if image.isNull():
+                self.queue = []
+                self.action_findings = []
+                self.set_queue_controls(False)
+                self.refresh_view()
+                QMessageBox.warning(self, "Priority queue", f"Cannot open {path}")
+                return
+            self.current_board_id, self.current_board_image = board, image
+        self.board_combo.setCurrentText(board)
+        if "pred" not in item:
+            item["pred"] = analyze_hex_complete(self.current_board_image, item["grid"], col, row) or dict(
+                terrain=[], surface="Land", has_settlement=False, escarpment_sides={}, transport_sides={})
+        self.index, self.endpoint_index = index, endpoint
+        self.priority_combo.setCurrentText(f"Priority {finding['priority']}")
+        self.queue[index] = item
+        self.endpoint_btn.setVisible(len(finding["ends"]) == 2)
+        self.verdict_btn.setVisible(finding["prediction"] is not None)
+        self.refresh_view()
+
+    def review_model_result(self):
+        finding = self.action_findings[self.index]
+        row = finding["prediction"]
+        choices = list(dict.fromkeys([row["visual"], row["graph"], *TRANSPORT_CHOICES, "Metalled Road"]))
+        observed, ok = QInputDialog.getItem(self, "Record artwork review",
+            "Which transport type is printed on this crossing? Choose None for no crossing.",
+            ["Select observed type", *choices], 0, False)
+        if not ok or observed not in choices:
+            return
+        try:
+            record = record_model_review(project_dir / "audits/edge_transport_net/neon_model_errors.json",
+                                        finding, observed, self.action_queue_name)
+        except (KeyError, TypeError, ValueError, OSError) as error:
+            QMessageBox.warning(self, "Model review", str(error))
+            return
+        self.status_label.setText("Recorded for Neon: " + ", ".join(record["wrong_models"])
+                                  + " model error at " + " ↔ ".join(finding["refs"]))
+
     def load_model_proposals(self):
         if self.blind_review:
             return
@@ -1068,6 +1227,8 @@ class RapidMapReviewer(QMainWindow):
 
         self.current_board_id = bid
         self.current_board_image = QImage(str(img_path))
+        self.action_findings = []
+        self.set_queue_controls(False)
         w, h = self.current_board_image.width(), self.current_board_image.height()
 
         self.all_board_predictions = []
@@ -1196,8 +1357,8 @@ class RapidMapReviewer(QMainWindow):
         review_terrain = not unfinished or existing.get("review_status") != "Verified"
         review_transport = not unfinished or existing.get("transport_review_status") != "Verified"
         review_ground = not unfinished or not terrain_component_verified(existing)
-        self.accept_terrain_btn.setEnabled(not terrain_component_verified(existing))
-        self.accept_transport_btn.setEnabled(existing.get("transport_review_status") != "Verified")
+        self.accept_terrain_btn.setEnabled(bool(self.action_findings) or not terrain_component_verified(existing))
+        self.accept_transport_btn.setEnabled(bool(self.action_findings) or existing.get("transport_review_status") != "Verified")
         model = self.model_proposals.get(key, {})
         lake_model = model.get("lake_symbol") or {}
         lake = lake_model.get("suggestion")
@@ -1228,6 +1389,8 @@ class RapidMapReviewer(QMainWindow):
             + f"| Auto: {', '.join(pred['terrain']) or 'Needs terrain review'}"
         )
 
+        if self.action_findings:
+            self.status_label.setText(self.status_label.text() + "\n" + self.action_findings[self.index]["note"])
         self.image_label.current_item = item
         self.image_label.current_radius = self.crop_radius
         self.image_label.setPixmap(self.render_hex_pixmap(item, self.crop_radius, 540))
@@ -1261,7 +1424,7 @@ class RapidMapReviewer(QMainWindow):
             s_data = saved_sides.get(s_str, {})
             ctrl = self.side_controls[s_str]
 
-            tr_val = saved_tr.get(s_str) or ("None" if unfinished else pred["transport_sides"].get(s_str, "None"))
+            tr_val = saved_tr.get(s_str) or ("None" if unfinished or self.action_findings else pred["transport_sides"].get(s_str, "None"))
             ctrl["transport"].setCurrentText(tr_val)
             ctrl["transport"].setToolTip(hints.get(s_str, ""))
             for field, widget in ctrl.items():
@@ -1573,7 +1736,11 @@ class RapidMapReviewer(QMainWindow):
         if not self.queue:
             self.refresh_view()
             return
-        self.index = max(0, min(len(self.queue) - 1, self.index + delta))
+        index = max(0, min(len(self.queue) - 1, self.index + delta))
+        if self.action_findings:
+            self.select_finding(index)
+            return
+        self.index = index
         self.refresh_view()
 
     def bulk_save_board(self):
@@ -1614,8 +1781,11 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--assisted-review", action="store_true", help="Enable read-only shared-edge evidence")
     mode.add_argument("--blind-review", action="store_true", help="Hide shared-edge evidence (default)")
+    parser.add_argument("--review-queue", type=Path, help="Open a grouped cross-board priority queue")
     args = parser.parse_args()
     win = RapidMapReviewer(assisted_review=args.assisted_review, blind_review=args.blind_review)
+    if args.review_queue:
+        win.load_action_queue(args.review_queue)
     win.show()
     app.exec()
 

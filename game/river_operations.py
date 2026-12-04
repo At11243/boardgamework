@@ -150,6 +150,8 @@ class RiverOperations:
                 or not self._stacking(site, uid, side, printed - unit["nsp_losses"] + points)):
             raise ValueError("Record eligible replacement points, a unique arrival authority, and room at the shipyard.")
         after = {**unit, "hex_key": site, "stack_order": self._stack_order(site) if unit["hex_key"] is None else unit["stack_order"]}
+        if unit["hex_key"] is None:
+            after = self.view._ground_supply_assessment(after, "General")
         after.pop("off_map_location", None)
         after["nsp_losses"] -= points
         if not after["nsp_losses"]:

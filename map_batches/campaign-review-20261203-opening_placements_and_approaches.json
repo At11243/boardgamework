@@ -1,0 +1,1516 @@
+{
+  "source": "native_ob_placements_and_first_crossings_20261203",
+  "scope": "June II 1941 guided placement hexes and first connected approaches. No opening scenario rows or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "inventory": {
+    "fixed": {
+      "complete": 97,
+      "details,transport": 101,
+      "details,terrain,transport": 1,
+      "details,terrain": 1,
+      "details": 19
+    },
+    "option_not_fixed": {
+      "details,transport": 41,
+      "details": 4,
+      "complete": 10,
+      "details,terrain,transport": 1
+    },
+    "all_placement": {
+      "complete": 107,
+      "details,transport": 142,
+      "details": 23,
+      "details,terrain,transport": 2,
+      "details,terrain": 1
+    },
+    "linked_approaches": {
+      "complete": 413,
+      "details,terrain,transport": 49,
+      "details,terrain": 29,
+      "details,transport": 6
+    },
+    "unlinked_neighbors": {
+      "details,terrain,transport": 188,
+      "complete": 467,
+      "details,terrain": 40,
+      "details": 2,
+      "details,transport": 5
+    }
+  },
+  "unresolved_ob_rows": 82,
+  "off_map_options": 61,
+  "nonplayable_options": [
+    {
+      "id": "axis-ost-light-aa-battalion-237509",
+      "unit": "Ost Light AA Battalion",
+      "source": "axis",
+      "printed_page": 7,
+      "pdf_page": 8,
+      "hex": [
+        "Map 8",
+        "FB-OF",
+        0,
+        47
+      ],
+      "reference": "OF:1250"
+    },
+    {
+      "id": "axis-116-heavy-aa-battalion-237436",
+      "unit": "116 Heavy AA Battalion",
+      "source": "axis",
+      "printed_page": 7,
+      "pdf_page": 8,
+      "hex": [
+        "Map 8",
+        "FB-OF",
+        0,
+        47
+      ],
+      "reference": "OF:1250"
+    }
+  ],
+  "enlarged_candidates": [
+    6,
+    8,
+    9,
+    14,
+    58,
+    59,
+    200,
+    234,
+    242,
+    246,
+    252
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29181,
+    "terrain_verified": 29603,
+    "details_verified": 29203,
+    "transport_verified": 30511
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29186,
+    "terrain_verified": 29605,
+    "details_verified": 29209,
+    "transport_verified": 30513
+  },
+  "remaining_playable": 5116,
+  "edits": [
+    {
+      "key": [
+        "Map 5",
+        "FB-PG",
+        49,
+        58
+      ],
+      "reference": "FB-PG:0723",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-padliski-cd",
+          "unit": "Padliski Coastal Defence (Level 1/1)",
+          "source": "soviet",
+          "printed_page": 14,
+          "pdf_page": 15,
+          "reference": "PG:0723",
+          "label": "Padliski",
+          "map_evidence": "Map 5 shows the Padliski coastal point and anchor in PG:0723.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_tail\\read-6.png",
+      "native_panel_sha256": "5043fcbb062595893fde82d211527c84e95b1129dbc933a28d194f457ba3b8ce",
+      "native_observation": "Native Padilski diamond and unboxed anchor. The gray paired railway enters the opposite hex on side 1, through the land tip well inside both vertices. Soviet OB spells this Padliski.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            48,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            49,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            50,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            50,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            49,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            48,
+            58
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Clear"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "transport_review_status": "Verified",
+        "weather_zone": "CC16",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_coastal_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Padilski"
+        },
+        "settlement_component_verification_source": "native_ob_placements_and_first_crossings_20261203",
+        "port": {
+          "type": "Small Port",
+          "name": "Padilski",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_component_verification_source": "native_ob_placements_and_first_crossings_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_placements_and_first_crossings_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-QH",
+        1,
+        90
+      ],
+      "reference": "FB-QH:0920",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-yokhanga-cd",
+          "unit": "Yokhanga Coastal Defence (Level 1)",
+          "source": "soviet",
+          "printed_page": 11,
+          "pdf_page": 12,
+          "reference": "QH:0920",
+          "label": "Yokhanga",
+          "map_evidence": "Map 5 puts the Yokhanga coastal point of interest and anchor in QH:0920.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_tail\\read-8.png",
+      "native_panel_sha256": "5863fe65a8cb0ed004847d190c5543264480c99e210844c18906582dd916d3cd",
+      "native_observation": "The Yokhanga diamond, unboxed anchor and printed 3 sit wholly within QH:0920. The dashed Track crosses side 2 to the coastal neck. The number identifies the Type 3 naval base.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 5",
+            "FB-QH",
+            0,
+            91
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 5",
+            "FB-QH",
+            1,
+            91
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 5",
+            "FB-QH",
+            2,
+            91
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 5",
+            "FB-QH",
+            2,
+            90
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 5",
+            "FB-QH",
+            1,
+            89
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 5",
+            "FB-QH",
+            0,
+            90
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Clear"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "transport_review_status": "Verified",
+        "weather_zone": "A45",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_coastal_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Yokhanga"
+        },
+        "settlement_component_verification_source": "native_ob_placements_and_first_crossings_20261203",
+        "port": {
+          "type": "Small Port",
+          "name": "Yokhanga",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": "3",
+          "shipbuilding_capacity": null
+        },
+        "port_component_verification_source": "native_ob_placements_and_first_crossings_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_placements_and_first_crossings_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-QH",
+        7,
+        94
+      ],
+      "reference": "FB-QH:1314",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-ponoy-cd",
+          "unit": "Ponoy Coastal Defence (Level 0/2)",
+          "source": "soviet",
+          "printed_page": 11,
+          "pdf_page": 12,
+          "reference": "QH:1314",
+          "label": "Korabelnoye",
+          "map_evidence": "Map 5 puts the Korabelnoye coastal point of interest in QH:1314, east of the Ponoy point.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_tail\\read-9.png",
+      "native_panel_sha256": "4cc19066d791fb19ff12746769a975f06d619ae05609b23e8435c3684a01415e",
+      "native_observation": "A named hollow diamond lies on the east bank and a dashed Track crosses the west shared side. The coastal blue waterway along that side requires subtype adjudication, so whole details stay pending.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 5",
+            "FB-QH",
+            6,
+            95
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 5",
+            "FB-QH",
+            7,
+            95
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 5",
+            "FB-QH",
+            8,
+            95
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 5",
+            "FB-QH",
+            8,
+            94
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 5",
+            "FB-QH",
+            7,
+            93
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 5",
+            "FB-QH",
+            6,
+            94
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Clear"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "transport_review_status": "Verified",
+        "weather_zone": "SA24",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_coastal_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Korabelnoye"
+        },
+        "settlement_component_verification_source": "native_ob_placements_and_first_crossings_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        13,
+        59
+      ],
+      "reference": "FB-PF:0837",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-fixed-pf-0837-4a-240228",
+          "unit": "4A Corps HQ",
+          "source": "soviet",
+          "printed_page": 15,
+          "pdf_page": 16,
+          "reference": "PF:0837",
+          "label": "Iwacewicze",
+          "map_evidence": "Map 8 shows Iwacewicze in the printed PF:0837 hex.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-pf-0837-205m-240191",
+          "unit": "205m Reduced Mechanised Division",
+          "source": "soviet",
+          "printed_page": 15,
+          "pdf_page": 16,
+          "reference": "PF:0837",
+          "label": "Iwacewicze",
+          "map_evidence": "Map 8 shows Iwacewicze in the printed PF:0837 hex.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-pf-0837-455-239240",
+          "unit": "455 Artillery Regiment",
+          "source": "soviet",
+          "printed_page": 15,
+          "pdf_page": 16,
+          "reference": "PF:0837",
+          "label": "Iwacewicze",
+          "map_evidence": "Map 8 shows Iwacewicze in the printed PF:0837 hex.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-pf-0837-120-239271",
+          "unit": "120 Artillery Regiment",
+          "source": "soviet",
+          "printed_page": 15,
+          "pdf_page": 16,
+          "reference": "PF:0837",
+          "label": "Iwacewicze",
+          "map_evidence": "Map 8 shows Iwacewicze in the printed PF:0837 hex.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_tail\\read-14.png",
+      "native_panel_sha256": "205a086b03b7d41dea499ba4848d3865723fe7584f31f932faab5d5d5efb4150",
+      "native_context": "tmp\\map_opening_tail\\context-14.png",
+      "native_context_sha256": "7c65b088c164d67ec19db3107f38504c36497e0db6fc98aa06746ce1b9406328",
+      "native_observation": "Iwacewicze diamond in PF:0837 and paired gray railway on sides 0 and 4. Spaced dashes cross side 5 into PF:0838; the Track reaches the station without coinciding with the rail or hex grid.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            12,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            13,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            14,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            14,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            13,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            12,
+            59
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC17",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Iwacewicze"
+        },
+        "settlement_component_verification_source": "native_ob_placements_and_first_crossings_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_placements_and_first_crossings_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-PG",
+        69,
+        57
+      ],
+      "reference": "FB-PG:0603",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-448-artillery",
+          "unit": "448 Semi-motorized Artillery Regiment",
+          "source": "soviet",
+          "printed_page": 12,
+          "pdf_page": 13,
+          "reference": "PG:0603",
+          "label": "Paneve’sys",
+          "map_evidence": "Map 5 shows the Panevėžys town circle and 0603 at the rail junction.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_tail\\read-58.png",
+      "native_panel_sha256": "22c16c2394d3527a58c05284333df09fef6855c3de2687972bb89ab4bec50d20",
+      "native_observation": "Hollow urban circle on uninterrupted terrain; no positive boundary details. Two southwestern and northwestern route branches still need subtype reconciliation. Transport remains pending.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            68,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            69,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            70,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            70,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            69,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            68,
+            57
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "weather_zone": "CC14",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_riga_jelgava_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Large Town",
+          "name": "Panevėžys"
+        },
+        "settlement_component_verification_source": "native_ob_placements_and_first_crossings_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_placements_and_first_crossings_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        28,
+        72
+      ],
+      "reference": "FB-PF:2122",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            28,
+            71
+          ],
+          "kind": "Broad Gauge High Cap RR",
+          "side_at_site": 1
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            29,
+            72
+          ],
+          "kind": "Broad Gauge High Cap RR",
+          "side_at_site": 5
+        }
+      ],
+      "native_panel": "tmp\\map_opening_tail\\read-242.png",
+      "native_panel_sha256": "0f2eec3d8eb76b624608a31ea445112589540ff7c8413ecca0b8347306cbf3f1",
+      "native_observation": "Open circle and printed Fastov name. Native steppe tufts; Irpin blue line follows sides 0 and 5 and the saved opposing sides agree Minor River. The four native transport arms match the existing crossings to the two opening sites and the other adjacent hexes.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            27,
+            72
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            28,
+            73
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            29,
+            72
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            29,
+            71
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            28,
+            71
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            27,
+            71
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "ST2",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Large Town",
+          "name": "Fastov"
+        },
+        "settlement_component_verification_source": "native_ob_placements_and_first_crossings_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_placements_and_first_crossings_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_placements_and_first_crossings_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_placements_and_first_crossings_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        38,
+        90
+      ],
+      "reference": "FB-QF:0813",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-QF",
+            39,
+            89
+          ],
+          "kind": "Broad Gauge High Cap RR",
+          "side_at_site": 0
+        }
+      ],
+      "native_panel": "tmp\\map_opening_tail\\read-252.png",
+      "native_panel_sha256": "69fcbadb35e9bcf043cb4eea0efd0a371064b3f442837f04f1beadc50a05918a",
+      "native_context": "tmp\\map_opening_tail\\context-252.png",
+      "native_context_sha256": "8f86b01f6eaf7374545298a84e719216cc820b0e03a8597f1fffca7eb62e5852",
+      "native_observation": "Open circle and Synelnykove label inside the steppe hex. The paired gray railway has four arms, including the leg through side 1 into FB-QF:0913. The southwest arm is the Vilniansk opening-site approach.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            37,
+            90
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            38,
+            91
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            39,
+            90
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            39,
+            89
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            38,
+            89
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            37,
+            89
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST3",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Large Town",
+          "name": "Synelnykove"
+        },
+        "settlement_component_verification_source": "native_ob_placements_and_first_crossings_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_placements_and_first_crossings_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_placements_and_first_crossings_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_placements_and_first_crossings_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    }
+  ],
+  "connections_added": [
+    {
+      "source_key": [
+        "Map 5",
+        "FB-PG",
+        49,
+        58
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 5",
+        "FB-PG",
+        49,
+        59
+      ],
+      "target_side": 4,
+      "type": "Broad Gauge High Cap RR",
+      "source_reference": "FB-PG:0723",
+      "target_reference": "FB-PG:0823",
+      "review_case": 6
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "FB-QH",
+        1,
+        90
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 5",
+        "FB-QH",
+        2,
+        91
+      ],
+      "target_side": 5,
+      "type": "Track",
+      "source_reference": "FB-QH:0920",
+      "target_reference": "FB-QH:0919",
+      "review_case": 8
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "FB-QH",
+        7,
+        94
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 5",
+        "FB-QH",
+        7,
+        93
+      ],
+      "target_side": 1,
+      "type": "Track",
+      "source_reference": "FB-QH:1314",
+      "target_reference": "FB-QH:1214",
+      "review_case": 9
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        13,
+        59
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        12,
+        59
+      ],
+      "target_side": 2,
+      "type": "Track",
+      "source_reference": "FB-PF:0837",
+      "target_reference": "FB-PF:0838",
+      "review_case": 14
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-QF",
+        38,
+        90
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 8",
+        "FB-QF",
+        38,
+        91
+      ],
+      "target_side": 4,
+      "type": "Broad Gauge High Cap RR",
+      "source_reference": "FB-QF:0813",
+      "target_reference": "FB-QF:0913",
+      "review_case": 252
+    }
+  ],
+  "backup": "mapping_backups\\before-opening-placements-and-approaches-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 05.BHB.png": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868",
+    "assets\\maps\\Map 08.HFB.png": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+  },
+  "input_sha256": {
+    "map_terrain.json": "a9abddbc53db9d64983500face08e147cdf288044a7d1451ba3d814cc4b5399b",
+    "map_transport.json": "48f0d6b1340cc1d409dcd63be2a1bdb748eb1201874dbf664d9dce4223a94a25",
+    "AI\\verification-queue.json": "1208ac0a012df906a01c8b11a951af3c874c9efc0c40b37f2ef03bb0b3b40c54",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "d251647a8d3eb101fdcc27d9c2564a5a7c8a9b30338447e2b667399cfd2ca644",
+    "map_transport.json": "58ab78fe842752a840a5632aa54d690b492936c085b15b368ea168de0a272e92",
+    "AI\\verification-queue.json": "90587595e8a9ac51f131c940a6d1231e0fd04db8071b3500b81f95752f406bb3"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-QH:1314": "Blue channel subtype along side 4 remains open. The diamond and Track are verified independently.",
+    "FB-PG:0602": "Additional rail and road arms in the printed Kedainiai junction still need full crossing checks.",
+    "FB-PG:0603": "Two western branches have mismatches with saved route coverage; only the printed settlement and clean sides were approved.",
+    "FB-QF:0222": "Broad-gauge low-capacity railway continues beyond the saved edge; the opposite continuation and classification as a whole were not verified.",
+    "FB-PF:1040": "Two printed points occupy one hex and the display model holds one settlement. Review how to retain both appropriately.",
+    "FB-PF:0318": "Rail crosses northwest in the artwork and diverges from the existing saved west link. Do not overwrite the reviewed endpoint without adjudication."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 100
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 10
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 110
+    },
+    "first_linked_neighbor": {
+      "total": 500,
+      "verified": 416
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

@@ -3,6 +3,7 @@
 from collections import defaultdict
 
 from game.action_history import append_event
+from game.airbases import AirbaseOperations
 from maps.mapping_fields import terrain_component_verified
 from rules.sides import nationality_key
 
@@ -36,7 +37,9 @@ class TerritoryReview:
         if (props.get("details_review_status") != "Verified" and props.get("review_status") != "Verified"
                 or settlement not in SETTLEMENTS):
             raise ValueError("Verify the hex details and settlement before checking ZOI ownership.")
-        if settlement in CITIES or any(unit.get("airfield") for unit in view.units.values() if unit["hex_key"] == key):
+        if (settlement in CITIES or AirbaseOperations(view, key).initial() or any(
+                unit.get("hex_key") == key and (unit.get("airfield") or unit.get("air_base"))
+                for unit in view.units.values())):
             raise ValueError("ZOI alone cannot take a city or airbase.")
         definitions = view.load_unit_definitions_lookup()
         occupants = defaultdict(list)
@@ -88,7 +91,8 @@ class TerritoryReview:
         view = self.view
         nations = {row["nation_id"]: row for row in view.player_setup["nations"] if row.get("kind", "nation") == "nation"}
         conqueror = nations.get(conqueror_id, {})
-        side = conqueror.get("allegiance")
+        identity = view.campaign_identity()
+        side = identity.side(conqueror_id)
         if side not in OPPOSING_SIDE or nationality_key(territory) == nationality_key(conqueror["name"]):
             raise ValueError("Choose a different, belligerent conquering nation.")
         designated = nationality_key(territory)
@@ -96,6 +100,22 @@ class TerritoryReview:
                 if designated and nationality_key(view.starting_nationality(key) or "") == designated]
         if not keys:
             raise ValueError("Select a hex with the surrendering territory's starting nationality.")
+        sites = set(keys)
+        loyal_nation = identity.nation_id(territory)
+        from game.national_surrender import seat_status
+
+        national = seat_status(view)[1].get(loyal_nation)
+        if national and national["payload"]["operation"] != "exile":
+            raise ValueError("Use Government and National Surrender for the recorded treaty and its territory timing.")
+        definitions = view.load_unit_definitions_lookup()
+        for unit in view.units.values():
+            if unit.get("hex_key") not in sites:
+                continue
+            definition = definitions.get(unit["type_id"], {})
+            nationality = definition.get("nationality") or ""
+            loyal = identity.nation_id(nationality) == loyal_nation if loyal_nation else nationality_key(nationality) == designated
+            if loyal and view.regular_occupation_face(unit, definition):
+                raise ValueError(f"Loyal regular ground counter {unit['name']} still occupies the territory.")
         return self.apply("surrender", keys, side, ruling=ruling, territory=territory, conqueror=conqueror["name"],
                           outcome=outcome, last_loyal_turn=list(last_loyal_turn))
 

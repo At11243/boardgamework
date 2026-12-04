@@ -2,6 +2,7 @@
 from copy import deepcopy
 
 from counters.counter_faces import face_pixmap
+from game.movement_sequence import sortie
 from game.action_history import append_event, replacement_history
 from game.air_transfer import AirMission
 from game.air_mission_defense import AirMissionDefense
@@ -21,8 +22,8 @@ class AirSupply(AirMission):
     def stock_choices(self, site):
         side = phasing_side(self.view.turn_state)
         entries = self.entries()
-        result = [("gsp", nation, "") for (owner, nation, key), (_, gsp) in supply_balances(entries).items()
-                  if owner == side and key == site and gsp > 0]
+        result = [(resource, nation, "") for (owner, nation, key), (lp, gsp) in supply_balances(entries).items()
+                  if owner == side and key == site for resource, amount in (("gsp", gsp), ("lp", lp)) if amount > 0]
         result.extend(("infantry", nation, service) for (owner, nation, service, key), srps in infantry_air_stock(entries).items()
                       if owner == side and key == site and srps > 0)
         return sorted(result)
@@ -49,7 +50,8 @@ class AirSupply(AirMission):
             raise ValueError("Confirm whether the aircraft are assigned to an Air Quartermaster.")
         resource, nation, service = identity
         amount = to_fraction(amount)
-        if amount <= 0 or (operation == "airdrop" and (resource != "gsp" or amount.denominator != 1)):
+        if amount <= 0 or resource == "lp" and amount.denominator != 1 or (
+                operation == "airdrop" and (resource != "gsp" or amount.denominator != 1)):
             raise ValueError("Enter a positive supply load. Airdrops carry whole GSPs only.")
         origin = view.selected_hex_key
         aircraft, loads = [], []
@@ -77,9 +79,9 @@ class AirSupply(AirMission):
             [origin, waypoint, destination] if waypoint and waypoint not in (origin, destination) else [origin, destination])
         distance = 0
         for left, right in zip(points, points[1:]):
-            segment = self.distances(left, [right], maximum).get(right)
+            segment = self.flight_distances(left, [right], maximum, aircraft).get(right)
             if segment is None:
-                raise ValueError("The destination is outside the reviewed aircraft range.")
+                raise ValueError("Review aircraft range and neutral overflight permission along the supply route.")
             distance += segment
         weather = view.evaluate_hex_weather(destination).get("value") or {}
         if weather.get("temperature") not in ("H", "C", "F"):
@@ -88,10 +90,15 @@ class AirSupply(AirMission):
         _, capacity = air_supply_capacity(distance, loads, freezing, operation, resource)
         if amount > capacity:
             raise ValueError(f"These aircraft can carry {format_fraction(capacity)} to this destination.")
-        return aircraft, {"side": side, "nation": nation, "service": service, "window": window, "operation": operation,
-                          "resource": resource, "amount": str(amount), "capacity": str(capacity), "distance": distance,
-                          "freezing": freezing, "aqm_assignment": aqm, "aircraft_loads": loads,
-                          "origin": list(origin), "destination": list(destination)}
+        row = {"side": side, "nation": nation, "service": service, "window": window, "operation": operation,
+               "resource": resource, "amount": str(amount), "capacity": str(capacity), "distance": distance,
+               "freezing": freezing, "aqm_assignment": aqm, "aircraft_loads": loads,
+               "origin": list(origin), "destination": list(destination)}
+        if resource == "lp":
+            from game.supply_profiles import emplaced_terminal
+
+            row["delay_lp"] = bool(emplaced_terminal(view, nation, origin) and emplaced_terminal(view, nation, destination))
+        return aircraft, row
 
     def fly(self, aircraft_ids, operation, identity, amount, destination, *, ruling, modifier=0, aqm=False,
             manual_faces=None, defense=None, defense_faces=None, contacts=None, escort=None):
@@ -112,6 +119,9 @@ class AirSupply(AirMission):
             contacts = self.contact_settings(contacts, destination)
         aircraft, row = self.quote(aircraft_ids, operation, identity, amount, destination, aqm=aqm, waypoint=waypoint,
                                    contacts=contacts or ())
+        escort_id = escort if contacts is not None else (defense or {}).get("escort")
+        flight_ids = [*aircraft_ids, escort_id] if escort_id else aircraft_ids
+        order = sortie(view, row["side"], f"air_supply:{operation}", flight_ids, destination)
         if not ruling.strip() or type(modifier) is not int:
             raise ValueError("Record the reviewed route, operating conditions and any disruption DRM.")
         mission = {"kind": "airlift" if operation == "airlift" else "airdrop", "player_turn": row["window"][:2]}
@@ -160,7 +170,7 @@ class AirSupply(AirMission):
         if operation == "airdrop" and contacts is None:
             release(delivered)
         payload = {**row, "delivered": str(delivered), "modifier": modifier, "rolls": rolls,
-                   "ruling": ruling.strip(), "counter_changes": changes}
+                   "ruling": ruling.strip(), "counter_changes": changes, **order}
         planned = row.get("requested_amount", row["amount"])
         description = f"{format_fraction(delivered)} of {planned} {identity[0].upper()} delivered to {view.mapped_hex_reference(destination)}"
         append_event(view.action_history, "air_supply", payload, description)
@@ -182,12 +192,15 @@ class AirSupply(AirMission):
                     or any(not isinstance(fighter, dict) or not isinstance(fighter.get("id"), str) for fighter in row["fighters"])):
                 raise ValueError("Record the contact's leg and assigned interceptors.")
             leg = row["leg"]
+            adjacent = row.get("dtm_adjacent_aa")
+            if adjacent is not None and (leg != "target" or type(adjacent) is not int or adjacent < 0):
+                raise ValueError("Review the strongest single adjacent AA hex for a determined drop at the target.")
             raw = row.get("site")
             if leg != "target" and (not isinstance(raw, (list, tuple)) or len(raw) != 4):
                 raise ValueError("Choose an on-map hex for the mid-course contact.")
             site = destination if leg == "target" else self.view.canonical_hex_key(raw)
             if (leg != "target" and site in (origin, destination)
-                    or not row["fighters"] and not row.get("aa")
+                    or not row["fighters"] and not row.get("aa") and adjacent is None
                     or checked and LEGS.index(leg) < LEGS.index(checked[-1]["leg"])):
                 raise ValueError("Order mid-course contacts before or after the target, and assign at least one defense per contact.")
             if checked and (leg, site) == (checked[-1]["leg"], checked[-1]["site"]):
@@ -197,6 +210,10 @@ class AirSupply(AirMission):
                 prior["fighters"] = [*prior["fighters"], *row["fighters"]]
                 if row.get("aa"):
                     prior.update(aa=row["aa"], aa_drm=row.get("aa_drm"))
+                if adjacent is not None:
+                    if prior.get("dtm_adjacent_aa", adjacent) != adjacent:
+                        raise ValueError("Use one adjacent AA review for the determined drop.")
+                    prior["dtm_adjacent_aa"] = adjacent
             else:
                 checked.append({**row, "site": site})
         return checked

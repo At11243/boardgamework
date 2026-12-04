@@ -2,7 +2,7 @@
 from PySide6.QtWidgets import QComboBox, QDialog, QFormLayout, QLabel, QLineEdit, QPushButton
 
 from game.naval_intelligence import NavalIntelligence
-from rules.naval_intelligence import NIM_KINDS
+from rules.naval_intelligence import NIM_KINDS, nim_quota
 from rules.turn_sequence import phasing_side
 
 
@@ -24,7 +24,7 @@ class NavalIntelligenceDialog(QDialog):
         form.addRow("Intelligence service", self.agency)
         form.addRow("Recorded result", self.result)
         form.addRow("Contact type", self.category)
-        form.addRow("Task group or port", self.target)
+        form.addRow("Target or port watch", self.target)
         form.addRow("Reviewed evidence", self.ruling)
         form.addRow(self.status)
         form.addRow(self.roll, self.assign)
@@ -41,7 +41,8 @@ class NavalIntelligenceDialog(QDialog):
         self.category.blockSignals(True)
         self.category.clear()
         used = self.model.ledger().used
-        for key, allowance in row.get("allowance", {}).items():
+        for key in NIM_KINDS if row else ():
+            allowance = nim_quota(row, key)
             remaining = "All" if allowance == "all" else allowance - used.get((search_id, key), 0)
             if remaining:
                 self.category.addItem(f"{NIM_KINDS[key]} · {remaining} available", key)
@@ -60,7 +61,7 @@ class NavalIntelligenceDialog(QDialog):
                 self.target.addItem(state["name"], uid)
             site = self.view.selected_hex_key
             enemy = "axis" if side == "allied" else "allied"
-            if not targets and self.model.groups.verified_port(site, enemy):
+            if category != "submarine" and not targets and self.model.groups.verified_port(site, enemy):
                 self.target.addItem(f"Watch port {self.view.mapped_hex_reference(site)}", None)
         self.assign.setEnabled(self.target.count() > 0)
 

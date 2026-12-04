@@ -1,0 +1,1348 @@
+{
+  "source": "native_ob_wilno_and_grodno_approaches_20261203",
+  "scope": "June II 1941 guided placement hexes and first connected approaches. No opening scenario rows or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29267,
+    "terrain_verified": 29674,
+    "details_verified": 29312,
+    "transport_verified": 30622
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29268,
+    "terrain_verified": 29679,
+    "details_verified": 29314,
+    "transport_verified": 30625
+  },
+  "remaining_playable": 5034,
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PG",
+        0,
+        62
+      ],
+      "reference": "FB-PG:1000",
+      "before": {
+        "weather_zone": "CC14",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "2": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "border": "Internal Border"
+          },
+          "3": {
+            "border": "International Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 301,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        2,
+        60
+      ],
+      "reference": "FB-PF:0948",
+      "before": {
+        "weather_zone": "CC14",
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "hexsides": {
+          "4": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "settlement": {
+          "type": "Major City",
+          "name": "Wilno"
+        },
+        "settlement_component_verification_source": "native_ob_izmail_and_wilno_fixed_sites_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_izmail_and_wilno_fixed_sites_20261203"
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 301,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PG",
+        0,
+        61
+      ],
+      "reference": "FB-PG:0900",
+      "before": {
+        "weather_zone": "CC14",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "border": "International Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 301,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        1,
+        60
+      ],
+      "reference": "FB-PF:0949",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            2,
+            60
+          ],
+          "reference": "FB-PF:0948",
+          "kind": "High Capacity Railway"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_vilna_outer\\read-301.png",
+      "native_panel_sha256": "a302961d3773421c5444a2c620cb9c7159d5a22c003538ed7e3542c7f745d9d4",
+      "native_context": "tmp\\map_opening_vilna_outer\\context-301.png",
+      "native_context_sha256": "821eaf3ee184aa040b1e3485602910f788f3426fd081ccf39545b5549b957113",
+      "native_observation": "The Nemencine diamond and olive hill fill are visible on the stitched art. The two northern sides have a thick continuous border, and the narrow Neris follows the southwest side toward Wilno. A separate interior relief line remains under review.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PG",
+            0,
+            62
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            1,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            2,
+            61
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            2,
+            60
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            1,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PG",
+            0,
+            61
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC14",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "border": "International Border"
+          },
+          "3": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "border": "International Border"
+          }
+        },
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Nemencine"
+        },
+        "settlement_component_verification_source": "native_ob_wilno_and_grodno_approaches_20261203",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_wilno_and_grodno_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PG",
+        0,
+        61
+      ],
+      "reference": "FB-PG:0900",
+      "before": {
+        "weather_zone": "CC14",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "2": {
+            "border": "International Border"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "border": "International Border"
+          },
+          "3": {
+            "border": "International Border",
+            "fortification": "Fortifications"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 302,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        2,
+        60
+      ],
+      "reference": "FB-PF:0948",
+      "before": {
+        "weather_zone": "CC14",
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "hexsides": {
+          "4": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "settlement": {
+          "type": "Major City",
+          "name": "Wilno"
+        },
+        "settlement_component_verification_source": "native_ob_izmail_and_wilno_fixed_sites_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_izmail_and_wilno_fixed_sites_20261203"
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 302,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        1,
+        58
+      ],
+      "reference": "FB-PF:0749",
+      "before": {
+        "weather_zone": "CC14",
+        "hexsides": {
+          "2": {
+            "border": "International Border"
+          },
+          "4": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "border": "International Border"
+          },
+          "4": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "border": "International Border",
+            "fortification": "Fortifications"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 302,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PG",
+        0,
+        60
+      ],
+      "reference": "FB-PG:0800",
+      "before": {
+        "weather_zone": "CC14",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "border": "International Border",
+            "fortification": "Fortifications"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 302,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        1,
+        59
+      ],
+      "reference": "FB-PF:0849",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            2,
+            60
+          ],
+          "reference": "FB-PF:0948",
+          "kind": "Low Capacity Railway"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_vilna_outer\\read-302.png",
+      "native_panel_sha256": "b895125faaa6bb57afbfde62a79de28f3f396d47c78a60ef5b2f4bfe811b54d8",
+      "native_context": "tmp\\map_opening_vilna_outer\\context-302.png",
+      "native_context_sha256": "5812af047fc491d3bd281313a80b1b0b44aeabf5eee528ebd196b8017cda1280",
+      "native_observation": "The unnamed hill approach immediately north of Wilno has only a single barred black track line. Three thick border faces carry adjacent black triangle fortification strips. The narrow Neris traces the southeast side. The brown interior relief still needs oriented review.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PG",
+            0,
+            61
+          ],
+          "existing_positive": {
+            "border": "International Border",
+            "fortification": "Fortifications"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            1,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            2,
+            60
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            2,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            1,
+            58
+          ],
+          "existing_positive": {
+            "border": "International Border",
+            "fortification": "Fortifications"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PG",
+            0,
+            60
+          ],
+          "existing_positive": {
+            "border": "International Border",
+            "fortification": "Fortifications"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC14",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "border": "International Border",
+            "fortification": "Fortifications"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "border": "International Border",
+            "fortification": "Fortifications"
+          },
+          "5": {
+            "border": "International Border",
+            "fortification": "Fortifications"
+          }
+        },
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_wilno_and_grodno_approaches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_wilno_and_grodno_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        3,
+        59
+      ],
+      "reference": "FB-PF:0847",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            2,
+            60
+          ],
+          "reference": "FB-PF:0948",
+          "kind": "High Capacity Railway"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_vilna_outer\\read-303.png",
+      "native_panel_sha256": "5cc6be0cfb26b228e354255d15cc893ba8f77a57ec14169553b5823b96f87a3d",
+      "native_context": "tmp\\map_opening_vilna_outer\\context-303.png",
+      "native_context_sha256": "2de9394f177708a3332bb942931472ab3bd3d80379e69bdcaed4480f204b4930",
+      "native_observation": "The Grigiskes diamond sits in wooded marsh. Black paired rail enters northeast and west. The northwest saved Internal Border needs comparison with the actual narrow river.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            2,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            3,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            4,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            4,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            3,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            2,
+            59
+          ],
+          "existing_positive": {
+            "border": "Internal Border"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC14",
+        "hexsides": {
+          "5": {
+            "border": "Internal Border"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Grigiskes"
+        },
+        "settlement_component_verification_source": "native_ob_wilno_and_grodno_approaches_20261203",
+        "terrain": [
+          "Woods",
+          "Swamp"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_wilno_and_grodno_approaches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_wilno_and_grodno_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        6,
+        57
+      ],
+      "reference": "FB-PF:0644",
+      "before": {
+        "weather_zone": "CC14",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 304,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        5,
+        55
+      ],
+      "reference": "FB-PF:0445",
+      "before": {
+        "weather_zone": "CC14",
+        "surface": "Land",
+        "terrain": [
+          "Clear",
+          "Lakes"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_fixed_multi_nation_20261128",
+        "hexsides": {
+          "4": {
+            "border": "International Border"
+          },
+          "1": {
+            "border": "Internal Border"
+          },
+          "3": {
+            "border": "International Border"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "border": "International Border"
+          },
+          "1": {
+            "border": "Internal Border"
+          },
+          "3": {
+            "border": "International Border"
+          },
+          "2": {
+            "border": "International Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 304,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        6,
+        56
+      ],
+      "reference": "FB-PF:0544",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            7,
+            55
+          ],
+          "reference": "FB-PF:0443",
+          "kind": "High Capacity Railway"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_vilna_outer\\read-304.png",
+      "native_panel_sha256": "692566dca1e4fa80d7caf51b3d91aef263b06f8bd0facd4d783d64a7b4911d99",
+      "native_context": "tmp\\map_opening_vilna_outer\\context-304.png",
+      "native_context_sha256": "65b7dcd77591bb8aae69bd285a760cde96fed95040510398222dc93ba8183857",
+      "native_observation": "Porechye has the thick continuous northwestern border and a stream along the east, southeast and southwest sides. The three existing rail records include a gray single northern rail, but the north limb is actually printed black, whose sampled core matches the paired black trunk. Preserve the earlier verified endpoint pending a pair correction.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            5,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            6,
+            57
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            7,
+            56
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            7,
+            55
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            6,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            5,
+            55
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC14",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Porechye"
+        },
+        "settlement_component_verification_source": "native_ob_grodno_brzesc_approaches_20261203",
+        "terrain": [
+          "Woods",
+          "Swamp"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_grodno_brzesc_approaches_20261203"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "border": "International Border"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_wilno_and_grodno_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        11,
+        55
+      ],
+      "reference": "FB-PF:0439",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            11,
+            54
+          ],
+          "reference": "FB-PF:0339",
+          "kind": "Broad Gauge Low Cap RR"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_vilna_outer\\read-306.png",
+      "native_panel_sha256": "c5764929d196541afaae086d6246fb2744dc1a17003329e7d61eab0518e4bf22",
+      "native_context": "tmp\\map_opening_vilna_outer\\context-306.png",
+      "native_context_sha256": "64149e6e076392d26eef05cdcfca1e2210e073bd8b9a6a82a86ce4cafc822a61",
+      "native_observation": "Cisowka lies in clear ground beneath a translucent CC14 strip. Broken-square Future Border follows the southwest, west and northwest sides; a real minor river is visible along the southwest and northwest. Preserve the verified paired transport record.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            10,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            11,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            12,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            12,
+            55
+          ],
+          "existing_positive": {
+            "waterway": "Minor River",
+            "border": "Future Border"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            11,
+            54
+          ],
+          "existing_positive": {
+            "border": "Future Border"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            10,
+            55
+          ],
+          "existing_positive": {
+            "waterway": "Minor River",
+            "border": "Future Border"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC14",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "5": {
+            "border": "Future Border",
+            "waterway": "Minor River"
+          },
+          "4": {
+            "border": "Future Border"
+          },
+          "3": {
+            "border": "Future Border",
+            "waterway": "Minor River"
+          }
+        },
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Cisowka"
+        },
+        "settlement_component_verification_source": "native_ob_first_approach_terrain_20261203"
+      },
+      "patch": {
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_wilno_and_grodno_approaches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_wilno_and_grodno_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        1,
+        56
+      ],
+      "reference": "FB-PF:0549",
+      "before": {
+        "weather_zone": "CC14",
+        "surface": "Land",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_pf_fronts_20261128",
+        "hexsides": {
+          "4": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Birštonas"
+        },
+        "settlement_component_verification_source": "native_ob_izmail_and_wilno_fixed_sites_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_izmail_and_wilno_fixed_sites_20261203"
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 307,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PG",
+        0,
+        58
+      ],
+      "reference": "FB-PG:0600",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PG",
+            0,
+            57
+          ],
+          "reference": "FB-PG:0500",
+          "kind": "High Capacity Railway"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_vilna_outer\\read-307.png",
+      "native_panel_sha256": "1998aa1c2af4b3ab32de849158a1e8398ec57cdf3fc631841111b4c96d0e024a",
+      "native_context": "tmp\\map_opening_vilna_outer\\context-307.png",
+      "native_context_sha256": "affe895a1d1219ede6f25717c22f3bdcc931de0e4753101cf4597ce4a687897d",
+      "native_observation": "Jonava has a diamond in woodland, three paired black rail arms and a separate single barred black arm. A narrow river follows the southwest side. Brown relief across the nearby bend remains pending.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            71,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PG",
+            0,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            1,
+            57
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            1,
+            56
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PG",
+            0,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            71,
+            56
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC14",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Jonava"
+        },
+        "settlement_component_verification_source": "native_ob_wilno_and_grodno_approaches_20261203",
+        "terrain": [
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_wilno_and_grodno_approaches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_wilno_and_grodno_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    }
+  ],
+  "connections_added": [],
+  "backup": "mapping_backups\\before-opening-wilno-and-grodno-approaches-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 08.HFB.png": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003",
+    "assets\\maps\\Map 05.BHB.png": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868"
+  },
+  "input_sha256": {
+    "map_terrain.json": "d024c6ce1a111de15b70d24118df990e26d63c616d1d395ee29f05a9ddf450b1",
+    "map_transport.json": "9e8e1d2cbd5bee353e9c592c0a58b906cde6a9814e449c83e799b6ec20ceaf03",
+    "AI\\verification-queue.json": "472f4cf8f3bb2ae998ab755e456d5265324da4c0a0db64c00afea9251bebde53",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "b223c36907b07547de82c2bf72cfc28f0841855faf3a24adae76e861b8e5b55b",
+    "map_transport.json": "9e8e1d2cbd5bee353e9c592c0a58b906cde6a9814e449c83e799b6ec20ceaf03",
+    "AI\\verification-queue.json": "2c732aeca1ab8ceb2553e256a1121cdfa686d302e5fec3f33b40f9483bd62dbe"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-PF:0949": "Escarpment scarp orientation and the exact playable crossing need second review near the printed terrain transition.",
+    "FB-PF:0849": "The curved relief line is separate from the solid border and triangular fortifications.",
+    "FB-PF:0847": "The northwest saved Inner Border conflicts with the graphically thin river, and the opposing endpoint is already verified.",
+    "FB-PF:0544": "The north black single rail conflicts with the saved Broad Gauge Low Cap RR at the reviewed Druskininkai endpoint.",
+    "FB-PF:1040": "Two independent POIs share this hex. The current single settlement field does not preserve both, and several verified rail endpoints disagree with the native strokes.",
+    "FB-PG:0600": "The brown relief still needs a crossing-and-orientation pass."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 153
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 10
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 163
+    },
+    "first_linked_neighbor": {
+      "total": 576,
+      "verified": 460
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

@@ -3,12 +3,17 @@ from counters.counter_faces import face_pixmap
 from game.action_history import append_event
 from game.coastal_supply import CoastalSupply, coastal_profile
 from game.naval_spotting import NavalSpotting
+from game.naval_routes import naval_weather
 from game.naval_task_groups import NavalTaskGroups
 from rules.coastal_defence import (
-    coastal_fire_result, coastal_gunnery_drms, coastal_rounds, coastal_torpedo_result, validate_coastal_torpedo_orders,
+    coastal_fire_result, coastal_gunnery_drms, coastal_range_exception, coastal_rounds, coastal_torpedo_result,
+    validate_coastal_torpedo_orders,
 )
 from rules.foundations import to_fraction
+from rules.fortification_state import FortificationLedger
 from rules.naval_combat import HIT_POINTS
+from rules.naval_gunfire import gunfire_targets, recorded_bombardments
+from rules.rail import RailState
 
 
 class CoastalDefence:
@@ -48,18 +53,37 @@ class CoastalDefence:
         enemy = "allied" if mission["payload"]["side"] == "axis" else "axis"
         definitions = view.load_unit_definitions_lookup()
         ledger = self.supply.ledger()
+        entries = self.supply.entries()
+        battery_bombardment = any(attack["target"] == "coastal_battery"
+                                  for attack in recorded_bombardments(mission["payload"]))
+        damage = FortificationLedger(entries, simultaneous_mission=mission["action_id"] if battery_bombardment else None)
+        turns = RailState(entries, view.turn_state).turn_starts
         valid = {}
         for uid, unit in view.units.items():
             definition = definitions.get(unit["type_id"], {})
-            if view.campaign_unit_side(definition) != enemy or ledger.state(uid)[0] == "Depleted":
+            if view.campaign_unit_side(definition, unit) != enemy or ledger.state(uid)[0] == "Depleted" or uid in damage.destroyed:
                 continue
             if ratings := coastal_profile(view, unit, definition):
-                valid[uid] = unit, ratings
+                try:
+                    level, long = to_fraction(ratings["cd_level"]), to_fraction(ratings.get("cd_long") or "0")
+                except ValueError:
+                    continue
+                if level.denominator != 1 or long.denominator != 1:
+                    continue
+                exception = coastal_range_exception(unit["type_id"], view.effective_unit_face(unit))
+                if exception is not None:
+                    level, long = exception.short, exception.long
+                naval, reach, torpedoes = damage.naval_profile(uid, view.movement_window(), int(level), int(long), active_starts=turns)
+                if exception is not None:
+                    reach = min(reach, naval)
+                indicator = ratings.get("torpedoes", "Unknown") if torpedoes else "Absent"
+                if naval or indicator == "Present":
+                    valid[uid] = unit, {**ratings, "cd_level": str(naval), "cd_long": str(reach), "torpedoes": indicator}
         return valid
 
     def conditions(self, group):
         state = self.groups.states().get(group)
-        return (self.view.evaluate_hex_weather(tuple(state["site"])).get("value") or {}) if state else {}
+        return naval_weather(self.view, tuple(state["site"]), zone=state.get("zone")) if state else {}
 
     def record(self, group, battery_id, *, weather, drm, critical_drm, ruling, manual_faces=None, transit=False,
                sea=None, waters=None, torpedo_orders=None, isolated=False):
@@ -85,15 +109,17 @@ class CoastalDefence:
         if level.denominator != 1 or long.denominator != 1:
             raise ValueError("Review the printed whole-number coastal battery ratings.")
         level, long = int(level), int(long)
+        exception = coastal_range_exception(battery["type_id"], view.effective_unit_face(battery))
         fire_context, chart_drm = None, None
+        conditions = self.conditions(group)
+        sea = conditions.get("sea_condition") or sea
         if waters is not None:
-            conditions = self.conditions(group)
             weather = conditions.get("weather") or weather
-            fire_context = {"sea": conditions.get("sea_condition") or sea, "waters": waters}
+            fire_context = {"sea": sea, "waters": waters}
             chart_drm = coastal_gunnery_drms(fire_context, before["fuel"])
-        coastal_rounds(level, long, weather, transit=transit)
+        coastal_rounds(level, long, weather, transit=transit, range_exception=exception)
         payload = mission["payload"]
-        simultaneous = not transit and (tuple(payload["site"]) == battery["hex_key"] or payload.get("pre_spotted", False))
+        simultaneous = not transit and (battery["hex_key"] in gunfire_targets(payload) or payload.get("pre_spotted", False))
         definitions = view.load_unit_definitions_lookup()
         manifest = {}
         counters = {}
@@ -110,15 +136,18 @@ class CoastalDefence:
             manifest[uid] = {"protection": int(protection), "code": naval["ship_type"]}
             counters[uid] = unit
         indicator = profile.get("torpedoes", "Unknown")
+        if not level and not torpedo_orders:
+            raise ValueError("The damaged battery has no guns available. Allocate its surviving torpedoes.")
         if torpedo_orders is not None and torpedo_orders != []:
-            validate_coastal_torpedo_orders(indicator, torpedo_orders, manifest, supply=supply)
+            validate_coastal_torpedo_orders(indicator, torpedo_orders, manifest, supply=supply, sea=sea)
         faces = iter(manual_faces) if manual_faces is not None else None
 
         def roll(purpose):
             return view.dice_service.roll("1D10", purpose=purpose, manual_faces=[next(faces, None)] if faces is not None else None)
 
         shots, surviving = coastal_fire_result(level, long, weather, drm, critical_drm, manifest, counters, roll,
-                                                transit=transit, chart_drm=chart_drm, supply=supply)
+                                                transit=transit, chart_drm=chart_drm, supply=supply, range_exception=exception,
+                                                stormy=sea == "Stormy")
         torpedo_shots = []
         if torpedo_orders:
             torpedo_shots, surviving = coastal_torpedo_result(torpedo_orders, manifest, surviving, roll)
@@ -133,10 +162,16 @@ class CoastalDefence:
                "weather": weather, "drm": drm, "critical_drm": critical_drm, "manifest": manifest,
                "targets": counters, "shots": shots, "ruling": ruling.strip(), "counter_changes": changes,
                "transit": transit, "supply": {"status": supply, "isolated": isolated}}
+        if exception is not None:
+            row["ob_battery"] = battery["type_id"]
         if fire_context is not None:
             row["fire_context"] = fire_context
+        if sea == "Stormy":
+            row["gunnery_sea"] = sea
         if torpedo_orders:
             row["torpedoes"] = {"indicator": indicator, "orders": torpedo_orders, "shots": torpedo_shots}
+            if sea == "Stormy":
+                row["torpedoes"]["sea"] = sea
         pictures = {item["unit_id"]: face_pixmap(item["after"], view.counter_project_dir) for item in changes if item["after"]}
         timing = "restricted-water transit fire" if transit else (
             "simultaneous fire" if simultaneous else "fire after naval gunfire"

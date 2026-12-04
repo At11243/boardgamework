@@ -1,7 +1,9 @@
 """Leningrad gun-lining access, R16a 17.C.10.l.iii (printed p162 / PDF p164)."""
 
 from rules.naval_service import CAPITAL_SHIPS, MAJOR_COMBATANTS
+from rules.naval_divisions import DIVISION_ROUND
 from rules.foundations import to_fraction
+from rules.resources import RESOURCE_EVENT, interrupted_port_turns
 
 
 SOVIET_NAVAL_MAINTENANCE = "soviet_naval_maintenance"
@@ -10,7 +12,7 @@ REFIT_PORTS = {
     "northern": {"archangelsk": 6, "arkhangelsk": 6, "archangel": 6, "molotovsk": 6},
     "black_sea": {"odessa": 6, "odesa": 6, "sevastopol": 6, "sochi": 9, "poti": 9},
 }
-MAINTENANCE_ACTIVITY = ("naval_gunfire", "naval_transit", "convoy_engagement")
+MAINTENANCE_ACTIVITY = ("naval_gunfire", "naval_transit", DIVISION_ROUND, "convoy_engagement")
 
 
 def naval_wear_limit(code):
@@ -28,12 +30,16 @@ def naval_refit_duration(fleet, code, port):
 
 def activity_ships(kind, row):
     if kind == "naval_gunfire":
-        return {change["unit_id"] for change in row["counter_changes"]}, True
+        firing_group = set(row["before_group"]["members"])
+        return {change["unit_id"] for change in row["counter_changes"] if change["unit_id"] in firing_group}, True
     if kind == "naval_transit":
         if row.get("status") == "evaded":
             return set(), False
         return {uid for group in row["before_groups"] for uid in group["members"]}, row["round"] == 1
-    if kind == "convoy_engagement" and not row["evaded"]:
+    if kind == DIVISION_ROUND:
+        fresh = row["before_groups"].keys() if row["round"] == 1 else {uid for side in row["joins"] for uid in side}
+        return {uid for gid in row["fighting"] if gid in fresh for uid in row["before_groups"][gid]["members"]}, True
+    if kind == "convoy_engagement" and not row["evaded"] and not row.get("screen_engagement"):
         if row["rounds"]:
             return {uid for group in row["before_groups"] for uid in group["members"]}, True
         if to_fraction(row["gunnery"]) > 0:
@@ -45,10 +51,13 @@ class SovietNavalMaintenanceLedger:
     def __init__(self, entries=()):
         self.routes = {fleet: [] for fleet in FLEET_ROUTES}
         self.ships = {}
+        self.port_supply = {}
         for entry in entries:
             kind = entry["kind"]
             if kind == SOVIET_NAVAL_MAINTENANCE:
                 self.review(entry["payload"])
+            elif kind == RESOURCE_EVENT and (row := entry["payload"])["operation"] == "naval_supply_review" and row["side"] == "allied":
+                self.port_supply.setdefault(tuple(row["site"]), []).append((row["window"][0], row["supplied"]))
             elif kind in MAINTENANCE_ACTIVITY:
                 row = entry["payload"]
                 ships, fresh = activity_ships(kind, row)
@@ -65,7 +74,11 @@ class SovietNavalMaintenanceLedger:
     def refit_elapsed(self, ship, turn):
         fleet = ship["fleet"]
         breaks = {date for date, linked in self.routes[fleet] if not linked}
-        return sum(self.linked(fleet, date) is True and date not in breaks for date in range(ship["refit"]["start"], turn))
+        start = ship["refit"]["start"]
+        site = tuple(ship["refit"]["site"])
+        interrupted = interrupted_port_turns(self.port_supply.get(site, ()), start, turn)
+        return sum(self.linked(fleet, date) is True and date not in breaks and date not in interrupted
+                   for date in range(start, turn))
 
     def check_sailing(self, ids, at_port, arriving):
         for uid in ids:

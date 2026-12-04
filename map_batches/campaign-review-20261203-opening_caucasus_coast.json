@@ -1,0 +1,598 @@
+{
+  "source": "native_ob_caucasus_coast_20261203",
+  "scope": "June II 1941 guided placement hexes and first connected approaches. No opening scenario rows or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29207,
+    "terrain_verified": 29605,
+    "details_verified": 29230,
+    "transport_verified": 30529
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29210,
+    "terrain_verified": 29605,
+    "details_verified": 29233,
+    "transport_verified": 30532
+  },
+  "remaining_playable": 5092,
+  "edits": [
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        16,
+        13
+      ],
+      "reference": "FB-RE:0130",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-fixed-re-0130-31-stalingrad-240704",
+          "unit": "31 Stalingrad Infantry Division",
+          "source": "soviet",
+          "printed_page": 23,
+          "pdf_page": 24,
+          "reference": "RE:0130",
+          "label": "Kobuleti",
+          "map_evidence": "Map 12 shows Kobuleti in the printed RE:0130 hex.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_coast\\read-24.png",
+      "native_panel_sha256": "4f752224fd0c6f7f3e9a6da27c840368b755b0d406d387ad03d0be373e3612a3",
+      "native_observation": "Kobuleti is the coastal diamond. The paired gray railway crosses northwest and southwest, continuing into Batumi; a distinct dashed Track exits east. The southeast pair matches the saved international border. The other sides have no additional printed boundary details.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            15,
+            13
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            16,
+            14
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            17,
+            13
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            17,
+            12
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            16,
+            12
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            15,
+            12
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "hexsides": {
+          "2": {
+            "border": "International Border"
+          }
+        },
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Kobuleti"
+        },
+        "settlement_component_verification_source": "native_ob_caucasus_coast_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_caucasus_coast_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_caucasus_coast_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-QE",
+        17,
+        11
+      ],
+      "reference": "FB-QE:2905",
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Turkey"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "International Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 25,
+      "native_observation": "The same printed river continues between both vertices of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        17,
+        12
+      ],
+      "reference": "FB-RE:0029",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-batumi-frunze",
+          "unit": "Frunze",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "RE:0029",
+          "label": "Batumi",
+          "map_evidence": "Map 12's Barbarossa artwork labels the Batumi large port in RE:0029.",
+          "condition": null
+        },
+        {
+          "id": "soviet-batumi-dzerzhynskiy",
+          "unit": "Dzerzhynskiy (Dzerzhinski on counter)",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "RE:0029",
+          "label": "Batumi",
+          "map_evidence": "Map 12's Barbarossa artwork labels the Batumi large port in RE:0029.",
+          "condition": null
+        },
+        {
+          "id": "soviet-batumi-mo-4-2",
+          "unit": "MO-4/2",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "RE:0029",
+          "label": "Batumi",
+          "map_evidence": "Map 12's Barbarossa artwork labels the Batumi large port in RE:0029.",
+          "condition": null
+        },
+        {
+          "id": "soviet-batumi-cd",
+          "unit": "Batumi Coastal Defence (Level 3/2)",
+          "source": "soviet",
+          "printed_page": 22,
+          "pdf_page": 23,
+          "reference": "RE:0029",
+          "label": "Batumi",
+          "map_evidence": "Map 12's Barbarossa artwork places Batumi in RE:0029. R16a 4.A.3 (printed p. 19 / PDF p. 21) lists coastal defences under fortifications.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-re-0029-9-241028",
+          "unit": "9 Infantry Division",
+          "source": "soviet",
+          "printed_page": 23,
+          "pdf_page": 24,
+          "reference": "RE:0029",
+          "label": "Batumi",
+          "map_evidence": "Map 12 shows Batumi in the printed RE:0029 hex.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_coast\\read-25.png",
+      "native_panel_sha256": "684db3c0edd54528c4a0bc5316627e8d533145cd42942cd0990aeba5566f6b6c",
+      "native_observation": "A bullseye and boxed anchor with 3/D identify the existing Large Port and a Small City. The rail toward Kobuleti is paired gray, while rough paired lines without crossbars leave across both southern diagonal sides. The heavy border runs through four sides, including the visible west boundary across the land tip. The brown escarpment crosses that boundary without following it.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            16,
+            13
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            17,
+            13
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            18,
+            13
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            18,
+            12
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 12",
+            "FB-QE",
+            17,
+            11
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            16,
+            12
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "hexsides": {
+          "1": {
+            "border": "International Border"
+          },
+          "2": {
+            "border": "International Border"
+          },
+          "3": {
+            "border": "International Border"
+          }
+        },
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_black_sea_ports_20261128",
+        "port": {
+          "name": "Batumi",
+          "type": "Large Port",
+          "facilities": "Present",
+          "anchorage": "Unknown",
+          "naval_base_type": "3",
+          "shipbuilding_capacity": "D"
+        },
+        "port_component_verification_source": "opening_setup_visual_black_sea_ports_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "International Border"
+          },
+          "2": {
+            "border": "International Border"
+          },
+          "3": {
+            "border": "International Border"
+          },
+          "4": {
+            "border": "International Border"
+          }
+        },
+        "settlement": {
+          "type": "Small City",
+          "name": "Batumi"
+        },
+        "settlement_component_verification_source": "native_ob_caucasus_coast_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_caucasus_coast_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_caucasus_coast_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        22,
+        35
+      ],
+      "reference": "FB-RE:2324",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-fixed-re-2324-24k-240110",
+          "unit": "24K Cavalry Brigade",
+          "source": "soviet",
+          "printed_page": 23,
+          "pdf_page": 24,
+          "reference": "RE:2324",
+          "label": "Zhdabovsk",
+          "map_evidence": "Map 12 shows Zhdanovsk in the printed RE:2324 hex.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_coast\\read-28.png",
+      "native_panel_sha256": "eefef78339e87402b31b9af70f1839fb2c0c95bacdf069276058c04bad902b8e",
+      "native_observation": "Zhdanovsk lies at the hollow diamond. Barred paired gray rails run northeast and southwest, the east dashed Track crosses the Aras, the rough paired gravel route crosses southeast, and the thin unbarred gray road crosses west. The Aras and southeast border match the saved opposing sides.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            21,
+            35
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            22,
+            36
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            23,
+            35
+          ],
+          "existing_positive": {
+            "waterway": "Minor River",
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            23,
+            34
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            22,
+            34
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            21,
+            34
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "hexsides": {
+          "2": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Zhdanovsk"
+        },
+        "settlement_component_verification_source": "native_ob_caucasus_coast_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_caucasus_coast_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_caucasus_coast_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    }
+  ],
+  "connections_added": [
+    {
+      "source_key": [
+        "Map 12",
+        "FB-RE",
+        16,
+        13
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 12",
+        "FB-RE",
+        17,
+        12
+      ],
+      "target_side": 0,
+      "type": "Broad Gauge High Cap RR",
+      "source_reference": "FB-RE:0130",
+      "target_reference": "FB-RE:0029",
+      "review_case": 24
+    }
+  ],
+  "backup": "mapping_backups\\before-opening-caucasus-coast-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 12.FBMN.png": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+  },
+  "input_sha256": {
+    "map_terrain.json": "7e1c3ff7c1ac0eca2fd1cbb907cf6dd03386bacdc4150fadc118acebcd831aa0",
+    "map_transport.json": "2c369e2a74da422877634161033585280da10b207e9f75d6adaa83a266a27495",
+    "AI\\verification-queue.json": "906336efad97a113abed8e1efd8540a1bcd4dc52baf7da37e634b23d26c6ad7d",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "633206db5e4b1e335296a8d3e7a33f6c2d0158d182dab70a71ff5d957720e245",
+    "map_transport.json": "7ee0f7641e787c472b871cbf3ae54af04b819a03f1876f0e3b03eb5e62fa9e04",
+    "AI\\verification-queue.json": "c273943f7cde1e8aa875035ef53436a471cb7b46caf5e7a3513eb5004c384e29"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-RE:0926": "The railway, dashed route, border and water at the edge of Leninakin need a wider comparison of the cross-border legs.",
+    "FB-RE:1124": "The southeast saved internal border overlaps the river. Its earlier opposing verification needs adjudication before approving the record.",
+    "FB-PH:2627": "The printed diamond and unboxed anchor are clear. Identify the marine band and its role before approving all map details.",
+    "FB-PH:2625": "The dashed route passes near the southeast and southwest vertex. Confirm the actual crossing and the coastal markings first.",
+    "FB-PH:2825": "The southern marine band and nearby coastal escarpment need category checks before the remaining details are approved."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 124
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 10
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 134
+    },
+    "first_linked_neighbor": {
+      "total": 515,
+      "verified": 420
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

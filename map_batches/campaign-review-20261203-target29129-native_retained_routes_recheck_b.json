@@ -1,0 +1,1163 @@
+{
+  "source": "native_visual_20261203_target29129",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Original calibrated campaign art, reviewed against UICFB PDF page 4. Matching v2 terrain predictions are supporting evidence. Local paired native strips preserve the distinction between shared river ribbons and nearby water or weather ink. Transport approaches were confirmed where pending.",
+  "manifest": "tmp\\target29129\\native_retained_routes_recheck_b-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 28540,
+    "terrain_verified": 28984,
+    "details_verified": 28567,
+    "transport_verified": 30099
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 28542,
+    "terrain_verified": 28985,
+    "details_verified": 28569,
+    "transport_verified": 30101
+  },
+  "backup": "mapping_backups\\before-native-20261203-target29129-native_retained_routes_recheck_b-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        9,
+        40
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "cnn_relief_features_visual_20261126",
+        "hexsides": {
+          "5": {
+            "border": "Internal Border"
+          }
+        },
+        "starting_nation": "Yugoslavia"
+      },
+      "after": {
+        "weather_zone": "MW",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "cnn_relief_features_visual_20261126",
+        "hexsides": {
+          "5": {
+            "border": "Internal Border"
+          }
+        },
+        "starting_nation": "Yugoslavia",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261203_target29129",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261203_target29129",
+        "settlement": {
+          "name": "Kosovska Mitrovica",
+          "type": "Town"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        24,
+        93
+      ],
+      "before": {
+        "weather_zone": "ST6",
+        "hexsides": {
+          "4": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "after": {
+        "weather_zone": "ST6",
+        "hexsides": {
+          "4": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261203_target29129",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261203_target29129",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261203_target29129",
+        "settlement": {
+          "name": "Prokhorovka",
+          "type": "Town"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        9,
+        40
+      ],
+      "panel": 3,
+      "sheet": "routefollow-sweep-11-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "95a303efbeb2abc291c5feb3a636db1b4be469b945aa0c7035449a51a5f761d1",
+      "terrain": [
+        "Hills"
+      ],
+      "surface": "Land",
+      "borders": {
+        "5": "Internal Border"
+      },
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        9
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Kosovska Mitrovica",
+        "Town"
+      ],
+      "paired": [
+        {
+          "side": 5,
+          "neighbor_key": [
+            "Map 11",
+            "MN-OE",
+            8,
+            40
+          ],
+          "neighbor_side": 2,
+          "label": "Internal Border"
+        }
+      ],
+      "observations": [],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        24,
+        93
+      ],
+      "panel": 27,
+      "sheet": "routefollow-sweep-8-02.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "2ad5512c792cf35a3461ab938dae04ce3f3cb6d29ce38d409eb34afd97fafa37",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "4": "Minor River",
+        "5": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          7
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Prokhorovka",
+        "Town"
+      ],
+      "paired": [],
+      "observations": [
+        {
+          "side": 4,
+          "neighbor_key": [
+            "Map 8",
+            "FB-QF",
+            24,
+            92
+          ],
+          "neighbor_side": 1,
+          "field": "waterway",
+          "value": "Minor River"
+        },
+        {
+          "side": 5,
+          "neighbor_key": [
+            "Map 8",
+            "FB-QF",
+            23,
+            92
+          ],
+          "neighbor_side": 2,
+          "field": "waterway",
+          "value": "Minor River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "0ff57128bbbe1a4010eec2109618ff1ac5d3c2348317ef601efb717a9226acb2",
+  "transport_sha256": "b883fad164015b066bae8147a7af2f64b883c4293e1ffdf249534f0ac71e48e4",
+  "direct_native_evidence": [
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        9,
+        40
+      ],
+      "terrain": [
+        "Hills"
+      ],
+      "surface": "Land",
+      "borders": {
+        "5": "Internal Border"
+      },
+      "waterways": {},
+      "high_mountains": [],
+      "settlement": null,
+      "inspect_for_unrecorded_site": true,
+      "compact_lake_spans": false,
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "exact_source": {
+        "fresh_calibrated_source": {
+          "file": "assets\\maps\\Map 11.FBMNMKx.png",
+          "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+        },
+        "needs_direct_visual_signoff": true
+      },
+      "preflight_width": {},
+      "preflight_water": {},
+      "positive_river": {},
+      "positive_border": {
+        "5": [
+          {
+            "accepted": true,
+            "coverage": 0.9866666666666667,
+            "native_span_pixels": [
+              20,
+              54
+            ],
+            "source_strip_sha256": "7a533fadd805bda91679fb6f1b67409ff5cbf4de5583356f63996a266f184ee2"
+          },
+          {
+            "accepted": true,
+            "coverage": 0.9866666666666667,
+            "native_span_pixels": [
+              54,
+              20
+            ],
+            "source_strip_sha256": "95e06ef105774741e79063885e024880b2e73861387d49b4faa2fc7b586ecdf4"
+          }
+        ]
+      },
+      "positive_high": {},
+      "verified_lake_spans": null,
+      "surface_resolution": null,
+      "river_corrections": {},
+      "coast_corrections": {},
+      "weather_corrections": {},
+      "expected_terrain": [
+        "Hills"
+      ],
+      "number": "1937",
+      "clipped": false,
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      },
+      "v2": {
+        "key": [
+          "Map 11",
+          "MN-OE",
+          9,
+          40
+        ],
+        "labels": [
+          "Hills"
+        ],
+        "confidence": 0.6432676911354065,
+        "margin": 0.286535382270813,
+        "status": "deferred",
+        "review_priority_reasons": [
+          "details_review_pending",
+          "transport_review_pending"
+        ]
+      },
+      "known_site": null,
+      "source_saved": {
+        "weather_zone": "MW",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "cnn_relief_features_visual_20261126",
+        "hexsides": {
+          "5": {
+            "border": "Internal Border"
+          }
+        },
+        "starting_nation": "Yugoslavia"
+      },
+      "question_water": {},
+      "question_transport": [
+        "0",
+        "2"
+      ],
+      "saved_transport_sides": {
+        "2": [
+          "Low Capacity Railway"
+        ],
+        "0": [
+          "Low Capacity Railway"
+        ]
+      },
+      "paired_native_transport": {
+        "0": [
+          {
+            "key": [
+              "Map 11",
+              "MN-OE",
+              9,
+              40
+            ],
+            "side": 0,
+            "vertex_score": 0.384615,
+            "visible_stroke": true,
+            "possible_ferry": false,
+            "native_approach_sha256": "9b22da4ca8bea89c3b5d47dfbb3b874497f8363c6dafc4adba9b7fcb4864b841"
+          },
+          {
+            "key": [
+              "Map 11",
+              "MN-OE",
+              8,
+              41
+            ],
+            "side": 3,
+            "vertex_score": 0.384615,
+            "visible_stroke": true,
+            "possible_ferry": false,
+            "native_approach_sha256": "615bb1cdc57f7fc8f557f6519190fbfc741af889a7c0b9e3506541c9a3037a85"
+          }
+        ],
+        "1": [
+          {
+            "key": [
+              "Map 11",
+              "MN-OE",
+              9,
+              40
+            ],
+            "side": 1,
+            "vertex_score": 0.153846,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "4603da2e26f833c4635ee212693b1e11bf4d98d3392560ffd496dd494d731784"
+          },
+          {
+            "key": [
+              "Map 11",
+              "MN-OE",
+              9,
+              41
+            ],
+            "side": 4,
+            "vertex_score": 0.153846,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "316c8c04e88c2cd277988bc0254b916bcaa3b54d8d8ba19a964ef464682e574d"
+          }
+        ],
+        "2": [
+          {
+            "key": [
+              "Map 11",
+              "MN-OE",
+              9,
+              40
+            ],
+            "side": 2,
+            "vertex_score": 0.846154,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "066a0a2cd5e21e312f59c653a465e3a47412758750f774ca2ef554096510ea13"
+          },
+          {
+            "key": [
+              "Map 11",
+              "MN-OE",
+              10,
+              41
+            ],
+            "side": 5,
+            "vertex_score": 0.846154,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "59f13c2925da0352c7b6ae42a4e3dd67fccb819276c6cf7d2934a3955ae0763c"
+          }
+        ],
+        "3": [
+          {
+            "key": [
+              "Map 11",
+              "MN-OE",
+              9,
+              40
+            ],
+            "side": 3,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "322dcf6fa304aa7dd00a2c2cf855d64e65759164e15b59d265d45b83b9e3be25"
+          },
+          {
+            "key": [
+              "Map 11",
+              "MN-OE",
+              10,
+              40
+            ],
+            "side": 0,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "1f30636318c9ac418d0d2bee086c5b2206580ee19441d9e739c789749f9caab9"
+          }
+        ],
+        "4": [
+          {
+            "key": [
+              "Map 11",
+              "MN-OE",
+              9,
+              40
+            ],
+            "side": 4,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "30847adf9c1f8dadff753b610ecab5a53f76e861ddb11a90328ec4628fee2bfd"
+          },
+          {
+            "key": [
+              "Map 11",
+              "MN-OE",
+              9,
+              39
+            ],
+            "side": 1,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "92ab88fa9ad5ea44fbd479ae75e3703012fc1c96d3108b7514aad98c952a68d9"
+          }
+        ],
+        "5": [
+          {
+            "key": [
+              "Map 11",
+              "MN-OE",
+              9,
+              40
+            ],
+            "side": 5,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "621826cd7ce0ad955ad25df1218cfeb036ab9d902a2ea070881739471045cadb"
+          },
+          {
+            "key": [
+              "Map 11",
+              "MN-OE",
+              8,
+              40
+            ],
+            "side": 2,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "db5a642e6563153a6f197661915f97d4aed9f25f789ff6bd310c38a87d1b9a30"
+          }
+        ]
+      },
+      "panel": 3,
+      "possible_routes": {},
+      "other_approaches": [],
+      "guarded_approaches": [],
+      "unproven_saved_routes": [
+        "0",
+        "2"
+      ],
+      "previous_rank": {
+        "n": 25,
+        "known": {
+          "2": [
+            "Low Capacity Railway"
+          ],
+          "0": [
+            "Low Capacity Railway"
+          ]
+        },
+        "found": {},
+        "unsupported": [
+          "0",
+          "2"
+        ],
+        "inconclusive": [],
+        "blocked": [],
+        "waters": []
+      },
+      "historical_card": [
+        "land-sweep-11-03.png",
+        22
+      ],
+      "direct_signoff": {
+        "transport": {
+          "0": [
+            "Low Capacity Railway"
+          ],
+          "2": [
+            "Low Capacity Railway"
+          ]
+        },
+        "water": {},
+        "site": [
+          "Kosovska Mitrovica",
+          "Town"
+        ],
+        "source_review_page": "priority-routefollow-01.png"
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        24,
+        93
+      ],
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "waterways": {
+        "4": "Minor River",
+        "5": "Minor River"
+      },
+      "high_mountains": [],
+      "settlement": null,
+      "inspect_for_unrecorded_site": true,
+      "compact_lake_spans": false,
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "exact_source": {
+        "fresh_calibrated_source": {
+          "file": "assets\\maps\\Map 08.HFB.png",
+          "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+        },
+        "needs_direct_visual_signoff": true
+      },
+      "preflight_width": {
+        "1": [
+          {
+            "key": [
+              "Map 8",
+              "FB-QF",
+              24,
+              93
+            ],
+            "side": 1,
+            "border_pigment_cols": 3,
+            "thick_runs": [
+              1,
+              1,
+              3,
+              4
+            ],
+            "thin_fraction": 0.9452,
+            "source_sha256": "3b830e235427a2e9677d9c5945057b1411e8a57e18eec9263ede0eac68f4021d"
+          },
+          {
+            "key": [
+              "Map 8",
+              "FB-QF",
+              24,
+              94
+            ],
+            "side": 4,
+            "border_pigment_cols": 3,
+            "thick_runs": [
+              4,
+              3,
+              1,
+              1
+            ],
+            "thin_fraction": 0.9452,
+            "source_sha256": "43e62fe597edd25ded10771fb8a7d04246f82a3569ad989026f4f92c175b4e8c"
+          }
+        ],
+        "2": [
+          {
+            "key": [
+              "Map 8",
+              "FB-QF",
+              24,
+              93
+            ],
+            "side": 2,
+            "border_pigment_cols": 1,
+            "thick_runs": [
+              2,
+              8
+            ],
+            "thin_fraction": 0.9863,
+            "source_sha256": "52a04fd4d8bf924a7d305905d378fce8e8e9a18d36ed2e29517932945a696a3e"
+          },
+          {
+            "key": [
+              "Map 8",
+              "FB-QF",
+              25,
+              93
+            ],
+            "side": 5,
+            "border_pigment_cols": 1,
+            "thick_runs": [
+              8,
+              2
+            ],
+            "thin_fraction": 0.9863,
+            "source_sha256": "60a2e5f1b4baee4437d914bce69d2f41004629d0544060281e01f39da4346621"
+          }
+        ]
+      },
+      "preflight_water": {},
+      "positive_river": {
+        "4": [
+          {
+            "key": [
+              "Map 8",
+              "FB-QF",
+              24,
+              93
+            ],
+            "side": 4,
+            "native_strip_sha256": "d3511e05b0d7821cc8882b3e647e2a951632bc0abf5ab3eac36d6adff2ba5993",
+            "sample_depth": 28,
+            "endpoint_margin": 2,
+            "measured_widths": [
+              0,
+              5
+            ],
+            "exact_blue_band_width": 5.0,
+            "exact_blue_coverage": 1.0,
+            "method": "aligned original ribbon across gaps in ink"
+          },
+          {
+            "key": [
+              "Map 8",
+              "FB-QF",
+              24,
+              92
+            ],
+            "side": 1,
+            "native_strip_sha256": "baf20b420fbf73212b40ed7cc5b0b5fa878988905f7e2d46e322bdb6489d7ea5",
+            "sample_depth": 28,
+            "endpoint_margin": 2,
+            "measured_widths": [
+              0,
+              5
+            ],
+            "exact_blue_band_width": 5.0,
+            "exact_blue_coverage": 1.0,
+            "method": "aligned original ribbon across gaps in ink"
+          }
+        ],
+        "5": [
+          {
+            "key": [
+              "Map 8",
+              "FB-QF",
+              24,
+              93
+            ],
+            "side": 5,
+            "method": "paired visible aligned blue ribbon",
+            "exact_paired_color_agreement": 1.0,
+            "effective_width": 5.891,
+            "coverage": 0.7397,
+            "center_endpoints": [
+              -4.0,
+              -3.0
+            ],
+            "sha256": "2a8f31290e21f8ed75f8c2c1a5f69caad5dbb35ad3605d255c59d64759f61c12"
+          },
+          {
+            "key": [
+              "Map 8",
+              "FB-QF",
+              23,
+              92
+            ],
+            "side": 2,
+            "method": "paired visible aligned blue ribbon",
+            "exact_paired_color_agreement": 1.0,
+            "effective_width": 5.891,
+            "coverage": 0.7397,
+            "center_endpoints": [
+              3.0,
+              4.0
+            ],
+            "sha256": "35cda8aff6e6825fcde16a78c122645470f72c658c040ebdcec970a47a0d765a"
+          }
+        ]
+      },
+      "positive_border": {},
+      "positive_high": {},
+      "verified_lake_spans": null,
+      "surface_resolution": null,
+      "river_corrections": {},
+      "coast_corrections": {},
+      "weather_corrections": {},
+      "expected_terrain": [
+        "Steppe"
+      ],
+      "number": "1127",
+      "clipped": false,
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "v2": {
+        "key": [
+          "Map 8",
+          "FB-QF",
+          24,
+          93
+        ],
+        "labels": [
+          "Clear",
+          "Steppe"
+        ],
+        "confidence": 0.5199295282363892,
+        "margin": 0.03985905647277832,
+        "status": "deferred",
+        "review_priority_reasons": [
+          "terrain_review_pending",
+          "details_review_pending",
+          "transport_review_pending",
+          "missing_or_unknown_terrain"
+        ]
+      },
+      "known_site": null,
+      "source_saved": {
+        "weather_zone": "ST6",
+        "hexsides": {
+          "4": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "question_water": {},
+      "question_transport": [
+        "0",
+        "1",
+        "2",
+        "5"
+      ],
+      "saved_transport_sides": {
+        "1": [
+          "Track"
+        ],
+        "2": [
+          "Broad Gauge Low Cap RR"
+        ],
+        "0": [
+          "Broad Gauge Low Cap RR"
+        ],
+        "5": [
+          "Gravel Road"
+        ]
+      },
+      "paired_native_transport": {
+        "0": [
+          {
+            "key": [
+              "Map 8",
+              "FB-QF",
+              24,
+              93
+            ],
+            "side": 0,
+            "vertex_score": 1.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "d3dc68024082cda737a9aea085d0daa1b33aa51686ee0301d463a01027c492bc"
+          },
+          {
+            "key": [
+              "Map 8",
+              "FB-QF",
+              23,
+              93
+            ],
+            "side": 3,
+            "vertex_score": 1.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "48cb1c2a14693cc59e040dd212b637041c72341405000f61a10f921892d6bbe5"
+          }
+        ],
+        "1": [
+          {
+            "key": [
+              "Map 8",
+              "FB-QF",
+              24,
+              93
+            ],
+            "side": 1,
+            "vertex_score": 0.384615,
+            "visible_stroke": true,
+            "possible_ferry": false,
+            "native_approach_sha256": "42f20d5d96def40438e8c80a4465b7e04677b5b5eb0c029bd623b40b5f3bc0e9"
+          },
+          {
+            "key": [
+              "Map 8",
+              "FB-QF",
+              24,
+              94
+            ],
+            "side": 4,
+            "vertex_score": 0.384615,
+            "visible_stroke": true,
+            "possible_ferry": false,
+            "native_approach_sha256": "9e6530ec745b84599411bb0d3f5e8e6f87008203da772d087f5b19521323c9d5"
+          }
+        ],
+        "2": [
+          {
+            "key": [
+              "Map 8",
+              "FB-QF",
+              24,
+              93
+            ],
+            "side": 2,
+            "vertex_score": 0.230769,
+            "visible_stroke": true,
+            "possible_ferry": false,
+            "native_approach_sha256": "c15debf8319edf9356bca860a9331869c02a11c0d6c4f8e5320818db1001dd8d"
+          },
+          {
+            "key": [
+              "Map 8",
+              "FB-QF",
+              25,
+              93
+            ],
+            "side": 5,
+            "vertex_score": 0.230769,
+            "visible_stroke": true,
+            "possible_ferry": false,
+            "native_approach_sha256": "a998e243572c4780db52d5cb93b004e60ae593c9819cab52553be7de910ba51a"
+          }
+        ],
+        "3": [
+          {
+            "key": [
+              "Map 8",
+              "FB-QF",
+              24,
+              93
+            ],
+            "side": 3,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "a3feb7571785d8f5919b75aedf851f518ce302f1daa4f1f2d40c2e156269acc9"
+          },
+          {
+            "key": [
+              "Map 8",
+              "FB-QF",
+              25,
+              92
+            ],
+            "side": 0,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "f80c979a73d128b034e8e0dcc49f138cc790be4a677caf51a9d5e6efda43de14"
+          }
+        ],
+        "4": [
+          {
+            "key": [
+              "Map 8",
+              "FB-QF",
+              24,
+              93
+            ],
+            "side": 4,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "ae55b9acdd0d6521b090d7abe0b8cbd0fe0ab90e0f6c78d39c1180d84ef1f009"
+          },
+          {
+            "key": [
+              "Map 8",
+              "FB-QF",
+              24,
+              92
+            ],
+            "side": 1,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "2a7dd11fd71d9eb143d39ea7c056b5f160c905fdfaa9eb4832665340ee4d69d6"
+          }
+        ],
+        "5": [
+          {
+            "key": [
+              "Map 8",
+              "FB-QF",
+              24,
+              93
+            ],
+            "side": 5,
+            "vertex_score": 0.307692,
+            "visible_stroke": true,
+            "possible_ferry": false,
+            "native_approach_sha256": "5bfba29248232942ad30f67fa7a7f65f89b7f69e6f48250fc493408047e9d3d3"
+          },
+          {
+            "key": [
+              "Map 8",
+              "FB-QF",
+              23,
+              92
+            ],
+            "side": 2,
+            "vertex_score": 0.307692,
+            "visible_stroke": true,
+            "possible_ferry": false,
+            "native_approach_sha256": "38a54c1a27e68544147d2dd434dd45cc48ea4d72abc21d42a4f85be55c1d60f1"
+          }
+        ]
+      },
+      "panel": 27,
+      "possible_routes": {},
+      "other_approaches": [],
+      "guarded_approaches": [],
+      "unproven_saved_routes": [
+        "0",
+        "1",
+        "2",
+        "5"
+      ],
+      "previous_rank": {
+        "n": 470,
+        "known": {
+          "1": [
+            "Track"
+          ],
+          "2": [
+            "Broad Gauge Low Cap RR"
+          ],
+          "0": [
+            "Broad Gauge Low Cap RR"
+          ],
+          "5": [
+            "Gravel Road"
+          ]
+        },
+        "found": {},
+        "unsupported": [
+          "0",
+          "1",
+          "2",
+          "5"
+        ],
+        "inconclusive": [],
+        "blocked": [],
+        "waters": []
+      },
+      "historical_card": [
+        "land-sweep-8-08.png",
+        19
+      ],
+      "direct_signoff": {
+        "transport": {
+          "0": [
+            "Broad Gauge Low Cap RR"
+          ],
+          "1": [
+            "Track"
+          ],
+          "2": [
+            "Broad Gauge Low Cap RR"
+          ],
+          "5": [
+            "Gravel Road"
+          ]
+        },
+        "water": {},
+        "site": [
+          "Prokhorovka",
+          "Town"
+        ],
+        "source_review_page": "priority-routefollow-06.png"
+      }
+    }
+  ],
+  "paired_atlas_sha256": {
+    "native_retained_routes_recheck_b-paired-01.png": "812b0c3736d117d29e627476a5db1d47bbe11baf49503bd883aaa13586340959"
+  },
+  "priority_atlas_sha256": {
+    "priority-routefollow-01.png": "cbb0d75cce8cca1ef7808db483a9303c2b0bc793b030fadf45524ca4048d7deb",
+    "priority-routefollow-06.png": "2f7c31dcaf990b2732d87a6663e16d1b109ac25de1a9c8594846c16a03b72ffa"
+  }
+}

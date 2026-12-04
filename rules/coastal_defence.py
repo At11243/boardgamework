@@ -1,5 +1,8 @@
 """Coastal batteries against naval gunfire missions, R16a 4.A.3, 13.J and 13.Q.3."""
-from rules.naval_combat import SEA_EFFECTS_DRM, critical_hits, gunnery_result, torpedo_damage
+from dataclasses import dataclass
+from fractions import Fraction
+
+from rules.naval_combat import SEA_EFFECTS_DRM, critical_hits, gunnery_result, sea_torpedo_factors, torpedo_damage
 from rules.naval_service import transit_counter_result
 
 COASTAL_WATERS = ("Other coastal waters", "River", "Fjord")
@@ -13,6 +16,30 @@ COASTAL_SUPPLY_OPERATIONS = {
     "interrupt": "Record broken supply route",
     "gsp": "Spend one GSP for full resupply",
 }
+
+
+@dataclass(frozen=True)
+class CoastalRangeException:
+    short: int
+    long: int
+    printed_page: int
+
+    @property
+    def reference(self):
+        return f"Soviet OB v1.7, printed p. {self.printed_page} / PDF p. {self.printed_page + 1}"
+
+
+# These OB entries give the total at each band. The printed ground CD level is separate.
+COASTAL_RANGE_EXCEPTIONS = {
+    "vassal:133:241693": CoastalRangeException(short=3, long=3, printed_page=14),  # Liepaja
+    "vassal:133:241685": CoastalRangeException(short=3, long=1, printed_page=22),  # Danube
+    "vassal:133:241701": CoastalRangeException(short=2, long=2, printed_page=14),  # Osumussar
+    "vassal:133:241711": CoastalRangeException(short=2, long=2, printed_page=14),  # Torgau
+}
+
+
+def coastal_range_exception(type_id, face):
+    return COASTAL_RANGE_EXCEPTIONS.get(type_id) if face == "front" else None
 
 
 class CoastalSupplyLedger:
@@ -66,6 +93,20 @@ def coastal_strength(strength, supply):
     return {"Full": strength, "Partial": strength // 2, "Depleted": 0}[supply]
 
 
+def coastal_fortification_level(level):
+    """C16 p8 and user ruling. Deep Defences is the top ground fortification row."""
+    return min(4, (int(level) + 1) // 2)
+
+
+def coastal_land_defence(level, *, soviet=False, finnish=False, port_fort=False):
+    """Base defence against a land attack before supply and CEV."""
+    if port_fort or finnish:
+        return Fraction(level)
+    if soviet:
+        return Fraction(level) / 2
+    return Fraction(0)
+
+
 def coastal_gunnery_drms(context, fuel):
     """C16 pp19 and 22. River position and fuel depletion share the +4 row."""
     if (not isinstance(context, dict) or context.get("waters") not in COASTAL_WATERS
@@ -76,22 +117,32 @@ def coastal_gunnery_drms(context, fuel):
             "fjord": 2 if waters == "Fjord" else 0}
 
 
-def coastal_rounds(level, long, weather, *, transit=False):
-    if (type(level) is not int or not 1 <= level <= 8 or type(long) is not int or long < 0
+def coastal_rounds(level, long, weather, *, transit=False, range_exception=None):
+    if (type(level) is not int or level < 0 or type(long) is not int or long < 0 or not level and long
             or weather not in ("G", "P", "S")):
         raise ValueError("Review the battery level, its long-range component and the weather.")
-    short = ("Short", 2 * (level + long))
+    if range_exception is not None and (level > range_exception.short or long != min(level, range_exception.long)):
+        raise ValueError("The battery's effective bands must match its published coastal range exception.")
+    if not level:
+        return []  # A damaged battery can still have independent torpedoes.
+    short = ("Short", 2 * (level if range_exception is not None else level + long))
     return [("Long", 2 * long), short] if long and weather == "G" and not transit else [short]
 
 
 def coastal_fire_result(level, long, weather, drm, critical_drm, manifest, counters, roll, *, transit=False, chart_drm=None,
-                        supply="Full"):
+                        supply="Full", range_exception=None, stormy=False):
     if type(drm) is not int or type(critical_drm) is not int:
         raise ValueError("Enter whole-number Naval Gunnery and critical hit DRMs.")
     shots = []
     survivors = counters.copy()
     modifier = drm + sum(chart_drm.values()) if chart_drm is not None else drm
-    for band, strength in coastal_rounds(level, long, weather, transit=transit):
+    half_strength = stormy and level == 1
+    if stormy and level > 1:
+        level -= 1
+        long = min(long, level)
+    for band, strength in coastal_rounds(level, long, weather, transit=transit, range_exception=range_exception):
+        if half_strength:
+            strength //= 2
         for uid, ship in manifest.items():
             if survivors[uid] is None:
                 continue
@@ -114,7 +165,11 @@ def coastal_fire_result(level, long, weather, drm, critical_drm, manifest, count
     return shots, survivors
 
 
-def validate_coastal_torpedo_orders(indicator, orders, manifest, *, supply="Full"):
+def coastal_torpedo_limit(supply, sea=None):
+    return int(sea_torpedo_factors(coastal_strength(COASTAL_TORPEDO_ATTEMPTS, supply), sea))
+
+
+def validate_coastal_torpedo_orders(indicator, orders, manifest, *, supply="Full", sea=None):
     """R16a 4.A.3.a.iv. An equipped battery has four attempts in the Short round."""
     if indicator != "Present" or not isinstance(orders, list) or not orders:
         raise ValueError("Choose a coastal battery with reviewed torpedoes and a Short-range allocation.")
@@ -129,7 +184,10 @@ def validate_coastal_torpedo_orders(indicator, orders, manifest, *, supply="Full
         total += order["attacks"]
     if supply == "Full" and total > COASTAL_TORPEDO_ATTEMPTS:
         raise ValueError("A coastal battery can allocate at most four torpedo attempts in its Short round.")
-    if total > coastal_strength(COASTAL_TORPEDO_ATTEMPTS, supply):
+    limit = coastal_torpedo_limit(supply, sea)
+    if sea == "Stormy" and total > limit:
+        raise ValueError(f"Stormy seas permit at most {limit} coastal torpedo attempts at this supply level.")
+    if total > limit:
         raise ValueError("Torpedo allocations exceed the battery's current ammunition strength.")
 
 

@@ -17,8 +17,12 @@ def cas_ceiling(printed, distance, reach, extended, code_t):
     return printed / (2 if extended and distance * 2 <= 3 * reach else 4)
 
 
-def cas_factors(loads, die=None):
-    exact = sum((to_fraction(row["delivered"]) / (1 if row["code_t"] else 4) for row in loads), Fraction())
+def cas_total(loads, *, weather_scale=1):
+    return weather_scale * sum((to_fraction(row["delivered"]) / (1 if row["code_t"] else 4) for row in loads), Fraction())
+
+
+def cas_factors(loads, die=None, *, weather_scale=1):
+    exact = cas_total(loads, weather_scale=weather_scale)
     whole = floor_whole(exact)
     fraction = exact - whole
     if fraction and (type(die) is not int or not 1 <= die <= 10) or not fraction and die is not None:

@@ -135,6 +135,16 @@ def parse_climate_zone(zone_text):
     return parse_climate_zone_parts(zone_text)[0]
 
 
+def arctic_air_season(zone_text, month):
+    """R16a 3.B.2, printed p16 / PDF p18."""
+    zone = parse_climate_zone(zone_text)
+    if (zone == "A" and month in (11, 12, 1)) or (zone == "SA" and month == 12):
+        return "night_only"
+    if (zone == "A" and month in (5, 6, 7)) or (zone == "SA" and month == 6):
+        return "extra_sortie"
+    return "ordinary"
+
+
 def lookup_temperature(month, die_face, zone_code):
     _validate_month(month)
     if zone_code not in CLIMATE_ZONES:
@@ -267,7 +277,90 @@ def validate_weather_state(state):
     return result
 
 
-def advance_weather_state(prev_state, month, *, faces, roll_id=None):
+def _advance_zone(code, old, weather, temperature):
+    sea_condition = lookup_sea_condition(weather, temperature)
+    prev_frozen_tier = old["frozen_tier"]
+    prev_had_snow = old["snow"]
+    prev_weather = old["weather"]
+
+    # 3.A.8.b Freezing & Thawing
+    thawed_this_turn = False
+    if temperature == "F":
+        consec_f = old["consecutive_freezing"] + 1
+        consec_nf = 0
+        if code in FREEZING_TERRAIN_ZONES:
+            if consec_f >= 3:
+                frozen_tier = 2
+            elif consec_f == 2:
+                frozen_tier = max(prev_frozen_tier, 1)
+            else:
+                frozen_tier = prev_frozen_tier
+        else:
+            frozen_tier = prev_frozen_tier
+    else:
+        consec_f = 0
+        consec_nf = old["consecutive_non_freezing"] + 1
+        if prev_frozen_tier > 0 and consec_nf >= 2:
+            frozen_tier = 0
+            thawed_this_turn = True
+        else:
+            frozen_tier = prev_frozen_tier
+
+    # 3.A.8.a Snow
+    if temperature == "F" and weather in ("P", "S"):
+        snow = True
+    elif prev_had_snow and (temperature == "F" or frozen_tier > 0):
+        snow = True
+    else:
+        snow = False
+
+    # 3.A.8.c Flooding
+    remaining_flood = max(0, old["flood_turns_remaining"] - 1)
+    if frozen_tier == 0 and weather == "S":
+        consec_severe_unfrozen = old["consecutive_severe_unfrozen"] + 1
+    else:
+        consec_severe_unfrozen = 0
+    if consec_severe_unfrozen >= 3:
+        remaining_flood = max(remaining_flood, 2)
+    if prev_had_snow and not snow and not thawed_this_turn:
+        # 3.A.8.c.ii Melting snow (unfrozen ground) floods for 1 game turn
+        remaining_flood = max(remaining_flood, 1)
+    if thawed_this_turn:
+        # 3.A.8.c.iii Thawing floods for 2 game turns
+        remaining_flood = max(remaining_flood, 2)
+    flooding = remaining_flood > 0
+
+    # 3.A.8.d Mud
+    if weather == "G" or temperature == "F":
+        consec_wet_after_good = 0
+        mud_from_rain = False
+    else:
+        if prev_weather == "G" or old["consecutive_wet_after_good"] > 0:
+            consec_wet_after_good = old["consecutive_wet_after_good"] + 1
+        else:
+            consec_wet_after_good = 0
+        mud_from_rain = consec_wet_after_good >= 2
+    mud = mud_from_rain or flooding
+
+    return {
+        "weather": weather,
+        "temperature": temperature,
+        "sea_condition": sea_condition,
+        "snow": snow,
+        "mud": mud,
+        "flooding": flooding,
+        "flood_turns_remaining": remaining_flood,
+        "frozen_tier": frozen_tier,
+        "consecutive_freezing": consec_f,
+        "consecutive_non_freezing": consec_nf,
+        "consecutive_severe_unfrozen": consec_severe_unfrozen,
+        "consecutive_wet_after_good": consec_wet_after_good,
+        "prev_weather": prev_weather,
+        "prev_had_snow": prev_had_snow,
+    }
+
+
+def advance_weather_state(prev_state, month, *, faces, roll_id=None, require_subzones=False):
     """Apply R16a 3.A.4 & 3.A.8 weather determination across all 9 Climate Zones.
 
     faces: [tens_die, ones_die], each digit 0..9 (0 = 10).
@@ -286,89 +379,9 @@ def advance_weather_state(prev_state, month, *, faces, roll_id=None):
         old = prev_state["zones"].get(code, _empty_zone_record())
         weather = lookup_weather_condition(month, weather_face, code)
         temperature = lookup_temperature(month, temp_face, code)
-        sea_condition = lookup_sea_condition(weather, temperature)
+        next_zones[code] = _advance_zone(code, old, weather, temperature)
 
-        prev_frozen_tier = old["frozen_tier"]
-        prev_had_snow = old["snow"]
-        prev_weather = old["weather"]
-
-        # 3.A.8.b Freezing & Thawing
-        thawed_this_turn = False
-        if temperature == "F":
-            consec_f = old["consecutive_freezing"] + 1
-            consec_nf = 0
-            if code in FREEZING_TERRAIN_ZONES:
-                if consec_f >= 3:
-                    frozen_tier = 2
-                elif consec_f == 2:
-                    frozen_tier = max(prev_frozen_tier, 1)
-                else:
-                    frozen_tier = prev_frozen_tier
-            else:
-                frozen_tier = prev_frozen_tier
-        else:
-            consec_f = 0
-            consec_nf = old["consecutive_non_freezing"] + 1
-            if prev_frozen_tier > 0 and consec_nf >= 2:
-                frozen_tier = 0
-                thawed_this_turn = True
-            else:
-                frozen_tier = prev_frozen_tier
-
-        # 3.A.8.a Snow
-        if temperature == "F" and weather in ("P", "S"):
-            snow = True
-        elif prev_had_snow and (temperature == "F" or frozen_tier > 0):
-            snow = True
-        else:
-            snow = False
-
-        # 3.A.8.c Flooding
-        remaining_flood = max(0, old["flood_turns_remaining"] - 1)
-        if frozen_tier == 0 and weather == "S":
-            consec_severe_unfrozen = old["consecutive_severe_unfrozen"] + 1
-        else:
-            consec_severe_unfrozen = 0
-        if consec_severe_unfrozen >= 3:
-            remaining_flood = max(remaining_flood, 2)
-        if prev_had_snow and not snow and not thawed_this_turn:
-            # 3.A.8.c.ii Melting snow (unfrozen ground) floods for 1 game turn
-            remaining_flood = max(remaining_flood, 1)
-        if thawed_this_turn:
-            # 3.A.8.c.iii Thawing floods for 2 game turns
-            remaining_flood = max(remaining_flood, 2)
-        flooding = remaining_flood > 0
-
-        # 3.A.8.d Mud
-        if weather == "G" or temperature == "F":
-            consec_wet_after_good = 0
-            mud_from_rain = False
-        else:
-            if prev_weather == "G" or old["consecutive_wet_after_good"] > 0:
-                consec_wet_after_good = old["consecutive_wet_after_good"] + 1
-            else:
-                consec_wet_after_good = 0
-            mud_from_rain = consec_wet_after_good >= 2
-        mud = mud_from_rain or flooding
-
-        next_zones[code] = {
-            "weather": weather,
-            "temperature": temperature,
-            "sea_condition": sea_condition,
-            "snow": snow,
-            "mud": mud,
-            "flooding": flooding,
-            "flood_turns_remaining": remaining_flood,
-            "frozen_tier": frozen_tier,
-            "consecutive_freezing": consec_f,
-            "consecutive_non_freezing": consec_nf,
-            "consecutive_severe_unfrozen": consec_severe_unfrozen,
-            "consecutive_wet_after_good": consec_wet_after_good,
-            "prev_weather": prev_weather,
-            "prev_had_snow": prev_had_snow,
-        }
-
-    return {
+    result = {
         "version": 1,
         "last_roll": {
             "roll_id": roll_id,
@@ -376,79 +389,16 @@ def advance_weather_state(prev_state, month, *, faces, roll_id=None):
             "temperature_die": temp_face or 10,
             "weather_die": weather_face or 10,
             "faces": [temp_face, weather_face],
-            "subzones" : {},
         },
         "zones": next_zones,
-        "subzones" : {},
+        "subzones": {},
     }
+    if require_subzones:
+        result.update(require_subzones=True, prior_zones=prev_state["zones"],
+                      prior_subzones={code: row["local"] for code, row in prev_state["subzones"].items()
+                                      if "local" in row})
+    return result
 
-
-def hex_weather_status(hex_properties, weather_state):
-    """Evaluate current-turn weather effects for one hex (returns insufficient_information if unmapped)."""
-    sources = [WEATHER_SOURCE, FREEZING_SOURCE, ARCTIC_SOURCE, CHART_29_SOURCE, CHART_30_SOURCE]
-    if not isinstance(hex_properties, dict):
-        return decision_result(
-            "insufficient_information",
-            "Hex metadata is not recorded; cannot determine Climate Zone.",
-            sources=sources,
-        )
-    zone_raw = hex_properties.get("weather_zone", "")
-    zone_code = parse_climate_zone(zone_raw)
-    if zone_code is None:
-        return decision_result(
-            "insufficient_information",
-            f"Hex Climate Zone is unknown or unmapped ({zone_raw or 'blank'}).",
-            inputs={"weather_zone": zone_raw},
-            sources=sources,
-        )
-    weather_state = validate_weather_state(weather_state)
-    zone_rec = weather_state["zones"].get(zone_code)
-    if not zone_rec or zone_rec["weather"] is None:
-        return decision_result(
-            "insufficient_information",
-            f"Weather has not been rolled yet for this Game Turn (Zone {zone_code}).",
-            inputs={"weather_zone": zone_code},
-            sources=sources,
-        )
-
-    w_label = WEATHER_LABELS[zone_rec["weather"]]
-    t_label = TEMPERATURE_LABELS[zone_rec["temperature"]]
-    flags = []
-    if zone_rec["snow"]:
-        flags.append("Snow")
-    if zone_rec["mud"]:
-        flags.append("Mud")
-    if zone_rec["flooding"]:
-        flags.append(f"Flooding ({zone_rec['flood_turns_remaining']} turn(s))")
-    if zone_rec["frozen_tier"] == 1:
-        flags.append("Swamps/Waterways Frozen")
-    elif zone_rec["frozen_tier"] >= 2:
-        flags.append("Rivers/Lakes/Swamps Frozen")
-
-    combat_drm = -2 if zone_rec["temperature"] == "F" else 0
-    arctic = zone_code in ARCTIC_ZONES
-    summary = f"Zone {zone_code} ({CLIMATE_ZONES[zone_code]}): {w_label}, {t_label}, Sea: {zone_rec['sea_condition']}"
-    if flags:
-        summary += " | " + ", ".join(flags)
-
-    return decision_result(
-        "allowed",
-        summary,
-        value={
-            "zone": zone_code,
-            "weather": zone_rec["weather"],
-            "temperature": zone_rec["temperature"],
-            "sea_condition": zone_rec["sea_condition"],
-            "snow": zone_rec["snow"],
-            "mud": zone_rec["mud"],
-            "flooding": zone_rec["flooding"],
-            "frozen_tier": zone_rec["frozen_tier"],
-            "combat_drm": combat_drm,
-            "arctic_restrictions": arctic,
-        },
-        inputs={"weather_zone": zone_raw},
-        sources=sources,
-    )
 
 def roll_subzone_weather(weather_state, subzone_code, *, die_face, roll_id=None):
     """Apply R16a 3.A.7 1D10 local weather variation for one numbered subzone this turn."""
@@ -463,20 +413,25 @@ def roll_subzone_weather(weather_state, subzone_code, *, die_face, roll_id=None)
         raise ValueError(f"Subzone {parsed_sub} weather was already rolled for this Game Turn.")
 
     varied_weather = subzone_weather_variation(parent_rec["weather"], die_face)
-    varied_sea = lookup_sea_condition(varied_weather, parent_rec["temperature"])
+    old = weather_state.get("prior_subzones", {}).get(parsed_sub)
+    if old is None:
+        old = weather_state.get("prior_zones", {}).get(parent_code, _empty_zone_record())
+    local = _advance_zone(parent_code, old, varied_weather, parent_rec["temperature"])
 
     updated = deepcopy(weather_state)
     updated["subzones"][parsed_sub] = {
         "parent": parent_code,
         "weather": varied_weather,
-        "sea_condition": varied_sea,
+        "sea_condition": local["sea_condition"],
         "die_value": _validate_die_face(die_face),
         "roll_id": roll_id,
     }
+    if weather_state.get("require_subzones"):
+        updated["subzones"][parsed_sub]["local"] = local
     return updated
 
 
-def hex_weather_status(hex_properties, weather_state):
+def hex_weather_status(hex_properties, weather_state, *, allow_pending_subzone=False):
     """Evaluate current-turn weather effects for one hex (supports parent zones and subzones)."""
     sources = [WEATHER_SOURCE, FREEZING_SOURCE, ARCTIC_SOURCE, CHART_29_SOURCE, CHART_30_SOURCE]
     if not isinstance(hex_properties, dict):
@@ -505,8 +460,14 @@ def hex_weather_status(hex_properties, weather_state):
         )
 
     sub_rec = weather_state.get("subzones", {}).get(subzone_code) if subzone_code else None
+    if subzone_code and not sub_rec and weather_state.get("require_subzones") and not allow_pending_subzone:
+        return decision_result("insufficient_information",
+                               f"Roll local weather for {subzone_code} before entering or targeting it (R16a 3.A.7).",
+                               inputs={"weather_zone": zone_raw}, sources=sources)
     effective_weather = sub_rec["weather"] if sub_rec else zone_rec["weather"]
     effective_sea = sub_rec["sea_condition"] if sub_rec else zone_rec["sea_condition"]
+    if sub_rec and "local" in sub_rec:
+        zone_rec = sub_rec["local"]
 
     w_label = WEATHER_LABELS[effective_weather]
     t_label = TEMPERATURE_LABELS[zone_rec["temperature"]]
@@ -528,7 +489,7 @@ def hex_weather_status(hex_properties, weather_state):
         flags.append(f"Subzone 1D10={sub_rec['die_value']}")
     elif subzone_code:
         manual_checks.append(
-            f"Subzone {subzone_code}: optional 1D10 local weather check (R16a 3.A.7) not rolled (using parent {zone_code})."
+            f"Subzone {subzone_code} has no local roll. The parent weather is shown for reference (R16a 3.A.7)."
         )
 
     combat_drm = -2 if zone_rec["temperature"] == "F" else 0

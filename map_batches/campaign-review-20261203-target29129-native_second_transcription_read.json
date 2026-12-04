@@ -1,0 +1,152 @@
+{
+  "source": "native_visual_20261203_target29129",
+  "before": {
+    "total": 34302,
+    "fully_verified": 28548,
+    "terrain_verified": 28991,
+    "details_verified": 28575,
+    "transport_verified": 30102
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 28547,
+    "terrain_verified": 28991,
+    "details_verified": 28575,
+    "transport_verified": 30101
+  },
+  "backup": "mapping_backups/before-native-20261203-target29129-native_second_transcription_read.zip",
+  "approvals": [],
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        3,
+        89
+      ],
+      "before": {
+        "weather_zone": "CC25",
+        "starting_nation": "Soviet Union",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261203_target29129",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261203_target29129",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261203_target29129",
+        "settlement": {
+          "name": "Yuknov",
+          "type": "Point of Interest"
+        }
+      },
+      "after": {
+        "weather_zone": "CC25",
+        "starting_nation": "Soviet Union",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261203_target29129",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261203_target29129",
+        "settlement": {
+          "name": "Yuknov",
+          "type": "Point of Interest"
+        }
+      },
+      "new_record": false,
+      "direct_review_image": "tmp/target29129/native-name-second-45.png",
+      "direct_review_sha256": "afe07549940ec5157be6dd83c8b96b89d11ef147d2b87c42715a71afc154fc55",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        35,
+        36
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Iran",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261203_target29129",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261203_target29129",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261203_target29129",
+        "settlement": {
+          "name": "Mianeh",
+          "type": "Town"
+        }
+      },
+      "after": {
+        "weather_zone": "CD",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Iran",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261203_target29129",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261203_target29129",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261203_target29129",
+        "settlement": {
+          "name": "Miyaneh",
+          "type": "Town"
+        }
+      },
+      "new_record": false,
+      "direct_review_image": "tmp/target29129/native-name-second-92.png",
+      "direct_review_sha256": "1ae046c1d98e7604a7854df6ced0b74412305ae84133dfd39e77cfc79bdd112a",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      }
+    }
+  ],
+  "manifest": "tmp\\target29129\\native_retained_routes_recheck_a-manifest.json",
+  "deferred": [
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        3,
+        89
+      ],
+      "side": 5,
+      "reason": "Printed transverse railway tie conflicts with the saved Tarmac Road subtype."
+    }
+  ],
+  "terrain_sha256": "6af005eaacee55154caf12e3e02990cf2f63496736e2fc739df550032d3e62a6",
+  "transport_sha256": "b883fad164015b066bae8147a7af2f64b883c4293e1ffdf249534f0ac71e48e4"
+}

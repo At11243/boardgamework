@@ -6,7 +6,7 @@ from game.action_history import append_event
 from game.ground_special_effects import active_kind
 from game.stack_reveal import ground_stack, stack_signature, visible_stack_markers
 from rules.combat_odds import printed_ground_strength
-from rules.foundations import to_fraction
+from rules.foundations import effective_option, to_fraction
 from rules.ground_intelligence import GROUND_NIM, GROUND_NIM_CONTACT, GROUND_NIM_ROWS, NIM_PHASE, ground_nim_allowance, ground_nim_row
 from rules.movement import classify_campaign_movement
 from rules.sides import nationality_key
@@ -21,7 +21,7 @@ def ground_nim_entries(view):
 def check_nim(view, ruling):
     window = view.movement_window()
     if (window[2] != NIM_PHASE or view.history_blocked() or not view.board_records or not ruling.strip()
-            or view.turn_state["rules_profile"]["options"]["fog_of_war"] not in ("foggy", "pea_souper")):
+            or effective_option(view.turn_state["rules_profile"]["options"], "fog_of_war") not in ("foggy", "pea_souper")):
         raise ValueError("Ground NIM requires a recorded ruling in Initial Administration with stacking markers enabled.")
     return window
 

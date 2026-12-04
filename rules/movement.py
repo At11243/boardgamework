@@ -10,7 +10,7 @@ Sources:
 from fractions import Fraction
 import re
 
-from maps.mapping_fields import terrain_component_verified
+from maps.mapping_fields import MOVEMENT_HEXSIDE_FIELDS, reconcile_hexsides, terrain_component_verified
 from .coastal_artillery import emplacement_movement_reason
 from .foundations import decision_result, source_locator, to_fraction, format_fraction
 from .weather import hex_weather_status, parse_climate_zone
@@ -21,6 +21,7 @@ ROADS_SOURCE = source_locator("R16a", "7.F.3-5", printed_page=42, pdf_page=44)
 SPECIAL_UNITS_SOURCE = source_locator("R16a", "7.G", printed_page=44, pdf_page=46)
 ARCTIC_MOVEMENT_SOURCE = source_locator("R16a", "3.B.1", printed_page=16, pdf_page=18)
 MUD_FLOOD_SOURCE = source_locator("R16a", "3.A.8.c-d", printed_page=15, pdf_page=17)
+LAKE_HEXSIDE_SOURCE = source_locator("R16a", "3.A.8.b.iii.3", printed_page=14, pdf_page=16)
 TEC_1_SOURCE = source_locator("C16", "Terrain Effects Chart Part 1", printed_page=7, pdf_page=7)
 TEC_2_SOURCE = source_locator("C16", "Terrain Effects Chart Part 2", printed_page=8, pdf_page=8)
 TEC_3_SOURCE = source_locator("C16", "Terrain Effects Chart Part 3", printed_page=9, pdf_page=9)
@@ -41,6 +42,7 @@ MOTORISED_UNIT_TYPES = frozenset({
 
 # R16a 5.A.3.b.i: Semi-motorised armour/lt arm/mech must always move as motorised.
 SEMI_MOT_ALWAYS_MOTORISED_TYPES = frozenset({"Armour", "Light Armour", "Mechanised"})
+UNIT_MOBILITY_DESCRIPTORS = {"Motorized", "Semi Motorized"}
 
 # C16 p7: MP cost cells per (TEC terrain row, weather G/P/S, class Motorised/Cavalry/Others).
 # Values: int, "R<int>" (allowed only along road/track), or "Prohib".
@@ -260,7 +262,8 @@ _TERRAIN_COMBOS = {
 }
 
 
-def classify_ground_unit_movement(definition, *, active_face="front", semi_mot_cross_country=False):
+def classify_ground_unit_movement(definition, *, active_face="front", semi_mot_cross_country=False,
+                                  stationary_combat=False):
     """Classify a Verified ground counter for TEC movement & special terrain abilities (G02)."""
     sources = [
         source_locator("R16a", "5.A.3", printed_page=25, pdf_page=27),
@@ -286,17 +289,14 @@ def classify_ground_unit_movement(definition, *, active_face="front", semi_mot_c
     size_map = {"Corps": "XXX", "Division": "XX", "Brigade": "X", "Regiment": "III", "Battalion": "II", "Company": "I"}
     size_symbol = clean_sym if clean_sym in ("XXX", "XX", "X", "III", "II", "I") else size_map.get(size_name, "None")
 
-    is_support = bool(
-        "HQ" in unit_type
-        or "Artillery" in unit_type
-        or "Mortar" in unit_type
-        or "Engineer" in unit_type
-        or unit_type in ("Quarter Master", "Air Quarter Master", "River Quarter Master", "Supply Terminal", "Railway Engineer", "Construction Engineer")
-    )
-    
     descriptors = set(face_details.get("descriptors") or [])
+    is_support = ground_unit_is_support(unit_type) or "Railway" in descriptors
 
-    raw_ma = ground_face.get("movement")
+    if unit_type == "Fortified Region (UR)" and not stationary_combat:
+        return decision_result("prohibited", "Soviet fortified regions cannot move (R16a 4.A.5.c).", sources=sources)
+    if ground_face.get("format") == "Coastal defense":
+        return decision_result("prohibited", "An emplaced coastal defense cannot move on this face (R16a 4.A.3).", sources=sources)
+    raw_ma = "1" if unit_type == "Fortified Region (UR)" else ground_face.get("movement")
     if raw_ma is None or not str(raw_ma).strip() or str(raw_ma).strip().casefold() == "unknown":
         return decision_result(
             "insufficient_information",
@@ -308,6 +308,8 @@ def classify_ground_unit_movement(definition, *, active_face="front", semi_mot_c
     ma_text = str(raw_ma).strip()
     rail_match = re.fullmatch(r"R(?:\((\d+)\))?", ma_text, flags=re.IGNORECASE)
     if rail_match:
+        if rail_match.group(1) == "0":
+            return decision_result("prohibited", "The printed rail-only movement rating is zero.", sources=sources)
         return decision_result(
             "allowed",
             f"Rail-only unit ({ma_text}); moves only on friendly reconditioned rails (R16a 7.G.7).",
@@ -324,6 +326,8 @@ def classify_ground_unit_movement(definition, *, active_face="front", semi_mot_c
                 "is_light_infantry": False,
                 "is_ski_unit": False,
                 "is_special_forces": False,
+                "is_support_unit": is_support,
+                "unit_size_symbol": size_symbol,
             },
             inputs={"unit_type": unit_type, "movement": ma_text},
             sources=sources,
@@ -338,7 +342,12 @@ def classify_ground_unit_movement(definition, *, active_face="front", semi_mot_c
             sources=sources + [MOVEMENT_SOURCE],
         )
 
-    printed_ma = to_fraction(ma_text)
+    try:
+        printed_ma = to_fraction(ma_text)
+    except (ValueError, ZeroDivisionError):
+        return decision_result("insufficient_information", f"Review the printed movement rating '{ma_text}'.", sources=sources)
+    if printed_ma < 0 or not isinstance(unit_type, str) or unit_type.strip() in ("", "Unknown", "N/A"):
+        return decision_result("insufficient_information", "Review the active face's ground-unit type or movement rating.", sources=sources)
     if printed_ma <= 0:
         return decision_result(
             "prohibited",
@@ -348,6 +357,8 @@ def classify_ground_unit_movement(definition, *, active_face="front", semi_mot_c
             sources=sources + [MOVEMENT_SOURCE],
         )
 
+    if UNIT_MOBILITY_DESCRIPTORS <= descriptors:
+        return decision_result("insufficient_information", "The active face lists conflicting motorisation symbols.", sources=sources)
     is_semi_mot = "Semi Motorized" in descriptors
     is_cavalry_type = unit_type in ("Cavalry", "Cavalry/Mechanised") and "Motorized" not in descriptors
     is_motorised = ("Motorized" in descriptors) or (unit_type in MOTORISED_UNIT_TYPES and not is_semi_mot)
@@ -380,11 +391,12 @@ def classify_ground_unit_movement(definition, *, active_face="front", semi_mot_c
             "is_rail_only": False,
             "is_motorised": tec_class == "Motorised",
             "is_semi_motorised": is_semi_mot,
-            "is_cavalry": is_cavalry_type,
-            "is_mountain_unit": "Mountain" in descriptors,
+            "can_use_symbol_rate": is_semi_mot and unit_type not in SEMI_MOT_ALWAYS_MOTORISED_TYPES,
+            "is_cavalry": tec_class == "Cavalry",
+            "is_mountain_unit": unit_type == "Mountain Infantry" or "Mountain" in descriptors,
             "is_light_infantry": unit_type == "Light Infantry",
             "is_ski_unit": "Ski" in descriptors,
-            "is_special_forces": unit_type == "Commando/Special Forces",
+            "is_special_forces": ground_unit_is_commando(unit_type, descriptors),
             "unit_size_symbol": size_symbol,
             "is_support_unit": is_support,
         },
@@ -410,18 +422,19 @@ def movement_allowance_for_mode(base_ma, mode):
     )
 
 
-def classify_campaign_movement(definition, unit, *, active_face):
+def classify_campaign_movement(definition, unit, *, active_face, semi_mot_cross_country=False):
     """Apply the saved movement-only effects without changing the counter definition."""
     if reason := emplacement_movement_reason(unit):
         return decision_result("prohibited", reason, sources=[
             source_locator("R16a", "10.L.10.c.i.3", printed_page=78, pdf_page=80),
         ])
-    classification = classify_ground_unit_movement(definition, active_face=active_face)
+    classification = classify_ground_unit_movement(definition, active_face=active_face,
+                                                   semi_mot_cross_country=semi_mot_cross_country)
     if classification["status"] != "allowed" or not unit.get("demotorised"):
         return classification
     ma = format_fraction(to_fraction(unit["demotorised"]["infantry_ma"]))
     value = {**classification["value"], "tec_class": "Others", "effective_base_ma": ma,
-             "is_motorised": False, "is_semi_motorised": False, "is_cavalry": False}
+             "is_motorised": False, "is_semi_motorised": False, "is_cavalry": False, "can_use_symbol_rate": False}
     return {**classification, "value": value, "explanation": f"De-motorised; infantry movement allowance {ma} MP."}
 
 
@@ -430,6 +443,10 @@ def resolve_terrain_tec_key(terrain_list, *, frozen_tier=0):
     if not isinstance(terrain_list, (list, tuple)) or not terrain_list:
         return None
     t = set(terrain_list)
+    if t == {"Lakes"}:
+        return "Frozen Lake" if frozen_tier >= 2 else "Unfrozen Sea/Lake"
+    if t == {"Lakes", "Swamp"} and frozen_tier >= 1:
+        return "Clear"
 
     if frozen_tier >= 1:
         # 3.A.8.b.iii.5-7: Swamps, Waterways, Intensive Lakes, Intensive Irrigation freeze -> Clear/ignored
@@ -437,13 +454,39 @@ def resolve_terrain_tec_key(terrain_list, *, frozen_tier=0):
         if not t:
             t = {"Clear"}
     if frozen_tier >= 2:
-        if t == {"Lakes"}:
-            return "Frozen Lake"
         t.discard("Lakes")
         if not t:
             t = {"Clear"}
 
     return _TERRAIN_COMBOS.get(frozenset(t))
+
+
+def terrain_ruling_rows():
+    """Published land rows available for an explicitly reviewed equivalent."""
+    return tuple(row for row in TEC_HEX_MP if row != "Frozen Lake")
+
+
+def resolve_hex_terrain(properties, *, frozen_tier=0):
+    """Use confirmed terrain and distinguish whole bodies of water from other terrain."""
+    if not terrain_component_verified(properties) or properties.get("surface") == "Unknown":
+        return None
+    tags = properties.get("terrain") or ()
+    surface = properties.get("surface")
+    water_body = properties.get("water_body", "Unknown")
+    if surface == "Water" and (set(tags) in ({"Lakes"}, {"Lake/Sea"}) or water_body != "Unknown"):
+        if water_body == "Inland Lake" or (water_body == "Unknown" and set(tags) == {"Lakes"}):
+            return "Frozen Lake" if frozen_tier >= 2 else "Unfrozen Sea/Lake"
+        return "Unfrozen Sea/Lake"
+    if surface == "Water" and set(tags) != {"Salt Lake"}:
+        return None
+    row = resolve_terrain_tec_key(tags, frozen_tier=frozen_tier)
+    if row and not (surface in ("Land", "Mixed land/water") and set(tags) in ({"Lakes"}, {"Lake/Sea"})):
+        return row
+    ruling = properties.get("tec_ruling") or {}
+    if not tags or surface == "Water" or ruling.get("row") not in terrain_ruling_rows() or not ruling.get("source", "").strip():
+        return None
+    equivalent = next(tags for tags, row in _TERRAIN_COMBOS.items() if row == ruling["row"])
+    return resolve_terrain_tec_key(sorted(equivalent), frozen_tier=frozen_tier)
 
 
 def _parse_tec_mp_cell(cell):
@@ -452,6 +495,20 @@ def _parse_tec_mp_cell(cell):
     if isinstance(cell, str) and cell.startswith("R"):
         return False, True, int(cell[1:])
     return False, False, int(cell)
+
+
+def ground_unit_is_support(unit_type):
+    if not isinstance(unit_type, str):
+        return False
+    return (any(token in unit_type for token in ("HQ", "Artillery", "Mortar", "Railway"))
+            or unit_type in ("Engineer", "Construction Engineer", "Airbase Engineer", "Port Engineer", "Coastal Defense",
+                             "Quarter Master", "Air Quarter Master", "River Quarter Master", "Supply Terminal",
+                             "Positional AA", "Static AA"))
+
+
+def ground_unit_is_commando(kind, descriptors):
+    return (kind == "Commando/Special Forces"
+            or "Commando/Special Forces" in descriptors or "Command/Special Forces" in descriptors)
 
 
 def _best_road_or_track(transport_types):
@@ -504,6 +561,15 @@ def evaluate_unit_climate_entry(unit_class_info, dest_hex_properties):
     return decision_result("allowed", "No known unit-type climate prohibition.", sources=[ARCTIC_MOVEMENT_SOURCE])
 
 
+def shared_movement_hexside(forward, reverse):
+    """Merge the two map records in the direction the counter is travelling."""
+    edge, conflicts = reconcile_hexsides(forward, reverse, MOVEMENT_HEXSIDE_FIELDS)
+    if edge.get("escarpment") != "Present":
+        edge.pop("higher_ground", None)
+        conflicts = tuple(field for field in conflicts if field != "higher_ground")
+    return ({}, conflicts[0]) if conflicts else (edge, "")
+
+
 def evaluate_ground_step_cost(
     unit_class_info,
     dest_hex_properties,
@@ -517,6 +583,9 @@ def evaluate_ground_step_cost(
     weather_result=None,
     landing_from_sea_ice=False,
     waive_river_mp=False,
+    lake_ferry=False,
+    transport_reviewed=True,
+    deep_defences=False,
 ):
     """Evaluate exact MP cost and legality of entering an adjacent hex (G02, M03)."""
     sources = [MOVEMENT_SOURCE, ROADS_SOURCE, TEC_1_SOURCE, TEC_2_SOURCE, TEC_3_SOURCE]
@@ -568,7 +637,7 @@ def evaluate_ground_step_cost(
     is_cavalry = unit_class_info["is_cavalry"]
 
     raw_terrain = dest_hex_properties.get("terrain") or []
-    tec_key = resolve_terrain_tec_key(raw_terrain, frozen_tier=frozen_tier)
+    tec_key = resolve_hex_terrain(dest_hex_properties, frozen_tier=frozen_tier)
     if tec_key is None:
         return decision_result(
             "insufficient_information",
@@ -578,12 +647,13 @@ def evaluate_ground_step_cost(
         )
 
     if tec_key in INACCESSIBLE_TERRAIN:
-        if is_special_forces:
+        terrain_cell = INACCESSIBLE_TERRAIN[tec_key]
+        if is_special_forces and terrain_cell.endswith("*"):
             tec_key = "Clear"
-        elif INACCESSIBLE_TERRAIN[tec_key] == "P":
+        elif terrain_cell == "P":
             return decision_result(
                 "prohibited",
-                f"Terrain '{tec_key}' is prohibited for regular ground units (C16 p9).",
+                f"Terrain '{tec_key}' is prohibited for ground movement (C16 p9).",
                 sources=sources,
             )
 
@@ -603,12 +673,16 @@ def evaluate_ground_step_cost(
     manual_checks = []
     modifiers = []
 
+    def road_required(explanation):
+        if not transport_reviewed:
+            return decision_result("insufficient_information",
+                                   f"Verify the transport connection. {explanation}", sources=sources)
+        return decision_result("prohibited", explanation, sources=sources)
+
     # R16a 3.B.1.a: Motorised units in A/SA may only move along roads/tracks or rail.
     if arctic and tec_class == "Motorised" and not arctic_terrain_exception and not has_road_or_track:
-        return decision_result(
-            "prohibited",
-            "Motorised units in Arctic/Sub-Arctic zones (A/SA) may only move along roads/tracks or use rail (R16a 3.B.1.a).",
-            sources=sources,
+        return road_required(
+            "Motorised units in Arctic/Sub-Arctic zones (A/SA) may only move along roads/tracks or use rail (R16a 3.B.1.a)."
         )
 
     # 1. Base Hex Terrain MP Cost (C16 p7 & p9)
@@ -618,11 +692,7 @@ def evaluate_ground_step_cost(
         modifiers.append({"name": "Great City (C16 p9)", "cost": "1"})
     elif tec_key == "Salt Lake":
         if not has_road_or_track:
-            return decision_result(
-                "prohibited",
-                "Salt Lake may only be entered along a road or track (C16 p9).",
-                sources=sources,
-            )
+            return road_required("Salt Lake may only be entered along a road or track (C16 p9).")
         hex_mp = Fraction(1)
     else:
         cell = TEC_HEX_MP[tec_key][weather][tec_class]
@@ -634,10 +704,8 @@ def evaluate_ground_step_cost(
                 sources=sources,
             )
         if road_only and not has_road_or_track:
-            return decision_result(
-                "prohibited",
-                f"{tec_key} in {weather} weather allows {tec_class} entry only along a road or track (R16a 7.C.2, C16 p7).",
-                sources=sources,
+            return road_required(
+                f"{tec_key} in {weather} weather allows {tec_class} entry only along a road or track (R16a 7.C.2, C16 p7)."
             )
 
         # Apply R16a 7.G.3 Ski in snow or Road/Track reductions (R16a 7.F.3-4, C16 p9)
@@ -689,6 +757,13 @@ def evaluate_ground_step_cost(
     has_road_bridge = road_used in ("Tarmac Road", "Metalled Road", "Gravel Road") and not bridge_destroyed
 
     waterway = hs.get("waterway", "None")
+    if waterway == "Narrow Strait" and not has_road_bridge:
+        return road_required("A narrow strait requires an operational bridge for ground movement (R16a 7.F.5.a).")
+    if waterway == "Full Lake":
+        sources.append(LAKE_HEXSIDE_SOURCE)
+        if frozen_tier < 2 and not lake_ferry:
+            return decision_result("prohibited", "An unfrozen full lake hexside requires a ferry (R16a 3.A.8.b.iii.3).",
+                                   sources=sources)
     if waterway in ("Minor River", "Canal", "Wadi", "Major River"):
         if waive_river_mp:
             modifiers.append({"name": "River ferry (R16a 14.H.8.b)", "delta": "+0"})
@@ -715,15 +790,18 @@ def evaluate_ground_step_cost(
         )
 
     relief = hs.get("relief", "None")
+    clear_road_crossing = road_used == "Tarmac Road" or (
+        road_used == "Metalled Road" and weather in ("G", "P")
+    ) or (road_used == "Gravel Road" and weather == "G")
     if relief in ("Hill", "Wooded Hill", "Mountain", "Wooded Mountain"):
         rcell = TEC_HEXSIDE_MP[relief][weather][tec_class]
         if rcell == "R":
-            if not has_road_or_track:
-                return decision_result(
-                    "prohibited",
-                    f"{relief} hexside in {weather} allows {tec_class} only along a road (C16 p8).",
-                    sources=sources,
+            if road_used not in ("Tarmac Road", "Metalled Road", "Gravel Road"):
+                return road_required(
+                    f"{relief} hexside in {weather} allows {tec_class} only along a road (C16 p8)."
                 )
+            rcost = Fraction(0)
+        elif clear_road_crossing:
             rcost = Fraction(0)
         else:
             rcost = Fraction(rcell)
@@ -734,7 +812,7 @@ def evaluate_ground_step_cost(
         side_mp += rcost
 
     cliff = hs.get("coastal_cliff") == "Present"
-    if hs.get("escarpment") == "Present" or cliff:
+    if not clear_road_crossing and (hs.get("escarpment") == "Present" or cliff):
         ecost = Fraction(TEC_HEXSIDE_MP["Escarpment"][weather][tec_class])
         if is_mountain_unit or is_light_inf:
             ecost = max(Fraction(0), ecost - 1)
@@ -748,8 +826,9 @@ def evaluate_ground_step_cost(
                 sources=sources,
             )
 
-    if hs.get("fortification") == "Major Fortifications":
+    if deep_defences or hs.get("fortification") in ("Fortifications", "Major Fortifications"):
         side_mp += 1
+        modifiers.append({"name": "Fortification (C16 p8)", "delta": "+1"})
 
     # The C16 p7 Arctic note applies the penalty to all movement costs on the
     # affected terrain step. ZOI costs are evaluated separately by the caller.
@@ -757,6 +836,9 @@ def evaluate_ground_step_cost(
         hex_mp *= 2
         side_mp *= 2
         modifiers.append({"name": "Arctic terrain and hexside doubling (R16a 3.B.1.a, C16 p7)", "multiplier": "2"})
+    if waterway == "Full Lake" and frozen_tier >= 2:
+        side_mp += 1
+        modifiers.append({"name": "Frozen lake hexside (R16a 3.A.8.b.iii.3, C16 p8)", "delta": "+1"})
     total_mp = hex_mp + side_mp
 
     # 3. Eastern Front Mud multiplier (R16a 3.A.8.d.iii.2.a)

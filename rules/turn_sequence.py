@@ -12,6 +12,8 @@ import re
 
 from maps.mapping_fields import terrain_component_verified
 
+from .artillery_effects import ARTILLERY_HQ_TYPES, artillery_hq_count, artillery_kind, ground_face_type
+from .positional_aa import is_positional_aa, positional_aa_points
 from .foundations import (
      decision_result,
     default_rules_profile,
@@ -117,7 +119,7 @@ PLAYER_TURN_SUBSTEPS = (
         "pdf_page": 36,
         "manual_reminders": [
             "Phasing player moves NTGs (and conducts Amphibious Operations), then Non-Phasing player moves NTGs.",
-            "Both sides may launch Naval Co-operation air missions during naval movement segments.",
+            "The side not moving ships may interrupt for Naval Cooperation. Pause and resolve the sortie before continuing the naval move.",
         ],
     },
     {
@@ -207,7 +209,7 @@ PLAYER_TURN_SUBSTEPS = (
         "printed_page": 35,
         "pdf_page": 37,
         "manual_reminders": [
-            "Move NTGs (Phasing then Non-Phasing) with Naval Co-op missions.",
+            "Complete the phasing and non-phasing naval segments before ground movement. Both sides may fly Naval Cooperation during either segment.",
             "Phasing player moves ground units at Tactical rate using Pursuit Movement Allowance Chart (fractions rounded down).",
         ],
     },
@@ -220,7 +222,7 @@ PLAYER_TURN_SUBSTEPS = (
         "printed_page": 35,
         "pdf_page": 37,
         "manual_reminders": [
-            "All air units still flying missions return to friendly owned airbases.",
+            "Account for both sides’ outstanding aircraft in Air Return, including friendly landing, ship recovery and elimination when no landing is possible.",
         ],
     },
     {
@@ -232,8 +234,8 @@ PLAYER_TURN_SUBSTEPS = (
         "printed_page": 35,
         "pdf_page": 37,
         "manual_reminders": [
-            "Complete turn administration including combat replacement calculations.",
-            "Non-Phasing player removes any Spotted markers derived from NIM.",
+            "Review casualty accounting. The owning side posts combat SRPs in its next Initial Administration. Both sides balance ARPs in the next Initial Phase.",
+            "The handoff removes the non-phasing side’s NIM markers.",
         ],
     },
 )
@@ -342,6 +344,12 @@ def current_substep(state):
             ],
         }
     return deepcopy(PLAYER_TURN_SUBSTEPS[state["substep_index"]])
+
+
+def can_choose_fog(state):
+    """Rule 2.K sets the level of concealment at the start of play."""
+    return (state["game_turn"] == 1 and state["player_turn_index"] == 0
+            and (state["at_game_turn_start"] or state["substep_index"] == 0))
 
 
 def validate_turn_state(state):
@@ -517,6 +525,7 @@ def pursuit_movement_allowance(
     is_special_semi_mot_arm_mech=False,
     along_road_or_track_for_semi_mot=False,
     is_bicycle_on_road_in_good_weather=False,
+    advance_overrun=False,
 ):
     """Calculate exact Pursuit Phase movement allowance per R16a 6.3.e, 7.C.2.b, 5.A.3.b, 7.G.5 and C16 p4.
 
@@ -603,21 +612,29 @@ def pursuit_movement_allowance(
 
     raw_mp = ma * multiplier
     rounded_mp = floor_whole(raw_mp)
+    explanation = (f"Pursuit allowance: {format_fraction(ma)} × {format_fraction(multiplier)} = "
+                   f"{format_fraction(raw_mp)}, rounded down to {rounded_mp} MP (R16a 6.3.e).")
+    modifiers = [{"name": f"Pursuit ({supply_status})", "multiplier": format_fraction(multiplier)}]
+    if advance_overrun:
+        rounded_mp //= 2
+        explanation += f" Combat-advance overrun halves the allotment to {rounded_mp} MP (R16a 7.E.4)."
+        modifiers.append({"name": "Combat-advance overrun", "multiplier": "1/2"})
+        sources.append(source_locator("R16a", "7.E.4", printed_page=40, pdf_page=42))
     return decision_result(
         "allowed",
-        f"Pursuit allowance: {format_fraction(ma)} × {format_fraction(multiplier)} = {format_fraction(raw_mp)}, rounded down to {rounded_mp} MP (R16a 6.3.e).",
+        explanation,
         value={"movement_points": rounded_mp, "exact_before_floor": format_fraction(raw_mp), "one_hex_only": False},
         inputs={
             "printed_movement": format_fraction(ma),
             "supply_status": supply_status,
             "cavalry_or_motorised_row": effective_cav_mot,
         },
-        modifiers=[{"name": f"Pursuit ({supply_status})", "multiplier": format_fraction(multiplier)}],
+        modifiers=modifiers,
         sources=sources,
     )
 
 
-def unit_stacking_points(definition, *, active_face="front"):
+def unit_stacking_points(definition, *, active_face="front", for_transport=False):
     """Determine exact Stacking Points (SP) for a unit face per R16a 5.A.6 & C16 p4.
 
     - XXX (Corps) = 4 SP
@@ -649,13 +666,35 @@ def unit_stacking_points(definition, *, active_face="front"):
             sources=sources,
         )
 
+    if is_positional_aa(definition, active_face):
+        source = [source_locator("R16a", "5.A.3.g", printed_page=25, pdf_page=27)]
+        if not for_transport:
+            return decision_result("allowed", "Positional AA does not count against hex stacking.",
+                                   value=Fraction(), sources=source)
+        points = positional_aa_points(definition, active_face)
+        if points is None:
+            return decision_result("insufficient_information", "Verify the number of positional AA points.",
+                                   sources=source)
+        return decision_result("allowed", "Positional AA uses ¼ SP per AA point for transport.",
+                               value=Fraction(points, 4), sources=source)
+
     unit_type = (
         definition.get("ground", {}).get(active_face, {}).get("unit_type_override")
         or definition.get("unit_type", "")
     )
+    if for_transport and unit_type in ARTILLERY_HQ_TYPES | {"Transport", "Heavy Transport"}:
+        points = 1 if unit_type in ARTILLERY_HQ_TYPES else 2
+        return decision_result("allowed", f"{unit_type} uses {points} SP of transport capacity.",
+                               value=Fraction(points), sources=[
+                                   source_locator("R16a", "14.D.1.a / 14.E.1", printed_page=102, pdf_page=104),
+                               ])
+    if unit_type == "Fortified Region (UR)":
+        return decision_result("allowed", "Soviet fortified region: 1 SP (R16a 4.A.5).",
+                               value={"sp": "1", "is_artillery": False},
+                               sources=[source_locator("R16a", "4.A.5", printed_page=20, pdf_page=22)])
     if "HQ" in unit_type or unit_type in (
         "Quarter Master", "Air Quarter Master", "River Quarter Master",
-        "Supply Terminal", "Air Group HQ", "Coastal Defense", "Fortified Region (UR)",
+        "Supply Terminal", "Air Group HQ", "Coastal Defense",
     ):
         return decision_result(
             "allowed",
@@ -705,7 +744,7 @@ def unit_stacking_points(definition, *, active_face="front"):
         final_sp = base_sp * Fraction(1, 2)
         modifiers.append({"name": "Reduced strength (R16a 5.A.6)", "multiplier": "1/2"})
 
-    is_artillery = unit_type in (
+    is_artillery = artillery_kind(unit_type) in ("field", "heavy", "siege") or unit_type in (
         "Artillery", "Mortar", "Rocket Artillery", "Siege Artillery", "Railway Siege Artillery",
     )
 
@@ -767,22 +806,44 @@ def evaluate_hex_stacking(hex_properties, unit_entries, *, national_limit=None, 
     normal_sp = Fraction(0)
     artillery_sp = Fraction(0)
     unresolved = []
+    formations = []
     for item in unit_entries:
         if item.get("problem"):
             unresolved.append(item["problem"])
             continue
-        sp_res = unit_stacking_points(item["definition"], active_face=item.get("active_face", "front"))
+        definition, face = item["definition"], item.get("active_face", "front")
+        sp_res = unit_stacking_points(definition, active_face=face)
         if sp_res["status"] != "allowed":
             name = item.get("name", "Counter")
             unresolved.append(f"{name}: {sp_res['explanation']}")
             continue
         val = sp_res["value"]
+        kind = ground_face_type(definition, face)
+        if definition.get("counter_category") == "Ground unit":
+            formations.append((definition, face, val))
+        if kind in ("Commando/Special Forces", "Transport", "Heavy Transport"):
+            continue
         if isinstance(val, dict):
             sp = to_fraction(val["sp"])
             if val["is_artillery"]:
                 artillery_sp += sp
             else:
                 normal_sp += sp
+
+    hqs, qualifying_hqs = artillery_hq_qualification(formations)
+    if hqs:
+        sources.append(source_locator("R16a", "14.D.1", printed_page=102, pdf_page=104))
+        if qualifying_hqs:
+            art_bonus_cap *= 2
+            total_cap = normal_cap + art_bonus_cap
+            regime += " · Artillery HQ"
+        if hqs > 2:
+            return decision_result("prohibited", "At most two Artillery HQs may be in a qualifying stack.",
+                                   sources=sources)
+        if not qualifying_hqs:
+            status = "insufficient_information" if unresolved else "prohibited"
+            return decision_result(status, "An Artillery HQ requires 8 divisional SP, 2 other non-support "
+                                   "SP and 3 artillery SP. " + " ".join(unresolved), sources=sources)
 
     total_sp = normal_sp + artillery_sp
     # Normal units cannot exceed normal_cap; total units (normal + artillery) cannot exceed total_cap.
@@ -808,6 +869,31 @@ def evaluate_hex_stacking(hex_properties, unit_entries, *, national_limit=None, 
         inputs={"terrain": sorted(terrain), "unit_count": len(unit_entries)},
         sources=sources,
     )
+
+
+def artillery_hq_qualification(formations):
+    """Count HQs and separate the three non-overlapping qualifying groups."""
+    from .movement import ground_unit_is_support
+
+    divisions = other = guns = Fraction(0)
+    headquarters = 0
+    for definition, face, size in formations:
+        kind = ground_face_type(definition, face)
+        if kind in ARTILLERY_HQ_TYPES:
+            headquarters += 1
+        elif isinstance(size, dict) and kind not in ("Commando/Special Forces", "Transport", "Heavy Transport"):
+            points = to_fraction(size["sp"])
+            details = definition.get("faces", {}).get(face, {})
+            symbol = re.sub(r"[\[\]()]", "", details.get("printed_size_status", "")).strip()
+            unit_size = details.get("unit_size_override") or definition.get("unit_size")
+            if symbol == "XX" or not symbol and unit_size == "Division":
+                divisions += points
+            elif role := artillery_kind(kind, details.get("descriptors") or ()):
+                if role != "coastal" and "Artillery" in kind and not kind.startswith("Rocket"):
+                    guns += points
+            elif not ground_unit_is_support(kind):
+                other += points
+    return headquarters, artillery_hq_count(divisions, other, guns, headquarters)
 
 PHASE_END_STACKING_SUBSTEPS = (
     "movement_ground_and_air",

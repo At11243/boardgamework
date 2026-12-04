@@ -1,5 +1,6 @@
-"""Surface National Intelligence Means, R16a 9.I.11 and C16 p20."""
+"""Naval National Intelligence Means, R16a 9.I.11 and C16 p20."""
 from rules.naval_combat import naval_success
+from rules.submarine_patrol import patrol_updates
 from rules.turn_sequence import current_substep, phasing_side
 
 NIM_PHASE = "initial_administration"
@@ -8,7 +9,8 @@ NIM_AGENCIES = {
     "ussr": ("USSR vs. European Axis", "allied", (-3, 3, 3, 3)),
     "germany": ("Germany vs. Allies", "axis", (2, 2, 2, 1)),
 }
-NIM_KINDS = {"task_force": "Task force", "convoy": "Convoy"}
+NIM_KINDS = {"task_force": "Task force", "convoy": "Convoy", "submarine": "Submarine flotilla"}
+NIM_SUBMARINE_ALLOWANCES = {"western_allies": (1, 1, 2), "ussr": (0, 0, 1), "germany": (0, 0, 0)}
 NIM_ALLOWANCES = {
     "western_allies": ((1, 0), (1, 1), (2, "all")),
     "ussr": ((0, 0), (0, 0), (1, 0)),
@@ -21,13 +23,22 @@ def nim_result(agency, side, year, month, value):
             or type(year) is not int or not 1941 <= year <= 1943 or type(month) is not int or not 1 <= month <= 12
             or type(value) is not int or not 1 <= value <= 10):
         raise ValueError("Choose an eligible national intelligence row for this side and date.")
-    allowance = dict(zip(NIM_KINDS, NIM_ALLOWANCES[agency][year - 1941]))
+    allowance = dict(zip(("task_force", "convoy"), NIM_ALLOWANCES[agency][year - 1941]))
     if not any(allowance.values()):
         raise ValueError("This chart row has no surface contacts on the current date.")
     column = 0 if year == 1941 else 3 if year == 1943 else 1 + int(month > 6)
     drm = NIM_AGENCIES[agency][2][column]
     result = naval_success(value, drm)
-    return {"drm": drm, "result": result, "allowance": allowance if result == "S" else dict.fromkeys(NIM_KINDS, 0)}
+    return {"drm": drm, "result": result, "allowance": allowance if result == "S" else dict.fromkeys(allowance, 0)}
+
+
+def nim_submarine_allowance(agency, year, result):
+    """C16 p20, National Intelligence Means Spotting Table."""
+    return NIM_SUBMARINE_ALLOWANCES[agency][year - 1941] if result == "S" else 0
+
+
+def nim_quota(search, category):
+    return search.get("submarine_allowance", 0) if category == "submarine" else search["allowance"][category]
 
 
 def nim_kind(group):
@@ -48,6 +59,7 @@ class NavalIntelligenceContacts:
     def __init__(self, entries=()):
         self.searches, self.contacts, self.watches, self.departures = {}, {}, {}, {}
         self.attempts, self.used, self.expired = set(), {}, set()
+        self.submarine_contacts = {}
         for entry in entries:
             self.apply(entry)
 
@@ -58,6 +70,11 @@ class NavalIntelligenceContacts:
 
     def spotted(self, window, side, group):
         return self.active(self.contacts.get((side, group)), window)
+
+    def submarine_contact(self, window, side, members):
+        """Return active intelligence against any member of the current patrol."""
+        search_ids = {self.submarine_contacts.get((side, uid)) for uid in members}
+        return min((uid for uid in search_ids if self.active(uid, window)), default=None)
 
     def watches_for(self, group, window):
         leg = self.departures.get(group)
@@ -77,12 +94,17 @@ class NavalIntelligenceContacts:
             self.searches[entry["action_id"]] = row
         elif kind == "nim_contact":
             self.assign(entry["action_id"], row)
+        elif kind in ("submarine_patrol", "air_asw"):
+            for uid, _, after in patrol_updates(row):
+                if not after or not after["active"] or row["operation"] == "deploy":
+                    for side in ("axis", "allied"):
+                        self.submarine_contacts.pop((side, uid), None)
         elif kind == "naval_task_group":
             group, before = row["group_id"], row["before_group"]
             self.departures.pop(group, None)
             if before and before["port"] and not row["after_group"]["port"]:
                 self.departures[group] = row
-        elif kind == "naval_reorganize":
+        elif kind in ("naval_reorganize", "naval_division_split"):
             prior = row["before_groups"]
             inherited = sorted(((side, search) for (side, group), search in self.contacts.items()
                                 if group in prior and self.active(search, row["window"])),
@@ -114,6 +136,8 @@ class NavalIntelligenceContacts:
         group, operation = row.get("group_id"), row["operation"]
         if group is not None and self.spotted(window, row["side"], group):
             raise ValueError("Naval intelligence has already spotted this group.")
+        if operation == "submarine" and self.submarine_contact(window, row["side"], row["patrol"]):
+            raise ValueError("Naval intelligence has already spotted this submarine patrol.")
         if operation == "departing":
             watch_id = row["watch_id"]
             watch = self.watches_for(group, window).get(watch_id)
@@ -121,7 +145,7 @@ class NavalIntelligenceContacts:
                 raise ValueError("Choose a newly departing group that matches this active port watch.")
             self.watches.pop(watch_id)
         else:
-            quota = search["allowance"][category]
+            quota = nim_quota(search, category)
             key = search_id, category
             used = self.used.get(key, 0)
             if search["window"] != window or quota != "all" and used >= quota:
@@ -134,3 +158,6 @@ class NavalIntelligenceContacts:
             self.used[key] = used + 1
         if group is not None:
             self.contacts[row["side"], group] = search_id
+        elif operation == "submarine":
+            for uid in row["patrol"]:
+                self.submarine_contacts[row["side"], uid] = search_id

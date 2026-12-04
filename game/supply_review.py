@@ -7,6 +7,7 @@ from PySide6.QtWidgets import (
 )
 
 from game.swedish_supply_data import SWEDISH_SOURCES
+from game.supply_graph_dialog import SupplyProfileDialog, SupplyRosterDialog, SupplyRouteDialog
 from rules.sides import nationality_key
 from rules.supply import MARKER_COLOURS, SUPPLY_FINDINGS, assess_supply_marker, collapse_modifiers, supply_marker_status
 from rules.rail import GAUGES
@@ -18,7 +19,8 @@ class CollapseDialog(QDialog):
         super().__init__(parent)
         self.status, self.prior = context.status, context.prior_rolls
         city, freezing = context.city, context.freezing
-        self.setWindowTitle(f"{self.status} Ground Collapse")
+        self.aircraft = context.aircraft
+        self.setWindowTitle(f"{self.status} {'Aircraft' if self.aircraft else 'Ground'} Collapse")
         layout = rule_dialog_layout(self, f"{self.status} collapse check")
         for evidence in (context.city_evidence, context.weather_evidence):
             label = QLabel(evidence)
@@ -66,7 +68,8 @@ class CollapseDialog(QDialog):
         ready = city is not None and (weather is not None or city == "since_sep_1939")
         self.apply.setEnabled(ready)
         if ready:
-            threshold, mods = collapse_modifiers(self.status, self.prior, city, weather == "freezing")
+            threshold, mods = collapse_modifiers(self.status, self.prior, city, weather == "freezing",
+                                                 aircraft=self.aircraft)
             self.summary.setText(
                 f"Collapse on adjusted {threshold}+ with total modifier {sum(mods.values()):+d}. "
                 f"City {mods['city']:+d}, freezing {mods['freezing']:+d}, prior U3 rolls {mods['extended_u3']:+d}."
@@ -82,15 +85,15 @@ class CollapseDialog(QDialog):
 
 
 class SupplyReviewDialog(QDialog):
-    def __init__(self, view, parent=None):
+    def __init__(self, view, parent=None, *, recording=True):
         super().__init__(parent)
         self.view = view
-        self.setWindowTitle("Initial Phase Ground Supply")
+        self.recording = recording
+        self.setWindowTitle("Initial Phase Ground Supply" if recording else "Combat Line of Supply Review")
         self.resize(850, 590)
         layout = rule_dialog_layout(self, "Ground supply review")
-        note = QLabel(
-            "Review both sides under R16a 6.3.a.i. Trace from a confirmed source or record a status established from the rules."
-        )
+        note = QLabel("Review both sides under R16a 6.3.a.i. Trace from a confirmed source or record a status established from the rules."
+                      if recording else "Review replacement LOS under R16a 15.H.1.b. Record the finding back in Combat Orders.")
         note.setWordWrap(True)
         layout.addWidget(note)
         panels = QHBoxLayout()
@@ -116,6 +119,10 @@ class SupplyReviewDialog(QDialog):
         self.source_kind = QComboBox()
         self.source_kind.addItem("Confirmed LOC hex", False)
         self.source_kind.addItem("Confirmed national supply source", True)
+        self.source_kind.addItem("Find eligible national sources", "auto")
+        self.roster = QPushButton("National Supply Sources…")
+        self.profiles = QPushButton("Supply System Profiles…")
+        self.extended = QPushButton("Review Extended Route…")
         self.finland_attack = QPushButton("Record Soviet Attack on Finland")
         self.finland_attack.setToolTip("Record this dated campaign ruling under R16a 17.C.9.e.ii.")
         self.swedish_access = QCheckBox("Confirm Sweden remains neutral")
@@ -127,11 +134,15 @@ class SupplyReviewDialog(QDialog):
         form.addRow("Friendly source hex", self.source)
         form.addRow("Trace starts from", self.source_kind)
         form.addRow("National rail gauge ruling", self.rail_gauge)
+        form.addRow(self.roster)
+        form.addRow(self.profiles)
+        form.addRow(self.extended)
         form.addRow(self.finland_attack)
         form.addRow(self.swedish_access)
         source_layout.addLayout(form)
         self.trace = QPushButton("Trace Selected Counter")
         self.trace_side = QPushButton("Trace This Side")
+        self.trace_side.setVisible(recording)
         traces = QHBoxLayout()
         traces.addWidget(self.trace)
         traces.addWidget(self.trace_side)
@@ -179,6 +190,7 @@ class SupplyReviewDialog(QDialog):
         self.feedback.setTextFormat(Qt.TextFormat.PlainText)
         confirmation.addWidget(self.feedback)
         review.addWidget(confirm_box)
+        confirm_box.setVisible(recording)
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
         buttons.rejected.connect(self.reject)
         layout.addWidget(buttons)
@@ -188,7 +200,8 @@ class SupplyReviewDialog(QDialog):
         self.unit_sides = {}
         for uid, unit in view.units.items():
             definition = definitions.get(unit["type_id"], {})
-            if definition.get("counter_category") == "Ground unit":
+            if definition.get("counter_category") == "Ground unit" or (
+                    definition.get("counter_category") == "Air unit" and unit["hex_key"] is not None):
                 side = view.campaign_unit_side(definition)
                 self.unit_sides[uid] = side if side in ("axis", "allied") else None
         for uid in sorted(self.unit_sides, key=lambda uid: (self.unit_sides[uid] or "unknown", view.units[uid]["name"])):
@@ -217,6 +230,9 @@ class SupplyReviewDialog(QDialog):
         self.swedish_access.toggled.connect(self.source_changed)
         self.finland_attack.clicked.connect(self.record_finland_attack)
         self.trace.clicked.connect(self.trace_selected)
+        self.roster.clicked.connect(self.open_roster)
+        self.profiles.clicked.connect(self.open_profiles)
+        self.extended.clicked.connect(self.open_extended)
         self.trace_side.clicked.connect(self.trace_selected_side)
         self.record.clicked.connect(self.record_selected)
         self.collapse.clicked.connect(self.resolve_collapse)
@@ -261,6 +277,7 @@ class SupplyReviewDialog(QDialog):
             verified = definition.get("review_status") == "Verified"
             nation = nationality_key(definition.get("nationality") or "")
         self.status.setEnabled(verified and side is not None and unit["hex_key"] is not None)
+        self.extended.setEnabled(self.status.isEnabled())
         self.select_existing_status(unit)
         self.source.blockSignals(True)
         self.source_kind.blockSignals(True)
@@ -280,7 +297,7 @@ class SupplyReviewDialog(QDialog):
                     self.source.addItem(f"{name} ({reference}, neutral Sweden)", key)
                     self.neutral_swedish_sources.add(key)
         self.source.setCurrentIndex(source_index)
-        self.source_kind.setCurrentIndex(int(national))
+        self.source_kind.setCurrentIndex(max(0, self.source_kind.findData(national)))
         self.source.blockSignals(False)
         self.source_kind.blockSignals(False)
         self.swedish_access.setChecked(False)
@@ -288,7 +305,7 @@ class SupplyReviewDialog(QDialog):
         self.source_changed()
         self.refresh_marker()
         if unit is None:
-            self.report.setPlainText("No ground counters are available to review.")
+            self.report.setPlainText("No ground or air counters are available to review.")
         elif unit["hex_key"] is None:
             self.report.setPlainText("This counter is off map. Review its supply and entry using the order of battle.")
         elif not self.status.isEnabled():
@@ -352,18 +369,20 @@ class SupplyReviewDialog(QDialog):
 
     def source_changed(self):
         source = self.source.currentData()
-        swedish = source in self.neutral_swedish_sources
+        automatic = self.source_kind.currentData() == "auto"
+        swedish = not automatic and source in self.neutral_swedish_sources
         attacked = swedish and self.view.soviet_attack_on_finland_recorded()
         self.finland_attack.setVisible(swedish and not attacked)
         self.swedish_access.setVisible(swedish)
         self.swedish_access.setEnabled(attacked)
         self.source_kind.setEnabled(not swedish)
+        self.source.setEnabled(not automatic)
         self.rail_gauge.setEnabled(not swedish and bool(self.source_kind.currentData()))
         if self.active_side is not None and not swedish:
             self.preferred_source[self.active_side] = (source, self.source_kind.currentData())
-        self.trace.setEnabled(source is not None and self.status.isEnabled()
+        self.trace.setEnabled((source is not None or automatic) and self.status.isEnabled()
                               and (not swedish or attacked and self.swedish_access.isChecked()))
-        self.trace_side.setEnabled(not swedish and source is not None and self.active_side is not None)
+        self.trace_side.setEnabled(not swedish and (source is not None or automatic) and self.active_side is not None)
         if self.finding is not None:
             self.finding = None
             self.select_existing_status(self.view.units.get(self.selected_uid()))
@@ -381,13 +400,15 @@ class SupplyReviewDialog(QDialog):
     def trace_selected(self):
         uid = self.selected_uid()
         source = self.source.currentData()
-        if uid is None or source is None:
+        automatic = self.source_kind.currentData() == "auto"
+        if uid is None or source is None and not automatic:
             return
-        swedish = source in self.neutral_swedish_sources
+        swedish = not automatic and source in self.neutral_swedish_sources
         if swedish and not self.swedish_access.isChecked():
             return
-        trace = self.view.trace_counter_supply(uid, source, national_source=swedish or self.source_kind.currentData(),
-                                               rail_gauge=self.rail_gauge.currentData(), swedish_access=swedish)
+        trace = (self.view.trace_registered_supply(uid, rail_gauge=self.rail_gauge.currentData()) if automatic else
+                 self.view.trace_counter_supply(uid, source, national_source=swedish or self.source_kind.currentData(),
+                                                rail_gauge=self.rail_gauge.currentData(), swedish_access=swedish))
         self.finding = trace
         self.route_confirmed.setChecked(False)
         self.report.setPlainText(trace.report)
@@ -408,10 +429,12 @@ class SupplyReviewDialog(QDialog):
     def refresh_confirmation(self):
         status = self.status.currentData()
         traced = self.finding is not None and self.finding.found and status == "General"
-        swedish = self.source.currentData() in self.neutral_swedish_sources
-        self.route_confirmed.setVisible(traced)
+        swedish = self.source_kind.currentData() != "auto" and self.source.currentData() in self.neutral_swedish_sources
+        profiled = self.finding is not None and (
+            self.finding.profile_use is not None or self.finding.review_only or self.finding.distribution)
+        self.route_confirmed.setVisible(traced and not profiled)
         self.record.setText("Record Status" if traced or self.finding is None else "Record Manual Status")
-        self.record.setEnabled(self.status.isEnabled() and (
+        self.record.setEnabled(self.recording and self.status.isEnabled() and not profiled and (
             self.route_confirmed.isChecked() if traced else not swedish and (self.finding is None or status is not None)
         ))
 
@@ -461,7 +484,7 @@ class SupplyReviewDialog(QDialog):
 
     def trace_selected_side(self):
         source, side = self.source.currentData(), self.active_side
-        if source is None or side is None:
+        if side is None or source is None and self.source_kind.currentData() != "auto":
             return
         QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
         try:
@@ -532,3 +555,29 @@ class SupplyReviewDialog(QDialog):
             self.select_existing_status(self.view.units.get(self.selected_uid()))
             self.refresh_marker()
             self.feedback.setText(f"Recorded General Supply for {count} counters. {unresolved} unresolved.")
+
+    def open_roster(self):
+        unit = self.view.units.get(self.selected_uid(), {})
+        definition = self.view.load_unit_definitions_lookup().get(unit.get("type_id"), {})
+        if SupplyRosterDialog(self.view, definition.get("nationality"), self).exec():
+            self.source_changed()
+
+    def open_extended(self):
+        uid = self.selected_uid()
+        dialog = SupplyRouteDialog(self.view, uid, self.source.currentData(), self.rail_gauge.currentData(), self, record=self.recording)
+        if not self.recording:
+            dialog.mode.setCurrentIndex(dialog.mode.findData("los"))
+        if dialog.exec() and (result := dialog.finding) is not None:
+            self.finding = result
+            self.update_row(uid)
+            self.route_confirmed.setChecked(False)
+            self.report.setPlainText(result.report)
+            if self.view.ground_supply_status(self.view.units[uid]) != "Offensive":
+                self.status.setCurrentIndex(self.status.findData("General" if result.found else None))
+            self.refresh_confirmation()
+
+    def open_profiles(self):
+        unit = self.view.units.get(self.selected_uid(), {})
+        definition = self.view.load_unit_definitions_lookup().get(unit.get("type_id"), {})
+        SupplyProfileDialog(self.view, self, source=self.source.currentData(), nation=definition.get("nationality")).exec()
+        self.source_changed()

@@ -1,4 +1,6 @@
-"""R16a 17.C.3.e.ii.3 and 17.C.4.e.xi–xiii."""
+"""Barbarossa national operations, economic allowances, and German movement exceptions."""
+
+from fractions import Fraction
 
 from rules.dice import validate_roll
 from rules.sides import nationality_key
@@ -8,6 +10,10 @@ NATIONAL_OPERATION_RULES = {
     "withdrawal": "German voluntary withdrawal",
     "army_fuel": "German Army fuel release",
     "leningrad": "Finnish war aims after Leningrad",
+}
+ACTIVE_OPERATIONS_SRP = {
+    "bulgaria": (1, Fraction(0)),
+    "finland": (2, Fraction(1, 4)),
 }
 LENINGRAD_CORE = frozenset({
     ("Map 5", "FB-PG", 47, 73),  # PG:2225, city and port artwork
@@ -25,10 +31,30 @@ NAMED_PANZER_DIVISIONS = {
 }
 
 
+def active_operations_srp(nation, active):
+    """AX-REP PDF pp1–2 conditional monthly replacement rows."""
+    schedule = ACTIVE_OPERATIONS_SRP.get(nation)
+    if schedule is None or active is not True:
+        raise ValueError("This monthly allowance requires reviewed Bulgarian or Finnish active operations.")
+    page, artillery = schedule
+    return page, {"infantry": Fraction(1, 4), "armour": Fraction(0),
+                  "artillery": artillery, "heavy_armour": Fraction(0)}
+
+
+def german_ground(definition):
+    return (definition.get("review_status") == "Verified"
+            and definition.get("counter_category") == "Ground unit"
+            and nationality_key(definition.get("nationality") or "") == "germany")
+
+
+def german_motorised(definition, movement):
+    """R16a 17.C.4.k.i–ii, printed p147 / PDF p149."""
+    return german_ground(definition) and bool(movement.get("is_motorised"))
+
+
 def political_rebuild_priority(definition):
     """Classify reviewed German divisions under R16a 17.C.4.f, printed p146."""
-    if (definition.get("review_status") != "Verified" or definition.get("counter_category") != "Ground unit"
-            or nationality_key(definition.get("nationality") or "") != "germany"):
+    if not german_ground(definition):
         return False
     full = next((face for face, row in (definition.get("faces") or {}).items()
                  if row.get("status") == "Full strength"), "front")

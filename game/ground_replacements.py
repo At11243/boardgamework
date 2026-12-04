@@ -5,14 +5,21 @@ from fractions import Fraction
 
 from counters.counter_faces import face_pixmap, identified_face, validate_assignment
 from counters.counter_state import stack_ids
-from game.action_history import append_event, counter_changes, replacement_history
+from game.action_history import (append_event, arko_replacement_losses, replacement_casualty_changes,
+                                 replacement_disposition, replacement_history, replacement_loss_window)
+from game.factory_replacements import stage_factory_draws
+from rules.national_surrender import finnish_internment
 from maps.mapping_fields import terrain_component_verified
+from rules.artillery_effects import ground_face_type
 from rules.foundations import to_fraction
-from rules.national_operations import political_rebuild_priority
-from rules.replacements import CARRIED_REDUCED, LOSS_ACTIONS, cargo_replacement_losses, casualty_window, chart_cost, loss_disposition, serialized
+from rules.national_operations import active_operations_srp, political_rebuild_priority
+from rules.combat_sequence import CARPET
+from rules.replacements import (CARRIED_REDUCED, DEAD_PILE_TRANSFER, LOSS_ACTIONS, NATIONAL_SRP_POOL, SCHEDULED_SRP_RECEIPT,
+                                SRP_SHIPMENT, amounts, cargo_replacement_losses, chart_cost, rebuild_cost,
+                                serialized, special_ground_rebuild_basis)
 from rules.ground_reconnaissance import GROUND_RECCE
 from rules.sides import nationality_key
-from rules.romanian_defection import ROMANIAN_DEFECTION, ROMANIAN_NAMES
+from rules.national_defection import defection_sides, update_defection_sides
 from rules.turn_sequence import non_phasing_side, phasing_side
 from rules.amphibious_evacuation import EVACUATION
 
@@ -37,6 +44,73 @@ class GroundReplacements:
         return {nationality_key(row["name"]): row["name"] for row in self.view.player_setup["nations"]
                 if self.view.campaign_unit_side({"nationality": row["name"]}) == side}
 
+    def production_context(self, nation, service, ruling):
+        if not self.available() or nation not in self.friendly_nations():
+            raise ValueError("Review a replacement entry for a phasing-side nation during Initial Administration.")
+        service = nationality_key(service)
+        if service in ("", "unknown"):
+            raise ValueError("Enter the receiving service, as recorded on the unit definitions.")
+        return {"side": phasing_side(self.view.turn_state), "nation": nation, "service": service,
+                "player_turn": self.view.movement_window()[:2], "ruling": ruling.strip()}
+
+    def receive_production(self, nation, service, *, reference, due, basis, ruling):
+        context = self.production_context(nation, service, ruling)
+        turn = self.view.turn_state
+        append_event(self.view.action_history, SCHEDULED_SRP_RECEIPT, {
+            **context, "theatre": NATIONAL_SRP_POOL, "due": list(due),
+            "date": [turn["year"], turn["month"], turn["half"]], "reference": reference.strip(),
+            "basis": serialized(amounts(basis)),
+        }, f"Scheduled ground SRPs received · {reference.strip()}")
+        self.view.history_changed.emit()
+
+    def receive_active_operations(self, nation, service, *, due, confirmed, ruling):
+        context = self.production_context(nation, service, ruling)
+        page, basis = active_operations_srp(nation, confirmed)
+        turn = self.view.turn_state
+        reference = f"AX-REP p{page} {nation} monthly active operations"
+        append_event(self.view.action_history, SCHEDULED_SRP_RECEIPT, {
+            **context, "theatre": NATIONAL_SRP_POOL, "due": list(due), "reference": reference,
+            "date": [turn["year"], turn["month"], turn["half"]],
+            "basis": serialized(basis), "active_operations": True,
+        }, f"Scheduled ground SRPs received · {reference}")
+        self.view.history_changed.emit()
+
+    def ship_production(self, scope, *, theatre, mode, overseas, manifest, basis, ruling):
+        from game.supply_profiles import emplaced_terminal, port_class
+
+        side, nation, service, pool = scope
+        context = self.production_context(nation, service, ruling)
+        if scope not in self.ledger()[0] or side != context["side"] or pool != NATIONAL_SRP_POOL:
+            raise ValueError("Select a national production pool belonging to the phasing side.")
+        site = self.view.selected_hex_key if overseas else None
+        terminal = None
+        if overseas:
+            terminal = emplaced_terminal(self.view, nation, site) if site and port_class(self.view, site) else None
+            if not terminal:
+                raise ValueError("Select a friendly operating Supply Terminal at a reviewed port before opening Ground Replacements.")
+        append_event(self.view.action_history, SRP_SHIPMENT, {
+            **context, "theatre": nationality_key(theatre), "reference": manifest.strip(), "mode": mode,
+            "overseas": overseas, "site": list(site) if site else None, "terminal_id": terminal,
+            "basis": serialized(amounts(basis)),
+        }, f"Ground SRP shipment received · {manifest.strip()}")
+        self.view.history_changed.emit()
+
+    def transfer_dead(self, loss_id, theatre, ruling):
+        """R16a 16.A.4.c. The counter changes dead piles without moving SRPs."""
+        if not self.available():
+            raise ValueError("Transfer an eliminated unit during its owning Initial Administration.")
+        _, posts, rebuilt = self.ledger()
+        loss = self.ready_to_rebuild(self.losses(), posts, rebuilt).get(loss_id)
+        if not loss or loss_id[1] in self.view.units or loss_id in rebuilt or posts[loss_id][0]["penal"]:
+            raise ValueError("Select an eliminated, rebuildable unit from the dead pile.")
+        post = posts[loss_id][0]
+        append_event(self.view.action_history, DEAD_PILE_TRANSFER, {
+            **{field: post[field] for field in ("side", "nation", "service", "source_id", "unit_id")},
+            "from_theatre": post["theatre"], "theatre": nationality_key(theatre),
+            "player_turn": self.view.movement_window()[:2], "ruling": ruling.strip(),
+        }, f"Transferred {loss['change']['before']['name']} to {theatre.strip()} dead pile")
+        self.view.history_changed.emit()
+
     def motor_pools(self, unit):
         view = self.view
         definition = view.load_unit_definitions_lookup().get(unit["type_id"], {})
@@ -46,7 +120,7 @@ class GroundReplacements:
         identity = "axis", nationality_key(definition.get("nationality") or ""), nationality_key(definition.get("service") or "")
         pools, _, _ = self.ledger()
         return {scope: amounts["armour"] for scope, amounts in pools.items()
-                if scope[:3] == identity and amounts["armour"] > 0}
+                if scope[:3] == identity and scope[3] != NATIONAL_SRP_POOL and amounts["armour"] > 0}
 
     def restore_motorisation(self, uid, scope, armour_value, *, ruling):
         view = self.view
@@ -84,34 +158,36 @@ class GroundReplacements:
                      f"Ground SRP donation: {friendly[nation]} to {friendly[recipient]}")
         view.history_changed.emit()
 
-    def losses(self):
+    def losses(self, *, side=None, include_current=False):
         view = self.view
         current = view.movement_window()[:2]
-        side = phasing_side(view.turn_state)
+        side = side or phasing_side(view.turn_state)
         definitions = view.load_unit_definitions_lookup()
         losses = {}
+        arko = arko_replacement_losses(self.entries())
         arrivals = {entry["payload"]["reference"] for entry in self.entries()
                     if entry["kind"] == EVACUATION and entry["payload"]["operation"] == "arrive"}
-        romanian_side = "axis" if any(entry["kind"] == ROMANIAN_DEFECTION and entry["payload"].get("result") == "defected"
-                                      for entry in self.entries()) else None
-        for entry in self.entries():
-            if entry["kind"] == ROMANIAN_DEFECTION and entry["payload"].get("result") == "defected":
-                romanian_side = "allied"
+        entries = self.entries()
+        political_sides = defection_sides(entries)
+        for entry in entries:
+            update_defection_sides(political_sides, entry)
             embarked = cargo_replacement_losses(entry)
             payload = entry["payload"] if entry["kind"] == EVACUATION else entry.get("payload", {})
             evacuated = entry["kind"] == EVACUATION and payload["operation"] == "embark" and payload["reference"] in arrivals
-            if entry["kind"] not in LOSS_ACTIONS and not embarked and not evacuated:
+            if (entry["kind"] not in LOSS_ACTIONS and not finnish_internment(entry)
+                    and not embarked and not evacuated and entry["action_id"] not in arko):
                 continue
             payload = entry["payload"]
             turn = payload.get("before_turn", {})
-            window = casualty_window(entry)
-            if window >= current:
+            window = replacement_loss_window(entry)
+            if window > current or window == current and not include_current:
                 continue
             attack = next((attack for attack in turn.get("declared_attacks", ())
                            if attack["attack_id"] == payload.get("attack_id")), {})
             attackers = payload.get("attackers", attack.get("attacker_ids", ()))
             partisans = {uid for group in payload["groups"] for uid in group["partisans"]} if entry["kind"] == GROUND_RECCE else set()
-            for change in counter_changes(entry):
+            snapshots = replacement_casualty_changes(entry, arko)
+            for change in snapshots:
                 before, after = change["before"], change["after"]
                 if after and all(before.get(field) == after.get(field) for field in ("active_face", "image_path")):
                     continue
@@ -119,22 +195,30 @@ class GroundReplacements:
                 category = definition.get("counter_category")
                 if category not in (None, "", "Unknown", "Ground unit"):
                     continue
+                face = view.effective_unit_face(before)
+                ratings = definition.get("ground", {}).get(face, {})
+                kind = ratings.get("unit_type_override") or definition.get("unit_type")
+                if kind == "Fortified Region (UR)" or ratings.get("format") == "Coastal defense":
+                    continue  # R16a 4.A.3.a.v and 4.A.5.d
                 uid = change["unit_id"]
-                if uid in partisans or (embarked and uid not in embarked):
+                casualty = change.get("arko_host", uid)
+                if casualty in partisans or (embarked and casualty not in embarked):
                     continue
-                actor_index = window[1] if uid in attackers else 1 - window[1]
+                actor_index = window[1] if casualty in attackers else 1 - window[1]
                 if turn:
                     historic_side = turn["side_order"][actor_index]
-                elif evacuated:
+                elif evacuated or entry["kind"] == CARPET:
                     historic_side = payload["side"]
                 elif entry["kind"] == "convoy_engagement":
                     historic_side = next((form["payload"]["side"] for form in self.entries()
                                           if form["kind"] == "naval_task_group"
                                           and form["payload"]["group_id"] == payload["groups"][1]), None)
+                elif payload.get("ground_losses") and payload.get("before_patrol"):
+                    historic_side = "allied" if payload["before_patrol"]["side"] == "axis" else "axis"
                 else:
                     historic_side = "axis"
                 label = nationality_key(definition.get("nationality") or "")
-                affiliation = romanian_side if romanian_side and label in ROMANIAN_NAMES else view.campaign_unit_side(definition)
+                affiliation = political_sides.get(label) or view.campaign_unit_side(definition)
                 if (affiliation or historic_side) != side:
                     continue
                 evidence = next((row for row in (*payload.get("replacement_losses", []), *payload.get("casualties", []))
@@ -142,13 +226,14 @@ class GroundReplacements:
                 nation = next((row["name"] for row in view.player_setup["nations"]
                                if any(nationality_key(name) == label for name in (row["name"], *row.get("aliases", [])))), "")
                 loss_id = entry["action_id"], uid
-                price, status, actual = self.loss_ratings(definition, before, after, embarked.get(uid, evidence.get("sp")))
+                actual_sp = None if "arko_host" in change else embarked.get(uid, evidence.get("sp"))
+                price, status, actual = self.loss_ratings(definition, before, after, actual_sp)
                 losses[loss_id] = {
                     "change": change, "window": window, "description": entry["description"],
                     "definition": definition, "nation": nationality_key(nation),
                     "service": definition.get("service") or "", "price": price,
                     "actual": actual, "status": status,
-                    "disposition": loss_disposition(entry, uid),
+                    "disposition": replacement_disposition(entry, casualty),
                     "needs_definition": not nation or category != "Ground unit" or definition.get("review_status") != "Verified",
                 }
         return losses
@@ -159,7 +244,9 @@ class GroundReplacements:
         assignment = unit.get("face_assignment") or definition
         face = identified_face(unit, assignment, self.view.counter_project_dir)
         status = definition.get("faces", {}).get(face, {}).get("status")
-        if face == "front" and status in (None, "", "Unknown", "Not applicable") and assignment.get("back_appearance") == "Blank color":
+        fixed_cost = special_ground_rebuild_basis(ground_face_type(definition, face))
+        if (face == "front" and assignment.get("back_appearance") == "Blank color"
+                and (status in (None, "", "Unknown", "Not applicable") or fixed_cost and status == "Other")):
             status = "Full strength"
         return face, status
 
@@ -272,7 +359,8 @@ class GroundReplacements:
                      f"Ground replacement loss reviewed: {name}")
         self.view.history_changed.emit()
 
-    def rebuild(self, loss_id, *, target_status, basis, heavy, heavy_class, ruling, carried_scope=None):
+    def rebuild(self, loss_id, *, target_status, basis, heavy, heavy_class, ruling, carried_scope=None, arrival=None,
+                use_local_factory=False):
         if not self.available():
             raise ValueError("Rebuild ground counters in the owning Initial Phase administration substep.")
         view = self.view
@@ -287,6 +375,7 @@ class GroundReplacements:
             raise ValueError("Select a reviewed and still available casualty.")
         if carried:
             if (carried_scope not in pools
+                    or carried_scope[3] == NATIONAL_SRP_POOL
                     or carried_scope[:3] != ("axis", "germany", nationality_key(loss["service"]))):
                 raise ValueError("Choose a recorded theatre pool for this formation's German service.")
             post = dict(zip(("side", "nation", "service", "theatre"), carried_scope))
@@ -324,6 +413,10 @@ class GroundReplacements:
         if len(faces) != 1:
             raise ValueError("The requested strength face needs a unique reviewed assignment in Unit Editor.")
         face = faces[0]
+        fixed_cost = special_ground_rebuild_basis(ground_face_type(definition, face))
+        if fixed_cost and (live or target_status != "Full strength" or post["penal"]
+                           or heavy_class != "none" or to_fraction(heavy) or amounts(basis) != fixed_cost):
+            raise ValueError("Rebuild this counter at its fixed full-strength cost under R16a 14.D or 14.E.")
         if heavy_class != "none":
             self.check_heavy_class(definition, face, heavy_class)
         after = deepcopy(old)
@@ -340,16 +433,37 @@ class GroundReplacements:
             raise ValueError("A scheduled Penal return uses its full-strength face.")
         step = ("reduced_to_full" if live else "penal_return" if penal else
                 "dead_to_full" if target_status == "Full strength" else "dead_to_reduced")
+        factory_spending = {}
+        if penal:
+            if view.turn_state["game_turn"] < loss["window"][0] + 2:
+                raise ValueError("An eliminated Penal unit returns after one month.")
+        else:
+            scope = tuple(post[field] for field in ("side", "nation", "service", "theatre"))
+            cost = rebuild_cost(basis, step, heavy, heavy_class, post["nation"])
+            if use_local_factory:
+                review = {**post, "player_turn": view.movement_window()[:2], "counter_change": {"after": after}}
+                cost, factory_spending["local_factory_draws"] = stage_factory_draws(view, self.entries(), review, cost)
+            if any(amount > pools.get(scope, {}).get(branch, 0) for branch, amount in cost.items()):
+                raise ValueError("This theatre pool has insufficient SRPs in the required branches.")
+        description = f"Ground replacement: {old['name']} rebuilt to {target_status.lower()}"
+        supply = {}
+        if live:
+            pixmap = face_pixmap(after, view.counter_project_dir)
+        else:
+            from game.arrival_supply import stage_arrival
+
+            review, after, pixmap, note = stage_arrival(view, after, post["side"], "Ground unit",
+                                                       **(arrival or {"ruling": ruling}))
+            supply["arrival_supply"] = review
+            description += f" · {note}"
         snapshot = {"unit_id": uid, "before": live, "after": after}
         payload = {
             **{field: post[field] for field in ("source_id", "unit_id", "side", "nation", "service", "theatre")},
             "player_turn": view.movement_window()[:2], "step": step, "basis": basis,
             "heavy": heavy, "heavy_class": heavy_class, "ruling": ruling.strip(),
-            "counter_change": snapshot,
+            "counter_change": snapshot, **supply, **factory_spending,
         }
-        pixmap = face_pixmap(after, view.counter_project_dir)
-        append_event(view.action_history, "replacement_rebuild", payload,
-                     f"Ground replacement: {old['name']} rebuilt to {target_status.lower()}")
+        append_event(view.action_history, "replacement_rebuild", payload, description)
         view.apply_combat_counter_snapshots([snapshot], "after", {uid: pixmap})
         view.history_changed.emit()
 

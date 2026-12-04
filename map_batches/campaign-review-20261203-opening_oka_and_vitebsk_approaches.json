@@ -1,0 +1,1420 @@
+{
+  "source": "native_ob_oka_and_vitebsk_approaches_20261203",
+  "scope": "June II 1941 guided placement hexes and first connected approaches. No opening scenario rows or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29273,
+    "terrain_verified": 29694,
+    "details_verified": 29321,
+    "transport_verified": 30633
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29276,
+    "terrain_verified": 29699,
+    "details_verified": 29325,
+    "transport_verified": 30637
+  },
+  "remaining_playable": 5026,
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        28,
+        66
+      ],
+      "reference": "FB-PF:1522",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            29,
+            65
+          ],
+          "reference": "FB-PF:1421",
+          "kind": "Track"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_oka_outer\\read-301.png",
+      "native_panel_sha256": "444ac60b391fe4214501b23217c24102cdb7f216890f0283c6e48f4821661126",
+      "native_context": "tmp\\map_opening_oka_outer\\context-301.png",
+      "native_context_sha256": "4a82a92631ef20f4fd373ab4387f6015d22b49ce36f2f2e91f1be95caf3b4d35",
+      "native_observation": "Three distinct dashed tracks lead out from the mapped Salnitsa diamond. The map-sheet label obscures much of the west river trace, whose opposing record is already verified.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            27,
+            66
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            28,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            29,
+            66
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            29,
+            65
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            28,
+            65
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            27,
+            65
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "ST2",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        },
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Salnitsa"
+        },
+        "settlement_component_verification_source": "native_ob_vinnitsa_and_cherkassy_approaches_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_vinnitsa_and_cherkassy_approaches_20261203"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_oka_and_vitebsk_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        35,
+        65
+      ],
+      "reference": "FB-PF:1415",
+      "before": {
+        "weather_zone": "ST2",
+        "hexsides": {
+          "5": {
+            "border": "Internal Border"
+          },
+          "0": {
+            "border": "Internal Border"
+          },
+          "4": {
+            "border": "Internal Border"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "Internal Border"
+          },
+          "0": {
+            "border": "Internal Border"
+          },
+          "4": {
+            "border": "Internal Border"
+          },
+          "3": {
+            "border": "Future Border",
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 302,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        36,
+        64
+      ],
+      "reference": "FB-PF:1314",
+      "before": {
+        "weather_zone": "CC",
+        "hexsides": {
+          "2": {
+            "border": "Future Border"
+          },
+          "3": {
+            "border": "International Border"
+          },
+          "5": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "border": "Future Border"
+          },
+          "3": {
+            "border": "International Border"
+          },
+          "5": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 302,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        36,
+        65
+      ],
+      "reference": "FB-PF:1414",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            37,
+            65
+          ],
+          "reference": "FB-PF:1413",
+          "kind": "Gravel Road"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_oka_outer\\read-302.png",
+      "native_panel_sha256": "16f118f1bafef046c9df809724432c748f7bfaf469f330ee57991b7310d69065",
+      "native_context": "tmp\\map_opening_oka_outer\\context-302.png",
+      "native_context_sha256": "6392190e86033ca17392a334410fde8c5248b686fe8c71242b1b812d1206abf4",
+      "native_observation": "The solid town dot at Soroca lies in hills under the weather strip. Broken-square border and stream cross the northeast side, and continuous internal border occupies the west side. The fortification at the southeast vertex needs edge attribution.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            35,
+            65
+          ],
+          "existing_positive": {
+            "border": "Future Border",
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            36,
+            66
+          ],
+          "existing_positive": {
+            "waterway": "Minor River",
+            "border": "Future Border"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            37,
+            65
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            37,
+            64
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            36,
+            64
+          ],
+          "existing_positive": {
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            35,
+            64
+          ],
+          "existing_positive": {
+            "waterway": "Minor River",
+            "border": "Internal Border"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "ST",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "1": {
+            "border": "Future Border",
+            "waterway": "Minor River"
+          },
+          "5": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "Future Border",
+            "waterway": "Minor River"
+          },
+          "5": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "0": {
+            "border": "Future Border",
+            "waterway": "Minor River"
+          },
+          "4": {
+            "border": "Internal Border"
+          }
+        },
+        "settlement": {
+          "type": "Town",
+          "name": "Soroca"
+        },
+        "settlement_component_verification_source": "native_ob_oka_and_vitebsk_approaches_20261203",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_oka_and_vitebsk_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        49,
+        66
+      ],
+      "reference": "FB-PF:1501",
+      "before": {
+        "weather_zone": "ST",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "border": "International Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 303,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        49,
+        65
+      ],
+      "reference": "FB-PF:1401",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            48,
+            66
+          ],
+          "reference": "FB-PF:1502",
+          "kind": "Low Capacity Railway"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_oka_outer\\read-303.png",
+      "native_panel_sha256": "f25324f361930e9745d37a3859bcdc82951f89b9bc82cf1baff4bb97014dcab4",
+      "native_context": "tmp\\map_opening_oka_outer\\context-303.png",
+      "native_context_sha256": "f8f1aba1c361f29a58c15d81563cd3c1689efb34bafcbec9cb5a3f7b33e5542e",
+      "native_observation": "Beresti faces a continuous heavy frontier along the east. The Prut turns inside the shared side course, and the native junction has fewer rail arms than its protected records. Preserve the prior route data for a paired correction.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            48,
+            66
+          ],
+          "existing_positive": {
+            "waterway": "Minor River",
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            49,
+            66
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            50,
+            66
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            50,
+            65
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            49,
+            64
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            48,
+            65
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Romania",
+        "hexsides": {
+          "0": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          }
+        },
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Beresti"
+        },
+        "settlement_component_verification_source": "native_ob_dniester_approaches_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_dniester_approaches_20261203"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "1": {
+            "border": "International Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        5,
+        90
+      ],
+      "reference": "FB-QF:0946",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-QF",
+            4,
+            91
+          ],
+          "reference": "FB-QF:0947",
+          "kind": "Broad Gauge Low Cap RR"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_oka_outer\\read-304.png",
+      "native_panel_sha256": "384ee37e16d05d1d94ab0d79d21c99ce252e0708d3a7ded7e67116aef0079ed7",
+      "native_context": "tmp\\map_opening_oka_outer\\context-304.png",
+      "native_context_sha256": "228a5f7843287c77090660490680058025f7659839a5a6fb8f7b70d50e4f0603",
+      "native_observation": "The Vorotynsk diamond sits within sparse steppe grass under the broad CC25 weather strip. The Oka navigation bar lies at the upper boundary vertex; its effect on neighboring navigable sides is still pending.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            4,
+            91
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            5,
+            91
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            6,
+            91
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            6,
+            90
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            5,
+            89
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            4,
+            90
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC25",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Vorotynsk"
+        },
+        "settlement_component_verification_source": "native_ob_oka_and_vitebsk_approaches_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_oka_and_vitebsk_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        29,
+        83
+      ],
+      "reference": "FB-QF:0222",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-QF",
+            29,
+            82
+          ],
+          "reference": "FB-QF:0122",
+          "kind": "Broad Gauge Low Cap RR"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_oka_outer\\read-305.png",
+      "native_panel_sha256": "13142d683ebe1da7f7700d339e829bbc4721d49507dc5a0110ca17343c847214",
+      "native_context": "tmp\\map_opening_oka_outer\\context-305.png",
+      "native_context_sha256": "9f700927385d83f009f9c6ed2eb9aefc460f6f657179dba4371445039589e744",
+      "native_observation": "There is no settlement or physical side detail along this steppe approach from Romodan. The missing southeast rail goes to an already transport-verified endpoint and stays documented as a correction.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            28,
+            84
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            29,
+            84
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            30,
+            84
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            30,
+            83
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            29,
+            82
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            28,
+            83
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST4",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_oka_and_vitebsk_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-QG",
+        65,
+        93
+      ],
+      "reference": "FB-QG:1207",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 5",
+            "FB-QG",
+            66,
+            93
+          ],
+          "reference": "FB-QG:1206",
+          "kind": "Broad Gauge Low Cap RR"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_oka_outer\\read-306.png",
+      "native_panel_sha256": "34dde6263667253a43d0292ea56f75696b10bf7bd884b6e6683b47a05cbedfcd",
+      "native_context": "tmp\\map_opening_oka_outer\\context-306.png",
+      "native_context_sha256": "497bf50ae168614cd74548fa5b0c2ef6892d9d057f3aef636181e2438746e29b",
+      "native_observation": "Krasnozavodsk has its own diamond among dense coniferous and deciduous woods. The narrow river matches the west saved pair, and the single barred gray line from Zagorsk terminates at the local diamond.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 5",
+            "FB-QG",
+            64,
+            94
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 5",
+            "FB-QG",
+            65,
+            94
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 5",
+            "FB-QG",
+            66,
+            94
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 5",
+            "FB-QG",
+            66,
+            93
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 5",
+            "FB-QG",
+            65,
+            92
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 5",
+            "FB-QG",
+            64,
+            93
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Mountain",
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "transport_review_status": "In progress",
+        "weather_zone": "CC26",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Krasnozavodsk"
+        },
+        "settlement_component_verification_source": "native_ob_oka_and_vitebsk_approaches_20261203",
+        "terrain": [
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_oka_and_vitebsk_approaches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_oka_and_vitebsk_approaches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_oka_and_vitebsk_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PG",
+        0,
+        73
+      ],
+      "reference": "FB-PG:2100",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PG",
+            0,
+            74
+          ],
+          "reference": "FB-PG:2200",
+          "kind": "Broad Gauge High Cap RR"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_oka_outer\\read-307.png",
+      "native_panel_sha256": "7f8f909c0999a184e2844a83663edafa64984c608174ad98622523952af638e0",
+      "native_context": "tmp\\map_opening_oka_outer\\context-307.png",
+      "native_context_sha256": "bb0bda0f23c120e1b9eab8cf6cbe8887560a29c8f91c3fd4597bbe2fa80ae99f",
+      "native_observation": "Kniazhitsa lies in steppe on the west approach to Vitebsk. Broad river separates the two southern sides. The gray paired railway runs east and west across the stitched data.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            71,
+            72
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PG",
+            0,
+            74
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            1,
+            72
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            1,
+            71
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PG",
+            0,
+            72
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            71,
+            71
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC18",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "3": {
+            "waterway": "Major River"
+          },
+          "2": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Kniazhitsa"
+        },
+        "settlement_component_verification_source": "native_ob_oka_and_vitebsk_approaches_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_oka_and_vitebsk_approaches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_oka_and_vitebsk_approaches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_oka_and_vitebsk_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PG",
+        0,
+        75
+      ],
+      "reference": "FB-PG:2300",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PG",
+            0,
+            74
+          ],
+          "reference": "FB-PG:2200",
+          "kind": "Broad Gauge High Cap RR"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_oka_outer\\read-308.png",
+      "native_panel_sha256": "22706dc23fc441a5148e74c88e35de2178b70efa75c78cdaa71daf853d89e0de",
+      "native_context": "tmp\\map_opening_oka_outer\\context-308.png",
+      "native_context_sha256": "9822a9366a0b21b206d11f259adf9fc9d2fdc60c6e412b3759febe3e595de7ef",
+      "native_observation": "Zaolsha is centered within sparse steppe tuft art. The broad west river and two narrow tributary faces match both endpoints, while paired grey rail continues east and west.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            71,
+            74
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PG",
+            0,
+            76
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            1,
+            74
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            1,
+            73
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PG",
+            0,
+            74
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            71,
+            73
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC18",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Zaolsha"
+        },
+        "settlement_component_verification_source": "native_ob_oka_and_vitebsk_approaches_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_oka_and_vitebsk_approaches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_oka_and_vitebsk_approaches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_oka_and_vitebsk_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    }
+  ],
+  "connections_added": [
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PG",
+        0,
+        73
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 8",
+        "FB-PG",
+        0,
+        72
+      ],
+      "target_side": 1,
+      "type": "Broad Gauge High Cap RR",
+      "source_reference": "FB-PG:2100",
+      "target_reference": "FB-PG:2000",
+      "review_case": 307
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PG",
+        0,
+        75
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 8",
+        "FB-PG",
+        0,
+        76
+      ],
+      "target_side": 4,
+      "type": "Broad Gauge High Cap RR",
+      "source_reference": "FB-PG:2300",
+      "target_reference": "FB-PG:2400",
+      "review_case": 308
+    }
+  ],
+  "backup": "mapping_backups\\before-opening-oka-and-vitebsk-approaches-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 08.HFB.png": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003",
+    "assets\\maps\\Map 05.BHB.png": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868"
+  },
+  "input_sha256": {
+    "map_terrain.json": "1b6067a5925be5423affcdcf365e475a3be190fb8c11c29d0a56cdb3dd884e7b",
+    "map_transport.json": "44e17cf0ddbecc0a861bb60f999d42a97c9a6828bcb7b16a09b4569d39c95fdf",
+    "AI\\verification-queue.json": "75c86327d7337c7cc017b2f5179c8a8093ab171cdde676dda4434d8c21751af0",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "bececedc93e93a3edebde99d834acc48bd215836961533b85b3be011d275fad9",
+    "map_transport.json": "dd80a2bf71039572fee62a9a7f6360b4c166e351f2bface359f925475acc3664",
+    "AI\\verification-queue.json": "9896e82a84108b1c9166e92049ebc3881eb05a68fd538fe7dd8c5edef1dfdc3c"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-PF:1522": "The west stream is hidden by the map-sheet text and appears absent from the already reviewed opposing record.",
+    "FB-PF:1414": "The local fortification marks wrap around the southeast vertex and need their own geometry check.",
+    "FB-PF:1401": "The Prut curve and extra pre-existing routes around the international boundary need paired correction.",
+    "FB-QF:0946": "The printed limit-of-all-navigation bar crosses the Oka near a corner. Keep navigation and the full details component pending.",
+    "FB-QF:0222": "The visible southeast branch enters transport-verified FB-QF:0221, whose old record omits it."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 153
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 10
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 163
+    },
+    "first_linked_neighbor": {
+      "total": 576,
+      "verified": 468
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

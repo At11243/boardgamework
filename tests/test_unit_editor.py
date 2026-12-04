@@ -82,6 +82,25 @@ class UnitEditorTests(unittest.TestCase):
         self.editor.load_definitions()
         self.assertEqual(self.editor.unit_definitions, saved["definitions"])
 
+    def test_supplemental_artwork_is_selectable_without_assigning_a_reverse(self):
+        definition = self.original["definitions"]["one"]
+        definition.update(back_image=None, back_appearance="Not yet reviewed", review_status="In progress")
+        definition["supplemental_art_review"] = {"sources": [
+            {"original_name": "Maintainer face.png", "image_path": "supplemental.png"},
+            {"original_name": "Conflicting rendition.png", "comparison": "Existing image preserved."},
+        ]}
+        pixmap = QPixmap(str(self.root / "front.png"))
+        pixmap.save(str(self.root / "supplemental.png"))
+        self.path.write_text(json.dumps(self.original), encoding="utf-8")
+        editor = unit_editor.UnitEditor()
+        self.addCleanup(editor.close)
+        candidate = editor.front_image.findData("supplemental.png")
+        self.assertGreaterEqual(candidate, 0)
+        self.assertEqual(editor.front_image.itemText(candidate), "Maintainer face.png")
+        self.assertEqual(editor.back_image.findText("Conflicting rendition.png"), -1)
+        self.assertIsNone(editor.back_image.currentData())
+        self.assertEqual(editor.back_appearance.currentText(), "Not yet reviewed")
+
     def add_second_counter(self):
         self.editor.browser.counter_types["two"] = {
             "name": "Second counter", "palette": [],

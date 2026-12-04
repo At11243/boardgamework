@@ -4,6 +4,45 @@ R16a 15.Q.1, printed p126 / PDF p128. Rail links represent confirmed
 friendly-owned rail connectivity, including paths via intermediate hexes.
 """
 
+from rules.rail import GAUGES
+
+
+SOURCE_ROSTER = "national_source_roster"
+CITY_SIZES = ("Great City", "Major City", "Small City", "Large Town", "Town", "Point of Interest", "None")
+
+
+def validate_source_roster(row, site_key=tuple):
+    if (not isinstance(row, dict) or not isinstance(row.get("nation"), str) or not row["nation"].strip()
+            or row.get("gauge") not in GAUGES or type(row.get("complete")) is not bool
+            or not isinstance(row.get("citation"), str) or not row["citation"].strip()
+            or not isinstance(row.get("cities"), list) or not row["cities"]):
+        raise ValueError("Record the nation, rail gauge, original homeland sites and governing source.")
+    sites = set()
+    cities = []
+    for city in row["cities"]:
+        if (not isinstance(city, dict) or not isinstance(city.get("name"), str) or not city["name"].strip()
+                or city.get("size") not in CITY_SIZES or type(city.get("capital")) is not bool
+                or type(city.get("designated")) is not bool):
+            raise ValueError("Each source roster site needs a name, printed class, and capital and designation findings.")
+        if city.get("external") and (not isinstance(city["external"], str) or not city["external"].strip()
+                                     or type(city.get("external_owned")) is not bool):
+            raise ValueError("An off-map source needs a scenario reference and a current ownership finding.")
+        key = site_key(city.get("site"))
+        if key in sites:
+            raise ValueError("Record each homeland hex only once.")
+        sites.add(key)
+        cities.append({**city, "site": list(key)})
+    capitals = {city["name"].casefold() for city in cities if city["capital"]}
+    designated = {city["name"].casefold() for city in cities if city["designated"]}
+    peers = row.get("required_peers")
+    if len(capitals) > 1 or (peers is not None and (type(peers) is not int or not 0 <= peers < len(designated))) or (
+            peers is None and designated):
+        raise ValueError("Record one capital and a valid peer count for any scenario-specific designation.")
+    if any(len({(city["size"], city["capital"], city["designated"]) for city in cities
+                if city["name"].casefold() == name}) != 1 for name in {city["name"].casefold() for city in cities}):
+        raise ValueError("Give every hex of the same city the same class, capital flag and designation.")
+    return {**row, "cities": cities}
+
 
 def source_eligibility(candidate, cities, rail_links, *, capital=None,
                        roster_complete=False, rail_complete=False,
@@ -20,7 +59,7 @@ def source_eligibility(candidate, cities, rail_links, *, capital=None,
         peers, required = political_rule
         peers = set(peers)
     else:
-        sizes = {"Major City", "Great City", "Small City", "Large Town", "Town", "Point of Interest", "None"}
+        sizes = CITY_SIZES
         majors = {key for key, city in cities.items() if city.get("size") in ("Major City", "Great City")}
         urban = majors | {key for key, city in cities.items() if city.get("size") == "Small City"}
         if len(majors) >= 3:

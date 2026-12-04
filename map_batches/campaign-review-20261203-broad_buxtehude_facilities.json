@@ -1,0 +1,185 @@
+{
+  "scope": "Correct the newly reviewed General Port facilities field at Buxtehude. The dashed-box symbol establishes port class but gives no independent facilities marker.",
+  "source": "native_broad_buxtehude_facilities_20261203",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "backup": "mapping_backups\\before-broad-buxtehude-facilities-20261203.zip",
+  "before": {
+    "total": 34302,
+    "fully_verified": 29514,
+    "terrain_verified": 30314,
+    "details_verified": 29652,
+    "transport_verified": 30893
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29514,
+    "terrain_verified": 30314,
+    "details_verified": 29652,
+    "transport_verified": 30893
+  },
+  "remaining_playable": 4788,
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "BK-TH",
+        0,
+        17
+      ],
+      "reference": "BK-TH:1112",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-fresh-all-8-1\\read-305.png",
+      "native_panel_sha256": "fd912fc85b9d7b4d390885200e7203643bb845cd7a8ca7d67d69774f556397db",
+      "native_context": "tmp\\map_broad_native\\group-fresh-all-8-1\\context-305.png",
+      "native_context_sha256": "6562451709ddaaae2ab7fe9da5d93f8ea02c7f40901635484bb798b786a2b73b",
+      "native_observation": "The dashed outline establishes General Port. A separate facilities mark is not established by the panel.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 5",
+            "BK-TH",
+            70,
+            18
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "BK-TH",
+            0,
+            18
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "BK-TH",
+            1,
+            17
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "BK-TH",
+            1,
+            16
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "BK-TH",
+            0,
+            16
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 5",
+            "BK-TH",
+            70,
+            17
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "GP",
+        "starting_nation": "Germany",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Buxtehude"
+        },
+        "settlement_component_verification_source": "native_ob_broad_hamburg_stettin_1_20261203",
+        "port": {
+          "facilities": "Present",
+          "anchorage": "Absent",
+          "shipbuilding_capacity": null,
+          "type": "General Port",
+          "name": "Buxtehude",
+          "naval_base_type": null
+        },
+        "port_component_verification_source": "native_ob_broad_hamburg_stettin_1_20261203",
+        "terrain": [
+          "Waterways"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_hamburg_stettin_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_hamburg_stettin_1_20261203"
+      },
+      "patch": {
+        "port": {
+          "facilities": "Unknown",
+          "anchorage": "Absent",
+          "shipbuilding_capacity": null,
+          "type": "General Port",
+          "name": "Buxtehude",
+          "naval_base_type": null
+        }
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    }
+  ],
+  "connections_added": [],
+  "input_sha256": {
+    "map_terrain.json": "c450ecd5535eb10972a35e3cbbe1fa69ca0a38212370c60ef1bd58e911f7abe9",
+    "map_transport.json": "46a6e7d7d213a43b167ab9d67f6839e07af0861ca511190ac20b79cae0f532dc",
+    "AI\\verification-queue.json": "d9a1143b593a70e9a7f85f87b1ceeeef900b5bbd4f071ee6bc5b873c4c32ad6b",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "0b25aef6a9e91c6bf12be64e18973147dfc0beb716b7fec40f3923904d87e31c",
+    "map_transport.json": "46a6e7d7d213a43b167ab9d67f6839e07af0861ca511190ac20b79cae0f532dc",
+    "AI\\verification-queue.json": "7470c5e1499a991c8850cbd518e71607ef309dc70568b10ccebd6e881b761aa2"
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 154
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 25
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 179
+    },
+    "first_linked_neighbor": {
+      "total": 612,
+      "verified": 484
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

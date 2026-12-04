@@ -4,7 +4,7 @@ from PySide6.QtWidgets import QCheckBox, QComboBox, QDialog, QFormLayout, QHeade
 
 from game.air_supply import AirSupply
 from game.barbarossa_victory import active_entries, current_score, record_victory
-from rules.barbarossa_victory import VICTORY_EVENT, VP_BONUSES, VP_GENERAL
+from rules.barbarossa_victory import AGREED_WINNERS, VICTORY_EVENT, VP_BONUSES, VP_GENERAL
 
 
 class BarbarossaVictoryDialog(QDialog):
@@ -15,9 +15,17 @@ class BarbarossaVictoryDialog(QDialog):
         self.resize(690, 570)
         form = QFormLayout(self)
         self.operation, self.side, self.category, self.kind = QComboBox(), QComboBox(), QComboBox(), QComboBox()
-        for label, key in (("View score", "view"), ("Review city or port objective", "objective"),
-                           ("Post reviewed VP award", "award"), ("Record final score", "final")):
+        for label, key in (("View score", "view"), ("Review scoring objective", "objective"),
+                           ("Register verified cities and ports in play", "objective_roster"),
+                           ("Post reviewed VP award", "award"), ("Record final score", "final"),
+                           ("Record mutually agreed result", "agreed")):
             self.operation.addItem(label, key)
+        self.winner, self.terms = QComboBox(), QLineEdit()
+        self.winner.addItem("Choose the agreed outcome…", None)
+        for key, label in AGREED_WINNERS.items():
+            self.winner.addItem(label, key)
+        self.axis_accept = QCheckBox("Axis player accepts these terms and result")
+        self.allied_accept = QCheckBox("Allied player accepts these terms and result")
         self.side.addItem("Axis", "axis")
         self.side.addItem("Allied / Soviet", "allied")
         for key, spec in (VP_GENERAL | VP_BONUSES).items():
@@ -25,6 +33,7 @@ class BarbarossaVictoryDialog(QDialog):
                 self.category.addItem(spec[0], key)
         self.kind.addItem("Reviewed major city or qualifying port", "city_port")
         self.kind.addItem("Existing named city footprint", "named")
+        self.kind.addItem("Smolensk or Donbas capture footprint", "capture")
         self.name, self.sites, self.quantity, self.reference, self.award_date, self.ruling = (QLineEdit() for _ in range(6))
         self.sites.setPlaceholderText("Comma-separated printed references, or leave blank for the selected hex")
         self.award_date.setPlaceholderText("1942-01-I or leave blank for the current Game Turn")
@@ -49,6 +58,10 @@ class BarbarossaVictoryDialog(QDialog):
         form.addRow("Objective class", self.kind)
         form.addRow("Objective name", self.name)
         form.addRow("Objective hexes", self.sites)
+        form.addRow("Agreed result", self.winner)
+        form.addRow("Agreed victory conditions", self.terms)
+        form.addRow(self.axis_accept)
+        form.addRow(self.allied_accept)
         form.addRow("Evidence", self.ruling)
         form.addRow(self.confirmed)
         self.button = QPushButton("Record Victory Review")
@@ -64,6 +77,8 @@ class BarbarossaVictoryDialog(QDialog):
             self.layout().setRowVisible(widget, operation == "award")
         for widget in (self.kind, self.name, self.sites):
             self.layout().setRowVisible(widget, operation == "objective")
+        for widget in (self.winner, self.terms, self.axis_accept, self.allied_accept):
+            self.layout().setRowVisible(widget, operation == "agreed")
         for widget in (self.ruling, self.confirmed):
             self.layout().setRowVisible(widget, operation != "view")
         self.button.setVisible(operation != "view")
@@ -73,7 +88,12 @@ class BarbarossaVictoryDialog(QDialog):
         final = next((entry["payload"] for entry in reversed(active_entries(self.view)) if entry["kind"] == VICTORY_EVENT
                       and entry["payload"]["operation"] == "final"), None)
         if final:
-            summary = f"Recorded final score · Axis {final['axis']} · Allied {final['allied']} VP · {final['result']}"
+            if final.get("method") == "agreed":
+                summary = f"{final['result']} · {final['terms']}\nChart points at agreement · Axis {final['axis']} · Allied {final['allied']} VP"
+            else:
+                summary = f"Recorded final score · Axis {final['axis']} · Allied {final['allied']} VP · {final['result']}"
+                if "lines" not in final:
+                    summary += "\nThis save recorded the final totals only."
         else:
             totals = score["totals"]
             summary = (f"Reviewed score · Axis {totals['axis']} · Allied {totals['allied']} VP · "
@@ -106,6 +126,10 @@ class BarbarossaVictoryDialog(QDialog):
                         raise ValueError("Enter a Game Turn such as 1942-01-I.") from error
                 options.update(side=self.side.currentData(), category=self.category.currentData(),
                                quantity=self.quantity.text(), reference=self.reference.text(), award_date=date)
+            elif operation == "agreed":
+                operation = "final"
+                options.update(agreed_winner=self.winner.currentData() or "", terms=self.terms.text(),
+                               axis_accept=self.axis_accept.isChecked(), allied_accept=self.allied_accept.isChecked())
             record_victory(self.view, operation, **options)
         except ValueError as error:
             self.feedback.setText(str(error))

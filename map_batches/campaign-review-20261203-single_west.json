@@ -1,0 +1,1499 @@
+{
+  "source": "native_ob_single_west_20261203",
+  "scope": "Single-component campaign verification queue on Map 5. No opening setup or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29309,
+    "terrain_verified": 29751,
+    "details_verified": 29372,
+    "transport_verified": 30693
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29309,
+    "terrain_verified": 29751,
+    "details_verified": 29372,
+    "transport_verified": 30693
+  },
+  "remaining_playable": 4993,
+  "edits": [
+    {
+      "key": [
+        "Map 5",
+        "FB-PG",
+        65,
+        76
+      ],
+      "reference": "FB-PG:2507",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_single_west\\read-303.png",
+      "native_panel_sha256": "61f36cf813076fa5fed9a8e14fb69161aa828574124c61dc592f6f12051b795a",
+      "native_context": "tmp\\map_single_west\\context-303.png",
+      "native_context_sha256": "3c05e10807d3efe39375d106efac5163c0c9c1956bb0311a986952bee86398d4",
+      "native_observation": "From the Ponizovye diamond, a dashed line crosses southwest to the Staraya Toropa junction. The separate north arm reaches a previously transport-verified hex with no saved route.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            64,
+            77
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            65,
+            77
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            66,
+            77
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            66,
+            76
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            65,
+            75
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            64,
+            76
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "hexsides": {
+          "4": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "surface": "Land",
+        "terrain": [
+          "Woods",
+          "Lakes"
+        ],
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Ponizovye"
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "review_status": "Verified",
+        "transport_review_status": "In progress",
+        "weather_zone": "CC22",
+        "starting_nation": "Soviet Union",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261203_target29129",
+        "details_verification_source": "native_visual_20261203_target29129"
+      },
+      "patch": {},
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-PG",
+        67,
+        76
+      ],
+      "reference": "FB-PG:2505",
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "weather_zone": "CC22",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 305,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-PG",
+        67,
+        75
+      ],
+      "reference": "FB-PG:2405",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_single_west\\read-305.png",
+      "native_panel_sha256": "c14010ca2b24261178839602ed0871aee382c52bf092869c716283b690faed79",
+      "native_context": "tmp\\map_single_west\\context-305.png",
+      "native_context_sha256": "27254a83c0f2e7cbd3edb493149df148ffdb9877659646bd78d6eb4bded0e563",
+      "native_observation": "The woodland hex by Kunya has a narrow eastern stream, and the two paired unreviewed side records now agree with the original. The south and west boundary features require further paired review.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            66,
+            76
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            67,
+            76
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            68,
+            76
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            68,
+            75
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            67,
+            74
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            66,
+            75
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Woods",
+          "Lakes"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "transport_review_status": "Verified",
+        "weather_zone": "CC22",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PG",
+        0,
+        53
+      ],
+      "reference": "FB-PG:0100",
+      "before": {
+        "weather_zone": "CC14",
+        "starting_nation": "Germany",
+        "hexsides": {
+          "0": {
+            "border": "International Border",
+            "waterway": "Major River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "border": "International Border",
+            "waterway": "Major River"
+          },
+          "5": {
+            "waterway": "Major River",
+            "border": "International Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 306,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PG",
+        0,
+        52
+      ],
+      "reference": "FB-PG:0000",
+      "before": {
+        "weather_zone": "CC14",
+        "starting_nation": "Germany"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "Major River",
+            "border": "International Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 306,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-OG",
+        70,
+        51
+      ],
+      "reference": "FB-OG:1501",
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "settlement": {
+          "type": "Small City",
+          "name": "Tilsit"
+        },
+        "port": {
+          "type": "Small Port",
+          "name": "Tilsit",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "International Border",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "International Border",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "weather_zone": "CC14",
+        "starting_nation": "Germany",
+        "settlement_component_verification_source": "native_ob_baltic_approach_tail_20261203",
+        "port_component_verification_source": "native_ob_baltic_approach_tail_20261203",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_baltic_approach_tail_20261203"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "International Border",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "International Border",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "International Border",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 306,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-PG",
+        71,
+        51
+      ],
+      "reference": "FB-PG:0001",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_single_west\\read-306.png",
+      "native_panel_sha256": "6c838b911f26e2604720c18380e792809734a0e3e5b2530aeb573373a657a181",
+      "native_context": "tmp\\map_single_west\\context-306.png",
+      "native_context_sha256": "3cf73769690d9fe38fc7c641226336757b10489c1222790c1a881e66b855827b",
+      "native_observation": "The Neman and the international boundary follow the southeast, southwest and west sides of the marsh. The gray route through the hex has no twin rails in the crop, though it is currently stored as Broad Gauge High Cap RR and needs extended paired checking before upgrading the hex.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            70,
+            52
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            71,
+            52
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PG",
+            0,
+            53
+          ],
+          "existing_positive": {
+            "waterway": "Major River",
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PG",
+            0,
+            52
+          ],
+          "existing_positive": {
+            "waterway": "Major River",
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 5",
+            "FB-OG",
+            70,
+            51
+          ],
+          "existing_positive": {
+            "waterway": "Major River",
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 5",
+            "FB-OG",
+            69,
+            51
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Swamp"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "weather_zone": "CC14",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_riga_jelgava_20261128",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "International Border",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "International Border",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "International Border",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-QG",
+        65,
+        84
+      ],
+      "reference": "FB-QG:0307",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_single_west\\read-308.png",
+      "native_panel_sha256": "c9eddbc14af01b6c93e3b5c2efc80975e205efa8bfcb7845afe842d35f4cd92d",
+      "native_context": "tmp\\map_single_west\\context-308.png",
+      "native_context_sha256": "88676bf88287ab68354c9efcfbfd5baa2147bfe7b732939720c8243243bf1917",
+      "native_observation": "The north track from Staritsa remains separable from the gray paired railway and the weather strip, and the crossing can be recorded at both ends. The west arm under the printed label reaches a previously reviewed endpoint and needs separate review.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 5",
+            "FB-QG",
+            64,
+            85
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 5",
+            "FB-QG",
+            65,
+            85
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 5",
+            "FB-QG",
+            66,
+            85
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 5",
+            "FB-QG",
+            66,
+            84
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 5",
+            "FB-QG",
+            65,
+            83
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 5",
+            "FB-QG",
+            64,
+            84
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "hexsides": {
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "surface": "Land",
+        "terrain": [
+          "Woods"
+        ],
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Staritsa"
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "review_status": "Verified",
+        "transport_review_status": "In progress",
+        "weather_zone": "CC22",
+        "starting_nation": "Soviet Union",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261203_target29129",
+        "details_verification_source": "native_visual_20261203_target29129"
+      },
+      "patch": {},
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    }
+  ],
+  "connections_added": [
+    {
+      "source_key": [
+        "Map 5",
+        "FB-PG",
+        65,
+        76
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 5",
+        "FB-PG",
+        66,
+        76
+      ],
+      "target_side": 0,
+      "type": "Track",
+      "source_reference": "FB-PG:2507",
+      "target_reference": "FB-PG:2506",
+      "review_case": 303
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "FB-QG",
+        65,
+        84
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 5",
+        "FB-QG",
+        64,
+        85
+      ],
+      "target_side": 3,
+      "type": "Track",
+      "source_reference": "FB-QG:0307",
+      "target_reference": "FB-QG:0408",
+      "review_case": 308
+    }
+  ],
+  "backup": "mapping_backups\\before-single-west-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 05.BHB.png": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868",
+    "assets\\maps\\Map 08.HFB.png": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+  },
+  "input_sha256": {
+    "map_terrain.json": "c318ac238d3e170cc9ca24fe88d93bc00ebf2dba42d64aaa70f50421e2e1ada9",
+    "map_transport.json": "27e48f838626fc31184f37d5dd84e9caae1f17e93e627daef546b68c9b620c05",
+    "AI\\verification-queue.json": "ba123b662785abfa4402f08134a501909d0a4f5738bc446a7fc4d034f9396bee",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "90d904fd82a354d92a1cb4de6ba75ccaa171ae29faa41b9a117dd8464a55d05c",
+    "map_transport.json": "96b5e7fb39952b2b43e44a78f59101a17d687527c6fd33a78008f3289b6961c8",
+    "AI\\verification-queue.json": "6e3e2724c321c05d7a21a5cc26b33def330262f6d6944e20dc12ed3ec41a6fa0"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-PG:1930": "The northwest international boundary and the west supposed river disagree with earlier inspected records.",
+    "FB-PG:0416": "The visible southeast Ruhnu ferry leg reaches an earlier transport-verified endpoint where the crossing is missing.",
+    "FB-PG:2507": "The north track reaches already transport-verified FB-PG:2608 where it is missing.",
+    "FB-PG:1706": "The historic district or prewar boundary is visible in two paired panels, with one earlier details-verified counterpart lacking the marking.",
+    "FB-PG:2405": "The southern district boundary and a stream along the already reviewed southwest pair require reconciliation.",
+    "FB-PG:0001": "Earlier rail subtype is inconsistent with visible line geometry; trace the line beyond Tilsit before approving all components.",
+    "FB-QG:0104": "The local district boundary follows the southwest face; its already details-verified counterpart lacks the marking.",
+    "FB-QG:0307": "The obscured western track reaches a previously transport-verified endpoint and needs extended paired evidence."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 154
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 25
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 179
+    },
+    "first_linked_neighbor": {
+      "total": 612,
+      "verified": 484
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

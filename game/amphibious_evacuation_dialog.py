@@ -43,9 +43,8 @@ class AmphibiousEvacuationDialog(QDialog):
             self.operation.addItem("Embark from a declared beach", "embark")
         if phase == "pursuit_movement":
             self.operation.addItem("Discharge survivors at friendly port", "arrive")
-        for nation in view.player_setup["nations"]:
-            if nation["allegiance"] == self.evacuation.side:
-                self.nation.addItem(nation["name"])
+        for nation in view.campaign_identity().nations_on(self.evacuation.side):
+            self.nation.addItem(nation["name"])
         self.rows = {}
         form.addRow("Operation", self.operation)
         fields = [("Declared beach", self.beach), ("Convoy", self.group), ("Counter or consignment", self.cargo),

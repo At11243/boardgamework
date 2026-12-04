@@ -1,0 +1,396 @@
+{
+  "source": "native_visual_20261203_target29129",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Checked calibrated original water fills and both printed approaches to each of the six sides. The UICFB terrain key (PDF page 4) distinguishes geography text and sea-zone lines from international or future borders. Saved v2 predictions were consulted as a second terrain opinion by canonical key.",
+  "manifest": "tmp\\target29129\\lettered_border_pool\\lettered-water-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 28719,
+    "terrain_verified": 29157,
+    "details_verified": 28746,
+    "transport_verified": 30207
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 28720,
+    "terrain_verified": 29158,
+    "details_verified": 28747,
+    "transport_verified": 30208
+  },
+  "backup": "mapping_backups\\before-native-20261203-target29129-native_lettered_water_border-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        41,
+        57
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "4": {
+            "border": "International Border"
+          },
+          "5": {
+            "border": "International Border"
+          }
+        }
+      },
+      "after": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "4": {
+            "border": "International Border"
+          },
+          "5": {
+            "border": "International Border"
+          }
+        },
+        "surface": "Water",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261203_target29129",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261203_target29129",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261203_target29129"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        41,
+        57
+      ],
+      "panel": 8,
+      "sheet": "water-lettered-04.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "c5a30a9c4a3e69bb47fa0ec47d868cce7dc6d661352ae580ca193a47f1503b21",
+      "terrain": [
+        "Lake/Sea"
+      ],
+      "surface": "Water",
+      "borders": {
+        "4": "International Border",
+        "5": "International Border"
+      },
+      "widths": [
+        2,
+        2,
+        1,
+        1,
+        12,
+        13
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [
+        {
+          "side": 4,
+          "neighbor_key": [
+            "Map 11",
+            "MN-PE",
+            41,
+            56
+          ],
+          "neighbor_side": 1,
+          "label": "International Border"
+        },
+        {
+          "side": 5,
+          "neighbor_key": [
+            "Map 11",
+            "MN-PE",
+            40,
+            57
+          ],
+          "neighbor_side": 2,
+          "label": "International Border"
+        }
+      ],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "ba3031869e4dbb96a1679393ab43e8511ab21ca7065de0603b390d8beafe27e7",
+  "transport_sha256": "e9dc8436f9928f016018524370effb4b31a035212f14ed1731474978646b50ac",
+  "native_water_review": [
+    {
+      "source_panel": 132,
+      "source_water": {
+        "native_crop_sha256": "91468b460c1d19a2dc72b84fa90ebfd9757c67fcdc01b8198c1192a525347699",
+        "native_water_fraction": 0.7610737139532952,
+        "resolved_outline_pixels": 0,
+        "text_overlay_reviewed": true
+      },
+      "paired_sides": {
+        "0": {
+          "original_paired_strips": [
+            {
+              "key": [
+                "Map 11",
+                "MN-PE",
+                41,
+                57
+              ],
+              "side": 0,
+              "sha256": "7f3324c5c4a41f0e82d119d3f1da0d26b479e85880ad420bb958a6a95c6dd05a"
+            },
+            {
+              "key": [
+                "Map 11",
+                "MN-PE",
+                40,
+                58
+              ],
+              "side": 3,
+              "sha256": "452e47f7b18010836e94fe4fd07c89a539a57d4ccef532e205656d3f78535e7f"
+            }
+          ]
+        },
+        "1": {
+          "original_paired_strips": [
+            {
+              "key": [
+                "Map 11",
+                "MN-PE",
+                41,
+                57
+              ],
+              "side": 1,
+              "sha256": "aae00d43f89e8a3397d132204dbe0ae1a977a4a39a2d3de69e84d177c0ba2214"
+            },
+            {
+              "key": [
+                "Map 11",
+                "MN-PE",
+                41,
+                58
+              ],
+              "side": 4,
+              "sha256": "afc6b63c125c71e72cc56c917724e66a713f43aae77d5bf33d96f11965e28b98"
+            }
+          ]
+        },
+        "2": {
+          "original_paired_strips": [
+            {
+              "key": [
+                "Map 11",
+                "MN-PE",
+                41,
+                57
+              ],
+              "side": 2,
+              "sha256": "88d2a32836f90534b85eba349f1cb64c574cbdaf68cc8cc0c262e50210c4101a"
+            },
+            {
+              "key": [
+                "Map 11",
+                "MN-PE",
+                42,
+                58
+              ],
+              "side": 5,
+              "sha256": "b281042ed2285d0d1a9a0bb94d0045cda6cb62761330653679c7ff66404c1f02"
+            }
+          ]
+        },
+        "3": {
+          "original_paired_strips": [
+            {
+              "key": [
+                "Map 11",
+                "MN-PE",
+                41,
+                57
+              ],
+              "side": 3,
+              "sha256": "d4d15b2a68fb141ea92805a93e62e20959d0e4e22388db71e91ba82757e41b81"
+            },
+            {
+              "key": [
+                "Map 11",
+                "MN-PE",
+                42,
+                57
+              ],
+              "side": 0,
+              "sha256": "35751427682d48c05dd76fa069a8935d6a324afbef674973b5c7081071eea137"
+            }
+          ]
+        },
+        "4": {
+          "positive_border": [
+            {
+              "accepted": true,
+              "coverage": 1.0,
+              "native_span_pixels": [
+                75
+              ],
+              "source_strip_sha256": "6e0564877b328105026f2550f88e3ba93a5acdc801dc75979147fe69772568b3"
+            },
+            {
+              "accepted": true,
+              "coverage": 1.0,
+              "native_span_pixels": [
+                75
+              ],
+              "source_strip_sha256": "8eef7904367339b76b22162da19277c590fe7ef630e5bd28c880328a5fb819c5"
+            }
+          ],
+          "original_paired_strips": [
+            {
+              "key": [
+                "Map 11",
+                "MN-PE",
+                41,
+                57
+              ],
+              "side": 4,
+              "sha256": "702278eba0729cd25cb03e28263cb1f6ce3e8806e44118e3598d481b18a9f6f3"
+            },
+            {
+              "key": [
+                "Map 11",
+                "MN-PE",
+                41,
+                56
+              ],
+              "side": 1,
+              "sha256": "2f38f50287fe7713f060aa06251243a47d322d04016eff4853ea7cf9ec63d77d"
+            }
+          ]
+        },
+        "5": {
+          "positive_border": [
+            {
+              "accepted": true,
+              "coverage": 1.0,
+              "native_span_pixels": [
+                75
+              ],
+              "source_strip_sha256": "a93979178b2a915f960ee40d246e367af5e14303858763a24123fef4f1040416"
+            },
+            {
+              "accepted": true,
+              "coverage": 1.0,
+              "native_span_pixels": [
+                75
+              ],
+              "source_strip_sha256": "09cda24d5e20b13c5e41b86db1683cfcf0fa6f3e7932339c351d44487679403d"
+            }
+          ],
+          "original_paired_strips": [
+            {
+              "key": [
+                "Map 11",
+                "MN-PE",
+                41,
+                57
+              ],
+              "side": 5,
+              "sha256": "fd0bd2a5ef32ea617a5371e77f2eda26d1a9cd61dd1aefcf32c62b698e8e24bd"
+            },
+            {
+              "key": [
+                "Map 11",
+                "MN-PE",
+                40,
+                57
+              ],
+              "side": 2,
+              "sha256": "c703db174a5e11b9e456ddc30412a5afe00751cd26e88ddc7a568584a46c704a"
+            }
+          ]
+        }
+      },
+      "border_reading": {
+        "4": "International Border",
+        "5": "International Border"
+      },
+      "v2": {
+        "key": [
+          "Map 11",
+          "MN-PE",
+          41,
+          57
+        ],
+        "labels": [
+          "Lake/Sea"
+        ],
+        "confidence": 0.6479756832122803,
+        "margin": 0.29595136642456055,
+        "status": "deferred",
+        "review_priority_reasons": [
+          "terrain_review_pending",
+          "details_review_pending",
+          "transport_review_pending",
+          "missing_or_unknown_terrain"
+        ]
+      },
+      "v2_input": {
+        "path": "audits/hex_verifier/v2/hex_verification_predictions.json",
+        "sha256": "7a724c44eac9dae7c0fd0cdc117bc218570e65e4114b7ef9ce50d01646f0ae46",
+        "terrain_snapshot": "8177cdbb20d8a23fc46e8662bb5b2c903dc67232cec3b3b7960a8ba6ee46d2f3"
+      }
+    }
+  ]
+}

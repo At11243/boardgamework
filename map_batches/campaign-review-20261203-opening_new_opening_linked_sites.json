@@ -1,0 +1,1672 @@
+{
+  "source": "native_ob_new_opening_linked_sites_20261203",
+  "scope": "June II 1941 guided placement hexes and first connected approaches. No opening scenario rows or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29301,
+    "terrain_verified": 29729,
+    "details_verified": 29361,
+    "transport_verified": 30684
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29304,
+    "terrain_verified": 29737,
+    "details_verified": 29365,
+    "transport_verified": 30690
+  },
+  "remaining_playable": 4998,
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        5,
+        66
+      ],
+      "reference": "FB-PE:1517",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 11",
+            "FB-PE",
+            5,
+            67
+          ],
+          "reference": "FB-PE:1617",
+          "kind": "High Capacity Railway"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_mixed_new\\read-301.png",
+      "native_panel_sha256": "f0c65de751fcfac930f915a75b356fd0c3444169d0545c3d47a0f6f244068f23",
+      "native_context": "tmp\\map_opening_mixed_new\\context-301.png",
+      "native_context_sha256": "ebddf933bfa5b20631de97760ab11d38be7fba54beefae7f598b80d92e514b9d",
+      "native_observation": "The Medgidia diamond is in clear land. Three paired black rail arms serve Constanta and the adjacent junctions. A single crossbar line departs northeast. The nearer anchors are outside the hex.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            4,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            5,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            6,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            6,
+            66
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            5,
+            65
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            4,
+            66
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Medgidia"
+        },
+        "settlement_component_verification_source": "native_ob_new_opening_linked_sites_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_new_opening_linked_sites_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_new_opening_linked_sites_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_new_opening_linked_sites_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        20,
+        57
+      ],
+      "reference": "FB-PE:0602",
+      "before": {
+        "weather_zone": "MW",
+        "hexsides": {
+          "5": {
+            "border": "Future Border"
+          },
+          "0": {
+            "border": "Future Border"
+          }
+        },
+        "starting_nation": "Greece"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "Future Border"
+          },
+          "0": {
+            "border": "Future Border"
+          },
+          "3": {
+            "fortification": "Fortifications"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 302,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        21,
+        56
+      ],
+      "reference": "FB-PE:0501",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 11",
+            "FB-PE",
+            22,
+            57
+          ],
+          "reference": "FB-PE:0600",
+          "kind": "Low Capacity Railway"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_mixed_new\\read-302.png",
+      "native_panel_sha256": "e2a7a17ce551a97ce8a2e287b61a69d7227a92e8b7f5fd7830a922ab3b6025ea",
+      "native_context": "tmp\\map_opening_mixed_new\\context-302.png",
+      "native_context_sha256": "622857ef681f354aa181bd927933217eab639e151a0c5efad45511d570e3c1dc",
+      "native_observation": "The Mesti diamond lies in wooded coastal hills. The northeast triangle strip is clear, but an eastern continuation and the west rail reach previously reviewed endpoints that omit them.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            20,
+            57
+          ],
+          "existing_positive": {
+            "fortification": "Fortifications"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            21,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            22,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            22,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            21,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            20,
+            56
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Greece"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "fortification": "Fortifications"
+          }
+        },
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Mesti"
+        },
+        "settlement_component_verification_source": "native_ob_new_opening_linked_sites_20261203",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_new_opening_linked_sites_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "FB-PH",
+        68,
+        59
+      ],
+      "reference": "FB-PH:0729",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 2",
+            "FB-PH",
+            67,
+            59
+          ],
+          "reference": "FB-PH:0830",
+          "kind": "Gravel Road"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_mixed_new\\read-303.png",
+      "native_panel_sha256": "3fc1ae39177ae6753852b07a6666448bea4e1c7b991e18a4a98297d5d7c6cbc1",
+      "native_context": "tmp\\map_opening_mixed_new\\context-303.png",
+      "native_context_sha256": "7983193bad6757faf30f74615b0f17beaa8e8b3ba86950360216a8e063111cb9",
+      "native_observation": "The Badderen diamond and unboxed anchor are distinct. The dotted west ferry crosses the fjord separately from the rough north road and east smooth road. An earlier reviewed southwest river entry conflicts with the open fjord.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            67,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            68,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            69,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            69,
+            58
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            68,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            67,
+            58
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "A37",
+        "starting_nation": "Norway",
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Badderen"
+        },
+        "settlement_component_verification_source": "native_ob_new_opening_linked_sites_20261203",
+        "port": {
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "shipbuilding_capacity": null,
+          "type": "Small Port",
+          "name": "Badderen",
+          "naval_base_type": null
+        },
+        "port_component_verification_source": "native_ob_new_opening_linked_sites_20261203",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_new_opening_linked_sites_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_new_opening_linked_sites_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        42,
+        64
+      ],
+      "reference": "FB-PF:1308",
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Romania",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River",
+            "border": "International Border"
+          },
+          "0": {
+            "waterway": "Minor River",
+            "border": "International Border"
+          },
+          "2": {
+            "fortification": "Fortifications"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River",
+            "border": "International Border"
+          },
+          "0": {
+            "waterway": "Minor River",
+            "border": "International Border"
+          },
+          "2": {
+            "fortification": "Fortifications"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 304,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        43,
+        63
+      ],
+      "reference": "FB-PF:1207",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            43,
+            64
+          ],
+          "reference": "FB-PF:1307",
+          "kind": "High Capacity Railway"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_mixed_new\\read-304.png",
+      "native_panel_sha256": "3438119ea06dc856cc30b1427e9f0905a0746cd04c78c5df04bc2b38a346f301",
+      "native_context": "tmp\\map_opening_mixed_new\\context-304.png",
+      "native_context_sha256": "36de20707958861166bfcc5dcd6e53a636d499e8334930fe8a98015af73321a5",
+      "native_observation": "The diamond lies in wooded hills beside three narrow river faces. The paired black rail continues east to Iasi, and single barred branches cross west and northwest.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            42,
+            64
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            43,
+            64
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            44,
+            64
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            44,
+            63
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            43,
+            62
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            42,
+            63
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          }
+        },
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Tîrgu Frumos"
+        },
+        "settlement_component_verification_source": "native_ob_new_opening_linked_sites_20261203",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_new_opening_linked_sites_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_new_opening_linked_sites_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_new_opening_linked_sites_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        32,
+        45
+      ],
+      "reference": "FB-OF:1018",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            33,
+            45
+          ],
+          "reference": "FB-OF:1017",
+          "kind": "High Capacity Railway"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_mixed_new\\read-305.png",
+      "native_panel_sha256": "db76dd478822a23165b40455167aa329a45b90a188cad3a39098af7b381a0221",
+      "native_context": "tmp\\map_opening_mixed_new\\context-305.png",
+      "native_context_sha256": "2057a597359060132e16acc932867d11bc934abc104962e525554241ebe48426",
+      "native_observation": "The diamond and olive hills are visible through the weather band. Narrow streams occupy three sides, and two solid international borders continue south. A single black line runs northeast; the missing northwestern paired line needs correction at an already reviewed endpoint.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            31,
+            45
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            32,
+            46
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            33,
+            45
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            33,
+            44
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            32,
+            44
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            31,
+            44
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC6",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "border": "International Border"
+          },
+          "0": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "border": "International Border"
+          }
+        },
+        "starting_nation": "Slovakia"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Kysak"
+        },
+        "settlement_component_verification_source": "native_ob_new_opening_linked_sites_20261203",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_new_opening_linked_sites_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_new_opening_linked_sites_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        21,
+        40
+      ],
+      "reference": "FB-OF:0529",
+      "before": {
+        "weather_zone": "CC13",
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          }
+        },
+        "starting_nation": "Poland"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          },
+          "2": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 306,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        41
+      ],
+      "reference": "FB-OF:0628",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            23,
+            40
+          ],
+          "reference": "FB-OF:0527",
+          "kind": "High Capacity Railway"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_mixed_new\\read-306.png",
+      "native_panel_sha256": "57bb3e34530bbbe13887c5f3e07f11281deb86edfd2362fc080294ae9773e179",
+      "native_context": "tmp\\map_opening_mixed_new\\context-306.png",
+      "native_context_sha256": "52bb6d06ab80b0c27c50c486df2fc7e9477fa71acfc012646f1dcd2301dddadf",
+      "native_observation": "The hollow town circle lies on clear ground. A narrow river runs along the two northeastern internal district sides, and the adjacent line continues northwest. Three paired black rails and a smooth west road meet the town.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            21,
+            41
+          ],
+          "existing_positive": {
+            "waterway": "Minor River",
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            22,
+            42
+          ],
+          "existing_positive": {
+            "waterway": "Minor River",
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            23,
+            41
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            23,
+            40
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            22,
+            40
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            21,
+            40
+          ],
+          "existing_positive": {
+            "border": "Internal Border"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC13",
+        "hexsides": {
+          "1": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "0": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Poland"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "0": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "5": {
+            "border": "Internal Border"
+          }
+        },
+        "settlement": {
+          "type": "Large Town",
+          "name": "Zawiercie"
+        },
+        "settlement_component_verification_source": "native_ob_new_opening_linked_sites_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_new_opening_linked_sites_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_new_opening_linked_sites_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_new_opening_linked_sites_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        25,
+        40
+      ],
+      "reference": "FB-OF:0525",
+      "before": {
+        "weather_zone": "CC13",
+        "starting_nation": "Poland",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 307,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        25,
+        39
+      ],
+      "reference": "FB-OF:0425",
+      "before": {
+        "weather_zone": "CC5",
+        "starting_nation": "Poland"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 307,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        24,
+        39
+      ],
+      "reference": "FB-OF:0426",
+      "before": {
+        "weather_zone": "CC5",
+        "starting_nation": "Poland"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "fortification": "Fortifications"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 307,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        23,
+        39
+      ],
+      "reference": "FB-OF:0427",
+      "before": {
+        "weather_zone": "CC13",
+        "starting_nation": "Germany",
+        "settlement": {
+          "name": "Hindenburg",
+          "type": "Major City"
+        },
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "Map 8 native artwork and UICFB PDF p4",
+        "hexsides": {
+          "1": {
+            "fortification": "Fortifications"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "fortification": "Fortifications"
+          },
+          "2": {
+            "fortification": "Fortifications"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 307,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        24,
+        40
+      ],
+      "reference": "FB-OF:0526",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            23,
+            40
+          ],
+          "reference": "FB-OF:0527",
+          "kind": "High Capacity Railway"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_mixed_new\\read-307.png",
+      "native_panel_sha256": "62a020d5964cab10398c5840bc63080f8d968fc5fc6e016922b383812f5f668c",
+      "native_context": "tmp\\map_opening_mixed_new\\context-307.png",
+      "native_context_sha256": "e1b2f97c203950ad62fa937813d5e59cf736df58ed9c6a84029879d3088d1846",
+      "native_observation": "The Oświęcim town dot and Auschwitz-Birkenau diamond share the clear hex. Both sit on the paired black rail. Two narrow river sides and two separate triangle fortification sides are visible and are recorded at both endpoints.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            23,
+            40
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            24,
+            41
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            25,
+            40
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            25,
+            39
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            24,
+            39
+          ],
+          "existing_positive": {
+            "fortification": "Fortifications"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            23,
+            39
+          ],
+          "existing_positive": {
+            "fortification": "Fortifications"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC13",
+        "starting_nation": "Poland"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "fortification": "Fortifications"
+          },
+          "5": {
+            "fortification": "Fortifications"
+          }
+        },
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_new_opening_linked_sites_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_new_opening_linked_sites_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        37,
+        46
+      ],
+      "reference": "FB-SG:0434",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 6",
+            "FB-SG",
+            38,
+            46
+          ],
+          "reference": "FB-SG:0333",
+          "kind": "Broad Gauge High Cap RR"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_mixed_new\\read-308.png",
+      "native_panel_sha256": "c32edc15552b5f6c3aee5263541cbf7165a9a2bd4a0038dc83efe1b4031e3511",
+      "native_context": "tmp\\map_opening_mixed_new\\context-308.png",
+      "native_context_sha256": "dd9934ea2a978e98dea14e14ffcab5af3b131c2cc9bc682eea6db6a525eb81a0",
+      "native_observation": "The Verchnaya Salda diamond lies in sparse open steppe. Two paired gray arms match earlier transport. The west stream’s width is inconsistent with its saved Major River classification on the reviewed neighboring side.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 6",
+            "FB-SG",
+            36,
+            47
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 6",
+            "FB-SG",
+            37,
+            47
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 6",
+            "FB-SG",
+            38,
+            47
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 6",
+            "FB-SG",
+            38,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 6",
+            "FB-SG",
+            37,
+            45
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 6",
+            "FB-SG",
+            36,
+            46
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "review_status": "Suggested",
+        "transport_review_status": "In progress",
+        "weather_zone": "CC38",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Verchn'aya Salda"
+        },
+        "settlement_component_verification_source": "native_ob_new_opening_linked_sites_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_new_opening_linked_sites_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_new_opening_linked_sites_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    }
+  ],
+  "connections_added": [
+    {
+      "source_key": [
+        "Map 2",
+        "FB-PH",
+        68,
+        59
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 2",
+        "FB-PH",
+        68,
+        58
+      ],
+      "target_side": 1,
+      "type": "Ferry",
+      "source_reference": "FB-PH:0729",
+      "target_reference": "FB-PH:0629",
+      "review_case": 303
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        43,
+        63
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        43,
+        62
+      ],
+      "target_side": 1,
+      "type": "Low Capacity Railway",
+      "source_reference": "FB-PF:1207",
+      "target_reference": "FB-PF:1107",
+      "review_case": 304
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        32,
+        45
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        31,
+        45
+      ],
+      "target_side": 3,
+      "type": "Low Capacity Railway",
+      "source_reference": "FB-OF:1018",
+      "target_reference": "FB-OF:1019",
+      "review_case": 305
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        41
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        23,
+        41
+      ],
+      "target_side": 5,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-OF:0628",
+      "target_reference": "FB-OF:0627",
+      "review_case": 306
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        41
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        40
+      ],
+      "target_side": 1,
+      "type": "Tarmac Road",
+      "source_reference": "FB-OF:0628",
+      "target_reference": "FB-OF:0528",
+      "review_case": 306
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        41
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        21,
+        40
+      ],
+      "target_side": 2,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-OF:0628",
+      "target_reference": "FB-OF:0529",
+      "review_case": 306
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        24,
+        40
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        25,
+        40
+      ],
+      "target_side": 5,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-OF:0526",
+      "target_reference": "FB-OF:0525",
+      "review_case": 307
+    }
+  ],
+  "backup": "mapping_backups\\before-opening-new-opening-linked-sites-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 11.FBMNMKx.png": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a",
+    "assets\\maps\\Map 02.HAB.png": "39058285481001ea3149d47c74ec41ec034408c45bb4311796318cd4d9b52dda",
+    "assets\\maps\\Map 08.HFB.png": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003",
+    "assets\\maps\\Map 06.FB.png": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+  },
+  "input_sha256": {
+    "map_terrain.json": "495e4eb8174097808745357f8bc329ba30d9b6e018aef71dd33091d250459e53",
+    "map_transport.json": "ac99f47a4b2443c29e3f71a47fcb2b0dad85006c50dc1943a83b535c798e3b4a",
+    "AI\\verification-queue.json": "38ceb53cc81ff44525fd6c1ff564c5bd74285b7ec688cce2472f03b9c6076031",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "3e7e42d7c7fdc01dbfaf39c531580f9cc0b4961fd3c6cb2e48c94d0edb77bcd7",
+    "map_transport.json": "0e8e381db5c68648e4d622c9b5b8fe3fc8417be5e4c42f193fe95366f7d92be7",
+    "AI\\verification-queue.json": "0c57ec7f1e27d6a0057628d171636dce5a6989cfdcc28501834d1e859849298b"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-PE:0501": "Preserve the earlier east fortification and west rail records for an explicit paired correction.",
+    "FB-PH:0729": "The southern Minor River entry may be the fjord boundary. Keep the already reviewed opposing record unchanged.",
+    "FB-OF:1018": "The paired black railway enters previously transport-verified FB-OF:0919 with no link in the earlier record.",
+    "FB-OF:0526": "The distinct town and camp need representation in a single hex.",
+    "FB-SG:0434": "Existing west Major River needs a width and counterpart correction."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 154
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 25
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 179
+    },
+    "first_linked_neighbor": {
+      "total": 612,
+      "verified": 480
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

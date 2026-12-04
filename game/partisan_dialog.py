@@ -29,6 +29,7 @@ class PartisanDialog(QDialog):
         self.limit.setRange(1, 38)
         self.reference, self.destination, self.evidence = QLineEdit(), QLineEdit(), QLineEdit()
         self.exception = QCheckBox("Reviewed friendly-territory exception")
+        self.slave_labour = QCheckBox("Use the current Axis slave-labour allowance")
         self.confirmed = QCheckBox("Confirm the allowance or raid evidence")
         self.affected = QListWidget()
         self.affected.setSelectionMode(QAbstractItemView.SelectionMode.MultiSelection)
@@ -41,6 +42,7 @@ class PartisanDialog(QDialog):
         form.addRow("OB or chart allowance reference", self.reference)
         form.addRow("Total bands allowed by this entry", self.limit)
         form.addRow(self.exception)
+        form.addRow(self.slave_labour)
         form.addRow("Target hex reference", self.destination)
         form.addRow("Reviewed supplied Axis units", self.affected)
         form.addRow("Evidence", self.evidence)
@@ -56,7 +58,7 @@ class PartisanDialog(QDialog):
     def refresh(self, *_):
         operation = self.operation.currentData()
         recruiting = operation == "recruit"
-        for widget in (self.band, self.reference, self.limit, self.exception):
+        for widget in (self.band, self.reference, self.limit, self.exception, self.slave_labour):
             self.layout().setRowVisible(widget, recruiting)
         self.layout().setRowVisible(self.destination, operation not in ("recruit", "allocate"))
         self.layout().setRowVisible(self.pending, operation == "allocate")
@@ -106,7 +108,7 @@ class PartisanDialog(QDialog):
         try:
             if operation == "recruit":
                 recruit_partisan(self.view, reference=self.reference.text(), limit=self.limit.value(), type_id=self.band.currentData(),
-                                 friendly_exception=self.exception.isChecked(), **review)
+                                 friendly_exception=self.exception.isChecked(), slave_labour=self.slave_labour.isChecked(), **review)
                 message = "Partisan band recruited."
             elif operation == "allocate":
                 bands = [item.data(Qt.ItemDataRole.UserRole) for item in self.affected.selectedItems()]

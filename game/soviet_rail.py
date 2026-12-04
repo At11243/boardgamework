@@ -1,6 +1,7 @@
 """Move existing Soviet counters over reviewed strategic and industrial rail routes."""
 
 from itertools import pairwise
+from fractions import Fraction
 
 from counters.counter_faces import face_pixmap, identified_face, validate_assignment
 from game.action_history import append_event
@@ -9,7 +10,9 @@ from game.soviet_campaign import factory_review
 from game.soviet_fuel import fuel_state
 from maps.mapping_fields import terrain_component_verified
 from rules.air_replacements import SOVIET_AIR_PRODUCTION, SOVIET_ENGINE_FACTORIES, soviet_air_factory_credit
+from rules.engineering import production_hits
 from rules.foundations import to_fraction
+from rules.factory_supply import factory_supply_scale
 from rules.movement import MOVEMENT_MODE_MULTIPLIERS, classify_campaign_movement
 from rules.opening_setup import opening_movement_restriction
 from rules.rail import rail_paths, rail_points_per_mp, rail_segment
@@ -103,7 +106,7 @@ class SovietRailOperations:
         view.history_changed.emit()
         return row
 
-    def production(self, uid, *, basis, service, theatre, confirmed, ruling):
+    def production(self, uid, *, basis, service, theatre, confirmed, ruling, isolated_since=None):
         view = self.view
         window = view.movement_window()
         if (not view.board_records or view.history_blocked() or view.turn_state["at_game_turn_start"]
@@ -126,10 +129,17 @@ class SovietRailOperations:
         review = factory_review(view, unit, date)
         credit = soviet_factory_credit(gross, window[:2], date, baku_capture=capture,
                                       don_shortfall=review["don_shortfall"] and definition["unit_type"] == "Armour Factory")
+        history = view.action_history
+        credit = max(0, credit - Fraction(production_hits(history["entries"][:history["cursor"]], uid), 3))
         row = {"side": "allied", "nation": "soviet union", "service": service, "theatre": theatre, "unit_id": uid,
                "player_turn": window[:2], "date": date, "factory_type": definition["unit_type"], "basis": str(gross),
-               "credit": str(credit), "ruling": ruling.strip(), **review}
-        append_event(view.action_history, FACTORY_SRP_PRODUCTION, row, f"{unit['name']} posted {credit} SRP to {theatre} · {service}")
+               "ruling": ruling.strip(), **review}
+        if isolated_since is not None:
+            row["isolated_since"] = isolated_since
+        credit *= factory_supply_scale(row)
+        row["credit"] = str(credit)
+        destination = "its local factory stock" if isolated_since is not None else theatre
+        append_event(view.action_history, FACTORY_SRP_PRODUCTION, row, f"{unit['name']} produced {credit} SRP for {destination} · {service}")
         view.history_changed.emit()
         return row
 
@@ -137,11 +147,33 @@ class SovietRailOperations:
         return {uid: (unit, definition) for uid, (unit, definition) in self.operating_factories(("Aircraft Factory",)).items()
                 if nationality_key(definition.get("designation") or "") not in SOVIET_ENGINE_FACTORIES}
 
-    def active_engine_factory_count(self):
-        return sum(nationality_key(definition.get("designation") or "") in SOVIET_ENGINE_FACTORIES
-                   for _, definition in self.operating_factories(("Aircraft Factory",)).values())
+    def connected_engine_factories(self, producer):
+        factory = self.air_producers().get(producer)
+        if factory is None:
+            return set()
+        view = self.view
+        origin = factory[0]["hex_key"]
+        if origin is None:
+            return set()  # Use a reviewed strategic link for off-map factories.
+        engines = {uid: unit["hex_key"] for uid, (unit, definition) in self.operating_factories(("Aircraft Factory",)).items()
+                   if unit["hex_key"] is not None
+                   and nationality_key(definition.get("designation") or "") in SOVIET_ENGINE_FACTORIES
+                   and view.ground_supply_status(unit) in (None, "General", "Offensive")}
+        if not engines:
+            return set()
+        targets = set(engines.values())
+        seen, queued = {origin}, [origin]
+        rail = RailNetwork(view)
+        while queued and not targets <= seen:
+            site = queued.pop()
+            for end, kind in rail.links.get(site, ()):
+                if (end not in seen and view.hexes.get(end, {}).get("owner_side") == "allied"
+                        and rail.reviewed(site, end) and not rail.use(site, end, kind).supply):
+                    queued.append(end)
+                    seen.add(end)
+        return {uid for uid, site in engines.items() if site in seen}
 
-    def air_production(self, uid, *, model, service, theatre, engines, confirmed, ruling):
+    def air_production(self, uid, *, model, service, theatre, engines, confirmed, ruling, isolated_since=None):
         view = self.view
         window = view.movement_window()
         if (not view.board_records or view.history_blocked() or view.turn_state["at_game_turn_start"]
@@ -151,8 +183,9 @@ class SovietRailOperations:
         service, theatre, model = (nationality_key(value) for value in (service, theatre, model))
         if not factory or confirmed is not True or not ruling.strip() or not all((service, theatre, model)):
             raise ValueError("Confirm an active factory, an eligible aircraft variant, and the receiving air pool.")
-        if type(engines) is not int or engines < self.active_engine_factory_count():
-            raise ValueError("Include the active engine factories already present in the campaign.")
+        connected = sorted(self.connected_engine_factories(uid))
+        if type(engines) is not int or engines < len(connected):
+            raise ValueError("Include the qualifying engine factories connected by reviewed rail.")
         unit, definition = factory
         face = identified_face(unit, unit.get("face_assignment") or definition, view.counter_project_dir)
         capacity = (definition.get("factory", {}).get(face, {}).get("capacity_status") or "").casefold()
@@ -163,9 +196,16 @@ class SovietRailOperations:
         review = factory_review(view, unit, date)
         amount = soviet_air_factory_credit(window[:2], date, engines=engines, half_capacity=half,
                                          don_shortfall=review["don_shortfall"])
+        history = view.action_history
+        hits = production_hits(history["entries"][:history["cursor"]], uid)
+        amount = max(0, amount - Fraction(hits, 2))
         row = {"side": "allied", "nation": "soviet union", "service": service, "theatre": theatre, "unit_id": uid,
                "player_turn": window[:2], "date": date, "engines": engines, "half_capacity": half, "model": model,
-               "amount": str(amount), "ruling": ruling.strip(), **review}
+               "production_hits": hits, "connected_engines": connected, "ruling": ruling.strip(), **review}
+        if isolated_since is not None:
+            row["isolated_since"] = isolated_since
+        amount *= factory_supply_scale(row)
+        row["amount"] = str(amount)
         append_event(view.action_history, SOVIET_AIR_PRODUCTION, row, f"{unit['name']} posted {amount} ARP for {model}")
         view.history_changed.emit()
         return row
@@ -239,6 +279,8 @@ class SovietRailOperations:
                              motorised=info["is_motorised"])
         networks, journey, charges, mp, bank = transfer_rail_quote(before, window, rate, points, load)
         allowance, mode = view.counter_movement_allowance(before)
+        if mode == "Administrative" and (issue := view.administrative_site_issue(site, "allied")):
+            raise ValueError(issue)
         spending = mp * MOVEMENT_MODE_MULTIPLIERS[mode]
         if spending > allowance - view.movement_points_spent(before):
             raise ValueError("The reviewed off-map rail distance exceeds this unit's remaining movement allowance.")

@@ -8,6 +8,8 @@ from rules.foundations import to_fraction
 VICTORY_EVENT = "barbarossa_victory"
 VICTORY_FIRST = (1941, 6, 2)
 VICTORY_LAST = (1943, 6, 2)
+AGREED_WINNERS = {"axis": "Agreed Axis victory", "allied": "Agreed Allied victory", "draw": "Agreed draw"}
+REVIEWED_CAPTURE_BONUSES = {"smolensk": "Smolensk", "donbas": "Donbas"}
 VP_GENERAL = {
     "oil": ("Oil facility captured or liberated", (20, 60), (20, 60)),
     "factory": ("Factory captured or liberated", (10, 30), (10, 30)),

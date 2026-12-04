@@ -5,6 +5,7 @@ from fractions import Fraction
 from math import ceil
 
 from rules.foundations import to_fraction
+from rules.interdiction import BAI_KINDS, ferry_interdiction_cost
 
 
 WATER_SERVICE = "water_service"
@@ -48,12 +49,18 @@ def trip_steps(service):
     return {frozenset((tuple(a), tuple(b))) for a, b in zip(path, path[1:])}
 
 
+def ferry_hex_path(service, origin):
+    path = tuple(map(tuple, service["path"]))
+    return path if path[0] == origin else path[::-1]
+
+
 class WaterLedger:
     def __init__(self, entries=()):
         self.services, self.damage, self.hits_used = {}, {}, set()
         self.repairs = {}
         self.used = defaultdict(Fraction)
         self.starts = {}
+        self.interdiction = defaultdict(list)
         for entry in entries:
             kind, row = entry["kind"], entry.get("payload", {})
             if kind == "turn_advance":
@@ -64,6 +71,8 @@ class WaterLedger:
                 self.register(row)
             elif kind == WATER_DAMAGE:
                 self.record_damage(row)
+            elif kind == "infrastructure_strike" and row.get("target_kind") in BAI_KINDS and row["bai_level"]:
+                self.interdiction[tuple(row["window"][:2])].append(row)
             elif kind in (WATER_MOVE, WATER_CARGO):
                 self.book(row)
 
@@ -156,6 +165,14 @@ class WaterLedger:
             raise ValueError("The transport needs a reviewed ferry service of the phasing side.")
         if {tuple(row["origin"]), tuple(row["destination"])} != {tuple(end) for end in service["ends"]}:
             raise ValueError("The transport ports do not match the reviewed service.")
+        if service["kind"] in OPEN_WATER and row.get("counter_change"):
+            path = ferry_hex_path(service, tuple(row["origin"]))
+            extra = ferry_interdiction_cost(self.interdiction[tuple(row["window"][:2])], path)
+            recorded = row.get("bai_ferry_path")
+            if (extra != to_fraction(row.get("bai_mp", 0))
+                    or recorded is not None and tuple(map(tuple, recorded)) != path
+                    or extra and recorded is None):
+                raise ValueError("Open-water passenger costs must match the reviewed route and active sea interdiction.")
         if service["kind"] in RAIL_FERRIES and row.get("gauge") != service["gauge"]:
             raise ValueError("The freight or passenger train needs the service gauge.")
         if (service["kind"] == "river_general" and row.get("counter_change")

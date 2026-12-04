@@ -3,10 +3,15 @@ from fractions import Fraction
 from math import floor
 
 from rules.foundations import to_fraction
+from rules.engineering import ENGINEERING_EVENT
+from rules.naval_gunfire import recorded_bombardments
 
 INFRASTRUCTURE_TARGETS = {"port": 4, "rail": 10, "yard": 4}
-INFRASTRUCTURE_PHASES = {"port": ("movement_ground_and_air", "movement_naval_segments"),
-                         "rail": ("movement_ground_and_air",), "yard": ("movement_ground_and_air",)}
+PORT_CARGO_CAPACITY = {"Great Port": 300, "Large Port": 100, "General Port": 50, "Small Port": 25}
+INFRASTRUCTURE_PHASES = {"port": ("movement_ground_and_air", "movement_naval_segments", "pursuit_movement"),
+                         "rail": ("movement_ground_and_air",), "yard": ("movement_ground_and_air",),
+                         "bai": ("movement_ground_and_air",),
+                         "sea_bai": ("movement_naval_segments", "pursuit_movement")}
 
 
 def is_yard_strike(entry):
@@ -30,7 +35,7 @@ def port_hit_total(capacity, previous, hits):
 
 def port_repair_rate(engineer, size, weather):
     """Whole-MP cost per hit under R16a 14.B.1, 14.B.3.f.ii and 14.B.5."""
-    base = {"Construction Engineer": 8, "Port Engineer": 4}.get(engineer)
+    base = {"Construction Engineer": 8, "Combat Engineer": 8, "Port Engineer": 4}.get(engineer)
     scale = {"II": 2, "III": 1, "X": Fraction(1, 2)}.get(size)
     if base is None or scale is None:
         raise ValueError("Select a verified battalion, regiment or brigade of construction or port engineers.")
@@ -46,6 +51,13 @@ class PortDamage:
         self.damage = {}
         self.scheduled = {}
         self.work = {}
+        self.demolition = {}
+        self.demolition_repairs = {}
+        self.ordinary = {}
+        self.ordinary_repairs = {}
+        self.destroyed = set()
+        self.destruction = {}
+        self.destruction_repairs = {}
 
     def hits(self, site, game_turn):
         return self.damage.get(site, 0) - sum(
@@ -59,7 +71,54 @@ class PortDamage:
 
     def repair_quote(self, site, window):
         outstanding = self.damage.get(site, 0) - sum(self.scheduled.get(site, {}).values())
+        outstanding += self.demolition.get(site, 0) - sum(self.demolition_repairs.get(site, {}).values())
+        outstanding += self.ordinary.get(site, 0) - sum(self.ordinary_repairs.get(site, {}).values())
+        outstanding += self.destruction.get(site, 0) - sum(self.destruction_repairs.get(site, {}).values())
         return outstanding, self.work.get((site, *window), Fraction())
+
+    def demolished_hits(self, site, game_turn):
+        return self.demolition.get(site, 0) - sum(
+            count for turn, count in self.demolition_repairs.get(site, {}).items() if turn <= game_turn)
+
+    def apply_demolition(self, site):
+        self.demolition[site] = self.demolition.get(site, 0) + 1
+
+    def apply_ordinary(self, site, hits):
+        self.ordinary[site] = self.ordinary.get(site, 0) + hits
+
+    def ordinary_hits(self, site, game_turn):
+        return self.ordinary.get(site, 0) - sum(
+            count for turn, count in self.ordinary_repairs.get(site, {}).items() if turn <= game_turn)
+
+    def record_destruction(self, site, hits):
+        if hits is None:
+            self.destroyed.add(site)
+        else:
+            self.destroyed.discard(site)
+            self.destruction[site] = self.destruction.get(site, 0) + hits
+
+    def below_reopening(self, site, game_turn):
+        repaired = sum(count for turn, count in self.destruction_repairs.get(site, {}).items() if turn <= game_turn)
+        return site in self.destroyed or self.destruction.get(site, 0) > repaired
+
+    def military_capacity(self, site, game_turn, printed):
+        demolition = self.demolished_hits(site, game_turn)
+        residual = Fraction(printed, 10)
+        if self.below_reopening(site, game_turn):
+            return residual
+        return max(residual, port_capacity(printed, self.hits(site, game_turn)) - demolition - self.ordinary_hits(site, game_turn))
+
+    def demolition_cargo_loss(self, site, game_turn):
+        return 4 * self.demolished_hits(site, game_turn)
+
+    def cargo_capacity(self, site, game_turn, port_type):
+        from rules.opening_setup import PORT_BASING_CAPACITY
+        printed = PORT_CARGO_CAPACITY[port_type]
+        if self.below_reopening(site, game_turn):
+            return Fraction(printed, 10)
+        military = PORT_BASING_CAPACITY[port_type]
+        remaining = max(0, port_capacity(military, self.hits(site, game_turn)) - self.ordinary_hits(site, game_turn))
+        return max(Fraction(printed, 10), Fraction(printed * remaining, military) - self.demolition_cargo_loss(site, game_turn))
 
     def repair(self, site, window, progress):
         outstanding, previous = self.repair_quote(site, window)
@@ -68,7 +127,13 @@ class PortDamage:
             raise ValueError("Fund at most one unrepaired port hit at a time.")
         self.work[(site, *window)] = Fraction() if total == 1 else total
         if total == 1:
-            scheduled = self.scheduled.setdefault(site, {})
+            bombing = self.damage.get(site, 0) > sum(self.scheduled.get(site, {}).values())
+            ordinary = self.ordinary.get(site, 0) > sum(self.ordinary_repairs.get(site, {}).values())
+            if self.destruction.get(site, 0) > sum(self.destruction_repairs.get(site, {}).values()):
+                ledger = self.destruction_repairs
+            else:
+                ledger = self.scheduled if bombing else self.ordinary_repairs if ordinary else self.demolition_repairs
+            scheduled = ledger.setdefault(site, {})
             turn = window[0] + 1
             scheduled[turn] = scheduled.get(turn, 0) + 1
 
@@ -78,9 +143,25 @@ def port_damage_history(entries):
     for entry in entries:
         row = entry.get("payload", {})
         if entry["kind"] == "port_repair":
-            ledger.repair(tuple(row["site"]), row["window"], Fraction(row["mp"]) / row["rate"])
+            ledger.repair(tuple(row["site"]), row["window"], to_fraction(row["mp"]) / to_fraction(row["rate"]))
+        elif entry["kind"] == ENGINEERING_EVENT and row["operation"] == "demolish_port":
+            ledger.apply_demolition(tuple(row["site"]))
+        elif entry["kind"] == ENGINEERING_EVENT and row["operation"] == "record_port_hits":
+            ledger.apply_ordinary(tuple(row["site"]), row["port_hits"])
         elif entry["kind"] == "infrastructure_strike" and row["target_kind"] == "port":
             ledger.strike(tuple(row["site"]), row["window"][0], row["after_hits"])
+        elif entry["kind"] == "naval_gunfire":
+            for attack in recorded_bombardments(row):
+                if attack["target"] == "port" and attack["hits"]:
+                    ledger.apply_ordinary(tuple(attack["site"]), attack["hits"])
+        elif entry["kind"] == "port_restoration":
+            site = tuple(row["site"])
+            if row["operation"] == "demolition" and row["outcome"] == "destroyed":
+                ledger.record_destruction(site, row.get("hits"))
+            elif row["operation"] == "allocate_demolition":
+                if row.get("reviewed_destroyed"):
+                    ledger.destroyed.discard(site)
+                ledger.apply_ordinary(site, row["allocations"].get("Port", 0))
     return ledger
 
 

@@ -1,4 +1,11 @@
 import unittest
+from types import SimpleNamespace
+from unittest.mock import Mock
+
+from rules.sea_ice import seasonal_ice_allowance, seasonal_ice_eligibility
+from game.naval_routes import local_sea_variations, naval_weather
+from game.air_transfer import winter_air_issue
+from rules.dice import DiceService
 
 from rules.weather import (
     CLIMATE_ZONES,
@@ -162,6 +169,68 @@ class WeatherRulesTests(unittest.TestCase):
         self.assertTrue(res_cc1["value"]["subzone_rolled"])
         self.assertEqual(res_cc2["value"]["weather"], "G")
         self.assertFalse(res_cc2["value"]["subzone_rolled"])
+
+    def test_numbered_subzone_uses_its_own_snow_and_mud_history(self):
+        parent = advance_weather_state(default_weather_state(), 10, faces=[4, 1], require_subzones=True)
+        local = {"weather_zone": "CC1"}
+        self.assertEqual(hex_weather_status(local, parent)["status"], "insufficient_information")
+        parent = roll_subzone_weather(parent, "CC1", die_face=1)
+        self.assertTrue(hex_weather_status(local, parent)["value"]["snow"])
+        self.assertFalse(hex_weather_status({"weather_zone": "CC"}, parent)["value"]["snow"])
+        parent = advance_weather_state(parent, 10, faces=[5, 1], require_subzones=True)
+        parent = roll_subzone_weather(parent, "CC1", die_face=5)
+        self.assertTrue(hex_weather_status(local, parent)["value"]["flooding"])
+        self.assertFalse(hex_weather_status({"weather_zone": "CC"}, parent)["value"]["flooding"])
+
+    def test_regional_ice_calendar_and_dice_boundaries(self):
+        cold = {"temperature": "F", "snow": True}
+        warm = {"temperature": "C", "snow": False}
+        with self.assertRaisesRegex(ValueError, "November II"):
+            seasonal_ice_eligibility("baltic", "advance", 11, "I", cold)
+        seasonal_ice_eligibility("baltic", "advance", 11, "II", cold)
+        with self.assertRaisesRegex(ValueError, "non-freezing"):
+            seasonal_ice_eligibility("azov", "retreat", 3, "I", cold)
+        seasonal_ice_eligibility("azov", "retreat", 3, "I", warm)
+        self.assertEqual(seasonal_ice_allowance("baltic", "advance", 11, 17), (17, "markers"))
+        self.assertEqual(seasonal_ice_allowance("azov", "retreat", 3, 9), (4, "markers"))
+        self.assertEqual(seasonal_ice_allowance("arctic", "advance", 10, 7), (1, "rows"))
+        self.assertEqual(seasonal_ice_allowance("arctic", "advance", 1, 7), (3, "rows"))
+        self.assertEqual(seasonal_ice_allowance("arctic", "retreat", 4, 3), (1, "rows"))
+
+    def test_sea_subzone_roll_is_segment_local_and_bisected_seas_use_worst(self):
+        window = [1, 0, "movement_ground_and_air"]
+        a, b, c = [("Map 5", "HP-A", col, 44) for col in (8, 9, 10)]
+        state = advance_weather_state(default_weather_state(), 6, faces=[5, 1])
+        view = SimpleNamespace(
+            turn_state={"weather_state": state}, movement_window=lambda: window,
+            action_history={"entries": [], "cursor": 0},
+            dice_service=DiceService(rng=Mock(randrange=Mock(return_value=1))),
+            map_definitions={a: {"weather_zone": "CC1", "sea_zone": "ONE"},
+                             b: {"weather_zone": "CC2", "sea_zone": "TWO"}},
+        )
+        rolled = local_sea_variations(view, window, a, b, ["ONE", "TWO"])
+        self.assertEqual([(row["subzone"], row["sea"]) for row in rolled], [("CC2", "Rough")])
+        entry = {"kind": "naval_task_group", "payload": {"window": window.copy(), "sea_variations": rolled}}
+        view.action_history.update(entries=[entry], cursor=1)
+        self.assertEqual(local_sea_variations(view, window, a, b, ["ONE", "TWO"]), [])
+        self.assertEqual(naval_weather(view, b)["sea_condition"], "Rough")
+        window[1] = 1
+        self.assertEqual(naval_weather(view, b)["sea_condition"], "Calm")
+        view.map_definitions[c] = {"weather_zone": "A", "sea_zone": "TWO"}
+        state["zones"]["A"].update(weather="S", sea_condition="Stormy")
+        self.assertEqual(naval_weather(view, b), {"weather": "S", "sea_condition": "Stormy"})
+
+    def test_arctic_winter_aircraft_descriptor_and_local_months(self):
+        site = ("Map 3", "FB-RH", 2, 15)
+        view = SimpleNamespace(map_definitions={site: {"weather_zone": "A45"}}, turn_state={"month": 11})
+        day = {"aircraft": {"front": {"aircraft_type_code": "B"}}}
+        night = {"aircraft": {"front": {"aircraft_type_code": "NB"}}}
+        self.assertIn("night-capable", winter_air_issue(view, site, day, "front"))
+        self.assertEqual(winter_air_issue(view, site, night, "front"), "")
+        view.map_definitions[site]["weather_zone"] = "SA24"
+        self.assertEqual(winter_air_issue(view, site, day, "front"), "")
+        view.turn_state["month"] = 12
+        self.assertIn("night-capable", winter_air_issue(view, site, day, "front"))
 
 if __name__ == "__main__":
     unittest.main()

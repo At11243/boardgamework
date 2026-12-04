@@ -1,0 +1,978 @@
+{
+  "source": "native_visual_20261203_target29129",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Original calibrated campaign art, reviewed against UICFB PDF page 4. Matching v2 terrain predictions are supporting evidence. Local paired native strips preserve the distinction between shared river ribbons and nearby water or weather ink. Transport approaches were confirmed where pending.",
+  "manifest": "tmp\\target29129\\native_named_island_edges-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 28607,
+    "terrain_verified": 29047,
+    "details_verified": 28635,
+    "transport_verified": 30123
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 28608,
+    "terrain_verified": 29048,
+    "details_verified": 28636,
+    "transport_verified": 30124
+  },
+  "backup": "mapping_backups\\before-native-20261203-target29129-native_named_island_edges-20261128.zip",
+  "deferred": [
+    {
+      "key": [
+        "Map 5",
+        "FB-PG",
+        55,
+        76
+      ],
+      "panel": 16,
+      "sheet": "routefocus-sweep-5-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 05.BHB.png",
+        "sha256": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868"
+      },
+      "sheet_sha256": "ba66eaaa3e1796580999a00ffb7bc1f2cb6c4e085e25147301f7c42241b6a197",
+      "terrain": [
+        "Woods"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        1,
+        3,
+        3,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "1": "Minor River",
+        "2": "Minor River",
+        "4": "Major River"
+      },
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          20
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Bronnitsa",
+        "Point of Interest"
+      ],
+      "reasons": [
+        "Side 4: continuous water ink needs a supported artwork interpretation."
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        34,
+        55
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Greece"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "starting_nation": "Greece",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261203_target29129",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261203_target29129",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261203_target29129",
+        "settlement": {
+          "name": "Psara",
+          "type": "Point of Interest"
+        },
+        "port": {
+          "name": "Psara",
+          "type": "Small Port",
+          "facilities": "Unknown",
+          "anchorage": "Unknown"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        34,
+        55
+      ],
+      "panel": 21,
+      "sheet": "routefocus-sweep-11-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "3686900918c3eef4fc882cde1e53a8e7a60408e8388ff60ce6b6cd628c8ee435",
+      "terrain": [
+        "Hills"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        4,
+        1,
+        1,
+        1,
+        0,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Psara",
+        "Point of Interest"
+      ],
+      "reviewed_port": {
+        "fields": {
+          "name": "Psara",
+          "type": "Small Port",
+          "facilities": "Unknown",
+          "anchorage": "Unknown"
+        },
+        "native_marker_center": [
+          107,
+          68
+        ],
+        "native_crop_sha256": "2b7c0a6e2e85f01ea20ba74ead7c7b24420c1dae0629811734d924ad33583b4a",
+        "corroborating_bare_anchor": {
+          "center": [
+            107,
+            68
+          ],
+          "recall": 1.0,
+          "overlap": 0.926966,
+          "native_sha256": "2b7c0a6e2e85f01ea20ba74ead7c7b24420c1dae0629811734d924ad33583b4a",
+          "reference": "Krasnoborsk",
+          "reference_crop": "61f6fc8d897c2538cdd08a3dc5fa7c2c52c324b0ed9351a484e383ad9a9e9eaf",
+          "outline": [
+            0.235294,
+            0.029412,
+            0.555556,
+            0.037037
+          ]
+        }
+      },
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "40bedb7239655a0879e8583d73e40ce116e05ec79e72c5971ea733abd6757e54",
+  "transport_sha256": "02c399edeab355f72e4a343d3100a944a68670e673ac16363ab30ef52b4ae0e8",
+  "direct_native_evidence": [
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        34,
+        55
+      ],
+      "terrain": [
+        "Hills"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "waterways": {},
+      "high_mountains": [],
+      "settlement": null,
+      "inspect_for_unrecorded_site": true,
+      "compact_lake_spans": false,
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "exact_source": {
+        "fresh_calibrated_source": {
+          "file": "assets\\maps\\Map 11.FBMNMKx.png",
+          "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+        },
+        "needs_direct_visual_signoff": true
+      },
+      "preflight_width": {},
+      "preflight_water": {
+        "0": [
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 11",
+              "MN-PE",
+              34,
+              55
+            ],
+            "side": 0,
+            "bank": {
+              "side": 0,
+              "connected_water_body": [
+                [
+                  1561,
+                  1273,
+                  74,
+                  75
+                ]
+              ],
+              "land_pixels": 192,
+              "exact_water_fraction": 0.6644,
+              "source_strip_sha256": "25fda2d557942600e1bb3f1fd86d3cce3101d186b7199ee23a925cb8938ece05"
+            },
+            "source_sha256": "e95cb9f538bd4b92ba6b5b58b2fb8e8110537ba2c9de5af202e550d31ba3db6f"
+          },
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 11",
+              "MN-PE",
+              33,
+              55
+            ],
+            "side": 3,
+            "bank": {
+              "side": 3,
+              "connected_water_body": [
+                [
+                  1561,
+                  1273,
+                  74,
+                  75
+                ]
+              ],
+              "land_pixels": 192,
+              "exact_water_fraction": 0.6644,
+              "source_strip_sha256": "e7062511503a1bcea6a7dacca1f06da3ec08cfa5d4307a1154eece36f0650288"
+            },
+            "source_sha256": "c283106cfdbc93c876e2b9f5d28e42b4f01a45fe86763bce25392e599363c814"
+          }
+        ],
+        "1": [
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 11",
+              "MN-PE",
+              34,
+              55
+            ],
+            "side": 1,
+            "bank": {
+              "side": 1,
+              "depth": 37,
+              "endpoint_margin": 3,
+              "banks": [
+                {
+                  "flank": 0,
+                  "near_pixels": 1311,
+                  "far_pixels": 552,
+                  "max_depth": 37,
+                  "far_span": 68
+                },
+                {
+                  "flank": 1,
+                  "near_pixels": 1309,
+                  "far_pixels": 324,
+                  "max_depth": 37,
+                  "far_span": 68
+                }
+              ],
+              "source_strip_sha256": "8bdc42c7ee3828c428653dde392fe9fa7398e9f0d6ae1d1d5245e2af53b20e98"
+            },
+            "source_sha256": "9cf5f6c6ab7971c709a9a74c9b94155e2ab952f97f6b3bd194ea3e32f3acbb54"
+          },
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 11",
+              "MN-PE",
+              34,
+              56
+            ],
+            "side": 4,
+            "bank": {
+              "side": 4,
+              "depth": 37,
+              "endpoint_margin": 3,
+              "banks": [
+                {
+                  "flank": 0,
+                  "near_pixels": 1309,
+                  "far_pixels": 324,
+                  "max_depth": 37,
+                  "far_span": 68
+                },
+                {
+                  "flank": 1,
+                  "near_pixels": 1311,
+                  "far_pixels": 552,
+                  "max_depth": 37,
+                  "far_span": 68
+                }
+              ],
+              "source_strip_sha256": "30f958f7e546c6d417e597076be1f0a60e8032ca9a06e08e8657e10e91d5114a"
+            },
+            "source_sha256": "021c2fd8cc7d9f92ffb34f0f567054c9320773a4ddb74295bdefb4f11053c2d8"
+          }
+        ],
+        "2": [
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 11",
+              "MN-PE",
+              34,
+              55
+            ],
+            "side": 2,
+            "bank": {
+              "side": 2,
+              "depth": 37,
+              "endpoint_margin": 3,
+              "banks": [
+                {
+                  "flank": 0,
+                  "near_pixels": 1167,
+                  "far_pixels": 526,
+                  "max_depth": 37,
+                  "far_span": 68
+                },
+                {
+                  "flank": 1,
+                  "near_pixels": 1197,
+                  "far_pixels": 552,
+                  "max_depth": 37,
+                  "far_span": 68
+                }
+              ],
+              "source_strip_sha256": "9b02ba90e793fd08c29de2a6b23c757dc50eb0895135c0f15253dd223db0fe2c"
+            },
+            "source_sha256": "f0ee4f86a8b51a4c974de4cf5b1d9224a2363124f0fb616498b4a2a4a1ebda64"
+          },
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 11",
+              "MN-PE",
+              35,
+              55
+            ],
+            "side": 5,
+            "bank": {
+              "side": 5,
+              "depth": 37,
+              "endpoint_margin": 3,
+              "banks": [
+                {
+                  "flank": 0,
+                  "near_pixels": 1197,
+                  "far_pixels": 552,
+                  "max_depth": 37,
+                  "far_span": 68
+                },
+                {
+                  "flank": 1,
+                  "near_pixels": 1167,
+                  "far_pixels": 526,
+                  "max_depth": 37,
+                  "far_span": 68
+                }
+              ],
+              "source_strip_sha256": "7a210019a5acc5f079bca2677ace9d815a3d5d5c5662d3c250f2b2bc44400c47"
+            },
+            "source_sha256": "8b400e0ac6197c84bf1d069a6cbceb0c06ec7ef6fe8be839679ac0c6c1d4bf41"
+          }
+        ],
+        "3": [
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 11",
+              "MN-PE",
+              34,
+              55
+            ],
+            "side": 3,
+            "bank": {
+              "side": 3,
+              "depth": 37,
+              "endpoint_margin": 3,
+              "banks": [
+                {
+                  "flank": 0,
+                  "near_pixels": 1156,
+                  "far_pixels": 475,
+                  "max_depth": 37,
+                  "far_span": 65
+                },
+                {
+                  "flank": 1,
+                  "near_pixels": 1233,
+                  "far_pixels": 552,
+                  "max_depth": 37,
+                  "far_span": 68
+                }
+              ],
+              "source_strip_sha256": "ca477f90092197b04d8d474f99aba6332c6791dfaf78624c4a6ddaddc2a4fe6d"
+            },
+            "source_sha256": "fa478e7dd33fe235628da212bf51df029b77a7eb5cfa5861cd4566ef29218e6e"
+          },
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 11",
+              "MN-PE",
+              35,
+              54
+            ],
+            "side": 0,
+            "bank": {
+              "side": 0,
+              "depth": 37,
+              "endpoint_margin": 3,
+              "banks": [
+                {
+                  "flank": 0,
+                  "near_pixels": 1233,
+                  "far_pixels": 552,
+                  "max_depth": 37,
+                  "far_span": 68
+                },
+                {
+                  "flank": 1,
+                  "near_pixels": 1156,
+                  "far_pixels": 475,
+                  "max_depth": 37,
+                  "far_span": 65
+                }
+              ],
+              "source_strip_sha256": "fb1d98cb7e5c9b4cac470d35748dd9c3197a04755c3f4f0c2e73965b03a40d9b"
+            },
+            "source_sha256": "b49d68f6235bb431d48f6a593107aa8dc89551deecc50e1f35ea89d4deb7d102"
+          }
+        ],
+        "4": [
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 11",
+              "MN-PE",
+              34,
+              55
+            ],
+            "side": 4,
+            "bank": {
+              "side": 4,
+              "depth": 37,
+              "endpoint_margin": 3,
+              "banks": [
+                {
+                  "flank": 0,
+                  "near_pixels": 929,
+                  "far_pixels": 552,
+                  "max_depth": 37,
+                  "far_span": 68
+                },
+                {
+                  "flank": 1,
+                  "near_pixels": 615,
+                  "far_pixels": 274,
+                  "max_depth": 37,
+                  "far_span": 34
+                },
+                {
+                  "flank": 1,
+                  "near_pixels": 314,
+                  "far_pixels": 124,
+                  "max_depth": 37,
+                  "far_span": 17
+                }
+              ],
+              "source_strip_sha256": "84710cf1f66d5abea5d0d926bc46f7de0a26bb139f1c191b85864116c57d5ba2"
+            },
+            "source_sha256": "d1a076b832e52f624ad6cc78f30711bb0b9e09e77cca3906c598f5fa070b4517"
+          },
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 11",
+              "MN-PE",
+              34,
+              54
+            ],
+            "side": 1,
+            "bank": {
+              "side": 1,
+              "depth": 37,
+              "endpoint_margin": 3,
+              "banks": [
+                {
+                  "flank": 0,
+                  "near_pixels": 615,
+                  "far_pixels": 274,
+                  "max_depth": 37,
+                  "far_span": 34
+                },
+                {
+                  "flank": 0,
+                  "near_pixels": 314,
+                  "far_pixels": 124,
+                  "max_depth": 37,
+                  "far_span": 17
+                },
+                {
+                  "flank": 1,
+                  "near_pixels": 929,
+                  "far_pixels": 552,
+                  "max_depth": 37,
+                  "far_span": 68
+                }
+              ],
+              "source_strip_sha256": "63dab26aec25bd16f7556593dd358f1292c00961326ef89b6d6174d5b0358b8c"
+            },
+            "source_sha256": "2913615caf956d2fa669bfd6d5ff1243e0752a8eef4b4777e25b1218f183a449"
+          }
+        ],
+        "5": [
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 11",
+              "MN-PE",
+              34,
+              55
+            ],
+            "side": 5,
+            "bank": {
+              "side": 5,
+              "banks": [
+                {
+                  "near": 997,
+                  "far": 906,
+                  "max_depth": 40,
+                  "far_span": 72,
+                  "bbox": [
+                    0,
+                    0,
+                    72,
+                    39
+                  ]
+                },
+                {
+                  "near": 926,
+                  "far": 155,
+                  "max_depth": 40,
+                  "far_span": 22,
+                  "bbox": [
+                    0,
+                    41,
+                    72,
+                    80
+                  ]
+                }
+              ],
+              "source_strip_sha256": "b40a905c35a406b991b4026163f3319c886203beca15bec557e98e87a292f423",
+              "endpoint_method": "paired connected native shore fill"
+            },
+            "source_sha256": "a1696715c2171e40813ce9c11ad422d113be377a4e6b51b679b607c77912320a"
+          },
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 11",
+              "MN-PE",
+              33,
+              54
+            ],
+            "side": 2,
+            "bank": {
+              "side": 2,
+              "banks": [
+                {
+                  "near": 997,
+                  "far": 906,
+                  "max_depth": 40,
+                  "far_span": 72,
+                  "bbox": [
+                    0,
+                    41,
+                    72,
+                    80
+                  ]
+                },
+                {
+                  "near": 926,
+                  "far": 155,
+                  "max_depth": 40,
+                  "far_span": 22,
+                  "bbox": [
+                    0,
+                    0,
+                    72,
+                    39
+                  ]
+                }
+              ],
+              "source_strip_sha256": "1959474705bb37f6852e94e57b39e066e7bd76f6d6963a1b2ed0a415e3e61680",
+              "endpoint_method": "paired connected native shore fill"
+            },
+            "source_sha256": "f99d9f235ae6ac74f23e9f69d3453b0a968d5cd9fbe53dd94c0a7bec33a0ce5d"
+          }
+        ]
+      },
+      "positive_river": {},
+      "positive_border": {},
+      "positive_high": {},
+      "verified_lake_spans": null,
+      "surface_resolution": null,
+      "river_corrections": {},
+      "coast_corrections": {},
+      "weather_corrections": {},
+      "expected_terrain": [
+        "Hills"
+      ],
+      "number": "0412",
+      "clipped": false,
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "v2": {
+        "key": [
+          "Map 11",
+          "MN-PE",
+          34,
+          55
+        ],
+        "labels": [
+          "Clear",
+          "Lake/Sea"
+        ],
+        "confidence": 0.5038947463035583,
+        "margin": 0.007789492607116699,
+        "status": "deferred",
+        "review_priority_reasons": [
+          "terrain_review_pending",
+          "details_review_pending",
+          "transport_review_pending",
+          "missing_or_unknown_terrain"
+        ]
+      },
+      "known_site": null,
+      "source_saved": {
+        "weather_zone": "NW",
+        "starting_nation": "Greece"
+      },
+      "question_water": {},
+      "question_transport": [
+        "0",
+        "5"
+      ],
+      "saved_transport_sides": {
+        "5": [
+          "Ferry"
+        ],
+        "0": [
+          "Ferry"
+        ]
+      },
+      "paired_native_transport": {
+        "0": [
+          {
+            "key": [
+              "Map 11",
+              "MN-PE",
+              34,
+              55
+            ],
+            "side": 0,
+            "vertex_score": 0.384615,
+            "visible_stroke": false,
+            "possible_ferry": true,
+            "native_approach_sha256": "def5e3668cd27a403b5fce41f4504575d9d749b5efa6554c65dedf9bb6a59326"
+          },
+          {
+            "key": [
+              "Map 11",
+              "MN-PE",
+              33,
+              55
+            ],
+            "side": 3,
+            "vertex_score": 0.384615,
+            "visible_stroke": false,
+            "possible_ferry": true,
+            "native_approach_sha256": "85840cf4e32bf3d3ad4e8dfdf710b2f97feda5c7234b1f11d08a0f7ec4dc8597"
+          }
+        ],
+        "1": [
+          {
+            "key": [
+              "Map 11",
+              "MN-PE",
+              34,
+              55
+            ],
+            "side": 1,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "a34136e83815284c53f85179dd3195da4d9186d871267361bfbb69a503da8195"
+          },
+          {
+            "key": [
+              "Map 11",
+              "MN-PE",
+              34,
+              56
+            ],
+            "side": 4,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "d66a86050856e7514c1e3bcb7dfb65f4a16d8f8753d6b9bf51ab7492d38d9834"
+          }
+        ],
+        "2": [
+          {
+            "key": [
+              "Map 11",
+              "MN-PE",
+              34,
+              55
+            ],
+            "side": 2,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "2e7c42a94c9b2ba0f79ace8669d526d299a4f59999356a87ae5826dfa03fa5f6"
+          },
+          {
+            "key": [
+              "Map 11",
+              "MN-PE",
+              35,
+              55
+            ],
+            "side": 5,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "fd58bf18b161c8bf5bd3feea44d0cf9f80217ce1c283fcfea34d3dd91ad50b0d"
+          }
+        ],
+        "3": [
+          {
+            "key": [
+              "Map 11",
+              "MN-PE",
+              34,
+              55
+            ],
+            "side": 3,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "4beeb153d4d1d1cac576a9ce384bc900b8ecd60b6d226f3dcb8e2d1d911222bc"
+          },
+          {
+            "key": [
+              "Map 11",
+              "MN-PE",
+              35,
+              54
+            ],
+            "side": 0,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "7997bb73e6aec79a322c2898bde6a5a68479861ea280bccd4d3612c8ac4e5ae0"
+          }
+        ],
+        "4": [
+          {
+            "key": [
+              "Map 11",
+              "MN-PE",
+              34,
+              55
+            ],
+            "side": 4,
+            "vertex_score": 0.230769,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "706f71d7bd866593ba008c303397e41095c11965b03b961a98258d576be03902"
+          },
+          {
+            "key": [
+              "Map 11",
+              "MN-PE",
+              34,
+              54
+            ],
+            "side": 1,
+            "vertex_score": 0.230769,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "13f12cf8e4ea5ed12d23b3a89712397b92b1800cfd33c286e30d7394798eac90"
+          }
+        ],
+        "5": [
+          {
+            "key": [
+              "Map 11",
+              "MN-PE",
+              34,
+              55
+            ],
+            "side": 5,
+            "vertex_score": 0.153846,
+            "visible_stroke": false,
+            "possible_ferry": true,
+            "native_approach_sha256": "5d8c07575c29aa24042aa7f318d1403149ed6fafc2f75793174e50c9261cc7db"
+          },
+          {
+            "key": [
+              "Map 11",
+              "MN-PE",
+              33,
+              54
+            ],
+            "side": 2,
+            "vertex_score": 0.153846,
+            "visible_stroke": false,
+            "possible_ferry": true,
+            "native_approach_sha256": "94cb9ca92ac91ad2c921cc02cf5f74cbde6aed80bc3cf41e853190248c80c634"
+          }
+        ]
+      },
+      "panel": 21,
+      "possible_routes": {},
+      "other_approaches": [],
+      "guarded_approaches": [],
+      "unproven_saved_routes": [],
+      "previous_rank": {},
+      "historical_card": [
+        "land-sweep-11-04.png",
+        13
+      ],
+      "direct_signoff": {
+        "transport": {
+          "0": [
+            "Ferry"
+          ],
+          "5": [
+            "Ferry"
+          ]
+        },
+        "water": {},
+        "port": {
+          "name": "Psara",
+          "type": "Small Port"
+        },
+        "visually_bare_anchor": true,
+        "source_review_page": "priority-routefocus-01.png",
+        "site": [
+          "Psara",
+          "Point of Interest"
+        ]
+      }
+    }
+  ],
+  "paired_atlas_sha256": {
+    "native_named_island_edges-paired-01.png": "26d2d37615d6e02309ecabd03b595bb72fdd0266310716babb1adfced82c29f7"
+  },
+  "priority_atlas_sha256": {
+    "priority-routefocus-01.png": "e99259cfdb5c5835e12b96534fbc6bbfcb22ab34308b414acbd14f9b1c098948"
+  }
+}

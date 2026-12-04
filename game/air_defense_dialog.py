@@ -5,6 +5,7 @@ from PySide6.QtWidgets import (
 
 from game.air_defense import AirDefense
 from game.soviet_recovery import soviet_food_effects
+from game.target_aa import aa_history, assign_heavy_aa, mode_candidates, mode_states, record_organic_destruction
 from rules.turn_sequence import non_phasing_side
 
 
@@ -40,9 +41,27 @@ class AirDefenseDialog(QDialog):
         self.printed_acev.setRange(-10, 10)
         form.addRow("Soviet famine adjustment", self.soviet_role)
         form.addRow("Printed Soviet ACEV", self.printed_acev)
+        self.u3_controls = []
+        for role in ("Firing", "Opposing"):
+            aircraft, acev = QComboBox(), QSpinBox()
+            acev.setRange(-10, 10)
+            form.addRow(f"{role} U3 aircraft", aircraft)
+            form.addRow(f"{role} ACEV included in DRM", acev)
+            aircraft.currentIndexChanged.connect(self.refresh_acev)
+            self.u3_controls.append((aircraft, acev))
         self.form = form
         self.ruling = QLineEdit()
         form.addRow("Aircraft and combat ruling", self.ruling)
+        self.heavy_unit, self.heavy_mode = QComboBox(), QComboBox()
+        self.heavy_mode.addItems(("AA", "AT"))
+        self.deploy = QPushButton("Record Heavy AA deployment")
+        self.deploy.clicked.connect(self.record_mode)
+        form.addRow("Heavy AA unit", self.heavy_unit)
+        form.addRow("Player Turn mode", self.heavy_mode)
+        form.addRow(self.deploy)
+        self.destroyed = QPushButton("Record Organic AA Destruction")
+        self.destroyed.clicked.connect(self.record_destruction)
+        form.addRow(self.destroyed)
         layout.addLayout(form)
         self.feedback = QLabel()
         self.feedback.setWordWrap(True)
@@ -61,6 +80,32 @@ class AirDefenseDialog(QDialog):
         for name, origin, distance, limit in self.review.interceptors(side):
             self.interceptors.addItem(f"{name} · {self.review.view.mapped_hex_reference(origin)} · {distance}/{limit} hexes")
         self.refresh_method()
+        self.heavy_unit.clear()
+        view = self.review.view
+        modes = mode_states(aa_history(view), view.movement_window()[:2])
+        for uid, name in mode_candidates(view, self.review.target, side).items():
+            if uid not in modes:
+                self.heavy_unit.addItem(name, uid)
+        for widget in (self.heavy_unit, self.heavy_mode, self.deploy):
+            self.form.setRowVisible(widget, bool(self.heavy_unit.count()))
+
+    def record_mode(self):
+        try:
+            assign_heavy_aa(self.review.view, self.review.target, self.heavy_unit.currentData(), self.side.currentData(),
+                            self.heavy_mode.currentText(), self.ruling.text())
+        except ValueError as error:
+            self.feedback.setText(str(error))
+            return
+        self.refresh_side()
+        self.feedback.setText("Heavy AA deployment recorded for this Player Turn.")
+
+    def record_destruction(self):
+        try:
+            record_organic_destruction(self.review.view, self.review.target, self.side.currentData(), self.ruling.text())
+        except ValueError as error:
+            self.feedback.setText(str(error))
+            return
+        self.feedback.setText("Organic AA destruction recorded. Friendly reoccupation starts restoration.")
 
     def refresh_method(self, *_):
         air_to_air = self.method.currentIndex() == 1
@@ -73,22 +118,40 @@ class AirDefenseDialog(QDialog):
         self.soviet_role.addItem("Use the reviewed total DRM", None)
         self.soviet_role.addItem("Apply to the Soviet shot" if side == "allied" else "Apply against a Soviet aircraft",
                                  "firing" if side == "allied" else "opposing")
+        enemy = "allied" if side == "axis" else "axis"
+        for (aircraft, _), allegiance in zip(self.u3_controls, (side, enemy)):
+            aircraft.blockSignals(True)
+            aircraft.clear()
+            aircraft.addItem("No U3 aircraft selected", None)
+            for uid, name in self.review.u3_aircraft(allegiance).items():
+                aircraft.addItem(name, uid)
+            aircraft.blockSignals(False)
         self.refresh_acev()
         self.feedback.setText("Confirm the applicable attack and defence strengths and total DRM for this shot."
                               if air_to_air else "AA starts with reviewed light ground ratings. Confirm all applicable AA and modifiers before rolling.")
 
     def refresh_acev(self, *_):
-        famine = self.method.currentIndex() == 1 and soviet_food_effects(self.review.view).famine
+        air_to_air = self.method.currentIndex() == 1
+        famine = air_to_air and soviet_food_effects(self.review.view).famine
         adjusting = famine and self.soviet_role.currentData() is not None
         self.form.setRowVisible(self.soviet_role, famine)
         self.form.setRowVisible(self.printed_acev, adjusting)
-        self.drm_label.setText("Total DRM using the printed ACEV" if adjusting else "Total combat DRM")
+        supply_adjustment = False
+        for aircraft, acev in self.u3_controls:
+            visible = air_to_air and aircraft.count() > 1
+            selected = visible and aircraft.currentData() is not None
+            self.form.setRowVisible(aircraft, visible)
+            self.form.setRowVisible(acev, selected)
+            supply_adjustment |= selected
+        self.drm_label.setText("DRM before selected ACEV adjustments" if adjusting or supply_adjustment else "Total combat DRM")
 
     def roll(self):
         try:
+            firing, opposing = [(aircraft.currentData(), acev.value()) if aircraft.currentData() is not None else None
+                                for aircraft, acev in self.u3_controls]
             result = self.review.roll(self.side.currentData(), self.aa.value(), self.drm.value(), self.ruling.text(),
                                       air_to_air=self.method.currentIndex() == 1, soviet_role=self.soviet_role.currentData(),
-                                      printed_acev=self.printed_acev.value())
+                                      printed_acev=self.printed_acev.value(), u3_firing=firing, u3_opposing=opposing)
         except ValueError as error:
             self.feedback.setText(str(error))
             return

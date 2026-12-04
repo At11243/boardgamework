@@ -10,12 +10,14 @@ class AirTransferDialog(QDialog):
         self.transfer = AirTransfer(view)
         self.setWindowTitle("Transfer Aircraft")
         layout = QVBoxLayout(self)
-        form = QFormLayout()
+        form = self.form = QFormLayout()
         self.aircraft = QComboBox()
         for uid, unit in view.units.items():
             if unit["hex_key"] == view.selected_hex_key and (unit.get("air_base") or {}).get("kind") == "airbase":
                 self.aircraft.addItem(unit["name"], uid)
         form.addRow("Aircraft", self.aircraft)
+        self.glider = QComboBox()
+        form.addRow("Glider to tow", self.glider)
         self.destination = QComboBox()
         form.addRow("Destination", self.destination)
         self.ruling = QLineEdit()
@@ -30,13 +32,24 @@ class AirTransferDialog(QDialog):
         self.fly_button.clicked.connect(self.fly)
         buttons.rejected.connect(self.reject)
         layout.addWidget(buttons)
-        self.aircraft.currentIndexChanged.connect(self.load_destinations)
+        self.aircraft.currentIndexChanged.connect(self.load_gliders)
+        self.glider.currentIndexChanged.connect(self.load_destinations)
+        self.load_gliders()
+
+    def load_gliders(self):
+        self.glider.blockSignals(True)
+        self.glider.clear()
+        self.glider.addItem("None", None)
+        for unit in self.transfer.gliders(self.aircraft.currentData()):
+            self.glider.addItem(unit["name"], unit["unit_id"])
+        self.glider.blockSignals(False)
+        self.form.setRowVisible(self.glider, self.glider.count() > 1)
         self.load_destinations()
 
     def load_destinations(self):
         self.destination.clear()
         try:
-            choices = self.transfer.destinations(self.aircraft.currentData())
+            choices = self.transfer.destinations(self.aircraft.currentData(), self.glider.currentData())
         except ValueError as error:
             self.feedback.setText(str(error))
         else:
@@ -48,7 +61,8 @@ class AirTransferDialog(QDialog):
 
     def fly(self):
         try:
-            self.transfer.fly(self.aircraft.currentData(), self.destination.currentData(), ruling=self.ruling.text())
+            self.transfer.fly(self.aircraft.currentData(), self.destination.currentData(), ruling=self.ruling.text(),
+                              glider_id=self.glider.currentData())
         except ValueError as error:
             self.feedback.setText(str(error))
             return

@@ -16,21 +16,23 @@ class AirReplacementsDialog(QDialog):
         self.operation, self.side, self.loss, self.disposition, self.face = (QComboBox() for _ in range(5))
         self.nation, self.service, self.theatre, self.aircraft_model, self.amount, self.ruling = (QLineEdit() for _ in range(6))
         self.standard_t = QCheckBox("Confirm Code T is standard for this model")
+        self.use_local_factory = QCheckBox("Use matching isolated factory output with a direct supply route")
         self.specialist = QCheckBox("Order of Appearance specialist ARPs")
         self.due_turn = QSpinBox()
         self.due_turn.setRange(view.turn_state["game_turn"], 9999)
         self.due_side = QComboBox()
         for index, side in enumerate(view.turn_state["side_order"]):
             self.due_side.addItem(side.title(), index)
-        self.source_ref = QLineEdit()
+        self.source_ref, self.origin = QLineEdit(), QLineEdit()
         for label, value in (("Post aircraft loss", "post"), ("Record confirmed ARP receipt", "receipt"),
-                             ("Schedule Order of Appearance receipt", "schedule"), ("Record Wing Allowance", "allowance"),
-                             ("Rebuild aircraft at this base", "rebuild")):
+                             ("Schedule Order of Appearance receipt", "schedule"), ("Transfer ARPs between pools", "transfer"),
+                             ("Record Wing Allowance", "allowance"),
+                             ("Rebuild aircraft at this base", "rebuild"), ("Replace gliders awaiting recovery", "glider")):
             self.operation.addItem(label, value)
         for side in ("axis", "allied"):
             self.side.addItem(side.title(), side)
         self.side.setCurrentIndex(self.side.findData(phasing_side(view.turn_state)))
-        self.disposition.addItems(("EFT", "EHT"))
+        self.disposition.addItems(("EFT", "EHT", "interned"))
         for name, value in (("Front", "front"), ("Back", "back")):
             self.face.addItem(name, value)
         for name, field in (("Operation", self.operation), ("Side", self.side), ("Aircraft loss", self.loss),
@@ -38,9 +40,10 @@ class AirReplacementsDialog(QDialog):
                             ("Aircraft model", self.aircraft_model), ("Territory disposition", self.disposition),
                             ("Amount", self.amount), ("Rebuilt face", self.face), ("Evidence", self.ruling),
                             ("Arrival game turn", self.due_turn), ("Arrival Player Turn", self.due_side),
-                            ("Order of Appearance page and entry", self.source_ref)):
+                            ("Order of Appearance page and entry", self.source_ref), ("Originating pool", self.origin)):
             form.addRow(name, field)
         form.addRow(self.standard_t)
+        form.addRow(self.use_local_factory)
         form.addRow(self.specialist)
         self.feedback = QLabel()
         self.feedback.setWordWrap(True)
@@ -67,18 +70,26 @@ class AirReplacementsDialog(QDialog):
                 ordinary = format_fraction(balances.get(scope, 0))
                 special = format_fraction(specialist.get(scope, 0))
                 self.loss.addItem(f"{loss['before']['name']} · {scope[3]} · {ordinary} ordinary / {special} specialist ARP", key)
+        if operation == "glider":
+            for uid, unit, _, steps in self.model.waiting_gliders(side):
+                self.loss.addItem(f"{unit['name']} · {steps} ARP", uid)
         form = self.layout()
         receipt = operation in ("receipt", "schedule")
-        admin = receipt or operation == "allowance"
+        transfer = operation == "transfer"
+        admin = receipt or transfer or operation == "allowance"
         for field, visible in ((self.loss, not admin), (self.nation, admin),
                                (self.service, admin), (self.theatre, operation != "rebuild"),
-                               (self.aircraft_model, receipt or operation == "post"),
+                               (self.aircraft_model, receipt or transfer or operation == "post"),
                                (self.disposition, operation == "post"), (self.amount, admin),
                                (self.face, operation == "rebuild"), (self.standard_t, operation == "rebuild"),
-                               (self.specialist, receipt), (self.due_turn, operation == "schedule"),
-                               (self.due_side, operation == "schedule"), (self.source_ref, operation == "schedule")):
+                               (self.use_local_factory, operation == "rebuild"),
+                               (self.specialist, receipt or transfer), (self.due_turn, operation == "schedule"),
+                               (self.due_side, operation == "schedule"), (self.source_ref, operation == "schedule" or transfer),
+                               (self.origin, transfer)):
             form.setRowVisible(field, visible)
+        form.labelForField(self.loss).setText("Waiting glider" if operation == "glider" else "Aircraft loss")
         form.labelForField(self.amount).setText("Wing Allowance" if operation == "allowance" else "ARP amount")
+        form.labelForField(self.source_ref).setText("Unique transfer reference" if transfer else "Order of Appearance page and entry")
         self.specialist.setChecked(operation == "schedule")
         self.choose_loss()
 
@@ -101,13 +112,28 @@ class AirReplacementsDialog(QDialog):
                                           specialist=self.specialist.isChecked(), due=due, source_ref=self.source_ref.text())
             elif operation == "allowance":
                 self.model.record_allowance(side, self.nation.text(), self.service.text(), self.theatre.text(), self.amount.text(), ruling)
+            elif operation == "transfer":
+                self.model.transfer_points(side, self.nation.text(), self.service.text(), self.origin.text(),
+                                           self.theatre.text(), self.aircraft_model.text(), self.amount.text(), ruling,
+                                           reference=self.source_ref.text(), specialist=self.specialist.isChecked())
+            elif operation == "glider":
+                self.model.replace_gliders(key, self.theatre.text(), ruling)
             elif key is None:
                 raise ValueError("Choose a recorded aircraft loss.")
             elif operation == "post":
                 self.model.record_credit(side, tuple(key), self.theatre.text(), self.aircraft_model.text(),
                                          self.disposition.currentText(), ruling)
             else:
-                self.model.rebuild(tuple(key), self.face.currentData(), standard_t=self.standard_t.isChecked(), ruling=ruling)
+                arrival = None
+                if key[1] not in self.model.view.units:
+                    from game.arrival_supply_dialog import review_arrival
+
+                    view = self.model.view
+                    arrival = review_arrival(view, view.selected_hex_key, side, "Air unit", self, ruling=ruling)
+                    if arrival is None:
+                        return
+                self.model.rebuild(tuple(key), self.face.currentData(), standard_t=self.standard_t.isChecked(),
+                                   ruling=ruling, arrival=arrival, use_local_factory=self.use_local_factory.isChecked())
         except ValueError as error:
             self.feedback.setText(str(error))
             return

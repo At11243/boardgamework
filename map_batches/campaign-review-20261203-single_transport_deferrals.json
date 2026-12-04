@@ -1,0 +1,2675 @@
+{
+  "inputs": {
+    "map_terrain.json": "e9c4cd93d35cef99d5808c62a3a35f89971d5ccef303a1c03883dbbb6cbd09fe",
+    "map_transport.json": "96b5e7fb39952b2b43e44a78f59101a17d687527c6fd33a78008f3289b6961c8",
+    "AI\\verification-queue.json": "884b65667e83d586f21fb1760d11f33eb63d2883b1142f2eb6573870b5c399c9",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "panels": {
+    "301": {
+      "key": [
+        "Map 3",
+        "FB-QH",
+        75,
+        6
+      ],
+      "reference": "FB-QH:2522",
+      "neighbor_keys": {
+        "0": [
+          "Map 3",
+          "FB-QH",
+          74,
+          7
+        ],
+        "1": [
+          "Map 3",
+          "FB-QH",
+          75,
+          7
+        ],
+        "2": [
+          "Map 6",
+          "FB-QH",
+          1,
+          7
+        ],
+        "3": [
+          "Map 6",
+          "FB-QH",
+          1,
+          6
+        ],
+        "4": [
+          "Map 3",
+          "FB-QH",
+          75,
+          5
+        ],
+        "5": [
+          "Map 3",
+          "FB-QH",
+          74,
+          6
+        ]
+      },
+      "artwork": "assets\\maps\\Map 03.FB.png",
+      "artwork_sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a",
+      "clipped": false,
+      "placement_priority": "single-component queue",
+      "placements": [],
+      "approach_of": [],
+      "stitched_board_hashes": {
+        "assets\\maps\\Map 03.FB.png": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a",
+        "assets\\maps\\Map 06.FB.png": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+      },
+      "property_snapshot": {
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "surface": "Water",
+        "review_status": "Verified",
+        "transport_review_status": "In progress",
+        "map_review": {
+          "batch": "map3_sector_20261030",
+          "reference": "FB-QH:2522",
+          "confidence": 0.98,
+          "evidence": "Native Map 03.FB.png inspected. Pure open sea/water; zero land, settlement, port, or transport features.",
+          "rule_source": "UICFB.pdf p4 Lake/Sea open water",
+          "scope": "Map hex metadata only; no gameplay implementation."
+        },
+        "weather_zone": "A49"
+      },
+      "side_evidence": [
+        {
+          "side": 0,
+          "reciprocal_key": [
+            "Map 3",
+            "FB-QH",
+            74,
+            7
+          ],
+          "reciprocal_side": 3,
+          "reference": "FB-QH:2523",
+          "saved": {},
+          "saved_opposite": {},
+          "opposite_status": "Verified",
+          "opposite_source": null,
+          "opposite_flagged": false
+        },
+        {
+          "side": 1,
+          "reciprocal_key": [
+            "Map 3",
+            "FB-QH",
+            75,
+            7
+          ],
+          "reciprocal_side": 4,
+          "reference": "FB-QH:2622",
+          "saved": {},
+          "saved_opposite": {},
+          "opposite_status": "Verified",
+          "opposite_source": null,
+          "opposite_flagged": false
+        },
+        {
+          "side": 2,
+          "reciprocal_key": [
+            "Map 6",
+            "FB-QH",
+            1,
+            7
+          ],
+          "reciprocal_side": 5,
+          "reference": "FB-QH:2521",
+          "saved": {},
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Verified",
+          "opposite_source": "native_visual_20261203_target29743_join_corridors",
+          "opposite_flagged": false
+        },
+        {
+          "side": 3,
+          "reciprocal_key": [
+            "Map 6",
+            "FB-QH",
+            1,
+            6
+          ],
+          "reciprocal_side": 0,
+          "reference": "FB-QH:2421",
+          "saved": {},
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Verified",
+          "opposite_source": null,
+          "opposite_flagged": false
+        },
+        {
+          "side": 4,
+          "reciprocal_key": [
+            "Map 3",
+            "FB-QH",
+            75,
+            5
+          ],
+          "reciprocal_side": 1,
+          "reference": "FB-QH:2422",
+          "saved": {},
+          "saved_opposite": {},
+          "opposite_status": "Verified",
+          "opposite_source": null,
+          "opposite_flagged": false
+        },
+        {
+          "side": 5,
+          "reciprocal_key": [
+            "Map 3",
+            "FB-QH",
+            74,
+            6
+          ],
+          "reciprocal_side": 2,
+          "reference": "FB-QH:2423",
+          "saved": {},
+          "saved_opposite": {},
+          "opposite_status": "Verified",
+          "opposite_source": null,
+          "opposite_flagged": false
+        }
+      ],
+      "finding": "dashed ferry exits southwest toward FB-QH:2421. The earlier transport-verified opposing hex omits the ferry.",
+      "read_evidence": "tmp\\map_single_transport\\read-301.png",
+      "read_sha256": "f2791a99abdb78cb3ae6874665561a21b9c43ebe6b70d9eb24c97fda69f60e98",
+      "context_evidence": "tmp\\map_single_transport\\context-301.png",
+      "context_sha256": "a614025954261b35f6c31e38da0c84603f6cea326a09c8cea093f2fb2fdfd11b"
+    },
+    "302": {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        30,
+        24
+      ],
+      "reference": "FB-RG:1141",
+      "neighbor_keys": {
+        "0": [
+          "Map 6",
+          "FB-RG",
+          29,
+          24
+        ],
+        "1": [
+          "Map 6",
+          "FB-RG",
+          30,
+          25
+        ],
+        "2": [
+          "Map 6",
+          "FB-RG",
+          31,
+          24
+        ],
+        "3": [
+          "Map 6",
+          "FB-RG",
+          31,
+          23
+        ],
+        "4": [
+          "Map 6",
+          "FB-RG",
+          30,
+          23
+        ],
+        "5": [
+          "Map 6",
+          "FB-RG",
+          29,
+          23
+        ]
+      },
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "artwork_sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f",
+      "clipped": false,
+      "placement_priority": "single-component queue",
+      "placements": [],
+      "approach_of": [],
+      "stitched_board_hashes": {
+        "assets\\maps\\Map 06.FB.png": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+      },
+      "property_snapshot": {
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Verified",
+        "transport_review_status": "In progress",
+        "weather_zone": "SA30",
+        "starting_nation": "Soviet Union"
+      },
+      "side_evidence": [
+        {
+          "side": 0,
+          "reciprocal_key": [
+            "Map 6",
+            "FB-RG",
+            29,
+            24
+          ],
+          "reciprocal_side": 3,
+          "reference": "FB-RG:1242",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Verified",
+          "opposite_source": null,
+          "opposite_flagged": false
+        },
+        {
+          "side": 1,
+          "reciprocal_key": [
+            "Map 6",
+            "FB-RG",
+            30,
+            25
+          ],
+          "reciprocal_side": 4,
+          "reference": "FB-RG:1241",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Suggested",
+          "opposite_source": null,
+          "opposite_flagged": false
+        },
+        {
+          "side": 2,
+          "reciprocal_key": [
+            "Map 6",
+            "FB-RG",
+            31,
+            24
+          ],
+          "reciprocal_side": 5,
+          "reference": "FB-RG:1240",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Verified",
+          "opposite_source": "native_route_visual_20261127",
+          "opposite_flagged": false
+        },
+        {
+          "side": 3,
+          "reciprocal_key": [
+            "Map 6",
+            "FB-RG",
+            31,
+            23
+          ],
+          "reciprocal_side": 0,
+          "reference": "FB-RG:1140",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Verified",
+          "opposite_source": null,
+          "opposite_flagged": false
+        },
+        {
+          "side": 4,
+          "reciprocal_key": [
+            "Map 6",
+            "FB-RG",
+            30,
+            23
+          ],
+          "reciprocal_side": 1,
+          "reference": "FB-RG:1041",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Verified",
+          "opposite_source": "native_legacy_woodland_20261129_target18197",
+          "opposite_flagged": false
+        },
+        {
+          "side": 5,
+          "reciprocal_key": [
+            "Map 6",
+            "FB-RG",
+            29,
+            23
+          ],
+          "reciprocal_side": 2,
+          "reference": "FB-RG:1142",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Verified",
+          "opposite_source": null,
+          "opposite_flagged": false
+        }
+      ],
+      "finding": "The dashed western route crosses toward FB-RG:1041, an earlier transport-verified hex with no route on that side.",
+      "read_evidence": "tmp\\map_single_transport\\read-302.png",
+      "read_sha256": "cfd57d15d6db957db2e083d665597d667b98b7da12415ad8b321c221bb2c1209",
+      "context_evidence": "tmp\\map_single_transport\\context-302.png",
+      "context_sha256": "a015d5e03991d8ed31a1b37c8fec1ceadb51d57437b2753d1c846d97077d7864"
+    },
+    "303": {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        54,
+        16
+      ],
+      "reference": "FB-RG:0317",
+      "neighbor_keys": {
+        "0": [
+          "Map 6",
+          "FB-RG",
+          53,
+          16
+        ],
+        "1": [
+          "Map 6",
+          "FB-RG",
+          54,
+          17
+        ],
+        "2": [
+          "Map 6",
+          "FB-RG",
+          55,
+          16
+        ],
+        "3": [
+          "Map 6",
+          "FB-RG",
+          55,
+          15
+        ],
+        "4": [
+          "Map 6",
+          "FB-RG",
+          54,
+          15
+        ],
+        "5": [
+          "Map 6",
+          "FB-RG",
+          53,
+          15
+        ]
+      },
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "artwork_sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f",
+      "clipped": false,
+      "placement_priority": "single-component queue",
+      "placements": [],
+      "approach_of": [],
+      "stitched_board_hashes": {
+        "assets\\maps\\Map 06.FB.png": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+      },
+      "property_snapshot": {
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Verified",
+        "transport_review_status": "In progress",
+        "weather_zone": "CC30",
+        "starting_nation": "Soviet Union"
+      },
+      "side_evidence": [
+        {
+          "side": 0,
+          "reciprocal_key": [
+            "Map 6",
+            "FB-RG",
+            53,
+            16
+          ],
+          "reciprocal_side": 3,
+          "reference": "FB-RG:0418",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Verified",
+          "opposite_source": "native_second_campaign_review_20261128",
+          "opposite_flagged": false
+        },
+        {
+          "side": 1,
+          "reciprocal_key": [
+            "Map 6",
+            "FB-RG",
+            54,
+            17
+          ],
+          "reciprocal_side": 4,
+          "reference": "FB-RG:0417",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Suggested",
+          "opposite_source": null,
+          "opposite_flagged": false
+        },
+        {
+          "side": 2,
+          "reciprocal_key": [
+            "Map 6",
+            "FB-RG",
+            55,
+            16
+          ],
+          "reciprocal_side": 5,
+          "reference": "FB-RG:0416",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Verified",
+          "opposite_source": "native_visual_20261202_target26807",
+          "opposite_flagged": false
+        },
+        {
+          "side": 3,
+          "reciprocal_key": [
+            "Map 6",
+            "FB-RG",
+            55,
+            15
+          ],
+          "reciprocal_side": 0,
+          "reference": "FB-RG:0316",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Verified",
+          "opposite_source": "native_visual_20261129_target21197",
+          "opposite_flagged": false
+        },
+        {
+          "side": 4,
+          "reciprocal_key": [
+            "Map 6",
+            "FB-RG",
+            54,
+            15
+          ],
+          "reciprocal_side": 1,
+          "reference": "FB-RG:0217",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Verified",
+          "opposite_source": "native_visual_20261202_target26807",
+          "opposite_flagged": false
+        },
+        {
+          "side": 5,
+          "reciprocal_key": [
+            "Map 6",
+            "FB-RG",
+            53,
+            15
+          ],
+          "reciprocal_side": 2,
+          "reference": "FB-RG:0318",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Verified",
+          "opposite_source": "native_second_campaign_review_20261128",
+          "opposite_flagged": false
+        }
+      ],
+      "finding": "The dashed southwest line continues toward Khemlevitsy across the corner of the FB-RG:0316 boundary. The earlier transport-verified endpoint omits that route.",
+      "read_evidence": "tmp\\map_single_transport\\read-303.png",
+      "read_sha256": "3a2b1d3c7cd8a723dcd0c05cddb75c12f9503b84621745729ed069221ac5ba7c",
+      "context_evidence": "tmp\\map_single_transport\\context-303.png",
+      "context_sha256": "82e38744809c844af063f71c10aa4036caffd38ef648dfd67f4a0cd350e6d064"
+    },
+    "304": {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        63,
+        20
+      ],
+      "reference": "FB-RG:0808",
+      "neighbor_keys": {
+        "0": [
+          "Map 6",
+          "FB-RG",
+          62,
+          21
+        ],
+        "1": [
+          "Map 6",
+          "FB-RG",
+          63,
+          21
+        ],
+        "2": [
+          "Map 6",
+          "FB-RG",
+          64,
+          21
+        ],
+        "3": [
+          "Map 6",
+          "FB-RG",
+          64,
+          20
+        ],
+        "4": [
+          "Map 6",
+          "FB-RG",
+          63,
+          19
+        ],
+        "5": [
+          "Map 6",
+          "FB-RG",
+          62,
+          20
+        ]
+      },
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "artwork_sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f",
+      "clipped": false,
+      "placement_priority": "single-component queue",
+      "placements": [],
+      "approach_of": [],
+      "stitched_board_hashes": {
+        "assets\\maps\\Map 06.FB.png": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+      },
+      "property_snapshot": {
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Verified",
+        "transport_review_status": "In progress",
+        "weather_zone": "CC32",
+        "starting_nation": "Soviet Union"
+      },
+      "side_evidence": [
+        {
+          "side": 0,
+          "reciprocal_key": [
+            "Map 6",
+            "FB-RG",
+            62,
+            21
+          ],
+          "reciprocal_side": 3,
+          "reference": "FB-RG:0809",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Verified",
+          "opposite_source": null,
+          "opposite_flagged": false
+        },
+        {
+          "side": 1,
+          "reciprocal_key": [
+            "Map 6",
+            "FB-RG",
+            63,
+            21
+          ],
+          "reciprocal_side": 4,
+          "reference": "FB-RG:0908",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Verified",
+          "opposite_source": null,
+          "opposite_flagged": false
+        },
+        {
+          "side": 2,
+          "reciprocal_key": [
+            "Map 6",
+            "FB-RG",
+            64,
+            21
+          ],
+          "reciprocal_side": 5,
+          "reference": "FB-RG:0807",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Suggested",
+          "opposite_source": null,
+          "opposite_flagged": false
+        },
+        {
+          "side": 3,
+          "reciprocal_key": [
+            "Map 6",
+            "FB-RG",
+            64,
+            20
+          ],
+          "reciprocal_side": 0,
+          "reference": "FB-RG:0707",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Verified",
+          "opposite_source": "native_route_visual_20261127",
+          "opposite_flagged": false
+        },
+        {
+          "side": 4,
+          "reciprocal_key": [
+            "Map 6",
+            "FB-RG",
+            63,
+            19
+          ],
+          "reciprocal_side": 1,
+          "reference": "FB-RG:0708",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Verified",
+          "opposite_source": "native_visual_20261129_target21197",
+          "opposite_flagged": false
+        },
+        {
+          "side": 5,
+          "reciprocal_key": [
+            "Map 6",
+            "FB-RG",
+            62,
+            20
+          ],
+          "reciprocal_side": 2,
+          "reference": "FB-RG:0709",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Suggested",
+          "opposite_source": null,
+          "opposite_flagged": false
+        }
+      ],
+      "finding": "Two identical printed gray paired rail arms have conflicting saved subtypes. The branch toward FB-RG:0908 was already approved.",
+      "read_evidence": "tmp\\map_single_transport\\read-304.png",
+      "read_sha256": "8bae337a486d7917a5f408cc5b88963ac32873159d1587dbb2d009ec4ae8c6b3",
+      "context_evidence": "tmp\\map_single_transport\\context-304.png",
+      "context_sha256": "6b644c3f2c69db1a470f4e693fec132d83d76e64e1ae72c19ed0c52a4c8a3788"
+    },
+    "305": {
+      "key": [
+        "Map 5",
+        "FB-QH",
+        13,
+        88
+      ],
+      "reference": "FB-QH:0708",
+      "neighbor_keys": {
+        "0": [
+          "Map 5",
+          "FB-QH",
+          12,
+          89
+        ],
+        "1": [
+          "Map 5",
+          "FB-QH",
+          13,
+          89
+        ],
+        "2": [
+          "Map 5",
+          "FB-QH",
+          14,
+          89
+        ],
+        "3": [
+          "Map 5",
+          "FB-QH",
+          14,
+          88
+        ],
+        "4": [
+          "Map 5",
+          "FB-QH",
+          13,
+          87
+        ],
+        "5": [
+          "Map 5",
+          "FB-QH",
+          12,
+          88
+        ]
+      },
+      "artwork": "assets\\maps\\Map 05.BHB.png",
+      "artwork_sha256": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868",
+      "clipped": false,
+      "placement_priority": "single-component queue",
+      "placements": [],
+      "approach_of": [],
+      "stitched_board_hashes": {
+        "assets\\maps\\Map 05.BHB.png": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868"
+      },
+      "property_snapshot": {
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Woods"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Verified",
+        "transport_review_status": "In progress",
+        "weather_zone": "SA24",
+        "starting_nation": "Soviet Union",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261203_target29129",
+        "details_verification_source": "native_visual_20261203_target29129"
+      },
+      "side_evidence": [
+        {
+          "side": 0,
+          "reciprocal_key": [
+            "Map 5",
+            "FB-QH",
+            12,
+            89
+          ],
+          "reciprocal_side": 3,
+          "reference": "FB-QH:0709",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Verified",
+          "opposite_source": "native_third_campaign_review_20261128",
+          "opposite_flagged": false
+        },
+        {
+          "side": 1,
+          "reciprocal_key": [
+            "Map 5",
+            "FB-QH",
+            13,
+            89
+          ],
+          "reciprocal_side": 4,
+          "reference": "FB-QH:0808",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Suggested",
+          "opposite_source": null,
+          "opposite_flagged": false
+        },
+        {
+          "side": 2,
+          "reciprocal_key": [
+            "Map 5",
+            "FB-QH",
+            14,
+            89
+          ],
+          "reciprocal_side": 5,
+          "reference": "FB-QH:0707",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {},
+          "opposite_status": "Verified",
+          "opposite_source": null,
+          "opposite_flagged": false
+        },
+        {
+          "side": 3,
+          "reciprocal_key": [
+            "Map 5",
+            "FB-QH",
+            14,
+            88
+          ],
+          "reciprocal_side": 0,
+          "reference": "FB-QH:0607",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {},
+          "opposite_status": "Verified",
+          "opposite_source": null,
+          "opposite_flagged": false
+        },
+        {
+          "side": 4,
+          "reciprocal_key": [
+            "Map 5",
+            "FB-QH",
+            13,
+            87
+          ],
+          "reciprocal_side": 1,
+          "reference": "FB-QH:0608",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Verified",
+          "opposite_source": "native_visual_20261203_target28129",
+          "opposite_flagged": false
+        },
+        {
+          "side": 5,
+          "reciprocal_key": [
+            "Map 5",
+            "FB-QH",
+            12,
+            88
+          ],
+          "reciprocal_side": 2,
+          "reference": "FB-QH:0609",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Verified",
+          "opposite_source": "native_third_campaign_review_20261128",
+          "opposite_flagged": false
+        }
+      ],
+      "finding": "The land track, distinct from the marine boundary, continues west to Chavanga. Earlier transport-verified FB-QH:0608 omits that connection.",
+      "read_evidence": "tmp\\map_single_transport\\read-305.png",
+      "read_sha256": "dff8b557cddc6eb5a1c6ff82dc615534dd7cee8f7ac6013c0ee3a01173bffb62",
+      "context_evidence": "tmp\\map_single_transport\\context-305.png",
+      "context_sha256": "b3bc89b7d4d7b561c35a710242ce735d598bce3560eb5f46e33d7bdb9d3d94b1"
+    },
+    "306": {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        50,
+        54
+      ],
+      "reference": "FB-SG:1121",
+      "neighbor_keys": {
+        "0": [
+          "Map 6",
+          "FB-SG",
+          49,
+          54
+        ],
+        "1": [
+          "Map 6",
+          "FB-SG",
+          50,
+          55
+        ],
+        "2": [
+          "Map 6",
+          "FB-SG",
+          51,
+          54
+        ],
+        "3": [
+          "Map 6",
+          "FB-SG",
+          51,
+          53
+        ],
+        "4": [
+          "Map 6",
+          "FB-SG",
+          50,
+          53
+        ],
+        "5": [
+          "Map 6",
+          "FB-SG",
+          49,
+          53
+        ]
+      },
+      "artwork": "assets\\maps\\Map 06.FB.png",
+      "artwork_sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f",
+      "clipped": false,
+      "placement_priority": "single-component queue",
+      "placements": [],
+      "approach_of": [],
+      "stitched_board_hashes": {
+        "assets\\maps\\Map 06.FB.png": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+      },
+      "property_snapshot": {
+        "hexsides": {
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "surface": "Land",
+        "terrain": [
+          "Woods",
+          "Lakes"
+        ],
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Snezhinsk"
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "review_status": "Verified",
+        "weather_zone": "CC41",
+        "starting_nation": "Soviet Union",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261203_target29129",
+        "details_verification_source": "native_visual_20261203_target29129"
+      },
+      "side_evidence": [
+        {
+          "side": 0,
+          "reciprocal_key": [
+            "Map 6",
+            "FB-SG",
+            49,
+            54
+          ],
+          "reciprocal_side": 3,
+          "reference": "FB-SG:1222",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Verified",
+          "opposite_source": null,
+          "opposite_flagged": false
+        },
+        {
+          "side": 1,
+          "reciprocal_key": [
+            "Map 6",
+            "FB-SG",
+            50,
+            55
+          ],
+          "reciprocal_side": 4,
+          "reference": "FB-SG:1221",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Verified",
+          "opposite_source": "native_visual_20261129_target21197",
+          "opposite_flagged": false
+        },
+        {
+          "side": 2,
+          "reciprocal_key": [
+            "Map 6",
+            "FB-SG",
+            51,
+            54
+          ],
+          "reciprocal_side": 5,
+          "reference": "FB-SG:1220",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Verified",
+          "opposite_source": null,
+          "opposite_flagged": false
+        },
+        {
+          "side": 3,
+          "reciprocal_key": [
+            "Map 6",
+            "FB-SG",
+            51,
+            53
+          ],
+          "reciprocal_side": 0,
+          "reference": "FB-SG:1120",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Verified",
+          "opposite_source": "native_visual_20261203_target29129",
+          "opposite_flagged": false
+        },
+        {
+          "side": 4,
+          "reciprocal_key": [
+            "Map 6",
+            "FB-SG",
+            50,
+            53
+          ],
+          "reciprocal_side": 1,
+          "reference": "FB-SG:1021",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Verified",
+          "opposite_source": "native_visual_20261203_target28129",
+          "opposite_flagged": false
+        },
+        {
+          "side": 5,
+          "reciprocal_key": [
+            "Map 6",
+            "FB-SG",
+            49,
+            53
+          ],
+          "reciprocal_side": 2,
+          "reference": "FB-SG:1122",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Verified",
+          "opposite_source": "native_third_campaign_review_20261128",
+          "opposite_flagged": false
+        }
+      ],
+      "finding": "A fifth native track approaches from FB-SG:1122, a transport-verified endpoint that omits it. The weather overlay does not obscure the crossing.",
+      "read_evidence": "tmp\\map_single_transport\\read-306.png",
+      "read_sha256": "715180e9d842126c60640d74c2cb3dc7dde94048c3843b9d027ca6a28ff1ce4a",
+      "context_evidence": "tmp\\map_single_transport\\context-306.png",
+      "context_sha256": "5bb5f36b105f06a38b733e5d3f5a5b06fd28f60dd29be0ad43e101b193cd3d16"
+    },
+    "307": {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        3,
+        89
+      ],
+      "reference": "FB-QF:0848",
+      "neighbor_keys": {
+        "0": [
+          "Map 8",
+          "FB-QF",
+          2,
+          90
+        ],
+        "1": [
+          "Map 8",
+          "FB-QF",
+          3,
+          90
+        ],
+        "2": [
+          "Map 8",
+          "FB-QF",
+          4,
+          90
+        ],
+        "3": [
+          "Map 8",
+          "FB-QF",
+          4,
+          89
+        ],
+        "4": [
+          "Map 8",
+          "FB-QF",
+          3,
+          88
+        ],
+        "5": [
+          "Map 8",
+          "FB-QF",
+          2,
+          89
+        ]
+      },
+      "artwork": "assets\\maps\\Map 08.HFB.png",
+      "artwork_sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003",
+      "clipped": false,
+      "placement_priority": "single-component queue",
+      "placements": [],
+      "approach_of": [],
+      "stitched_board_hashes": {
+        "assets\\maps\\Map 08.HFB.png": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "property_snapshot": {
+        "weather_zone": "CC25",
+        "starting_nation": "Soviet Union",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261203_target29129",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261203_target29129",
+        "settlement": {
+          "name": "Yuknov",
+          "type": "Point of Interest"
+        }
+      },
+      "side_evidence": [
+        {
+          "side": 0,
+          "reciprocal_key": [
+            "Map 8",
+            "FB-QF",
+            2,
+            90
+          ],
+          "reciprocal_side": 3,
+          "reference": "FB-QF:0849",
+          "saved": {},
+          "saved_opposite": {},
+          "opposite_status": "Verified",
+          "opposite_source": "native_visual_20261129_target22697",
+          "opposite_flagged": false
+        },
+        {
+          "side": 1,
+          "reciprocal_key": [
+            "Map 8",
+            "FB-QF",
+            3,
+            90
+          ],
+          "reciprocal_side": 4,
+          "reference": "FB-QF:0948",
+          "saved": {},
+          "saved_opposite": {},
+          "opposite_status": "Verified",
+          "opposite_source": "native_route_visual_20261127",
+          "opposite_flagged": false
+        },
+        {
+          "side": 2,
+          "reciprocal_key": [
+            "Map 8",
+            "FB-QF",
+            4,
+            90
+          ],
+          "reciprocal_side": 5,
+          "reference": "FB-QF:0847",
+          "saved": {},
+          "saved_opposite": {},
+          "opposite_status": "Verified",
+          "opposite_source": "native_visual_20261202_target24197",
+          "opposite_flagged": false
+        },
+        {
+          "side": 3,
+          "reciprocal_key": [
+            "Map 8",
+            "FB-QF",
+            4,
+            89
+          ],
+          "reciprocal_side": 0,
+          "reference": "FB-QF:0747",
+          "saved": {},
+          "saved_opposite": {},
+          "opposite_status": "Verified",
+          "opposite_source": "native_route_visual_20261127",
+          "opposite_flagged": false
+        },
+        {
+          "side": 4,
+          "reciprocal_key": [
+            "Map 8",
+            "FB-QF",
+            3,
+            88
+          ],
+          "reciprocal_side": 1,
+          "reference": "FB-QF:0748",
+          "saved": {},
+          "saved_opposite": {},
+          "opposite_status": "Verified",
+          "opposite_source": "native_route_visual_20261127",
+          "opposite_flagged": false
+        },
+        {
+          "side": 5,
+          "reciprocal_key": [
+            "Map 8",
+            "FB-QF",
+            2,
+            89
+          ],
+          "reciprocal_side": 2,
+          "reference": "FB-QF:0749",
+          "saved": {},
+          "saved_opposite": {},
+          "opposite_status": "Verified",
+          "opposite_source": "native_visual_20261203_target27129",
+          "opposite_flagged": false
+        }
+      ],
+      "finding": "At Yuknov, the saved northwestern Tarmac Road and the artwork showing a gray track with an explicit rail crossbar disagree. Both ends require a coordinated subtype review.",
+      "read_evidence": "tmp\\map_single_transport\\read-307.png",
+      "read_sha256": "9f15b9a632a76abd18cb825c270b441297c909cca99b3758c42bf5cace5d9ed8",
+      "context_evidence": "tmp\\map_single_transport\\context-307.png",
+      "context_sha256": "751d787c3d5ad226d906fb30b462196d1662c9eb7f4ef8724e52c55384204c6a"
+    },
+    "308": {
+      "key": [
+        "Map 5",
+        "FB-OG",
+        43,
+        49
+      ],
+      "reference": "FB-OG:1428",
+      "neighbor_keys": {
+        "0": [
+          "Map 5",
+          "FB-OG",
+          42,
+          50
+        ],
+        "1": [
+          "Map 5",
+          "FB-OG",
+          43,
+          50
+        ],
+        "2": [
+          "Map 5",
+          "FB-OG",
+          44,
+          50
+        ],
+        "3": [
+          "Map 5",
+          "FB-OG",
+          44,
+          49
+        ],
+        "4": [
+          "Map 5",
+          "FB-OG",
+          43,
+          48
+        ],
+        "5": [
+          "Map 5",
+          "FB-OG",
+          42,
+          49
+        ]
+      },
+      "artwork": "assets\\maps\\Map 05.BHB.png",
+      "artwork_sha256": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868",
+      "clipped": false,
+      "placement_priority": "single-component queue",
+      "placements": [],
+      "approach_of": [],
+      "stitched_board_hashes": {
+        "assets\\maps\\Map 05.BHB.png": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868"
+      },
+      "property_snapshot": {
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Woods"
+        ],
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Lemland"
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Verified",
+        "transport_review_status": "In progress",
+        "weather_zone": "CC12",
+        "starting_nation": "Finland",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261203_target29129",
+        "details_verification_source": "native_visual_20261203_target29129"
+      },
+      "side_evidence": [
+        {
+          "side": 0,
+          "reciprocal_key": [
+            "Map 5",
+            "FB-OG",
+            42,
+            50
+          ],
+          "reciprocal_side": 3,
+          "reference": "FB-OG:1429",
+          "saved": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Verified",
+          "opposite_source": "native_visual_20261203_target28129",
+          "opposite_flagged": false
+        },
+        {
+          "side": 1,
+          "reciprocal_key": [
+            "Map 5",
+            "FB-OG",
+            43,
+            50
+          ],
+          "reciprocal_side": 4,
+          "reference": "FB-OG:1528",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Suggested",
+          "opposite_source": null,
+          "opposite_flagged": false
+        },
+        {
+          "side": 2,
+          "reciprocal_key": [
+            "Map 5",
+            "FB-OG",
+            44,
+            50
+          ],
+          "reciprocal_side": 5,
+          "reference": "FB-OG:1427",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {},
+          "opposite_status": "Verified",
+          "opposite_source": null,
+          "opposite_flagged": false
+        },
+        {
+          "side": 3,
+          "reciprocal_key": [
+            "Map 5",
+            "FB-OG",
+            44,
+            49
+          ],
+          "reciprocal_side": 0,
+          "reference": "FB-OG:1327",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {},
+          "opposite_status": "Verified",
+          "opposite_source": null,
+          "opposite_flagged": false
+        },
+        {
+          "side": 4,
+          "reciprocal_key": [
+            "Map 5",
+            "FB-OG",
+            43,
+            48
+          ],
+          "reciprocal_side": 1,
+          "reference": "FB-OG:1328",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Suggested",
+          "opposite_source": null,
+          "opposite_flagged": false
+        },
+        {
+          "side": 5,
+          "reciprocal_key": [
+            "Map 5",
+            "FB-OG",
+            42,
+            49
+          ],
+          "reciprocal_side": 2,
+          "reference": "FB-OG:1329",
+          "saved": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "saved_opposite": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "opposite_status": "Verified",
+          "opposite_source": "native_visual_20261203_target28129",
+          "opposite_flagged": false
+        }
+      ],
+      "finding": "The two ferry legs agree with the save. The earlier verified north-side Major River seems to be the saltwater channel between the Åland islands and requires separate shoreline review before whole-hex approval.",
+      "read_evidence": "tmp\\map_single_transport\\read-308.png",
+      "read_sha256": "c1c71c0be355af019efd3e674dcd80fc02fc3eddf58d3031dd62646054cf8a1b",
+      "context_evidence": "tmp\\map_single_transport\\context-308.png",
+      "context_sha256": "7376e4ea6bb70edf237c57b9b8827c6f03c8c16c81945f2180c849734494d868"
+    }
+  },
+  "scope": "Eight transport-only canonical campaign hexes.",
+  "native_reference": "UICFB.pdf, PDF p. 4",
+  "saved_map_files_changed": false
+}

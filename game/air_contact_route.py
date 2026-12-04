@@ -7,7 +7,7 @@ from rules.air_operations import printed_air_range
 from rules.air_replacements import air_steps
 from rules.air_supply import air_supply_capacity, air_supply_ratings
 from rules.air_transport import extended_airlift_available
-from rules.foundations import ceil_whole, floor_whole, to_fraction
+from rules.foundations import ceil_whole, effective_option, floor_whole, to_fraction
 from rules.turn_sequence import non_phasing_side
 
 
@@ -35,9 +35,7 @@ class AirContactRoute:
         options = self.view.turn_state["rules_profile"]["options"]
         route = {leg: route_points(origin, destination, contacts, leg) for leg in ("outbound", "return")}
         limit = 2 * to_fraction(flight["aircraft_loads"][0]["printed_range"])
-        outbound, inbound = (self.distance(points, limit) for points in route.values())
-        air_supply_capacity(inbound, flight["aircraft_loads"], flight["freezing"], "airdrop", "gsp")
-        self.distances = [outbound, inbound]
+        outbound_aircraft = (aircraft,)
         if escort_id is not None:
             escort, escort_side, definition, face = supply.ready_aircraft(escort_id)
             if (escort_id == self.transport_id or escort_side != side or escort["hex_key"] != origin
@@ -48,6 +46,15 @@ class AirContactRoute:
             self.escort_printed = printed_air_range(definition["aircraft"][face])
             self.escort_extended = extended_airlift_available(definition)
             self.escort_range = 2 * self.escort_printed
+            outbound_aircraft = (aircraft, escort)
+        outbound = self.distance(route["outbound"], limit, outbound_aircraft)
+        inbound = self.distance(route["return"], limit, (aircraft,))
+        _, capacity = air_supply_capacity(outbound, flight["aircraft_loads"], flight["freezing"], "airdrop", "gsp")
+        if to_fraction(flight["amount"]) > capacity:
+            raise ValueError("The permitted shared route leaves insufficient capacity for the planned load.")
+        flight.update(distance=outbound, capacity=str(capacity))
+        air_supply_capacity(inbound, flight["aircraft_loads"], flight["freezing"], "airdrop", "gsp")
+        self.distances = [outbound, inbound]
         self.contacts = []
         fighter_bases = {}
         route_distance = 0
@@ -56,7 +63,8 @@ class AirContactRoute:
             leg, site = contact["leg"], contact["site"]
             if leg == "return" and (not self.contacts or self.contacts[-1]["leg"] != "return"):
                 route_distance, previous = outbound, destination
-            route_distance += self.distance((previous, site), limit)
+            route_distance += self.distance((previous, site), limit,
+                                            (aircraft,) if leg == "return" else outbound_aircraft)
             previous = site
             if leg == "target":
                 route_distance = outbound
@@ -65,7 +73,8 @@ class AirContactRoute:
                 controller, _ = self.view.assess_hex_occupation(site)
                 if (controller or owner) != defender:
                     raise ValueError("Mid-course contacts require opposing-controlled airspace.")
-                if contact["fighters"] and not options.get("mid_course_interception") or contact.get("aa") and not options.get("mid_course_aa"):
+                if (contact["fighters"] and not effective_option(options, "mid_course_interception")
+                        or contact.get("aa") and not effective_option(options, "mid_course_aa")):
                     raise ValueError("Enable the optional mid-course rule for the chosen defense.")
             eligible = {row[0] for row in AirDefense(self.view, site).interceptors(defender, include_ids=True)} if contact["fighters"] else set()
             for fighter in contact["fighters"]:
@@ -79,18 +88,18 @@ class AirContactRoute:
                     raise ValueError("Confirm both air-combat DRMs.")
             if contact.get("aa"):
                 antiaircraft_result(contact["aa"], 1, contact.get("aa_drm"))
-            home = self.distance((site, origin), limit)
+            home = self.distance((site, origin), limit, (aircraft,))
             self.contacts.append({**contact, "distance": route_distance, "from_base": home})
         for base, ids in fighter_bases.items():
             supply.check_launch_capacity(base, defender, ids)
 
-    def distance(self, points, maximum):
+    def distance(self, points, maximum, aircraft):
         total = 0
         for left, right in zip(points, points[1:]):
             if left != right:
-                distance = self.supply.distances(left, [right], maximum).get(right)
+                distance = self.supply.flight_distances(left, [right], maximum, aircraft).get(right)
                 if distance is None:
-                    raise ValueError("Air route exceeds the reviewed aircraft range.")
+                    raise ValueError("Review aircraft range and neutral overflight permission along the route.")
                 total += distance
         return total
 
@@ -210,6 +219,13 @@ class AirContactRoute:
                 else:
                     stopped = result in ("R", "R*")
             aa = contact.get("aa", 0)
+            dtm = None
+            if "dtm_adjacent_aa" in contact and not stopped and current[transport] is not None:
+                attempted = payload()
+                release(attempted)
+                dtm = {"base": aa, "adjacent": contact["dtm_adjacent_aa"], "drm": contact.get("aa_drm", 0)}
+                dtm["automatic_loss"] = max(aa, dtm["adjacent"]) >= 10
+                aa *= 2
             if not stopped and current[transport] is not None and aa:
                 if contact["leg"] != "target":
                     die = roll("Air route overflight")
@@ -217,9 +233,13 @@ class AirContactRoute:
                     shots.append({"kind": "overflight", "strength": aa, "engaging_aa": effective, "roll": die})
                     aa = effective
                 if aa:
-                    stopped = shoot(shots, "aa", None, transport, aa, contact["aa_drm"]) in ("R", "R*")
+                    bonus = 3 if dtm and dtm["automatic_loss"] else 0
+                    stopped = shoot(shots, "aa", None, transport, aa, contact["aa_drm"] + bonus) in ("R", "R*")
+            if dtm and dtm["automatic_loss"] and current[transport] is not None:
+                current[transport] = self.damage(current[transport], "1")
             contacts.append({"leg": contact["leg"], "site": list(contact["site"]), "shots": shots,
-                             "escort_engagements": escort_engagements, "escort_home": escort_home})
+                             "escort_engagements": escort_engagements, "escort_home": escort_home,
+                             **({"determined": dtm} if dtm else {})})
         if attempted is None:
             attempted = payload()
             release(attempted)

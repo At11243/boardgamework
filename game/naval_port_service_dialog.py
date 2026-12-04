@@ -22,7 +22,8 @@ class NavalPortServiceDialog(QDialog):
         self.supplied = QCheckBox("Confirm port supply for rearming or dockyard work")
         self.owner = QComboBox()
         self.owner.addItems(("", *MAJOR_DOCKYARD_OWNERS))
-        self.fp = QCheckBox("Confirm spending 1 FP and using this port's full repair and new-build capacity")
+        self.fp = QCheckBox("Spend 1 FP and use this turn's full port repair and new-build capacity")
+        self.fp.setToolTip("Uses the dockyard owner's recorded port fuel stockpile when one exists. Otherwise confirm the tabletop payment.")
         self.ruling = QLineEdit()
         self.ruling.setPlaceholderText("Facility, supply, and any required NRP activation evidence")
         form.addRow("Ship", self.ship)
@@ -52,6 +53,10 @@ class NavalPortServiceDialog(QDialog):
         state = f"{unit.get('naval_hits', 0)} hull hits · {MAGAZINE_CHARGES - unit.get('naval_ammo_spent', 0)} of {MAGAZINE_CHARGES} ammunition"
         if unit.get("naval_torpedo_spent"):
             state += f" · {unit['naval_torpedo_spent']} torpedoes spent"
+        if unit.get("naval_asw_spent"):
+            state += f" · {MAGAZINE_CHARGES - unit['naval_asw_spent']} ASW charges remaining"
+        if unit.get("naval_aa_spent"):
+            state += f" · {MAGAZINE_CHARGES - unit['naval_aa_spent']} AA charges remaining"
         if unit.get("naval_fuel_repair_turns"):
             state += f" · {unit['naval_fuel_repair_turns']} game turns of fuel damage repairs"
         if temporary := unit.get("naval_emergency_repair"):
@@ -70,7 +75,9 @@ class NavalPortServiceDialog(QDialog):
             if unit.get("naval_hits") and not unit.get("naval_emergency_repair"):
                 self.action.addItem("Begin emergency dockyard repair", "emergency_dockyard")
         elif unit:
-            for label, value in (("Rearm guns and torpedoes", "rearm"),
+            if unit.get("naval_aa_spent"):
+                self.action.addItem("Replenish AA ammunition", "rearm_aa")
+            for label, value in (("Rearm naval ammunition", "rearm"),
                                  ("Make the ship seaworthy", "seaworthy"), ("Begin full dockyard repair", "dockyard")):
                 self.action.addItem(label, value)
             if unit.get("naval_fuel_repair_turns"):

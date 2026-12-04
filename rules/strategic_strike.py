@@ -12,7 +12,7 @@ STRATEGIC_STRIKE = "strategic_strike"
 OIL_THRESHOLDS = {"oilfield": 8, "production": 4}
 SIGNIFICANT_DAMAGE_SUCCESS = 7  # C16 p11 Success Table, unmodified S result
 WEATHER_FACTOR = {"Good": Fraction(1), "Poor": Fraction(9, 10), "Severe": Fraction(1, 2)}
-OTHER_ENGINEERING_EVENTS = {"rail_work", "yard_repair", "port_repair", "coastal_emplacement", "field_fortification",
+OTHER_ENGINEERING_EVENTS = {"rail_work", "yard_repair", "port_repair", "coastal_emplacement", "field_fortification", "engineering_work",
                             "soviet_factory_commission"}
 
 
@@ -111,22 +111,54 @@ def oil_production(entries, facility, nominal, player_turn, side_order):
     return max(Fraction(), nominal * multiplier - (previous_hits // 2) * 5)
 
 
+def validate_oil_allocation(entries, row):
+    from rules.resources import RESOURCE_EVENT
+
+    window = row["window"][:2]
+    for facility, category in (("oilfield", "field_category"), ("refinery", "refinery_category")):
+        uid = row[facility]
+        available = oil_production(entries, uid, row[category] * 200, window, row["side_order"]) / 200
+        prior = sum(to_fraction(item["oil_points"]) for entry in entries if entry["kind"] == RESOURCE_EVENT
+                    for item in (entry["payload"],) if item["operation"] == "refine_oil"
+                    and item["window"][0] == window[0] and item[facility] == uid)
+        if prior + to_fraction(row["oil_points"]) > available:
+            raise ValueError(f"The {facility} has only {max(0, available - prior)} available Oil Points after damage and prior allocations.")
+
+
 def validate_strategic_history(entries):
+    from rules.engineer_support import SUPPORT_OPERATIONS, active_engineer_support
+
     strikes, prefix = set(), []
-    committed, other_work = set(), set()
+    committed, other_work, bridge_rebuild = set(), set(), set()
     for entry in entries:
         if entry["kind"] in OTHER_ENGINEERING_EVENTS:
             row = entry["payload"]
             window = row.get("window")
             if window:
                 people = {change["unit_id"] for change in row.get("counter_changes", ())}
+                if row.get("counter_change"):
+                    people.add(row["counter_change"]["unit_id"])
                 for key in ("engineer_id", "unit_id"):
                     if isinstance(row.get(key), str):
                         people.add(row[key])
                 stamp = {(window[0], uid) for uid in people}
-                if stamp & committed:
-                    raise ValueError("Engineers assigned to oil repairs cannot perform other engineering work this Game Turn.")
+                support = active_engineer_support(prefix, {row.get("side"): window[:2]})
+                supporting = {(window[0], member["unit_id"]) for _, assignment in support.values()
+                              for member in assignment["engineers"]}
+                if stamp & (committed | bridge_rebuild | supporting):
+                    raise ValueError("Engineers assigned to oil or bridge rebuilding cannot perform other engineering work this Game Turn.")
                 other_work.update(stamp)
+                if entry["kind"] == "engineering_work" and row["operation"] in SUPPORT_OPERATIONS[:-1]:
+                    assignment = {(window[0], item["unit_id"]) for item in row["engineers"]}
+                    if assignment & (committed | bridge_rebuild | other_work | supporting):
+                        raise ValueError("An assigned beach or bridge engineer has another engineering commitment.")
+                    other_work.update(assignment)
+                if entry["kind"] == "engineering_work" and row["operation"] == "rebuild_bridge" and row["hits"]:
+                    assignment = {(window[0], uid) for uid in row["engineers"]}
+                    if assignment & (committed | bridge_rebuild | other_work | supporting):
+                        raise ValueError("An engineer already worked on another project during this Game Turn.")
+                    bridge_rebuild.update(assignment)
+                    other_work.update(assignment)
         if entry["kind"] == STRATEGIC_STRIKE:
             row = entry["payload"]
             operation = row["operation"]
@@ -143,7 +175,10 @@ def validate_strategic_history(entries):
                     raise ValueError("Repair at most one turn of outstanding damage per Game Turn.")
                 if operation == "repair":
                     stamp = {(row["window"][0], uid) for uid in row["engineers"]}
-                    if stamp & (committed | other_work):
+                    support = active_engineer_support(prefix, {row["side"]: row["window"][:2]})
+                    supporting = {(row["window"][0], member["unit_id"]) for _, assignment in support.values()
+                                  for member in assignment["engineers"]}
+                    if stamp & (committed | other_work | supporting):
                         raise ValueError("The construction engineers are already committed to another job this Game Turn.")
                     committed.update(stamp)
         prefix.append(entry)

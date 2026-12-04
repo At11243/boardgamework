@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "zones": [
+    {
+      "name": "TAGANROG GULF EAST",
+      "region": "azov",
+      "climate": "ST5",
+      "coverage": "Partial tactical coverage, east of the thick printed sea-zone divider",
+      "source": "Map 08.HFB.png and Map 09.FB.png at the FB-QF join. The thick sea-zone line and actual coastline identify the eastern cells. UICFB PDF p4 and R16a 3.B.5.i, printed p18 / PDF p20. Zone name is descriptive.",
+      "sites": [
+        {"site": ["Map 8", "FB-QF", 45, 99], "reference": "FB-QF:1806"},
+        {"site": ["Map 9", "FB-QF", 44, 1], "reference": "FB-QF:1807"},
+        {"site": ["Map 9", "FB-QF", 44, 2], "reference": "FB-QF:1907"},
+        {"site": ["Map 9", "FB-QF", 43, 1], "reference": "FB-QF:1908"}
+      ]
+    }
+  ],
+  "ice_lines": [
+    {
+      "site": ["Map 8", "FB-QF", 46, 96],
+      "reference": "FB-QF:1405",
+      "region": "azov",
+      "type": "Winter",
+      "source": "Map 08.HFB.png. The broad blue line labeled Winter Sea Ice crosses FB-QF:1405 toward Dolzhanskaya. The print crosses the hex interior."
+    }
+  ]
+}

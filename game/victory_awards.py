@@ -1,21 +1,31 @@
 """Derive C16 pp34–35 awards from unique, active campaign history actions."""
 
+from collections import defaultdict
+from fractions import Fraction
+
 from game.action_history import counter_changes, ownership_changes
+from game.national_surrender import WESTERN_NAMES
 from rules.air_operations import aircraft_wing_size
 from rules.barbarossa_victory import VICTORY_FIRST, VICTORY_LAST, victory_award, victory_date
 from rules.foundations import to_fraction
+from rules.logistics import supply_balances
 from rules.movement import classify_campaign_movement
 from rules.partisans import PARTISAN_ALLOCATION
+from rules.port_capture import PORT_SHIPPING
+from rules.national_surrender import NATIONAL_SURRENDER
 from rules.rail_capacity import SOVIET_FACTORY_CAPTURE
 from rules.replacements import LOSS_ACTIONS, loss_disposition
+from rules.resources import RESOURCE_EVENT
 from rules.soviet_fuel import BAKU, BAKU_LOSS
 from rules.strategic_strike import STRATEGIC_STRIKE
-from rules.romanian_defection import ROMANIAN_DEFECTION, ROMANIAN_NAMES
+from rules.national_defection import defection_sides, update_defection_sides
 from rules.sides import nationality_key
 
 
-AIR_LOSSES = {"close_air_support", "airbase_strike", "infrastructure_strike", "air_transport", "air_supply", "airborne_drop", STRATEGIC_STRIKE}
-NAVAL_LOSSES = {"naval_transit", "convoy_engagement", "coastal_fire", "naval_gunfire", PARTISAN_ALLOCATION}
+AIR_LOSSES = {"close_air_support", "airbase_strike", "infrastructure_strike", "air_transport", "air_supply", "airborne_drop",
+              "naval_gunfire", STRATEGIC_STRIKE}
+NAVAL_LOSSES = {"naval_transit", "convoy_engagement", "coastal_fire", "naval_gunfire", "submarine_patrol",
+                PARTISAN_ALLOCATION, PORT_SHIPPING, NATIONAL_SURRENDER}
 SHIP_CLASSES = {
     **dict.fromkeys(("BB", "BBV", "BC"), "capital_ship"),
     **dict.fromkeys(("CA", "CAV", "CL", "CLA", "CLM"), "major_warship"),
@@ -63,6 +73,11 @@ def combat_quantity(view, entry, change, definition, face):
         if code in AIR_CODES and before_wings and after_wings is not None and before_wings > after_wings:
             return AIR_CODES[code], 2 * (before_wings - after_wings)
     if category == "Naval unit" and kind in NAVAL_LOSSES:
+        if kind == PORT_SHIPPING and row.get("results", {}).get(uid, {}).get("outcome") not in ("scuttled", "sunk"):
+            return None
+        if kind == NATIONAL_SURRENDER and (row["operation"] != "fleet_arrival"
+                                           or row["fleet_result"] != "scuttle_at_nearest_neutral"):
+            return None
         ratings = definition.get("naval", {}).get(face, {})
         code = ratings.get("ship_type")
         if code == "NSP":
@@ -80,6 +95,13 @@ def combat_quantity(view, entry, change, definition, face):
 
 def automatic_awards(view, entries):
     definitions = view.load_unit_definitions_lookup()
+    lp_losses = defaultdict(int)
+    if any((entry["kind"] == RESOURCE_EVENT and entry["payload"]["operation"] == "capture")
+           or any(change.get("stock_capture") for change in ownership_changes(entry)) for entry in entries):
+        ledger = supply_balances(entries, resource_ledger=True)
+        for (source, side, _), thirds in ledger.lp_captures.items():
+            lp_losses[source, side] += thirds
+    live_units = {}
     turn_dates = {view.turn_state["game_turn"]: action_date(view.turn_state)}
     for entry in entries:
         row = entry.get("payload")
@@ -92,17 +114,29 @@ def automatic_awards(view, entries):
     baku = view.canonical_hex_key(BAKU)
     awarded_baku = False
     oil_fields = {}
-    romanian_side = next((nation["allegiance"] for nation in view.player_setup["nations"] if nation["nation_id"] == "romania"), None)
+    political_sides = defection_sides(entries)
     for entry in entries:
         kind, row = entry["kind"], entry.get("payload")
-        if kind == ROMANIAN_DEFECTION and row.get("result") in ("defected", "surrendered"):
-            romanian_side = "allied" if row["result"] == "defected" else "neutral"
+        update_defection_sides(political_sides, entry)
         if kind == STRATEGIC_STRIKE:
             if row["operation"] in ("oil", "berlin") and row["side"] == "allied" and row["hits"]:
                 category = "oil_hit" if row["operation"] == "oil" else "berlin_hit"
                 yield (entry["action_id"], category, "allied", victory_award(category, "allied", row["date"], row["hits"]),
                        row.get("name", "Berlin"))
         control = ownership_changes(entry)
+        convoy_scattered = False
+        if kind == "convoy_engagement":
+            shipping = [definitions.get(live_units.get(uid, {}).get("type_id"), {}) for uid in row["lift"]]
+            convoy_scattered = bool(shipping) and all(
+                definition.get("review_status") == "Verified"
+                and nationality_key(definition.get("nationality") or "") in WESTERN_NAMES
+                and view.campaign_unit_side(definition) == "allied" for definition in shipping)
+        for change in counter_changes(entry):
+            uid = change["unit_id"]
+            if change["after"] is not None:
+                live_units[uid] = change["after"]
+            else:
+                live_units.pop(uid, None)
         if kind in ("place", "move", "flip"):
             after = entry.get("after") or {}
             before = entry.get("before") or {}
@@ -127,6 +161,11 @@ def automatic_awards(view, entries):
         if date is None or not VICTORY_FIRST <= victory_date(date) <= VICTORY_LAST:
             continue
         candidates = []
+        if convoy_scattered:
+            candidates.append(("convoy_scatter", "axis", 1, row["before_groups"][1]["name"]))
+        for side in ("axis", "allied"):
+            if thirds := lp_losses[entry["action_id"], side]:
+                candidates.append(("logistics_points", side, Fraction(thirds, 3), "Enemy LP captured or destroyed"))
         for change in control:
             if OPPONENT.get(change["before"]) != change["after"] or change["after"] not in OPPONENT:
                 continue
@@ -150,7 +189,7 @@ def automatic_awards(view, entries):
                 if definition.get("review_status") != "Verified":
                     continue
                 nation = nationality_key(definition.get("nationality") or "")
-                affiliation = romanian_side if romanian_side and nation in ROMANIAN_NAMES else view.campaign_unit_side(definition)
+                affiliation = before.get("naval_owner") or political_sides.get(nation) or view.campaign_unit_side(definition)
                 side = OPPONENT.get(affiliation)
                 if side and (credit := combat_quantity(view, entry, change, definition, view.effective_unit_face(before))):
                     category, quantity = credit

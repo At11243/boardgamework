@@ -1,0 +1,1779 @@
+{
+  "source": "native_ob_central_european_linked_approaches_20261203",
+  "scope": "June II 1941 guided placement hexes and first connected approaches. No opening scenario rows or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29296,
+    "terrain_verified": 29706,
+    "details_verified": 29351,
+    "transport_verified": 30666
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29299,
+    "terrain_verified": 29713,
+    "details_verified": 29355,
+    "transport_verified": 30673
+  },
+  "remaining_playable": 5003,
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        25,
+        40
+      ],
+      "reference": "FB-OF:0525",
+      "before": {
+        "weather_zone": "CC13",
+        "starting_nation": "Poland"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 301,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        24,
+        41
+      ],
+      "reference": "FB-OF:0626",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            23,
+            40
+          ],
+          "reference": "FB-OF:0527",
+          "kind": "High Capacity Railway"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_european_outer\\read-301.png",
+      "native_panel_sha256": "0dab3a13bd1c9932e757b1b49fb6725e4b7e49a7f0096e6f15b4f56fac395302",
+      "native_context": "tmp\\map_opening_european_outer\\context-301.png",
+      "native_context_sha256": "c1c145e0a3c7f6c2c5d2d4ff3f6fe6a01a1baba866d1328c59eacd479de0e48c",
+      "native_observation": "The hollow Myslowice circle has three paired black rail crossings. The narrow southern river is clear; the older east internal-border classification conflicts with the adjacent art.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            23,
+            41
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            24,
+            42
+          ],
+          "existing_positive": {
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            25,
+            41
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            25,
+            40
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            24,
+            40
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            23,
+            40
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC13",
+        "starting_nation": "Poland",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "border": "Internal Border"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "settlement": {
+          "type": "Large Town",
+          "name": "Myslowice"
+        },
+        "settlement_component_verification_source": "native_ob_central_european_linked_approaches_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_central_european_linked_approaches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_central_european_linked_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        12,
+        35
+      ],
+      "reference": "FB-OF:0038",
+      "before": {
+        "weather_zone": "GP4",
+        "starting_nation": "Germany"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 302,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        12,
+        36
+      ],
+      "reference": "FB-OF:0138",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            11,
+            35
+          ],
+          "reference": "FB-OF:0039",
+          "kind": "Gravel Road"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_european_outer\\read-302.png",
+      "native_panel_sha256": "7ccd829cf7dd173ffe3043f10baf0757275426b285ce17e6b2a85283624eb2a7",
+      "native_context": "tmp\\map_opening_european_outer\\context-302.png",
+      "native_context_sha256": "2128c5a5ec188ef8b8f6e2ef4fd9ecbd0b744caff0ed64e500ea933b770c51e9",
+      "native_observation": "Śrem’s diamond lies within the four narrow Warta sides. The river forms a continuous band distinct from the rough paired road; the saved southeast rail conflicts with the opposing reviewed type.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            11,
+            36
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            12,
+            37
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            13,
+            36
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            13,
+            35
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            12,
+            35
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            11,
+            35
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "GP4",
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Poland"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          }
+        },
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Śrem"
+        },
+        "settlement_component_verification_source": "native_ob_central_european_linked_approaches_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_central_european_linked_approaches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_central_european_linked_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        14,
+        46
+      ],
+      "reference": "FB-OF:1136",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            14,
+            47
+          ],
+          "reference": "FB-OF:1236",
+          "kind": "High Capacity Railway"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_european_outer\\read-303.png",
+      "native_panel_sha256": "68bd85810951e745867a4ec403dfd281eb4d3cf154eacae623bfc3b3765ce208",
+      "native_context": "tmp\\map_opening_european_outer\\context-303.png",
+      "native_context_sha256": "87ec5ef836cafc354c4c060248c22de507e3f795ed22a94e25796ecb3f84dbb1",
+      "native_observation": "The Warsaw west urban area has four paired black railway arms. The diamond labeled Warschau KZ is inside the same detailed hex and needs its own field. Earlier district-border sides remain pending comparison.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            13,
+            46
+          ],
+          "existing_positive": {
+            "waterway": "Major River",
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            14,
+            47
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            15,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            15,
+            45
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            14,
+            45
+          ],
+          "existing_positive": {
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            13,
+            45
+          ],
+          "existing_positive": {
+            "border": "Internal Border"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC13",
+        "hexsides": {
+          "5": {
+            "border": "Internal Border"
+          },
+          "4": {
+            "border": "Internal Border"
+          },
+          "0": {
+            "border": "Internal Border",
+            "waterway": "Major River"
+          },
+          "1": {
+            "waterway": "Major River"
+          }
+        },
+        "starting_nation": "Poland"
+      },
+      "patch": {
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_central_european_linked_approaches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_central_european_linked_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        44,
+        42
+      ],
+      "reference": "FB-OF:0706",
+      "before": {
+        "weather_zone": "MW",
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          },
+          "2": {
+            "border": "Internal Border"
+          }
+        },
+        "starting_nation": "Hungary",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          },
+          "2": {
+            "border": "Internal Border"
+          },
+          "4": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 304,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        45,
+        41
+      ],
+      "reference": "FB-OF:0605",
+      "before": {
+        "weather_zone": "MW",
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          },
+          "4": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Hungary"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          },
+          "4": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 304,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        44,
+        40
+      ],
+      "reference": "FB-OF:0506",
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Hungary"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 304,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        43,
+        40
+      ],
+      "reference": "FB-OF:0507",
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Hungary"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 304,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        44,
+        41
+      ],
+      "reference": "FB-OF:0606",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            45,
+            40
+          ],
+          "reference": "FB-OF:0505",
+          "kind": "Low Capacity Railway"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_european_outer\\read-304.png",
+      "native_panel_sha256": "0f28fa1433d9224f02169112db565b472cfa935a2e5466c9aabe615107389620",
+      "native_context": "tmp\\map_opening_european_outer\\context-304.png",
+      "native_context_sha256": "99d490ef3d4d6f1aefcb7e1f0f4ad1749b67de95ba6f576f121857d8267baeac",
+      "native_observation": "The ringed city glyph lies in a blue waterway lattice. The bolder continuous narrow streams are different and cross five paired sides. Two single black barred routes link Szentes and Szeged.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            43,
+            41
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            44,
+            42
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            45,
+            41
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            45,
+            40
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            44,
+            40
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            43,
+            40
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Hungary",
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        },
+        "settlement": {
+          "type": "Small City",
+          "name": "Hódmezővásárhely"
+        },
+        "settlement_component_verification_source": "native_ob_central_european_linked_approaches_20261203",
+        "terrain": [
+          "Waterways"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_central_european_linked_approaches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_central_european_linked_approaches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_central_european_linked_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        46,
+        42
+      ],
+      "reference": "FB-OF:0704",
+      "before": {
+        "weather_zone": "CC",
+        "hexsides": {
+          "0": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "5": {
+            "border": "International Border",
+            "waterway": "Major River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 305,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        46,
+        41
+      ],
+      "reference": "FB-OF:0604",
+      "before": {
+        "weather_zone": "MW",
+        "hexsides": {
+          "2": {
+            "border": "International Border"
+          },
+          "5": {
+            "border": "International Border",
+            "waterway": "Major River"
+          }
+        },
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "border": "International Border"
+          },
+          "5": {
+            "border": "International Border",
+            "waterway": "Major River"
+          },
+          "0": {
+            "border": "International Border",
+            "waterway": "Major River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 305,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        45,
+        41
+      ],
+      "reference": "FB-OF:0605",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            45,
+            40
+          ],
+          "reference": "FB-OF:0505",
+          "kind": "Low Capacity Railway"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_european_outer\\read-305.png",
+      "native_panel_sha256": "d06bd194057c4732fd57407e38be5b57aeb876621a6a9e68a8e6432da3d0a35c",
+      "native_context": "tmp\\map_opening_european_outer\\context-305.png",
+      "native_context_sha256": "66236e0d74e4bbbe80c8abdad293d50bcc45fb417bb92631a0b7f90475ad3a2f",
+      "native_observation": "The hollow Makó circle lies in waterway lattice, with narrow west and northwest river crossings and the broad southern river adjoining the international border. Existing east and west barred black rails match.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            44,
+            42
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            45,
+            42
+          ],
+          "existing_positive": {
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            46,
+            42
+          ],
+          "existing_positive": {
+            "border": "International Border",
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            46,
+            41
+          ],
+          "existing_positive": {
+            "border": "International Border",
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            45,
+            40
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            44,
+            41
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          },
+          "4": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Hungary"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          },
+          "4": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "border": "International Border",
+            "waterway": "Major River"
+          },
+          "3": {
+            "border": "International Border",
+            "waterway": "Major River"
+          }
+        },
+        "settlement": {
+          "type": "Large Town",
+          "name": "Makó"
+        },
+        "settlement_component_verification_source": "native_ob_central_european_linked_approaches_20261203",
+        "terrain": [
+          "Waterways"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_central_european_linked_approaches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_central_european_linked_approaches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_central_european_linked_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        46,
+        41
+      ],
+      "reference": "FB-OF:0604",
+      "before": {
+        "weather_zone": "MW",
+        "hexsides": {
+          "2": {
+            "border": "International Border"
+          },
+          "5": {
+            "border": "International Border",
+            "waterway": "Major River"
+          },
+          "0": {
+            "border": "International Border",
+            "waterway": "Major River"
+          }
+        },
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "border": "International Border"
+          },
+          "5": {
+            "border": "International Border",
+            "waterway": "Major River"
+          },
+          "0": {
+            "border": "International Border",
+            "waterway": "Major River"
+          },
+          "4": {
+            "border": "International Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 306,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        46,
+        40
+      ],
+      "reference": "FB-OF:0504",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            45,
+            40
+          ],
+          "reference": "FB-OF:0505",
+          "kind": "Low Capacity Railway"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_european_outer\\read-306.png",
+      "native_panel_sha256": "737e6447851a29b9cb7bb4c73414fa16ab29bdd4215a1ebfa6c0fa3f964d713c",
+      "native_context": "tmp\\map_opening_european_outer\\context-306.png",
+      "native_context_sha256": "f49c09be4ee7eda6c4d31da3729d74a9ba24f42103aa3eda26e16a4f8b20be32",
+      "native_observation": "The clear Kanjiža area has the hollow town circle, a thick east international border and two black single barred links. The river near the border and the next bend still need a width check.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            45,
+            40
+          ],
+          "existing_positive": {
+            "border": "Future Border"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            46,
+            41
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            47,
+            40
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            47,
+            39
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            46,
+            39
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            45,
+            39
+          ],
+          "existing_positive": {
+            "border": "Future Border"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Hungary",
+        "hexsides": {
+          "5": {
+            "border": "Future Border"
+          },
+          "0": {
+            "border": "Future Border"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "Future Border"
+          },
+          "0": {
+            "border": "Future Border"
+          },
+          "1": {
+            "border": "International Border"
+          }
+        },
+        "settlement": {
+          "type": "Large Town",
+          "name": "Kanjiža"
+        },
+        "settlement_component_verification_source": "native_ob_central_european_linked_approaches_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_central_european_linked_approaches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_central_european_linked_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        44,
+        40
+      ],
+      "reference": "FB-OF:0506",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            45,
+            40
+          ],
+          "reference": "FB-OF:0505",
+          "kind": "Tarmac Road"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_european_outer\\read-307.png",
+      "native_panel_sha256": "c8f5ec97177e49992c491991692960f0f23d2b65e308cbdccdd2557d016625fd",
+      "native_context": "tmp\\map_opening_european_outer\\context-307.png",
+      "native_context_sha256": "0bc2bde95efabb22a0cd4f1a85d8f056de6d23e070fcf59a177462e4f87daa2d",
+      "native_observation": "This unnamed approach has the printed waterway lattice without a settlement glyph. A narrow river from the adjacent Hódmezővásárhely map follows the east face. The smooth gray road runs northeast and southeast.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            43,
+            40
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            44,
+            41
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            45,
+            40
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            45,
+            39
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            44,
+            39
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            43,
+            39
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Hungary",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "terrain": [
+          "Waterways"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_central_european_linked_approaches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_central_european_linked_approaches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_central_european_linked_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        40,
+        47
+      ],
+      "reference": "FB-OF:1210",
+      "before": {
+        "weather_zone": "SA",
+        "starting_nation": "Hungary",
+        "hexsides": {
+          "4": {
+            "border": "Future Border",
+            "fortification": "Fortifications"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "border": "Future Border",
+            "fortification": "Fortifications"
+          },
+          "5": {
+            "border": "Future Border",
+            "fortification": "Fortifications"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 308,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        39,
+        45
+      ],
+      "reference": "FB-OF:1011",
+      "before": {
+        "weather_zone": "SA",
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_map8_map11_visual_20261129",
+        "starting_nation": "Hungary",
+        "hexsides": {
+          "0": {
+            "border": "International Border"
+          }
+        },
+        "settlement": {
+          "type": "Major City",
+          "name": "Debrecen"
+        },
+        "settlement_component_verification_source": "native_ob_inland_option_sites_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_inland_option_sites_20261203"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "border": "International Border"
+          },
+          "1": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 308,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        39,
+        46
+      ],
+      "reference": "FB-OF:1111",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            39,
+            45
+          ],
+          "reference": "FB-OF:1011",
+          "kind": "Low Capacity Railway"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_european_outer\\read-308.png",
+      "native_panel_sha256": "504516af490952170aa85aa56d0740601a31bda1ea6ad905eafc4fc838b0b7db",
+      "native_context": "tmp\\map_opening_european_outer\\context-308.png",
+      "native_context_sha256": "60862dbb02737866332656f932fd30e28c0b7a37590274746713b282df5cdc70",
+      "native_observation": "Two single black barred arms cross opposite sides. The visible southeast works and barred future border are distinct from the solid west district line. An already verified east endpoint omits the printed fortification strip.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            38,
+            47
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            39,
+            47
+          ],
+          "existing_positive": {
+            "border": "Future Border"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            40,
+            47
+          ],
+          "existing_positive": {
+            "border": "Future Border",
+            "fortification": "Fortifications"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            40,
+            46
+          ],
+          "existing_positive": {
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            39,
+            45
+          ],
+          "existing_positive": {
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            38,
+            46
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "SA",
+        "surface": "Land",
+        "terrain": [
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "archived_group_visual_20261126",
+        "starting_nation": "Hungary",
+        "hexsides": {
+          "1": {
+            "border": "Future Border"
+          },
+          "3": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "Future Border"
+          },
+          "3": {
+            "border": "Internal Border"
+          },
+          "2": {
+            "border": "Future Border",
+            "fortification": "Fortifications"
+          },
+          "4": {
+            "border": "Internal Border"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_central_european_linked_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    }
+  ],
+  "connections_added": [
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        24,
+        41
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        25,
+        40
+      ],
+      "target_side": 0,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-OF:0626",
+      "target_reference": "FB-OF:0525",
+      "review_case": 301
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        14,
+        46
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        15,
+        46
+      ],
+      "target_side": 5,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-OF:1136",
+      "target_reference": "FB-OF:1135",
+      "review_case": 303
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        44,
+        41
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        43,
+        41
+      ],
+      "target_side": 3,
+      "type": "Low Capacity Railway",
+      "source_reference": "FB-OF:0606",
+      "target_reference": "FB-OF:0607",
+      "review_case": 304
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        46,
+        40
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        47,
+        40
+      ],
+      "target_side": 5,
+      "type": "Low Capacity Railway",
+      "source_reference": "FB-OF:0504",
+      "target_reference": "FB-OF:0503",
+      "review_case": 306
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        44,
+        40
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        43,
+        40
+      ],
+      "target_side": 3,
+      "type": "Tarmac Road",
+      "source_reference": "FB-OF:0506",
+      "target_reference": "FB-OF:0507",
+      "review_case": 307
+    }
+  ],
+  "backup": "mapping_backups\\before-opening-central-european-linked-approaches-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 08.HFB.png": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+  },
+  "input_sha256": {
+    "map_terrain.json": "83b4e2e92ead291c76821d6d98254df89d974e3426dcf9590e448cc98848351b",
+    "map_transport.json": "01964f8499ca9514d98534b60263d0cc716319254359c0037ba955394b91a39c",
+    "AI\\verification-queue.json": "0d5c1ad0572a1261fe1caab2c73ef92bcee1bfec787ee1ec2cc16b1955c2622d",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "c5ae28ae331656244e97b331f76a4ab8fd2b476c41689e5dd90b751f7de5afce",
+    "map_transport.json": "3536703c14db03e51276fc6146f09637ba20b8194192b5b4ca14add87b34e9be",
+    "AI\\verification-queue.json": "78f1a0963b4784b20f7e2d12d932efa6663bbf12c0b5ac1c15aeb1efdc2a20ec"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-OF:0626": "The east saved Internal Border is absent in the visible art, but the opposing detail is already verified.",
+    "FB-OF:0138": "The southeastern native rough paired road conflicts with the older paired railway class.",
+    "FB-OF:1136": "The western Warsaw urban area and the specific camp diamond both need representation. Existing district-border records need a separate correction review.",
+    "FB-OF:0504": "Check the two differentiated river widths and the adjoining sections before confirming all details.",
+    "FB-OF:1111": "The east fortification line is absent in the earlier protected opposing record."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 154
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 25
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 179
+    },
+    "first_linked_neighbor": {
+      "total": 612,
+      "verified": 475
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

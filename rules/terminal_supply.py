@@ -1,12 +1,16 @@
 """Continental terminal rail and site checks (R16a 4.D, 15.C.2 and 15.K.1)."""
 
 from dataclasses import dataclass
+from fractions import Fraction
 
+from .foundations import to_fraction
 from .rail import RAIL_TYPES
+from .rail_capacity import TERMINAL_TRANSIT
 from .supply import continental_loc, loc_path
 
 RAIL_CAPACITY = RAIL_TYPES
 RMY_CITIES = {"Small City", "Major City", "Great City"}
+TERMINAL_EMPLACEMENT = "terminal_emplacement"
 
 
 @dataclass(frozen=True)
@@ -14,10 +18,52 @@ class TerminalVerification:
     terminal_id: str | None
     rail_path: tuple
     report: str
+    moving: bool = False
+    site_eligible: bool = False
+    bridge_msr_loss: Fraction | int | None = 0
 
     @property
     def operational(self):
         return self.terminal_id is not None and bool(self.rail_path)
+
+
+def moving_rail_terminal(unit, game_turn):
+    travel = unit.get("rail_travel") or {}
+    return bool(not unit.get("terminal_transit") and unit.get("entrained") and travel.get("window", [0])[0] == game_turn
+                and to_fraction(travel.get("load_sp") or 0) >= 10)
+
+
+def terminal_origin_lost(entries, uid, state):
+    from .resources import ownership_changes
+
+    for entry in reversed(entries):
+        if entry["kind"] == TERMINAL_TRANSIT:
+            row = entry["payload"]
+            if row["operation"] == "start" and row["counter_changes"][0]["unit_id"] == uid:
+                break
+        if any(list(change["key"]) == state["origin"] and change["after"] in ("axis", "allied")
+               and change["after"] != state["side"] for change in ownership_changes(entry)):
+            return True
+    return False
+
+
+def terminal_faces(definition):
+    if definition.get("review_status") != "Verified" or definition.get("unit_type") != "Supply Terminal":
+        return {}
+    return {row.get("printed_rating", "").strip().upper(): face
+            for face, row in definition.get("ground", {}).items()
+            if face in ("front", "back") and isinstance(row.get("printed_rating"), str)
+            and row["printed_rating"].strip().upper() in ("ST", "OP")}
+
+
+def terminal_work(operation, state, face, faces, window):
+    if operation == "pack" and (face == faces["OP"] or state):
+        return None, faces["ST"]
+    if operation == "start" and face == faces["ST"] and state is None:
+        return {"started": window[0]}, face
+    if operation == "complete" and face == faces["ST"] and state and window[0] > state["started"]:
+        return None, faces["OP"]
+    raise ValueError("Emplacement takes one full Game Turn. Begin on the ST face and complete during a later Initial Administration.")
 
 
 def terminal_rail_path(source, terminal, links, *, high_only=False):

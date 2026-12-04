@@ -1,0 +1,2031 @@
+{
+  "source": "native_ob_broad_carpathian_dniester_1_20261203",
+  "scope": "Eastern Carpathian, Dniester and western Black Sea approaches native cases, independently read candidate records with multiple unfinished components. No opening setup or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29583,
+    "terrain_verified": 30584,
+    "details_verified": 29773,
+    "transport_verified": 30981
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29585,
+    "terrain_verified": 30601,
+    "details_verified": 29785,
+    "transport_verified": 30984
+  },
+  "remaining_playable": 4717,
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        24,
+        55
+      ],
+      "reference": "FB-PF:0426",
+      "before": {
+        "weather_zone": "CC13",
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "border": "Future Border"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "border": "Future Border"
+          },
+          "1": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 301,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        24,
+        56
+      ],
+      "reference": "FB-PF:0526",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-current-central-combined\\read-301.png",
+      "native_panel_sha256": "593919c3d3880b5c14253c17856c7af228e15e178720331978649acbaa8ae714",
+      "native_context": "tmp\\map_broad_native\\group-current-central-combined\\context-301.png",
+      "native_context_sha256": "3bc5ba569790450892e50a51442b0ecf588287adb796b3c1789756c21ba68318",
+      "native_observation": "Broadleaf woods cover the pale Sokal approach. The blue river is aligned with the west edge. The rail line crossing the river and then turning northeast is single barred in the native art.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            23,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            24,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            25,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            25,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            24,
+            55
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            23,
+            55
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC13",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "waterway": "Major River"
+          }
+        },
+        "terrain": [
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_carpathian_dniester_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        22,
+        51
+      ],
+      "reference": "FB-PF:0028",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-current-central-combined\\read-302.png",
+      "native_panel_sha256": "6b690d2aa9a54d6f4c63149763ddc8a088a948d579000e3101e69f23c2001136",
+      "native_context": "tmp\\map_broad_native\\group-current-central-combined\\context-302.png",
+      "native_context_sha256": "59dd61588eb8840c8caab6c28fc4477a72e942bbc659f6ad647a6a5a53cf1cc6",
+      "native_observation": "This Kraśnik approach has olive hills. A rough double gravel route enters west and leaves southeast. The town dot is on the other side of the western boundary.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            21,
+            51
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            22,
+            52
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            23,
+            51
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            23,
+            50
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            22,
+            50
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            21,
+            50
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC13",
+        "starting_nation": "Poland"
+      },
+      "patch": {
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_carpathian_dniester_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_carpathian_dniester_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        30,
+        57
+      ],
+      "reference": "FB-PF:0620",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-current-central-combined\\read-303.png",
+      "native_panel_sha256": "17fd35b1906914e2be9658aa6c2af11e0ae94c21f7be2176ab83c453d04e7181",
+      "native_context": "tmp\\map_broad_native\\group-current-central-combined\\context-303.png",
+      "native_context_sha256": "22052b8b0da46bb4e6aa2e82575364356c63ad6ddd0007331841145ef5e2a80f",
+      "native_observation": "Brzezany is the filled town dot amid olive hills and broadleaf trees near the west. Single barred railway runs east and west.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            29,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            30,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            31,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            31,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            30,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            29,
+            56
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC17",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Town",
+          "name": "Brzezany"
+        },
+        "settlement_component_verification_source": "native_ob_broad_carpathian_dniester_1_20261203",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_carpathian_dniester_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_carpathian_dniester_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        26,
+        50
+      ],
+      "reference": "FB-OF:1524",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-current-central-combined\\read-304.png",
+      "native_panel_sha256": "ea3681027ade1136668bc658660350a692d11eac02db27d420833086b47d613a",
+      "native_context": "tmp\\map_broad_native\\group-current-central-combined\\context-304.png",
+      "native_context_sha256": "cb96f2903f6f9a88c8ea14ee0dfb9b7345a84a4cff86ef34279b811204444358",
+      "native_observation": "Jaroslav is shown as an open circle within a fortress. The dark international border follows the southeast face beside a paired barred rail.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            25,
+            50
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            26,
+            51
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            27,
+            50
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            27,
+            49
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            26,
+            49
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            25,
+            49
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC13",
+        "starting_nation": "Poland",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Large Town",
+          "name": "Jaroslav"
+        },
+        "settlement_component_verification_source": "native_ob_broad_carpathian_dniester_1_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_carpathian_dniester_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        31,
+        53
+      ],
+      "reference": "FB-PF:0219",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-current-central-combined\\read-305.png",
+      "native_panel_sha256": "6b37c440a3abcbb1973351a28f5f2d22030459fe6af56f8e4639d6be6e87473f",
+      "native_context": "tmp\\map_broad_native\\group-current-central-combined\\context-305.png",
+      "native_context_sha256": "57c25293384203d59b4bf10853da54aa41affa63d54117652cd09932e3615742",
+      "native_observation": "Stryy is an open town circle on pale land that meets an olive hill in the southern part of the hex. A fourth single barred rail crosses southwest.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            30,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            31,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            32,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            32,
+            53
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            31,
+            52
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            30,
+            53
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC17",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Large Town",
+          "name": "Stryy"
+        },
+        "settlement_component_verification_source": "native_ob_broad_carpathian_dniester_1_20261203",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_carpathian_dniester_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_carpathian_dniester_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        27,
+        47
+      ],
+      "reference": "FB-OF:1223",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-current-central-combined\\read-306.png",
+      "native_panel_sha256": "cd5b1b2bd38f1c3a9cb61bf7211cd61c4e27db80a678c9b9040ce9a3bf0e5147",
+      "native_context": "tmp\\map_broad_native\\group-current-central-combined\\context-306.png",
+      "native_context_sha256": "63e809bb41f497c33d0e52f21d12632b85e92639428c5482ce44fb549e507152",
+      "native_observation": "Kronsno is the name printed by the town dot in wooded hills. The northwest dash line and the two narrow barred rail branches are visible on the paired artwork.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            26,
+            48
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            27,
+            48
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            28,
+            48
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            28,
+            47
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            27,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            26,
+            47
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC13",
+        "starting_nation": "Poland"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Town",
+          "name": "Kronsno"
+        },
+        "settlement_component_verification_source": "native_ob_broad_carpathian_dniester_1_20261203",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_carpathian_dniester_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_carpathian_dniester_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        33,
+        62
+      ],
+      "reference": "FB-PF:1117",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-current-central-combined\\read-307.png",
+      "native_panel_sha256": "ef1e78fb08125e8f239e373f6ec70eceb30a8fb3dabb1083aa9390e1ebab7084",
+      "native_context": "tmp\\map_broad_native\\group-current-central-combined\\context-307.png",
+      "native_context_sha256": "c0f371ce9ce3058f5c3100e7427293b20935368bd760c3d4ec4881b423613505",
+      "native_observation": "Dunaivtsi sits in fine steppe tufts. The pole-marked branch continues southwest across the weather stripe and a dashed trail leaves east.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            32,
+            63
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            33,
+            63
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            34,
+            63
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            34,
+            62
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            33,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            32,
+            62
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Dunaivtsi"
+        },
+        "settlement_component_verification_source": "native_ob_broad_carpathian_dniester_1_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_carpathian_dniester_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_carpathian_dniester_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        13,
+        60
+      ],
+      "reference": "FB-PF:0937",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-current-central-combined\\read-308.png",
+      "native_panel_sha256": "2dd1113dea79505099786e8157c84142b4d85fea542e82f97d74b124a1aa30fa",
+      "native_context": "tmp\\map_broad_native\\group-current-central-combined\\context-308.png",
+      "native_context_sha256": "774e683040538a805e5b9d86ce392b1413575d6bffb067a843ee1f7c04188fec",
+      "native_observation": "The hex has reed patterns and several broadleaf symbols in the upper right. A narrow gray route crosses northeast to southwest.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            12,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            13,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            14,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            14,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            13,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            12,
+            60
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC17",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "terrain": [
+          "Swamp",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_carpathian_dniester_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_carpathian_dniester_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        10,
+        59
+      ],
+      "reference": "FB-PF:0840",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-current-central-combined\\read-309.png",
+      "native_panel_sha256": "9e0cecee8fd6e32dc5001a4e37dab8be27219a0c7da570bb8bfdf2ff2b155655",
+      "native_context": "tmp\\map_broad_native\\group-current-central-combined\\context-309.png",
+      "native_context_sha256": "870bf82e4e9c4538353d3561b52e3710c41d7d8d722ca0ef00a325e242e2b850",
+      "native_observation": "The pale interior carries both reed symbols and broadleaf trees. No dashed track crosses the six edges, and the wide blue stripe is a weather mark.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            9,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            10,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            11,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            11,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            10,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            9,
+            58
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC14",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "terrain": [
+          "Swamp",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_carpathian_dniester_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_carpathian_dniester_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        37,
+        61
+      ],
+      "reference": "FB-PF:1013",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-current-central-combined\\read-310.png",
+      "native_panel_sha256": "53349888e6c74747b28b577e47d914f32fec584945a725410e091dd919586700",
+      "native_context": "tmp\\map_broad_native\\group-current-central-combined\\context-310.png",
+      "native_context_sha256": "8bb37e853980affb07954558bfd28750039dfd1ce8952b46f55c011cfe98305d",
+      "native_observation": "The Dărăbani town dot lies on pale terrain. The rough route crosses southeast. The Prut, thick boundary and black teeth are separately visible around the northern and eastern sides.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            36,
+            62
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            37,
+            62
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            38,
+            62
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            38,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            37,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            36,
+            61
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Town",
+          "name": "Dărăbani"
+        },
+        "settlement_component_verification_source": "native_ob_broad_carpathian_dniester_1_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_carpathian_dniester_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        38,
+        60
+      ],
+      "reference": "FB-PF:0912",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-current-central-combined\\read-311.png",
+      "native_panel_sha256": "b81b12b4e576f206545ee76e4cb6ad4ba16bb6cbc668c5b6ad357103d5d3d149",
+      "native_context": "tmp\\map_broad_native\\group-current-central-combined\\context-311.png",
+      "native_context_sha256": "a351af8aa188bbeac1210d156e916a89e37987cea212d787aa40a7f62fc424d9",
+      "native_observation": "The Siret town dot is on medium olive hills. The rough northeastern road and two black single barred routes across southwest and northwest match the saved ratings.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            37,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            38,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            39,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            39,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            38,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            37,
+            59
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Town",
+          "name": "Siret"
+        },
+        "settlement_component_verification_source": "native_ob_broad_carpathian_dniester_1_20261203",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_carpathian_dniester_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_carpathian_dniester_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_carpathian_dniester_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        42,
+        72
+      ],
+      "reference": "FB-PF:2108",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-current-central-combined\\read-312.png",
+      "native_panel_sha256": "03f15267e609402472692a704b5ec293665f518a9777e0dc5fcb4f0ff331cfe3",
+      "native_context": "tmp\\map_broad_native\\group-current-central-combined\\context-312.png",
+      "native_context_sha256": "e99b801ea86e3d5b4eaf9112c3bf2816b13c189ca8ebc78a5dab4d951cea41fe",
+      "native_observation": "Myhaievie is the diamond in fine steppe. Gray paired rail crosses southwest and west. A gray single barred rail heads east. A separate dash approaches near the southwestern junction.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            41,
+            72
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            42,
+            73
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            43,
+            72
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            43,
+            71
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            42,
+            71
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            41,
+            71
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST1",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Myhaievie"
+        },
+        "settlement_component_verification_source": "native_ob_broad_carpathian_dniester_1_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_carpathian_dniester_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_carpathian_dniester_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        43,
+        74
+      ],
+      "reference": "FB-PF:2307",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-current-central-combined\\read-313.png",
+      "native_panel_sha256": "6d99f70a84a4088e5bfafccec8f54f3145e59323e5f0d898bc663fdcb9cf56ac",
+      "native_context": "tmp\\map_broad_native\\group-current-central-combined\\context-313.png",
+      "native_context_sha256": "9a748044939b5f29e156d5fc9914424424491ca545d65ee2ed21db41d2fd03a6",
+      "native_observation": "The Berezivka diamond lies beside a paired gray railway in fine steppe. Its north and southwest rail crossings and the dashed east path match the saved geometry at the southeastern vertex.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            42,
+            75
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            43,
+            75
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            44,
+            75
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            44,
+            74
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            43,
+            73
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            42,
+            74
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST1",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Berezivka"
+        },
+        "settlement_component_verification_source": "native_ob_broad_carpathian_dniester_1_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_carpathian_dniester_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_carpathian_dniester_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_carpathian_dniester_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        32,
+        71
+      ],
+      "reference": "FB-PF:2018",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-current-central-combined\\read-314.png",
+      "native_panel_sha256": "27d4e88093f3fe98084c3f60a29b93b46f7baa10eafda50519587598db709e43",
+      "native_context": "tmp\\map_broad_native\\group-current-central-combined\\context-314.png",
+      "native_context_sha256": "03675c224d23faef8ff14fe344e42026cb32728c5445261ab553b11f2e7da05f",
+      "native_observation": "Frontivka is the diamond among fine steppe tufts. The gray single barred railway bends northwest to southwest. The dashed line beside Orativ does not cross into this cell.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            31,
+            71
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            32,
+            72
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            33,
+            71
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            33,
+            70
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            32,
+            70
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            31,
+            70
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST2",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Frontivka"
+        },
+        "settlement_component_verification_source": "native_ob_broad_carpathian_dniester_1_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_carpathian_dniester_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_carpathian_dniester_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        52,
+        80
+      ],
+      "reference": "FB-PE:2924",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-current-central-combined\\read-315.png",
+      "native_panel_sha256": "fefb8b6e7ded04ed706e9a2902e6bbaac57fa2adb1307f037739f1e832b3b23c",
+      "native_context": "tmp\\map_broad_native\\group-current-central-combined\\context-315.png",
+      "native_context_sha256": "eeaca85e45ae8fc0a0391f3d8c9d4aa4205ce814cb8270e0d379a9bd28fd0811",
+      "native_observation": "West of Chornomorske, the wide sea surrounds a corner of lightly tufted prairie. The brown cliff line is printed on the strip within the target. The town and its dashed paths lie farther east.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            51,
+            80
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QE",
+            53,
+            81
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            53,
+            80
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            53,
+            79
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            52,
+            79
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            51,
+            79
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_carpathian_dniester_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_carpathian_dniester_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        53,
+        81
+      ],
+      "reference": "FB-QE:0024",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-current-central-combined\\read-316.png",
+      "native_panel_sha256": "18139403023f8e3f1fd8cf5d3afcef78e53b301ab384bf32cd0dcfd5bd648998",
+      "native_context": "tmp\\map_broad_native\\group-current-central-combined\\context-316.png",
+      "native_context_sha256": "ba2ac32331ce892f569cd8f1639c9dfbe9141cc52b5801535cfd9bbf9706d4f9",
+      "native_observation": "The Chornomors’ke diamond lies on a pale coastal point with fine tufts. The blue river and green separate waterline follow different paired faces, and dashed tracks radiate east, north and southeast.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QE",
+            52,
+            82
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QE",
+            53,
+            82
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QE",
+            54,
+            82
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            53,
+            80
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            52,
+            80
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            51,
+            80
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Chornomors’ke"
+        },
+        "settlement_component_verification_source": "native_ob_broad_carpathian_dniester_1_20261203",
+        "water_body": "Sea",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_carpathian_dniester_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        53,
+        80
+      ],
+      "reference": "FB-PE:2923",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-current-central-combined\\read-317.png",
+      "native_panel_sha256": "9d2d4c763179bcb9f82c5140b52d5de5dcea6b7a5178964f65f779629ce01160",
+      "native_context": "tmp\\map_broad_native\\group-current-central-combined\\context-317.png",
+      "native_context_sha256": "2b5ed2a45497a5c20333dfb5d2735713ee15cb27004a42db93ef86c3a86e2f2d",
+      "native_observation": "The southern spur near Chornomors’ke has fine tufts, an interior relief line, and surrounding water. No drawn transport crosses its six sides.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QE",
+            53,
+            81
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QE",
+            54,
+            82
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            0,
+            81
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            0,
+            80
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            53,
+            79
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            52,
+            80
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_carpathian_dniester_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_carpathian_dniester_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    }
+  ],
+  "connections_added": [
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        37,
+        61
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        38,
+        62
+      ],
+      "target_side": 5,
+      "type": "Gravel Road",
+      "source_reference": "FB-PF:1013",
+      "target_reference": "FB-PF:1112",
+      "review_case": 310
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        42,
+        72
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        42,
+        73
+      ],
+      "target_side": 4,
+      "type": "Broad Gauge Low Cap RR",
+      "source_reference": "FB-PF:2108",
+      "target_reference": "FB-PF:2208",
+      "review_case": 312
+    }
+  ],
+  "backup": "mapping_backups\\before-broad-carpathian-dniester-1-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 08.HFB.png": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003",
+    "assets\\maps\\Map 11.FBMNMKx.png": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+  },
+  "input_sha256": {
+    "map_terrain.json": "e5519247047f5faff7cda25dadcb583b47c209d0e1137cdb5d20de0ffa4c114b",
+    "map_transport.json": "66c0edb9f48409808f6eaf617466bb0fa10bc604581f72c0404c752e7e1fe43d",
+    "AI\\verification-queue.json": "16a652f764c72966c1eb63347c0a79d08098752bc5364f1784278cf2e148d033",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "690a6cbd637a1e7e2e6c0f8c98b6349e068ea91de411904b30ddd6c609df8644",
+    "map_transport.json": "86cab957f4bd7bef3347696e27a2fe61a1a24d0450942d781c754ecca3d482aa",
+    "AI\\verification-queue.json": "d345a486bae660b98b0586b9d858d3c4878c4060cb42cbebca4abf9adc0a7ce8"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-PF:0526": "The route gauge needs a native swatch comparison and the adjacent printed fortification crowns still need review.",
+    "FB-PF:0028": "The west gravel connection is missing in an earlier approved opposite.",
+    "FB-PF:0620": "The previously approved opposing west rating calls the barred railway a Tarmac Road.",
+    "FB-OF:1524": "The fortress and protected international frontier need explicit placement and opposite review.",
+    "FB-PF:0219": "The fourth Stryy railway reaches a protected earlier omission to the southwest.",
+    "FB-OF:1223": "The northwest dashed line reaches an earlier approved omission. The southeast rail rating needs reconciliation.",
+    "FB-PF:1117": "The southwest printed single-barred railway looks different from the protected Tarmac Road and west track records.",
+    "FB-PF:0937": "The two saved types describe a continuous route differently. The opposing formerly approved southwest road remains pending.",
+    "FB-PF:0840": "The saved east track differs from the paired artwork and reaches an approved opposite.",
+    "FB-PF:1013": "Other printed road legs and the paired river, border and fortification require review.",
+    "FB-PF:2108": "A drawn dash and saved broad-gauge railway share the southwest crossing. The east rail is added separately.",
+    "FB-PF:2018": "The saved west track cannot be reproduced on this edge from the native artwork.",
+    "FB-PE:2924": "The protected east track lies beyond the hex in the native artwork.",
+    "FB-QE:0024": "The protected west route and other track sides disagree with the native artwork. The river on the southeast remains pending.",
+    "FB-PE:2923": "The blue waterway touches the northeastern vertex. Navigation and its exact connection to the reef-marked neighboring coast remain pending."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 154
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 25
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 179
+    },
+    "first_linked_neighbor": {
+      "total": 614,
+      "verified": 485
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

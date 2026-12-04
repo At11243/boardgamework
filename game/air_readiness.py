@@ -1,6 +1,7 @@
 """Player Turn availability for aircraft at ordinary on-map airbases."""
 from game.action_history import append_event
-from game.airbases import airbase_access_issue, recorded_airbase
+from game.airbases import (airbase_access_issue, available_airbase_hits, available_engineered_air_capacity,
+                           floatplane_base, recorded_airbase, tender_capacity)
 from rules.air_operations import AIR_READINESS_PHASE, aircraft_wing_size, operational_air_capacity
 
 
@@ -18,7 +19,8 @@ class AirReadiness:
         definitions = view.load_unit_definitions_lookup()
         for uid, unit in view.units.items():
             base = unit.get("air_base") or {}
-            if (unit["hex_key"] != self.key or base.get("kind") != "airbase"
+            if (view.movement_window()[0] < unit.get("air_escape_until", 0)
+                    or unit["hex_key"] != self.key or base.get("kind") != "airbase"
                     or tuple(base.get("hex_key") or ()) != self.key):
                 continue
             definition = definitions.get(unit["type_id"], {})
@@ -36,7 +38,7 @@ class AirReadiness:
                     return row
         return None
 
-    def record(self, side, selected, capacity, hits, *, ruling):
+    def record(self, side, selected, capacity, hits, *, ruling, supply_status=None):
         if not self.available():
             raise ValueError("Record air availability during Initial Phase Air Pool Balancing.")
         view = self.view
@@ -50,17 +52,38 @@ class AirReadiness:
         if state:
             if state["side"] != side or state.get("capture_turn") == view.movement_window()[:2]:
                 raise ValueError(airbase_access_issue(view, self.key, side))
-            if (capacity, hits) != (state["capacity"], state["hits"]):
+            if (capacity, hits) != (state["capacity"], available_airbase_hits(view, state)):
                 raise ValueError("Use the recorded airbase capacity and damage for this availability review.")
         units = {uid: size for uid, _, allegiance, size in self.aircraft() if allegiance == side}
         if not units or any(units.get(uid) is None for uid in selected):
             raise ValueError("Select based aircraft with reviewed faces, sides, and sizes.")
-        launch_capacity = operational_air_capacity(capacity, hits)
-        if sum(units[uid] for uid in selected) > launch_capacity:
+        launch_capacity = (available_engineered_air_capacity(view, self.key, state, supply_status) if state
+                           else operational_air_capacity(capacity, hits, supply_status))
+        definitions = view.load_unit_definitions_lookup()
+        towed, floatplanes = set(), set()
+        for uid in selected:
+            unit = view.units[uid]
+            ratings = definitions[unit["type_id"]].get("aircraft", {}).get(view.effective_unit_face(unit), {})
+            if ratings.get("aircraft_type_code") == "G":
+                towed.add(uid)
+            issue, port = floatplane_base(view, self.key, ratings)
+            if issue:
+                raise ValueError(issue)
+            if port:
+                floatplanes.add(uid)
+        if sum(units[uid] for uid in selected if uid not in towed | floatplanes) > launch_capacity:
             raise ValueError(f"The selected aircraft exceed the airbase's {launch_capacity} wing launch capacity.")
+        water_capacity = tender_capacity(view, self.key, side) if state and state.get("water_tender") else None
+        if water_capacity is not None and sum(units[uid] for uid in floatplanes) > water_capacity:
+            raise ValueError("Select at most one reviewed squadron per DAV present.")
         append_event(view.action_history, "air_readiness", {
             "site": list(self.key), "side": side, "player_turn": view.movement_window()[:2],
             "capacity": capacity, "hits": hits, "ruling": ruling.strip(),
-            "aircraft": [{"unit_id": uid, "wings": str(units[uid])} for uid in selected],
+            **({"water_only": True} if state and state.get("water_only") else {}),
+            **({"water_capacity": str(water_capacity)} if water_capacity is not None else {}),
+            **({"supply_status": supply_status} if supply_status is not None else {}),
+            "aircraft": [{"unit_id": uid, "wings": str(units[uid]), **({"towed": True} if uid in towed else {}),
+                          **({"port_floatplane": True} if uid in floatplanes else {})}
+                         for uid in selected],
         }, f"{view.mapped_hex_reference(self.key)} · {side.title()} air readiness · {len(selected)} aircraft")
         view.history_changed.emit()

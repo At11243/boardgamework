@@ -2,6 +2,21 @@
 from fractions import Fraction
 
 
+ARTILLERY_HQ_TYPES = frozenset(("Art HQ", "SMot Art HQ"))
+
+
+def artillery_hq_count(divisions, other, guns, headquarters):
+    """R16a 14.D.1.b, printed p102 / PDF p104."""
+    if headquarters and divisions >= 8 and other >= 2 and guns >= 3:
+        return min(headquarters, 2)
+    return 0
+
+
+def ground_face_type(definition, face):
+    return (definition.get("ground", {}).get(face, {}).get("unit_type_override")
+            or definition.get("unit_type") or "")
+
+
 def artillery_kind(unit_type, descriptors=()):
     if unit_type in ("Coastal Defense", "Coastal Defence"):
         return "coastal"

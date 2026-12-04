@@ -10,7 +10,7 @@ from game.air_supply import AirSupply
 from game.air_defense import AirDefense
 from game.air_transfer import AirMission
 from rules.air_defense import day_interception_range
-from rules.foundations import format_fraction, to_fraction
+from rules.foundations import effective_option, format_fraction, to_fraction
 from rules.turn_sequence import non_phasing_side, phasing_side
 
 
@@ -90,7 +90,7 @@ class AirSupplyDialog(QDialog):
         self.cargo.clear()
         for resource, nation, service in self.stocks:
             if not drop or resource == "gsp":
-                kind = "GSP" if resource == "gsp" else f"{service.title()} Infantry SRPs"
+                kind = {"gsp": "GSP", "lp": "LP thirds", "infantry": f"{service.title()} Infantry SRPs"}[resource]
                 self.cargo.addItem(f"{nation.title()} · {kind}", (resource, nation, service))
         self.feedback.clear()
 
@@ -167,7 +167,7 @@ class SupplyDefenseDialog(QDialog):
         options = view.turn_state["rules_profile"]["options"]
         self.waypoint = QLineEdit()
         self.waypoint.setPlaceholderText("Blank uses the drop zone")
-        self.waypoint.setEnabled(options.get("mid_course_interception", False) or options.get("mid_course_aa", False))
+        self.waypoint.setEnabled(effective_option(options, "mid_course_interception") or effective_option(options, "mid_course_aa"))
         self.escort = QComboBox()
         if route_leg is None:
             fill_escort_choices(self.escort, view, aircraft_id)
@@ -232,10 +232,10 @@ class SupplyDefenseDialog(QDialog):
             self.fighter.clear()
             self.fighter.addItem("No fighter assigned", None)
             at_target = contact == site and route_leg in (None, "target")
-            if at_target or options.get("mid_course_interception"):
+            if at_target or effective_option(options, "mid_course_interception"):
                 for uid, name, _, _, _ in review.interceptors(side, include_ids=True):
                     self.fighter.addItem(name, uid)
-            self.aa.setEnabled(at_target or options.get("mid_course_aa", False))
+            self.aa.setEnabled(at_target or effective_option(options, "mid_course_aa"))
             self.aa.setValue(review.reviewed_light_aa(side) if self.aa.isEnabled() else 0)
 
         self.fighter.currentIndexChanged.connect(suggest_ratings)
@@ -268,9 +268,16 @@ class AirContactRouteDialog(QDialog):
         self.leg.addItem("Return to base", "return")
         fill_escort_choices(self.escort, supply.view, aircraft)
         self.reference.setPlaceholderText("Printed hex reference for an outbound or return contact")
+        self.determined = QCheckBox("Determined transport at the drop zone")
+        self.adjacent_aa = QSpinBox()
+        self.adjacent_aa.setRange(0, 999)
+        self.adjacent_aa.setEnabled(False)
+        self.determined.toggled.connect(self.adjacent_aa.setEnabled)
         form.addRow("Fighter escort", self.escort)
         form.addRow("Contact leg", self.leg)
         form.addRow("Contact hex", self.reference)
+        form.addRow(self.determined)
+        form.addRow("Strongest adjacent AA hex", self.adjacent_aa)
         add = QPushButton("Add Defense Contact or Interceptor…")
         add.clicked.connect(self.add)
         form.addRow(add)
@@ -299,6 +306,8 @@ class AirContactRouteDialog(QDialog):
                          "intercept_diff": settings["intercept_differential"], "return_diff": settings["return_differential"],
                          "return_fire": settings["return_fire"]}] if uid else []
             row = {"leg": leg, "site": site, "fighters": fighters, "aa": settings["aa"], "aa_drm": settings["aa_drm"]}
+            if leg == "target" and self.determined.isChecked():
+                row["dtm_adjacent_aa"] = self.adjacent_aa.value()
             self.supply.contact_settings([*self.contacts, row], self.destination)
             self.contacts.append(row)
             label = self.supply.view.mapped_hex_reference(site)
@@ -315,7 +324,19 @@ class AirContactRouteDialog(QDialog):
             self.contacts.pop(row)
 
     def finish(self):
+        if self.determined.isChecked() and not any(row["leg"] == "target" for row in self.contacts):
+            self.feedback.setText("Add the drop-zone contact for a determined transport.")
+            return
         if self.contacts:
+            for row in self.contacts:
+                row.pop("dtm_adjacent_aa", None)
+                if row["leg"] == "target" and self.determined.isChecked():
+                    row["dtm_adjacent_aa"] = self.adjacent_aa.value()
+            try:
+                self.supply.contact_settings(self.contacts, self.destination)
+            except ValueError as error:
+                self.feedback.setText(str(error))
+                return
             self.accept()
         else:
             self.feedback.setText("Add at least one defense contact.")

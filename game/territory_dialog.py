@@ -36,8 +36,9 @@ class TerritoryDialog(QDialog):
         national.addRow("Mapped territory", QLabel(self.territory or "No starting nation assigned to this hex"))
         self.conqueror = QComboBox()
         self.conqueror.addItem("Choose the conquering nation", None)
-        for row in view.player_setup["nations"]:
-            if row.get("kind", "nation") == "nation" and row["allegiance"] in OPPOSING_SIDE:
+        identity = view.campaign_identity()
+        for row in identity.nations.values():
+            if row.get("kind", "nation") == "nation" and identity.side(row["nation_id"]) in OPPOSING_SIDE:
                 self.conqueror.addItem(row["name"], row["nation_id"])
         self.outcome = QComboBox()
         self.outcome.addItems(("Surrender", "Exile"))

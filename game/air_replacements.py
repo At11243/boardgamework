@@ -4,10 +4,20 @@ from copy import deepcopy
 from counters.counter_faces import face_pixmap, flipped_instance, validate_assignment
 from game.action_history import append_event, air_replacement_history, counter_changes
 from game.air_transfer import AirMission
+from rules.air_operations import airbase_loss_disposition
+from rules.air_engagement import formation_loss_disposition
+from rules.airlift_aa import airlift_loss_disposition
+from rules.airlift_interception import airlift_atac_disposition
 from rules.air_replacements import air_steps, arp_spend, rebuild_step_cost
+from game.factory_replacements import stage_factory_draws
 from rules.foundations import format_fraction, to_fraction
 from rules.sides import nationality_key
-from rules.romanian_defection import ROMANIAN_DEFECTION, ROMANIAN_NAMES
+from rules.national_defection import defection_sides, update_defection_sides, FINNISH_NAMES
+from rules.national_surrender import finnish_internment
+from rules.naval_air_strike import NAVAL_AIR_STRIKE, carrier_strike_loss_disposition
+from rules.romanian_defection import ROMANIAN_NAMES
+from rules.turn_sequence import phasing_side
+from rules.turn_handoff import AIR_LOSS_SOURCES, AIR_RECOVERY
 
 
 class AirReplacements:
@@ -25,35 +35,45 @@ class AirReplacements:
     def ledger(self):
         return air_replacement_history(self.entries(), self.view.movement_window()[:2])
 
-    def casualties(self, side):
+    def casualties(self, side, *, include_current=False):
         definitions = self.view.load_unit_definitions_lookup()
         window = self.view.movement_window()[:2]
-        romanian_side = "axis" if any(entry["kind"] == ROMANIAN_DEFECTION and entry["payload"].get("result") == "defected"
-                                      for entry in self.entries()) else None
-        for entry in self.entries():
-            if entry["kind"] == ROMANIAN_DEFECTION and entry["payload"].get("result") == "defected":
-                romanian_side = "allied"
-            if entry["kind"] not in ("air_supply", "airbase_operation", "close_air_support", "airbase_strike", "infrastructure_strike", "strategic_strike"):
+        entries = self.entries()
+        political_sides = defection_sides(entries)
+        for entry in entries:
+            update_defection_sides(political_sides, entry)
+            if entry["kind"] not in AIR_LOSS_SOURCES and not finnish_internment(entry):
                 continue
             row = entry["payload"]
-            if row["window"][:2] >= window:
+            if row["window"][:2] > window or row["window"][:2] == window and not include_current:
                 continue
             for change in counter_changes(entry):
                 before, after = change["before"], change["after"]
                 definition = definitions.get((before or {}).get("type_id"), {})
                 nation = nationality_key(definition.get("nationality") or "")
-                affiliation = romanian_side if romanian_side and nation in ROMANIAN_NAMES else self.view.campaign_unit_side(definition)
+                affiliation = political_sides.get(nation) or self.view.campaign_unit_side(definition)
                 if affiliation != side or definition.get("counter_category") != "Air unit":
                     continue
                 old = air_steps(definition, self.view.effective_unit_face(before))
                 new = air_steps(definition, self.view.effective_unit_face(after)) if after else 0
-                if old is not None and new is not None and old > new:
+                known_loss = old is not None and new is not None and old > new
+                pending_loss = (include_current and (old is None or new is None)
+                                and (after is None or before.get("active_face") != after.get("active_face")))
+                if known_loss or pending_loss:
                     key = entry["action_id"], change["unit_id"]
-                    yield key, {"before": before, "after": after, "steps": old - new,
-                                "nation": "romania" if nation in ROMANIAN_NAMES else nation,
+                    yield key, {"before": before, "after": after, "steps": old - new if known_loss else None,
+                                "nation": "romania" if nation in ROMANIAN_NAMES else "finland" if nation in FINNISH_NAMES else nation,
                                 "service": nationality_key(definition.get("service") or ""),
                                 "model": definition.get("designation") or before["name"],
-                                "disposition": "EFT" if entry["kind"] == "airbase_operation" else None}
+                                "window": row["window"][:2],
+                                "disposition": ("interned" if finnish_internment(entry) else
+                                                "EHT" if entry["kind"] == "airborne_drop" and row.get("crash_capture") else
+                                                airbase_loss_disposition(row, change["unit_id"]) if entry["kind"] == "airbase_operation" else
+                                                carrier_strike_loss_disposition(row) if entry["kind"] == NAVAL_AIR_STRIKE else
+                                                (airlift_atac_disposition(row, change["unit_id"])
+                                                 or airlift_loss_disposition(row, change["unit_id"])) if entry["kind"] == "air_transport" else
+                                                row.get("disposition") if entry["kind"] == AIR_RECOVERY else
+                                                formation_loss_disposition(row, change["unit_id"]))}
 
     def record_credit(self, side, key, theatre, model, disposition, ruling):
         if not self.available():
@@ -88,6 +108,15 @@ class AirReplacements:
         append_event(self.view.action_history, kind, row, f"{'Scheduled' if due is not None else 'Recorded'} ARP receipt for {model.strip()}")
         self.view.history_changed.emit()
 
+    def transfer_points(self, side, nation, service, origin, theatre, model, amount, ruling, *, reference, specialist):
+        if side != phasing_side(self.view.turn_state):
+            raise ValueError("Transfer aircraft replacements during the owning Air Pool Balancing substep.")
+        row = self.administration_scope(side, nation, service, theatre, ruling)
+        row.update(from_theatre=nationality_key(origin), model=nationality_key(model),
+                   amount=str(to_fraction(amount)), specialist=specialist, reference=reference.strip())
+        append_event(self.view.action_history, "air_arp_transfer", row, f"Transferred ARPs for {model.strip()}")
+        self.view.history_changed.emit()
+
     def record_allowance(self, side, nation, service, theatre, wings, ruling):
         row = self.administration_scope(side, nation, service, theatre, ruling)
         scope = tuple(row[field] for field in ("side", "nation", "service", "theatre"))
@@ -116,9 +145,41 @@ class AirReplacements:
             total += steps
         return total
 
-    def rebuild(self, key, face, *, standard_t=False, ruling):
+    def waiting_gliders(self, side):
         view = self.view
-        _, posts, restored, specialist, allowances = self.ledger()
+        definitions = view.load_unit_definitions_lookup()
+        for uid, unit in view.units.items():
+            if unit.get("glider_recovery_turn", 0) <= view.movement_window()[0]:
+                continue
+            definition = definitions.get(unit["type_id"], {})
+            face = view.effective_unit_face(unit)
+            if (unit.get("air_base") and view.campaign_unit_side(definition) == side
+                    and definition.get("aircraft", {}).get(face, {}).get("aircraft_type_code") == "G"
+                    and air_steps(definition, face) is not None):
+                yield uid, unit, definition, air_steps(definition, face)
+
+    def replace_gliders(self, uid, theatre, ruling):
+        view = self.view
+        side = view.turn_state["side_order"][view.turn_state["player_turn_index"]]
+        candidate = next((item for item in self.waiting_gliders(side) if item[0] == uid), None)
+        if not self.available() or not candidate or not theatre.strip() or not ruling.strip():
+            raise ValueError("Choose a waiting glider and record its replacement pool in Initial Air Pool Balancing.")
+        _, unit, definition, cost = candidate
+        if not AirMission(view).can_land(unit["hex_key"], side):
+            raise ValueError("Replace gliders at a friendly usable airbase.")
+        window = view.movement_window()
+        after = {**unit, "glider_recovery_turn": window[0]}
+        row = {"window": window, "side": side, "nation": nationality_key(definition.get("nationality") or ""),
+               "service": nationality_key(definition.get("service") or ""), "theatre": nationality_key(theatre),
+               "model": nationality_key(definition.get("designation") or unit["name"]), "squadrons": cost,
+               "ruling": ruling.strip(), "counter_changes": [{"unit_id": uid, "before": unit, "after": after}]}
+        append_event(view.action_history, "glider_arp_replace", row, f"{unit['name']} · replaced using {cost} ARP")
+        view.apply_combat_counter_snapshots(row["counter_changes"], "after", {uid: face_pixmap(after, view.counter_project_dir)})
+        view.history_changed.emit()
+
+    def rebuild(self, key, face, *, standard_t=False, ruling, arrival=None, use_local_factory=False):
+        view = self.view
+        balances, posts, restored, specialist, allowances = self.ledger()
         posted = posts.get(key)
         rebuilt_steps = restored.get(key, 0)
         if not self.available() or posted is None or rebuilt_steps >= posted["steps"]:
@@ -154,18 +215,38 @@ class AirReplacements:
         scope = tuple(posted[field] for field in ("side", "nation", "service", "theatre", "model"))
         specialist_used, ordinary = arp_spend(new - old, rate, specialist.get(scope, 0))
         cost = specialist_used + ordinary
+        factory_spending = {}
+        if use_local_factory:
+            review = {**posted, "site": list(site), "window": view.movement_window()}
+            remaining, factory_spending["local_factory_draws"] = stage_factory_draws(
+                view, self.entries(), review, {"arp": ordinary}, air=True)
+            ordinary = remaining["arp"]
         allowance = {}
         if scope[:4] in allowances:
             allowance["wing_steps_before"] = self.active_steps(scope[:4])
+            if allowance["wing_steps_before"] + new - old > allowances[scope[:4]]:
+                raise ValueError("The rebuild would exceed the recorded Wing Allowance.")
+        if ordinary > balances.get(scope, 0):
+            raise ValueError("Aircraft rebuilding needs sufficient ARPs in its pool.")
+        description = f"Rebuilt {after['name']} for {format_fraction(cost)} ARP"
+        supply = {}
+        if before is None:
+            from game.arrival_supply import stage_arrival
+
+            review, after, pixmap, note = stage_arrival(view, after, posted["side"], "Air unit",
+                                                       **(arrival or {"ruling": ruling}))
+            supply["arrival_supply"] = review
+            description += f" · {note}"
+        else:
+            pixmap = face_pixmap(after, view.counter_project_dir)
         change = {"unit_id": key[1], "before": before, "after": after}
-        pixmap = face_pixmap(after, view.counter_project_dir)
         append_event(view.action_history, "air_rebuild", {
             "source_id": key[0], "unit_id": key[1], "side": posted["side"], "nation": posted["nation"],
             "service": posted["service"], "theatre": posted["theatre"], "model": posted["model"],
             "steps": new - old, "rate": rate, "cost": str(cost), "specialist_used": str(specialist_used),
-            "site": list(site), **allowance,
+            "site": list(site), **allowance, **supply, **factory_spending,
             "window": view.movement_window(), "ruling": ruling.strip(), "counter_changes": [change],
-        }, f"Rebuilt {after['name']} for {format_fraction(cost)} ARP")
+        }, description)
         view.apply_combat_counter_snapshots([change], "after", {key[1]: pixmap})
         view.stack_changed.emit()
         view.history_changed.emit()

@@ -7,7 +7,8 @@ from PySide6.QtWidgets import (
 )
 
 from game.ground_replacements import GroundReplacements, suggested_loss_basis
-from rules.replacements import BRANCHES, CARRIED_REDUCED, combat_credit, rebuild_cost, serialized
+from rules.national_operations import ACTIVE_OPERATIONS_SRP
+from rules.replacements import BRANCHES, CARRIED_REDUCED, NATIONAL_SRP_POOL, combat_credit, rebuild_cost, serialized
 from rules.sides import nationality_key
 from rules.turn_sequence import phasing_side
 
@@ -37,11 +38,17 @@ class GroundReplacementsDialog(QDialog):
         pools_layout = QVBoxLayout(pool_tab)
         pools_layout.addWidget(self.pools)
         self.donate_button = QPushButton("Donate From Selected Pool…")
+        self.receipt_button = QPushButton("Receive Scheduled SRPs…")
+        self.ship_button = QPushButton("Deliver From National Pool…")
         self.donate_button.setEnabled(False)
+        self.ship_button.setEnabled(False)
+        pools_layout.addWidget(self.receipt_button)
+        pools_layout.addWidget(self.ship_button)
         pools_layout.addWidget(self.donate_button)
-        tabs.addTab(pool_tab, "Theatre pools")
+        tabs.addTab(pool_tab, "Replacement pools")
         self.review_button = QPushButton("Review Selected Loss…")
         self.rebuild_button = QPushButton("Rebuild Selected Unit…")
+        self.transfer_button = QPushButton("Transfer Selected Dead Pile Entry…")
         self.priority_note = QLabel()
         self.priority_note.setWordWrap(True)
         for tab, listing, button, note in (
@@ -58,14 +65,19 @@ class GroundReplacementsDialog(QDialog):
                 column.addWidget(self.priority_note)
             column.addWidget(listing)
             column.addWidget(button)
+            if tab is rebuild_tab:
+                column.addWidget(self.transfer_button)
         self.review_button.clicked.connect(self.review)
         self.rebuild_button.clicked.connect(self.rebuild)
         self.pending.currentRowChanged.connect(lambda row: self.review_button.setEnabled(row >= 0))
-        self.candidates.currentRowChanged.connect(lambda row: self.rebuild_button.setEnabled(row >= 0))
+        self.candidates.currentItemChanged.connect(self.select_rebuild)
+        self.transfer_button.clicked.connect(self.transfer_dead)
         self.pending.itemDoubleClicked.connect(lambda _: self.review())
         self.candidates.itemDoubleClicked.connect(lambda _: self.rebuild())
         self.pools.currentItemChanged.connect(self.select_pool)
         self.donate_button.clicked.connect(self.donate)
+        self.receipt_button.clicked.connect(lambda: self.production())
+        self.ship_button.clicked.connect(self.ship)
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
         buttons.rejected.connect(self.reject)
         layout.addWidget(buttons)
@@ -84,7 +96,9 @@ class GroundReplacementsDialog(QDialog):
         self.candidates.clear()
         self.review_button.setEnabled(False)
         self.rebuild_button.setEnabled(False)
+        self.transfer_button.setEnabled(False)
         balances, posts, rebuilt = self.campaign.ledger()
+        self.posts, self.rebuilt = posts, rebuilt
         self.losses = self.campaign.losses()
         self.carried = self.campaign.carried_priority_losses(self.losses, posts, rebuilt)
         priority = self.campaign.political_priority(self.losses, posts, rebuilt)
@@ -131,9 +145,57 @@ class GroundReplacementsDialog(QDialog):
             if dialog.exec() == QDialog.DialogCode.Accepted:
                 self.refresh()
 
+    def select_rebuild(self, item, _previous):
+        self.rebuild_button.setEnabled(item is not None)
+        key = tuple(item.data(Qt.ItemDataRole.UserRole)) if item else None
+        posted = self.posts.get(key)
+        self.transfer_button.setEnabled(bool(
+            posted and not posted[0]["penal"] and key not in self.rebuilt and posted[1]["after"] is None))
+
+    def transfer_dead(self):
+        item = self.candidates.currentItem()
+        if item is None:
+            return
+        key = tuple(item.data(Qt.ItemDataRole.UserRole))
+        dialog = QDialog(self)
+        dialog.setWindowTitle("Transfer Dead Pile Entry")
+        form = QFormLayout(dialog)
+        destination, evidence = QLineEdit(), QLineEdit()
+        form.addRow("Receiving theatre", destination)
+        form.addRow("Reviewed receiving dead pile", evidence)
+        error = QLabel()
+        error.setWordWrap(True)
+        form.addRow(error)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
+        form.addRow(buttons)
+
+        def transfer():
+            try:
+                self.campaign.transfer_dead(key, destination.text(), evidence.text())
+            except ValueError as issue:
+                error.setText(str(issue))
+                return
+            dialog.accept()
+
+        buttons.accepted.connect(transfer)
+        buttons.rejected.connect(dialog.reject)
+        if dialog.exec() == QDialog.DialogCode.Accepted:
+            self.refresh()
+
     def select_pool(self, item, _previous):
         scope = item.data(Qt.ItemDataRole.UserRole) if item else None
-        self.donate_button.setEnabled(bool(scope and set(self.campaign.friendly_nations()) - {scope[1]}))
+        national = bool(scope and scope[3] == NATIONAL_SRP_POOL)
+        self.ship_button.setEnabled(national)
+        self.donate_button.setEnabled(bool(scope and not national and set(self.campaign.friendly_nations()) - {scope[1]}))
+
+    def production(self, scope=None):
+        if GroundProductionDialog(self.campaign, scope, self).exec() == QDialog.DialogCode.Accepted:
+            self.refresh()
+
+    def ship(self):
+        item = self.pools.currentItem()
+        if item and (scope := item.data(Qt.ItemDataRole.UserRole)):
+            self.production(tuple(scope))
 
     def donate(self):
         item = self.pools.currentItem()
@@ -141,6 +203,87 @@ class GroundReplacementsDialog(QDialog):
             dialog = DonateGroundSRPsDialog(self.campaign, tuple(scope), self)
             if dialog.exec() == QDialog.DialogCode.Accepted:
                 self.refresh()
+
+
+class GroundProductionDialog(QDialog):
+    def __init__(self, campaign, scope, parent=None):
+        super().__init__(parent)
+        self.campaign, self.scope = campaign, scope
+        self.setWindowTitle("Deliver Scheduled SRPs" if scope else "Receive Scheduled SRPs")
+        form = QFormLayout(self)
+        note = QLabel("Enter a completed transport and its charged capacity. One SRP is one SP of cargo before transport modifiers. "
+                      "Armour is motorised. Armour and Artillery have heavy equipment. Overseas deliveries need a port supply terminal."
+                      if scope else "Use the national OB or Replacement Schedule. Enter one due row at its exact fractional values.")
+        note.setWordWrap(True)
+        form.addRow(note)
+        self.reference, self.ruling = QLineEdit(), QLineEdit()
+        if scope:
+            form.addRow(QLabel(f"{scope[1]} · {scope[2]}"))
+            self.theatre = QLineEdit()
+            form.addRow("Receiving theatre", self.theatre)
+            self.mode = QComboBox()
+            for mode in ("Rail", "Sea", "Air"):
+                self.mode.addItem(mode, mode.lower())
+            form.addRow("Transport mode", self.mode)
+            self.overseas = QCheckBox("Allocate to the selected overseas port terminal")
+            form.addRow(self.overseas)
+        else:
+            self.nation, self.service = QComboBox(), QLineEdit()
+            for key, label in campaign.friendly_nations().items():
+                self.nation.addItem(label, key)
+            turn = campaign.view.turn_state
+            self.due = QLineEdit(f"{turn['year']} {turn['month']} {turn['half']}")
+            form.addRow("Nation", self.nation)
+            form.addRow("Service", self.service)
+            form.addRow("Due date (year month I/II)", self.due)
+            self.active_ops = QCheckBox("Use AX-REP monthly allowance and confirm active operations")
+            form.addRow(self.active_ops)
+        form.addRow("Unique transport manifest line" if scope else "Published source, page and schedule row", self.reference)
+        self.basis = {branch: QLineEdit("0") for branch in BRANCHES}
+        for branch, field in self.basis.items():
+            form.addRow(branch.replace("_", " ").capitalize(), field)
+        form.addRow("Delivery and capacity evidence" if scope else "Reviewed schedule and eligibility", self.ruling)
+        self.error = QLabel()
+        self.error.setWordWrap(True)
+        form.addRow(self.error)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
+        buttons.accepted.connect(self.apply)
+        buttons.rejected.connect(self.reject)
+        form.addRow(buttons)
+        if not scope:
+            self.nation.currentIndexChanged.connect(self.refresh_allowance)
+            self.active_ops.toggled.connect(self.refresh_allowance)
+            self.refresh_allowance()
+
+    def refresh_allowance(self, *_):
+        available = self.nation.currentData() in ACTIVE_OPERATIONS_SRP
+        self.active_ops.setVisible(available)
+        if not available:
+            self.active_ops.setChecked(False)
+        for field in (self.reference, *self.basis.values()):
+            field.setEnabled(not self.active_ops.isChecked())
+
+    def apply(self):
+        basis = {branch: field.text().strip() for branch, field in self.basis.items()}
+        ruling = self.ruling.text()
+        try:
+            if self.scope:
+                self.campaign.ship_production(self.scope, theatre=self.theatre.text(), mode=self.mode.currentData(),
+                                              overseas=self.overseas.isChecked(), manifest=self.reference.text(),
+                                              basis=basis, ruling=ruling)
+            else:
+                year, month, half = self.due.text().upper().split()
+                due = int(year), int(month), half
+                nation, service = self.nation.currentData(), self.service.text()
+                if self.active_ops.isChecked():
+                    self.campaign.receive_active_operations(nation, service, due=due, confirmed=True, ruling=ruling)
+                else:
+                    self.campaign.receive_production(nation, service, reference=self.reference.text(),
+                                                     due=due, basis=basis, ruling=ruling)
+        except ValueError as error:
+            self.error.setText(str(error))
+            return
+        self.accept()
 
 
 class DonateGroundSRPsDialog(QDialog):
@@ -237,7 +380,8 @@ class ReplacementForm(QDialog):
 
     def apply_ruling(self):
         try:
-            self.apply()
+            if self.apply() is False:
+                return
         except ValueError as error:
             self.error.setText(str(error))
             return
@@ -249,7 +393,10 @@ class ReviewGroundLossDialog(ReplacementForm):
         super().__init__(campaign, key, loss, parent)
         self.disposition = loss["disposition"]
         labels = {
+            "interned": "German internment under the Finnish armistice. No combat SRPs or political cost.",
             "review_required": "Review regular status and replacement isolation at the start of combat (15.H.1.b).",
+            "isolated": "No combat SRPs. The unit lacked a LOS in its Combat review (15.H.1.b and 16.A.3).",
+            "air_supply_isolated": "Air supply preserves Infantry SRPs for an isolated elimination. Review whether a friendly airbase was within the unit’s ground MSR (15.D.4.c).",
             "annihilated": "Annihilation gives no combat SRPs. Review OB eligibility for rebuilding separately.",
             "attacker_advanced": "Defender vacated and the attacker advanced. The default is no credit.",
             "retreat_stacking": "Forced overstack loss in retreat. Credit the branch loss directly (10.G.2.a.iii).",
@@ -262,8 +409,13 @@ class ReviewGroundLossDialog(ReplacementForm):
         self.form.addRow("Theatre", self.theatre)
         self.mode = QComboBox()
         choices = {
+            "interned": (("No credit · interned", "excluded"),),
             "review_required": (("Choose an eligibility ruling", None), ("Eligible · standard or national rate", "standard"),
                                 ("Ineligible · no credit", "excluded")),
+            "isolated": (("No credit · isolated", "excluded"),),
+            "air_supply_isolated": (("Review the airbase connection", None),
+                                    ("No friendly airbase within MSR · half Infantry credit", "air_supply_half"),
+                                    ("Friendly airbase within MSR · full Infantry credit", "air_supply_base")),
             "annihilated": (("No credit · annihilated", "excluded"),),
             "attacker_advanced": (("No credit · attacker advanced", "excluded"),
                                   ("Optional 25% of standard credit in Infantry", "quarter")),
@@ -317,7 +469,7 @@ class RebuildGroundUnitDialog(ReplacementForm):
             self.carried_pool = QComboBox()
             identity = "axis", "germany", nationality_key(loss["service"])
             for scope, balance in sorted(balances.items()):
-                if scope[:3] == identity:
+                if scope[:3] == identity and scope[3] != NATIONAL_SRP_POOL:
                     self.carried_pool.addItem(f"{scope[3]} · {summarize(balance)}", scope)
             self.form.addRow("German service theatre pool", self.carried_pool)
             post = {"nation": "germany", "penal": False}
@@ -343,6 +495,7 @@ class RebuildGroundUnitDialog(ReplacementForm):
                              ("German fully motorised MA 16 Panzer division", "panzer16")):
             self.heavy_class.addItem(label, value)
         self.heavy = QLineEdit("0")
+        self.use_local_factory = QCheckBox("Use matching isolated factory output with a direct supply route")
         if self.penal:
             self.add_note(f"Free Penal return from Game Turn {loss['window'][0] + 2} under 10.E.4.")
             self.heavy_class.hide()
@@ -350,6 +503,8 @@ class RebuildGroundUnitDialog(ReplacementForm):
         else:
             self.form.addRow("Heavy Armour class", self.heavy_class)
             self.form.addRow("Heavy Armour SRP substituted", self.heavy)
+            if post["nation"] == "soviet union":
+                self.form.addRow(self.use_local_factory)
             self.add_basis("Review the full-strength unit cost. C16 halves the cost for a single strength step.",
                            serialized(loss["price"]) if loss["price"] is not None else {})
         self.finish_form("Confirm Rebuild")
@@ -371,6 +526,17 @@ class RebuildGroundUnitDialog(ReplacementForm):
 
     def apply(self):
         scope = self.carried_pool.currentData() if self.carried_pool is not None else None
+        arrival = None
+        if not self.live:
+            from game.arrival_supply_dialog import review_arrival
+            from rules.turn_sequence import phasing_side
+
+            view = self.campaign.view
+            arrival = review_arrival(view, view.selected_hex_key, phasing_side(view.turn_state), "Ground unit", self,
+                                     ruling=self.ruling.text())
+            if arrival is None:
+                return False
         self.campaign.rebuild(self.key, target_status=self.target.currentText(), basis=self.basis_values(),
                               heavy=self.heavy.text(), heavy_class=self.heavy_class.currentData(), ruling=self.ruling.text(),
-                              carried_scope=tuple(scope) if scope else None)
+                              carried_scope=tuple(scope) if scope else None, arrival=arrival,
+                              use_local_factory=self.use_local_factory.isChecked())

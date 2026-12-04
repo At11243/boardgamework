@@ -1,0 +1,2454 @@
+{
+  "source": "native_ob_central_european_option_sites_20261203",
+  "scope": "June II 1941 guided placement hexes and first connected approaches. No opening scenario rows or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    150,
+    152,
+    153,
+    154,
+    155,
+    156,
+    157,
+    160
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29290,
+    "terrain_verified": 29704,
+    "details_verified": 29340,
+    "transport_verified": 30649
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29292,
+    "terrain_verified": 29704,
+    "details_verified": 29343,
+    "transport_verified": 30654
+  },
+  "remaining_playable": 5010,
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        2,
+        42
+      ],
+      "reference": "FB-OF:0748",
+      "before": {
+        "weather_zone": "GP5",
+        "starting_nation": "Germany",
+        "hexsides": {
+          "4": {
+            "border": "International Border"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "border": "International Border"
+          },
+          "5": {
+            "border": "International Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 150,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OG",
+        0,
+        42
+      ],
+      "reference": "FB-OG:0600",
+      "before": {
+        "weather_zone": "GP5",
+        "starting_nation": "Poland"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 150,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        1,
+        41
+      ],
+      "reference": "FB-OF:0649",
+      "priority": "option",
+      "ob_sources": [
+        {
+          "id": "axis-schwabenland",
+          "unit": "Schwabenland",
+          "source": "axis",
+          "printed_page": 6,
+          "pdf_page": 7,
+          "reference": "OF:0649",
+          "label": "Gdynia",
+          "map_evidence": "Map 8 prints the Great Port of Gdynia at OF:0649. Kiel is a named off-map port in the Germany Holding Box.",
+          "condition": null
+        },
+        {
+          "id": "axis-schleswig-holstein-237606",
+          "unit": "Schleswig-Holstein",
+          "source": "axis",
+          "printed_page": 7,
+          "pdf_page": 8,
+          "reference": "OF:0649",
+          "label": "Gdynia",
+          "map_evidence": "Map 8 FB labels Gdynia at 0649 and shows the black Great Port anchor with Naval Base 1 and Shipyard C. The OB writes OFx:0649.",
+          "condition": null
+        },
+        {
+          "id": "axis-schlesien-237605",
+          "unit": "Schlesien",
+          "source": "axis",
+          "printed_page": 7,
+          "pdf_page": 8,
+          "reference": "OF:0649",
+          "label": "Gdynia",
+          "map_evidence": "Map 8 FB labels Gdynia at 0649 and shows the black Great Port anchor with Naval Base 1 and Shipyard C. The OB writes OFx:0649.",
+          "condition": null
+        },
+        {
+          "id": "axis-koln-237620",
+          "unit": "Koln",
+          "source": "axis",
+          "printed_page": 7,
+          "pdf_page": 8,
+          "reference": "OF:0649",
+          "label": "Gdynia",
+          "map_evidence": "Map 8 FB labels Gdynia at 0649 and shows the black Great Port anchor with Naval Base 1 and Shipyard C. The OB writes OFx:0649.",
+          "condition": null
+        },
+        {
+          "id": "axis-nurnberg-237623",
+          "unit": "Nurnberg",
+          "source": "axis",
+          "printed_page": 7,
+          "pdf_page": 8,
+          "reference": "OF:0649",
+          "label": "Gdynia",
+          "map_evidence": "Map 8 FB labels Gdynia at 0649 and shows the black Great Port anchor with Naval Base 1 and Shipyard C. The OB writes OFx:0649.",
+          "condition": null
+        },
+        {
+          "id": "axis-mowe-2-reduced-237700",
+          "unit": "Mowe-2 reduced",
+          "source": "axis",
+          "printed_page": 7,
+          "pdf_page": 8,
+          "reference": "OF:0649",
+          "label": "Gdynia",
+          "map_evidence": "Map 8 FB labels Gdynia at 0649 and shows the black Great Port anchor with Naval Base 1 and Shipyard C. The OB writes OFx:0649.",
+          "condition": null
+        },
+        {
+          "id": "axis-r-1-237706",
+          "unit": "R-1",
+          "source": "axis",
+          "printed_page": 7,
+          "pdf_page": 8,
+          "reference": "OF:0649",
+          "label": "Gdynia",
+          "map_evidence": "Map 8 FB labels Gdynia at 0649 and shows the black Great Port anchor with Naval Base 1 and Shipyard C. The OB writes OFx:0649.",
+          "condition": null
+        },
+        {
+          "id": "axis-r-2-237707",
+          "unit": "R-2",
+          "source": "axis",
+          "printed_page": 7,
+          "pdf_page": 8,
+          "reference": "OF:0649",
+          "label": "Gdynia",
+          "map_evidence": "Map 8 FB labels Gdynia at 0649 and shows the black Great Port anchor with Naval Base 1 and Shipyard C. The OB writes OFx:0649.",
+          "condition": null
+        },
+        {
+          "id": "axis-r25-b-237716",
+          "unit": "R25-B",
+          "source": "axis",
+          "printed_page": 7,
+          "pdf_page": 8,
+          "reference": "OF:0649",
+          "label": "Gdynia",
+          "map_evidence": "Map 8 FB labels Gdynia at 0649 and shows the black Great Port anchor with Naval Base 1 and Shipyard C. The OB writes OFx:0649.",
+          "condition": null
+        },
+        {
+          "id": "axis-s18-237720",
+          "unit": "S18",
+          "source": "axis",
+          "printed_page": 7,
+          "pdf_page": 8,
+          "reference": "OF:0649",
+          "label": "Gdynia",
+          "map_evidence": "Map 8 FB labels Gdynia at 0649 and shows the black Great Port anchor with Naval Base 1 and Shipyard C. The OB writes OFx:0649.",
+          "condition": null
+        },
+        {
+          "id": "axis-emden-237618",
+          "unit": "Emden",
+          "source": "axis",
+          "printed_page": 7,
+          "pdf_page": 8,
+          "reference": "OF:0649",
+          "label": "Gdynia",
+          "map_evidence": "Map 8 FB labels Gdynia at 0649 and shows the black Great Port anchor with Naval Base 1 and Shipyard C. The OB writes OFx:0649.",
+          "condition": null
+        },
+        {
+          "id": "axis-gdynia-landing-craft-1-of-2-237724",
+          "unit": "Gdynia Landing Craft 1 of 2",
+          "source": "axis",
+          "printed_page": 7,
+          "pdf_page": 8,
+          "reference": "OF:0649",
+          "label": "Gdynia",
+          "map_evidence": "Map 8 FB labels Gdynia at 0649 and shows the black Great Port anchor with Naval Base 1 and Shipyard C. The OB writes OFx:0649.",
+          "condition": null
+        },
+        {
+          "id": "axis-gdynia-landing-craft-2-of-2-237724",
+          "unit": "Gdynia Landing Craft 2 of 2",
+          "source": "axis",
+          "printed_page": 7,
+          "pdf_page": 8,
+          "reference": "OF:0649",
+          "label": "Gdynia",
+          "map_evidence": "Map 8 FB labels Gdynia at 0649 and shows the black Great Port anchor with Naval Base 1 and Shipyard C. The OB writes OFx:0649.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_option_central\\read-150.png",
+      "native_panel_sha256": "2ace9e3a20f0e1a6cf3b0aa2fa1538e727cbff4f9e4a3916e74d6bcf46e3911e",
+      "native_context": "tmp\\map_opening_option_central\\context-150.png",
+      "native_context_sha256": "045ba0502bb8f6315c2ad4042c825ca319aeeac9c01b98b75d740f7a3ef001fe",
+      "native_observation": "Gdynia’s stippling surrounds the separately saved Great Port. Paired black rail runs southeast and northwest, and a thinner black rail branch runs west. The printed southeast frontier and northwest stream are clear; the coast and relief remain pending.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OG",
+            0,
+            43
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            1,
+            42
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            2,
+            42
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            2,
+            41
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            1,
+            40
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OG",
+            0,
+            42
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "GP5",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_fixed_multi_nation_20261128",
+        "port": {
+          "name": "Gdynia",
+          "type": "Great Port",
+          "facilities": "Present",
+          "anchorage": "Unknown",
+          "naval_base_type": "1",
+          "shipbuilding_capacity": "C"
+        },
+        "port_component_verification_source": "opening_setup_visual_gdynia_20261128",
+        "starting_nation": "Germany"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "border": "International Border"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        },
+        "settlement": {
+          "type": "Major City",
+          "name": "Gdynia"
+        },
+        "settlement_component_verification_source": "native_ob_central_european_option_sites_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_central_european_option_sites_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        12,
+        36
+      ],
+      "reference": "FB-OF:0138",
+      "before": {
+        "weather_zone": "GP4",
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Poland"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 152,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        11,
+        35
+      ],
+      "reference": "FB-OF:0039",
+      "priority": "option",
+      "ob_sources": [
+        {
+          "id": "axis-poznan-429-security-237142",
+          "unit": "Poznan · 429 Security",
+          "source": "axis",
+          "printed_page": 8,
+          "pdf_page": 9,
+          "reference": "OF:0039",
+          "label": "Poznan",
+          "map_evidence": "Map 8 prints Poznan and the hex number 0039 together.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_option_central\\read-152.png",
+      "native_panel_sha256": "44676416bf60200001b7799bee41c7fdcde0a931d176ee2dca4a4e9c2a64fb8e",
+      "native_context": "tmp\\map_opening_option_central\\context-152.png",
+      "native_context_sha256": "3e3d6fa91fedeb9bbbeccd03023f480ccd75e1d9373397f205b420285a8d84fa",
+      "native_observation": "Poznań’s major city crosses six rail or road arms. The paired black rails extend in five directions; the rough paired road runs southeast to Śrem. The thin southeastern Warta meets two earlier opposing conflicts and its north side stays pending.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            10,
+            36
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            11,
+            36
+          ],
+          "existing_positive": {
+            "waterway": "Minor River",
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            12,
+            36
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            12,
+            35
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            11,
+            34
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            10,
+            35
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "GP4",
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_fixed_multi_nation_20261128",
+        "hexsides": {
+          "1": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Poland"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          }
+        },
+        "settlement": {
+          "type": "Major City",
+          "name": "Poznań"
+        },
+        "settlement_component_verification_source": "native_ob_central_european_option_sites_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_central_european_option_sites_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        15,
+        46
+      ],
+      "reference": "FB-OF:1135",
+      "before": {
+        "weather_zone": "CC13",
+        "hexsides": {
+          "1": {
+            "waterway": "Major River"
+          }
+        },
+        "starting_nation": "Poland"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "waterway": "Major River"
+          },
+          "0": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 153,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        14,
+        46
+      ],
+      "reference": "FB-OF:1136",
+      "before": {
+        "weather_zone": "CC13",
+        "hexsides": {
+          "5": {
+            "border": "Internal Border"
+          },
+          "4": {
+            "border": "Internal Border"
+          },
+          "0": {
+            "border": "Internal Border",
+            "waterway": "Major River"
+          }
+        },
+        "starting_nation": "Poland"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "Internal Border"
+          },
+          "4": {
+            "border": "Internal Border"
+          },
+          "0": {
+            "border": "Internal Border",
+            "waterway": "Major River"
+          },
+          "1": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 153,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        14,
+        47
+      ],
+      "reference": "FB-OF:1236",
+      "priority": "option",
+      "ob_sources": [
+        {
+          "id": "axis-kavallerie-brigade-reduced-237521",
+          "unit": "Kavallerie Brigade reduced",
+          "source": "axis",
+          "printed_page": 8,
+          "pdf_page": 9,
+          "reference": "OF:1236",
+          "label": "Warsaw",
+          "map_evidence": "Map 8 prints Warszawa and the hex number 1236 together.",
+          "condition": null
+        },
+        {
+          "id": "axis-rtr-stdt-2-security-cavalry-237595",
+          "unit": "Rtr Stdt 2 Security Cavalry",
+          "source": "axis",
+          "printed_page": 8,
+          "pdf_page": 9,
+          "reference": "OF:1236",
+          "label": "Warsaw",
+          "map_evidence": "Map 8 prints Warszawa and the hex number 1236 together.",
+          "condition": null
+        },
+        {
+          "id": "axis-warschau-police-regiment-237586",
+          "unit": "Warschau Police Regiment",
+          "source": "axis",
+          "printed_page": 8,
+          "pdf_page": 9,
+          "reference": "OF:1236",
+          "label": "Warsaw",
+          "map_evidence": "Map 8 prints Warszawa and the hex number 1236 together.",
+          "condition": null
+        },
+        {
+          "id": "axis-wach-regiment-warschau-237120",
+          "unit": "Wach Regiment Warschau",
+          "source": "axis",
+          "printed_page": 8,
+          "pdf_page": 9,
+          "reference": "OF:1236",
+          "label": "Warsaw",
+          "map_evidence": "Map 8 prints Warszawa and the hex number 1236 together.",
+          "condition": null
+        },
+        {
+          "id": "axis-ofk-wrsch-security-brigade-237163",
+          "unit": "OFK Wrsch Security Brigade",
+          "source": "axis",
+          "printed_page": 8,
+          "pdf_page": 9,
+          "reference": "OF:1236",
+          "label": "Warsaw",
+          "map_evidence": "Map 8 prints Warszawa and the hex number 1236 together.",
+          "condition": null
+        },
+        {
+          "id": "axis-ost-armoured-battalion-236087",
+          "unit": "Ost Armoured Battalion",
+          "source": "axis",
+          "printed_page": 8,
+          "pdf_page": 9,
+          "reference": "OF:1236",
+          "label": "Warsaw",
+          "map_evidence": "Map 8 prints Warszawa and the hex number 1236 together.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_option_central\\read-153.png",
+      "native_panel_sha256": "db34b92d685a7f21289b3651a570505e79f6616773f5aa2acce41e29ab5ae108",
+      "native_context": "tmp\\map_opening_option_central\\context-153.png",
+      "native_context_sha256": "e10580b6e5e8b10c485bf67e021a46da0ad39e1b940c8321ded52c2ad7323890",
+      "native_observation": "The major city stippling lies along the broad Vistula. Its southwest and west branches match on both boards, and a paired black rail crosses west to the adjoining city area. Four other paired rail entries already match. The separate diamond is over the western edge.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            13,
+            47
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            14,
+            48
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            15,
+            47
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            15,
+            46
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            14,
+            46
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            13,
+            46
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC13",
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_fixed_multi_nation_20261128",
+        "starting_nation": "Poland"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "waterway": "Major River"
+          },
+          "4": {
+            "waterway": "Major River"
+          }
+        },
+        "settlement": {
+          "type": "Major City",
+          "name": "Warszawa"
+        },
+        "settlement_component_verification_source": "native_ob_central_european_option_sites_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_central_european_option_sites_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_central_european_option_sites_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        23,
+        39
+      ],
+      "reference": "FB-OF:0427",
+      "before": {
+        "weather_zone": "CC13",
+        "starting_nation": "Germany",
+        "settlement": {
+          "name": "Hindenburg",
+          "type": "Major City"
+        },
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "Map 8 native artwork and UICFB PDF p4"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "fortification": "Fortifications"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 154,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        40
+      ],
+      "reference": "FB-OF:0528",
+      "before": {
+        "weather_zone": "CC13",
+        "starting_nation": "Poland",
+        "settlement": {
+          "name": "Bytom",
+          "type": "Major City"
+        },
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "Map 8 native artwork and UICFB PDF p4"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "fortification": "Fortifications",
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 154,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        23,
+        40
+      ],
+      "reference": "FB-OF:0527",
+      "priority": "option",
+      "ob_sources": [
+        {
+          "id": "axis-432-security-brigade-237144",
+          "unit": "432 Security Brigade",
+          "source": "axis",
+          "printed_page": 8,
+          "pdf_page": 9,
+          "reference": "OF:0527",
+          "label": "Katowice",
+          "map_evidence": "Map 8 prints Katowice and the hex number 0527 together.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_option_central\\read-154.png",
+      "native_panel_sha256": "bc9c098701195531b02912f235916453064c06d285705b879da50caffbf4e346",
+      "native_context": "tmp\\map_opening_option_central\\context-154.png",
+      "native_context_sha256": "0c4dea59239e7a8be017136a316e0f6339cff22b4a85f4418552452d182a2db7",
+      "native_observation": "Katowice has central stippling and a distinct unboxed anchor east of the rail junction. Three black paired rails leave northeast, southeast and southwest. The western and northwestern triangle works and a northwestern narrow water crossing are visible. Other arms and historical relief remain pending.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            22,
+            41
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            23,
+            41
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            24,
+            41
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            24,
+            40
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            23,
+            39
+          ],
+          "existing_positive": {
+            "fortification": "Fortifications"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            22,
+            40
+          ],
+          "existing_positive": {
+            "fortification": "Fortifications",
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC13",
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_fixed_multi_nation_20261128",
+        "starting_nation": "Poland"
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "fortification": "Fortifications"
+          },
+          "5": {
+            "fortification": "Fortifications",
+            "waterway": "Minor River"
+          }
+        },
+        "settlement": {
+          "type": "Major City",
+          "name": "Katowice"
+        },
+        "settlement_component_verification_source": "native_ob_central_european_option_sites_20261203",
+        "port": {
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "shipbuilding_capacity": null,
+          "type": "Small Port",
+          "name": "Katowice",
+          "naval_base_type": null
+        },
+        "port_component_verification_source": "native_ob_central_european_option_sites_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        25,
+        42
+      ],
+      "reference": "FB-OF:0725",
+      "priority": "option",
+      "ob_sources": [
+        {
+          "id": "axis-krakow-krakow-security-237579",
+          "unit": "Krakow · Krakow Security",
+          "source": "axis",
+          "printed_page": 8,
+          "pdf_page": 9,
+          "reference": "OF:0725",
+          "label": "Krakow",
+          "map_evidence": "Map 8 prints Krakow and the hex number 0725 together.",
+          "condition": null
+        },
+        {
+          "id": "axis-krakow-ofk-krakow-security-237162",
+          "unit": "Krakow · OFK Krakow Security",
+          "source": "axis",
+          "printed_page": 8,
+          "pdf_page": 9,
+          "reference": "OF:0725",
+          "label": "Krakow",
+          "map_evidence": "Map 8 prints Krakow and the hex number 0725 together.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_option_central\\read-155.png",
+      "native_panel_sha256": "8029efcf841262137322d89583bbaa7a41293e8f65d7d6d9afe9eeee6b4a232a",
+      "native_context": "tmp\\map_opening_option_central\\context-155.png",
+      "native_context_sha256": "a277d0b19cd7dfe767505de64e9224a796c12142d56017fcf17edbf4b4a97d4f",
+      "native_observation": "Four continuous paired black rails and the dashed southeast Track match the saved lines. Krakow’s stippling and the separate Płaszów diamond share the hex; the old east border claim needs correction.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            24,
+            43
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            25,
+            43
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            26,
+            43
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            26,
+            42
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            25,
+            41
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            24,
+            42
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC13",
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_fixed_multi_nation_20261128",
+        "hexsides": {
+          "1": {
+            "border": "International Border"
+          },
+          "0": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "border": "International Border"
+          },
+          "5": {
+            "border": "International Border"
+          }
+        },
+        "starting_nation": "Poland"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_central_european_option_sites_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        32,
+        45
+      ],
+      "reference": "FB-OF:1018",
+      "before": {
+        "weather_zone": "CC6",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "border": "International Border"
+          }
+        },
+        "starting_nation": "Slovakia"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "border": "International Border"
+          },
+          "0": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 156,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        31,
+        45
+      ],
+      "reference": "FB-OF:1019",
+      "priority": "option",
+      "ob_sources": [
+        {
+          "id": "minor-axis-slovak-sff-corps-hq-238785",
+          "unit": "Slovak SFF Corps HQ",
+          "source": "minor_axis",
+          "printed_page": 38,
+          "pdf_page": 39,
+          "reference": "OF:1019",
+          "label": "Preschau",
+          "map_evidence": "Map 8 prints Preschau and the hex number 1019 together.",
+          "condition": null
+        },
+        {
+          "id": "minor-axis-slovak-2-infantry-division-238796",
+          "unit": "Slovak 2 Infantry Division",
+          "source": "minor_axis",
+          "printed_page": 38,
+          "pdf_page": 39,
+          "reference": "OF:1019",
+          "label": "Preschau",
+          "map_evidence": "Map 8 prints Preschau and the hex number 1019 together.",
+          "condition": null
+        },
+        {
+          "id": "minor-axis-slovak-12-heavy-artillery-regiment-238773",
+          "unit": "Slovak 12 Heavy Artillery Regiment",
+          "source": "minor_axis",
+          "printed_page": 38,
+          "pdf_page": 39,
+          "reference": "OF:1019",
+          "label": "Preschau",
+          "map_evidence": "Map 8 prints Preschau and the hex number 1019 together.",
+          "condition": null
+        },
+        {
+          "id": "minor-axis-rapid-mechanised-regiment-238776",
+          "unit": "Rapid Mechanised Regiment",
+          "source": "minor_axis",
+          "printed_page": 38,
+          "pdf_page": 39,
+          "reference": "OF:1019",
+          "label": "Preschau",
+          "map_evidence": "Map 8 prints Preschau and the hex number 1019 together.",
+          "condition": null
+        },
+        {
+          "id": "minor-axis-seac-light-armour-battalion-238775",
+          "unit": "SEAC Light Armour Battalion",
+          "source": "minor_axis",
+          "printed_page": 38,
+          "pdf_page": 39,
+          "reference": "OF:1019",
+          "label": "Preschau",
+          "map_evidence": "Map 8 prints Preschau and the hex number 1019 together.",
+          "condition": null
+        },
+        {
+          "id": "minor-axis-slovak-2-training-regiment-238801",
+          "unit": "Slovak 2 Training Regiment",
+          "source": "minor_axis",
+          "printed_page": 38,
+          "pdf_page": 39,
+          "reference": "OF:1019",
+          "label": "Preschau",
+          "map_evidence": "Map 8 prints Preschau and the hex number 1019 together.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_option_central\\read-156.png",
+      "native_panel_sha256": "1051c61aacce1c53d770743fa33955053c6e499b1a9782dee23663ca21e66ab7",
+      "native_context": "tmp\\map_opening_option_central\\context-156.png",
+      "native_context_sha256": "124f5137ab18a15da0fec03e3528ac55ce8c2175f739b59332aaaaa708b89936",
+      "native_observation": "The hollow town circle and the narrow river on the southwest face are clear. Ground and the other five sides show no further marks. Existing rail classes and geometry conflict with several of the four actual branches.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            30,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            31,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            32,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            32,
+            45
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            31,
+            44
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            30,
+            45
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC13",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_fixed_multi_nation_20261128",
+        "starting_nation": "Slovakia"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "settlement": {
+          "type": "Large Town",
+          "name": "Preschau"
+        },
+        "settlement_component_verification_source": "native_ob_central_european_option_sites_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_central_european_option_sites_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        34,
+        46
+      ],
+      "reference": "FB-OF:1116",
+      "before": {
+        "weather_zone": "CC6",
+        "starting_nation": "Hungary",
+        "hexsides": {
+          "0": {
+            "border": "International Border"
+          },
+          "1": {
+            "border": "Future Border"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "border": "International Border"
+          },
+          "1": {
+            "border": "Future Border"
+          },
+          "5": {
+            "border": "Future Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 157,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        34,
+        45
+      ],
+      "reference": "FB-OF:1016",
+      "before": {
+        "weather_zone": "CC6",
+        "starting_nation": "Hungary",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "border": "Future Border"
+          },
+          "3": {
+            "border": "Internal Border"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "border": "Future Border"
+          },
+          "3": {
+            "border": "Internal Border"
+          },
+          "0": {
+            "border": "Future Border",
+            "fortification": "Fortifications"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 157,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        32,
+        45
+      ],
+      "reference": "FB-OF:1018",
+      "before": {
+        "weather_zone": "CC6",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "border": "International Border"
+          },
+          "0": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Slovakia"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "border": "International Border"
+          },
+          "0": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "border": "International Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 157,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        33,
+        45
+      ],
+      "reference": "FB-OF:1017",
+      "priority": "option",
+      "ob_sources": [
+        {
+          "id": "minor_axis-238186",
+          "unit": "22 Infantry Division",
+          "source": "minor_axis",
+          "printed_page": 9,
+          "pdf_page": 10,
+          "reference": "OF:1017",
+          "label": "Kosice",
+          "map_evidence": "Map 8 prints Kosice at OF:1017.",
+          "condition": null
+        },
+        {
+          "id": "minor_axis-238187",
+          "unit": "23 Infantry Division",
+          "source": "minor_axis",
+          "printed_page": 9,
+          "pdf_page": 10,
+          "reference": "OF:1017",
+          "label": "Kosice",
+          "map_evidence": "Map 8 prints Kosice at OF:1017.",
+          "condition": null
+        },
+        {
+          "id": "minor_axis-238262",
+          "unit": "24 Infantry Brigade",
+          "source": "minor_axis",
+          "printed_page": 9,
+          "pdf_page": 10,
+          "reference": "OF:1017",
+          "label": "Kosice",
+          "map_evidence": "Map 8 prints Kosice at OF:1017.",
+          "condition": null
+        },
+        {
+          "id": "minor_axis-238114",
+          "unit": "VIII C Engineer Battalion",
+          "source": "minor_axis",
+          "printed_page": 9,
+          "pdf_page": 10,
+          "reference": "OF:1017",
+          "label": "Kosice",
+          "map_evidence": "Map 8 prints Kosice at OF:1017.",
+          "condition": null
+        },
+        {
+          "id": "minor_axis-238131",
+          "unit": "VIII C Construction Battalion",
+          "source": "minor_axis",
+          "printed_page": 9,
+          "pdf_page": 10,
+          "reference": "OF:1017",
+          "label": "Kosice",
+          "map_evidence": "Map 8 prints Kosice at OF:1017.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_option_central\\read-157.png",
+      "native_panel_sha256": "3ba03df83721ef58e8a495397be834ba4c94e2ba09913be79cfc0d6fa3918fe5",
+      "native_context": "tmp\\map_opening_option_central\\context-157.png",
+      "native_context_sha256": "b88de3ae215b738f5fde1a40210107f74c61b57521f38f7f1d932f04123dfc23",
+      "native_observation": "The ringed Kosice city receives a paired black railway from the northwest. Continuous northwest frontier and separated Future Border squares at the southern faces are distinct. A row of triangles runs along the southwest; the west continuation needs a protected correction.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            32,
+            46
+          ],
+          "existing_positive": {
+            "waterway": "Minor River",
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            33,
+            46
+          ],
+          "existing_positive": {
+            "waterway": "Minor River",
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            34,
+            46
+          ],
+          "existing_positive": {
+            "border": "Future Border"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            34,
+            45
+          ],
+          "existing_positive": {
+            "border": "Future Border",
+            "fortification": "Fortifications"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            33,
+            44
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            32,
+            45
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC6",
+        "hexsides": {
+          "0": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "1": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          }
+        },
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_map8_map11_visual_20261129",
+        "starting_nation": "Hungary"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "1": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "2": {
+            "border": "Future Border"
+          },
+          "3": {
+            "border": "Future Border",
+            "fortification": "Fortifications"
+          },
+          "5": {
+            "border": "International Border"
+          }
+        },
+        "settlement": {
+          "type": "Small City",
+          "name": "Kosice"
+        },
+        "settlement_component_verification_source": "native_ob_central_european_option_sites_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        44,
+        41
+      ],
+      "reference": "FB-OF:0606",
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Hungary"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 160,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        45,
+        41
+      ],
+      "reference": "FB-OF:0605",
+      "before": {
+        "weather_zone": "MW",
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          }
+        },
+        "starting_nation": "Hungary"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          },
+          "4": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 160,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        46,
+        41
+      ],
+      "reference": "FB-OF:0604",
+      "before": {
+        "weather_zone": "MW",
+        "hexsides": {
+          "2": {
+            "border": "International Border"
+          }
+        },
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "border": "International Border"
+          },
+          "5": {
+            "border": "International Border",
+            "waterway": "Major River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 160,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        46,
+        40
+      ],
+      "reference": "FB-OF:0504",
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Hungary",
+        "hexsides": {
+          "5": {
+            "border": "Future Border"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "Future Border"
+          },
+          "0": {
+            "border": "Future Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 160,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        45,
+        40
+      ],
+      "reference": "FB-OF:0505",
+      "priority": "option",
+      "ob_sources": [
+        {
+          "id": "minor_axis-238152",
+          "unit": "V Corps HQ",
+          "source": "minor_axis",
+          "printed_page": 8,
+          "pdf_page": 9,
+          "reference": "OF:0505",
+          "label": "Szeged",
+          "map_evidence": "Map 8 prints Szeged at OF:0505.",
+          "condition": null
+        },
+        {
+          "id": "minor_axis-238177",
+          "unit": "13 Infantry Division",
+          "source": "minor_axis",
+          "printed_page": 8,
+          "pdf_page": 9,
+          "reference": "OF:0505",
+          "label": "Szeged",
+          "map_evidence": "Map 8 prints Szeged at OF:0505.",
+          "condition": null
+        },
+        {
+          "id": "minor_axis-238178",
+          "unit": "14 Infantry Division",
+          "source": "minor_axis",
+          "printed_page": 8,
+          "pdf_page": 9,
+          "reference": "OF:0505",
+          "label": "Szeged",
+          "map_evidence": "Map 8 prints Szeged at OF:0505.",
+          "condition": null
+        },
+        {
+          "id": "minor_axis-238179",
+          "unit": "15 Infantry Division",
+          "source": "minor_axis",
+          "printed_page": 8,
+          "pdf_page": 9,
+          "reference": "OF:0505",
+          "label": "Szeged",
+          "map_evidence": "Map 8 prints Szeged at OF:0505.",
+          "condition": null
+        },
+        {
+          "id": "minor_axis-238064",
+          "unit": "V C Heavy Artillery Battalion",
+          "source": "minor_axis",
+          "printed_page": 8,
+          "pdf_page": 9,
+          "reference": "OF:0505",
+          "label": "Szeged",
+          "map_evidence": "Map 8 prints Szeged at OF:0505.",
+          "condition": null
+        },
+        {
+          "id": "minor_axis-238111",
+          "unit": "V C Engineer Battalion",
+          "source": "minor_axis",
+          "printed_page": 8,
+          "pdf_page": 9,
+          "reference": "OF:0505",
+          "label": "Szeged",
+          "map_evidence": "Map 8 prints Szeged at OF:0505.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_option_central\\read-160.png",
+      "native_panel_sha256": "1db60ed74b0740907d8585bde930f41c71c27cdd3365a5ef474753894a56fc9a",
+      "native_context": "tmp\\map_opening_option_central\\context-160.png",
+      "native_context_sha256": "2456c35c918787fadb4ea3a7cbfcecb73dfa32a79e4e414ff94ea500afaf1d39",
+      "native_observation": "The Szeged urban stippling meets four single barred black rails and a smooth gray road. Narrow northern and eastern water joins the wider southeastern river, with a continuous international border southeast and separated Future Border squares southwest.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            44,
+            41
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            45,
+            41
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            46,
+            41
+          ],
+          "existing_positive": {
+            "border": "International Border",
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            46,
+            40
+          ],
+          "existing_positive": {
+            "border": "Future Border"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            45,
+            39
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            44,
+            40
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_map8_map11_visual_20261129",
+        "starting_nation": "Hungary",
+        "settlement": {
+          "name": "Szeged",
+          "type": "Major City"
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "border": "International Border",
+            "waterway": "Major River"
+          },
+          "3": {
+            "border": "Future Border"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_central_european_option_sites_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_central_european_option_sites_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    }
+  ],
+  "connections_added": [
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        1,
+        41
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        2,
+        42
+      ],
+      "target_side": 5,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-OF:0649",
+      "target_reference": "FB-OF:0748",
+      "review_case": 150
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        1,
+        41
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        1,
+        40
+      ],
+      "target_side": 1,
+      "type": "Low Capacity Railway",
+      "source_reference": "FB-OF:0649",
+      "target_reference": "FB-OF:0549",
+      "review_case": 150
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        1,
+        41
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 8",
+        "FB-OG",
+        0,
+        42
+      ],
+      "target_side": 2,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-OF:0649",
+      "target_reference": "FB-OG:0600",
+      "review_case": 150
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        11,
+        35
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        12,
+        36
+      ],
+      "target_side": 5,
+      "type": "Gravel Road",
+      "source_reference": "FB-OF:0039",
+      "target_reference": "FB-OF:0138",
+      "review_case": 152
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        11,
+        35
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        12,
+        35
+      ],
+      "target_side": 0,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-OF:0039",
+      "target_reference": "FB-OF:0038",
+      "review_case": 152
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        11,
+        35
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        11,
+        34
+      ],
+      "target_side": 1,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-OF:0039",
+      "target_reference": "FB-OF:-139",
+      "review_case": 152
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        14,
+        47
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        14,
+        46
+      ],
+      "target_side": 1,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-OF:1236",
+      "target_reference": "FB-OF:1136",
+      "review_case": 153
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        23,
+        40
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        41
+      ],
+      "target_side": 3,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-OF:0527",
+      "target_reference": "FB-OF:0628",
+      "review_case": 154
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        23,
+        40
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        24,
+        41
+      ],
+      "target_side": 5,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-OF:0527",
+      "target_reference": "FB-OF:0626",
+      "review_case": 154
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        23,
+        40
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        24,
+        40
+      ],
+      "target_side": 0,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-OF:0527",
+      "target_reference": "FB-OF:0526",
+      "review_case": 154
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        33,
+        45
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        32,
+        45
+      ],
+      "target_side": 2,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-OF:1017",
+      "target_reference": "FB-OF:1018",
+      "review_case": 157
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        45,
+        40
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        44,
+        41
+      ],
+      "target_side": 3,
+      "type": "Low Capacity Railway",
+      "source_reference": "FB-OF:0505",
+      "target_reference": "FB-OF:0606",
+      "review_case": 160
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        45,
+        40
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        45,
+        41
+      ],
+      "target_side": 4,
+      "type": "Low Capacity Railway",
+      "source_reference": "FB-OF:0505",
+      "target_reference": "FB-OF:0605",
+      "review_case": 160
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        45,
+        40
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        46,
+        40
+      ],
+      "target_side": 0,
+      "type": "Low Capacity Railway",
+      "source_reference": "FB-OF:0505",
+      "target_reference": "FB-OF:0504",
+      "review_case": 160
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        45,
+        40
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        44,
+        40
+      ],
+      "target_side": 2,
+      "type": "Tarmac Road",
+      "source_reference": "FB-OF:0505",
+      "target_reference": "FB-OF:0506",
+      "review_case": 160
+    }
+  ],
+  "backup": "mapping_backups\\before-opening-central-european-option-sites-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 08.HFB.png": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+  },
+  "input_sha256": {
+    "map_terrain.json": "c76a3f8e7453be4231aa4fa9c747c0d00339e024c6c38e944e99efd5e62a90ac",
+    "map_transport.json": "17a6fd011aa54dcb214d71d5aba2e83dfdc4a029b3cf412d1da066d57c4c4f3d",
+    "AI\\verification-queue.json": "635b8ed0e75e41d64dfac68873ec22fd4ec9e4e87c791e4a6aef7e1a29a5ec93",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "a2bbc087eba000d0708aead2217697d482b79fa5b409f76b740925bb2f9dd962",
+    "map_transport.json": "b6a6109ec1dbbab8fee553fad6493ae4d5661ac64063ac2c1d4d972a07244274",
+    "AI\\verification-queue.json": "1ececec5855e02111031c96d49468eda238d3bc5358e2bfcba8b4462395bb323"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-OF:0649": "The patterned coastal relief and river, bay and port anchorage attribution require a separate comparison.",
+    "FB-OF:0039": "The northeast and east river and border records need an alternate native read with the opposing reviewed endpoint preserved.",
+    "FB-OF:0527": "The eastbound line through the printed city name and additional works need a second reading.",
+    "FB-OF:0725": "Krakow and the separate Płaszów glyph are both inside the hex. Existing east border classification also conflicts with the artwork.",
+    "FB-OF:1019": "The protected opposing endpoints still carry inconsistent railway data. Only details have been verified.",
+    "FB-OF:1017": "The fortification continuation on the west requires a paired correction in a verified opposing record."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 153
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 22
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 175
+    },
+    "first_linked_neighbor": {
+      "total": 601,
+      "verified": 472
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

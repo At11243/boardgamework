@@ -6,6 +6,7 @@ from rules.air_defense import air_to_air_result, antiaircraft_result, day_interc
 from rules.air_operations import aircraft_wing_size, printed_air_range
 from rules.air_supply import air_supply_capacity, air_supply_ratings
 from rules.turn_sequence import non_phasing_side
+from rules.foundations import effective_option
 
 
 def steps_lost(result):
@@ -22,8 +23,8 @@ class AirMissionDefense:
         self.waypoint = settings.get("waypoint")
         self.contact = self.waypoint or target
         options = view.turn_state["rules_profile"]["options"]
-        if self.waypoint and ((uid and not options.get("mid_course_interception"))
-                              or (settings.get("aa") and not options.get("mid_course_aa"))):
+        if self.waypoint and ((uid and not effective_option(options, "mid_course_interception"))
+                              or (settings.get("aa") and not effective_option(options, "mid_course_aa"))):
             raise ValueError("Enable the matching optional mid-course rule before resolving this contact.")
         if self.waypoint:
             owner = view.hexes.get(self.waypoint, {}).get("owner_side")
@@ -38,8 +39,8 @@ class AirMissionDefense:
             if (side == defender or escort["hex_key"] != aircraft["hex_key"] or day_interception_range(definition, face) is None):
                 raise ValueError("Use a ready friendly day fighter at the flight's departure airbase.")
             escort_range = printed_air_range(definition["aircraft"][face]) * 2
-            if not mission.distances(aircraft["hex_key"], [self.contact], escort_range).get(self.contact):
-                raise ValueError("The escort needs range to reach the combat contact.")
+            if not mission.flight_distances(aircraft["hex_key"], [self.contact], escort_range, (aircraft, escort)).get(self.contact):
+                raise ValueError("Review the escort’s range and neutral overflight access to the combat contact.")
             mission.check_launch_capacity(aircraft["hex_key"], side, [aircraft["unit_id"], escort_id])
             self.escort = escort
         if uid:

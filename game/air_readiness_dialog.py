@@ -7,14 +7,15 @@ from PySide6.QtWidgets import (
 
 from game.air_readiness import AirReadiness
 from game.airbases import recorded_airbase
+from rules.air_operations import operational_air_capacity
 from rules.foundations import format_fraction
 
 
 class AirReadinessDialog(QDialog):
-    def __init__(self, view, parent=None):
+    def __init__(self, view, parent=None, *, site=None, side=None):
         super().__init__(parent)
         self.setWindowTitle("Airbase Readiness")
-        self.review = AirReadiness(view, view.selected_hex_key)
+        self.review = AirReadiness(view, view.selected_hex_key if site is None else site)
         self.aircraft = list(self.review.aircraft())
         self.airfield_capacity = sum(unit["airfield"]["capacity"] for unit in view.units.values()
                                      if unit["hex_key"] == self.review.key and unit.get("airfield"))
@@ -22,15 +23,26 @@ class AirReadinessDialog(QDialog):
         layout.addWidget(QLabel(view.mapped_hex_reference(self.review.key)))
         form = QFormLayout()
         self.side = QComboBox()
-        for side in ("axis", "allied"):
-            if any(row[2] == side for row in self.aircraft):
-                self.side.addItem(side.title(), side)
+        for allegiance in ("axis", "allied"):
+            if any(row[2] == allegiance for row in self.aircraft):
+                self.side.addItem(allegiance.title(), allegiance)
+        if side is not None:
+            self.side.setCurrentIndex(self.side.findData(side))
         form.addRow("Side", self.side)
         self.capacity = QSpinBox()
         self.capacity.setSpecialValueText("Review required")
         self.hits = QSpinBox()
         form.addRow("Reviewed total capacity", self.capacity)
         form.addRow("Existing damage hits", self.hits)
+        self.supply = QComboBox()
+        for label, status in (
+            ("Unreviewed", None), ("In supply", "in_supply"),
+            ("Continental, out of supply and unisolated", "continental_overextended"),
+            ("Overseas, out of supply and unisolated (−1)", "overseas_overextended"),
+            ("Out of supply and isolated (−2)", "out_and_isolated"), ("Airstrip (exempt)", "airstrip"),
+        ):
+            self.supply.addItem(label, status)
+        form.addRow("Supply condition (15.I.2)", self.supply)
         self.ruling = QLineEdit()
         form.addRow("Control, Wing Allowance and operating conditions", self.ruling)
         layout.addLayout(form)
@@ -50,6 +62,7 @@ class AirReadinessDialog(QDialog):
         self.roster.itemChanged.connect(self.update_summary)
         self.capacity.valueChanged.connect(self.update_summary)
         self.hits.valueChanged.connect(self.update_summary)
+        self.supply.currentIndexChanged.connect(self.update_summary)
         self.load_side()
 
     def load_side(self):
@@ -59,9 +72,11 @@ class AirReadinessDialog(QDialog):
         chosen = {row["unit_id"] for row in recorded.get("aircraft", ())}
         self.roster.clear()
         self.capacity.setValue((state or recorded).get("capacity", self.airfield_capacity))
+        self.capacity.setSpecialValueText("No runway" if state and state.get("water_only") else "Review required")
         self.hits.setValue((state or recorded).get("hits", 0))
         self.capacity.setEnabled(state is None)
         self.hits.setEnabled(state is None)
+        self.supply.setCurrentIndex(self.supply.findData(recorded.get("supply_status")))
         self.ruling.setText(recorded.get("ruling", ""))
         for uid, name, allegiance, size in self.aircraft:
             if allegiance == side or allegiance is None:
@@ -79,15 +94,44 @@ class AirReadinessDialog(QDialog):
                 if (item := self.roster.item(index)).checkState() == Qt.CheckState.Checked]
 
     def update_summary(self, *_):
+        from game.airbases import floatplane_base, tender_capacity
+
         checked = set(self.checked_ids())
-        used = sum(size for uid, _, _, size in self.aircraft if uid in checked)
-        capacity = max(0, self.capacity.value() - self.hits.value())
-        self.summary.setText(f"Selected {format_fraction(used)} of {capacity} wing launch capacity")
+        view = self.review.view
+        definitions = view.load_unit_definitions_lookup()
+        used, water = 0, 0
+        for uid, _, _, size in self.aircraft:
+            if uid not in checked:
+                continue
+            unit = view.units[uid]
+            rating = definitions[unit["type_id"]].get("aircraft", {}).get(view.effective_unit_face(unit), {})
+            issue, port = floatplane_base(view, self.review.key, rating)
+            if issue:
+                self.summary.setText(issue)
+                return
+            if port:
+                water += size
+            elif rating.get("aircraft_type_code") != "G":
+                used += size
+        try:
+            state = recorded_airbase(view, self.review.key) or {}
+            capacity = operational_air_capacity(self.capacity.value(), self.hits.value(), self.supply.currentData(),
+                                                water_only=state.get("water_only", False))
+        except ValueError:
+            self.summary.setText("Enter the printed capacity and damage.")
+            return
+        if state.get("water_tender"):
+            support = tender_capacity(view, self.review.key, self.side.currentData())
+            self.summary.setText(f"Selected {format_fraction(water)} of {format_fraction(support)} wing supported by DAV tenders.")
+        elif state.get("water_only"):
+            self.summary.setText(f"Selected {format_fraction(water)} wing for water takeoff.")
+        else:
+            self.summary.setText(f"Selected {format_fraction(used)} of {capacity} wing launch capacity")
 
     def record(self):
         try:
             self.review.record(self.side.currentData(), self.checked_ids(), self.capacity.value(), self.hits.value(),
-                               ruling=self.ruling.text())
+                               ruling=self.ruling.text(), supply_status=self.supply.currentData())
         except ValueError as error:
             self.feedback.setText(str(error))
             return

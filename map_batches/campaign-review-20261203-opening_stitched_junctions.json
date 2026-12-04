@@ -1,0 +1,834 @@
+{
+  "source": "native_ob_stitched_junctions_20261203",
+  "scope": "June II 1941 guided placement hexes and first connected approaches. No opening scenario rows or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    105,
+    106,
+    110,
+    119
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29216,
+    "terrain_verified": 29605,
+    "details_verified": 29242,
+    "transport_verified": 30544
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29218,
+    "terrain_verified": 29605,
+    "details_verified": 29244,
+    "transport_verified": 30546
+  },
+  "remaining_playable": 5084,
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PG",
+        0,
+        57
+      ],
+      "reference": "FB-PG:0500",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-11a-infantry-corps-hq",
+          "unit": "11th Army Infantry Corps HQ",
+          "source": "soviet",
+          "printed_page": 12,
+          "pdf_page": 13,
+          "reference": "PG:0500",
+          "label": "Kaunus",
+          "map_evidence": "The Kaunas city spans the seam. 0500 is printed in the north half on Map 5; the calibrated playable hex center and the southern half are on Map 8.",
+          "condition": null
+        },
+        {
+          "id": "soviet-270-artillery",
+          "unit": "270 Semi-motorized Artillery Regiment",
+          "source": "soviet",
+          "printed_page": 12,
+          "pdf_page": 13,
+          "reference": "PG:0500",
+          "label": "Kaunus",
+          "map_evidence": "The Kaunas city spans the seam. 0500 is printed in the north half on Map 5; the calibrated playable hex center and the southern half are on Map 8.",
+          "condition": null
+        },
+        {
+          "id": "soviet-ii-10-anti-tank",
+          "unit": "II/10 Motorized Anti-Tank Regiment",
+          "source": "soviet",
+          "printed_page": 12,
+          "pdf_page": 13,
+          "reference": "PG:0500",
+          "label": "Kaunus",
+          "map_evidence": "The Kaunas city spans the seam. 0500 is printed in the north half on Map 5; the calibrated playable hex center and the southern half are on Map 8.",
+          "condition": null
+        },
+        {
+          "id": "soviet-38-engineer",
+          "unit": "38 Combat Engineer Battalion",
+          "source": "soviet",
+          "printed_page": 12,
+          "pdf_page": 13,
+          "reference": "PG:0500",
+          "label": "Kaunus",
+          "map_evidence": "The Kaunas city spans the seam. 0500 is printed in the north half on Map 5; the calibrated playable hex center and the southern half are on Map 8.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_seams\\read-105.png",
+      "native_panel_sha256": "fc9333ae75c8786b2d5069f06de3e67aec8bdabcf58071dc0db2ac2728c97849",
+      "native_context": "tmp\\map_opening_seams\\context-105.png",
+      "native_context_sha256": "31002f32d486f049a694a2807e46331c08eca698e583a47ee404facbd5dc6824",
+      "native_observation": "The eastbound paired black rails cross the shared side near its southern vertex and continue toward Jonava. The IX Fort diamond and Kaunas urban symbol share the hex. Other route and river fields need separate review.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            71,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PG",
+            0,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            1,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            1,
+            55
+          ],
+          "existing_positive": {
+            "waterway": "Major River",
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PG",
+            0,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            71,
+            55
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC14",
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_riga_jelgava_20261128",
+        "hexsides": {
+          "3": {
+            "border": "Internal Border",
+            "waterway": "Major River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {},
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PG",
+        0,
+        75
+      ],
+      "reference": "FB-PG:2300",
+      "before": {
+        "weather_zone": "CC18",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 106,
+      "native_observation": "The same printed river continues between both vertices of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PG",
+        0,
+        74
+      ],
+      "reference": "FB-PG:2200",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-fixed-pf-2250-50-240712",
+          "unit": "50 Reduced Infantry Division",
+          "source": "soviet",
+          "printed_page": 14,
+          "pdf_page": 15,
+          "reference": "PG:2200",
+          "label": "Vitebsk",
+          "map_evidence": "The upper Map 5 half is printed PG:2200. The adjoining Map 8 half is the same Vitebsk city hex, also listed as PF:2250 in the OB. The playable center resolves to the Map 8 PG:2200 key.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_seams\\read-106.png",
+      "native_panel_sha256": "f5802b121f4e10ff14be9ad4c1fd0fa9e96c348d56ea7d7ad2aff1426b48d551",
+      "native_context": "tmp\\map_opening_seams\\context-106.png",
+      "native_context_sha256": "a8d31da2b6bc06605fb3065ff1ae7c77dc671207902c892f8c3abea3c324ef27",
+      "native_observation": "The stitched panels restore the clipped northern faces. Vitebsk stippling and five legs are visible: single gray northeast and paired gray east, southeast, west and northwest. The wide river follows east and both southern faces.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            71,
+            73
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PG",
+            0,
+            75
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            1,
+            73
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            1,
+            72
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PG",
+            0,
+            73
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            71,
+            72
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC18",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "2": {
+            "waterway": "Major River"
+          },
+          "3": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Major River"
+          },
+          "3": {
+            "waterway": "Major River"
+          },
+          "1": {
+            "waterway": "Major River"
+          }
+        },
+        "settlement": {
+          "type": "Major City",
+          "name": "Vitebsk"
+        },
+        "settlement_component_verification_source": "native_ob_stitched_junctions_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_stitched_junctions_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_stitched_junctions_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        18,
+        99
+      ],
+      "reference": "FB-QF:1733",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-fixed-qf-1733-19-voronezh-240835",
+          "unit": "19 Voronezh Infantry Division",
+          "source": "soviet",
+          "printed_page": 19,
+          "pdf_page": 20,
+          "reference": "QF:1733",
+          "label": "Voronezh",
+          "map_evidence": "Map 8 shows Voronezh in the printed QF:1733 hex.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-qf-1733-194-240748",
+          "unit": "194 Reduced Infantry Division",
+          "source": "soviet",
+          "printed_page": 20,
+          "pdf_page": 21,
+          "reference": "QF:1733",
+          "label": "Voronezh",
+          "map_evidence": "Map 8 shows Voronezh in the printed QF:1733 hex.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-qf-1733-222-240753",
+          "unit": "222 Reduced Infantry Division",
+          "source": "soviet",
+          "printed_page": 20,
+          "pdf_page": 21,
+          "reference": "QF:1733",
+          "label": "Voronezh",
+          "map_evidence": "Map 8 shows Voronezh in the printed QF:1733 hex.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-qf-1733-364-239222",
+          "unit": "364 Artillery Regiment",
+          "source": "soviet",
+          "printed_page": 20,
+          "pdf_page": 21,
+          "reference": "QF:1733",
+          "label": "Voronezh",
+          "map_evidence": "Map 8 shows Voronezh in the printed QF:1733 hex.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-qf-1733-643-239260",
+          "unit": "643 Artillery Regiment",
+          "source": "soviet",
+          "printed_page": 20,
+          "pdf_page": 21,
+          "reference": "QF:1733",
+          "label": "Voronezh",
+          "map_evidence": "Map 8 shows Voronezh in the printed QF:1733 hex.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-qf-1733-399-239280",
+          "unit": "399 Artillery Regiment",
+          "source": "soviet",
+          "printed_page": 20,
+          "pdf_page": 21,
+          "reference": "QF:1733",
+          "label": "Voronezh",
+          "map_evidence": "Map 8 shows Voronezh in the printed QF:1733 hex.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_seams\\read-110.png",
+      "native_panel_sha256": "246f2b81da16c0b530ad1fb99fd2b6f535cf24246aefbc0f8fe504b141e3d7e4",
+      "native_context": "tmp\\map_opening_seams\\context-110.png",
+      "native_context_sha256": "e214c46274ffa1c62c566a8621f4b14cf3ffe76ef6183487712d2e0557b6e58a",
+      "native_observation": "Stitched evidence shows the rough double gravel line to Solnechnyy on the northeast side and the paired gray railway across the southeast face. The eastern crossing lies beneath the city label, and remaining details include a navigation limit.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            17,
+            99
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            18,
+            1
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            19,
+            99
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            19,
+            98
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            18,
+            98
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            17,
+            98
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC27",
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "hexsides": {
+          "4": {
+            "waterway": "Major River"
+          },
+          "5": {
+            "waterway": "Major River"
+          },
+          "3": {
+            "waterway": "Major River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Major City",
+          "name": "Voronezh"
+        },
+        "settlement_component_verification_source": "native_ob_stitched_junctions_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QG",
+        0,
+        85
+      ],
+      "reference": "FB-QG:0300",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-fixed-qg-0300-1-moskva-240170",
+          "unit": "1 Moskva Mechanised Division",
+          "source": "soviet",
+          "printed_page": 19,
+          "pdf_page": 20,
+          "reference": "QG:0300",
+          "label": "Vyazma",
+          "map_evidence": "The Map 5 artwork prints QG:0300 at Vyazma. The playable center is on Map 8 across the seam. The optional CEV 1.5 remains a separate player decision.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_seams\\read-119.png",
+      "native_panel_sha256": "57d8106c4a56f078b94e437ceb04a084db46a5ca28012d3866a5b1aa1ebf1c15",
+      "native_context": "tmp\\map_opening_seams\\context-119.png",
+      "native_context_sha256": "cb6889ec783bffa8bc78b9905a90b380f0d3aa3c9b5306e0f6885fd8c2a1857b",
+      "native_observation": "Stitched native art shows the hollow Vyazma circle and all five saved routes: paired gray northeast, northwest and west, single gray southeast and a rough gravel double-line southwest. The six boundaries have no additional printed features.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 5",
+            "FB-QG",
+            71,
+            84
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QG",
+            0,
+            86
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            2,
+            85
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            2,
+            84
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QG",
+            0,
+            84
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 5",
+            "FB-QG",
+            71,
+            83
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC22",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Large Town",
+          "name": "Vyazma"
+        },
+        "settlement_component_verification_source": "native_ob_stitched_junctions_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_stitched_junctions_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_stitched_junctions_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    }
+  ],
+  "connections_added": [
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PG",
+        0,
+        57
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 8",
+        "FB-PG",
+        0,
+        58
+      ],
+      "target_side": 4,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-PG:0500",
+      "target_reference": "FB-PG:0600",
+      "review_case": 105
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PG",
+        0,
+        74
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 8",
+        "FB-PG",
+        0,
+        75
+      ],
+      "target_side": 4,
+      "type": "Broad Gauge High Cap RR",
+      "source_reference": "FB-PG:2200",
+      "target_reference": "FB-PG:2300",
+      "review_case": 106
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PG",
+        0,
+        74
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 8",
+        "FB-PG",
+        0,
+        73
+      ],
+      "target_side": 1,
+      "type": "Broad Gauge High Cap RR",
+      "source_reference": "FB-PG:2200",
+      "target_reference": "FB-PG:2100",
+      "review_case": 106
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-QF",
+        18,
+        99
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 8",
+        "FB-QF",
+        17,
+        99
+      ],
+      "target_side": 3,
+      "type": "Gravel Road",
+      "source_reference": "FB-QF:1733",
+      "target_reference": "FB-QF:1834",
+      "review_case": 110
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-QF",
+        18,
+        99
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 8",
+        "FB-QF",
+        19,
+        99
+      ],
+      "target_side": 5,
+      "type": "Broad Gauge High Cap RR",
+      "source_reference": "FB-QF:1733",
+      "target_reference": "FB-QF:1832",
+      "review_case": 110
+    }
+  ],
+  "backup": "mapping_backups\\before-opening-stitched-junctions-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 08.HFB.png": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003",
+    "assets\\maps\\Map 05.BHB.png": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868",
+    "assets\\maps\\Map 09.FB.png": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+  },
+  "input_sha256": {
+    "map_terrain.json": "0bcbbad5ac99b35bf1529fc6a30db6e50a89c130f04f748eb244a8cf244440e1",
+    "map_transport.json": "8ff85983d182a17eb6452accb8806f6b6af155e23bc9e72b16258574617be2bb",
+    "AI\\verification-queue.json": "d129a12d5fc0d6dbd13db22ab5bfaf23ad40dd2ee691508a37c1b0f0398466d7",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "76ae5b36f01bed0345bcf474c950d1d997ab46d91f363b9b258b14d2928efe3b",
+    "map_transport.json": "5000ca0a22dea193ba4f0003e52e8c024bbeb8ab0d73e6addb307fe954f9e371",
+    "AI\\verification-queue.json": "088746f0f0da573789e065be61c94ebea78c85c2f320deb5004a3390c03a63c1"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-PG:0500": "The city and IX Fort point share the hex, and the remaining rail/river treatment needs separate checks.",
+    "FB-QF:1733": "The title obscures the eastbound route where it meets the side. The remaining river types and north limit-of-navigation marking need their own approval."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 132
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 10
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 142
+    },
+    "first_linked_neighbor": {
+      "total": 532,
+      "verified": 422
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

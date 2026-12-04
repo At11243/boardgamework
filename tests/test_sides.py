@@ -2,6 +2,7 @@
 import copy
 import unittest
 from rules.sides import default_setup, validate_setup, balanced_assignments, count_placed_nations
+from rules.campaign_identity import CampaignIdentity, IDENTITY_REVIEW, relation, validate_identity_review
 
 
 def roster():
@@ -21,6 +22,62 @@ def team_setup(axis=1, allied=1):
 
 
 class SideSetupTests(unittest.TestCase):
+    def test_dated_entry_assigns_the_receiving_team_controller(self):
+        setup = team_setup(2, 2)
+        review = {"operation": "allegiance", "nation": "neutral-0", "window": [3, 1],
+                  "side": "allied", "player_id": "allied-2", "source": "Reviewed scenario ruling",
+                  "ruling": "Nation enters on the second Player Turn."}
+        entries = [{"kind": IDENTITY_REVIEW, "payload": validate_identity_review(review)}]
+        definition = {"nationality": "Neutral Alias 0", "review_status": "Verified", "counter_category": "Air unit"}
+        before = CampaignIdentity(setup, entries, (3, 0)).force(definition)
+        active = CampaignIdentity(setup, entries, (3, 1)).force(definition)
+        self.assertEqual((before.side, before.player_id), ("neutral", None))
+        self.assertEqual((active.side, active.player_id), ("allied", "allied-2"))
+        self.assertEqual(relation("axis", active.side), "enemy")
+        self.assertEqual(relation("axis", before.side), "neutral")
+        self.assertEqual(relation("axis", None), "unknown")
+        entries[0]["payload"]["player_id"] = None
+        unassigned = CampaignIdentity(setup, entries, (3, 1))
+        self.assertIn("receiving team", unassigned.control_issue("neutral-0"))
+
+    def test_contingent_nationality_and_active_face_are_independent(self):
+        from game.nation_roster import initial_roster
+        model = CampaignIdentity(default_setup(initial_roster()), [], (1, 0))
+        definition = {"nationality": "Free Polish", "review_status": "Verified", "counter_category": "Ground unit",
+                      "unit_type": "Infantry", "unit_size": "Division", "service": "Army",
+                      "ground": {"back": {"unit_type_override": "Light Infantry"}},
+                      "faces": {"back": {"unit_size_override": "Brigade"}}}
+        force = model.force(definition, face="back")
+        self.assertEqual((force.nation, force.contingent, force.side), ("poland", "uk", "allied"))
+        self.assertEqual((force.service, force.unit_type, force.size), ("Army", "Light Infantry", "Brigade"))
+        self.assertIsNone(model.force({**definition, "review_status": "In progress"}).unit_type)
+        self.assertIsNone(model.force({**definition, "nationality": "Inter Allied"}).contingent)
+
+    def test_armistice_access_rulings_respect_mode_expiry_and_foreign_ownership(self):
+        from game.nation_roster import initial_roster
+        setup = default_setup(initial_roster())
+        key = ("Map 5", "HP-A", 8, 45)
+        records = [{"kind": "national_surrender", "payload": {"nation": "finland", "nation_name": "Finland",
+                    "window": [40, 0, "initial_administration"], "terms": {"policy": "finnish_armistice"}}},
+                   {"kind": IDENTITY_REVIEW, "payload": validate_identity_review({"operation": "access",
+                    "window": [40, 1], "nation": "ussr", "mode": "ground", "allowed": True,
+                    "key": list(key), "source": "Reviewed scenario terms", "ruling": "Designated crossing only."})}]
+        before = CampaignIdentity(setup, records, (39, 1))
+        self.assertEqual(before.side("finland"), "axis")
+        active = CampaignIdentity(setup, records, (40, 1))
+        self.assertEqual((active.side("finland"), active.controller("finland")), ("neutral", None))
+        self.assertEqual(active.neutral_access("ussr", key, "Finland", "axis", "ground"), "open")
+        self.assertEqual(active.neutral_access("ussr", key, "Finland", "axis", "air"), "blocked")
+        self.assertEqual(active.neutral_access("ussr", key, "Finland", "allied", "air"), "open")
+        self.assertEqual(active.neutral_access("ussr", key, None, None, "ground"), "unknown")
+        expired = CampaignIdentity(setup, records, (41, 0))
+        self.assertEqual(expired.neutral_access("ussr", key, "Finland", "axis", "ground"), "blocked")
+        peace = {"kind": "romanian_defection", "payload": {"operation": "peace", "result": "surrendered",
+                 "window": [40, 0, "turn_start"]}}
+        surrendered = CampaignIdentity(setup, [peace], (40, -1))
+        self.assertEqual(surrendered.side("romania"), "neutral")
+        self.assertEqual(surrendered.neutral_access("germany", key, "Romania", "axis", "ground"), "open")
+
     def test_local_chart_roster_caps_count_nations_not_inter_allied_pool(self):
         from game.nation_roster import initial_roster
         from rules.sides import max_team_size

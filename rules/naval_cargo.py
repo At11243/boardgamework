@@ -6,6 +6,13 @@ from rules.water_transport import ferry_load
 
 
 def convoy_load(cargo):
+    if cargo["kind"] in ("fuel", "base_stores"):
+        field, rate = ("fuel_points", 30) if cargo["kind"] == "fuel" else ("nsp", 1)
+        amount = to_fraction(cargo.get(field))
+        if amount <= 0 or cargo["kind"] == "base_stores" and amount.denominator != 1:
+            raise ValueError("Record a positive fuel consignment or whole NSPs of dedicated stores.")
+        load = amount / rate
+        return load, load
     if cargo["kind"] in ("unit", "srp"):
         sp = to_fraction(cargo["sp"])
         if sp <= 0 or cargo["multiplier"] not in (1, 2, 3):
@@ -30,11 +37,18 @@ def embarked_points(cargo):
     return to_fraction(cargo["sp"]) + (to_fraction(companion["sp"]) if companion else 0)
 
 
-def convoy_booking(before, window, port_type, operation, cargo_id, cargo, capacity):
-    if "Convoy" not in before["kind"] or not before["port"] or before.get("refueling") or port_type not in PORT_BASING_CAPACITY:
+def convoy_booking(before, window, port_type, operation, cargo_id, cargo, capacity, *, beach=None):
+    tender = cargo.get("tender") if cargo["kind"] == "fuel" else None
+    if beach is not None:
+        return beach_booking(before, window, cargo_id, cargo, beach)
+    if (not (tender or "Convoy" in before["kind"]) or not before["port"]
+            or before.get("refueling") or port_type not in PORT_BASING_CAPACITY):
         raise ValueError("Select an available convoy in a verified friendly port.")
     manifest = dict(before.get("cargo", {}))
-    if operation == "load" and cargo_id not in manifest and cargo["kind"] != "srp":
+    if tender:
+        if tender not in before["members"] or to_fraction(cargo["fuel_points"]) > 15 or manifest:
+            raise ValueError("Use an available type ST tanker with no other group cargo and at most 15 FP.")
+    elif operation == "load" and cargo_id not in manifest and cargo["kind"] != "srp":
         manifest[cargo_id] = cargo
     elif operation == "unload" and manifest.get(cargo_id) == cargo:
         del manifest[cargo_id]
@@ -42,12 +56,43 @@ def convoy_booking(before, window, port_type, operation, cargo_id, cargo, capaci
         raise ValueError("Cargo booking must add a new load or offload an existing consignment.")
     if sum(convoy_load(item)[0] for item in manifest.values()) > capacity:
         raise ValueError("This cargo exceeds the convoy's available NSP lift.")
+    if any(item["kind"] == "base_stores" for item in manifest.values()) and len(manifest) != 1:
+        raise ValueError("A convoy carrying dedicated naval base stores may carry no other cargo.")
     if port_type == "Small Port" and cargo["heavy"]:
         raise ValueError("Heavy cargo and LPs need a General or larger port in this workflow.")
     segment = naval_segment(window)
-    smp = before["allowance"] if cargo["heavy"] or cargo["kind"] in ("stock", "srp") else 1
+    smp = before["allowance"] if cargo["heavy"] or cargo["kind"] in ("stock", "srp", "fuel", "base_stores") else 1
     spent = (before["spent"] if before["segment"] == segment else 0) + smp
     if spent > before["allowance"]:
         raise ValueError("The convoy lacks enough sea movement points to handle this cargo.")
     _, port_load = convoy_load(cargo)
-    return {**before, "cargo": manifest, "segment": segment, "spent": spent}, port_load, smp
+    after = {**before, "segment": segment, "spent": spent}
+    if not tender:
+        after["cargo"] = manifest
+    return after, port_load, smp
+
+
+def beach_booking(before, window, cargo_id, cargo, craft):
+    """Land a portion of embarked GSPs using committed LCs or LBs, R16a 9.J.5."""
+    manifest = dict(before.get("cargo", {}))
+    aboard = manifest.get(cargo_id)
+    quantity = to_fraction(cargo.get("gsp"))
+    if (before["port"] or before.get("refueling") or "Convoy" not in before["kind"]
+            or cargo.get("kind") != "stock" or cargo.get("lp_thirds") != 0 or cargo.get("heavy")
+            or quantity.denominator != 1 or quantity <= 0 or aboard is None
+            or aboard.get("kind") != "stock" or any(cargo.get(field) != aboard.get(field)
+                                                   for field in ("kind", "nation", "from_terminal"))
+            or quantity > to_fraction(aboard["gsp"]) or craft not in ("LC", "LB")):
+        raise ValueError("Use a committed LC or LB to land whole GSPs from this offshore convoy.")
+    remaining = to_fraction(aboard["gsp"]) - quantity
+    if remaining or aboard["lp_thirds"]:
+        manifest[cargo_id] = {**aboard, "gsp": str(remaining)}
+    else:
+        del manifest[cargo_id]
+    segment = naval_segment(window)
+    infantry = 2 if before["kind"] == "Slow Convoy" else 4
+    smp = infantry + (2 if craft == "LC" else 4)
+    spent = (before["spent"] if before["segment"] == segment else 0) + smp
+    if spent > before["allowance"] or before.get("held_segment") == segment:
+        raise ValueError("The convoy lacks enough SMPs to tranship and unload supplies this segment.")
+    return {**before, "segment": segment, "spent": spent, "cargo": manifest}, 0, smp

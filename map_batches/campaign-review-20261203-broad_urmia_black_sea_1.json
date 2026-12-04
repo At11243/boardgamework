@@ -1,0 +1,969 @@
+{
+  "source": "native_ob_broad_urmia_black_sea_1_20261203",
+  "scope": "Aras valley, Lake Urmia and the Black Sea approach native cases, independently read candidate records with multiple unfinished components. No opening setup or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29526,
+    "terrain_verified": 30394,
+    "details_verified": 29684,
+    "transport_verified": 30912
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29528,
+    "terrain_verified": 30401,
+    "details_verified": 29686,
+    "transport_verified": 30914
+  },
+  "remaining_playable": 4774,
+  "edits": [
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        28,
+        30
+      ],
+      "reference": "FB-RE:1818",
+      "before": {
+        "weather_zone": "CD",
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Major River",
+            "border": "International Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 301,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        29,
+        30
+      ],
+      "reference": "FB-RE:1817",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-post-danube-12\\read-301.png",
+      "native_panel_sha256": "1dcaf9fefd21b23a690714640bb2e9bda16000377d2aee39b213889654463cf1",
+      "native_context": "tmp\\map_broad_native\\group-coastal-post-danube-12\\context-301.png",
+      "native_context_sha256": "c22c040e073ed803c11d47f1ff762be44d96a5907d78298945e50b0797ca7d52",
+      "native_observation": "Medium olive and broadleaf symbols cover the Aras bank south of Meghri. On the northwest, the broad Aras river runs under the distinct international frontier.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            28,
+            31
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            29,
+            31
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            30,
+            31
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            30,
+            30
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            29,
+            29
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            28,
+            30
+          ],
+          "existing_positive": {
+            "waterway": "Major River",
+            "border": "International Border"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "starting_nation": "Iran",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "waterway": "Major River",
+            "border": "International Border"
+          }
+        },
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_urmia_black_sea_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        34,
+        27
+      ],
+      "reference": "FB-RE:1512",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-post-danube-12\\read-302.png",
+      "native_panel_sha256": "6b1e052ad3d4be0f7fa4e04c7088fefc9e8ee147847a9b596f3f48f2eaf57def",
+      "native_context": "tmp\\map_broad_native\\group-coastal-post-danube-12\\context-302.png",
+      "native_context_sha256": "cb35a42da1bb14955bc8aad6911ac7c528b614280ad33a8b403cece45b776c4a",
+      "native_observation": "Wooded olive land forms a thin strip around the Lake Urmia inlet. A dashed track runs between the northwestern and southwestern boundary crossings. The west river is visibly narrower than the Aras.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            33,
+            27
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            34,
+            28
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            35,
+            27
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            35,
+            26
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            34,
+            26
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            33,
+            26
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "HC",
+        "starting_nation": "Iran"
+      },
+      "patch": {
+        "water_body": "Inland Lake",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_urmia_black_sea_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        36,
+        28
+      ],
+      "reference": "FB-RE:1610",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-post-danube-12\\read-303.png",
+      "native_panel_sha256": "cf6c6da13068230170db5a94d9ad2ac437ff00c4524241e37c176968e15d323a",
+      "native_context": "tmp\\map_broad_native\\group-coastal-post-danube-12\\context-303.png",
+      "native_context_sha256": "5a1fe384312e4f7920ad45b7e7c0127761de286aee544bcf721d0b8f0d1b03c2",
+      "native_observation": "Wooded olive hills form the shore strip of Lake Urmia. A thinner blue river follows the west edge, and the southwest gravel route travels immediately by a corner.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            35,
+            28
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            36,
+            29
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            37,
+            28
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            37,
+            27
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            36,
+            27
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            35,
+            27
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "HC",
+        "starting_nation": "Iran"
+      },
+      "patch": {
+        "water_body": "Inland Lake",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_urmia_black_sea_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        38,
+        29
+      ],
+      "reference": "FB-RE:1708",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-post-danube-12\\read-304.png",
+      "native_panel_sha256": "f6c7bdcdd5ebd34a05aebd2640585d6c61168e4c2207551c0e1b0c7f6eeffdf9",
+      "native_context": "tmp\\map_broad_native\\group-coastal-post-danube-12\\context-304.png",
+      "native_context_sha256": "de1f94b28173fef2407391902a0be363f2edada4aeccef405cfe63afc348cffe",
+      "native_observation": "Naqadeh is the diamond among fine steppe tufts at Lake Urmia. Three rough-edged double road legs use the saved southeast, southwest and west crossings.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            37,
+            29
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            38,
+            30
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            39,
+            29
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            39,
+            28
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            38,
+            28
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            37,
+            28
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "HC",
+        "starting_nation": "Iran"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Naqadeh"
+        },
+        "settlement_component_verification_source": "native_ob_broad_urmia_black_sea_1_20261203",
+        "water_body": "Inland Lake",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_urmia_black_sea_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_urmia_black_sea_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_urmia_black_sea_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-QE",
+        0,
+        6
+      ],
+      "reference": "FB-QE:2422",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-post-danube-12\\read-305.png",
+      "native_panel_sha256": "519dbe3d679c857134a9499ec0961417d756a3f5bafe163cbf4043d781222843",
+      "native_context": "tmp\\map_broad_native\\group-coastal-post-danube-12\\context-305.png",
+      "native_context_sha256": "d229173e21bb3b0532c1da508e1010c06e6a7594daae8c87b453bd9501f129fa",
+      "native_observation": "Medium olive hills below the barred gray railway between Giaginskaya and Kurganinsk. The west boundary crosses both gray rail strokes.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-QE",
+            53,
+            6
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 12",
+            "FB-QE",
+            0,
+            7
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 12",
+            "FB-QE",
+            1,
+            6
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 12",
+            "FB-QE",
+            1,
+            5
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 12",
+            "FB-QE",
+            0,
+            5
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-QE",
+            53,
+            5
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST7",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_urmia_black_sea_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-QE",
+        3,
+        3
+      ],
+      "reference": "FB-QE:2119",
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "0": {
+            "high_mountain": "Present"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "high_mountain": "Present"
+          },
+          "5": {
+            "high_mountain": "Present"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 306,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-QE",
+        2,
+        3
+      ],
+      "reference": "FB-QE:2120",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-post-danube-12\\read-306.png",
+      "native_panel_sha256": "94d848b4479842433e294a9a1cd7a84830f9ef304c0d46a7166cf736c7e3b591",
+      "native_context": "tmp\\map_broad_native\\group-coastal-post-danube-12\\context-306.png",
+      "native_context_sha256": "292ed5b46746f551113c71f43e54985e172accc53d5b7ab803dfb4e5af6c9060",
+      "native_observation": "Khadyzhensk is the diamond amid woods on the darker olive base. The wide brown high-mountain mark occupies the entire southeastern shared side.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 12",
+            "FB-QE",
+            1,
+            3
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 12",
+            "FB-QE",
+            2,
+            4
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 12",
+            "FB-QE",
+            3,
+            3
+          ],
+          "existing_positive": {
+            "high_mountain": "Present"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 12",
+            "FB-QE",
+            3,
+            2
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 12",
+            "FB-QE",
+            2,
+            2
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 12",
+            "FB-QE",
+            1,
+            2
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "high_mountain": "Present"
+          }
+        },
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Khadyzhensk"
+        },
+        "settlement_component_verification_source": "native_ob_broad_urmia_black_sea_1_20261203",
+        "terrain": [
+          "Mountain",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_urmia_black_sea_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-QE",
+        3,
+        0
+      ],
+      "reference": "FB-QE:1819",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-post-danube-12\\read-307.png",
+      "native_panel_sha256": "7048247ddd82125b0411679c7a40daaea6139e940a12ba8a7a6c275eb9413158",
+      "native_context": "tmp\\map_broad_native\\group-coastal-post-danube-12\\context-307.png",
+      "native_context_sha256": "91f9b0dc240a28c0eda6d3ed5bf702a66192adff42de001ba5fca3869a966b9b",
+      "native_observation": "Dzhubga is the coastal diamond below wooded darker olive mountains. The smooth gray road matches the neighboring east segment and continues along the shore to the west.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 12",
+            "FB-QE",
+            2,
+            1
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 12",
+            "FB-QE",
+            3,
+            1
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 12",
+            "FB-QE",
+            4,
+            1
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            4,
+            99
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            3,
+            98
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            2,
+            99
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Dzhubga"
+        },
+        "settlement_component_verification_source": "native_ob_broad_urmia_black_sea_1_20261203",
+        "water_body": "Sea",
+        "terrain": [
+          "Mountain",
+          "Woods"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_urmia_black_sea_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_urmia_black_sea_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_urmia_black_sea_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    }
+  ],
+  "connections_added": [
+    {
+      "source_key": [
+        "Map 12",
+        "FB-QE",
+        0,
+        6
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 12",
+        "FB-QE",
+        0,
+        5
+      ],
+      "target_side": 1,
+      "type": "Broad Gauge High Cap RR",
+      "source_reference": "FB-QE:2422",
+      "target_reference": "FB-QE:2322",
+      "review_case": 305
+    },
+    {
+      "source_key": [
+        "Map 12",
+        "FB-QE",
+        3,
+        0
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 11",
+        "FB-QE",
+        3,
+        98
+      ],
+      "target_side": 1,
+      "type": "Tarmac Road",
+      "source_reference": "FB-QE:1819",
+      "target_reference": "FB-QE:1719",
+      "review_case": 307
+    }
+  ],
+  "backup": "mapping_backups\\before-broad-urmia-black-sea-1-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 12.FBMN.png": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7",
+    "assets\\maps\\Map 09.FB.png": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd",
+    "assets\\maps\\Map 11.FBMNMKx.png": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+  },
+  "input_sha256": {
+    "map_terrain.json": "565ec31e1911a27dda33c5264fb2c55a291f03034ad0e62e8c8c26997e171acf",
+    "map_transport.json": "f368a07b71ca43e763674a3218d24bd8b438385ec01b80dabe0ec0c9545421df",
+    "AI\\verification-queue.json": "aff6e7ceb37c7d0b1a659f63d317362fbbbfd12f176f33cfec2bf6bee19f65a9",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "454f1bd22cf30634da8b52fad05f739dffe5daedd6e38fd72a184e44b1009538",
+    "map_transport.json": "243220395b19a2c8fff77e8e6804b5b4b2f2bf2146ed3bef8eb7c252842af2f9",
+    "AI\\verification-queue.json": "8df31b0895e254efd6826015d26f0b069462731279455c2c3e20dd1585d1bdaa"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-RE:1817": "The international river needs navigation evidence. Most adjacent river sides are outside this case.",
+    "FB-RE:1512": "The southwest track reaches protected transport. The thinner western waterway needs a source comparison for subtype.",
+    "FB-RE:1610": "The gravel road is close to a corner between three calibrated hexes. The thinner western waterway needs a source comparison.",
+    "FB-QE:2422": "The railroad reaches a transport-verified northeast opposite. The narrower green water feature requires independent alignment review.",
+    "FB-QE:2120": "The westward named caption partly hides the track and the adjoining ridge approaches a second side without covering it."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 154
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 25
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 179
+    },
+    "first_linked_neighbor": {
+      "total": 613,
+      "verified": 484
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

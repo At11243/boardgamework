@@ -9,6 +9,7 @@ from game.ground_movement import MotorBreakdown
 from game.overrun import GroundOverrun, overrun_strength_input
 from game.soviet_opening import guided_invasion_turn
 from game.window_style import rule_dialog_layout
+from rules.antiaircraft import organic_ground_strength
 from rules.foundations import format_fraction
 from rules.overrun import OPENING_SHOCK_WINDOWS
 from rules.turn_sequence import phasing_side
@@ -33,7 +34,9 @@ class GroundOverrunDialog(QDialog):
             self.target.addItem(view.mapped_hex_reference(key), key)
         form.addRow("Defending hex", self.target)
         self.defence = QLineEdit()
-        form.addRow("Adjusted defence strength", self.defence)
+        form.addRow("Adjusted counter defence strength", self.defence)
+        self.organic_defence = QLabel()
+        form.addRow("Organic AA ground defence", self.organic_defence)
         self.settlement = QComboBox()
         for label, value in (("Use verified map", None), ("No city or town", "None"), ("Town", "Town"),
                              ("Large Town", "Large Town"), ("City", "Small City")):
@@ -103,7 +106,9 @@ class GroundOverrunDialog(QDialog):
 
     def load_target(self, *_):
         target = self.target.currentData()
-        recorded = self.view.field_fortification_level(target)
+        from game.overrun import reviewed_overrun_fort
+
+        recorded = reviewed_overrun_fort(self.view, target, self.definitions)
         self.fort.setCurrentIndex(self.fort.findData(min(recorded, 3)) if recorded else 0)
         body = QWidget()
         form = QFormLayout(body)
@@ -139,7 +144,12 @@ class GroundOverrunDialog(QDialog):
                     values.append(overrun_strength_input(self.view, unit, definition, attacking=False))
                 except ValueError:
                     values.append(None)
-        self.defence.setText(format_fraction(sum(values)) if values and None not in values else "")
+        organic = organic_ground_strength(self.view.combat_organic_defence(target, definitions=self.definitions))
+        self.organic_defence.setText(f"+{format_fraction(organic)} applied automatically" if organic else "None recorded")
+        self.retreat_first.setEnabled(not organic)
+        if organic:
+            self.retreat_first.setChecked(False)
+        self.defence.setText(format_fraction(sum(values)) if (values or organic) and None not in values else "")
         self.finding.clear()
 
     def build_plan(self, *, provisional_river=False):

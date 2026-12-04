@@ -5,7 +5,7 @@ from game.naval_task_groups import NavalTaskGroups
 from game.soviet_naval_maintenance import SovietNavalMaintenance
 from rules.foundations import to_fraction
 from rules.naval_combat import HIT_POINTS, SURFACE_SHIPS
-from rules.naval_service import (DOCKYARD_INITIAL, GAME_TURN_SERVICE, MAJOR_DOCKYARD_OWNERS, SERVICE_FACILITIES, SERVICE_KINDS,
+from rules.naval_service import (CAPITAL_SHIPS, MAJOR_COMBATANTS, DOCKYARD_INITIAL, GAME_TURN_SERVICE, MAJOR_DOCKYARD_OWNERS, SERVICE_FACILITIES, SERVICE_KINDS,
                                  complete_service, dockyard_capacity_check, dockyard_repair_hits, needs_emergency_service,
                                  service_mature, service_port_allowed, service_ready)
 from rules.naval_task_groups import naval_segment
@@ -28,10 +28,11 @@ class NavalPortService:
             face = definition.get("naval", {}).get(view.effective_unit_face(unit), {})
             code = (face.get("ship_type") or "").strip().upper()
             if (definition.get("counter_category") != "Naval unit" or definition.get("review_status") != "Verified"
-                    or code not in SURFACE_SHIPS or "flotilla" in (definition.get("unit_type") or "").casefold()
+                    or code not in SURFACE_SHIPS and not (unit.get("naval_aa_spent") and code in CAPITAL_SHIPS | MAJOR_COMBATANTS)
+                    or "flotilla" in (definition.get("unit_type") or "").casefold()
                     or unit.get("naval_readiness")):
                 continue
-            side = view.campaign_unit_side(definition)
+            side = view.campaign_unit_side(definition, unit)
             if side not in ("axis", "allied") or not self.groups.verified_port(site, side):
                 continue
             if group := unit.get("naval_task_group"):
@@ -63,6 +64,31 @@ class NavalPortService:
             raise ValueError("Review the ship's remaining hull points before committing port work.")
         work = before.get("naval_port_work")
         kind = work["kind"] if operation == "complete" and work else operation
+        if code not in SURFACE_SHIPS and kind != "rearm_aa":
+            raise ValueError("Only AA-only work is available for this ship type here.")
+        if kind in ("rearm", "rearm_aa"):
+            from game.port_capture import captured_port_service_issue
+
+            if issue := captured_port_service_issue(view, site, side):
+                raise ValueError(issue)
+        from game.resource_logistics import ResourceLogistics
+
+        ledger = ResourceLogistics(view).stock()
+        review = ledger.naval_reviews.get((side, site))
+        stores = {}
+        if review and not review["supplied"] and kind == "rearm":
+            segment = naval_segment(view.movement_window())
+            group = self.groups.states().get(before.get("naval_task_group"), {})
+            booked_segment = work["ready"] - 1 if operation == "complete" else segment + int(group.get("segment") == segment)
+            service_turn = booked_segment // 4 + 1
+            if ledger.continental_rearm_available(side, site, service_turn):
+                stores["continental_reserve"] = True
+            else:
+                stores["base_stores_month"] = [view.turn_state["year"], view.turn_state["month"]]
+                port_type = "Small Port" if port_type == "Small Port" else "General Port"
+            supplied = True
+        if review and not review["supplied"] and kind not in ("seaworthy", "rearm"):
+            raise ValueError("Dedicated naval base stores only permit munitioning and seaworthiness work.")
         if kind == "emergency_dockyard":
             window = view.movement_window()
             if (view.history_blocked() or view.turn_state["at_game_turn_start"] or phasing_side(view.turn_state) != side
@@ -84,6 +110,14 @@ class NavalPortService:
             raise ValueError("This port or naval facility cannot perform the selected work.")
         if kind != "seaworthy" and supplied is not True:
             raise ValueError("Confirm the port's replenishment or repair supply.")
+        if kind != "seaworthy" and facility != "None" and operation != "complete" and not stores:
+            from game.supply_profiles import profile_at, require_profile_funding
+            from rules.sides import nationality_key
+
+            definition = view.load_unit_definitions_lookup().get(before["type_id"], {})
+            nation = nationality_key(definition.get("nationality") or "")
+            if (profile := profile_at(view, nation, site)) and profile["payload"]["system"] != "continental":
+                require_profile_funding(view, nation, site, "naval")
         temporary = before.get("naval_emergency_repair")
         if kind == "dockyard" and temporary and facility != "Naval dockyard":
             raise ValueError("The ship must return to a Naval Dockyard for its full emergency follow-up repairs.")
@@ -92,10 +126,16 @@ class NavalPortService:
             if not hits or temporary or major_owner not in MAJOR_DOCKYARD_OWNERS or fp_confirmed is not True:
                 raise ValueError("Select a damaged ship, confirm the dockyard's major-power owner, and confirm spending 1 FP.")
             emergency_cost = {"major_owner": major_owner, "fp_spent": 1}
+            from game.resource_logistics import ResourceLogistics
+            from rules.sides import nationality_key
+
+            nation = nationality_key(major_owner)
+            if (side, nation, site) in ResourceLogistics(view).stock().fuel:
+                emergency_cost["emergency_fuel_nation"] = nation
         history = view.action_history
         dockyard_capacity_check(history["entries"][:history["cursor"]], {
             "operation": operation, "window": window, "site": list(site),
-            "counter_changes": [{"before": before}], **emergency_cost,
+            "facility": facility, "ship_code": code, "side": side, "counter_changes": [{"before": before}], **emergency_cost,
         })
         roll = None
         arrived_now = False
@@ -109,8 +149,11 @@ class NavalPortService:
                 raise ValueError("Complete the ship's current port work before starting another job.")
             if kind == "seaworthy" and not needs_emergency_service(before, code, protection):
                 raise ValueError("Emergency seaworthiness work applies to a capital ship or major combatant down to one hull point.")
-            if kind == "rearm" and not (before.get("naval_ammo_spent") or before.get("naval_torpedo_spent")):
-                raise ValueError("This ship has no gunnery or torpedo ammunition to replenish.")
+            if kind == "rearm" and not (before.get("naval_ammo_spent") or before.get("naval_torpedo_spent")
+                                        or before.get("naval_asw_spent") or before.get("naval_aa_spent")):
+                raise ValueError("This ship has no expended naval ammunition to replenish.")
+            if kind == "rearm_aa" and not before.get("naval_aa_spent"):
+                raise ValueError("This ship has no expended AA ammunition to replenish.")
             if kind == "dockyard" and not dockyard_repair_hits(before):
                 raise ValueError("Select a ship with combat damage for dockyard repair.")
             if kind == "fuel_damage" and not before.get("naval_fuel_repair_turns"):
@@ -119,8 +162,9 @@ class NavalPortService:
                 roll = view.dice_service.roll("2D10", manual_faces=manual_faces, purpose="Dockyard repair duration")
             group = self.groups.states().get(before.get("naval_task_group"), {})
             arrived_now = kind not in GAME_TURN_SERVICE and group.get("segment") == naval_segment(window)
+            recovery_until = group.get("recovery_until", 0) if kind == "rearm_aa" else 0
             ready = service_ready(kind, window, roll["value"] if roll else None, dockyard_repair_hits(before), arrived_now,
-                                  fuel_damage=before.get("naval_fuel_repair_turns", 0))
+                                  fuel_damage=before.get("naval_fuel_repair_turns", 0), recovery_until=recovery_until)
             after = {**before, "naval_port_work": {"kind": kind, "start": window, "ready": ready}}
             if support:
                 after["naval_port_work"]["support"] = support
@@ -128,9 +172,12 @@ class NavalPortService:
         snapshot = {"unit_id": uid, "before": before, "after": after}
         row = {"window": window, "site": list(site), "side": side, "operation": operation, "ship_code": code,
                "protection": protection, "port_type": port_type, "facility": facility, "supplied": supplied,
-               "roll": roll, "arrived_now": arrived_now, "ruling": ruling.strip(), "counter_changes": [snapshot], **emergency_cost}
+               "roll": roll, "arrived_now": arrived_now, "ruling": ruling.strip(), "counter_changes": [snapshot],
+               "phasing_side": phasing_side(view.turn_state), **emergency_cost, **stores}
         if support:
             row["support"] = support
+        if operation == "rearm_aa" and recovery_until:
+            row["recovery_until"] = recovery_until
         pixmap = face_pixmap(after, view.counter_project_dir)
         append_event(view.action_history, "naval_port_service", row, f"{label} {kind} work for {before['name']}")
         view.apply_combat_counter_snapshots([snapshot], "after", {uid: pixmap})

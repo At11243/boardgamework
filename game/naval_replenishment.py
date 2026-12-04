@@ -1,6 +1,8 @@
 """Recorded oil stocks and group replenishment at an underway rendezvous."""
 from game.naval_task_groups import NavalTaskGroups
+from game.naval_routes import naval_weather
 from rules.foundations import to_fraction
+from rules.antiaircraft import replenish_naval_aa
 from rules.naval_ras import capital_ras_navy, capital_ras_transfer, oiler_stock, ras_navy, replenish_receiver, replenish_torpedoes
 
 
@@ -59,7 +61,7 @@ class NavalReplenishment:
         self.groups.check_side_order(side, window)
         if {source_id, target_id}.intersection(self.groups.engagements()):
             raise ValueError("Resolve transit combat before replenishment.")
-        conditions = view.evaluate_hex_weather(tuple(source["site"])).get("value") or {}
+        conditions = naval_weather(view, tuple(source["site"]), zone=source.get("zone"))
         sea = conditions.get("sea_condition") or sea
         provider = {**self.ship_profile(source), "carrier_class": carrier_class}
         escort = self.ship_profile(target)
@@ -76,7 +78,7 @@ class NavalReplenishment:
         return amounts
 
     def record(self, source_id, uid, *, ruling, target_id=None, sea=None, points=None, target_fuel=None,
-               named=False, capacity=1, supplied=False, rearm_torpedoes=False):
+               named=False, capacity=1, supplied=False, rearm_torpedoes=False, restock_provisions=False, rearm_aa=False):
         view, window = self.view, self.groups.require_window()
         states = self.groups.states()
         source = states.get(source_id)
@@ -91,6 +93,10 @@ class NavalReplenishment:
         unit, navy, kind = self.oiler(source, uid)
         if type(rearm_torpedoes) is not bool or rearm_torpedoes and (kind != "ASR" or target_id is None):
             raise ValueError("Only a Type ASR refueling a receiving group at sea can replenish torpedoes.")
+        if type(rearm_aa) is not bool or rearm_aa and (kind != "ASR" or target_id is None):
+            raise ValueError("Only a Type ASR refueling a receiving group at sea can replenish AA ammunition.")
+        if type(restock_provisions) is not bool or restock_provisions and (kind != "ASR" or target_id is None):
+            raise ValueError("Only a Type ASR transferring fuel can restock provisions at sea.")
         before, after = {source_id: source}, {source_id: source}
         torpedo_changes = []
         if target_id is None:
@@ -103,7 +109,7 @@ class NavalReplenishment:
             if (target_id == source_id or not target or sides.get(target_id) != side or source["port"] or target["port"]
                     or target["zone"].upper() != source["zone"].upper() or sea not in ("Calm", "Rough")):
                 raise ValueError("Rendezvous with a friendly group in the same sea zone in Calm or Rough conditions.")
-            weather = view.evaluate_hex_weather(tuple(source["site"])).get("value") or {}
+            weather = naval_weather(view, tuple(source["site"]), zone=source.get("zone"))
             if weather.get("sea_condition") == "Stormy":
                 raise ValueError("The recorded sea conditions are Stormy. Replenishment requires Calm or Rough.")
             ships = [view.units.get(ship) for ship in target["members"]]
@@ -118,17 +124,31 @@ class NavalReplenishment:
             amount = to_fraction(points)
             if not stock or stock.get("kind", "AO") != kind or not 0 < amount <= to_fraction(stock["fuel"]):
                 raise ValueError("The transfer exceeds the oiler's remaining Fuel Points.")
-            changed, smp, idle = replenish_receiver(target, window, navy, stock["named"], target_fuel)
+            changed, smp, idle = replenish_receiver(target, window, navy, stock["named"], target_fuel,
+                                                    provisions=restock_provisions)
             updated = {**unit, "naval_oiler": {**stock, "fuel": str(to_fraction(stock["fuel"]) - amount)}}
             before[target_id], after[target_id] = target, changed
             evidence = {"operation": "transfer", "target": target_id, "sea": sea, "points": str(amount),
                         "target_fuel": target_fuel, "smp": smp, "idle": idle}
+            if restock_provisions:
+                evidence["restock_provisions"] = True
             if rearm_torpedoes:
                 torpedo_changes = [{"unit_id": ship["unit_id"], "before": ship, "after": replenish_torpedoes(ship)}
                                    for ship in ships if ship.get("naval_torpedo_spent")]
                 if not torpedo_changes:
                     raise ValueError("The receiving group has no recorded torpedo expenditure.")
                 evidence["torpedoes"] = [change["unit_id"] for change in torpedo_changes]
+            if rearm_aa:
+                by_id = {change["unit_id"]: change for change in torpedo_changes}
+                aa_ships = [ship for ship in ships if ship.get("naval_aa_spent")]
+                if not aa_ships:
+                    raise ValueError("The receiving group has no recorded AA ammunition expenditure.")
+                for ship in aa_ships:
+                    member = ship["unit_id"]
+                    change = by_id.setdefault(member, {"unit_id": member, "before": ship, "after": ship})
+                    change["after"] = replenish_naval_aa(change["after"])
+                torpedo_changes = list(by_id.values())
+                evidence["aa_rearm"] = [ship["unit_id"] for ship in aa_ships]
         if updated == unit:
             raise ValueError("The oiler's recorded fuel stock is already at that level.")
         if kind == "ASR":

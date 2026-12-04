@@ -8,6 +8,9 @@ from collections import deque
 from dataclasses import dataclass
 from heapq import heappop, heappush
 
+from rules.foundations import to_fraction
+from rules.movement import resolve_terrain_tec_key
+
 
 LIMIT = Fraction(6)
 
@@ -17,6 +20,15 @@ class ContinentalSupplyTrace:
     report: str
     found: bool = False
     blocked: bool = False
+    los_path: tuple = ()
+    path: tuple = ()
+    cost: Fraction | None = None
+    status: str = "General"
+    profile_use: dict | None = None
+    review_only: bool = False
+    rail_path: tuple = ()
+    distribution: dict | None = None
+    rail_networks: tuple = ()
 
 
 # C16 p14, MSR Chart. The Severe + Freezing reduction follows the worked
@@ -42,10 +54,6 @@ LOC_LINK_STAGE = {
 }
 METALLED = {"Tarmac Road", "Metalled Road", "Low Capacity Railway", "High Capacity Railway",
             "Broad Gauge Low Cap RR", "Broad Gauge High Cap RR"}
-TERRAIN_COLUMN = {
-    "Clear": 0, "Steppe": 1, "Desert": 1, "Mountain": 2, "Swamp": 2,
-    "Jungle": 2, "Woods": 3, "Hills": 3, "Sandy Desert": 3,
-}
 COSTS = {"G": (1, Fraction(3, 2), 3, 2),
          "P": (Fraction(3, 2), Fraction(9, 4), Fraction(9, 2), 3),
          "S": (2, 3, 6, 4)}
@@ -65,6 +73,7 @@ class CollapseContext:
     freezing: bool | None
     city_evidence: str
     weather_evidence: str
+    aircraft: bool = False
 
 
 def validate_collapse_check(check):
@@ -77,15 +86,16 @@ def validate_collapse_check(check):
     return check
 
 
-def collapse_modifiers(status, u3_rolls, city, freezing):
+def collapse_modifiers(status, u3_rolls, city, freezing, *, aircraft=False):
     """Return threshold and individual DRMs under R16a 15.I.1.b–c (p119 / PDF p121)."""
-    if status not in tuple(COLLAPSE_THRESHOLDS) or city not in tuple(COLLAPSE_CITY_MODIFIERS):
+    if (status not in COLLAPSE_THRESHOLDS or aircraft and status != "U3"
+            or city not in COLLAPSE_CITY_MODIFIERS):
         raise ValueError("Collapse needs U2 or U3 and a confirmed city condition.")
     city_drm = COLLAPSE_CITY_MODIFIERS[city]
     if ((type(freezing) is not bool and not (freezing is None and city_drm == -4))
             or type(u3_rolls) is not int or u3_rolls < 0):
         raise ValueError("Collapse needs confirmed weather and a valid count of prior rolls.")
-    return COLLAPSE_THRESHOLDS[status], {
+    return (7 if aircraft else COLLAPSE_THRESHOLDS[status]), {
         "city": city_drm,
         "freezing": 2 if freezing and city_drm != -4 else 0,
         "extended_u3": u3_rolls if status == "U3" else 0,
@@ -96,10 +106,19 @@ def pending_collapse(unit, player_turn):
     assessment = unit.get("ground_supply", {})
     check = unit.get("collapse_check", {})
     status = assessment.get("status")
-    if (assessment.get("player_turn") == player_turn and status in COLLAPSE_THRESHOLDS
+    statuses = ("U3",) if assessment.get("aircraft") else COLLAPSE_THRESHOLDS
+    if (assessment.get("player_turn") == player_turn and status in statuses
             and check.get("player_turn") != player_turn):
         return status, check.get("u3_rolls", 0) if status == "U3" else 0
     return None
+
+
+def supplied_ground_aa(printed, status):
+    """Apply the ground AA factor table in R16a 15.I.1."""
+    rating = max(0, to_fraction(printed))
+    if status == "U3":
+        return Fraction(0)
+    return rating / 2 if status in ("E2", "U2") else rating
 
 
 def validate_supply_marker(marker):
@@ -158,7 +177,8 @@ def ground_supply_effects(status):
     return GROUND_SUPPLY_EFFECTS.get(status, (Fraction(1), "Full"))
 
 
-def msr_step_cost(terrain, weather, temperature, hexside, links, *, passing_zoi="None"):
+def msr_step_cost(terrain, weather, temperature, hexside, links, *, passing_zoi="None", bridged=None, frozen_tier=0,
+                  hex_properties=None):
     """Return (exact cost, reason). A missing cost requires a player ruling."""
     if weather not in COSTS or temperature not in ("F", "C", "W", "H"):
         return None, "Weather or temperature is unavailable."
@@ -167,22 +187,50 @@ def msr_step_cost(terrain, weather, temperature, hexside, links, *, passing_zoi=
         return None, "Hexside obstacles are unverified."
     if hexside.get("high_mountain") == "Present":
         return None, "High Mountain crossing requires a manual ruling."
-    if (hexside.get("waterway") not in ("None", "Absent")
-            or hexside.get("escarpment") == "Present"
-            or hexside.get("relief") not in (None, "None", "Absent")
-            or hexside.get("coastal_cliff") == "Present"):
-        return None, "Bridge or hexside obstacle requires a manual ruling."
+    if hexside.get("coastal_cliff") == "Present":
+        return None, "A coastal cliff is outside the supported supply crossing."
     if links is None:
         return None, "Transport review is incomplete."
-    if not terrain or any(item not in TERRAIN_COLUMN for item in terrain) or len(terrain) != 1:
-        return None, "Combined or unsupported terrain requires a manual ruling."
-    column = TERRAIN_COLUMN[terrain[0]]
+    waterway = hexside.get("waterway")
+    relief = hexside.get("relief")
+    minor = waterway in ("Minor River", "Wadi", "Canal") or hexside.get("escarpment") == "Present"
+    major = waterway in ("Major River", "Narrow Strait") or relief in ("Mountain", "Wooded Mountain")
+    if waterway not in ("None", "Absent", "Minor River", "Major River", "Wadi", "Canal", "Narrow Strait"):
+        return None, "Crossing type is outside the MSR chart."
+    if waterway == "Narrow Strait" and bridged is not True:
+        return None, "A narrow strait requires a verified bridge or ferry."
+    if (minor or major) and bridged is None and set(links) - {"Track"}:
+        return None, "Bridge condition needs review."
+    if hex_properties is None:
+        tile = resolve_terrain_tec_key(terrain, frozen_tier=frozen_tier)
+    else:
+        from .movement import resolve_hex_terrain
+
+        tile = resolve_hex_terrain(hex_properties, frozen_tier=frozen_tier)
+    if tile:
+        if tile in ("Glacier", "Salt Lake", "Unfrozen Sea/Lake", "High Mtn/Lava Flow"):
+            return None, "Terrain is prohibited or needs a scenario exception."
+        if tile in ("Clear", "Frozen Lake"):
+            column = 0
+        elif tile in ("Steppe", "Desert"):
+            column = 1
+        elif "Mountain" in tile or "Mountains" in tile or "Swamp" in tile:
+            column = 2
+        else:
+            column = 3
+    elif terrain == ["Jungle"]:
+        column = 2
+    else:
+        return None, "Terrain is unresolved for the MSR chart."
     if METALLED.intersection(links):
         cost = 2 if weather == "S" and temperature == "F" else 1
     elif ("Gravel Road" in links and weather in ("G", "P")) or ("Track" in links and weather == "G"):
         cost = 2 if column == 2 and (weather == "P" or "Gravel Road" not in links) else 1
     else:
         cost = COSTS[weather][column]
+    if not bridged:
+        crossing = 3 if major else 2 if minor else 0
+        cost += crossing * {"G": 1, "P": Fraction(3, 2), "S": 2}[weather]
     if passing_zoi not in ("None", "Full", "Reduced"):
         return None, "Enemy ZOI is unknown."
     multiplier = {"None": 1, "Full": 2, "Reduced": Fraction(3, 2)}[passing_zoi]
@@ -246,6 +294,19 @@ def trace_overland_los(origin, target, neighbors, can_cross):
                 previous[neighbor] = key
                 frontier.append(neighbor)
     return None
+
+
+def rsr_step_cost(stage, temperature):
+    """C16 p14 limited RSR budget, with the live EZOI gate from 15.G.3.f applied separately."""
+    if stage not in (0, 1) or temperature not in ("F", "C", "W", "H"):
+        return None
+    return Fraction(1 + stage) * (2 if temperature == "F" else 1)
+
+
+def rsr_zoi_permission(level, friendly_sp):
+    if level in ("None", "Unknown"):
+        return "allowed" if level == "None" else "pending"
+    return "allowed" if (friendly_sp >= 1 if level == "Full" else friendly_sp > 0) else "blocked"
 
 
 def trace_direct_msr(origin, target, neighbors, step, *, origins=None, limit=LIMIT):

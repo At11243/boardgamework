@@ -1,36 +1,74 @@
 """Ground odds preview contributions from reviewed faces and supported terrain."""
 from fractions import Fraction
-from rules.armour_engineers import (ARMOUR, ENGINEERS, INFANTRY, SUPPLIED, antitank_effect, armour_shock,
-                                    attack_supply_scale, combat_points, engineer_drm, engineer_points)
+from rules.armour_engineers import (ARMOUR, ASE_FACTORS, ENGINEERS, HEAVY_AA, INFANTRY_AT, SUPPLIED,
+                                    antitank_effect, armour_defence_eligibility, armour_shock, attack_supply_scale, combat_points,
+                                    crossing_ase_factor, engineer_drm, engineer_points, soviet_combat_points, target_ase_factor)
 from rules.foundations import format_fraction, to_fraction
+from rules.movement import classify_ground_unit_movement
 from rules.turn_sequence import non_phasing_side, unit_stacking_points
 from rules.sides import nationality_key
 
 
-def special_combat_effects(view, attack, definitions, edges, props, terrain, weather, fort, retreated):
+def german_division_reductions(view, definitions):
+    """Count verified full-to-reduced combat transitions in the applied history."""
+    from game.action_history import counter_changes
+
+    history = view.action_history
+    count = 0
+    for entry in history["entries"][:history["cursor"]]:
+        if entry["kind"] not in ("combat_losses", "combat_retreat", "combat_decisive", "combat_stavka", "ground_overrun"):
+            continue
+        for change in counter_changes(entry):
+            before, after = change.get("before"), change.get("after")
+            if not before or not after:
+                continue
+            definition = definitions.get(before["type_id"], {})
+            if (definition.get("review_status") != "Verified"
+                    or nationality_key(definition.get("nationality") or "") != "germany"):
+                continue
+            face = view.effective_unit_face(before)
+            new_face = view.effective_unit_face(after)
+            faces = definition.get("faces", {})
+            printed = faces.get(face, {})
+            if (printed.get("status") != "Full strength" or faces.get(new_face, {}).get("status") != "Reduced"
+                    or (printed.get("unit_size_override") or definition.get("unit_size")) != "Division"):
+                continue
+            kind = definition.get("ground", {}).get(face, {}).get("unit_type_override") or definition.get("unit_type")
+            movement = classify_ground_unit_movement(definition, active_face=face).get("value") or {}
+            if kind in ARMOUR or movement.get("is_motorised"):
+                count += 1
+    return count
+
+
+def special_combat_effects(view, attack, definitions, edges, props, terrain, weather, fort, retreated, *,
+                           supply_status=None, settlement=None, work_levels=(), port_fort=False,
+                           frozen=False, heavy_aa=(), ade_ready=(), defending_ids=None, at_terrain_scale=None,
+                           works_review=False):
     target = tuple(attack["target_hex"])
     state = view.turn_state
     half = 2 if state.get("half") in ("II", 2) else 1
     calendar = state["year"], state["month"], half
-    settlement = (props.get("settlement") or {}).get("type")
     city = settlement in ("Small City", "Major City", "Great City")
     sides = props.get("hexsides", {})
-    edges_reviewed = edges is not None and all(str(side) in sides for side in edges.values())
-    fortified = bool(edges_reviewed and any(sides[str(side)].get("fortification") not in (None, "None", "Absent")
-                                           for side in edges.values()))
-    eligible_terrain = terrain in ("Clear", "Steppe", "Hills/Desert Hills") and weather in ("G", "P", "S")
-    open_approaches = (edges_reviewed and all(all(sides[str(side)].get(field) in ("Absent", "None")
-                                                  for field in ("waterway", "fortification", "escarpment", "coastal_cliff", "high_mountain"))
-                                              and sides[str(side)].get("relief") in (None, "Absent", "None")
-                                              for side in edges.values()))
-    armour_supported = eligible_terrain and open_approaches and not city and not fort
-    special_types = set(ARMOUR) | INFANTRY | {"Anti Tank", "Anti-Tank"}
-    armour, modified_armour, at, engineering, ade, defensive_sp = (Fraction(),) * 6
+    target_scale = target_ase_factor(terrain, settlement)
+    if port_fort:
+        target_scale = 0
+    elif works_review:
+        target_scale = None
+    if target_scale is not None:
+        for level in work_levels:
+            target_scale *= ASE_FACTORS[level]
+    supply_status = supply_status or view.ground_supply_status
+    special_types = set(ARMOUR) | INFANTRY_AT | {"Anti Tank", "Anti-Tank"} | HEAVY_AA
+    armour, modified_armour, unrestricted_armour, at, unrestricted_at, engineering, ade, ade_sp, defensive_sp = (Fraction(),) * 9
     river = {}
-    attack_penalty, defence_penalty, review = False, False, False
+    approach_scales, deployed = [], []
+    attack_penalty, defence_penalty, armour_review, at_review, engineer_review = (False,) * 5
     assault_strength = set()
+    defending_ids = defending_ids if defending_ids is not None else [
+        uid for uid, unit in view.units.items() if unit["hex_key"] == target and uid not in retreated]
     involved = [(uid, True) for uid in attack["attacker_ids"]] + [
-        (uid, False) for uid, unit in view.units.items() if unit["hex_key"] == target and uid not in retreated]
+        (uid, False) for uid in defending_ids]
     for uid, attacking in involved:
         unit = view.units.get(uid, {})
         definition = definitions.get(unit.get("type_id"), {})
@@ -41,57 +79,97 @@ def special_combat_effects(view, attack, definitions, edges, props, terrain, wea
         face = view.effective_unit_face(unit)
         rating = definition.get("ground", {}).get(face, {})
         kind = rating.get("unit_type_override") or definition.get("unit_type") or ""
-        if kind.endswith("HQ"):
+        if kind.endswith("HQ") or kind == "Commando/Special Forces":
             continue
+        descriptors = set(rating.get("descriptors") or definition.get("faces", {}).get(face, {}).get("descriptors", ()))
+        aa_at = not attacking and uid in heavy_aa
+        nation = nationality_key(definition.get("nationality") or "")
+        size = definition.get("faces", {}).get(face, {}).get("unit_size_override") or definition.get("unit_size")
+        if attacking:
+            approach = (edges or {}).get(uid)
+            edge = sides.get(str(approach), {})
+            crossing = (1 if terrain == "Sea Ice" or unit["hex_key"] == target
+                        else crossing_ase_factor(edge, weather, frozen=frozen))
+            approach_scales.append(crossing)
         finding = unit_stacking_points(definition, active_face=face)
         if definition.get("review_status") != "Verified" or finding["status"] != "allowed":
-            review |= kind in special_types or kind in ENGINEERS or not kind or kind == "Unknown"
+            armour_review |= attacking and (kind in ARMOUR or not kind or kind == "Unknown")
+            at_review |= not attacking and (kind in special_types or not kind or kind == "Unknown")
+            engineer_review |= attacking and (kind in ENGINEERS or not kind or kind == "Unknown")
             continue
         points = finding["value"]
         sp = to_fraction(points["sp"] if isinstance(points, dict) else points)
-        status = view.ground_supply_status(unit)
-        descriptors = set(rating.get("descriptors") or definition.get("faces", {}).get(face, {}).get("descriptors", ()))
+        status = supply_status(unit)
         ap, atp = combat_points(kind, "Heavy" in descriptors, sp, calendar)
-        if kind in special_types | ENGINEERS and status not in SUPPLIED:
-            review = True
-            status = None
+        if aa_at and (kind in HEAVY_AA or kind == "Light Antiaircraft" and "Heavy" in descriptors):
+            atp = sp
+            deployed.append((uid, unit["name"]))
+        if nation in ("soviet union", "ussr", "soviet"):
+            designation = definition.get("designation") or ""
+            if not any(role in kind for role in ("Engineer", "Artillery", "Mortar", "Rocket")) and kind != "Coastal Defense":
+                ap, atp = soviet_combat_points(kind, size, descriptors, designation, sp, calendar, ap, atp)
+        if status not in SUPPLIED:
+            armour_review |= attacking and bool(ap)
+            at_review |= not attacking and bool(atp)
+            engineer_review |= attacking and kind in ENGINEERS
         if attacking:
             armour += ap
-            modified_armour += ap * attack_supply_scale(status)
-            attack_penalty |= bool(ap and status in ("E1", "U1"))
+            if ap and crossing is None:
+                armour_review = True
+            points = ap * attack_supply_scale(status) * (crossing or 0) * (target_scale or 0)
+            modified_armour += points
+            if status in ("E1", "U1"):
+                attack_penalty |= bool(points)
+            else:
+                unrestricted_armour += points
             if kind in ENGINEERS and status in ("Offensive", "General", "E1", "U1"):
                 scale = attack_supply_scale(status)
-                if city or fortified or fort:
-                    engineering += engineer_points(kind, sp, city=city, fort=fortified, field=bool(fort)) * scale
+                edge_fort = edge.get("fortification")
+                crosses_works = edge_fort in ("Fortifications", "Major Fortifications")
+                major = edge_fort == "Major Fortifications" or any(level in ("quarter", "none") for level in work_levels)
+                if city or port_fort or crosses_works or fort or work_levels:
+                    engineering += engineer_points(kind, sp, city=city, fort=port_fort or major,
+                                                    field=bool(fort or work_levels or crosses_works)) * scale
                     if kind == "Assault Engineer":
                         assault_strength.add(uid)
-                if edges_reviewed and kind == "Combat Engineer" and uid in edges:
-                    approach = edges[uid]
+                if kind == "Combat Engineer" and edge.get("waterway") in ("Minor River", "Major River"):
                     river[approach] = river.get(approach, 0) + sp * scale
         elif status in ("Offensive", "General", "E1", "U1"):
             at += atp
-            defence_penalty |= bool(atp and status == "U1")
+            if status == "U1":
+                defence_penalty |= bool(atp)
+            else:
+                unrestricted_at += atp
             info = points if isinstance(points, dict) else {}
             if not info.get("support") and "Support" not in descriptors:
                 defensive_sp += sp
-            nation = nationality_key(definition.get("nationality") or "")
-            if kind in ("Armour", "Light Armour", "Armoured Cavalry") and status in ("Offensive", "General") and (
-                    nation == "germany" and calendar >= (1940, 10, 1)
-                    or nation == "soviet union" and calendar >= (1943, 6, 2)):
-                ade += sp
-    river_sides = {side for side in (edges or {}).values() if sides.get(str(side), {}).get("waterway") in ("Minor River", "Major River")}
-    mods = engineer_drm(engineering, [river.get(side, 0) for side in river_sides])
-    notes = []
-    if armour_supported and not review:
-        shock = max(0, armour_shock(modified_armour) - attack_penalty)
-        antitank = min(0, antitank_effect(armour, at) + defence_penalty)
-        if shock:
-            mods.append(("armour shock", shock))
-        if antitank:
+            eligibility = armour_defence_eligibility(nation, kind, definition.get("designation") or "", calendar)
+            if eligibility == "ready" or eligibility == "review" and uid in ade_ready:
+                ade += sp * (2 if kind == "Armour" and "Heavy" in descriptors else 1)
+                if not info.get("support") and "Support" not in descriptors:
+                    ade_sp += sp
+    river_sides = {side for side in (edges or {}).values()
+                   if sides.get(str(side), {}).get("waterway") in ("Minor River", "Major River")}
+    mods = engineer_drm(engineering, [river.get(side, 0) for side in river_sides] if not frozen else ())
+    notes = [f"{name}: deployed as anti-tank (R16a 10.L.1.a.vii.2)." for _, name in deployed]
+    if armour and (armour_review or target_scale is None):
+        notes.append("Review the armour points affected by unresolved terrain, crossing or supply evidence.")
+    elif shock := max(armour_shock(unrestricted_armour), armour_shock(modified_armour) - attack_penalty):
+        mods.append(("armour shock", shock))
+    # The C16 terrain scales apply to ASE. Use full defending AT unless
+    # an applicable rule provides a separate AT terrain factor.
+    if armour and at_review:
+        notes.append("Review unresolved defending anti-tank eligibility or supply.")
+    else:
+        at_scale = at_terrain_scale if at_terrain_scale is not None else 1
+        baseline_at = antitank_effect(armour, at * at_scale)
+        if antitank := min(antitank_effect(armour, unrestricted_at * at_scale), baseline_at + defence_penalty, 0):
             mods.append(("anti-tank", antitank))
-        elif ade > 1 or ade == 1 and defensive_sp - ade >= 1:
+        elif not baseline_at and target_scale and any(approach_scales) and (ade > 1 or ade == 1 and defensive_sp - ade_sp >= 1):
             mods.append(("armour defence", -1))
-        notes.append(f"Armour {format_fraction(armour)} printed / {format_fraction(modified_armour)} adjusted · AT {format_fraction(at)}.")
-    elif armour or at or review:
-        notes.append("Review armour and anti-tank effects for unresolved supply, special terrain, crossings, or national exceptions.")
+    if engineer_review:
+        notes.append("Review engineer SP and supply before applying the full engineer effect.")
+    if armour or at:
+        notes.append(f"Armour {format_fraction(armour)} before terrain and supply / {format_fraction(modified_armour)} adjusted · "
+                     f"AT {format_fraction(at)} (R16a 10.L.1, C16 p12).")
     return mods, notes, assault_strength

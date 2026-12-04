@@ -1,13 +1,13 @@
 """Engineer construction and Initial Phase review in the normal campaign."""
 
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QHBoxLayout,
+from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QDialogButtonBox, QDoubleSpinBox, QFormLayout, QHBoxLayout,
                               QLabel, QLineEdit, QListWidget, QListWidgetItem, QPushButton,
                               QSpinBox, QVBoxLayout, QWidget)
 
 from game.field_fortifications import FieldWorks
 from rules.field_fortifications import FIELD_LEVELS, FIELD_PHASE
-from rules.foundations import format_fraction
+from rules.foundations import format_fraction, to_fraction
 
 
 class FieldFortificationDialog(QDialog):
@@ -45,11 +45,18 @@ class FieldFortificationDialog(QDialog):
         self.supply.addItem("Ruling · Unrecorded engineers are in General Supply", "General")
         self.supply.addItem("Ruling · Unrecorded engineers are at E1", "E1")
         self.frozen = QCheckBox("Apply the optional freezing construction multiplier")
+        self.bai = QSpinBox()
+        self.bai.setRange(0, 4)
+        self.labour = QComboBox()
+        for label, code in (("No local labour", None), ("Civilian labour", "civilian"), ("Slave labour", "slave")):
+            self.labour.addItem(label, code)
         self.rate = QLineEdit()
-        self.rate.setPlaceholderText("Enter a reviewed cost only when needed for weather, BAI, or national rules")
+        self.rate.setPlaceholderText("Reviewed MP per level before BAI")
         form.addRow("Levels to complete", self.levels)
         form.addRow("Engineer supply", self.supply)
         form.addRow(self.frozen)
+        form.addRow("Reviewed BAI level", self.bai)
+        form.addRow("Reviewed local labour", self.labour)
         form.addRow("Reviewed MP per level", self.rate)
         self.builders_widget = QWidget()
         self.builders_form = QFormLayout(self.builders_widget)
@@ -63,6 +70,8 @@ class FieldFortificationDialog(QDialog):
         self.supply.currentIndexChanged.connect(self.refresh_builders)
         self.levels.valueChanged.connect(self.update_preview)
         self.frozen.toggled.connect(self.update_preview)
+        self.bai.valueChanged.connect(self.update_preview)
+        self.labour.currentIndexChanged.connect(self.update_preview)
         self.rate.textChanged.connect(self.update_preview)
         self.build_button.clicked.connect(self.build)
         self.refresh_builders()
@@ -80,10 +89,12 @@ class FieldFortificationDialog(QDialog):
                             f"{used} of 2 levels built here this Game Turn")
         self.builder_data = works.builders(key, unresolved_supply=self.supply.currentData())
         for uid, (available, _, base, reason) in self.builder_data.items():
-            field = QSpinBox()
-            field.setRange(0, available)
-            field.setValue(min(old.get(uid, 0), available))
-            field.setEnabled(bool(available))
+            field = QDoubleSpinBox()
+            field.setDecimals(2)
+            field.setSingleStep(0.5)
+            field.setRange(0, float(available))
+            field.setValue(min(old.get(uid, 0), float(available)))
+            field.setEnabled(available >= 1)
             field.setToolTip(reason or f"{available} MP available · "
                              + (f"base rate {base} MP per level" if base is not None else "rate needs review"))
             field.valueChanged.connect(self.update_preview)
@@ -96,14 +107,15 @@ class FieldFortificationDialog(QDialog):
         self.update_preview()
 
     def update_preview(self, *_):
-        contributions = {uid: field.value() for uid, field in self.contributions.items() if field.value()}
+        contributions = {uid: to_fraction(field.value()) for uid, field in self.contributions.items() if field.value()}
         if not contributions:
-            self.preview.setText("Enter each contributing engineer’s whole MP expenditure.")
+            self.preview.setText("Enter at least 1 MP per contributing engineer.")
             return
         try:
             works = FieldWorks(self.view)
-            rates = {uid: works.rate(self.site, self.builder_data[uid][2],
-                                     reviewed=self.rate.text().strip() or None, optional_frozen=self.frozen.isChecked())
+            rates = {uid: works.funded_rate(self.site, uid, self.builder_data[uid][2],
+                                            reviewed=self.rate.text().strip() or None, optional_frozen=self.frozen.isChecked(),
+                                            bai_level=self.bai.value(), labour=self.labour.currentData())[0]
                      for uid in contributions}
         except ValueError as error:
             self.preview.setText(str(error))
@@ -117,7 +129,8 @@ class FieldFortificationDialog(QDialog):
             FieldWorks(self.view).build(
                 self.site, self.levels.value(), {uid: field.value() for uid, field in self.contributions.items()},
                 reviewed_rate=self.rate.text().strip() or None, optional_frozen=self.frozen.isChecked(),
-                unresolved_supply=self.supply.currentData(), ruling=self.note.text(),
+                unresolved_supply=self.supply.currentData(), ruling=self.note.text(), bai_level=self.bai.value(),
+                labour=self.labour.currentData(),
             )
         except ValueError as error:
             self.error.setText(str(error))

@@ -1,0 +1,1322 @@
+{
+  "source": "native_ob_kola_and_salme_20261203",
+  "scope": "June II 1941 guided placement hexes and first connected approaches. No opening scenario rows or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    29,
+    30,
+    31,
+    32,
+    33,
+    47,
+    49
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29251,
+    "terrain_verified": 29654,
+    "details_verified": 29294,
+    "transport_verified": 30601
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29254,
+    "terrain_verified": 29654,
+    "details_verified": 29297,
+    "transport_verified": 30607
+  },
+  "remaining_playable": 5048,
+  "edits": [
+    {
+      "key": [
+        "Map 2",
+        "FB-PH",
+        70,
+        78
+      ],
+      "reference": "FB-PH:2627",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-sredny-cd",
+          "unit": "Sredny Coastal Defence (Level 0/2)",
+          "source": "soviet",
+          "printed_page": 11,
+          "pdf_page": 12,
+          "reference": "PH:2627",
+          "label": "Tsypnavolok",
+          "map_evidence": "Map 2 prints 2627 on the coast with the Tsypnavolok point of interest.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_kola\\read-29.png",
+      "native_panel_sha256": "18e10210d662d39a30618513b88c8ef19bfdbbb5aeb7b2a565657df9a5d254a7",
+      "native_context": "tmp\\map_opening_kola\\context-29.png",
+      "native_context_sha256": "72aca6869dee6360a75d686c37755a7cf2f9a8cad1ec62f1442ebc9b2e4e1c10",
+      "native_observation": "The headland diamond and unboxed anchor are distinct. The broad dark blue outline matches the documented sea/air-zone symbol in the project’s November 27 artwork review and UICFB p4. No physical route or map edge feature enters the hex.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            69,
+            78
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            70,
+            79
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            71,
+            78
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            71,
+            77
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            70,
+            77
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            69,
+            77
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "A44",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_coastal_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Tsypnavolok"
+        },
+        "settlement_component_verification_source": "native_ob_kola_and_salme_20261203",
+        "port": {
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "shipbuilding_capacity": null,
+          "type": "Small Port",
+          "name": "Tsypnavolok",
+          "naval_base_type": null
+        },
+        "port_component_verification_source": "native_ob_kola_and_salme_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_kola_and_salme_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_kola_and_salme_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "FB-PH",
+        72,
+        78
+      ],
+      "reference": "FB-PH:2625",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-navolok-cd",
+          "unit": "Navolok Coastal Defence (Level 2/2)",
+          "source": "soviet",
+          "printed_page": 11,
+          "pdf_page": 12,
+          "reference": "PH:2625",
+          "label": "Gadzhyevo",
+          "map_evidence": "Map 2 labels the Gadzhyevo point of interest on the Kola Inlet in PH:2625.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_kola\\read-30.png",
+      "native_panel_sha256": "a087a987d58238ac17cc29c5ebd2de7756258a80a0da5d1013d2d2613eb4e759",
+      "native_context": "tmp\\map_opening_kola\\context-30.png",
+      "native_context_sha256": "62c90bbacde3ad90364c199e750da31efb276cc3c49bd31d74dbb9792ecde25f",
+      "native_observation": "The separate dashed Track crosses just to the east of the south vertex toward Polyarny. The centered diamond is distinct. Coastal relief marks require their own treatment.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            71,
+            78
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            72,
+            79
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            73,
+            78
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            73,
+            77
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            72,
+            77
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            71,
+            77
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "A44",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Hills",
+          "Lakes"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_coastal_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Gadzhiyevo"
+        },
+        "settlement_component_verification_source": "native_ob_kola_and_salme_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "FB-PH",
+        72,
+        80
+      ],
+      "reference": "FB-PH:2825",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-kiddin-cd",
+          "unit": "Kiddin Coastal Defence (Level 1/2)",
+          "source": "soviet",
+          "printed_page": 11,
+          "pdf_page": 12,
+          "reference": "PH:2825",
+          "label": "Kildin Island",
+          "map_evidence": "Map 2 prints 2825 in the coastal island hex containing Kildin Island.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_kola\\read-31.png",
+      "native_panel_sha256": "3d128d470278a5fb49b74f743c0cdac9be332cc3471d39bbd9954a7ea3359416",
+      "native_context": "tmp\\map_opening_kola\\context-31.png",
+      "native_context_sha256": "37f7363476b0c8ce0ec4a03844d954af64ae3f1c321eabaebf5b75fd92152fad",
+      "native_observation": "Kildin is a named island without a settlement symbol or route. The broad dark zone stripe passes through the hex. The coastal escarpment with brown teeth lies across the water on the adjoining mainland.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            71,
+            80
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            72,
+            81
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            73,
+            80
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            73,
+            79
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            72,
+            79
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            71,
+            79
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "A44",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Lakes"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_coastal_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_kola_and_salme_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_kola_and_salme_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "FB-PH",
+        73,
+        78
+      ],
+      "reference": "FB-PH:2724",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-northern-fleet-hq",
+          "unit": "Northern Fleet HQ",
+          "source": "soviet",
+          "printed_page": 10,
+          "pdf_page": 11,
+          "reference": "PH:2724",
+          "label": "Polyarny",
+          "map_evidence": "Map 2 labels Polyarny in PH:2724, which is the reference printed for the Fleet HQ and Marine Regiment.",
+          "condition": null
+        },
+        {
+          "id": "soviet-polyarny-airfield",
+          "unit": "Polyarny Level 3 Airfield",
+          "source": "soviet",
+          "printed_page": 10,
+          "pdf_page": 11,
+          "reference": "PH:2724",
+          "label": "Polyarny",
+          "map_evidence": "Map 2 places the Polyarny coastal point of interest, harbour, and PH:2724 number in the same hex.",
+          "condition": null
+        },
+        {
+          "id": "soviet-polyarny-cd",
+          "unit": "Polyarny Coastal Defence (Level 2)",
+          "source": "soviet",
+          "printed_page": 11,
+          "pdf_page": 12,
+          "reference": "PH:2724",
+          "label": "Polyarny",
+          "map_evidence": "Map 2 shows the Polyarny coastal point of interest and harbour in PH:2724.",
+          "condition": null
+        },
+        {
+          "id": "soviet-polyarny-northern-marine",
+          "unit": "Northern Marine Regiment (VMF)",
+          "source": "soviet",
+          "printed_page": 10,
+          "pdf_page": 11,
+          "reference": "PH:2724",
+          "label": "Polyarny",
+          "map_evidence": "Map 2 labels Polyarny in PH:2724, which is the reference printed for the Fleet HQ and Marine Regiment.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_kola\\read-32.png",
+      "native_panel_sha256": "d9b02e58dbddcedde92177a70d17b94b52864eff82fedf682cc6d9856caaf100",
+      "native_context": "tmp\\map_opening_kola\\context-32.png",
+      "native_context_sha256": "5861224a443371e65207524084dcac3fcd89187e0d5518908a548c08f9648d67",
+      "native_observation": "Polyarny diamond has a small unboxed port with printed 3. Smooth gray road crosses southwest, and separate dashed Tracks enter from west and northwest. Coastal relief stays pending.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            72,
+            79
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            73,
+            79
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            74,
+            79
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            74,
+            78
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            73,
+            77
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            72,
+            78
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "A44",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Lakes"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_fixed_airfields_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Polyarny"
+        },
+        "settlement_component_verification_source": "native_ob_kola_and_salme_20261203",
+        "port": {
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "shipbuilding_capacity": null,
+          "type": "Small Port",
+          "name": "Polyarny",
+          "naval_base_type": "3"
+        },
+        "port_component_verification_source": "native_ob_kola_and_salme_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_kola_and_salme_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "FB-PH",
+        74,
+        78
+      ],
+      "reference": "FB-PH:2623",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-104-rifle",
+          "unit": "104 Rifle Division",
+          "source": "soviet",
+          "printed_page": 10,
+          "pdf_page": 11,
+          "reference": "PH:2623",
+          "label": "Murmansk",
+          "map_evidence": "Map 2 artwork shows the Murmansk city and port hex numbered 2623.",
+          "condition": null
+        },
+        {
+          "id": "soviet-14a-rifle-corps-hq",
+          "unit": "14th Army Rifle Corps HQ",
+          "source": "soviet",
+          "printed_page": 10,
+          "pdf_page": 11,
+          "reference": "PH:2623",
+          "label": "Murmansk",
+          "map_evidence": "The Map 2 artwork shows the Murmansk city and port in PH:2623.",
+          "condition": null
+        },
+        {
+          "id": "soviet-104-artillery",
+          "unit": "104 Semi-motorized Artillery Regiment",
+          "source": "soviet",
+          "printed_page": 10,
+          "pdf_page": 11,
+          "reference": "PH:2623",
+          "label": "Murmansk",
+          "map_evidence": "The Map 2 artwork shows the Murmansk city and port in PH:2623.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_kola\\read-33.png",
+      "native_panel_sha256": "2249125a3d6afd2202c733f3b48f95899ef8810f1eda97cc9a588cd3eb15aa3b",
+      "native_context": "tmp\\map_opening_kola\\context-33.png",
+      "native_context_sha256": "f24f8279a08d2576ddbdb7cf63a5e69fe9437945f97363900156a27f5815ccd1",
+      "native_observation": "Murmansk’s stippled city connects by smooth road northeast toward Polyarny and east toward Vayenga. Paired gray rail heads southeast and two dashed Tracks head southwest and west. Reconcile the remaining river and coastal fields separately.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            73,
+            78
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            74,
+            79
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            75,
+            78
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            75,
+            77
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            74,
+            77
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 2",
+            "FB-PH",
+            73,
+            77
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "A44",
+        "surface": "Land",
+        "terrain": [
+          "Lakes"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_ph_pg_20261128",
+        "port": {
+          "name": "Murmansk",
+          "type": "General Port",
+          "facilities": "Present",
+          "anchorage": "Unknown",
+          "naval_base_type": "1",
+          "shipbuilding_capacity": "C"
+        },
+        "port_component_verification_source": "opening_setup_visual_coastal_ports_20261128",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "4": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "settlement": {
+          "type": "Major City",
+          "name": "Murmansk"
+        },
+        "settlement_component_verification_source": "native_ob_kola_and_salme_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_kola_and_salme_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-PG",
+        50,
+        57
+      ],
+      "reference": "FB-PG:0622",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-osumussar-cd",
+          "unit": "Osumussar Coastal Defence (Level 0/2)",
+          "source": "soviet",
+          "printed_page": 14,
+          "pdf_page": 15,
+          "reference": "PG:0622",
+          "label": "Osumussar",
+          "map_evidence": "Map 5 prints 0622 in the coastal hex with swamp. The OB identifies this hex because the island is below the scale of the map.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_kola\\read-47.png",
+      "native_panel_sha256": "13b198c1d1bfe87961b4fd3e01d3cfec5be304abd517f54d632d5f5185a7fbdb",
+      "native_context": "tmp\\map_opening_kola\\context-47.png",
+      "native_context_sha256": "44b445cb1c16b2dee1e35d545836987b8fb681d5c3f825c21e723fedac6d44a7",
+      "native_observation": "No transport marking enters this shore hex. The broad labeled weather band is distinct from the mainland coast, whose west face is saved as Major River and remains pending.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            49,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            50,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            51,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            51,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            50,
+            56
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            49,
+            56
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Swamp"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "weather_zone": "CC16",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_coastal_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_kola_and_salme_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-PG",
+        55,
+        53
+      ],
+      "reference": "FB-PG:0217",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-salme-3-rifle",
+          "unit": "3 Rifle Brigade",
+          "source": "soviet",
+          "printed_page": 12,
+          "pdf_page": 13,
+          "reference": "PG:0217",
+          "label": "Salme",
+          "map_evidence": "Map 5 places the Salme diamond on the Saaremaa shore of PG:0217.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_kola\\read-49.png",
+      "native_panel_sha256": "f7f48b7ece6c17f46e6d8948d776e99164072ff9469959a719e3009b39bbdb2d",
+      "native_context": "tmp\\map_opening_kola\\context-49.png",
+      "native_context_sha256": "85b7568e0771388da6e520c9aefa9ab0c7f88f475ddf6da62d3eca11ea0fa36a",
+      "native_observation": "Salme’s diamond and small unboxed anchor are on the spit. The rough paired gravel crossing enters southwest and leaves northeast. At the northeast vertex the dotted ferry begins in the neighboring sea approach and does not cross Salme. Broad dark and light overlays are zone/weather art.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            54,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            55,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            56,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            56,
+            53
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            55,
+            52
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            54,
+            53
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Woods",
+          "Swamp"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "weather_zone": "CC15",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_baltic_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Salme"
+        },
+        "settlement_component_verification_source": "native_ob_kola_and_salme_20261203",
+        "port": {
+          "type": "Small Port",
+          "name": "Salme",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_component_verification_source": "native_ob_kola_and_salme_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_kola_and_salme_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_kola_and_salme_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    }
+  ],
+  "connections_added": [
+    {
+      "source_key": [
+        "Map 2",
+        "FB-PH",
+        72,
+        78
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 2",
+        "FB-PH",
+        73,
+        78
+      ],
+      "target_side": 5,
+      "type": "Track",
+      "source_reference": "FB-PH:2625",
+      "target_reference": "FB-PH:2724",
+      "review_case": 30
+    },
+    {
+      "source_key": [
+        "Map 2",
+        "FB-PH",
+        73,
+        78
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 2",
+        "FB-PH",
+        74,
+        78
+      ],
+      "target_side": 0,
+      "type": "Tarmac Road",
+      "source_reference": "FB-PH:2724",
+      "target_reference": "FB-PH:2623",
+      "review_case": 32
+    },
+    {
+      "source_key": [
+        "Map 2",
+        "FB-PH",
+        74,
+        78
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 2",
+        "FB-PH",
+        74,
+        79
+      ],
+      "target_side": 4,
+      "type": "Tarmac Road",
+      "source_reference": "FB-PH:2623",
+      "target_reference": "FB-PH:2723",
+      "review_case": 33
+    },
+    {
+      "source_key": [
+        "Map 2",
+        "FB-PH",
+        74,
+        78
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 2",
+        "FB-PH",
+        75,
+        78
+      ],
+      "target_side": 5,
+      "type": "Broad Gauge High Cap RR",
+      "source_reference": "FB-PH:2623",
+      "target_reference": "FB-PH:2722",
+      "review_case": 33
+    },
+    {
+      "source_key": [
+        "Map 2",
+        "FB-PH",
+        74,
+        78
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 2",
+        "FB-PH",
+        75,
+        77
+      ],
+      "target_side": 0,
+      "type": "Track",
+      "source_reference": "FB-PH:2623",
+      "target_reference": "FB-PH:2622",
+      "review_case": 33
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "FB-PG",
+        55,
+        53
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 5",
+        "FB-PG",
+        54,
+        54
+      ],
+      "target_side": 3,
+      "type": "Gravel Road",
+      "source_reference": "FB-PG:0217",
+      "target_reference": "FB-PG:0318",
+      "review_case": 49
+    }
+  ],
+  "backup": "mapping_backups\\before-opening-kola-and-salme-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 02.HAB.png": "39058285481001ea3149d47c74ec41ec034408c45bb4311796318cd4d9b52dda",
+    "assets\\maps\\Map 05.BHB.png": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868"
+  },
+  "input_sha256": {
+    "map_terrain.json": "7fd7031a9372e34bcec74a88f3251740b235228601f233291c64a28f3dd30838",
+    "map_transport.json": "95927be3522c55ed835c3b99a967941ccfb13a8f61248c2d27f2d6257c729e77",
+    "AI\\verification-queue.json": "cc3c804697148cd4dca17950ec86b901da115d1af71cb341faf634c27fb39ed5",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "e5cd00e97e6229f44aa9b7626902beda83a9213a8c2594faa39ced4b756cb614",
+    "map_transport.json": "b718ca29ca0ed13bf8dedbbadca8b70624c6d359da687d740f9e64b3be4a142b",
+    "AI\\verification-queue.json": "15e750a70d93630cd5a655c2c138e807c41a171f2291b50ba58844fe6a9decd3"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-PH:2625": "The coastal relief along the peninsula still needs a map-detail attribution check.",
+    "FB-PH:2724": "The brown coastal relief and nearby water fill remain pending.",
+    "FB-PH:2623": "The river branches and coast near the city still need paired detail adjudication.",
+    "FB-PG:0622": "The west saved Major River is a coastal-water classification conflict with the opposing verified endpoint."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 149
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 10
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 159
+    },
+    "first_linked_neighbor": {
+      "total": 573,
+      "verified": 450
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

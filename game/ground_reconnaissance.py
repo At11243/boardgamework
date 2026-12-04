@@ -11,6 +11,7 @@ from rules.ground_reconnaissance import GROUND_RECCE, RECCE_CEV, recce_outcome
 from rules.partisans import is_soviet_partisan
 from rules.soviet_special_units import is_dovator
 from rules.turn_sequence import non_phasing_side, pending_ground_attacks, phasing_side
+from rules.foundations import effective_option
 
 
 def recce_reviews(view):
@@ -20,7 +21,7 @@ def recce_reviews(view):
 
 
 def surviving_attackers(view, attack):
-    if view.turn_state["rules_profile"]["options"]["fog_of_war"] == "off":
+    if effective_option(view.turn_state["rules_profile"]["options"], "fog_of_war") == "off":
         return attack["attacker_ids"]
     eliminated = {change["unit_id"] for row in recce_reviews(view) for change in row["counter_changes"]}
     return [uid for uid in attack["attacker_ids"] if uid not in eliminated]
@@ -56,7 +57,7 @@ def recce_group(view, ids, side, definitions, depleted):
 
 
 def recce_combat(view, attack):
-    if view.turn_state["rules_profile"]["options"]["fog_of_war"] == "off":
+    if effective_option(view.turn_state["rules_profile"]["options"], "fog_of_war") == "off":
         return None
     reviews = recce_reviews(view)
     previous = next((row for row in reviews if row["attack_id"] == attack["attack_id"]), None)

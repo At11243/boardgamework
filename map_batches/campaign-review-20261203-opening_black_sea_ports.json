@@ -1,0 +1,1310 @@
+{
+  "source": "native_ob_black_sea_ports_20261203",
+  "scope": "June II 1941 guided placement hexes and first connected approaches. No opening scenario rows or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    19,
+    20,
+    21,
+    22,
+    23,
+    107
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29222,
+    "terrain_verified": 29605,
+    "details_verified": 29249,
+    "transport_verified": 30551
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29223,
+    "terrain_verified": 29605,
+    "details_verified": 29251,
+    "transport_verified": 30554
+  },
+  "remaining_playable": 5079,
+  "edits": [
+    {
+      "key": [
+        "Map 9",
+        "FB-QE",
+        53,
+        2
+      ],
+      "reference": "FB-QE:2023",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-165-rifle",
+          "unit": "165 Rifle Division",
+          "source": "soviet",
+          "printed_page": 20,
+          "pdf_page": 21,
+          "reference": "QE:2023",
+          "label": "Krasnador",
+          "map_evidence": "Krasnodar's city artwork and 2023 agree on Map 9. The Kuban runs along the hex boundary.",
+          "condition": null
+        },
+        {
+          "id": "soviet-175-rifle",
+          "unit": "175 Reduced Rifle Division",
+          "source": "soviet",
+          "printed_page": 20,
+          "pdf_page": 21,
+          "reference": "QE:2023",
+          "label": "Krasnador",
+          "map_evidence": "Krasnodar's city artwork and 2023 agree on Map 9. The Kuban runs along the hex boundary.",
+          "condition": null
+        },
+        {
+          "id": "soviet-394-artillery",
+          "unit": "394 Semi-motorized Artillery Regiment",
+          "source": "soviet",
+          "printed_page": 20,
+          "pdf_page": 21,
+          "reference": "QE:2023",
+          "label": "Krasnador",
+          "map_evidence": "Krasnodar's city artwork and 2023 agree on Map 9. The Kuban runs along the hex boundary.",
+          "condition": null
+        },
+        {
+          "id": "soviet-596-artillery",
+          "unit": "596 Semi-motorized Artillery Regiment",
+          "source": "soviet",
+          "printed_page": 20,
+          "pdf_page": 21,
+          "reference": "QE:2023",
+          "label": "Krasnador",
+          "map_evidence": "Krasnodar's city artwork and 2023 agree on Map 9. The Kuban runs along the hex boundary.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_blacksea\\read-19.png",
+      "native_panel_sha256": "e47c581b52a0ef6905be7d734b706736273db9ae7fd0a5b97908703a4c8b7562",
+      "native_context": "tmp\\map_opening_blacksea\\context-19.png",
+      "native_context_sha256": "ade9704b8207fb2c5855ca28ceded3df160d0795c622b76d2938f0f7d895bf7f",
+      "native_observation": "The stitched panel confirms Krasnodar stippling. The Kuban follows the southwest face beneath the railway. Confirm its width against the already recorded two sides before signing off complete details.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-QE",
+            52,
+            3
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-QE",
+            53,
+            3
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 12",
+            "FB-QE",
+            0,
+            3
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 12",
+            "FB-QE",
+            0,
+            2
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-QE",
+            53,
+            1
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-QE",
+            52,
+            2
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST7",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_qe_20261128",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "settlement": {
+          "type": "Major City",
+          "name": "Krasnodar"
+        },
+        "settlement_component_verification_source": "native_ob_black_sea_ports_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-QE",
+        0,
+        85
+      ],
+      "reference": "FB-QE:0422",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-156-rifle",
+          "unit": "156 Rifle Division",
+          "source": "soviet",
+          "printed_page": 20,
+          "pdf_page": 21,
+          "reference": "QE:0422",
+          "label": "Simferol",
+          "map_evidence": "Simferopol and 0422 agree across the Map 8/11 artwork seam. The selected hex is the canonical Map 11 Barbarossa entry.",
+          "condition": null
+        },
+        {
+          "id": "soviet-106-rifle",
+          "unit": "106 Rifle Division",
+          "source": "soviet",
+          "printed_page": 20,
+          "pdf_page": 21,
+          "reference": "QE:0422",
+          "label": "Simferol",
+          "map_evidence": "Simferopol and 0422 agree across the Map 8/11 artwork seam. The selected hex is the canonical Map 11 Barbarossa entry.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_blacksea\\read-20.png",
+      "native_panel_sha256": "7741125fc9a1529cad6d08cb12c7f9e292b2acb47794f42e0701cb7f4be53ee5",
+      "native_context": "tmp\\map_opening_blacksea\\context-20.png",
+      "native_context_sha256": "b412896fb347f2e3b2722c1bb3bd27eb0eadb1a40c1cf0f2d944dedddc4f8119",
+      "native_observation": "Stitched panels restore the north-facing railway legs. Paired gray rail crosses northeast, northwest and southwest, and a single barred gray rail runs west. The six sides are free of additional map features; the southwestern river lies in the next hex.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QE",
+            54,
+            86
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            0,
+            86
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            1,
+            85
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            1,
+            84
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            0,
+            84
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QE",
+            54,
+            85
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_qe_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Major City",
+          "name": "Simferopol"
+        },
+        "settlement_component_verification_source": "native_ob_black_sea_ports_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_black_sea_ports_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_black_sea_ports_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-QE",
+        1,
+        97
+      ],
+      "reference": "FB-QE:1621",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-black-sea-fleet-hq",
+          "unit": "Black Sea Fleet Army HQ",
+          "source": "soviet",
+          "printed_page": 20,
+          "pdf_page": 21,
+          "reference": "QE:1621",
+          "label": "Novorossiysk",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Novorossiysk large port in QE:1621.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-m-class-4",
+          "unit": "M Class-4",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:1621",
+          "label": "Novorossiysk",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Novorossiysk large port in QE:1621.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_blacksea\\read-21.png",
+      "native_panel_sha256": "81e6c1fd6cf246ed1edcfbad177be01b5ac9dd42e50300acce2d756f901f4fa3",
+      "native_context": "tmp\\map_opening_blacksea\\context-21.png",
+      "native_context_sha256": "a113040944eb4354484970e837e94b91f9a142a5124cd393935c6ea6b522c2a8",
+      "native_observation": "Paired gray barred rail toward Krymskaja crosses northeast, and the smooth single unbarred road to Gelendzhik crosses southeast. The stippled area and existing boxed Large Port are clear. The water along the west edge and coastal escarpment remain pending.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            0,
+            98
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            1,
+            98
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            2,
+            98
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            2,
+            97
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            1,
+            96
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            0,
+            97
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_black_sea_ports_20261128",
+        "port": {
+          "name": "Novorossiysk",
+          "type": "Large Port",
+          "facilities": "Present",
+          "anchorage": "Unknown",
+          "naval_base_type": "1",
+          "shipbuilding_capacity": "D"
+        },
+        "port_component_verification_source": "opening_setup_visual_black_sea_ports_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Major City",
+          "name": "Novorossiysk"
+        },
+        "settlement_component_verification_source": "native_ob_black_sea_ports_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_black_sea_ports_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-QE",
+        3,
+        83
+      ],
+      "reference": "FB-QE:0219",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-7-vmf-rifle",
+          "unit": "7 VMF Rifle Brigade",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-black-marine",
+          "unit": "Black VMF Marine Rifle Brigade",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-molotov",
+          "unit": "Molotov",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-voroshilov",
+          "unit": "Voroshilov",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-chervona-ukraina",
+          "unit": "Chervona Ukraina",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-krazny-kavkaz",
+          "unit": "Krazny Kavkaz (Krasny Kavkaz on counter)",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219. The OB spells the unit Krazny Kavkaz; the counter prints Krasny Kavkaz.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-krazny-krym",
+          "unit": "Krazny Krym (Kasnyi Krim on counter)",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219. The OB spells the unit Krazny Krym; the counter prints Kasnyi Krim.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-komintern",
+          "unit": "Komintern",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-soobrazitelny",
+          "unit": "Soobrazitelny",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-smyshlenyy",
+          "unit": "Smyshlenyy",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-moskva",
+          "unit": "Moskva",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-kharkov",
+          "unit": "Kharkov",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-tashkent",
+          "unit": "Tashkent",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-bystryy",
+          "unit": "Bystryy",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-boykiy",
+          "unit": "Boykiy",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-bezposhchadny",
+          "unit": "Bezposhchadny",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-bezuprechnyy",
+          "unit": "Bezuprechnyy",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-nezamozhnik",
+          "unit": "Nezamozhnik (Nyesamozhnik on counter)",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219. The OB spells the unit Nezamozhnik; the counter prints Nyesamozhnik.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-shaumyan",
+          "unit": "Shaumyan",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-uragan-3",
+          "unit": "Uragan-3 (Uragan Class-3 on counter)",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219. The OB spells the unit Uragan-3; the counter prints Uragan Class-3.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-mtb-7",
+          "unit": "MTB-7",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-mtb-8",
+          "unit": "MTB-8",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-t-class-1",
+          "unit": "T Class-1",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-t-class-2",
+          "unit": "T Class-2",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-mo-4-3",
+          "unit": "MO-4/3",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-m-class-6",
+          "unit": "M Class-6",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-sch-class-4",
+          "unit": "Sch Class-4 (Shch Class-4 on counter)",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219. The OB spells the unit Sch Class-4; the counter prints Shch Class-4.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-l-s-class-1",
+          "unit": "L/S Class-1",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_blacksea\\read-22.png",
+      "native_panel_sha256": "403728b0ee8ca2ee6bcee935b09ab648fac5ce44ec4cf50987087190fbb017fe",
+      "native_context": "tmp\\map_opening_blacksea\\context-22.png",
+      "native_context_sha256": "50394b3bf58f8ac0b52c702afed0915cbc16ded7057330844aad3d7e84ddba3e",
+      "native_observation": "The double gray rail crosses northeast toward Inkerman. The rough black gravel road crosses southeast along the coast. The stippling and boxed anchor are distinct from the fortification artwork.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            2,
+            84
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            3,
+            84
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            4,
+            84
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            4,
+            83
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            3,
+            82
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            2,
+            83
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_black_sea_ports_20261128",
+        "port": {
+          "name": "Sevastopol",
+          "type": "Large Port",
+          "facilities": "Present",
+          "anchorage": "Unknown",
+          "naval_base_type": "1",
+          "shipbuilding_capacity": "B"
+        },
+        "port_component_verification_source": "opening_setup_visual_black_sea_ports_20261128",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "settlement": {
+          "type": "Major City",
+          "name": "Sevastopol"
+        },
+        "settlement_component_verification_source": "native_ob_black_sea_ports_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-QE",
+        6,
+        4
+      ],
+      "reference": "FB-QE:2216",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-28-mountain",
+          "unit": "28 Mountain Division",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:2216",
+          "label": "Sochi",
+          "map_evidence": "Map 12 shows Sochi on wooded hills in the coastal hex numbered 2216.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_blacksea\\read-23.png",
+      "native_panel_sha256": "c39976694637047762f908f006287d9b511a27c53735e792a56ad0e15ca1807c",
+      "native_context": "tmp\\map_opening_blacksea\\context-23.png",
+      "native_context_sha256": "59cac6a38c03c9daf4f113cce46f82040110cfea0286a0972fb2d0dee7377827",
+      "native_observation": "The Sochi bullseye and unboxed anchor with printed 3 sit inside the coastal hex. No printed river, border or relief line follows one of its six sides. The inland route has gray rail crossbars and conflicts with its saved Tarmac Road classification.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 12",
+            "FB-QE",
+            5,
+            4
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 12",
+            "FB-QE",
+            6,
+            5
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 12",
+            "FB-QE",
+            7,
+            4
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 12",
+            "FB-QE",
+            7,
+            3
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 12",
+            "FB-QE",
+            6,
+            3
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 12",
+            "FB-QE",
+            5,
+            3
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_qe_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Small City",
+          "name": "Sochi"
+        },
+        "settlement_component_verification_source": "native_ob_black_sea_ports_20261203",
+        "port": {
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "shipbuilding_capacity": null,
+          "type": "Small Port",
+          "name": "Sochi",
+          "naval_base_type": "3"
+        },
+        "port_component_verification_source": "native_ob_black_sea_ports_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_black_sea_ports_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        94
+      ],
+      "reference": "FB-QE:1223",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-157-rifle",
+          "unit": "157 Rifle Division",
+          "source": "soviet",
+          "printed_page": 20,
+          "pdf_page": 21,
+          "reference": "QE:1223",
+          "label": "Taman",
+          "map_evidence": "The Taman land and settlement artwork sit in the numbered coastal hex. The saved mixed surface was confirmed.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_blacksea\\read-107.png",
+      "native_panel_sha256": "1dfee07e0d6d499afee136fb34fa0a4aadfff2a47dd3fca8f510f616ade628fd",
+      "native_context": "tmp\\map_opening_blacksea\\context-107.png",
+      "native_context_sha256": "f326a9e729cfa90e14baf6387db08b304d017896a9e7d80117499b9acece7c53",
+      "native_observation": "The Taman diamond has one paired gray connection to Strelka across the east side. The ferry visible farther north does not enter Taman. Rocky-water and strait border markings require detail review.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QE",
+            53,
+            94
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QE",
+            54,
+            95
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            0,
+            94
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            0,
+            93
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QE",
+            54,
+            93
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QE",
+            53,
+            93
+          ],
+          "existing_positive": {
+            "navigable_straight": "Present"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "hexsides": {
+          "4": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent"
+          },
+          "5": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "navigable_straight": "Present"
+          }
+        },
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_qe_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Taman"
+        },
+        "settlement_component_verification_source": "native_ob_black_sea_ports_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_black_sea_ports_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    }
+  ],
+  "connections_added": [
+    {
+      "source_key": [
+        "Map 11",
+        "FB-QE",
+        0,
+        85
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 11",
+        "FB-QE",
+        0,
+        84
+      ],
+      "target_side": 1,
+      "type": "Broad Gauge Low Cap RR",
+      "source_reference": "FB-QE:0422",
+      "target_reference": "FB-QE:0322",
+      "review_case": 20
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-QE",
+        1,
+        97
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 11",
+        "FB-QE",
+        0,
+        98
+      ],
+      "target_side": 3,
+      "type": "Broad Gauge High Cap RR",
+      "source_reference": "FB-QE:1621",
+      "target_reference": "FB-QE:1722",
+      "review_case": 21
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-QE",
+        3,
+        83
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 11",
+        "FB-QE",
+        2,
+        84
+      ],
+      "target_side": 3,
+      "type": "Broad Gauge High Cap RR",
+      "source_reference": "FB-QE:0219",
+      "target_reference": "FB-QE:0320",
+      "review_case": 22
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-QE",
+        3,
+        83
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 11",
+        "FB-QE",
+        4,
+        84
+      ],
+      "target_side": 5,
+      "type": "Gravel Road",
+      "source_reference": "FB-QE:0219",
+      "target_reference": "FB-QE:0318",
+      "review_case": 22
+    }
+  ],
+  "backup": "mapping_backups\\before-opening-black-sea-ports-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 09.FB.png": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd",
+    "assets\\maps\\Map 12.FBMN.png": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7",
+    "assets\\maps\\Map 11.FBMNMKx.png": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a",
+    "assets\\maps\\Map 08.HFB.png": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+  },
+  "input_sha256": {
+    "map_terrain.json": "6b79f9d3616809f5888f1d42c8f9ea125fec16202fc12633e0f4f8b683fbdac6",
+    "map_transport.json": "ddde20c42b25c975d4b5c995241d7a48beb2aa52a1ba9296b7e1cedab87ecf02",
+    "AI\\verification-queue.json": "6a446c56739f5c7f076582963d5f0e1f674f0b2539e427b06b2219394e1ee027",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "d040277d913896cff230a90370ab9621d470c350830b88387a7e5ff7f3b2dbae",
+    "map_transport.json": "30bd471e23b9a82918ad88adaeff5e984040872c99ac1720b7aca3e63d064a20",
+    "AI\\verification-queue.json": "fbfdcf86bd3b1f68176c5b66dbe64ebbdf19d5f057e93962b6d2c792fc210dd9"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-QE:2023": "The Kuban reading on the southwest side still needs comparison with the recorded river subtypes.",
+    "FB-QE:1621": "Coastal water and escarpment details remain pending.",
+    "FB-QE:0219": "Fortifications and associated coastal relief remain pending.",
+    "FB-QE:2216": "Northeast route is saved as Tarmac Road but carries gray crossbars. Resolve the previously verified continuation before correcting it.",
+    "FB-QE:1223": "Rocky-water and strait-side boundary fields remain pending."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 137
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 10
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 147
+    },
+    "first_linked_neighbor": {
+      "total": 545,
+      "verified": 426
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

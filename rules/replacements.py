@@ -3,22 +3,30 @@
 from collections import defaultdict
 from fractions import Fraction
 
+from rules.artillery_effects import ARTILLERY_HQ_TYPES, ground_face_type
+from rules.combat_sequence import CARPET
 from rules.foundations import to_fraction
 from rules.ground_reconnaissance import GROUND_RECCE
 from rules.partisans import PARTISAN_ALLOCATION
 from rules.soviet_fuel import baku_fuel_active
+from rules.submarine_patrol import SUBMARINE_PATROL
 
 
 BRANCHES = ("infantry", "armour", "artillery", "heavy_armour")
-LOSS_ACTIONS = ("combat_losses", "combat_retreat", "combat_decisive", "combat_stavka", "ground_overrun", GROUND_RECCE)
+LOSS_ACTIONS = ("combat_losses", "combat_retreat", "combat_decisive", "combat_stavka", "ground_overrun", GROUND_RECCE, CARPET)
 FACTORY_SRP_PRODUCTION = "soviet_factory_srp"
-REPLACEMENT_ACTIONS = ("replacement_post", "replacement_rebuild", "replacement_donation", "motor_restore", FACTORY_SRP_PRODUCTION)
+SCHEDULED_SRP_RECEIPT = "scheduled_srp_receipt"
+SRP_SHIPMENT = "srp_shipment"
+DEAD_PILE_TRANSFER = "dead_pile_transfer"
+NATIONAL_SRP_POOL = "national pool"
+REPLACEMENT_ACTIONS = ("replacement_post", "replacement_rebuild", "replacement_donation", "motor_restore",
+                       FACTORY_SRP_PRODUCTION, SCHEDULED_SRP_RECEIPT, SRP_SHIPMENT, DEAD_PILE_TRANSFER)
 CARRIED_REDUCED = "carried-reduced"
 SOVIET_SRP_FACTORIES = {"Armour Factory": "armour", "Artillery Arsenal": "artillery"}
 
 
 def cargo_replacement_losses(entry):
-    if entry["kind"] == "convoy_engagement":
+    if entry["kind"] in ("convoy_engagement", SUBMARINE_PATROL):
         losses = defaultdict(Fraction)
         for loss in entry["payload"].get("ground_losses", ()):
             if "sp" in loss:
@@ -35,7 +43,7 @@ def cargo_replacement_losses(entry):
 
 def casualty_window(entry):
     payload = entry["payload"]
-    if entry["kind"] in (PARTISAN_ALLOCATION, "convoy_engagement", "amphibious_evacuation"):
+    if entry["kind"] in (PARTISAN_ALLOCATION, "convoy_engagement", "amphibious_evacuation", CARPET, SUBMARINE_PATROL):
         return payload["window"][:2]
     turn = payload["before_turn"]
     return [turn["game_turn"], turn["player_turn_index"]]
@@ -73,8 +81,32 @@ def serialized(values):
     return {branch: str(values[branch]) for branch in BRANCHES}
 
 
+def receipt_date(value):
+    if (not isinstance(value, list) or len(value) != 3 or type(value[0]) is not int or value[0] < 1939
+            or type(value[1]) is not int or not 1 <= value[1] <= 12 or value[2] not in ("I", "II")):
+        raise ValueError("Enter the schedule date as year, month and half-month.")
+    return tuple(value)
+
+
+def reinforcement_date(mode, current, due):
+    """R16a 16.A.1.c. Early placement advances the reduced face by two Game Turns."""
+    def index(date):
+        year, month, half = receipt_date(date)
+        return (year * 12 + month - 1) * 2 + (half == "II")
+
+    if mode not in ("scheduled", "early") or index(due) - index(current) != (2 if mode == "early" else 0):
+        raise ValueError("Use the listed arrival date, or exactly two Game Turns earlier for a reviewed reduced face.")
+
+
 def loss_disposition(entry, unit_id):
     payload = entry["payload"]
+    if payload.get("replacement_isolation", {}).get(unit_id) == "Isolated":
+        loss = next((row for row in payload.get("counter_changes", ()) if row["unit_id"] == unit_id), {})
+        supply = (loss.get("before") or {}).get("ground_supply", {})
+        if (loss.get("before") and loss.get("after") is None and supply.get("profile_mode") == "asr"
+                and supply.get("player_turn") == casualty_window(entry)):
+            return "air_supply_isolated"
+        return "isolated"
     if entry["kind"] in ("combat_decisive", "combat_retreat"):
         if entry["kind"] == "combat_decisive" and payload["result"] == "DA":
             return "annihilated"
@@ -111,7 +143,10 @@ def combat_credit(values, mode, divisor, share, disposition):
     if divisor <= 0 or not 0 < share <= 1:
         raise ValueError("Enter a positive divisor and an eligibility share greater than zero and at most one.")
     permitted = {
+        "interned": {"excluded"},
         "annihilated": {"excluded"},
+        "isolated": {"excluded"},
+        "air_supply_isolated": {"air_supply_half", "air_supply_base"},
         "attacker_advanced": {"excluded", "quarter"},
         "retreat_stacking": {"direct"},
         "mixed_retreat": {"reviewed_split"},
@@ -126,6 +161,10 @@ def combat_credit(values, mode, divisor, share, disposition):
     if mode == "quarter":
         credit = dict.fromkeys(BRANCHES, Fraction(0))
         credit["infantry"] = sum(points.values()) * share / divisor / 4
+        return credit
+    if mode in ("air_supply_half", "air_supply_base"):
+        credit = dict.fromkeys(BRANCHES, Fraction(0))
+        credit["infantry"] = points["infantry"] * share / divisor / (2 if mode == "air_supply_half" else 1)
         return credit
     factor = 1 if mode in ("direct", "reviewed_split") else share / divisor
     return {branch: quantity * factor for branch, quantity in points.items()}
@@ -149,9 +188,22 @@ def rebuild_cost(values, step, heavy, heavy_class, nation):
     return price
 
 
+def special_ground_rebuild_basis(kind):
+    """Fixed full-counter costs in R16a 14.D.2 and 14.E.5, PDF pp104–105."""
+    if kind in ARTILLERY_HQ_TYPES:
+        return {"infantry": Fraction(0), "armour": Fraction(1, 2),
+                "artillery": Fraction(1, 2), "heavy_armour": Fraction(0)}
+    if kind in ("Transport", "Heavy Transport"):
+        return {"infantry": Fraction(0), "armour": Fraction(2),
+                "artillery": Fraction(0), "heavy_armour": Fraction(0)}
+    return None
+
+
 def chart_cost(definition, full_face, full_sp):
     """Prefill chart rows identifiable from reviewed ratings. Other rows need a player ruling."""
-    kind = definition.get("unit_type")
+    kind = ground_face_type(definition, full_face)
+    if price := special_ground_rebuild_basis(kind):
+        return price
     nation = definition.get("nationality")
     size = definition.get("unit_size")
     face = definition.get("ground", {}).get(full_face, {})

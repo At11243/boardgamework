@@ -4,15 +4,21 @@ from counters.counter_faces import face_pixmap
 from game.action_history import append_event
 from game.combat_retreat import CombatRetreatPlan
 from game.ground_special_effects import active_kind
-from rules.movement import classify_campaign_movement
+from rules.movement import classify_campaign_movement, ground_unit_is_commando
 from rules.partisans import is_soviet_partisan
 from rules.ground_reconnaissance import GROUND_RECCE
 from rules.soviet_special_units import SOVIET_SPECIAL_ACTION, is_dovator, is_omsbon, verified_soviet_ground
 from rules.turn_sequence import pending_ground_attacks, phasing_side
+from rules.foundations import effective_option
+from rules.airborne import ground_airborne_markings, landing_disrupted
 
 
 def soviet_partisan(view, unit, definition):
     return is_soviet_partisan(unit["type_id"], definition, view.effective_unit_face(unit))
+
+
+def special_forces(view, unit, definition):
+    return ground_unit_is_commando(*ground_airborne_markings(definition, view.effective_unit_face(unit)))
 
 
 def omsbon_support(view, site, definitions, units):
@@ -61,7 +67,12 @@ def occupied_passage(view, unit, origin, destination, definitions, enemies, mode
     if destination not in enemies or mode not in ("Tactical", "Operational", "Pursuit", "Reaction"):
         return False
     definition = definitions.get(unit["type_id"], {})
-    if view.campaign_unit_side(definition) != "allied":
+    side = view.campaign_unit_side(definition)
+    if special_forces(view, unit, definition):
+        return mode != "Reaction"
+    if disrupted_airborne_passage(view, destination, side, definitions, units):
+        return True
+    if side != "allied":
         return False
     if is_dovator(definition):
         found = False
@@ -85,6 +96,27 @@ def occupied_passage(view, unit, origin, destination, definitions, enemies, mode
             view.get_hex_ezoi_level(destination, "allied", units=units) in ("None", "Reduced")
         )
     return False
+
+
+def disrupted_airborne_passage(view, site, side, definitions, units):
+    """R16a 10.N.4.c.v. Every opposing ground occupant must be disrupted."""
+    if side not in ("axis", "allied"):
+        return False
+    opponents = []
+    for unit in units.values():
+        if unit["hex_key"] != site or unit.get("mission") or unit.get("naval_cargo"):
+            continue
+        definition = definitions.get(unit["type_id"], {})
+        if definition.get("counter_category") in ("Air unit", "Naval unit", "Marker"):
+            continue
+        allegiance = view.campaign_unit_side(definition)
+        if allegiance == side:
+            continue
+        if (allegiance not in ("axis", "allied") or definition.get("review_status") != "Verified"
+                or definition.get("counter_category") != "Ground unit"):
+            return False
+        opponents.append(unit)
+    return bool(opponents) and all(landing_disrupted(unit, view.movement_window()) for unit in opponents)
 
 
 def special_action_entries(view):
@@ -112,7 +144,7 @@ def special_action(view, destination, *, recon, confirmed, ruling, base_drm=0, m
         if (not is_dovator(definition) or window[2] != "movement_ground_and_air"
                 or phasing_side(view.turn_state) != "allied"):
             raise ValueError("Dovator spots adjacent stacks during Soviet Ground Movement.")
-        if view.turn_state["rules_profile"]["options"]["fog_of_war"] == "off":
+        if effective_option(view.turn_state["rules_profile"]["options"], "fog_of_war") == "off":
             raise ValueError("Select a Fog of War mode before using the ground spotting rule.")
         allowance, mode = view.counter_movement_allowance(unit)
         if mode != "Tactical" or allowance - view.movement_points_spent(unit) < 2:

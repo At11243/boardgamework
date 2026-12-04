@@ -1,0 +1,3075 @@
+{
+  "source": "native_ob_broad_dardanelles_1_20261203",
+  "scope": "Dardanelles, Limnos, Marmara and lower Evros native ports and routes, independently read candidate records with multiple unfinished components. No opening setup or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320,
+    321,
+    322,
+    323,
+    324
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29472,
+    "terrain_verified": 30203,
+    "details_verified": 29592,
+    "transport_verified": 30833
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29480,
+    "terrain_verified": 30227,
+    "details_verified": 29602,
+    "transport_verified": 30849
+  },
+  "remaining_playable": 4822,
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        22,
+        56
+      ],
+      "reference": "FB-PE:0500",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\read-301.png",
+      "native_panel_sha256": "e80559582317c63de080a78a122436ba1a70009e336f06dabf9d6f4be39fb941",
+      "native_context": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\context-301.png",
+      "native_context_sha256": "838eb30f7d4fee0fe1520eba2e9f9b49f07ea0eafac7dca251b22e512bf263cd",
+      "native_observation": "Open seawater under the MW stripe. The Komotini and Mesti shore and railway are just beyond the paired north boundaries.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            21,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            22,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            23,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            23,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            22,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            21,
+            55
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Greece"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "surface": "Water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dardanelles_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        24,
+        59
+      ],
+      "reference": "MN-PE:0822",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\read-302.png",
+      "native_panel_sha256": "cd6157a45b5b48e626f97a4467f4c08358850efe1d7c1ef2e5efb73a1c98a171",
+      "native_context": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\context-302.png",
+      "native_context_sha256": "fc6da8e8a6ec13e74146f5eb1345798232f657cc2e34284109729b640a3d87ad",
+      "native_observation": "Galipoli is the diamond and plain anchor on pale coastal land. Roads cross east and southwest. The southeast dashed ferry leads toward Lapseki.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            23,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            24,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            25,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            25,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            24,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            23,
+            58
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Turkey"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Galipoli"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "port": {
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "shipbuilding_capacity": null,
+          "type": "Small Port",
+          "name": "Galipoli",
+          "naval_base_type": null
+        },
+        "port_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "water_body": "Sea",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_dardanelles_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        26,
+        58
+      ],
+      "reference": "MN-PE:0720",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\read-303.png",
+      "native_panel_sha256": "e9a1203c53e704fdbea49cb2002d8d1adda45899123bc8c0817ef6edc9537563",
+      "native_context": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\context-303.png",
+      "native_context_sha256": "cd6ca6c14ffe3ee916080fa42d3666ac891f116234f2cad45ba406c5ee5184fd",
+      "native_observation": "A pale promontory divides the water between the existing westbound ferry and its eastbound continuation. A second ferry reaches the northeast side toward Eceabat. The nearby named settlements are outside.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            25,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            26,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            27,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            27,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            26,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            25,
+            57
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Turkey"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_dardanelles_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        26,
+        54
+      ],
+      "reference": "MN-PE:0320",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\read-304.png",
+      "native_panel_sha256": "48afa9ba1b2edea8b8a656bb40a849a2e74068f6db6dc016bcaa95c781c2e098",
+      "native_context": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\context-304.png",
+      "native_context_sha256": "aa4e801f2e678771e92275f7ebcd5a582f2adf3fadf5505b1b75f2c149f6c8e8",
+      "native_observation": "Myrina is the coastal diamond and plain anchor on olive Limnos. One smooth road runs east and two ferry edges connect west and southwest.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            25,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            26,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            27,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            27,
+            53
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            26,
+            53
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            25,
+            53
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Greece"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Myrina"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "port": {
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "shipbuilding_capacity": null,
+          "type": "Small Port",
+          "name": "Myrina",
+          "naval_base_type": null
+        },
+        "port_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "water_body": "Sea",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_dardanelles_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        24,
+        60
+      ],
+      "reference": "MN-PE:0922",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\read-305.png",
+      "native_panel_sha256": "3e53769bd70462e5fd00961f1158eec4d931326b21f176b7f43bced3f97433f9",
+      "native_context": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\context-305.png",
+      "native_context_sha256": "f2f5608ede159dc65c0391ca43155e790fc016997c394eb37b8bfa5ad675ff52",
+      "native_observation": "Pale clear land continues northeast of Galipoli. The single smooth road crosses north and west. The dark sea-zone outline stays off the southern shore.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            23,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            24,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            25,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            25,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            24,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            23,
+            59
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Turkey"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_dardanelles_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        26,
+        59
+      ],
+      "reference": "MN-PE:0820",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\read-306.png",
+      "native_panel_sha256": "e2e755080a7d7402d3ca47b50bb7d5f63413acc5116030f7312f3b57236f4e0f",
+      "native_context": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\context-306.png",
+      "native_context_sha256": "fd288b02c1992a959b6595a53021e96d1c4d562dbfd997664290eedc6a573cfb",
+      "native_observation": "The Canakkale town dot and unboxed anchor stand on wooded hills. The east road and ferry toward Eceabat have independent native counterparts.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            25,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            26,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            27,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            27,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            26,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            25,
+            58
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Turkey"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Town",
+          "name": "Canakkale"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "port": {
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "shipbuilding_capacity": null,
+          "type": "Small Port",
+          "name": "Canakkale",
+          "naval_base_type": null
+        },
+        "port_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "water_body": "Sea",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_dardanelles_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        27,
+        57
+      ],
+      "reference": "MN-PE:0619",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\read-307.png",
+      "native_panel_sha256": "d3980a785fe7ba69c7aa73e9bb38ad5ab09e87c0f55752a6dad53b3accc3c622",
+      "native_context": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\context-307.png",
+      "native_context_sha256": "fac23f3d58fc0b2bed5e8e5ee138d7adbb2dd856b2a5625ec5a99de1a21358a0",
+      "native_observation": "The Troy diamond stands amid fine tufts inland from a toothed coastal cliff. A smooth gray line bends around the headland toward the east.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            26,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            27,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            28,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            28,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            27,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            26,
+            57
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Turkey"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Troy"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "water_body": "Sea",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dardanelles_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        21,
+        51
+      ],
+      "reference": "FB-PE:0001",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\read-308.png",
+      "native_panel_sha256": "5c2cbb86c09f7c9996dbca02718114c091f4c6bf8895fe6299956bad248bae3a",
+      "native_context": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\context-308.png",
+      "native_context_sha256": "b6752204e156b5ad8b4a2938440b5404db1c132e3def4fd0399fb137060f87c7",
+      "native_observation": "Kavalla is the filled-ring Small City beside the dashed-box General Port anchor. Two ferry edges, two smooth roads and a dashed land track match the existing sides.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            20,
+            52
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            21,
+            52
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            22,
+            52
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            22,
+            51
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            21,
+            50
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            20,
+            51
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Greece"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Small City",
+          "name": "Kavalla"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "port": {
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "shipbuilding_capacity": null,
+          "type": "General Port",
+          "name": "Kavalla",
+          "naval_base_type": null
+        },
+        "port_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "water_body": "Sea",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_dardanelles_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        27,
+        54
+      ],
+      "reference": "MN-PE:0319",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\read-309.png",
+      "native_panel_sha256": "fdeec2131392581da0acef0f15ce197d2fad5863b596d34265e17a9987c3682c",
+      "native_context": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\context-309.png",
+      "native_context_sha256": "7f0493b1c515c27acd45a1898224806f4cf0a2fffa861fbc74e706982038ee65",
+      "native_observation": "The Moudros diamond lies on the end of the pale peninsula. The two road traces enter the same adjacent hex to the northeast. No anchor is printed in this polygon.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            26,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            27,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            28,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            28,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            27,
+            53
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            26,
+            54
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Greece"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Moudros"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "water_body": "Sea",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_dardanelles_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        17,
+        53
+      ],
+      "reference": "FB-PE:0205",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\read-310.png",
+      "native_panel_sha256": "78da86d25931b9fbbbf62d09ba518ed437d804eca8deac34b4b49fa4f2f6c368",
+      "native_context": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\context-310.png",
+      "native_context_sha256": "6ed05e21b75d115e60cb31216c87e9522f61b1f1a32cdb78c9400e1dcd698f8f",
+      "native_observation": "The Lâki diamond lies beneath the bold mountain label on dark olive ground. The smooth road travels northeast to southwest.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            16,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            17,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            18,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            18,
+            53
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            17,
+            52
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            16,
+            53
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "SA",
+        "starting_nation": "Bulgaria"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Lâki"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "terrain": [
+          "Mountain"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_dardanelles_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        27,
+        59
+      ],
+      "reference": "MN-PE:0819",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\read-311.png",
+      "native_panel_sha256": "bfa88dae855c2839891f46710e46e3dd7df2ae75181a7a731f5dc88c8fc329e2",
+      "native_context": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\context-311.png",
+      "native_context_sha256": "a8e83546124d2eb67392df79dbe35a3105bbf54957338b469faf57027375942f",
+      "native_observation": "The brown-green hills carry both deciduous trees and conifers. A smooth road crosses east and northwest. The blue river is a separate edge along the east and southwest.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            26,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            27,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            28,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            28,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            27,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            26,
+            59
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Turkey"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_dardanelles_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        21,
+        50
+      ],
+      "reference": "MN-OE:2925",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\read-312.png",
+      "native_panel_sha256": "f3dbccb9400c50e8655fedcf89e9565c7844d6d41c11544e02b3e8d287734195",
+      "native_context": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\context-312.png",
+      "native_context_sha256": "13016203d739899f6e1777b5d6ca782ce3f6f91dcd9801cd29c5330b0b58a877",
+      "native_observation": "The high dark olive fill dominates the sector. The west border is a separate political marking and the visible routes stay just beyond the sides.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            20,
+            51
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            21,
+            51
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            22,
+            51
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            22,
+            50
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            21,
+            49
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            20,
+            50
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Greece"
+      },
+      "patch": {
+        "terrain": [
+          "Mountain"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_dardanelles_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        22,
+        50
+      ],
+      "reference": "MN-OE:2924",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\read-313.png",
+      "native_panel_sha256": "2231aa678f046100162c4424d5642796f5c52c8c8214b5326bcdcff4a9732f4a",
+      "native_context": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\context-313.png",
+      "native_context_sha256": "f8a831c287e3adffb731bf14c88ac57eaeaf9c581f09af8ad438dc8b46b4f14e",
+      "native_observation": "The pale coastal strip has two smooth road arms. The Agios Georgios diamond lies west of the boundary. The dark northwest dashed-block marking and the nearby blue river need paired detail review.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            21,
+            50
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            22,
+            51
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            23,
+            50
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            23,
+            49
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            22,
+            49
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            21,
+            49
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Greece"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_dardanelles_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        24,
+        62
+      ],
+      "reference": "MN-PE:1122",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\read-314.png",
+      "native_panel_sha256": "456c923f006f6671a4396444ab75142501bc7116aa45c0e3b8e46719fdef40c0",
+      "native_context": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\context-314.png",
+      "native_context_sha256": "58d0bf5db63858afa8d4d48b0179ac16504694462030a1a29c6a1349dcfeace1",
+      "native_observation": "The hex is open seawater. The anchor in its eastern part appears to serve nearby Marmara, whose diamond lies in the next hex. There are no local printed crossings.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            23,
+            62
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            24,
+            63
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            25,
+            62
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            25,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            24,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            23,
+            61
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "surface": "Water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_dardanelles_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        24,
+        50
+      ],
+      "reference": "MN-OE:2922",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\read-315.png",
+      "native_panel_sha256": "38167e004d5140bab498babfc3771d1b9ffce1b0d66daccfd52f5dd52cba6157",
+      "native_context": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\context-315.png",
+      "native_context_sha256": "eed13020283b27318f7b28073040e876e04a6f2b3c717423529f6489e44b81a7",
+      "native_observation": "The Nea Roda diamond is on a narrow olive coastal strip. The smooth road enters northwest and ends at the diamond.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            23,
+            50
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            24,
+            51
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            25,
+            50
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            25,
+            49
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            24,
+            49
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            23,
+            49
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Greece"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Nea Roda"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "water_body": "Sea",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_dardanelles_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        15,
+        54
+      ],
+      "reference": "FB-PE:0307",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\read-316.png",
+      "native_panel_sha256": "a15bea48e8ac7c1d2635bbbe2302ea3b36c3289680bc26e145a5aa4d5021e4ec",
+      "native_context": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\context-316.png",
+      "native_context_sha256": "3c63df5ef6b28ae5d2190166674ff8c04029f57596dd9631687d51c75aee18e3",
+      "native_observation": "Sadovo is the diamond in pale land on the single black barred rail. The north side separately follows the blue Evros.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            14,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            15,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            16,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            16,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            15,
+            53
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            14,
+            54
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "SA",
+        "starting_nation": "Bulgaria"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Sadovo"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_dardanelles_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        20,
+        50
+      ],
+      "reference": "MN-OE:2926",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\read-317.png",
+      "native_panel_sha256": "25e0cf2fa091a84b026ca1d5582a6e6430680bb132e5fe55bfd136b26b9bfebb",
+      "native_context": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\context-317.png",
+      "native_context_sha256": "0e010c504bb9bf068a844f91b890912898cb359700732eea1382149f2fd80215",
+      "native_observation": "Nea Zichni is the diamond on hilly terrain by the painted border and weather stripe. Its single black railroad trace leaves toward an earlier verified neighbor.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            19,
+            50
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            20,
+            51
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            21,
+            50
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            21,
+            49
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            20,
+            49
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            19,
+            49
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Greece"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Nea Zichni"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dardanelles_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        29,
+        53
+      ],
+      "reference": "MN-PE:0217",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\read-318.png",
+      "native_panel_sha256": "c63475d6233330919d772855d96c9859346546dcff0a6d9ca08f4bc3bcacf95f",
+      "native_context": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\context-318.png",
+      "native_context_sha256": "79027deac3951881aed94fcef372d1b80938927a58ec7060959e18659b6e47f8",
+      "native_observation": "Agios Estratios is the diamond and unboxed Small Port on a pale island. Four printed ferry edges agree with their saved reciprocal records.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            28,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            29,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            30,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            30,
+            53
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            29,
+            52
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            28,
+            53
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Greece"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Agios Estratios"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "port": {
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "shipbuilding_capacity": null,
+          "type": "Small Port",
+          "name": "Agios Estratios",
+          "naval_base_type": null
+        },
+        "port_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "water_body": "Sea",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_dardanelles_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        21,
+        49
+      ],
+      "reference": "MN-OE:2825",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\read-319.png",
+      "native_panel_sha256": "0cbcd1507796f1d6dc705c9f1eef15cbf3d0ef06dede6dc56cd75c051c4a2dc3",
+      "native_context": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\context-319.png",
+      "native_context_sha256": "3ed67d2d06c0d8e167e96523a59670b6e4aa41cf53bba00d40ef281842265cd3",
+      "native_observation": "The center is pale open ground. The blue Strymonas and painted dashed-block border run along separate edges. The paired roads were already verified.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            20,
+            50
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            21,
+            50
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            22,
+            50
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            22,
+            49
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            21,
+            48
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            20,
+            49
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Greece",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dardanelles_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        14,
+        56
+      ],
+      "reference": "FB-PE:0508",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\read-320.png",
+      "native_panel_sha256": "76dfa322074f3c1f68e3c5089ca30f25d4538d0bc3eeb28e1b5829c7cf576678",
+      "native_context": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\context-320.png",
+      "native_context_sha256": "6e4a2bc17668523e785abaa4dc3d6b5487a9616f6f9c2f4f6bd3181a9b408b26",
+      "native_observation": "The Chirpan town dot is on broad olive hills. Two paired black rail arms and two dashed track arms are visible on the native sides.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            13,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            14,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            15,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            15,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            14,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            13,
+            55
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Bulgaria"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Town",
+          "name": "Chirpan"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_dardanelles_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        22,
+        63
+      ],
+      "reference": "FB-PE:1200",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\read-321.png",
+      "native_panel_sha256": "101f678e6cab4bf6f4b14862abaef03b13d0a38a3d5874ddb0e98e157dce7ed2",
+      "native_context": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\context-321.png",
+      "native_context_sha256": "2c626762a68c13d2f609839f54ac2e04957d61a95421ef845f5bdf145a1c99c0",
+      "native_observation": "The two dashed ferry legs leave south of Tekirdag through open water. The land road near the neighboring town meets a prior approved transport record.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            21,
+            63
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            22,
+            64
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            23,
+            63
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            23,
+            62
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            22,
+            62
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            21,
+            62
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "surface": "Water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dardanelles_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        14,
+        55
+      ],
+      "reference": "FB-PE:0408",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\read-322.png",
+      "native_panel_sha256": "5b807fba993b66f588a60cd2f4d466ff91c122bc41ad9c471e4b7cb484538cfb",
+      "native_context": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\context-322.png",
+      "native_context_sha256": "73ad1cbbe04e5cb4aeaf84783b1a6d3c2694f54344c22c5301c663fda9a4950a",
+      "native_observation": "Fine tuft marks fill the pale center under a weather stripe. The paired black railway tracks cross east and west beside a separate blue river.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            13,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            14,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            15,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            15,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            14,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            13,
+            54
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "SA",
+        "starting_nation": "Bulgaria"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_dardanelles_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        14,
+        57
+      ],
+      "reference": "FB-PE:0608",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\read-323.png",
+      "native_panel_sha256": "86424e80c1c2f28660c85b42676cc0548af8e8d8f556fca215bdfb85c8617d5f",
+      "native_context": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\context-323.png",
+      "native_context_sha256": "0e816f48cf0757c3ebdeb7037eb09e524ad63b7e0930121321655aca8664be14",
+      "native_observation": "Stara Zagora is the hollow ring among angular blue waterway marks. Three paired black rail approaches and one dashed southwest track match the native panels.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            13,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            14,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            15,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            15,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            14,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            13,
+            56
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Bulgaria"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Large Town",
+          "name": "Stara Zagora"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "terrain": [
+          "Waterways"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_dardanelles_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_dardanelles_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        24,
+        63
+      ],
+      "reference": "MN-PE:1222",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\read-324.png",
+      "native_panel_sha256": "1b6b4dd45f3fef8ca93f4fdfe5bc9f02aff83aa68cd84a6fa6eed5e88586cadd",
+      "native_context": "tmp\\map_broad_native\\group-coastal-remaining-11-0\\context-324.png",
+      "native_context_sha256": "9a3f286f626f1c568a31fdf163c6bc1e9f19a90119e33de49aeb147535c9cf84",
+      "native_observation": "Marmara and Asmali are two distinct diamonds on the same olive island. The offshore route and anchor belong to the island group, with the placement split still pending.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            23,
+            63
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            24,
+            64
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            25,
+            63
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            25,
+            62
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            24,
+            62
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            23,
+            62
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Turkey"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dardanelles_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    }
+  ],
+  "connections_added": [
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PE",
+        24,
+        59
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        24,
+        60
+      ],
+      "target_side": 4,
+      "type": "Tarmac Road",
+      "source_reference": "MN-PE:0822",
+      "target_reference": "MN-PE:0922",
+      "review_case": 302
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PE",
+        24,
+        59
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        25,
+        58
+      ],
+      "target_side": 0,
+      "type": "Tarmac Road",
+      "source_reference": "MN-PE:0822",
+      "target_reference": "MN-PE:0721",
+      "review_case": 302
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PE",
+        26,
+        58
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        25,
+        58
+      ],
+      "target_side": 3,
+      "type": "Ferry",
+      "source_reference": "MN-PE:0720",
+      "target_reference": "MN-PE:0721",
+      "review_case": 303
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PE",
+        26,
+        58
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        26,
+        59
+      ],
+      "target_side": 4,
+      "type": "Ferry",
+      "source_reference": "MN-PE:0720",
+      "target_reference": "MN-PE:0820",
+      "review_case": 303
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PE",
+        26,
+        54
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        26,
+        55
+      ],
+      "target_side": 4,
+      "type": "Tarmac Road",
+      "source_reference": "MN-PE:0320",
+      "target_reference": "MN-PE:0420",
+      "review_case": 304
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PE",
+        26,
+        59
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        27,
+        59
+      ],
+      "target_side": 5,
+      "type": "Tarmac Road",
+      "source_reference": "MN-PE:0820",
+      "target_reference": "MN-PE:0819",
+      "review_case": 306
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PE",
+        26,
+        59
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        25,
+        58
+      ],
+      "target_side": 2,
+      "type": "Ferry",
+      "source_reference": "MN-PE:0820",
+      "target_reference": "MN-PE:0721",
+      "review_case": 306
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PE",
+        27,
+        54
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        26,
+        55
+      ],
+      "target_side": 3,
+      "type": "Tarmac Road",
+      "source_reference": "MN-PE:0319",
+      "target_reference": "MN-PE:0420",
+      "review_case": 309
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PE",
+        27,
+        59
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        27,
+        60
+      ],
+      "target_side": 4,
+      "type": "Tarmac Road",
+      "source_reference": "MN-PE:0819",
+      "target_reference": "MN-PE:0919",
+      "review_case": 311
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        15,
+        54
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        15,
+        55
+      ],
+      "target_side": 4,
+      "type": "Low Capacity Railway",
+      "source_reference": "FB-PE:0307",
+      "target_reference": "FB-PE:0407",
+      "review_case": 316
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        15,
+        54
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        15,
+        53
+      ],
+      "target_side": 1,
+      "type": "Low Capacity Railway",
+      "source_reference": "FB-PE:0307",
+      "target_reference": "FB-PE:0207",
+      "review_case": 316
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        14,
+        56
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        14,
+        57
+      ],
+      "target_side": 4,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-PE:0508",
+      "target_reference": "FB-PE:0608",
+      "review_case": 320
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        14,
+        56
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        15,
+        55
+      ],
+      "target_side": 0,
+      "type": "Track",
+      "source_reference": "FB-PE:0508",
+      "target_reference": "FB-PE:0407",
+      "review_case": 320
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        14,
+        56
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        14,
+        55
+      ],
+      "target_side": 1,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-PE:0508",
+      "target_reference": "FB-PE:0408",
+      "review_case": 320
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        22,
+        63
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        23,
+        63
+      ],
+      "target_side": 5,
+      "type": "Ferry",
+      "source_reference": "FB-PE:1200",
+      "target_reference": "MN-PE:1223",
+      "review_case": 321
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        14,
+        55
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        14,
+        54
+      ],
+      "target_side": 1,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-PE:0408",
+      "target_reference": "FB-PE:0308",
+      "review_case": 322
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        14,
+        57
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        13,
+        56
+      ],
+      "target_side": 2,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-PE:0608",
+      "target_reference": "FB-PE:0509",
+      "review_case": 323
+    }
+  ],
+  "backup": "mapping_backups\\before-broad-dardanelles-1-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 11.FBMNMKx.png": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+  },
+  "input_sha256": {
+    "map_terrain.json": "d2fdc2cf3b87527040136494e519f141037f88959477d3acd527988065aea232",
+    "map_transport.json": "5b9c7e23923484f82ba630e7b9436d2acbd3656c7d60604eb87197b5b647ef46",
+    "AI\\verification-queue.json": "2e798c01f98b29abd690d6c0ddcbebc2c1eea8f85beb898ab14436e6044ce316",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "52466a5906f0fee33e4a3b6e1ae4eff424f3109334a990496e8da5d083fcbb9f",
+    "map_transport.json": "bd36570cd6353160e56ec128298c3c7998b1b251b63feb0e3392c6bab8ff35f6",
+    "AI\\verification-queue.json": "41c37d852b693cf1388d45fffaef1f5b58d0e3c028c0b743a22f79c4c34ea94d"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-PE:0500": "The saved northwest railway appears on the opposite land and does not enter this water hex.",
+    "MN-PE:0822": "The coastal cliff end near Eceabat needs an exact shared-side check.",
+    "MN-PE:0820": "The saved southwest Low Capacity Railway differs from the smooth gray road.",
+    "MN-PE:0619": "The cliff and protected northeast transport subtype both need reconciliation.",
+    "FB-PE:0205": "The older northeast Low Capacity Railway differs from the native smooth road.",
+    "MN-PE:0819": "The river on the eastern and southwestern boundaries requires a reciprocal width check.",
+    "MN-OE:2925": "The political dashed-block boundary needs historically matched subtype review.",
+    "MN-OE:2924": "Separate the water crossing and dashed-block border at the northwestern corner.",
+    "MN-PE:1122": "The Marmara anchor is physically offshore and needs a supported attribution to its settlement hex.",
+    "FB-PE:0307": "The Evros lies along the northern faces and needs reciprocal shared-side review.",
+    "MN-OE:2926": "Earlier protected rails and the painted border line require separate reconciliation.",
+    "MN-OE:2825": "The blue river, political border and nearby positions need shared-side checks.",
+    "FB-PE:0508": "The southwestern Evros and the weather overlap need shared-side review.",
+    "FB-PE:1200": "Earlier transport records include a land road at the west side that appears to remain ashore near Tekirdag.",
+    "FB-PE:0408": "The Evros bends on the south side and needs paired detail review.",
+    "MN-PE:1222": "The single settlement field cannot yet represent both distinct diamonds and the offshore Small Port attribution."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 154
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 25
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 179
+    },
+    "first_linked_neighbor": {
+      "total": 612,
+      "verified": 484
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

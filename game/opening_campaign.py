@@ -167,13 +167,14 @@ class OpeningCampaign:
             self.view.place_opening_entry(variants[result["outcome"]], opening=self.opening)
         return result
 
-    def choose(self, row, option):
+    def choose(self, row, option, *, entrained=None):
         if not self.can_choose(row) or not (row.get("placement_choice") or len(opening_destinations(row)) > 1):
             return False
         destination = opening_destination_key(option)
         if self.view.opening_placement_status(row, destination)[0] != "Ready":
             return False
-        self.view.place_opening_entry(row, destination, opening=self.opening)
+        placement = starting_rail_placement(self.view, row, destination, entrained)
+        self.view.place_opening_entry(placement, destination, opening=self.opening)
         return True
 
     def infantry_srp(self):
@@ -181,6 +182,22 @@ class OpeningCampaign:
         by_region = {entry["payload"]["entry_id"]: entry["payload"]
                      for entry in history["entries"][:history["cursor"]] if entry["kind"] == "opening_ur"}
         return sum((Fraction(roll["infantry_srp"]) for roll in by_region.values()), Fraction(0))
+
+
+def starting_rail_placement(view, row, destination, entrained):
+    if not row.get("starting_rail_choice"):
+        return row
+    if type(entrained) is not bool:
+        raise ValueError("Choose whether the division starts entrained or on foot.")
+    if entrained:
+        from game.rail_work import RailNetwork
+        from rules.rail import RAIL_TYPES
+
+        network = RailNetwork(view)
+        if not any(RAIL_TYPES[kind][1] == "broad" and network.reviewed(destination, other)
+                   for other, kind in network.links.get(destination, ())):
+            raise ValueError("Starting entrained requires a verified broad-gauge connection at Kalino.")
+    return {**row, "starting_conditions": {**row.get("starting_conditions", {}), "entrained": entrained}}
 
 
 def fortified_region_summary(result):

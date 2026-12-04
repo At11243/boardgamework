@@ -136,7 +136,11 @@ class StackMovement:
         self.view = view
 
     def members(self):
+        from game.movement_sequence import pursuit_ground_issue
+
         view = self.view
+        if reason := pursuit_ground_issue(view):
+            raise ValueError(reason)
         selected = view.units.get(view.selected_unit_id)
         if view.history_blocked() or not selected or selected["hex_key"] != view.selected_hex_key:
             raise ValueError("Select a counter and finish any active action before moving its stack.")
@@ -151,11 +155,13 @@ class StackMovement:
         for uid in stack_ids(view.units, view.selected_hex_key):
             unit = view.units[uid]
             definition = definitions.get(unit["type_id"], {})
-            if (origins.get(uid) != start or unit.get("entrained") or view.counter_housed(unit)
+            if (origins.get(uid) != start or definition.get("counter_category") != "Ground unit"
+                    or unit.get("entrained") or view.counter_housed(unit)
                     or view.overrun_movement_ended(unit)
                     or uid in reserved_engineers
                     or national_movement_stop(view, uid)
                     or view.campaign_unit_side(definition) != side
+                    or view.campaign_control_issue(definition)
                     or opening_movement_restriction(unit, view.turn_state)):
                 continue
             finding = classify_campaign_movement(definition, unit, active_face=view.effective_unit_face(unit))
@@ -163,15 +169,12 @@ class StackMovement:
                 continue
             allowance, mode = view.counter_movement_allowance(unit)
             left = allowance - view.movement_points_spent(unit)
-            if left <= 0:
+            if left < 0 or left == 0 and not (
+                    mode in ("Pursuit", "Road Pursuit") and view.allows_minimum_move(unit)):
                 continue
             if view.committed_movement(unit):
                 if view.ground_supply_status(unit) == "U2" and not soviet_order_movement_rating(view, unit, definition, finding["value"]):
                     continue
-                if mode in ("Pursuit", "Road Pursuit"):
-                    pursuit = view.pursuit_allowance_for_unit(unit, definition, road_only=mode == "Road Pursuit")
-                    if pursuit["value"].get("one_hex_only"):
-                        continue
             groups[mode].append((unit, left))
         group = next(((mode, members) for mode, members in groups.items()
                       if any(unit["unit_id"] == view.selected_unit_id for unit, _ in members)), ("", []))
@@ -197,9 +200,10 @@ class StackMovement:
                 if constraint and constraint((origin, destination)):
                     break
                 cost, estimated, reason = view.movement_edge_cost(unit, origin, destination, side, context)
-                if reason or estimated or cost > available and not view.allows_minimum_move(unit):
+                if (reason or estimated or cost > available and not view.allows_minimum_move(unit)
+                        or view.lake_stop_issue(unit, destination, context=context)):
                     break
-                charges.append((unit, min(cost, available)))
+                charges.append((unit, min(cost, available), cost))
             else:
                 quotes[destination] = charges
         return mode, quotes
@@ -211,29 +215,36 @@ class StackMovement:
         if destination not in quotes:
             raise ValueError("That adjacent hex is no longer a verified, legal step for every stack member.")
         breakdown = MotorBreakdown(view)
-        starting_members = [unit["unit_id"] for unit, _ in quotes[destination]]
-        for unit, _ in quotes[destination]:
+        starting_members = [unit["unit_id"] for unit, _, _ in quotes[destination]]
+        for unit, _, _ in quotes[destination]:
             if not breakdown.confirm(unit):
                 return
         mode, quotes = self.quotes(selected_ids)
-        if destination not in quotes or [unit["unit_id"] for unit, _ in quotes[destination]] != starting_members:
+        if destination not in quotes or [unit["unit_id"] for unit, _, _ in quotes[destination]] != starting_members:
             raise ValueError("A recorded breakdown changed the stack's available movement. Review the stack again.")
         order = max((view.units[uid]["stack_order"] for uid in stack_ids(view.units, destination)), default=-1)
         changes, pixmaps = [], {}
         window = view.movement_window()
-        for before, charge in quotes[destination]:
+        for before, charge, terrain_cost in quotes[destination]:
             uid = before["unit_id"]
             order += 1
             prior = view.committed_movement(before) or {}
             after = {**before, "hex_key": destination, "stack_order": order,
                      "ground_movement": {**prior, "window": window, "mode": mode,
                                          "spent": str(view.movement_points_spent(before) + charge)}}
-            changes.append({"unit_id": uid, "before": deepcopy(before), "after": deepcopy(after), "mp": str(charge)})
+            change = {"unit_id": uid, "before": deepcopy(before), "after": deepcopy(after), "mp": str(charge)}
+            if charge < terrain_cost:
+                change["terrain_mp"] = str(terrain_cost)
+            changes.append(change)
             pixmaps[uid] = face_pixmap(after, view.counter_project_dir)
         after_stack = {**view.units, **{change["unit_id"]: change["after"] for change in changes}}
         _, owner = view.assess_hex_occupation(destination, units_by_id=after_stack)
         ownership = ([{"key": list(destination), "before": view.hexes.get(destination, {}).get("owner_side"), "after": owner}]
                      if owner else [])
+        if ownership:
+            from game.resource_logistics import stage_stock_capture
+
+            stage_stock_capture(view, ownership, (change["after"] for change in changes))
         label = view.mapped_hex_reference(destination)
         description = f"Moved stack of {len(changes)} counters to {label} ({mode})"
         append_event(view.action_history, "stack_move",
@@ -275,7 +286,7 @@ class StackMovement:
         if not quotes:
             raise ValueError("No adjacent hex has a verified, affordable step for every stack member.")
         choices = {f"{view.mapped_hex_reference(key)} · " + ", ".join(
-            f"{unit['name']} {format_fraction(cost)} MP" for unit, cost in charges): key
+            f"{unit['name']} {format_fraction(cost)} MP" for unit, cost, _ in charges): key
             for key, charges in quotes.items()}
         label, accepted = QInputDialog.getItem(view, "Move Stack One Hex", "Destination and each counter's cost",
                                                list(choices), editable=False)

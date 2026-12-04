@@ -2,6 +2,7 @@
 from fractions import Fraction
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
+    QCheckBox,
     QComboBox,
     QFrame,
     QGridLayout,
@@ -35,6 +36,7 @@ from game.air_supply_dialog import AirSupplyDialog, InfantryAirStockDialog
 from game.airbase_operations_dialog import AirbaseOperationsDialog
 from game.air_replacements_dialog import AirReplacementsDialog
 from game.naval_task_group_dialog import NavalRouteDialog, NavalTaskGroupDialog
+from game.carrier_air_dialog import CarrierAirDialog
 from game.naval_intelligence_dialog import NavalIntelligenceDialog
 from rules.naval_intelligence import NIM_PHASE
 from game.naval_port_service_dialog import NavalPortServiceDialog
@@ -114,6 +116,9 @@ class StackInspector(QWidget):
         self.mode_combo.currentTextChanged.connect(self.on_mode_changed)
         mode_row.addWidget(self.mode_combo, 1)
         layout.addLayout(mode_row)
+        self.symbol_movement = QCheckBox("Use unit symbol off road (half MA)")
+        self.symbol_movement.toggled.connect(view.set_semi_mot_symbol_rate)
+        layout.addWidget(self.symbol_movement)
 
         self.move_button = QPushButton("Move Counter")
         self.move_button.setProperty("primary", True)
@@ -155,6 +160,10 @@ class StackInspector(QWidget):
         self.naval_task_groups_button.clicked.connect(lambda: NavalTaskGroupDialog(view, self).exec())
         self.naval_task_groups_button.hide()
         layout.addWidget(self.naval_task_groups_button)
+        self.carrier_air_button = QPushButton("Carrier Air Operations…")
+        self.carrier_air_button.clicked.connect(lambda: CarrierAirDialog(view, self).exec())
+        self.carrier_air_button.hide()
+        layout.addWidget(self.carrier_air_button)
         self.naval_port_service_button = QPushButton("Naval Port Service…")
         self.naval_port_service_button.clicked.connect(lambda: NavalPortServiceDialog(view, self).exec())
         self.naval_port_service_button.hide()
@@ -382,7 +391,13 @@ class StackInspector(QWidget):
         settlement = (props.get("settlement") or {}).get("name", "").strip()
         self.heading.setText(settlement or reference or "Select a campaign hex")
         count = f"{len(ids)} {'counter' if len(ids) == 1 else 'counters'}"
-        self.reference.setText(f"{reference}  ·  {count}" if settlement else count if reference else "")
+        line = f"{reference}  ·  {count}" if settlement else count if reference else ""
+        if reference:
+            from game.interdiction import zone_levels
+
+            if level := zone_levels(view).get(key):
+                line += f"  ·  BAI level {level}"
+        self.reference.setText(line)
 
         if key is not None and key in view.hexes:
             stack_res = view.evaluate_selected_hex_stacking(key)
@@ -473,8 +488,10 @@ class StackInspector(QWidget):
                                      and field_phase in ("movement_ground_and_air", FIELD_PHASE))
         self.done_move_button.setEnabled(is_moving and len(view.move_path) > 1)
         self.cancel_move_button.setEnabled(is_moving)
-        committed = view.committed_movement(unit) if unit else None
-        phase = current_substep(view.turn_state)["substep_id"]
+        movement_window = view.movement_window()
+        phase = movement_window[2]
+        ledger_window = [*movement_window[:2], "movement_ground_and_air"] if phase == "movement_naval_segments" else movement_window
+        committed = view.committed_movement(unit, window=ledger_window) if unit else None
         has_aircraft = any((view.units[uid].get("air_base") or {}).get("kind") == "airbase"
                            for uid in stack_ids(view.units, key))
         self.air_readiness_button.setVisible(has_aircraft and phase == AIR_READINESS_PHASE)
@@ -486,10 +503,14 @@ class StackInspector(QWidget):
         self.airbase_ops_button.setVisible(key in view.hexes and reviewed_surface(view, key) in ("Land", "Mixed land/water"))
         self.airbase_ops_button.setEnabled(not view.history_blocked())
         naval = NavalTaskGroups(view)
-        self.naval_task_groups_button.setVisible(phase in TASK_GROUP_WINDOWS and
-                                                  (any(tuple(row["site"]) == key for row in naval.states().values())
-                                                   or any(naval.candidates(key))))
+        self.naval_task_groups_button.setVisible(
+            any(row.get("members") and tuple(row.get("site") or ()) == key for row in naval.states().values())
+            or phase in TASK_GROUP_WINDOWS and any(naval.candidates(key)))
         self.naval_task_groups_button.setEnabled(not view.history_blocked())
+        from game.carrier_air import CarrierAir
+
+        self.carrier_air_button.setVisible(bool(ids and next(CarrierAir(view).ships(key), None)))
+        self.carrier_air_button.setEnabled(not view.history_blocked())
         self.naval_port_service_button.setVisible(
             bool(ids) and phase in (*TASK_GROUP_WINDOWS, "initial_administration")
             and owner in ("axis", "allied") and naval.verified_port(key, owner))
@@ -553,12 +574,18 @@ class StackInspector(QWidget):
             f"{committed['mode']} is locked for this movement window (R16a 7.D.1.d)."
             if committed else ""
         )
+        symbol_option = view.semi_mot_symbol_option(unit)
+        self.symbol_movement.setVisible(symbol_option)
+        self.symbol_movement.setEnabled(symbol_option and not is_moving and not committed and not reason)
+        self.symbol_movement.blockSignals(True)
+        self.symbol_movement.setChecked(bool(unit and view.semi_mot_symbol_rate(unit)))
+        self.symbol_movement.blockSignals(False)
         if unit and (is_moving or committed or not reason):
             if is_moving:
                 total, mode, spent = view.move_total_mps, view.movement_mode, view.move_spent_mps
             else:
-                total, mode = view.counter_movement_allowance(unit)
-                spent = view.movement_points_spent(unit)
+                total, mode = view.counter_movement_allowance(unit, window=ledger_window)
+                spent = view.movement_points_spent(unit, window=ledger_window)
             remaining = max(Fraction(0), total - spent)
             self.movement.setText(f"{format_fraction(remaining)} / {format_fraction(total)} MP")
             self.movement.setToolTip(f"{mode} movement points remaining")

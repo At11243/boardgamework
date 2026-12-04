@@ -1,0 +1,2486 @@
+{
+  "source": "native_ob_broad_lower_danube_1_20261203",
+  "scope": "Lower Danube, Bucharest approaches and Razim Lagoon native cases, independently read candidate records with multiple unfinished components. No opening setup or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29526,
+    "terrain_verified": 30379,
+    "details_verified": 29681,
+    "transport_verified": 30906
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29526,
+    "terrain_verified": 30394,
+    "details_verified": 29684,
+    "transport_verified": 30912
+  },
+  "remaining_playable": 4776,
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        5,
+        61
+      ],
+      "reference": "FB-PE:1017",
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Bulgaria",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "hexsides": {
+          "0": {
+            "border": "International Border"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "border": "International Border"
+          },
+          "5": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 301,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        5,
+        60
+      ],
+      "reference": "FB-PE:0917",
+      "before": {
+        "weather_zone": "MW",
+        "hexsides": {
+          "4": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "3": {
+            "border": "Future Border"
+          }
+        },
+        "starting_nation": "Bulgaria"
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "3": {
+            "border": "Future Border"
+          },
+          "0": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 301,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        4,
+        60
+      ],
+      "reference": "FB-PE:0918",
+      "before": {
+        "weather_zone": "MW",
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 301,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        4,
+        61
+      ],
+      "reference": "FB-PE:1018",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-post-kama-11-1\\read-301.png",
+      "native_panel_sha256": "f999a11c0d922b85cefcbf4dbafcd30663ef6cd5f1eb9a0ddfb613accf1ef191",
+      "native_context": "tmp\\map_broad_native\\group-coastal-post-kama-11-1\\context-301.png",
+      "native_context_sha256": "696ab8e09bde2d8a75ad125085c805d9b24b8da459340cac3e3e42d4753dac0f",
+      "native_observation": "Oltenita is the town dot on pale land. Matched dashed roads lead northwestern and east. The wide Danube follows both southern sides and another river follows west.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            3,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            4,
+            62
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            5,
+            61
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            5,
+            60
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            4,
+            60
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            3,
+            60
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Major River"
+          },
+          "3": {
+            "waterway": "Major River"
+          },
+          "4": {
+            "waterway": "Major River"
+          }
+        },
+        "settlement": {
+          "type": "Town",
+          "name": "Oltenita"
+        },
+        "settlement_component_verification_source": "native_ob_broad_lower_danube_1_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_lower_danube_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_lower_danube_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        3,
+        59
+      ],
+      "reference": "FB-PE:0819",
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Romania",
+        "settlement": {
+          "name": "Bucharest",
+          "type": "Great City"
+        },
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "Map 11 native artwork and UICFB PDF p4"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 302,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        3,
+        60
+      ],
+      "reference": "FB-PE:0919",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-post-kama-11-1\\read-302.png",
+      "native_panel_sha256": "f0152f9853e424766834772bf32b3b2779f0628de41a662ae42e6ce5d542363f",
+      "native_context": "tmp\\map_broad_native\\group-coastal-post-kama-11-1\\context-302.png",
+      "native_context_sha256": "25491619809ab92ed5975d08b6dbd2359306d8c0a1ee57b5510e433d261e852d",
+      "native_observation": "Fundulea is the diamond among pale land. Double barred rail heads west and east; a dashed track heads southeast. The west river bends across the line.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            2,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            3,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            4,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            4,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            3,
+            59
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            2,
+            60
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "waterway": "Major River"
+          }
+        },
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Fundulea"
+        },
+        "settlement_component_verification_source": "native_ob_broad_lower_danube_1_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_lower_danube_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        1,
+        59
+      ],
+      "reference": "FB-PE:0821",
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Romania",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 303,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        2,
+        60
+      ],
+      "reference": "FB-PE:0920",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-post-kama-11-1\\read-303.png",
+      "native_panel_sha256": "6b10822b64c995c077c130d2975af9775d8141e272fff8797a1ef81c78450e8b",
+      "native_context": "tmp\\map_broad_native\\group-coastal-post-kama-11-1\\context-303.png",
+      "native_context_sha256": "4be47a291933eeac9117697c10e8cbf643f4806e86e05be1e20ad87a4145c824",
+      "native_observation": "Fine tufts under a weather band fill the area south of the Ialomita. A single barred railway crosses toward Otopeni. The main blue river follows the northwestern side.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            1,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            2,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            3,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            3,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            2,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            1,
+            59
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "waterway": "Major River"
+          }
+        },
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_lower_danube_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        4,
+        59
+      ],
+      "reference": "FB-PE:0818",
+      "before": {
+        "weather_zone": "MW",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Romania",
+        "settlement": {
+          "name": "Bucharest",
+          "type": "Great City"
+        },
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "Map 11 native artwork and UICFB PDF p4"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Canal"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 304,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        4,
+        58
+      ],
+      "reference": "FB-PE:0718",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-post-kama-11-1\\read-304.png",
+      "native_panel_sha256": "95f821b8e5d6029895c547deda335d32de751ac39948a02f234abccbd33aa03a",
+      "native_context": "tmp\\map_broad_native\\group-coastal-post-kama-11-1\\context-304.png",
+      "native_context_sha256": "50de73972461d1d379f433294b5eb20a1d36b417631f179a71ce0c35f8229cc1",
+      "native_observation": "Mihailesti is the diamond on pale ground beneath a weather stripe. A straight blue line follows the east side. Dashed tracks run toward Bucharest and the northwest.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            3,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            4,
+            59
+          ],
+          "existing_positive": {
+            "waterway": "Canal"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            5,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            5,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            4,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            3,
+            57
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "waterway": "Canal"
+          }
+        },
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Mihailesti"
+        },
+        "settlement_component_verification_source": "native_ob_broad_lower_danube_1_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_lower_danube_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        2,
+        59
+      ],
+      "reference": "FB-PE:0820",
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Romania",
+        "hexsides": {
+          "5": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 305,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        1,
+        59
+      ],
+      "reference": "FB-PE:0821",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-post-kama-11-1\\read-305.png",
+      "native_panel_sha256": "e15e0171a0f8a685baf968342c765cd2d0223dc338e9f385fcb453fe8de04521",
+      "native_context": "tmp\\map_broad_native\\group-coastal-post-kama-11-1\\context-305.png",
+      "native_context_sha256": "642b2b698b266947cfa65b0128f098c8634e11dcb7a01c6e611f5639bbb7c68c",
+      "native_observation": "Conifers and broadleaf symbols surround the double barred railway between Ploesti and Urziceni. The Ialomita curves along the southern boundary beside the separate dark district line.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            0,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            1,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            2,
+            60
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            2,
+            59
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            1,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            0,
+            59
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Romania",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "hexsides": {
+          "2": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Major River"
+          },
+          "3": {
+            "waterway": "Major River"
+          }
+        },
+        "terrain": [
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_lower_danube_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        2,
+        58
+      ],
+      "reference": "FB-PE:0720",
+      "before": {
+        "weather_zone": "CC",
+        "hexsides": {
+          "4": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "0": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "0": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 306,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        3,
+        57
+      ],
+      "reference": "FB-PE:0619",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-post-kama-11-1\\read-306.png",
+      "native_panel_sha256": "d8e640a29bc3e21e2dcac66650a59a931d340bc933fb8907fba37f48e415d0dc",
+      "native_context": "tmp\\map_broad_native\\group-coastal-post-kama-11-1\\context-306.png",
+      "native_context_sha256": "9208103195bf6351e6747fdb8c6bd9037cbafa07c5b8cb2d59016a4d9ba8f9dc",
+      "native_observation": "The hollow Rîmnicu Vîlcea ring sits on pale plain. The barred paired railway heads east across the edge toward Bucharest. The broad Dâmbovita and dark district line run side by side to the northeast.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            2,
+            58
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            3,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            4,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            4,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            3,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            2,
+            57
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "Major River"
+          }
+        },
+        "settlement": {
+          "type": "Large Town",
+          "name": "Rîmnicu Vîlcea"
+        },
+        "settlement_component_verification_source": "native_ob_broad_lower_danube_1_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_lower_danube_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        1,
+        57
+      ],
+      "reference": "FB-PE:0621",
+      "before": {
+        "weather_zone": "CC",
+        "hexsides": {
+          "3": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 307,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        0,
+        58
+      ],
+      "reference": "FB-PE:0722",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-post-kama-11-1\\read-307.png",
+      "native_panel_sha256": "2506562e18eb06a9193725368b6e980d80aa62b9c681cb02a47b69bf54f983c5",
+      "native_context": "tmp\\map_broad_native\\group-coastal-post-kama-11-1\\context-307.png",
+      "native_context_sha256": "592498bdf1dac9b1a21e084cfb9f03bedf930214b11f6febdcf43687bb779123",
+      "native_observation": "The Moreni dot is in open plain. Single barred tracks run northeast and west. Paired barred lines run east and northwest. The Ialomita curves along the southwestern boundary.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            53,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            0,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            1,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            1,
+            57
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            0,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            53,
+            57
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "waterway": "Major River"
+          }
+        },
+        "settlement": {
+          "type": "Town",
+          "name": "Moreni"
+        },
+        "settlement_component_verification_source": "native_ob_broad_lower_danube_1_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_lower_danube_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_lower_danube_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        0,
+        65
+      ],
+      "reference": "FB-PE:1422",
+      "before": {
+        "weather_zone": "ST1",
+        "starting_nation": "Romania",
+        "hexsides": {
+          "3": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "waterway": "Major River"
+          },
+          "4": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 308,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        0,
+        64
+      ],
+      "reference": "FB-PE:1322",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-post-kama-11-1\\read-308.png",
+      "native_panel_sha256": "f4c95da473967645838851859844c52c9763f08e41c239e5593c1108908119b0",
+      "native_context": "tmp\\map_broad_native\\group-coastal-post-kama-11-1\\context-308.png",
+      "native_context_sha256": "3b29fbf2270011cfbd6122b29ef83c9c1c1074b8af3f47105de557f57874264c",
+      "native_observation": "Insuratei is the diamond on fine steppe tufts beneath a translucent weather stripe. Dashed tracks run west, northeast and southwest. The Danube hugs the whole east side.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            53,
+            64
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            0,
+            65
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            1,
+            64
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            1,
+            63
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            0,
+            63
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            53,
+            63
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST",
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "waterway": "Major River"
+          }
+        },
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Insuratei"
+        },
+        "settlement_component_verification_source": "native_ob_broad_lower_danube_1_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_lower_danube_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_lower_danube_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        4,
+        55
+      ],
+      "reference": "FB-PE:0418",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-post-kama-11-1\\read-309.png",
+      "native_panel_sha256": "581c71dbba937ca8bb038cbc3f0798495d388db1b18f92fe58ee1b7db9bb83b6",
+      "native_context": "tmp\\map_broad_native\\group-coastal-post-kama-11-1\\context-309.png",
+      "native_context_sha256": "f226bac6612bf8d5b0bb10ff2a486775a2c146df25f80cbdc254128b15715ad2",
+      "native_observation": "Rosiori de Vede is the town dot on pale plain. The southwest paired barred rail can be distinguished from the single barred rails north and southeast.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            3,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            4,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            5,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            5,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            4,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            3,
+            54
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Town",
+          "name": "Rosiori de Vede"
+        },
+        "settlement_component_verification_source": "native_ob_broad_lower_danube_1_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_lower_danube_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_lower_danube_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        8,
+        56
+      ],
+      "reference": "FB-PE:0514",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-post-kama-11-1\\read-310.png",
+      "native_panel_sha256": "14294646338814248ef6a82272db2d669962297551c679c51949dfc3f429bf4f",
+      "native_context": "tmp\\map_broad_native\\group-coastal-post-kama-11-1\\context-310.png",
+      "native_context_sha256": "78cb850a467e7e92d3e158b98de8f4b6faa1c7dc3ddd099a790348e22fcab2f8",
+      "native_observation": "Pavlikeni is the diamond overprinted by the weather stripe. Dashed lines head northwest, east and southeast. The rail to Svistov and Levski is a distinct barred single line.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            7,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            8,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            9,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            9,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            8,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            7,
+            55
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Bulgaria"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Pavlikeni"
+        },
+        "settlement_component_verification_source": "native_ob_broad_lower_danube_1_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_lower_danube_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_lower_danube_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        9,
+        56
+      ],
+      "reference": "FB-PE:0513",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-post-kama-11-1\\read-311.png",
+      "native_panel_sha256": "81d0d624c131f4800e8b735f8a04f5c77ca6515858db4dc5dcf61c1ff6bb63c7",
+      "native_context": "tmp\\map_broad_native\\group-coastal-post-kama-11-1\\context-311.png",
+      "native_context_sha256": "e84adf15aa3bd0c244103cf97066b06497026a8cb564ef8e496fe47cf3638f07",
+      "native_observation": "Sevlievo is the town dot on pale plain. Three paired barred routes cross west, east and southeast. A dashed connector to Pavlikeni crosses northwest.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            8,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            9,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            10,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            10,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            9,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            8,
+            56
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Bulgaria"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Town",
+          "name": "Sevlievo"
+        },
+        "settlement_component_verification_source": "native_ob_broad_lower_danube_1_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_lower_danube_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_lower_danube_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        9,
+        66
+      ],
+      "reference": "FB-PE:1513",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-post-kama-11-1\\read-312.png",
+      "native_panel_sha256": "edbdd8305eb9d4a996693511cc3c6611f688ecf50ec5699cd50cbf5e7ab9fd86",
+      "native_context": "tmp\\map_broad_native\\group-coastal-post-kama-11-1\\context-312.png",
+      "native_context_sha256": "f6c9fa29c85877e015a27c5a84b964757c7c320a4b25dfc490510cf126b675a2",
+      "native_observation": "Pale land narrows to a Black Sea headland beneath a translucent weather stripe. Brown toothed relief is separate from the shore. No printed transportation crosses.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            8,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            9,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            10,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            10,
+            66
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            9,
+            65
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            8,
+            66
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Bulgaria"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_lower_danube_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_lower_danube_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        2,
+        68
+      ],
+      "reference": "FB-PE:1720",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-post-kama-11-1\\read-313.png",
+      "native_panel_sha256": "c86f17015a79362e21bda68aeb87771e8f0d7a5c14036fb8a2d16a250daba7b4",
+      "native_context": "tmp\\map_broad_native\\group-coastal-post-kama-11-1\\context-313.png",
+      "native_context_sha256": "7bf1ff27a2f32b410ecd3f8a6d56c62656cf44af65dbab2e126d6ffebffee493",
+      "native_observation": "Fine tufts cover Razim Lake’s mainland margin, with dotted shallows between coastal strips. The gray single barred railway crosses northwest and southwest.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            1,
+            68
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            2,
+            69
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            3,
+            68
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            3,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            2,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            1,
+            67
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "restricted_waters": "Present",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_lower_danube_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_lower_danube_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        0,
+        69
+      ],
+      "reference": "FB-PE:1822",
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Romania",
+        "hexsides": {
+          "0": {
+            "waterway": "Major River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "Major River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 314,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        0,
+        68
+      ],
+      "reference": "FB-PE:1722",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-post-kama-11-1\\read-314.png",
+      "native_panel_sha256": "2ddf719d2841c411df6d278cdce8766c1ffb2c5019a43fee82a3ce45cee1aeb0",
+      "native_context": "tmp\\map_broad_native\\group-coastal-post-kama-11-1\\context-314.png",
+      "native_context_sha256": "564773f6dae6c01c2920fd0e9cef6e92d9a4644a0b09160f92a23844e7d4cc08",
+      "native_observation": "The large Tulcea town ring and plain Small Port anchor lie on pale lowland. A dashed route crosses east and a barred single railway crosses southwest. The Danube distributary follows the east side.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            53,
+            68
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            0,
+            69
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            1,
+            68
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            1,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            0,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            53,
+            67
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "waterway": "Major River"
+          }
+        },
+        "settlement": {
+          "type": "Large Town",
+          "name": "Tulcea"
+        },
+        "settlement_component_verification_source": "native_ob_broad_lower_danube_1_20261203",
+        "port": {
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "shipbuilding_capacity": null,
+          "type": "Small Port",
+          "name": "Tulcea",
+          "naval_base_type": null
+        },
+        "port_component_verification_source": "native_ob_broad_lower_danube_1_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_lower_danube_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        2,
+        69
+      ],
+      "reference": "FB-PE:1820",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-coastal-post-kama-11-1\\read-315.png",
+      "native_panel_sha256": "201c481a49cd4a5c5e78024027a2c13e0362bfa6ac3524c780b94ef1b110d18f",
+      "native_context": "tmp\\map_broad_native\\group-coastal-post-kama-11-1\\context-315.png",
+      "native_context_sha256": "9682c06e7053086b4d9b7f950b73c5fb0e4e7b55b62d3f2fec746b6bdc823ed1",
+      "native_observation": "The shore strip has swamp reeds and the adjoining shallow dotted water is the edge of Razim Lake. Open Black Sea covers most of the polygon. No transportation crosses its six sides.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            1,
+            69
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            2,
+            70
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            3,
+            69
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            3,
+            68
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            2,
+            68
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            1,
+            68
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "restricted_waters": "Present",
+        "terrain": [
+          "Swamp"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_lower_danube_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_lower_danube_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    }
+  ],
+  "connections_added": [
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        4,
+        61
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        3,
+        60
+      ],
+      "target_side": 2,
+      "type": "Track",
+      "source_reference": "FB-PE:1018",
+      "target_reference": "FB-PE:0919",
+      "review_case": 301
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        3,
+        60
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        3,
+        59
+      ],
+      "target_side": 1,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-PE:0919",
+      "target_reference": "FB-PE:0819",
+      "review_case": 302
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        2,
+        60
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        2,
+        59
+      ],
+      "target_side": 1,
+      "type": "Low Capacity Railway",
+      "source_reference": "FB-PE:0920",
+      "target_reference": "FB-PE:0820",
+      "review_case": 303
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        4,
+        58
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        3,
+        58
+      ],
+      "target_side": 3,
+      "type": "Track",
+      "source_reference": "FB-PE:0718",
+      "target_reference": "FB-PE:0719",
+      "review_case": 304
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        3,
+        57
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        3,
+        58
+      ],
+      "target_side": 4,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-PE:0619",
+      "target_reference": "FB-PE:0719",
+      "review_case": 306
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        0,
+        58
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        0,
+        59
+      ],
+      "target_side": 4,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-PE:0722",
+      "target_reference": "FB-PE:0822",
+      "review_case": 307
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        0,
+        58
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        0,
+        57
+      ],
+      "target_side": 1,
+      "type": "Low Capacity Railway",
+      "source_reference": "FB-PE:0722",
+      "target_reference": "FB-PE:0622",
+      "review_case": 307
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        0,
+        58
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 8",
+        "FB-PE",
+        53,
+        57
+      ],
+      "target_side": 2,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-PE:0722",
+      "target_reference": "FB-PE:0623",
+      "review_case": 307
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        0,
+        64
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        0,
+        63
+      ],
+      "target_side": 1,
+      "type": "Track",
+      "source_reference": "FB-PE:1322",
+      "target_reference": "FB-PE:1222",
+      "review_case": 308
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        8,
+        56
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        9,
+        56
+      ],
+      "target_side": 5,
+      "type": "Track",
+      "source_reference": "FB-PE:0514",
+      "target_reference": "FB-PE:0513",
+      "review_case": 310
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        9,
+        56
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        9,
+        57
+      ],
+      "target_side": 4,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-PE:0513",
+      "target_reference": "FB-PE:0613",
+      "review_case": 311
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        9,
+        56
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        9,
+        55
+      ],
+      "target_side": 1,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-PE:0513",
+      "target_reference": "FB-PE:0413",
+      "review_case": 311
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        0,
+        68
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        0,
+        69
+      ],
+      "target_side": 4,
+      "type": "Track",
+      "source_reference": "FB-PE:1722",
+      "target_reference": "FB-PE:1822",
+      "review_case": 314
+    }
+  ],
+  "backup": "mapping_backups\\before-broad-lower-danube-1-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 11.FBMNMKx.png": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a",
+    "assets\\maps\\Map 08.HFB.png": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+  },
+  "input_sha256": {
+    "map_terrain.json": "ce801ea6626669e65916bb69ff09e0940fa0d9eb4fa62fc18c7a241386319a80",
+    "map_transport.json": "d99575226f815e649ed02244775fc803035fda252fbf18108e3e3572a97be2d4",
+    "AI\\verification-queue.json": "8761debbab71d7812ac0193d5b14f51f3a3aa79d35c2df55eeb419b05a7020e5",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "565ec31e1911a27dda33c5264fb2c55a291f03034ad0e62e8c8c26997e171acf",
+    "map_transport.json": "f368a07b71ca43e763674a3218d24bd8b438385ec01b80dabe0ec0c9545421df",
+    "AI\\verification-queue.json": "aff6e7ceb37c7d0b1a659f63d317362fbbbfd12f176f33cfec2bf6bee19f65a9"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-PE:1018": "The dark boundary and river navigation adjacent to the Danube need separate review.",
+    "FB-PE:0919": "The eastern double barred railway conflicts with the earlier approved low-capacity rating.",
+    "FB-PE:0920": "The northeast rail reaches a protected opposite and the district line still needs paired classification.",
+    "FB-PE:0718": "The canal navigation field remains pending between Mihailesti and Bucharest.",
+    "FB-PE:0821": "The military district lines and river navigation require independent review.",
+    "FB-PE:0619": "The prior rail at the northeastern edge has an ambiguous relationship to the native district line and neighboring route junction.",
+    "FB-PE:0722": "The Ialomita navigation remains unresolved.",
+    "FB-PE:1322": "The Danube has a clear shared river line, with navigation still pending.",
+    "FB-PE:0418": "The southwest rail was saved as low capacity although two barred rails can be traced toward Corabia.",
+    "FB-PE:0514": "A northward single segment meets a protected opposite and the saved southwest main line is rated differently.",
+    "FB-PE:0513": "The older northern low-capacity segment needs separate reinspection while the new east and west rails are verified.",
+    "FB-PE:1513": "Brown relief rounds the western vertex and remains pending to distinguish its exact shared faces.",
+    "FB-PE:1720": "The coastal strip touches both the lagoon and open sea. Leave the water-body class pending.",
+    "FB-PE:1722": "The western road subtype and Danube navigation and border remain pending.",
+    "FB-PE:1820": "The shallow dotted water continues behind the coastal spit into the adjoining lagoon. The exact channel relation remains pending."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 154
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 25
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 179
+    },
+    "first_linked_neighbor": {
+      "total": 613,
+      "verified": 484
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

@@ -34,11 +34,11 @@ class WaterTransportDialog(QDialog):
         self.heavy.addItem("No heavy equipment", False)
         self.heavy.addItem("Heavy equipment", True)
         side = phasing_side(view.turn_state)
-        for nation in view.player_setup["nations"]:
-            if nation["allegiance"] == side:
-                self.nation.addItem(nation["name"], nationality_key(nation["name"]))
+        for nation in view.campaign_identity().nations_on(side):
+            self.nation.addItem(nation["name"], nationality_key(nation["name"]))
         self.lp, self.gsp = QLineEdit("0"), QLineEdit("0")
         self.freight = QCheckBox("Confirm supplies are already loaded on a freight train")
+        self.convert = QCheckBox("Convert arriving LP to GSP at a port without a terminal")
         self.start_ownership = QCheckBox("Confirm turn-start ownership where the rail history is incomplete")
         self.trip_note = QLineEdit()
         self.trip_note.setPlaceholderText("Record port access, safe passage, escort or any resolved interception")
@@ -52,6 +52,7 @@ class WaterTransportDialog(QDialog):
         use.addRow(self.trip_preview)
         use.insertRow(6, self.freight)
         use.insertRow(7, self.start_ownership)
+        use.insertRow(8, self.convert)
         use.addRow(self.trip_report)
         use.addRow(self.trip_commit)
         self.trip_preview.clicked.connect(self.preview_trip)
@@ -61,6 +62,7 @@ class WaterTransportDialog(QDialog):
         for field in (self.lp, self.gsp):
             field.textChanged.connect(self.invalidate_trip)
         self.freight.toggled.connect(self.invalidate_trip)
+        self.convert.toggled.connect(self.invalidate_trip)
         self.start_ownership.toggled.connect(self.invalidate_trip)
 
         self.service_kind, self.destination, self.gauge = QComboBox(), QComboBox(), QComboBox()
@@ -154,6 +156,7 @@ class WaterTransportDialog(QDialog):
         service = self.route_index().ledger.services.get(self.service.currentData(), {})
         rail_ferry = service.get("kind") in RAIL_FERRIES
         self.freight.setVisible(cargo and rail_ferry)
+        self.convert.setVisible(cargo)
         self.start_ownership.setVisible(rail_ferry)
         self.trip_commit.setEnabled(False)
         self.trip_report.setPlainText("Select a reviewed service and preview its MP and capacity costs.")
@@ -165,7 +168,7 @@ class WaterTransportDialog(QDialog):
         if lp.denominator != 1:
             raise ValueError("LP must be a whole point or an exact third.")
         return {"nation": self.nation.currentData(), "lp_thirds": int(lp), "gsp": str(to_fraction(self.gsp.text())),
-                "stock_entrained": self.freight.isChecked()}
+                "stock_entrained": self.freight.isChecked(), "convert_lp": self.convert.isChecked()}
 
     def preview_trip(self):
         try:
@@ -182,6 +185,8 @@ class WaterTransportDialog(QDialog):
             if row["mode_mp"] != row["mp"]:
                 mode = row["counter_change"]["after"]["ground_movement"]["mode"]
                 text += f" tactical ({row['mode_mp']} {mode} MP)"
+            if row.get("bai_mp", "0") != "0":
+                text += f" · Includes {row['bai_mp']} MP for sea-zone interdiction"
         if "river_sides" in row:
             text += f" · {row['river_sides']} navigable hexsides"
         if "capacity_charges" in row:

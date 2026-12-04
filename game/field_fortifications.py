@@ -8,6 +8,8 @@ from counters.counter_faces import face_pixmap
 from counters.counter_state import stack_ids
 from game.action_history import append_event, field_fortifications
 from maps.mapping_fields import terrain_component_verified
+from rules.coastal_defence import coastal_fortification_level
+from rules.engineering import ENGINEERING_EVENT, engineering_bai_cost
 from rules.field_fortifications import FIELD_EVENT, FIELD_PHASE, construction_rate
 from rules.foundations import to_fraction
 from rules.movement import classify_ground_unit_movement
@@ -31,7 +33,38 @@ class FieldWorks:
             return work["level"]
         return 0
 
-    def needs_combination(self, key, edges):
+    def deep_defences_for_movement(self, key, definitions):
+        """Find the actual Level 4 works for C16 p8's +1 MP charge."""
+        view = self.view
+        level = self.level(key)
+        if level == 4:
+            return True
+        port_works = view.map_definitions.get(key, {}).get("port_fortification") == "Present"
+        for uid in stack_ids(view.units, key):
+            unit = view.units[uid]
+            definition = definitions.get(unit["type_id"], {})
+            if definition.get("review_status") != "Verified":
+                continue
+            face = view.effective_unit_face(unit)
+            ratings = definition.get("ground", {}).get(face, {})
+            kind = ratings.get("unit_type_override") or definition.get("unit_type")
+            coastal = ratings.get("format") == "Coastal defense"
+            if not coastal and kind != "Fortified Region (UR)" and ratings.get("format") != "Fortification level":
+                continue
+            try:
+                printed = to_fraction(ratings.get("cd_level" if coastal else "fortification_level"))
+            except ValueError:
+                continue
+            if printed.denominator != 1 or printed < 1:
+                continue
+            if coastal and (not port_works or printed > 8):
+                if coastal_fortification_level(printed) == 4:
+                    return True
+            elif not coastal and printed == 4:
+                return True
+        return False
+
+    def needs_combination(self, key, edges, *, hexsides=None):
         """Check whether other printed/counter defenses could contribute to this attack."""
         view = self.view
         props = view.map_definitions.get(key, {})
@@ -44,7 +77,8 @@ class FieldWorks:
                 return True
         if edges is None:
             return True
-        return any(props.get("hexsides", {}).get(str(side), {}).get("fortification") not in ("None", "Absent")
+        sides = props.get("hexsides", {}) if hexsides is None else hexsides
+        return any(sides.get(str(side), {}).get("fortification") not in ("None", "Absent")
                    for side in edges.values())
 
     def contributions_this_phase(self):
@@ -56,7 +90,10 @@ class FieldWorks:
                 continue
             if entry["kind"] == FIELD_EVENT and row["operation"] == "build":
                 for change in row["counter_changes"]:
-                    totals[change["unit_id"]] += change["mp"]
+                    totals[change["unit_id"]] += to_fraction(change["mp"])
+            elif entry["kind"] == ENGINEERING_EVENT and row["operation"] != "demolish_bridge":
+                for change in row["counter_changes"]:
+                    totals[change["unit_id"]] += to_fraction(change["mp"])
             elif entry["kind"] == "rail_work" and row["operation"] in ("regauge", "repair") and row.get("counter_change"):
                 totals[row["counter_change"]["unit_id"]] += to_fraction(row["mp"])
         return totals
@@ -67,6 +104,8 @@ class FieldWorks:
         definitions = view.load_unit_definitions_lookup()
         spent_engineering = self.contributions_this_phase()
         reserved = assigned_factory_engineers(view.units)
+        from game.engineer_support import live_engineer_support
+        reserved.update(member["unit_id"] for row in live_engineer_support(view).values() for member in row["engineers"])
         candidates = {}
         for uid in stack_ids(view.units, site):
             unit = view.units[uid]
@@ -101,9 +140,9 @@ class FieldWorks:
                     allowance = to_fraction(info["effective_base_ma"])
                     allowance *= ground_supply_effects(supply or unresolved_supply)[0]
                     available = max(0, min(to_fraction(info["printed_ma"]) - spent_engineering[uid],
-                                           allowance - view.movement_points_spent(unit)) // 1)
-                    if not available:
-                        reason = "No whole construction MP remains this phase."
+                                           allowance - view.movement_points_spent(unit)))
+                    if available < 1:
+                        reason = "No qualifying construction MP remains this phase."
             nation = nationality_key(definition.get("nationality") or "")
             stacking = unit_stacking_points(definition, active_face=face)
             size = stacking.get("value")
@@ -115,26 +154,51 @@ class FieldWorks:
             candidates[uid] = (available, mode, base, reason)
         return candidates
 
-    def rate(self, site, base, *, reviewed=None, optional_frozen=False):
+    def rate(self, site, base, *, reviewed=None, optional_frozen=False, bai_level=0):
+        from game.interdiction import local_level
+
+        bai_level = local_level(self.view, site, bai_level)
         effect = self.view.evaluate_hex_weather(site).get("value") or {}
         weather, mud = effect.get("weather"), effect.get("mud")
         if reviewed is not None:
             value = to_fraction(reviewed)
-            if value.denominator != 1 or value <= 0:
-                raise ValueError("Enter a positive whole-MP reviewed cost per level.")
-            return value
+            if value <= 0:
+                raise ValueError("Enter a positive reviewed cost per level in MPs.")
+            return value + engineering_bai_cost(bai_level)
         if base is None:
             raise ValueError("Record a cost ruling for the engineer size outside the chart's battalion, regiment and brigade rows.")
         if weather not in ("G", "P", "S") or type(mud) is not bool:
             raise ValueError("Verify site weather and mud or enter the reviewed cost per level.")
         if optional_frozen and (effect.get("temperature") != "F" or (effect.get("frozen_tier") or 0) < 1):
             raise ValueError("The optional freezing multiplier needs the second consecutive Freezing turn or later.")
-        return construction_rate(base, severe=weather == "S", mud=mud, optional_frozen=optional_frozen)
+        return construction_rate(base, severe=weather == "S", mud=mud, optional_frozen=optional_frozen) + engineering_bai_cost(bai_level)
+
+    def funded_rate(self, site, uid, base, *, reviewed=None, optional_frozen=False, bai_level=0, labour=None):
+        rate = self.rate(site, base, reviewed=reviewed, optional_frozen=optional_frozen)
+        small_city = None
+        size = None
+        if labour:
+            from game.engineering_work import EngineeringWork
+            view = self.view
+            unit = view.units[uid]
+            definition = view.load_unit_definitions_lookup()[unit["type_id"]]
+            face = view.effective_unit_face(unit)
+            kind = definition.get("ground", {}).get(face, {}).get("unit_type_override") or definition.get("unit_type")
+            stacking = unit_stacking_points(definition, active_face=face)
+            if stacking["status"] != "allowed":
+                raise ValueError("Review the engineer's stacking points before assigning labour.")
+            points = stacking["value"]
+            size = to_fraction(points["sp"] if isinstance(points, dict) else points)
+            rate, small_city = EngineeringWork(view).labour_rate(unit, kind, size, rate, labour, True)
+        return rate + engineering_bai_cost(bai_level), small_city, size
 
     def build(self, site, levels, contributions, *, reviewed_rate=None, optional_frozen=False,
-              unresolved_supply=None, ruling):
+              unresolved_supply=None, ruling, bai_level=0, labour=None):
         view = self.view
         self.require_site(site, "movement_ground_and_air")
+        from game.interdiction import local_level
+
+        bai_level = local_level(view, site, bai_level)
         if type(levels) is not int or not 1 <= levels <= 2:
             raise ValueError("Choose one or two complete levels.")
         start = self.ledger.level(site)
@@ -143,27 +207,33 @@ class FieldWorks:
             raise ValueError("Build in order to Level 4, at most two levels in this hex per Game Turn.")
         builders = self.builders(site, unresolved_supply=unresolved_supply)
         changes, progress = [], Fraction(0)
+        labour_by_city = defaultdict(Fraction)
         for uid, value in contributions.items():
             amount = to_fraction(value)
             if not amount:
                 continue
             available, mode, base, reason = builders.get(uid, (0, None, None, "Select a verified engineer in this hex."))
-            if amount.denominator != 1 or amount < 0 or amount > available:
-                raise ValueError(reason or f"{view.units[uid]['name']} can contribute at most {available} whole MP.")
+            if not 1 <= amount <= available:
+                raise ValueError(reason or f"{view.units[uid]['name']} can contribute at most {available} MP, with a minimum of 1 MP.")
             before = deepcopy(view.units[uid])
             spent = view.movement_points_spent(before)
-            rate = self.rate(site, base, reviewed=reviewed_rate, optional_frozen=optional_frozen)
+            rate, city, size = self.funded_rate(site, uid, base, reviewed=reviewed_rate, optional_frozen=optional_frozen,
+                                                bai_level=bai_level, labour=labour)
+            if city:
+                labour_by_city[city] += size
+                if labour_by_city[city] > 1:
+                    raise ValueError("A small city can support at most 1 SP of construction engineers.")
             after = {**before, "ground_movement": {"window": view.movement_window(),
                                                    "mode": mode, "spent": str(spent + amount)}}
-            changes.append({"unit_id": uid, "before": before, "after": after, "mp": int(amount), "rate": str(rate)})
+            changes.append({"unit_id": uid, "before": before, "after": after, "mp": str(amount), "rate": str(rate)})
             progress += amount / rate
         if not changes:
-            raise ValueError("Enter a positive whole-MP contribution from an engineer.")
+            raise ValueError("Enter at least one MP from a contributing engineer.")
         if progress != levels:
             raise ValueError(f"Contributions complete {progress} levels. Fund exactly {levels} complete levels.")
         self.record(site, "build", ruling, from_level=start, levels=levels, counter_changes=changes,
                     reviewed_rate=reviewed_rate is not None, optional_frozen=optional_frozen,
-                    unresolved_supply=unresolved_supply)
+                    unresolved_supply=unresolved_supply, bai_level=bai_level, labour=labour)
 
     def require_site(self, site, phase):
         view = self.view

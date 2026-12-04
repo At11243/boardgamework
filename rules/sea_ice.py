@@ -7,6 +7,53 @@ ICE_CONDITIONS = {
 }
 FULL_ICE = frozenset(("full", "edge"))
 ICE_MOVEMENT_PHASES = ("movement_ground_and_air", "pursuit_movement")
+REGIONAL_ICE_NAMES = {
+    "arctic": "Arctic Ocean", "baltic": "Baltic Sea", "azov": "Taganrog Gulf", "caspian": "Caspian Sea",
+}
+
+
+def seasonal_ice_eligibility(region, direction, month, half, weather, *, previously_advanced=False,
+                             previously_retreated=False, arctic_entry_confirmed=False):
+    """Check the dated and climatic triggers, R16a 3.B.5.c–f and i–j."""
+    if region not in REGIONAL_ICE_NAMES or direction not in ("advance", "retreat"):
+        raise ValueError("Choose a Barbarossa sea ice region and an operation.")
+    if weather.get("temperature") not in ("H", "C", "F") or "snow" not in weather:
+        raise ValueError("Confirm the weather in the climate zone on the printed ice boundary.")
+    if direction == "retreat":
+        if region == "arctic":
+            if not 4 <= month <= 10 or (weather["snow"] and not previously_retreated):
+                raise ValueError("Arctic retreat starts in the first snow-free turn after March.")
+        elif not 3 <= month <= 11 or (weather["temperature"] == "F" and not previously_retreated):
+            raise ValueError("Regional retreat starts in the first non-freezing turn after February.")
+        return
+    if previously_retreated:
+        raise ValueError("Advance cannot restart after this season's retreat.")
+    if region == "arctic":
+        if month not in (10, 11, 12, 1, 2, 3, 4):
+            raise ValueError("Arctic ice advances from October through April.")
+        if not previously_advanced and month in (10, 11, 12) and (not weather["snow"] or not arctic_entry_confirmed):
+            raise ValueError("Before January, confirm the printed summer line or the applicable off-map Barents arrival.")
+    elif month == 10 or (month == 11 and half != "II") or weather["temperature"] != "F":
+        raise ValueError("Advance starts no earlier than November II and requires Freezing at the winter ice boundary.")
+
+
+def seasonal_ice_dice(region):
+    return "2D10" if region == "baltic" else "1D10"
+
+
+def seasonal_ice_allowance(region, direction, month, result):
+    """Return allowance and its printed unit. Arctic fronts use reviewed rows."""
+    if region == "baltic":
+        return result, "markers"
+    if region != "arctic":
+        return result // 2, "markers"
+    if direction == "advance":
+        if month in (10, 11):
+            return (0 if result <= 3 else 1 if result <= 7 else 2), "rows"
+        return (0 if result == 1 else 1 if result == 2 else 2 if result <= 6 else 3), "rows"
+    if month in (4, 5):
+        return (1, "rows") if result <= 3 else (2, "markers")
+    return (1, "rows") if result == 1 else (2 if result <= 4 else 3, "markers")
 
 
 def ice_survives(die):

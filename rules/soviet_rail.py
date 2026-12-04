@@ -182,4 +182,8 @@ def factory_engineer_assignment_issue(view, uid):
         return "This engineer is assigned to Soviet factory commissioning."
     if uid in reconstructed_engineers(view, view.turn_state["game_turn"]):
         return "This engineer is assigned to Soviet factory reconstruction this Game Turn."
+    if hasattr(view, "action_history"):
+        from game.engineer_support import engineer_support_issue
+        from game.river_engineer_hq import river_hq_assignment_issue
+        return engineer_support_issue(view, uid) or river_hq_assignment_issue(view, uid)
     return ""

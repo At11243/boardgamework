@@ -4,6 +4,7 @@ import re
 
 from rules.air_operations import printed_air_range
 from rules.air_transport import extended_airlift_available
+from rules.resources import air_lp_capacity
 from rules.foundations import floor_whole, to_fraction
 from rules.sides import nationality_key
 
@@ -35,7 +36,7 @@ def air_supply_ratings(definition, face, aqm):
 
 def air_supply_capacity(distance, loads, freezing, operation, resource):
     if (not isinstance(loads, list) or not loads or type(distance) is not int or distance <= 0
-            or type(freezing) is not bool or operation not in ("airlift", "airdrop") or resource not in ("gsp", "infantry")
+            or type(freezing) is not bool or operation not in ("airlift", "airdrop") or resource not in ("gsp", "infantry", "lp")
             or (operation == "airdrop" and resource != "gsp")):
         raise ValueError("Invalid air supply flight or cargo type.")
     results = []
@@ -64,7 +65,8 @@ def air_supply_capacity(distance, loads, freezing, operation, resource):
         elif band in ("Extended", "Long"):
             cargo = Fraction(floor_whole(rating * multiplier), 2 if freezing else 1)
         results.append((band, cargo))
-    return results, sum(cargo for _, cargo in results)
+    capacity = sum(cargo for _, cargo in results)
+    return results, air_lp_capacity(capacity) if resource == "lp" else capacity
 
 
 def drop_groups(gsp):

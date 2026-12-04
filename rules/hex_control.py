@@ -2,11 +2,16 @@
 
 SIDES = ("axis", "allied", "neutral")
 
-# First implemented occupation slice covers explicitly identified regular
-# combat types. Other ground types require an assessment by the player.
+# Active-face combat types under R16a 7.H.2.a. Staff, construction, rail,
+# logistics and artillery support do not contribute occupation SP.
 REGULAR_COMBAT_TYPES = frozenset({
     "Infantry", "Light Infantry", "Mountain Infantry", "Motorized Infantry", "Airborne",
     "Armour", "Light Armour", "Heavy Armour", "Mechanised", "Cavalry", "Penal",
+    "Cavalry/Mechanised", "Motorcycle", "Bicycle Infantry", "Naval Infantry",
+    "Air Landing", "Glider", "Commando/Special Forces", "Combat Engineer", "Assault Engineer",
+    "Flamethrower Tanks", "Assault Gun", "Tank Destroyer", "Engineer Tanks", "Machine Gun",
+    "Political Police", "Security", "Border", "Anti Tank", "Light Antiaircraft", "Fortress", "Static",
+    "Reserve", "Training",
 })
 
 

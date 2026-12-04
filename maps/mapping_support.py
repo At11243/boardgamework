@@ -5,6 +5,7 @@ from PySide6.QtGui import QPolygonF
 
 from maps.campaign_layout import barbarossa_boards 
 from maps.campaign_grid_definitions import barbarossa_grids
+from maps.mapping_fields import details_component_verified, opposite_hexside_value
 from maps.hex_model import (
     nearest_hex, 
     hex_vertices, 
@@ -20,9 +21,10 @@ shared_fields = (
     "escarpment",
     "coastal_cliff",
     "high_mountain", 
-    "reflief",
+    "relief",
     "navigable_straight",
     "higher_ground",
+    "sea_ice_line",
 )
 
 def merge_records(left, right, location):
@@ -202,13 +204,7 @@ def neighbor_side(view, key, side):
     )
 
 def opposite_value(field, value):
-    if field == "higher_ground":
-        return {
-            "This hex": "Neighbor hex",
-            "Neighbor hex": "This hex",
-        }.get(value, value)
-
-    return value 
+    return opposite_hexside_value(field, value)
 
 def synchronize_sides(view, definitions, key, previous):
     """Copy changed shared features onto the neighboring side."""
@@ -218,11 +214,6 @@ def synchronize_sides(view, definitions, key, previous):
 
     for side_text, values in current.items():
         neighbor = neighbor_side(view, key, int(side_text))
-
-        print(
-            f"Shared edge: {key}, side {side_text} -> {neighbor}",
-            flush = True,
-        )
 
         if neighbor is None:
             continue
@@ -244,11 +235,17 @@ def synchronize_sides(view, definitions, key, previous):
 
         for field in shared_fields:
             value = values.get(field, "Unknown")
+            if value in (None, "Unknown"):
+                continue
 
             changed = value != old_values.get(field, "Unknown")
-            missing = other_values.get(field, "Unknown") == "Unknown"
+            opposing = other_values.get(field, "Unknown")
+            missing = opposing in (None, "Unknown")
+            expected = opposite_value(field, old_values.get(field))
+            if details_component_verified(result.get(other_key, {})) and not missing and opposing != expected:
+                continue
 
-            if changed or (missing and value != "Unknown"):
+            if changed or missing:
                 changes[field] = opposite_value(field, value)
 
         if changes:

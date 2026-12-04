@@ -2,6 +2,14 @@
 
 The saved definitions contain **6,932 Verified and 36 In progress** out of 6,968. The v1.7g catalog supplies the stable counter IDs. The four v1.73b PNGs assigned to Monte Cervino and Rotta are missing from this desktop's image folder. See [the exact paths and restore instructions](docs/source-artwork.md#counter-catalog-and-supplemental-faces). The November 12 [full definition audit](audits/20261112/counters_full_check/REPORT.md) records its own earlier findings and totals.
 
+## Tom's supplemental artwork - 2026-12-03
+
+Visually reviewed the 75 PNGs from the three supplied archives. The saved queue contained 36 records at the start of this review. Supplemental evidence now appears on 33 of them, with 37 missing PNGs restored. The editor offers the matched artwork by its supplied name. Existing images and catalog IDs were preserved. Eleven NSP images differ in bytes from their working-catalog counterparts. The two versions visibly differ in ratings on several faces, including KM NSP 3 and 5 and the upper-left rating on FI NSP 3 and 5, VMF NSP 5, and RN NSP 3 and 5. The review records the supplied filenames and checksums.
+
+The German motorised light AA battalion 28 front prints II, 1 AA and 1–20. The Soviet motorised-artillery artwork prints regiment 56 at 5–12 and distinguishes it from 556. Tom's filename omits “Hvy” for 56, while the original slot is in the heavy-artillery palette. The fourteen supplied NSS and Seat of Government faces include both labels and flags. The positional AA sheets establish light and heavy symbols and some rail and static forms. The shipping sheets show alternative lift values, and four SSF Dummy images match existing digital silhouettes with VASSAL designator overlays.
+
+No record was promoted to Verified. The supplied fronts do not establish physical reverses. Four generic positional AA slots still need a standard face and variant assignment. The three draft records with no new artwork are Italian NSS (`133:238331`), Soviet RSP (`133:241983`, existing lift variants), and RN SSF Dummy (`133:242391`). The [review queue](demo/Counter-Art-Questions.md) lists the remaining assignments and decisions.
+
 ## Recovered mountain and ski faces - 2026-11-27
 
 Barbarossa v1.73b supplied both explicitly paired faces for Monte Cervino (133:238354) and Rotta (133:238666). Both faces print 1-6. The mountain face is the default, and the ski face is a full-strength alternate. Editor validation and face-specific movement classification passed. Totals: **6,932 Verified / 36 In progress** out of 6,968. Module-specific configuration timing remains a player check. See [counter art questions](demo/Counter-Art-Questions.md) for the remaining source issues.

@@ -4,6 +4,7 @@ from fractions import Fraction
 from math import floor
 
 from rules.foundations import to_fraction
+from rules.naval_task_groups import ship_fuel, with_ship_fuel
 from rules.soviet_recovery import FoodEffects
 
 GUNNERY_ROWS = (
@@ -26,7 +27,27 @@ GUNNERY_CAPITALS = {"BB", "BBV", "BC"}
 SURFACE_ESCORTS = {"DD", "DE"}
 RANGE_BANDS = ("Long", "Short", "Torpedo")
 RANGE_ORDERS = {"Close": 1, "Open": -1}
+
+
+def valid_hull_hits(hits):
+    """Hits are whole points or exact half-points under R16a 2.A and 4.C.7.e."""
+    return type(hits) in (int, float) and hits >= 0 and hits % 0.5 == 0
 SEA_EFFECTS_DRM = {None: 0, "Calm": 0, "Rough": -1, "Stormy": -2}
+GUNNERY_SEA_SCALE = {"Rough": Fraction(9, 10), "Stormy": Fraction(4, 5)}
+
+
+def sea_gunnery_factors(gunnery, sea):
+    """R16a 3.A.5.d.iv. Reduce pooled gunnery and round the result down."""
+    factors = to_fraction(gunnery)
+    return floor(factors * GUNNERY_SEA_SCALE[sea]) if sea in GUNNERY_SEA_SCALE else factors
+
+
+def sea_torpedo_factors(torpedoes, sea):
+    """R16a 3.A.5.d.iv.3.b. Stormy seas halve available torpedo factors."""
+    factors = to_fraction(torpedoes)
+    return max(Fraction(1), factors / 2) if sea == "Stormy" and factors > 0 else factors
+
+
 GUNNERY_CHART_YEARS = (1941, 1942, 1943)
 GUNNERY_NAVY_DRMS = {
     "Britain & Australia": ((1, 1, 2), (1, 1, 2)),
@@ -91,14 +112,14 @@ def damage_adjusted_gunnery(profile, protection):
     printed = to_fraction(profile.get("printed_gunnery"))
     hits = profile.get("hull_hits")
     if (printed < 0 or type(protection) is not int or not 1 <= protection <= len(HIT_POINTS)
-            or type(hits) is not int or not 0 <= hits < HIT_POINTS[protection - 1]
+            or not valid_hull_hits(hits) or hits >= HIT_POINTS[protection - 1]
             or type(profile.get("ngs_spent")) is not bool):
         raise ValueError("Review the ship's printed gunnery, remaining hull and ammunition state.")
     hull = HIT_POINTS[protection - 1]
-    return floor(printed * Fraction(hull - hits, hull)) if hits else printed
+    return floor(printed * (hull - to_fraction(hits)) / hull) if hits else printed
 
 
-def surface_salvo(source, target, combat_range, profile, *, full_secondary=False):
+def surface_salvo(source, target, combat_range, profile, *, full_secondary=False, sea=None):
     """Single allocation from one ordinary surface ship under 13.E, J, M and N."""
     code, target_code = source["code"], target["code"]
     ngs = profile.get("ngs_spent")
@@ -128,7 +149,7 @@ def surface_salvo(source, target, combat_range, profile, *, full_secondary=False
         matchup = 1 - heavy / 2
     ammunition_factor = Fraction(1, 5) if ngs else 1
     gun_factors = damaged * share * reach * matchup
-    effective = (floor(gun_factors) if secondary_rule else gun_factors) * ammunition_factor
+    effective = sea_gunnery_factors((floor(gun_factors) if secondary_rule else gun_factors) * ammunition_factor, sea)
     if effective <= 0:
         return None
     net = min(11, floor(effective - target["protection"]))
@@ -136,7 +157,7 @@ def surface_salvo(source, target, combat_range, profile, *, full_secondary=False
             "ammunition_factor": str(ammunition_factor), "effective": str(effective), "net": net}
 
 
-def planned_surface_salvos(plan, ordnance, armed, combat_range, *, full_secondary=False):
+def planned_surface_salvos(plan, ordnance, armed, combat_range, *, full_secondary=False, sea=None):
     if not isinstance(plan, list) or len(plan) != 2 or ordnance is None:
         raise ValueError("Record the selected firing ship and target for each side.")
     salvos = {}
@@ -149,7 +170,7 @@ def planned_surface_salvos(plan, ordnance, armed, combat_range, *, full_secondar
         if source not in armed[index] or target not in ordnance[1 - index]:
             raise ValueError("Choose an armed ship and an opposing target in this engagement.")
         result = surface_salvo(ordnance[index][source], ordnance[1 - index][target], combat_range, profile,
-                               full_secondary=full_secondary)
+                               full_secondary=full_secondary, sea=sea)
         if result is not None:
             salvos[index] = result
     return salvos
@@ -162,7 +183,7 @@ def gunnery_columns(effective, protection):
     return [11] * full_rolls + ([floor(remainder - protection)] if remainder else [])
 
 
-def planned_group_salvos(plan, ordnance, armed, combat_range, *, full_secondary=False):
+def planned_group_salvos(plan, ordnance, armed, combat_range, *, full_secondary=False, sea=None):
     """Allocate each ship's gunnery once, then pool and modify each target's attack under 13.J."""
     if not isinstance(plan, list) or len(plan) != 2 or ordnance is None:
         raise ValueError("Record both sides' gunnery allocations.")
@@ -206,7 +227,9 @@ def planned_group_salvos(plan, ordnance, armed, combat_range, *, full_secondary=
             escorts = sum(ordnance[index][uid]["code"] in SURFACE_ESCORTS for uid in sources)
             split = max(counts) if max(counts) > 1 else 0
             interference = len(sources) - escorts + min(escorts, 2) - 1
-            effective = sum(to_fraction(calc["effective"]) for _, calc in contributions)
+            effective = sea_gunnery_factors(sum(to_fraction(calc["effective"]) for _, calc in contributions), sea)
+            if not effective:
+                continue
             shots.append({"target": target, "sources": sources, "modifier": profile["modifier"],
                           "critical_drm": profile["critical_drm"], "split_drm": -split,
                           "interference_drm": -interference, "effective": str(effective)})
@@ -282,7 +305,7 @@ def change_range(bands, orders, groups, ordnance, damage, roll, *, efficiencies=
     return next_bands, checks
 
 
-def torpedo_damage(order, protection, target_code, defect, roll, *, night=None, force_criticals=False):
+def torpedo_damage(order, protection, target_code, defect, roll, *, night=None, force_criticals=False, hull_multiplier=1):
     """R16a 13.K.1–2 (printed p90). Ordinary surface torpedoes."""
     strikes, damage_rolls = [], []
     strike_drm = order["modifier"] + (night["torpedo"] if night else 0)
@@ -293,10 +316,13 @@ def torpedo_damage(order, protection, target_code, defect, roll, *, night=None, 
         if naval_success(die["value"], strike_drm) == "S":
             damage_rolls.append(roll("Naval torpedo damage"))
     hits = sum(die["value"] for die in damage_rolls) // divisor
-    if defect == "half":
+    if defect == "third":
+        hits //= 3
+    elif defect == "half":
         hits //= 2
     elif defect == "subtract":
         hits = max(0, hits - 1)
+    hits *= hull_multiplier
     critical_count = hits
     if target_code in GUNNERY_CAPITALS and not (force_criticals or night and night["critical"]):
         successful = (die for die in strikes if naval_success(die["value"], strike_drm) == "S")
@@ -307,7 +333,7 @@ def torpedo_damage(order, protection, target_code, defect, roll, *, night=None, 
             "hits": hits + sum(critical_hits(die["value"], order["critical_drm"], protection) for die in critical)}
 
 
-def torpedo_allocation(order, index, bands, ordnance, gun_hits, date):
+def torpedo_allocation(order, index, bands, ordnance, gun_hits, date, *, sea=None):
     """Check the firing and target ships after simultaneous gunnery."""
     if (not isinstance(order, dict) or any(type(order.get(key)) is not int for key in
                                           ("attacks", "modifier", "critical_drm"))
@@ -324,11 +350,12 @@ def torpedo_allocation(order, index, bands, ordnance, gun_hits, date):
     loads = 2 if ship["code"] in {"BD", "CA", "CL", "CLA", "MN"} else 1
     if rating is None or ship["code"] in GUNNERY_CAPITALS:
         raise ValueError("Review a conventional torpedo rating on an eligible escort or major combatant.")
-    available = min(rating - ship["hull_hits"] - gun_hits.get(source, 0), loads * rating - spent)
+    usable = floor(rating - ship["hull_hits"] - gun_hits.get(source, 0))
+    available = floor(min(sea_torpedo_factors(usable, sea), loads * rating - spent))
     if available < 1:
         return None
     if not 0 <= order["attacks"] <= available:
-        raise ValueError(f"That ship can make up to {available} torpedo attempts after damage and expenditure.")
+        raise ValueError(f"That ship can make up to {available} torpedo attempts after sea conditions, damage and expenditure.")
     order = {**order, "attacks": order["attacks"] or available}
     nation = ship["nation"]
     defect = None
@@ -340,6 +367,49 @@ def torpedo_allocation(order, index, bands, ordnance, gun_hits, date):
         elif (1943, 1, "I") <= date <= (1943, 10, "II"):
             defect = "subtract"
     return order, victim, defect
+
+
+def torpedo_ship_orders(orders):
+    """Accept one order per firing ship, including a legacy single-ship allocation."""
+    if orders is None:
+        return []
+    if isinstance(orders, dict):
+        return [orders]
+    if not isinstance(orders, list) or any(not isinstance(order, dict) or not isinstance(order.get("source"), str)
+                                           for order in orders):
+        raise ValueError("Review each firing ship's torpedo allocation.")
+    if len({order["source"] for order in orders}) != len(orders):
+        raise ValueError("Allocate each firing ship's torpedo load once per round.")
+    return orders
+
+
+def fall_of_shot_orders(requested, prior, manifests, night):
+    """R16a 13.P.1.c, printed p93 / PDF p95."""
+    if any(not isinstance(items, list) or any(not isinstance(uid, str) for uid in items)
+           or len(items) != len(set(items)) for items in (requested, prior)):
+        raise ValueError("Record each Code F spotter once.")
+    eligible = {uid for manifest in manifests for uid, ship in manifest.items() if ship.get("code_f") is True}
+    if set(requested) - eligible or set(requested) & set(prior) or night and prior:
+        raise ValueError("Choose available Code F ships that have not already launched during this engagement.")
+    return set() if night else set(requested) | set(prior)
+
+
+def fall_of_shot_drm(sources, spotting):
+    active = set(sources) & spotting
+    if active and active != set(sources):
+        raise ValueError("Pool fire from ships using the same spotting method, or assign the spotted ships a different target.")
+    return int(bool(active))
+
+
+def fall_of_shot_fuel(before, after, combat_cost, launched):
+    if any(ship_fuel(before, uid) < combat_cost + 1 for uid in launched):
+        raise ValueError("A Code F launch needs one SMA in addition to the round's combat cost.")
+    remaining = {uid: max(0, ship_fuel(before, uid) - combat_cost - int(uid in launched))
+                 for uid in after["members"]}
+    if remaining:
+        return with_ship_fuel(after, remaining)
+    # No ship remains to retain any of the individual fuel balances.
+    return {key: value for key, value in after.items() if key != "ship_fuel_surplus"}
 
 
 def gunnery_result(net, protection, die, drm):

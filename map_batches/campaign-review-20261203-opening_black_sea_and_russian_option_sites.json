@@ -1,0 +1,2090 @@
+{
+  "source": "native_ob_black_sea_and_russian_option_sites_20261203",
+  "scope": "June II 1941 guided placement hexes and first connected approaches. No opening scenario rows or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    128,
+    129,
+    130,
+    131,
+    142,
+    143,
+    144,
+    145
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29288,
+    "terrain_verified": 29704,
+    "details_verified": 29338,
+    "transport_verified": 30645
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29290,
+    "terrain_verified": 29704,
+    "details_verified": 29340,
+    "transport_verified": 30649
+  },
+  "remaining_playable": 5012,
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        5,
+        67
+      ],
+      "reference": "FB-PE:1617",
+      "priority": "option",
+      "ob_sources": [
+        {
+          "id": "axis-constanta-army-landing-craft-237766",
+          "unit": "Constanta Army Landing Craft",
+          "source": "axis",
+          "printed_page": 7,
+          "pdf_page": 8,
+          "reference": "PE:1617",
+          "label": "Constanta",
+          "map_evidence": "Map 11 FB prints the Constanta city and its boxed Large Port at PE:1617, with Naval Base 1 and Shipyard C. The OB writes PEx:1617.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_option_blacksea\\read-128.png",
+      "native_panel_sha256": "37d665dbb75d136076480af691edaeaee42ae71005c0a094db7fc49823d79639",
+      "native_context": "tmp\\map_opening_option_blacksea\\context-128.png",
+      "native_context_sha256": "07f49923a73d370abdde3fdf48c0a0a8f372a3e36835408599cd28bac0e7607d",
+      "native_observation": "The ringed city circle lies inside the coast hex with the independently saved boxed port. A paired black rail crosses toward Medgidia. The southwest single rail to an earlier verified endpoint and the separate anchorage remain pending.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            4,
+            68
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            5,
+            68
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            6,
+            68
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            6,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            5,
+            66
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            4,
+            67
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_fixed_multi_nation_20261128",
+        "port": {
+          "name": "Constanta",
+          "type": "Large Port",
+          "facilities": "Present",
+          "anchorage": "Unknown",
+          "naval_base_type": "1",
+          "shipbuilding_capacity": "C"
+        },
+        "port_component_verification_source": "opening_setup_visual_gdynia_20261128",
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Small City",
+          "name": "Constanta"
+        },
+        "settlement_component_verification_source": "native_ob_black_sea_and_russian_option_sites_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        8,
+        59
+      ],
+      "reference": "FB-PE:0814",
+      "before": {
+        "weather_zone": "MW",
+        "hexsides": {
+          "4": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Bulgaria"
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River",
+            "border": "Internal Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 129,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        6,
+        58
+      ],
+      "reference": "FB-PE:0716",
+      "before": {
+        "weather_zone": "MW",
+        "hexsides": {
+          "3": {
+            "border": "International Border",
+            "waterway": "Major River"
+          },
+          "1": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "border": "International Border",
+            "waterway": "Major River"
+          },
+          "1": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Major River",
+            "border": "International Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 129,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        7,
+        58
+      ],
+      "reference": "FB-PE:0715",
+      "priority": "option",
+      "ob_sources": [
+        {
+          "id": "minor-axis-ruse-coastal-defence-237786",
+          "unit": "Ruse Coastal Defence",
+          "source": "minor_axis",
+          "printed_page": 3,
+          "pdf_page": 4,
+          "reference": "PE:0715",
+          "label": "Ruse",
+          "map_evidence": "Map 11 FB prints Ruse and 0715 together. The corresponding MN hex has a different location.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_option_blacksea\\read-129.png",
+      "native_panel_sha256": "fb017ba8125358abf483a3f5a339d43eb165dc0a05a5e14119295bb5236e52f6",
+      "native_context": "tmp\\map_opening_option_blacksea\\context-129.png",
+      "native_context_sha256": "0c91e480eb80d54bd40bb1655c57adb7289d61d851ed5fdfc2ee1630b0d04b6b",
+      "native_observation": "The ringed Ruse city and separate unboxed anchor stand inside the Bulgaria side. The wider Danube and international line follow the northwest toward Giurgiu. Three narrow inland waterways accompany district borders. The two black single rail crossings match the existing pair.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            6,
+            59
+          ],
+          "existing_positive": {
+            "waterway": "Minor River",
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            7,
+            59
+          ],
+          "existing_positive": {
+            "waterway": "Minor River",
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            8,
+            59
+          ],
+          "existing_positive": {
+            "waterway": "Minor River",
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            8,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            7,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            6,
+            58
+          ],
+          "existing_positive": {
+            "waterway": "Major River",
+            "border": "International Border"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_fixed_multi_nation_20261128",
+        "hexsides": {
+          "0": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "1": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Bulgaria"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "1": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River",
+            "border": "Internal Border"
+          },
+          "5": {
+            "waterway": "Major River",
+            "border": "International Border"
+          }
+        },
+        "settlement": {
+          "type": "Small City",
+          "name": "Ruse"
+        },
+        "settlement_component_verification_source": "native_ob_black_sea_and_russian_option_sites_20261203",
+        "port": {
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "shipbuilding_capacity": null,
+          "type": "Small Port",
+          "name": "Ruse",
+          "naval_base_type": null
+        },
+        "port_component_verification_source": "native_ob_black_sea_and_russian_option_sites_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_black_sea_and_russian_option_sites_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_black_sea_and_russian_option_sites_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        9,
+        64
+      ],
+      "reference": "FB-PE:1313",
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Bulgaria",
+        "hexsides": {
+          "4": {
+            "border": "Future Border"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "border": "Future Border"
+          },
+          "3": {
+            "border": "Future Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 130,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        10,
+        64
+      ],
+      "reference": "FB-PE:1312",
+      "priority": "option",
+      "ob_sources": [
+        {
+          "id": "minor-axis-varna-coastal-defence-237787",
+          "unit": "Varna Coastal Defence",
+          "source": "minor_axis",
+          "printed_page": 3,
+          "pdf_page": 4,
+          "reference": "PE:1312",
+          "label": "Varna",
+          "map_evidence": "Map 11 FB prints Varna and 1312 together. The corresponding MN hex has a different location.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_option_blacksea\\read-130.png",
+      "native_panel_sha256": "bb1f7788d0b61e0cfa704216359ae5d5997e694b254c6975140dfbae83096e73",
+      "native_context": "tmp\\map_opening_option_blacksea\\context-130.png",
+      "native_context_sha256": "fdf5d4b0af134e426b22dbb9511d041404db88e142beadbe9f639c094ffc5bd6",
+      "native_observation": "Varna has an independent ringed city and boxed port with base 1 and yard C. Broken square future border follows the northeast shore approach. The paired black railway west is clear; relief on the south bank is pending.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            9,
+            64
+          ],
+          "existing_positive": {
+            "border": "Future Border"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            10,
+            65
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            11,
+            64
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            11,
+            63
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            10,
+            63
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            9,
+            63
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_fixed_multi_nation_20261128",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Bulgaria"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "border": "Future Border"
+          }
+        },
+        "settlement": {
+          "type": "Small City",
+          "name": "Varna"
+        },
+        "settlement_component_verification_source": "native_ob_black_sea_and_russian_option_sites_20261203",
+        "port": {
+          "facilities": "Present",
+          "anchorage": "Absent",
+          "shipbuilding_capacity": "C",
+          "type": "Large Port",
+          "name": "Varna",
+          "naval_base_type": "1"
+        },
+        "port_component_verification_source": "native_ob_black_sea_and_russian_option_sites_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_black_sea_and_russian_option_sites_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        22,
+        57
+      ],
+      "reference": "FB-PE:0600",
+      "priority": "option",
+      "ob_sources": [
+        {
+          "id": "minor-axis-agtch-coastal-defence-237783",
+          "unit": "D. Agtch Coastal Defence",
+          "source": "minor_axis",
+          "printed_page": 3,
+          "pdf_page": 4,
+          "reference": "PE:0600",
+          "label": "D. Agtch (Alexandroupolis)",
+          "map_evidence": "Map 11 prints the Alexandroupolis port at PE:0600. D. Agtch is Dedeağaç, the former name of Alexandroupolis (German Archaeological Institute Gazetteer, entry 2100791).",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_option_blacksea\\read-131.png",
+      "native_panel_sha256": "40dd337a36925b8bb09b5e7dfca9d88c26ac655e920e54e18af88e8b5b80741a",
+      "native_context": "tmp\\map_opening_option_blacksea\\context-131.png",
+      "native_context_sha256": "9c0a9c6a4c18970891d4e2e30186c9314ed98a774d18af8521b461a6277ae749",
+      "native_observation": "The filled town dot lies by the coastal weather strip. A black single barred line crosses northwest toward Mesti. The east transport class and fortification triangles conflict with earlier records.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            21,
+            57
+          ],
+          "existing_positive": {
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            22,
+            58
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            23,
+            57
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            23,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            22,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            21,
+            56
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_map8_map11_visual_20261129",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "border": "Internal Border"
+          },
+          "2": {
+            "border": "International Border"
+          }
+        },
+        "starting_nation": "Greece"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Town",
+          "name": "Alexandroupolis"
+        },
+        "settlement_component_verification_source": "native_ob_black_sea_and_russian_option_sites_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-QG",
+        58,
+        98
+      ],
+      "reference": "FB-QG:1714",
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Mountain",
+          "Steppe",
+          "Lakes"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "weather_zone": "CC28",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 142,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-QG",
+        58,
+        97
+      ],
+      "reference": "FB-QG:1614",
+      "priority": "option",
+      "ob_sources": [
+        {
+          "id": "soviet-yaroslavl-ilyushin-factory-242004",
+          "unit": "Yaroslavl Ilyushin factory",
+          "source": "soviet",
+          "printed_page": 9,
+          "pdf_page": 10,
+          "reference": "QG:1614",
+          "label": "Yaroslavl",
+          "map_evidence": "Map 5 prints Yaroslavl and the hex number 1614 together.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_option_blacksea\\read-142.png",
+      "native_panel_sha256": "9b98e9fca8e1f9daccc041f2b3d4bd9850f576006b7e98a6d6dcaad8e9d913d3",
+      "native_context": "tmp\\map_opening_option_blacksea\\context-142.png",
+      "native_context_sha256": "d5b68372f38f0ed81118b9fb30ae04e743be9a803953dbc1b2a87d3d97784940",
+      "native_observation": "The stippled major city has a separate unboxed anchor. Broad Volga follows the east boundary and a gray paired railway crosses southwest. The already verified north rail class and north river record need paired correction.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 5",
+            "FB-QG",
+            57,
+            97
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 5",
+            "FB-QG",
+            58,
+            98
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 5",
+            "FB-QG",
+            59,
+            97
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 5",
+            "FB-QG",
+            59,
+            96
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 5",
+            "FB-QG",
+            58,
+            96
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 5",
+            "FB-QG",
+            57,
+            96
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        }
+      ],
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "weather_zone": "CC28",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_fixed_multi_nation_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "settlement": {
+          "type": "Major City",
+          "name": "Yaroslavl"
+        },
+        "settlement_component_verification_source": "native_ob_black_sea_and_russian_option_sites_20261203",
+        "port": {
+          "type": "Small Port",
+          "name": "Yaroslavl",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_component_verification_source": "native_ob_black_sea_and_russian_option_sites_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-QG",
+        71,
+        90
+      ],
+      "reference": "FB-QG:0901",
+      "priority": "option",
+      "ob_sources": [
+        {
+          "id": "soviet-podlipki-artillery-arsenal-242021",
+          "unit": "Podlipki Artillery Arsenal",
+          "source": "soviet",
+          "printed_page": 9,
+          "pdf_page": 10,
+          "reference": "QG:0901",
+          "label": "Podlipki",
+          "map_evidence": "Map 5 prints Podlipki and the hex number 0901 together.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_option_blacksea\\read-143.png",
+      "native_panel_sha256": "d1a64381432120b0c01674cf633aea3ee12b651e37453faf6c71b532fa4d702c",
+      "native_context": "tmp\\map_opening_option_blacksea\\context-143.png",
+      "native_context_sha256": "5016c6acbf4f43f423056d36f7ff6a9d2692a456271edb28a0628b7ca64e2084",
+      "native_observation": "The hollow Podlipki circle lies within the given steppe hex. A smooth gray road crosses northeast and three rough pale-core roads cross east, southeast and northwest. No physical line occupies a side.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 5",
+            "FB-QG",
+            70,
+            91
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 5",
+            "FB-QG",
+            71,
+            91
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QG",
+            0,
+            92
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QG",
+            0,
+            91
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 5",
+            "FB-QG",
+            71,
+            89
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 5",
+            "FB-QG",
+            70,
+            90
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "weather_zone": "CC26",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_fixed_multi_nation_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Large Town",
+          "name": "Podlipki"
+        },
+        "settlement_component_verification_source": "native_ob_black_sea_and_russian_option_sites_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_black_sea_and_russian_option_sites_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_black_sea_and_russian_option_sites_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-QH",
+        20,
+        95
+      ],
+      "reference": "FB-QH:1301",
+      "priority": "option",
+      "ob_sources": [
+        {
+          "id": "soviet-archangel-pc-2",
+          "unit": "PC-2",
+          "source": "soviet",
+          "printed_page": 10,
+          "pdf_page": 11,
+          "reference": "QH:1301",
+          "label": "Archangel",
+          "map_evidence": "Map 5 shows the Archangel city and its Large Port at QH:1301, with Naval Dockyard 2 and Minor Shipyard D.",
+          "condition": null
+        },
+        {
+          "id": "soviet-archangel-nsp-1",
+          "unit": "Archangel Naval Shipping Point 1 of 3",
+          "source": "soviet",
+          "printed_page": 10,
+          "pdf_page": 11,
+          "reference": "QH:1301",
+          "label": "Archangel",
+          "map_evidence": "Map 5 shows the Archangel city and its Large Port at QH:1301, with Naval Dockyard 2 and Minor Shipyard D.",
+          "condition": null
+        },
+        {
+          "id": "soviet-archangel-nsp-2",
+          "unit": "Archangel Naval Shipping Point 2 of 3",
+          "source": "soviet",
+          "printed_page": 10,
+          "pdf_page": 11,
+          "reference": "QH:1301",
+          "label": "Archangel",
+          "map_evidence": "Map 5 shows the Archangel city and its Large Port at QH:1301, with Naval Dockyard 2 and Minor Shipyard D.",
+          "condition": null
+        },
+        {
+          "id": "soviet-archangel-nsp-3",
+          "unit": "Archangel Naval Shipping Point 3 of 3",
+          "source": "soviet",
+          "printed_page": 10,
+          "pdf_page": 11,
+          "reference": "QH:1301",
+          "label": "Archangel",
+          "map_evidence": "Map 5 shows the Archangel city and its Large Port at QH:1301, with Naval Dockyard 2 and Minor Shipyard D.",
+          "condition": null
+        },
+        {
+          "id": "soviet-archangel-uritskiy",
+          "unit": "Uritskiy",
+          "source": "soviet",
+          "printed_page": 11,
+          "pdf_page": 12,
+          "reference": "QH:1301",
+          "label": "Archangel",
+          "map_evidence": "Map 5 prints Archangel and its Large Port in QH:1301. The OB spells the same port Archangelsk.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_option_blacksea\\read-144.png",
+      "native_panel_sha256": "54cfbb496bc1afbfe737a55c9c9439e94877a0ddfa7ac238a8243a69a17d4600",
+      "native_context": "tmp\\map_opening_option_blacksea\\context-144.png",
+      "native_context_sha256": "f536ae3f88305b3e3c173c9b9b61d08d5c8ee9c03a91c196e1c6618471a3ee7f",
+      "native_observation": "The central Archangel stippling covers the hex and the boxed port is already saved. Two dashed Tracks and one paired gray rail agree with saved transport. The review preserves the older east-side border claim pending a correction.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 5",
+            "FB-QH",
+            19,
+            95
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 5",
+            "FB-QH",
+            20,
+            96
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 5",
+            "FB-QH",
+            21,
+            95
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 5",
+            "FB-QH",
+            21,
+            94
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 5",
+            "FB-QH",
+            20,
+            94
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 5",
+            "FB-QH",
+            19,
+            94
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "Large Port",
+          "name": "Archangel",
+          "facilities": "Present",
+          "anchorage": "Unknown",
+          "naval_base_type": "2",
+          "shipbuilding_capacity": "D"
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "International Border",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "weather_zone": "SA24",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_coastal_20261128",
+        "port_component_verification_source": "opening_setup_visual_coastal_ports_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Major City",
+          "name": "Archangel"
+        },
+        "settlement_component_verification_source": "native_ob_black_sea_and_russian_option_sites_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_black_sea_and_russian_option_sites_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-QH",
+        21,
+        93
+      ],
+      "reference": "FB-QH:1200",
+      "priority": "option",
+      "ob_sources": [
+        {
+          "id": "soviet-molotovsk-sokrushitelnyy",
+          "unit": "Sokrushitelnyy",
+          "source": "soviet",
+          "printed_page": 10,
+          "pdf_page": 11,
+          "reference": "QH:1200",
+          "label": "Molotovsk",
+          "map_evidence": "Map 5 labels Molotovsk in QH:1200, west of Archangel. The dashed anchor shows a General Port with Shipyard C.",
+          "condition": null
+        },
+        {
+          "id": "soviet-molotovsk-grozny",
+          "unit": "Grozny",
+          "source": "soviet",
+          "printed_page": 10,
+          "pdf_page": 11,
+          "reference": "QH:1200",
+          "label": "Molotovsk",
+          "map_evidence": "Map 5 labels Molotovsk in QH:1200, west of Archangel. The dashed anchor shows a General Port with Shipyard C.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_option_blacksea\\read-145.png",
+      "native_panel_sha256": "9eada3822ac8db4918ccd9978e52a0cff021a8d1f3e11b81198b457322cb01b9",
+      "native_context": "tmp\\map_opening_option_blacksea\\context-145.png",
+      "native_context_sha256": "465307b7a3fe9e80481256e08d53aff504b5c620e28907f5f13cf5d13821e406",
+      "native_observation": "The hollow Molotovsk circle is beside the separately saved General Port. The upper delta, port water and a western branch entering previously verified transport remain pending.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 5",
+            "FB-QH",
+            20,
+            94
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 5",
+            "FB-QH",
+            21,
+            94
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 5",
+            "FB-QG",
+            23,
+            93
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 5",
+            "FB-QG",
+            23,
+            92
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 5",
+            "FB-QH",
+            21,
+            92
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 5",
+            "FB-QH",
+            20,
+            93
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Woods"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "General Port",
+          "name": "Molotovsk",
+          "facilities": "Present",
+          "anchorage": "Unknown",
+          "naval_base_type": null,
+          "shipbuilding_capacity": "C"
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "weather_zone": "SA24",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_molotovsk_20261128",
+        "port_component_verification_source": "opening_setup_visual_molotovsk_port_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Large Town",
+          "name": "Molotovsk"
+        },
+        "settlement_component_verification_source": "native_ob_black_sea_and_russian_option_sites_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    }
+  ],
+  "connections_added": [
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        5,
+        67
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        5,
+        66
+      ],
+      "target_side": 1,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-PE:1617",
+      "target_reference": "FB-PE:1517",
+      "review_case": 128
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        22,
+        57
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        21,
+        56
+      ],
+      "target_side": 2,
+      "type": "Low Capacity Railway",
+      "source_reference": "FB-PE:0600",
+      "target_reference": "FB-PE:0501",
+      "review_case": 131
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "FB-QG",
+        58,
+        97
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 5",
+        "FB-QG",
+        59,
+        96
+      ],
+      "target_side": 0,
+      "type": "Broad Gauge High Cap RR",
+      "source_reference": "FB-QG:1614",
+      "target_reference": "FB-QG:1513",
+      "review_case": 142
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "FB-QG",
+        71,
+        90
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 5",
+        "FB-QG",
+        71,
+        91
+      ],
+      "target_side": 4,
+      "type": "Gravel Road",
+      "source_reference": "FB-QG:0901",
+      "target_reference": "FB-QG:1001",
+      "review_case": 143
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "FB-QG",
+        71,
+        90
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 8",
+        "FB-QG",
+        0,
+        92
+      ],
+      "target_side": 5,
+      "type": "Gravel Road",
+      "source_reference": "FB-QG:0901",
+      "target_reference": "FB-QG:1000",
+      "review_case": 143
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "FB-QG",
+        71,
+        90
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 5",
+        "FB-QG",
+        70,
+        90
+      ],
+      "target_side": 2,
+      "type": "Gravel Road",
+      "source_reference": "FB-QG:0901",
+      "target_reference": "FB-QG:0902",
+      "review_case": 143
+    }
+  ],
+  "backup": "mapping_backups\\before-opening-black-sea-and-russian-option-sites-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 11.FBMNMKx.png": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a",
+    "assets\\maps\\Map 05.BHB.png": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868"
+  },
+  "input_sha256": {
+    "map_terrain.json": "b08c67552a06c3d36e5d68210d5427cd2b8e5c357db6452dd0ac99bcb4057469",
+    "map_transport.json": "7faa44c632e72e5d3692301b0938ec7c9acd8a58dd07b259232bf7a6a986dd3d",
+    "AI\\verification-queue.json": "29c6b5a23ce8943aea7c849f7103eaca488abbe2c147e268ed72945506d33fcc",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "c76a3f8e7453be4231aa4fa9c747c0d00339e024c6c38e944e99efd5e62a90ac",
+    "map_transport.json": "17a6fd011aa54dcb214d71d5aba2e83dfdc4a029b3cf412d1da066d57c4c4f3d",
+    "AI\\verification-queue.json": "635b8ed0e75e41d64dfac68873ec22fd4ec9e4e87c791e4a6aef7e1a29a5ec93"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-PE:1617": "A southwest single railway reaches a protected verified endpoint. Review the port anchorage separately.",
+    "FB-PE:1312": "The shore and escarpment at the southern side need proper orientation.",
+    "FB-PE:0600": "The east route and existing northeast border require correction where the triangle works and weather band meet.",
+    "FB-QG:1614": "A paired gray northern rail and wide northeast Volga conflict with earlier transport and detail records.",
+    "FB-QH:1301": "The east saved international border is not present in the visible artwork. Leave the reviewed opposing side untouched.",
+    "FB-QH:1200": "Review the coastal delta edge and the missing west rail at a previously transport-verified endpoint."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 153
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 20
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 173
+    },
+    "first_linked_neighbor": {
+      "total": 586,
+      "verified": 472
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

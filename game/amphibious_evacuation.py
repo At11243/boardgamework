@@ -106,9 +106,9 @@ class AmphibiousEvacuation:
                 basis = {branch: value / 2 for branch, value in basis.items()}
         if basis is None:
             raise ValueError(f"Enter the reviewed Infantry, Armour and Artillery SRPs for {active_kind(definition, face) or unit['name']}.")
-        nation = next((nationality_key(row["name"]) for row in view.player_setup["nations"] if row["allegiance"] == self.side
-                       and nationality_key(definition.get("nationality") or "") in
-                       {nationality_key(name) for name in (row["name"], *row.get("aliases", ())) }), "")
+        identity = view.campaign_identity()
+        nation_id = identity.nation_id(definition.get("nationality"))
+        nation = nationality_key(identity.nations[nation_id]["name"]) if identity.side(nation_id) == self.side else ""
         service = nationality_key(definition.get("service") or "")
         if not nation or not service:
             raise ValueError("Review the evacuated counter's national service.")
@@ -143,8 +143,8 @@ class AmphibiousEvacuation:
         if self.window[2] not in EVACUATION_INITIAL or not ruling.strip() or reference not in self.eligible_captures():
             raise ValueError("Review a captured evacuation beach during your Initial Phase.")
         nation, service, theatre = map(nationality_key, (nation, service, theatre))
-        if not service or not theatre or not any(nationality_key(row["name"]) == nation and row["allegiance"] == self.side
-                                                 for row in self.view.player_setup["nations"]):
+        if not service or not theatre or not any(nationality_key(row["name"]) == nation
+                                                 for row in self.view.campaign_identity().nations_on(self.side)):
             raise ValueError("Choose the capturing side's national service and theatre pool.")
         source = self.eligible_captures()[reference]
         roll = self.view.dice_service.roll("1D10", purpose="Capture abandoned evacuation equipment", manual_faces=manual_faces)

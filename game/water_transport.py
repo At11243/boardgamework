@@ -10,7 +10,8 @@ from game.action_history import append_event
 from game.rail_work import RailNetwork, RailWork, rail_influence_issue
 from maps.mapping_fields import terrain_component_verified
 from rules.foundations import to_fraction
-from rules.movement import MOVEMENT_MODE_MULTIPLIERS, classify_ground_unit_movement, movement_allowance_for_mode
+from rules.interdiction import active_zones, ferry_interdiction_cost
+from rules.movement import MOVEMENT_MODE_MULTIPLIERS, classify_ground_unit_movement
 from rules.opening_setup import opening_movement_restriction
 from rules.soviet_rail import factory_engineer_assignment_issue
 from rules.rail import GAUGES
@@ -19,7 +20,7 @@ from rules.sides import nationality_key
 from rules.supply import ground_supply_effects
 from rules.turn_sequence import phasing_side, unit_stacking_points
 from rules.water_transport import (OPEN_WATER, PORTS, RAIL_FERRIES, WATERWAYS, WATER_CARGO, WATER_DAMAGE,
-                                   WATER_KINDS, WATER_MOVE, WATER_SERVICE, WaterLedger, ferry_load, river_mp)
+                                   WATER_KINDS, WATER_MOVE, WATER_SERVICE, WaterLedger, ferry_hex_path, ferry_load, river_mp)
 
 
 FERRY_LINES = ("Ferry", "High Capacity Ferry")
@@ -57,9 +58,12 @@ class WaterRoutes:
 
     def port(self, site):
         props = self.view.map_definitions.get(site, {})
+        from game.port_capture import port_access_issue
+
+        owner = self.view.hexes.get(site, {}).get("owner_side")
         return (terrain_component_verified(props) and props.get("surface") in ("Land", "Mixed land/water")
                 and "Verified" in (props.get("review_status"), props.get("details_review_status"))
-                and (props.get("port") or {}).get("type") in PORTS)
+                and (props.get("port") or {}).get("type") in PORTS and not port_access_issue(self.view, site, owner))
 
     def river_edge(self, a, b):
         sides = []
@@ -126,7 +130,7 @@ class WaterRoutes:
             if not (use.supply if supply else use.movement) and use.gauge == gauge:
                 yield use
 
-    def issue(self, service, side, *, supply=False):
+    def issue(self, service, side, *, supply=False, los=False):
         view = self.view
         ends = tuple(tuple(site) for site in service["ends"])
         if service["side"] != side or any(view.hexes.get(site, {}).get("owner_side") != side for site in ends):
@@ -184,6 +188,15 @@ class WaterRoutes:
                 networks = [rail.network_at(ledger, port, service["gauge"], side) for port in ends]
                 if None in networks or networks[0] != networks[1]:
                     return "Review the same rail network on both sides before using this river rail ferry."
+        if los or kind in OPEN_WATER:
+            from game.sea_ice import sea_ice_conditions
+            from rules.sea_ice import FULL_ICE
+
+            ice = sea_ice_conditions(view)
+            if any(ice.get(site) in (*FULL_ICE, "coastal") for site in sites):
+                return "Sea ice closes this ferry route."
+        if los:
+            return "Three hits close the ferry LOS." if self.ledger.hits(service) >= 3 else ""
         if supply:
             hits = self.ledger.hits(service)
             if kind in RAIL_FERRIES and hits == 3:
@@ -254,6 +267,10 @@ class WaterTransport:
         permitted = NAVAL_WINDOWS if kind in OPEN_WATER else ("movement_ground_and_air",)
         if window[2] not in permitted:
             raise ValueError("Use open-water ferries in the owning naval segment and river ferries in owning Ground Movement.")
+        if kind in OPEN_WATER:
+            from game.movement_sequence import require_naval_side
+
+            require_naval_side(view, side)
         if reason := routes.issue(service, side):
             raise ValueError(reason)
         row = {"service": service_id, "kind": kind, "origin": origin, "destination": target,
@@ -276,10 +293,16 @@ class WaterTransport:
             row["start_ruling"] = confirm_start
         unit = before = after = None
         if stock is not None:
+            from game.resource_logistics import port_delivery
+            from game.supply_profiles import emplaced_terminal
+
             nation = stock["nation"]
-            if nation not in {nationality_key(n["name"]) for n in view.player_setup["nations"] if n["allegiance"] == side}:
+            if nation not in {nationality_key(n["name"]) for n in view.campaign_identity().nations_on(side)}:
                 raise ValueError("Choose a stockpile of the phasing side.")
             row.update(stock)
+            row.pop("convert_lp", None)
+            row.update(port_delivery(view, nation, target, stock["lp_thirds"],
+                                     from_terminal=emplaced_terminal(view, nation, origin), convert=stock.get("convert_lp", False)))
             load = ferry_load(stock)
             heavy = bool(stock["lp_thirds"])
             lp, gsp = view.supply_stock(nation, origin)
@@ -288,8 +311,8 @@ class WaterTransport:
                     receipt = entry["payload"] if entry["kind"] == WATER_CARGO else None
                     if (receipt and receipt["window"] == window and receipt["nation"] == nation
                             and tuple(receipt["destination"]) == origin):
-                        lp -= receipt["lp_thirds"]
-                        gsp -= to_fraction(receipt["gsp"])
+                        lp -= 0 if receipt.get("delay_lp") or receipt.get("convert_lp") else receipt["lp_thirds"]
+                        gsp -= to_fraction(receipt["gsp"]) + (7 * receipt["lp_thirds"] if receipt.get("convert_lp") else 0)
             if lp < stock["lp_thirds"] or gsp < to_fraction(stock["gsp"]):
                 raise ValueError("The departure port lacks stock eligible to load in this movement segment.")
             if kind in RAIL_FERRIES:
@@ -300,6 +323,10 @@ class WaterTransport:
             unit = view.units.get(view.selected_unit_id)
             if not unit or unit["hex_key"] != origin:
                 raise ValueError("Select a ground counter at the departure port.")
+            from game.resource_logistics import qm_freight_issue
+
+            if reason := qm_freight_issue(view, unit, "Ferry"):
+                raise ValueError(reason)
             if reason := factory_engineer_assignment_issue(view, unit["unit_id"]):
                 raise ValueError(reason)
             if kind in OPEN_WATER and any(
@@ -334,14 +361,33 @@ class WaterTransport:
                                   motorised=info.get("is_motorised")) if kind in OPEN_WATER else points)
             if info.get("is_motorised") or info.get("is_semi_motorised"):
                 heavy = True
-            ground_window = [*window[:2], "movement_ground_and_air"]
-            prior = unit.get("ground_movement", {})
-            spent = to_fraction(prior["spent"]) if prior.get("window") == ground_window else Fraction(0)
-            mode = prior["mode"] if prior.get("window") == ground_window else view.movement_mode
-            mode = mode if mode in ("Tactical", "Operational", "Administrative") else "Tactical"
-            base = 0 if positional_aa else 6 if info.get("is_rail_only") else info["effective_base_ma"]
-            allowance = to_fraction(movement_allowance_for_mode(base, mode)["value"])
-            total = allowance * ground_supply_effects(view.ground_supply_status(unit))[0]
+            pursuit = window[2] == "pursuit_movement"
+            if pursuit:
+                from game.pursuit import present_at_segment_start
+
+                if not present_at_segment_start(view, side, unit["unit_id"], origin):
+                    raise ValueError("A ferry passenger must already be in port at the start of the segment.")
+            ground_window = window if pursuit else [*window[:2], "movement_ground_and_air"]
+            prior = view.committed_movement(unit, window=ground_window) or {}
+            spent = view.movement_points_spent(unit, window=ground_window)
+            if pursuit:
+                if info.get("is_rail_only"):
+                    raise ValueError("Rail-only units cannot move during Pursuit (R16a 7.G.7.c).")
+                mode = prior.get("mode", "Pursuit")
+                finding = view.pursuit_allowance_for_unit(unit, definition)
+                total = finding["value"]["movement_points"] if finding["status"] == "allowed" else 0
+                row["pursuit_handling"] = True
+            elif info.get("is_rail_only"):
+                total, mode = 6 * ground_supply_effects(view.ground_supply_status(unit))[0], "Tactical"
+            else:
+                total, mode = view.counter_movement_allowance(unit, window=ground_window)
+                if positional_aa:
+                    total = 0
+                if mode == "Administrative":
+                    context = {"definitions": view.load_unit_definitions_lookup()}
+                    for site in (origin, target):
+                        if issue := view.administrative_site_issue(site, side, context):
+                            raise ValueError(issue)
             if kind == "river_general":
                 if info.get("is_rail_only"):
                     raise ValueError("Rail-only units may not travel on general ferries.")
@@ -355,7 +401,11 @@ class WaterTransport:
                 price = Fraction(2 if routes.river_edge(origin, target)[0] == "Major River" else 1)
             else:
                 price = Fraction(0) if positional_aa else Fraction(2)
-            mode_mp = price * MOVEMENT_MODE_MULTIPLIERS[mode]
+                path = ferry_hex_path(service, origin)
+                extra = ferry_interdiction_cost(active_zones(routes.rail.entries, window[:2]), path)
+                price += extra
+                row.update(bai_ferry_path=[list(site) for site in path], bai_mp=str(extra))
+            mode_mp = price * MOVEMENT_MODE_MULTIPLIERS.get(mode, 1)
             if total - spent < mode_mp:
                 raise ValueError(f"The trip costs {mode_mp} {mode} MP and the counter has {total - spent} MP left.")
             before, after = deepcopy(unit), deepcopy(unit)

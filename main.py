@@ -27,6 +27,7 @@ from counters.stack_inspector import StackInspector
 from game.history_panel import HistoryPanel
 from game.dice_dialog import DiceDialog
 from game.player_setup_dialog import PlayerSetupDialog
+from game.campaign_identity_dialog import CampaignIdentityDialog
 from game.turn_panel import TurnPanel, OptionalRulesDialog
 from game.opening_review_dialog import OpeningReviewDialog
 from game.national_rules import record_axis_rail_boundary
@@ -41,6 +42,10 @@ from game.stack_reveal_dialog import StackRevealDialog
 from game.barbarossa_victory_dialog import BarbarossaVictoryDialog
 from game.national_surrender_dialog import NationalSurrenderDialog
 from game.strategic_strike_dialog import StrategicStrikeDialog
+from game.engineering_dialog import EngineeringDialog, FormationDialog
+from game.fortification_dialog import FortificationDialog
+from game.port_capture_dialog import PortCaptureDialog
+from game.engineer_support_dialog import EngineerSupportDialog, RiverEngineerHQDialog
 from game.river_movement_dialog import RiverFerryDialog, RiverMovementDialog, RiverSupportDialog
 from game.river_cargo_dialog import RiverCargoDialog
 from game.amphibious_evacuation_dialog import AmphibiousEvacuationDialog
@@ -48,6 +53,10 @@ from game.river_battle_dialog import RiverBattleDialog
 from game.river_operations_dialog import RiverOperationsDialog
 from game.romanian_defection_dialog import RomanianDefectionDialog
 from game.soviet_naval_maintenance_dialog import SovietNavalMaintenanceDialog
+from game.naval_ice_dialog import NavalIceDialog
+from game.submarine_patrol_dialog import SubmarinePatrolDialog
+from game.air_asw_dialog import AirASWDialog
+from game.arctic_sorties_dialog import ArcticSortiesDialog
 from game.national_operations_dialog import NationalOperationsDialog
 from game.swedish_transit_dialog import SwedishTransitDialog
 from rules.opening_setup import opening_icon_links
@@ -269,7 +278,20 @@ class MainWindow(QMainWindow):
 
     def place_counter(self, counter):
         try:
-            self.map_view.place_counter(counter)
+            reinforcement = None
+            if self.reinforcement_action.isChecked():
+                from game.arrival_supply_dialog import review_arrival
+                from rules.turn_sequence import phasing_side
+
+                view = self.map_view
+                definition = view.load_unit_definitions_lookup().get(counter["type_id"], {})
+                reinforcement = review_arrival(view, view.selected_hex_key, phasing_side(view.turn_state),
+                                               definition.get("counter_category"), self, type_id=counter["type_id"])
+                if reinforcement is None:
+                    return
+            self.map_view.place_counter(counter, reinforcement=reinforcement)
+            if reinforcement is not None:
+                self.reinforcement_action.setChecked(False)
         except (OSError, ValueError, KeyError) as error:
             QMessageBox.warning(
                 self,
@@ -283,6 +305,14 @@ class MainWindow(QMainWindow):
             self.map_view.opening_map_icons = opening_icon_links(opening)
         except (OSError, ValueError, KeyError, TypeError):
             self.map_view.opening_map_icons = []
+
+    def open_grand_campaign_arrivals(self):
+        from game.grand_campaign_arrivals import choose_grand_campaign_arrival
+
+        try:
+            choose_grand_campaign_arrival(self.map_view, self)
+        except (OSError, ValueError, KeyError) as error:
+            QMessageBox.warning(self, "Grand Campaign Arrivals", str(error))
 
     def open_opening_review(self, *, by_location=False, location_id=None, start=False):
         if self.opening_dialog is not None:
@@ -320,6 +350,15 @@ class MainWindow(QMainWindow):
 
     def create_menus(self):
         game_menu = self.menuBar().addMenu("Game")
+        identity_action = game_menu.addAction("Campaign Identity and Access…")
+        identity_action.triggered.connect(self.open_campaign_identity)
+        game_menu.addAction("National Supply Sources…", self.open_national_supply_sources)
+        game_menu.addAction("Supply System Profiles…", self.open_supply_profiles)
+        game_menu.addAction("Resource Ledger…", self.open_resource_ledger)
+        self.reinforcement_action = game_menu.addAction("Place Next Counter as Reinforcement")
+        self.reinforcement_action.setCheckable(True)
+        self.reinforcement_action.toggled.connect(lambda enabled: self.counter_dock.show() if enabled else None)
+        game_menu.addAction("Grand Campaign Arrivals…", self.open_grand_campaign_arrivals)
         setup_action = QAction("Players and Nations...", self)
         setup_action.triggered.connect(self.open_player_setup)
         game_menu.addAction(setup_action)
@@ -344,6 +383,16 @@ class MainWindow(QMainWindow):
         national_operations = QAction("National Operations Review...", self)
         national_operations.triggered.connect(self.open_national_operations)
         game_menu.addAction(national_operations)
+        from game.foreign_aid_dialog import ForeignAidDialog
+
+        aid = QAction("Foreign Aid...", self)
+        aid.triggered.connect(lambda: self.open_national_campaign_review(ForeignAidDialog))
+        game_menu.addAction(aid)
+        from game.strategic_map_dialog import StrategicMapDialog
+
+        strategic_map = QAction("Strategic Map...", self)
+        strategic_map.triggered.connect(lambda: self.open_national_campaign_review(StrategicMapDialog))
+        game_menu.addAction(strategic_map)
         yard_capture = QAction("Captured Soviet Rail Capacity...", self)
         yard_capture.triggered.connect(lambda: self.open_national_campaign_review(SovietYardCaptureDialog))
         game_menu.addAction(yard_capture)
@@ -380,6 +429,24 @@ class MainWindow(QMainWindow):
         strategic_strike = QAction("Strategic Bombing and Oil Repairs...", self)
         strategic_strike.triggered.connect(lambda: self.open_national_campaign_review(StrategicStrikeDialog))
         game_menu.addAction(strategic_strike)
+        breakdowns = QAction("Unit Breakdowns and Arko Assembly...", self)
+        breakdowns.triggered.connect(lambda: self.open_national_campaign_review(FormationDialog))
+        game_menu.addAction(breakdowns)
+        engineering = QAction("Engineering Projects...", self)
+        engineering.triggered.connect(lambda: self.open_national_campaign_review(EngineeringDialog))
+        game_menu.addAction(engineering)
+        fortifications = QAction("Coastal and Port Fortifications...", self)
+        fortifications.triggered.connect(lambda: self.open_national_campaign_review(FortificationDialog))
+        game_menu.addAction(fortifications)
+        ports = QAction("Captured Port Restoration...", self)
+        ports.triggered.connect(lambda: self.open_national_campaign_review(PortCaptureDialog))
+        game_menu.addAction(ports)
+        engineer_support = QAction("Engineer Support for Bridges and Beaches...", self)
+        engineer_support.triggered.connect(lambda: self.open_national_campaign_review(EngineerSupportDialog))
+        game_menu.addAction(engineer_support)
+        river_engineer_hq = QAction("Scenario River Engineer HQ...", self)
+        river_engineer_hq.triggered.connect(lambda: self.open_national_campaign_review(RiverEngineerHQDialog))
+        game_menu.addAction(river_engineer_hq)
         romanian_peace = QAction("Romanian Instability and Defection...", self)
         romanian_peace.triggered.connect(lambda: self.open_national_campaign_review(RomanianDefectionDialog))
         game_menu.addAction(romanian_peace)
@@ -405,6 +472,18 @@ class MainWindow(QMainWindow):
         river_artillery.triggered.connect(lambda: self.open_national_campaign_review(RiverSupportDialog))
         game_menu.addAction(river_artillery)
         soviet_navy = QAction("Soviet Naval Maintenance...", self)
+        naval_ice = QAction("Naval Sea Ice...", self)
+        naval_ice.triggered.connect(lambda: self.open_national_campaign_review(NavalIceDialog))
+        game_menu.addAction(naval_ice)
+        submarine_patrols = QAction("Submarine Patrols...", self)
+        submarine_patrols.triggered.connect(lambda: self.open_national_campaign_review(SubmarinePatrolDialog))
+        game_menu.addAction(submarine_patrols)
+        air_asw = QAction("Air Anti-Submarine Warfare...", self)
+        air_asw.triggered.connect(lambda: self.open_national_campaign_review(AirASWDialog))
+        game_menu.addAction(air_asw)
+        arctic_sorties = QAction("Arctic Summer Sortie...", self)
+        arctic_sorties.triggered.connect(lambda: self.open_national_campaign_review(ArcticSortiesDialog))
+        game_menu.addAction(arctic_sorties)
         soviet_navy.triggered.connect(lambda: self.open_national_campaign_review(SovietNavalMaintenanceDialog))
         game_menu.addAction(soviet_navy)
         advance_action = QAction("Advance Substep", self)
@@ -565,6 +644,43 @@ class MainWindow(QMainWindow):
             QMessageBox.information(self, "Player Setup", "Load a campaign and finish movement/mapping first.")
             return
         PlayerSetupDialog(self.map_view, self).exec()
+
+    def open_campaign_identity(self):
+        if not self.map_view.board_records or self.map_view.history_blocked():
+            QMessageBox.information(self, "Campaign Identity", "Load a campaign and finish active movement or editing first.")
+            return
+        CampaignIdentityDialog(self.map_view, self).exec()
+
+    def open_national_supply_sources(self):
+        from game.supply_graph_dialog import SupplyRosterDialog
+
+        view = self.map_view
+        if not view.board_records or view.history_blocked():
+            QMessageBox.information(self, "National Supply Sources", "Load a campaign and finish active movement or editing first.")
+            return
+        unit = view.units.get(view.selected_unit_id, {})
+        definition = view.load_unit_definitions_lookup().get(unit.get("type_id"), {})
+        SupplyRosterDialog(view, definition.get("nationality"), self).exec()
+
+    def open_supply_profiles(self):
+        from game.supply_graph_dialog import SupplyProfileDialog
+
+        view = self.map_view
+        if not view.board_records or view.history_blocked():
+            QMessageBox.information(self, "Supply System Profiles", "Load a campaign and finish active movement or editing first.")
+            return
+        unit = view.units.get(view.selected_unit_id, {})
+        definition = view.load_unit_definitions_lookup().get(unit.get("type_id"), {})
+        SupplyProfileDialog(view, self, source=view.selected_hex_key, nation=definition.get("nationality")).exec()
+
+    def open_resource_ledger(self):
+        from game.resource_logistics_dialog import ResourceLogisticsDialog
+
+        view = self.map_view
+        if not view.board_records or view.history_blocked():
+            QMessageBox.information(self, "Resource Ledger", "Open a campaign and finish the current map action.")
+            return
+        ResourceLogisticsDialog(view, self).exec()
 
     def open_swedish_transit(self):
         if not self.map_view.board_records or self.map_view.history_blocked():

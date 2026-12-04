@@ -1,0 +1,694 @@
+{
+  "source": "native_ob_single_edges_20261203",
+  "scope": "Single-component campaign verification queue at the campaign edge and northern interior. No opening setup or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29312,
+    "terrain_verified": 29751,
+    "details_verified": 29375,
+    "transport_verified": 30693
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29312,
+    "terrain_verified": 29751,
+    "details_verified": 29375,
+    "transport_verified": 30693
+  },
+  "remaining_playable": 4990,
+  "edits": [
+    {
+      "key": [
+        "Map 5",
+        "FB-PH",
+        15,
+        76
+      ],
+      "reference": "FB-PH:2507",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_single_edges\\read-306.png",
+      "native_panel_sha256": "56e98cc232269e2362d9eba8257fe322f2d405a634daf507e7d0354f23a37a1d",
+      "native_context": "tmp\\map_single_edges\\context-306.png",
+      "native_context_sha256": "09f6c292e4cce1f98a7c42d74c0dd0d34c8aa2b167cefd80616b09678ef95fd1",
+      "native_observation": "The dashed land track west of Kestenga is visible across both wooded panels. The east rail is a single gray line with crossbars in the original, while the earlier saved type is Low Capacity Railway.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 5",
+            "FB-PH",
+            14,
+            77
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 5",
+            "FB-PH",
+            15,
+            77
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 5",
+            "FB-PH",
+            16,
+            77
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 5",
+            "FB-PH",
+            16,
+            76
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 5",
+            "FB-PH",
+            15,
+            75
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 5",
+            "FB-PH",
+            14,
+            76
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Woods"
+        ],
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Kestenga"
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Verified",
+        "transport_review_status": "In progress",
+        "weather_zone": "SA22",
+        "starting_nation": "Soviet Union",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261203_target29129",
+        "details_verification_source": "native_visual_20261203_target29129"
+      },
+      "patch": {},
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 5",
+        "BK-TI",
+        31,
+        23
+      ],
+      "reference": "BK-TI:1714",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_single_edges\\read-307.png",
+      "native_panel_sha256": "c59dc5a57522a6f3874cbae203364247e1dc3358a8c0d09e037221ad18a2f06c",
+      "native_context": "tmp\\map_single_edges\\context-307.png",
+      "native_context_sha256": "e863b15c1cd5c5e950354055eac7da217b22e61acbc35f1b91132ee970a9afda",
+      "native_observation": "The smooth single road with pale shoulders crosses northwest and east on its way through the mountains. The northwest side is pending at both ends; the east side meets a previously approved transport endpoint that omits the crossing.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 5",
+            "BK-TI",
+            30,
+            24
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 5",
+            "BK-TI",
+            31,
+            24
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 5",
+            "BK-TI",
+            32,
+            24
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 5",
+            "BK-TI",
+            32,
+            23
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 5",
+            "BK-TI",
+            31,
+            22
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 5",
+            "BK-TI",
+            30,
+            23
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Mountain"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Verified",
+        "transport_review_status": "In progress",
+        "weather_zone": "SA",
+        "starting_nation": "Norway"
+      },
+      "patch": {},
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SG",
+        48,
+        73
+      ],
+      "reference": "FB-SG:3023",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_single_edges\\read-308.png",
+      "native_panel_sha256": "291b3fa060a9b81a2d6af4f2065dfa053f6543847b4cf0644ce7f8555e82a762",
+      "native_context": "tmp\\map_single_edges\\context-308.png",
+      "native_context_sha256": "75c982aa3d5bfb7fbbae9a3adde18c47f434afa7468afbe5ea56658e575b34a1",
+      "native_observation": "The dashed Mamlyutka track visibly crosses the northwest playable neighbor boundary before the remaining eastern stretch disappears where the printed grid ends. The local crossing can be recorded without assigning an off-map connection.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": null,
+          "opposite_key": null,
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": null,
+          "opposite_key": null,
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": null,
+          "opposite_key": null,
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 6",
+            "FB-SG",
+            49,
+            72
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 6",
+            "FB-SG",
+            48,
+            72
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 6",
+            "FB-SG",
+            47,
+            72
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Verified",
+        "transport_review_status": "In progress",
+        "weather_zone": "CC43",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {},
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    }
+  ],
+  "connections_added": [
+    {
+      "source_key": [
+        "Map 5",
+        "FB-PH",
+        15,
+        76
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 5",
+        "FB-PH",
+        15,
+        75
+      ],
+      "target_side": 1,
+      "type": "Track",
+      "source_reference": "FB-PH:2507",
+      "target_reference": "FB-PH:2407",
+      "review_case": 306
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "BK-TI",
+        31,
+        23
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 5",
+        "BK-TI",
+        30,
+        23
+      ],
+      "target_side": 2,
+      "type": "Tarmac Road",
+      "source_reference": "BK-TI:1714",
+      "target_reference": "BK-TI:1615",
+      "review_case": 307
+    },
+    {
+      "source_key": [
+        "Map 6",
+        "FB-SG",
+        48,
+        73
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 6",
+        "FB-SG",
+        47,
+        72
+      ],
+      "target_side": 2,
+      "type": "Track",
+      "source_reference": "FB-SG:3023",
+      "target_reference": "FB-SG:3024",
+      "review_case": 308
+    }
+  ],
+  "backup": "mapping_backups\\before-single-edges-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 05.BHB.png": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868",
+    "assets\\maps\\Map 06.FB.png": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+  },
+  "input_sha256": {
+    "map_terrain.json": "3fee77cd5d10b66293e809bd409c981eeeb789a357f7669658dc1d67bed99fd5",
+    "map_transport.json": "96b5e7fb39952b2b43e44a78f59101a17d687527c6fd33a78008f3289b6961c8",
+    "AI\\verification-queue.json": "2c5dad73c1e9aed6314ec341cdfa4ba47aa730c39fc2e903b39e790d2644e017",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "3fee77cd5d10b66293e809bd409c981eeeb789a357f7669658dc1d67bed99fd5",
+    "map_transport.json": "00bb3c5727d0b8961c4ab1d40ab0b506fc0ccfa8f61157feeaf9b461b66a9d4d",
+    "AI\\verification-queue.json": "2c5dad73c1e9aed6314ec341cdfa4ba47aa730c39fc2e903b39e790d2644e017"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "BK-SI:1538": "The native Scandinavia board cuts through the west half of this open-water hex and leaves four missing canonical counterparts.",
+    "BK-SI:1536": "The native Scandinavia board cuts through the west half of this open-water hex. Three side panels are incomplete.",
+    "BK-SI:1534": "Only a broad sea-zone stripe is visible on the east half. Three side panels stop at the clipped western campaign edge.",
+    "BK-SI:1532": "The native Scandinavia board cuts the west half of this open-water hex. The corresponding west sides have no canonical neighbors.",
+    "BK-SI:1530": "The visible half shows open water beside an offset blue sea-zone outline. Three clipped western sides cannot be reviewed across both faces.",
+    "FB-PH:2507": "The existing east single gray rail subtype conflicts with the currently saved standard-gauge subtype at a previously reviewed endpoint.",
+    "BK-TI:1714": "The east continuation is omitted by an earlier transport-verified opposing endpoint.",
+    "FB-SG:3023": "The track reaches the printed edge with no canonical neighbor or mapped continuation beyond it."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 154
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 25
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 179
+    },
+    "first_linked_neighbor": {
+      "total": 612,
+      "verified": 484
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

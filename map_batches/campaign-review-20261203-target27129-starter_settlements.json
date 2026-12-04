@@ -1,0 +1,259 @@
+{
+  "source": "native_visual_20261203_target27129",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Direct inspection of both native target panels and all six sides against UICFB PDF page 4. Steppe and a printed Point of Interest diamond in each. The Badamsa band is printed weather tint, and the Turbiv western crossing is a route, with transport previously reviewed. Any failed artwork guard remains deferred.",
+  "manifest": "tmp\\target27129\\scan-01-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 26129,
+    "terrain_verified": 26632,
+    "details_verified": 26145,
+    "transport_verified": 29244
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 26130,
+    "terrain_verified": 26633,
+    "details_verified": 26146,
+    "transport_verified": 29244
+  },
+  "backup": "mapping_backups\\before-native-20261203-target27129-starter_settlements-20261128.zip",
+  "deferred": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        31,
+        68
+      ],
+      "panel": 8,
+      "sheet": "scan-01-02.png",
+      "artwork": {
+        "file": "assets/maps/Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "f0e57fd916d9612646c3db81707e808a1f86819c8b7469fcbdafcf46cf313e6f",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Turbiv",
+        "Point of Interest"
+      ],
+      "reasons": [
+        "Side 4: ink-width check flags the artwork interpretation."
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        11,
+        54
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261203_target27129",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261203_target27129",
+        "settlement": {
+          "name": "Badamsa",
+          "type": "Point of Interest"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        11,
+        54
+      ],
+      "panel": 31,
+      "sheet": "scan-01-01.png",
+      "artwork": {
+        "file": "assets/maps/Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "29c710576fdff14b4c1b1d287cc0fa31931f17083b619d0fc98750674f395cd2",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        3
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Badamsa",
+        "Point of Interest"
+      ],
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "7f32e70beb255dcc4e76ecc54af4b311d0c42f9644f46e4e3139af0fbf3b4532",
+  "transport_sha256": "a6d651b7d50a61e14ffa29766f00ab1cdea07a608efbf367715877fcdc536ddd",
+  "paired_weather_checks": [
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        11,
+        54
+      ],
+      "sides": {
+        "1": [
+          {
+            "side": 1,
+            "native_strip_sha256": "fd04006ed37e3a8679db3e163aaabac9caf2a877f9459fb20e10a04291f8a22b",
+            "possible_sage_columns": 0,
+            "longest_sage_segment": 0
+          },
+          {
+            "side": 4,
+            "native_strip_sha256": "41bf703f28908b2d9fab76d8fb6c7a96df40143bde3321eb3d715e11411c27f5",
+            "possible_sage_columns": 0,
+            "longest_sage_segment": 0
+          }
+        ],
+        "4": [
+          {
+            "side": 4,
+            "native_strip_sha256": "816442126a4dac65f9b3a9a96187b6db164b28fffed46db4ca1445d87289f6a7",
+            "possible_sage_columns": 0,
+            "longest_sage_segment": 0
+          },
+          {
+            "side": 1,
+            "native_strip_sha256": "059b0361cb5b4df30e630c12300c7175a7fae601c75ad97f00745057701d1cdc",
+            "possible_sage_columns": 0,
+            "longest_sage_segment": 0
+          }
+        ]
+      }
+    }
+  ],
+  "native_centerline_rechecks": []
+}

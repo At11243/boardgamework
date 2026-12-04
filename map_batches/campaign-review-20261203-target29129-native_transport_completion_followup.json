@@ -1,0 +1,247 @@
+{
+  "source": "native_visual_20261203_target29129",
+  "before": {
+    "total": 34302,
+    "fully_verified": 28615,
+    "terrain_verified": 29055,
+    "details_verified": 28643,
+    "transport_verified": 30131
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 28616,
+    "terrain_verified": 29055,
+    "details_verified": 28643,
+    "transport_verified": 30132
+  },
+  "backup": "mapping_backups/before-native-20261203-target29129-native_transport_completion_followup.zip",
+  "approvals": [],
+  "edits": [
+    {
+      "key": [
+        "Map 5",
+        "HP-C",
+        51,
+        24
+      ],
+      "before": {
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "surface": "Water",
+        "review_status": "Verified",
+        "transport_review_status": "In progress",
+        "map_review": {
+          "batch": "pure_sea_confident_20261103",
+          "reference": "HP-C:0126",
+          "confidence": 1.0,
+          "evidence": "Native Map 5 scan inspected. Pure open sea/water; zero land, settlement, port, or transport features.",
+          "rule_source": "UICFB.pdf p4 Lake/Sea open water",
+          "scope": "Map hex metadata only; no gameplay implementation."
+        },
+        "hexsides": {
+          "5": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "weather_zone": "CC10",
+        "starting_nation": "Denmark"
+      },
+      "after": {
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "surface": "Water",
+        "review_status": "Verified",
+        "transport_review_status": "Verified",
+        "map_review": {
+          "batch": "pure_sea_confident_20261103",
+          "reference": "HP-C:0126",
+          "confidence": 1.0,
+          "evidence": "Native Map 5 scan inspected. Pure open sea/water; zero land, settlement, port, or transport features.",
+          "rule_source": "UICFB.pdf p4 Lake/Sea open water",
+          "scope": "Map hex metadata only; no gameplay implementation."
+        },
+        "hexsides": {
+          "5": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "weather_zone": "CC10",
+        "starting_nation": "Denmark",
+        "transport_verification_source": "native_visual_20261203_target29129"
+      },
+      "new_record": false,
+      "scope": "Transport review",
+      "direct_review_image": "tmp/target29129/context-currenttransport-02.png",
+      "direct_review_sha256": "76120450742e4c41581c43ab0471b3c0dc489cf9f3beabcbcb930d5fc2663a97",
+      "artwork": {
+        "file": "assets\\maps\\Map 05.BHB.png",
+        "sha256": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868"
+      }
+    }
+  ],
+  "manifest": "tmp/target29129/priority-currenttransport-index.json",
+  "terrain_sha256": "33781d326c0566ba2dd3652cc8677b749d57abc7f1fd8770d42260bfcce562a8",
+  "transport_sha256": "02c399edeab355f72e4a343d3100a944a68670e673ac16363ab30ef52b4ae0e8",
+  "transport_after_sha256": "e78f3fec63c420247c367b92cf9cc30fa656119534be2b685ceceee0f15d5b75",
+  "added_connections": [
+    {
+      "source_key": [
+        "Map 5",
+        "HP-C",
+        51,
+        24
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 5",
+        "HP-C",
+        52,
+        25
+      ],
+      "target_side": 5,
+      "type": "Ferry"
+    }
+  ],
+  "direct_native_evidence": [
+    {
+      "key": [
+        "Map 5",
+        "HP-C",
+        51,
+        24
+      ],
+      "v2": {
+        "key": [
+          "Map 5",
+          "HP-C",
+          51,
+          24
+        ],
+        "labels": [
+          "Lake/Sea"
+        ],
+        "confidence": 0.8916337490081787,
+        "margin": 0.7832674980163574,
+        "status": "accepted",
+        "review_priority_reasons": [
+          "transport_review_pending"
+        ]
+      },
+      "native_review_page": "tmp/target29129/context-currenttransport-02.png",
+      "native_review_sha256": "76120450742e4c41581c43ab0471b3c0dc489cf9f3beabcbcb930d5fc2663a97",
+      "artwork": {
+        "file": "assets\\maps\\Map 05.BHB.png",
+        "sha256": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868"
+      },
+      "reviewed_approaches": {
+        "0": {
+          "peer": [
+            "Map 5",
+            "HP-C",
+            50,
+            25
+          ],
+          "peer_side": 3,
+          "native_approach_sha256": [
+            "e88746e00ffcabe94014361cf3ef2e933295c1adfc33d7a20dd851ce3eb74875",
+            "fb3ea03ee23d875aadc1fb1e7db34aae03ed93bb4e9d28d44fc22e966b37bf1e"
+          ],
+          "crossing": null
+        },
+        "1": {
+          "peer": [
+            "Map 5",
+            "HP-C",
+            51,
+            25
+          ],
+          "peer_side": 4,
+          "native_approach_sha256": [
+            "087a593483abacf17304c87f1531e2325d61c58139dfe2581522a5691076767a",
+            "5554b85d55a8209542a80bb7a19494a804d604d8d4d2e31de0b1c4b379ca2ba4"
+          ],
+          "crossing": null
+        },
+        "2": {
+          "peer": [
+            "Map 5",
+            "HP-C",
+            52,
+            25
+          ],
+          "peer_side": 5,
+          "native_approach_sha256": [
+            "bc3d98c5d724e0033756b5d3d5d2bfbc067f25783446a9618303753fd88cb6c7",
+            "f059b3e4142ab6e68bf12a4654d92d7d34d4ff5d21ef6e2ae6b32883bf5bcac3"
+          ],
+          "crossing": "Ferry"
+        },
+        "3": {
+          "peer": [
+            "Map 5",
+            "HP-C",
+            52,
+            24
+          ],
+          "peer_side": 0,
+          "native_approach_sha256": [
+            "7c6d94fe71a356e3568b63526e0876988537b44898f02584e8bf5f030e244664",
+            "34008e4ccb3b15f54c8f3ceffb400a8c3538cde0ce2f12d9e2c0851758797c99"
+          ],
+          "crossing": null
+        },
+        "4": {
+          "peer": [
+            "Map 5",
+            "HP-C",
+            51,
+            23
+          ],
+          "peer_side": 1,
+          "native_approach_sha256": [
+            "5c5719d173f1c6e261eedad48a4864de5602b6a625098f1cf3d5db613d2669cf",
+            "05f84e97383b2573b467676925f6af975cf748c175c1896daaa5d6b5995dc19d"
+          ],
+          "crossing": null
+        },
+        "5": {
+          "peer": [
+            "Map 5",
+            "HP-C",
+            50,
+            24
+          ],
+          "peer_side": 2,
+          "native_approach_sha256": [
+            "6ff853fd1581a1aa45f9f2c25a3ecdbd7f6e10a839d8edc6fc581c24538611e1",
+            "28cdf118c4864d92e485f881024df51b0e60c8d2f2afe0915ad0bf15f2685126"
+          ],
+          "crossing": null
+        }
+      }
+    }
+  ],
+  "deferred": [],
+  "v2_sha256": "7a724c44eac9dae7c0fd0cdc117bc218570e65e4114b7ef9ce50d01646f0ae46",
+  "legend_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4"
+}

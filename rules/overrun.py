@@ -22,6 +22,8 @@ def overrun_odds(attack, defence, *, operational=False):
     attack, defence = to_fraction(attack), to_fraction(defence)
     if attack <= 0 or defence < 0:
         raise ValueError("An overrun needs positive attack strength and a known nonnegative defence.")
+    if operational and defence:
+        raise ValueError("Operational Movement can overrun only zero adjusted defence (R16a 7.D.2.b.ii).")
     return attack / defence if defence else Fraction(12 if operational else 15)
 
 

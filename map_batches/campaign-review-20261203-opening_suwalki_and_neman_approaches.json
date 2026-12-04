@@ -1,0 +1,1530 @@
+{
+  "source": "native_ob_suwalki_and_neman_approaches_20261203",
+  "scope": "June II 1941 guided placement hexes and first connected approaches. No opening scenario rows or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29241,
+    "terrain_verified": 29648,
+    "details_verified": 29278,
+    "transport_verified": 30580
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29242,
+    "terrain_verified": 29654,
+    "details_verified": 29281,
+    "transport_verified": 30583
+  },
+  "remaining_playable": 5060,
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        8,
+        52
+      ],
+      "reference": "FB-PF:0142",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            7,
+            51
+          ],
+          "reference": "FB-PF:0043",
+          "kind": "High Capacity Railway"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_farwest\\read-301.png",
+      "native_panel_sha256": "177516d17d9655da1de36d8456c13f1af42d0fbadc8d8a83002dbc6bb4bec3d2",
+      "native_context": "tmp\\map_opening_farwest\\context-301.png",
+      "native_context_sha256": "44af3dddefc9358707a85ce864fe3f2fa1d57cf84ace016ec2e55830d71f1b40",
+      "native_observation": "The Monki diamond lies in swamp striations and wet tufts. Native and saved crossing locations agree, but the two northwestern international border faces conflict with verified opposing coverage.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            7,
+            52
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            8,
+            53
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            9,
+            52
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            9,
+            51
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            8,
+            51
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            7,
+            51
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC14",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "border": "International Border"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Monki"
+        },
+        "settlement_component_verification_source": "native_ob_suwalki_and_neman_approaches_20261203",
+        "terrain": [
+          "Swamp"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_suwalki_and_neman_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        5,
+        53
+      ],
+      "reference": "FB-PF:0245",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            6,
+            54
+          ],
+          "reference": "FB-PF:0344",
+          "kind": "Tarmac Road"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_farwest\\read-302.png",
+      "native_panel_sha256": "144672a746441697de44b27c3bc3b1429a2bc3da5769a07593132ef639649daa",
+      "native_context": "tmp\\map_opening_farwest\\context-302.png",
+      "native_context_sha256": "e2133c9351d95c3191ac6638dbf9cdf11b1a85b75abb043a3d8d794e2a655533",
+      "native_observation": "The Suwalki hollow circle sits among woodland and lake symbols. Unbarred gray paved road crosses southeast. Single black barred rails lead northeast, southwest and west. Remaining water and border detail fields conflict.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            4,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            5,
+            54
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            6,
+            54
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            6,
+            53
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            5,
+            52
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            4,
+            53
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC14",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "border": "International Border"
+          }
+        },
+        "starting_nation": "Germany"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Large Town",
+          "name": "Suwalki"
+        },
+        "settlement_component_verification_source": "native_ob_suwalki_and_neman_approaches_20261203",
+        "terrain": [
+          "Woods",
+          "Lakes"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_suwalki_and_neman_approaches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_suwalki_and_neman_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        6,
+        51
+      ],
+      "reference": "FB-PF:0044",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            7,
+            51
+          ],
+          "reference": "FB-PF:0043",
+          "kind": "High Capacity Railway"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_farwest\\read-303.png",
+      "native_panel_sha256": "a21729aadd2d65bf97ab00cceb504aaef518d5df97c33e5c7a14b14786d06db2",
+      "native_context": "tmp\\map_opening_farwest\\context-303.png",
+      "native_context_sha256": "8dba18b20e1d829481179d57c4f96631ace40d7940c9a157ec1c2c9ecbffd52c",
+      "native_observation": "The hollow Lyck symbol is amid distinct lake dots. All five saved routes match single or paired black rail strokes and the northeast gray tarmac approach. The saved southeast border subtype is a separate conflict.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            5,
+            51
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            6,
+            52
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            7,
+            51
+          ],
+          "existing_positive": {
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            7,
+            50
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            6,
+            50
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            5,
+            50
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC14",
+        "starting_nation": "Germany",
+        "hexsides": {
+          "2": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "patch": {
+        "settlement": {
+          "type": "Large Town",
+          "name": "Lyck"
+        },
+        "settlement_component_verification_source": "native_ob_suwalki_and_neman_approaches_20261203",
+        "terrain": [
+          "Lakes"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_suwalki_and_neman_approaches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_suwalki_and_neman_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        6,
+        53
+      ],
+      "reference": "FB-PF:0244",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            7,
+            53
+          ],
+          "reference": "FB-PF:0243",
+          "kind": "Low Capacity Railway"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_farwest\\read-304.png",
+      "native_panel_sha256": "1f3a2ed1b9d208df1b4783b1710613dcb7cb651ffcc10549730cf5b1379e3536",
+      "native_context": "tmp\\map_opening_farwest\\context-304.png",
+      "native_context_sha256": "6ef95e6f65126f3a7c8b8524a25e5f34c0bf21e5cc6d3f4064bb0cc64bc02497",
+      "native_observation": "Augustów is the filled dot amid compact blue lake dots. There is one continuous single black barred railway running northeast and southeast. East and both southern faces carry the saved international border stroke.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            5,
+            53
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            6,
+            54
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            7,
+            53
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            7,
+            52
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            6,
+            52
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            5,
+            52
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC14",
+        "hexsides": {
+          "3": {
+            "border": "International Border"
+          },
+          "2": {
+            "border": "International Border"
+          },
+          "1": {
+            "border": "International Border"
+          }
+        },
+        "starting_nation": "Germany"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Town",
+          "name": "Augustów"
+        },
+        "settlement_component_verification_source": "native_ob_suwalki_and_neman_approaches_20261203",
+        "terrain": [
+          "Lakes"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_suwalki_and_neman_approaches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_suwalki_and_neman_approaches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_suwalki_and_neman_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-OG",
+        63,
+        51
+      ],
+      "reference": "FB-OG:1608",
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "Future Border",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "Future Border",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "weather_zone": "CC15",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "Future Border",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "Future Border",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "Future Border",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 305,
+      "native_observation": "The same printed river continues between both vertices of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-PG",
+        63,
+        51
+      ],
+      "reference": "FB-PG:0009",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 5",
+            "FB-OG",
+            62,
+            51
+          ],
+          "reference": "FB-OG:1509",
+          "kind": "Tarmac Road"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_farwest\\read-305.png",
+      "native_panel_sha256": "83ded6e82ea1ef102ea9da4e0439c6edeade4479f655ff78305e5ab920cdbe97",
+      "native_context": "tmp\\map_opening_farwest\\context-305.png",
+      "native_context_sha256": "d22e48613890b11f14eba03732afffa9f1f929afbe4f86a420953de91bba10ae",
+      "native_observation": "Skunda diamond is on plain land. The same broken-square Future Border follows both southern faces. The visible single black rail crosses northeast. The westbound arm still disagrees with the saved Tarmac Road.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            62,
+            52
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            63,
+            52
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            64,
+            52
+          ],
+          "existing_positive": {
+            "border": "Future Border"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 5",
+            "FB-OG",
+            63,
+            51
+          ],
+          "existing_positive": {
+            "border": "Future Border"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 5",
+            "FB-OG",
+            62,
+            51
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 5",
+            "FB-OG",
+            61,
+            51
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "Future Border",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "weather_zone": "CC15",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "Future Border",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "Future Border",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Skunda"
+        },
+        "settlement_component_verification_source": "native_ob_suwalki_and_neman_approaches_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_suwalki_and_neman_approaches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_suwalki_and_neman_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PG",
+        0,
+        54
+      ],
+      "reference": "FB-PG:0200",
+      "before": {
+        "weather_zone": "CC14",
+        "hexsides": {
+          "3": {
+            "border": "International Border"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "border": "International Border"
+          },
+          "5": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 306,
+      "native_observation": "The same printed river continues between both vertices of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PG",
+        0,
+        53
+      ],
+      "reference": "FB-PG:0100",
+      "before": {
+        "weather_zone": "CC14",
+        "starting_nation": "Germany"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "border": "International Border",
+            "waterway": "Major River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 306,
+      "native_observation": "The same printed river continues between both vertices of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-PG",
+        71,
+        52
+      ],
+      "reference": "FB-PG:0101",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 5",
+            "FB-PG",
+            71,
+            51
+          ],
+          "reference": "FB-PG:0001",
+          "kind": "Broad Gauge High Cap RR"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_farwest\\read-306.png",
+      "native_panel_sha256": "978a236623791c54b1796b2a5fecb8bda3cd602737e0d597ea1eafc67cdaad8d",
+      "native_context": "tmp\\map_opening_farwest\\context-306.png",
+      "native_context_sha256": "deae5ef368cd9e29ad9206aabe554efbebad91746f3dd44d4f60e1047b1c1cae",
+      "native_observation": "The main hex is wooded. The broad Neman uses both southern faces and a heavy international border accompanies it on the southwest. The eastern road is a single unbarred gray stroke. The saved west railway classification remains under review.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            70,
+            53
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            71,
+            53
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PG",
+            0,
+            54
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PG",
+            0,
+            53
+          ],
+          "existing_positive": {
+            "border": "International Border",
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            71,
+            51
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            70,
+            52
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "weather_zone": "CC14",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "International Border",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "terrain": [
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_suwalki_and_neman_approaches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_suwalki_and_neman_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    }
+  ],
+  "connections_added": [
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        5,
+        53
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        4,
+        54
+      ],
+      "target_side": 3,
+      "type": "Low Capacity Railway",
+      "source_reference": "FB-PF:0245",
+      "target_reference": "FB-PF:0346",
+      "review_case": 302
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        5,
+        53
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        6,
+        53
+      ],
+      "target_side": 0,
+      "type": "Low Capacity Railway",
+      "source_reference": "FB-PF:0245",
+      "target_reference": "FB-PF:0244",
+      "review_case": 302
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "FB-PG",
+        63,
+        51
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 5",
+        "FB-PG",
+        62,
+        52
+      ],
+      "target_side": 3,
+      "type": "Low Capacity Railway",
+      "source_reference": "FB-PG:0009",
+      "target_reference": "FB-PG:0110",
+      "review_case": 305
+    },
+    {
+      "source_key": [
+        "Map 5",
+        "FB-PG",
+        71,
+        52
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 5",
+        "FB-PG",
+        71,
+        53
+      ],
+      "target_side": 4,
+      "type": "Tarmac Road",
+      "source_reference": "FB-PG:0101",
+      "target_reference": "FB-PG:0201",
+      "review_case": 306
+    }
+  ],
+  "backup": "mapping_backups\\before-opening-suwalki-and-neman-approaches-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 08.HFB.png": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003",
+    "assets\\maps\\Map 05.BHB.png": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868"
+  },
+  "input_sha256": {
+    "map_terrain.json": "8b3aef4d3c37b6aaa951eb0a2c12fa53a809f1cc5ac0007784bca408c6ea8f9d",
+    "map_transport.json": "7b8168dec2fe13aa3ea65fbaa48c71109fadc254055c453daca5f499723f4678",
+    "AI\\verification-queue.json": "4b41c7783735e0899786d0481f2853a8b7541fc11314107459dd4bf91288f62e",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "74a18bcb981635bada8b0f382a5b5b21680821c911395522d09403200294b9c9",
+    "map_transport.json": "413d7b4a158a9dc360fdbb33ebfab461bf589e0fe235d18dd97390c14fff2267",
+    "AI\\verification-queue.json": "580fcad6e9633655947638bcf6a72e28ac7b61b2e5ae36141731cc8c9bea0a5b"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-PF:0142": "The west international border is visible but its opposing endpoint was already verified without it.",
+    "FB-PF:0245": "Moisture and national border markings across the northern and eastern faces disagree with older saved details.",
+    "FB-PF:0044": "The southeast thick line disagrees with the saved Internal Border, and water may approach one vertex.",
+    "FB-PG:0009": "The westbound black railway is saved as Tarmac Road.",
+    "FB-PG:0101": "The westbound unbarred road is saved as Broad Gauge High Cap RR."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 137
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 10
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 147
+    },
+    "first_linked_neighbor": {
+      "total": 545,
+      "verified": 445
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

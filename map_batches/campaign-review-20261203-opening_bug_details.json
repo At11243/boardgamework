@@ -1,0 +1,1101 @@
+{
+  "source": "native_ob_bug_details_20261203",
+  "scope": "June II 1941 guided placement hexes and first connected approaches. No opening scenario rows or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    73,
+    74,
+    79,
+    85
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29200,
+    "terrain_verified": 29605,
+    "details_verified": 29223,
+    "transport_verified": 30529
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29204,
+    "terrain_verified": 29605,
+    "details_verified": 29227,
+    "transport_verified": 30529
+  },
+  "remaining_playable": 5098,
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        5,
+        55
+      ],
+      "reference": "FB-PF:0445",
+      "before": {
+        "weather_zone": "CC14",
+        "surface": "Land",
+        "terrain": [
+          "Clear",
+          "Lakes"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_fixed_multi_nation_20261128",
+        "hexsides": {
+          "4": {
+            "border": "International Border"
+          },
+          "1": {
+            "border": "Internal Border"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "border": "International Border"
+          },
+          "1": {
+            "border": "Internal Border"
+          },
+          "3": {
+            "border": "International Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 73,
+      "native_observation": "The same printed river continues between both vertices of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        7,
+        55
+      ],
+      "reference": "FB-PF:0443",
+      "before": {
+        "weather_zone": "CC14",
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_pf_fronts_20261128",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "settlement": {
+          "type": "Small City",
+          "name": "Grodno"
+        },
+        "settlement_component_verification_source": "native_ob_route_stretches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_route_stretches_20261203"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 73,
+      "native_observation": "The same printed river continues between both vertices of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        7,
+        54
+      ],
+      "reference": "FB-PF:0343",
+      "before": {
+        "weather_zone": "CC14",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "2": {
+            "border": "Future Border"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "border": "Future Border"
+          },
+          "0": {
+            "border": "Future Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 73,
+      "native_observation": "The same printed river continues between both vertices of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        6,
+        55
+      ],
+      "reference": "FB-PF:0444",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-fixed-pf-0444-56-240790",
+          "unit": "56 Infantry Division",
+          "source": "soviet",
+          "printed_page": 15,
+          "pdf_page": 16,
+          "reference": "PF:0444",
+          "label": "Rayonnaya",
+          "map_evidence": "Map 8 shows Rayonnaya in the printed PF:0444 hex.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_bug\\read-73.png",
+      "native_panel_sha256": "e85d9d96aa49ff726c71d2d14ad56e8d0b7ee2c70ffb4ab7b3a9d85fbdaa81f2",
+      "native_observation": "The heavy solid international border follows both upper diagonals. The broken square future border follows the west and southwest sides, and the narrow blue Neman follows southeast to the Grodno junction.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            5,
+            55
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            6,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            7,
+            55
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            7,
+            54
+          ],
+          "existing_positive": {
+            "border": "Future Border"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            6,
+            54
+          ],
+          "existing_positive": {
+            "border": "Future Border"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            5,
+            54
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC14",
+        "surface": "Land",
+        "terrain": [
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "hexsides": {
+          "5": {
+            "border": "International Border"
+          },
+          "4": {
+            "border": "Future Border"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Rayonnaya"
+        },
+        "settlement_component_verification_source": "native_ob_route_stretches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_route_stretches_20261203"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "International Border"
+          },
+          "4": {
+            "border": "Future Border"
+          },
+          "0": {
+            "border": "International Border"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "border": "Future Border"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_bug_details_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        6,
+        56
+      ],
+      "reference": "FB-PF:0544",
+      "before": {
+        "weather_zone": "CC14",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 74,
+      "native_observation": "The same printed river continues between both vertices of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        7,
+        54
+      ],
+      "reference": "FB-PF:0343",
+      "before": {
+        "weather_zone": "CC14",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "2": {
+            "border": "Future Border"
+          },
+          "0": {
+            "border": "Future Border"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "border": "Future Border"
+          },
+          "0": {
+            "border": "Future Border"
+          },
+          "1": {
+            "waterway": "Minor River",
+            "border": "Future Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 74,
+      "native_observation": "The same printed river continues between both vertices of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        7,
+        55
+      ],
+      "reference": "FB-PF:0443",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-3a-rifle-corps-hq",
+          "unit": "3A Rifle Corps HQ",
+          "source": "soviet",
+          "printed_page": 15,
+          "pdf_page": 16,
+          "reference": "PF:0443",
+          "label": "Grodno",
+          "map_evidence": "Map 8 shows Grodno in PF:0443.",
+          "condition": null
+        },
+        {
+          "id": "soviet-29t-armour",
+          "unit": "29t Reduced Armoured Division",
+          "source": "soviet",
+          "printed_page": 15,
+          "pdf_page": 16,
+          "reference": "PF:0443",
+          "label": "Grodno",
+          "map_evidence": "Map 8 shows Grodno in PF:0443.",
+          "condition": null
+        },
+        {
+          "id": "soviet-152-artillery",
+          "unit": "152 Semi-motorized Artillery Regiment",
+          "source": "soviet",
+          "printed_page": 15,
+          "pdf_page": 16,
+          "reference": "PF:0443",
+          "label": "Grodno",
+          "map_evidence": "Map 8 shows Grodno in PF:0443.",
+          "condition": null
+        },
+        {
+          "id": "soviet-i-7-anti-tank",
+          "unit": "I/7 Motorized Anti-Tank Regiment",
+          "source": "soviet",
+          "printed_page": 15,
+          "pdf_page": 16,
+          "reference": "PF:0443",
+          "label": "Grodno",
+          "map_evidence": "Map 8 shows Grodno in PF:0443.",
+          "condition": null
+        },
+        {
+          "id": "soviet-10-engineer",
+          "unit": "10 Combat Engineer Battalion",
+          "source": "soviet",
+          "printed_page": 15,
+          "pdf_page": 16,
+          "reference": "PF:0443",
+          "label": "Grodno",
+          "map_evidence": "Map 8 shows Grodno in PF:0443.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_bug\\read-74.png",
+      "native_panel_sha256": "edb47877fc6ceb0fa6c3fd8168e485cb168c992757ec3b256436cfb8525ceecc",
+      "native_observation": "The Neman follows five sides around Grodno. On the western face it coincides with the broken square future border. The northeast and northwest channels are blue rather than part of the railway crossing. The east side is clear between its two vertices.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            6,
+            56
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            7,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            8,
+            56
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            8,
+            55
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            7,
+            54
+          ],
+          "existing_positive": {
+            "waterway": "Minor River",
+            "border": "Future Border"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            6,
+            55
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC14",
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_pf_fronts_20261128",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        },
+        "settlement": {
+          "type": "Small City",
+          "name": "Grodno"
+        },
+        "settlement_component_verification_source": "native_ob_route_stretches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_route_stretches_20261203"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River",
+            "border": "Future Border"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_bug_details_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        11,
+        55
+      ],
+      "reference": "FB-PF:0439",
+      "before": {
+        "weather_zone": "CC14",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "5": {
+            "border": "Future Border",
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "Future Border",
+            "waterway": "Minor River"
+          },
+          "4": {
+            "border": "Future Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 79,
+      "native_observation": "The same printed river continues between both vertices of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        12,
+        55
+      ],
+      "reference": "FB-PF:0438",
+      "before": {
+        "weather_zone": "CC13",
+        "hexsides": {
+          "2": {
+            "border": "Future Border"
+          },
+          "1": {
+            "border": "Future Border",
+            "waterway": "Minor River"
+          },
+          "3": {
+            "border": "Future Border"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "border": "Future Border"
+          },
+          "1": {
+            "border": "Future Border",
+            "waterway": "Minor River"
+          },
+          "3": {
+            "border": "Future Border"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 79,
+      "native_observation": "The same printed river continues between both vertices of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        11,
+        54
+      ],
+      "reference": "FB-PF:0339",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-fixed-pf-0339-29m-240172",
+          "unit": "29m Mechanised Division",
+          "source": "soviet",
+          "printed_page": 15,
+          "pdf_page": 16,
+          "reference": "PF:0339",
+          "label": "Hajnowka",
+          "map_evidence": "Map 8 shows Hajnowka in the printed PF:0339 hex.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_bug\\read-79.png",
+      "native_panel_sha256": "52d04a5396edc0e85ff13833ed26b64f58e6d4c3b5624389fa4966366f134bc8",
+      "native_observation": "Future border squares occupy the full east side beneath the weather band and turn away at the corner. A narrow river follows southeast to the southern point, joining the already recorded southwest river. The northeast river and the two blank western faces agree.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            10,
+            55
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            11,
+            55
+          ],
+          "existing_positive": {
+            "border": "Future Border"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            12,
+            55
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            12,
+            54
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            11,
+            53
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            10,
+            54
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC14",
+        "surface": "Land",
+        "terrain": [
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "settlement": {
+          "type": "Town",
+          "name": "Hajnowka"
+        },
+        "settlement_component_verification_source": "native_ob_route_stretches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_route_stretches_20261203"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "border": "Future Border"
+          },
+          "2": {
+            "waterway": "Minor River"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_bug_details_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        16,
+        54
+      ],
+      "reference": "FB-PF:0334",
+      "before": {
+        "weather_zone": "CC13",
+        "hexsides": {
+          "2": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Poland",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River",
+            "border": "International Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 85,
+      "native_observation": "The same printed river continues between both vertices of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        15,
+        54
+      ],
+      "reference": "FB-PF:0335",
+      "before": {
+        "weather_zone": "CC13",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 85,
+      "native_observation": "The same printed river continues between both vertices of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        16,
+        55
+      ],
+      "reference": "FB-PF:0434",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-fixed-pf-0434-22t-239808",
+          "unit": "22t Reduced Armour Division",
+          "source": "soviet",
+          "printed_page": 16,
+          "pdf_page": 17,
+          "reference": "PF:0434",
+          "label": "",
+          "map_evidence": "Map 8 shows the printed PF:0434 on the approved land hex in the opening map.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_bug\\read-85.png",
+      "native_panel_sha256": "8b5acff2e407e4d2ac1eab2fd15286d05414d0cd9ad2aef2f7aaf99d3d391862",
+      "native_observation": "A continuous narrow blue Bug channel runs just west of the heavy boundary between both marked vertices. The northwest blue arm follows the adjacent face from the shared northern point to the railway crossing, then curves west toward the same join. The other sides match the saved northeast river and three blank faces.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            15,
+            55
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            16,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            17,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            17,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            16,
+            54
+          ],
+          "existing_positive": {
+            "waterway": "Minor River",
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            15,
+            54
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC13",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_route_stretches_20261203"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River",
+            "border": "International Border"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_bug_details_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    }
+  ],
+  "connections_added": [],
+  "backup": "mapping_backups\\before-opening-bug-details-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 08.HFB.png": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+  },
+  "input_sha256": {
+    "map_terrain.json": "b807062d3bb14001e78286c0e71ea445a1ffc242945ccd5d4ca762d2d0caa698",
+    "map_transport.json": "2c369e2a74da422877634161033585280da10b207e9f75d6adaa83a266a27495",
+    "AI\\verification-queue.json": "8a7a405d0971ba60d59d14aa8cacd264b358adc739c7ebf381caa7671977810f",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "91121ad475d6f84331f0b4ef073a316bffdc862f521775ec8e47e61c7c6858a6",
+    "map_transport.json": "2c369e2a74da422877634161033585280da10b207e9f75d6adaa83a266a27495",
+    "AI\\verification-queue.json": "f652c5805397caed35466a4e1cb20fe754594b25d027943dd092eab7d1861b5b"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {},
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 118
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 10
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 128
+    },
+    "first_linked_neighbor": {
+      "total": 515,
+      "verified": 420
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

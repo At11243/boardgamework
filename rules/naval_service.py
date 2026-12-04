@@ -1,15 +1,19 @@
 """Ship ammunition and repair rules. R16a 5.C.2, 13.M–N, 15.X and 16.C.2."""
 
 from fractions import Fraction
+from math import ceil
 
+from rules.engineering import facility_remaining_capacity, naval_facility_works
 from rules.naval_combat import HIT_POINTS
-from rules.naval_task_groups import group_station_cost, naval_segment
+from rules.naval_task_groups import group_station_cost, naval_segment, ship_departure_fuel, ship_fuel, with_ship_fuel
+from rules.opening_setup import NAVAL_BASING_SIZES
+from rules.port_capture import port_capture, port_repair_ceiling
 
 
 MAGAZINE_CHARGES = 4
 CAPITAL_SHIPS = {"CV", "CVL", "CVLS", "BBV", "BB", "BC"}
 MAJOR_COMBATANTS = {"CVE", "CVES", "CVF", "CVS", "BD", "CAV", "CA", "CL", "CLA", "CLM", "CLV", "CD", "AC", "AMC", "AMCA"}
-SERVICE_KINDS = ("rearm", "seaworthy", "dockyard", "fuel_damage", "emergency_dockyard")
+SERVICE_KINDS = ("rearm", "rearm_aa", "seaworthy", "dockyard", "fuel_damage", "emergency_dockyard")
 GAME_TURN_SERVICE = {"dockyard", "fuel_damage", "emergency_dockyard"}
 DOCKYARD_INITIAL = "initial_administration"
 MAJOR_DOCKYARD_OWNERS = ("Germany", "Italy", "Japan", "France", "United Kingdom", "Soviet Union", "United States")
@@ -33,11 +37,12 @@ def refuel_duration(group):
 
 
 def require_full_departure_ammunition(ships):
-    if any(ship.get(field) for ship in ships for field in ("naval_ammo_spent", "naval_ngs_spent", "naval_torpedo_spent")):
+    if any(ship.get(field) for ship in ships
+           for field in ("naval_ammo_spent", "naval_ngs_spent", "naval_torpedo_spent", "naval_asw_spent", "naval_aa_spent")):
         raise ValueError("Rearm the task group before confirming a Full Supply departure.")
 
 
-def prepare_cruising_leg(group, segment, *, full_supply=False, extended_codes=None):
+def prepare_cruising_leg(group, segment, *, full_supply=False, extended_codes=None, long_sea_time=False):
     """R16a 9.D.4 and 15.X.3. Credit longer range once per sortie."""
     result = dict(group)
     if group["port"]:
@@ -48,9 +53,16 @@ def prepare_cruising_leg(group, segment, *, full_supply=False, extended_codes=No
             if group["fuel"] <= 0:
                 raise ValueError("A full-supply departure requires a reviewed full tank.")
             result["departure_fuel"] = group["fuel"]
+            if group.get("ship_fuel_surplus"):
+                result["ship_departure_fuel"] = {uid: int(ship_fuel(group, uid)) for uid in group["members"]
+                                                if int(ship_fuel(group, uid)) != group["fuel"]}
         result["at_sea_since"] = segment
+        if long_sea_time:
+            result["long_sea_time"] = True
     elif full_supply:
         raise ValueError("Review full supply when the group initially leaves port.")
+    elif long_sea_time:
+        raise ValueError("Confirm the optional eight-segment sea-time rule on departure.")
     if extended_codes is not None:
         idle = 0 if group["port"] else max(0, segment - group["segment"] - 1) * group_station_cost(group)
         if (group.get("extended_supply") or not result.get("departure_fuel") or group["fuel"] <= idle
@@ -61,22 +73,37 @@ def prepare_cruising_leg(group, segment, *, full_supply=False, extended_codes=No
             raise ValueError("Extended Supply needs an eligible group that left port at Full Supply and a fresh naval segment.")
         result["extended_supply"] = True
         # Sailing spends whole SMA points. A remaining half-point buys no extra zone.
-        result["fuel"] += result["departure_fuel"] // 2
+        if result.get("ship_departure_fuel"):
+            result = with_ship_fuel(result, {uid: ship_fuel(result, uid) + ship_departure_fuel(result, uid) // 2
+                                             for uid in result["members"]})
+        else:
+            result["fuel"] += result["departure_fuel"] // 2
     return result
 
 
-def port_fuel_limit(port_type, codes, facility):
+def port_fuel_limit(port_type, codes, facility, *, from_stock=False, restriction=None):
     """Ordinary supplied surface groups under R16a 15.X.6–7 and C16 p23."""
-    if port_type not in FUEL_TRANSFER_LIMITS or facility not in SERVICE_FACILITIES:
+    if not (port_type in FUEL_TRANSFER_LIMITS or from_stock and port_type == "Small Port") or facility not in SERVICE_FACILITIES:
         raise ValueError("Use a verified, supplied Great, Large, or General port.")
     naval_base = facility in ("Naval base", "Naval dockyard")
     if not codes or any(not isinstance(code, str) or not code for code in codes):
         raise ValueError("Review the manifest's ship types before refueling.")
     if {"NSP", "LC", "LB", "SL", "SSF"}.intersection(codes):
         raise ValueError("Transport and submarine refueling uses separate eligibility and timing.")
+    if port_type == "Small Port":
+        if naval_base and not restriction:
+            return 100
+        if (facility == "Magazine" or from_stock and naval_base) and set(codes) <= {"DD", "DE", "DMS", "DEF", "APD"}:
+            return 20
+        raise ValueError("Use a Small Port with a magazine for escorts or a Naval Base or Dockyard.")
     if port_type == "General Port" and not naval_base and CAPITAL_SHIPS.intersection(codes):
         raise ValueError("A capital ship needs a Great or Large port, or a Naval Base or Dockyard.")
-    return FUEL_TRANSFER_LIMITS[port_type][int(naval_base)]
+    effective = restriction.get("grace_port") if restriction else None
+    if effective == "Small Port":
+        if facility != "Magazine" or not set(codes) <= {"DD", "DE", "DMS", "DEF", "APD"}:
+            raise ValueError("The Small Port grace allowance requires a magazine and eligible escorts. Delivered FP can be booked separately.")
+        return 20
+    return FUEL_TRANSFER_LIMITS[effective or port_type][int(naval_base and not restriction)]
 
 
 def emergency_damage(ship_code, protection, hits):
@@ -98,8 +125,8 @@ def service_port_allowed(kind, ship_code, port_type, facility, support=None):
         return facility in {"Naval dockyard", "Shipyard"}
     if kind == "dockyard":
         return facility in REPAIR_FACILITIES
-    if kind == "rearm":
-        if facility not in REARM_FACILITIES:
+    if kind in ("rearm", "rearm_aa"):
+        if kind == "rearm" and facility not in REARM_FACILITIES:
             return False
         if facility in ("Naval base", "Naval dockyard"):
             return ship_code != "SL"
@@ -111,14 +138,15 @@ def service_port_allowed(kind, ship_code, port_type, facility, support=None):
     return False
 
 
-def service_ready(kind, start, roll=None, hits=0, arrived_now=False, *, fuel_damage=0):
+def service_ready(kind, start, roll=None, hits=0, arrived_now=False, *, fuel_damage=0, recovery_until=0):
     if kind == "emergency_dockyard":
         return start[0] + 1
     if kind == "dockyard":
-        return start[0] + roll + hits
+        # Work can first be completed in a naval window after the elapsed time.
+        return start[0] + roll + ceil(hits)
     if kind == "fuel_damage":
         return start[0] + fuel_damage
-    return naval_segment(start) + 1 + arrived_now
+    return max(naval_segment(start) + 1 + arrived_now, recovery_until)
 
 
 def service_mature(work, window):
@@ -150,6 +178,37 @@ def dockyard_capacity_check(entries, row):
     if job not in DOCKYARD_CAPACITY_WORK or operation == "complete" and job == "emergency_dockyard":
         return
     turn = row["window"][0]
+    site, facility = tuple(row["site"]), row.get("facility")
+    state = naval_facility_works(entries).get((site, facility))
+    capture = port_capture(entries, site) if row.get("side") else None
+    if operation != "complete" and (state or capture and row["side"] == capture[1]):
+        if state:
+            repair, _ = facility_remaining_capacity(state, turn)
+        else:
+            repair = {"Shipbuilding centre": 24, "Naval base": 12, "Naval dockyard": 6, "Magazine": 0}.get(facility)
+            if repair is None:
+                raise ValueError("Review the captured shipyard's printed repair capacity before assigning work.")
+        if capture and capture[1] == row.get("side"):
+            repair = port_repair_ceiling(entries, site, row["side"], turn, repair)
+        active = {}
+        for entry in entries:
+            if entry["kind"] != "naval_port_service":
+                continue
+            previous = entry["payload"]
+            if tuple(previous["site"]) != site or previous.get("facility") != facility:
+                continue
+            snapshot = previous["counter_changes"][0]
+            uid = snapshot["before"]["unit_id"]
+            if previous["operation"] in DOCKYARD_CAPACITY_WORK:
+                active[uid] = NAVAL_BASING_SIZES.get(previous["ship_code"], 0)
+            elif previous["operation"] == "complete":
+                active.pop(uid, None)
+        repair -= sum(active.values())
+        needed = NAVAL_BASING_SIZES.get(row.get("ship_code"))
+        if needed is None:
+            raise ValueError("Review the vessel's C16 p10 SP size to use this facility's available repair capacity.")
+        if needed > repair:
+            raise ValueError(f"This facility has {repair} repair SP available for a {needed} SP vessel.")
     for entry in entries:
         if entry["kind"] != "naval_port_service":
             continue
@@ -180,6 +239,10 @@ def complete_service(unit):
         after.pop("naval_ammo_spent", None)
         after.pop("naval_ngs_spent", None)
         after.pop("naval_torpedo_spent", None)
+        after.pop("naval_asw_spent", None)
+        after.pop("naval_aa_spent", None)
+    elif work["kind"] == "rearm_aa":
+        after.pop("naval_aa_spent", None)
     elif work["kind"] == "seaworthy":
         after.pop("naval_emergency_required", None)
         after["naval_seaworthy_hits"] = unit["naval_hits"]

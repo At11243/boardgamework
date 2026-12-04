@@ -2,7 +2,7 @@
 from game.action_history import append_event
 from game.naval_spotting import NavalSpotting
 from game.naval_task_groups import NavalTaskGroups
-from rules.naval_intelligence import NIM_AGENCIES, NIM_PHASE, NavalIntelligenceContacts, nim_kind, nim_result
+from rules.naval_intelligence import NIM_AGENCIES, NIM_PHASE, NavalIntelligenceContacts, nim_kind, nim_result, nim_submarine_allowance
 from rules.turn_sequence import phasing_side
 
 
@@ -44,11 +44,28 @@ class NavalIntelligence:
         die = view.dice_service.roll("1D10", purpose="Naval National Intelligence Means", manual_faces=manual_faces)
         result = nim_result(agency, side, year, month, die["value"])
         self._record("naval_nim", {"window": window, "side": side, "agency": agency, "year": year, "month": month,
-                                   "ruling": ruling.strip(), "roll": die, **result},
+                                   "ruling": ruling.strip(), "roll": die, **result,
+                                   "submarine_allowance": nim_submarine_allowance(agency, year, result["result"])},
                      f"Naval intelligence · {NIM_AGENCIES[agency][0]} · {result['result']}")
         return result
 
     def targets(self, category, side):
+        if category == "submarine":
+            from game.submarine_patrol import frozen_port, patrol_book
+
+            states, pairs = patrol_book(self.view)
+            window, ledger = self.view.movement_window(), self.ledger()
+            candidates = {}
+            for uid, state in states.items():
+                if not state["active"] or state["side"] == side or uid in pairs.values():
+                    continue
+                members = [uid, pairs[uid]] if uid in pairs else [uid]
+                if (ledger.submarine_contact(window, side, members)
+                        or any(frozen_port(self.view, tuple(states[member]["home"])) for member in members)):
+                    continue
+                names = " + ".join(self.view.units[member]["name"] for member in members)
+                candidates[uid] = {"name": f"{names} | {state['zone']}", "members": members, "zone": state["zone"]}
+            return candidates
         spotted = NavalSpotting(self.view).spotted_groups(side)
         sides = {row["group_id"]: row["side"] for row in self.groups.entries()}
         return {uid: state for uid, state in self.groups.states().items()
@@ -57,7 +74,13 @@ class NavalIntelligence:
     def assign(self, search_id, category, *, ruling, group=None, site=None):
         window, side = self._require_initial_phase(ruling)
         targets = self.targets(category, side)
-        if group is not None:
+        if category == "submarine":
+            if group not in targets:
+                raise ValueError("Choose an eligible unspotted opposing submarine patrol.")
+            target = targets[group]
+            action = {"operation": "submarine", "patrol": target["members"], "zone": target["zone"]}
+            name = target["name"]
+        elif group is not None:
             if group not in targets:
                 raise ValueError("Choose an unspotted group of the allotted type on the opposing side.")
             action = {"operation": "group", "group_id": group}

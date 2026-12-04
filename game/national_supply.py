@@ -9,7 +9,7 @@ from game.swedish_supply_data import (
     SWEDISH_NORTHERN_CROSSINGS, SWEDISH_SAVED_GAUGE_CONFLICTS, SWEDISH_SOURCES, SWEDISH_SOURCE_CROSSINGS,
     TORNIO_CROSSING,
 )
-from rules.national_supply import source_eligibility
+from rules.national_supply import SOURCE_ROSTER, source_eligibility, validate_source_roster
 from rules.rail import NATIONAL_GAUGES, rail_segment
 from rules.sides import nationality_key
 
@@ -99,29 +99,130 @@ def _friendly_owner(view, key, side, *, neutral_nation=None):
     return None if recorded is None else recorded == side
 
 
-def _rail_linked_cities(view, site, side, gauge, peer_sites, required, *, neutral_nation=None):
+def source_rosters(view):
+    history = getattr(view, "action_history", {"entries": (), "cursor": 0})
+    return {entry["payload"]["nation"]: entry["payload"] for entry in history["entries"][:history["cursor"]]
+            if entry["kind"] == SOURCE_ROSTER}
+
+
+def source_nation(nation):
+    label = nationality_key(nation or "")
+    return _DEFAULT_SOURCE_NATIONS.get(label, {"finnish": "finland", "swedish": "sweden"}.get(label, label))
+
+
+def source_candidates(view, nation):
+    nation = source_nation(nation)
+    if row := source_rosters(view).get(nation):
+        return {tuple(city["site"]): city["name"] for city in row["cities"]
+                if row["required_peers"] is None or city["designated"]}
+    if nation == "finland":
+        return FINNISH_SOURCES
+    if nation == "sweden":
+        return SWEDISH_SOURCES
+    return {key: name.title() for key, (name, _) in _home_city_sites(view, nation).items()}
+
+
+def record_source_roster(view, nation, cities, *, gauge, complete, citation, required_peers=None):
+    from game.action_history import append_event, field_site
+    from maps.hex_model import is_playable_hex
+
+    if not view.board_records or view.history_blocked():
+        raise ValueError("Load the campaign and finish the active map operation before recording source evidence.")
+    nation = source_nation(nation)
+    roster = {source_nation(item["name"]) for item in view.player_setup["nations"] if item.get("kind") != "control_group"}
+    if nation not in roster:
+        raise ValueError("Select a nation in the campaign roster.")
+    existing = source_rosters(view).get(nation, {})
+    row = validate_source_roster({**existing, "nation": nation, "cities": cities, "gauge": gauge, "complete": complete,
+                                  "citation": citation.strip(), "required_peers": required_peers},
+                                 lambda key: field_site(key, view.canonical_hex_key))
+    prior_cities = {tuple(city["site"]): city for city in existing.get("cities", ())}
+    for city in row["cities"]:
+        site = tuple(city["site"])
+        if site[0] not in view.board_records or not is_playable_hex(*site) or (site not in view.map_definitions and site not in view.hexes):
+            raise ValueError("Choose a mapped homeland location for each city or named source.")
+        home = _home_nation(site, view.map_definitions.get(site, {}))
+        if home and source_nation(home) != nation and not city.get("external"):
+            raise ValueError(f"{city['name']} is in another nation's starting territory.")
+        for key, value in prior_cities.get(site, {}).items():
+            if key not in ("external", "external_owned"):
+                city.setdefault(key, value)
+    if row != existing:
+        append_event(view.action_history, SOURCE_ROSTER, row, f"Reviewed {nation.title()} national supply sources")
+        view.history_changed.emit()
+    return row
+
+
+def national_supply_gauge(view, nation):
+    row = source_rosters(view).get(source_nation(nation))
+    return row["gauge"] if row else NATIONAL_GAUGES.get(source_nation(nation))
+
+
+def _roster_supply_status(view, row, site, side):
+    sites = {tuple(city["site"]): city["name"].casefold() for city in row["cities"]}
+    cities, capital, designated = {}, None, set()
+    for record in row["cities"]:
+        key = tuple(record["site"])
+        name = sites[key]
+        city = cities.setdefault(name, {"size": record["size"], "owners": []})
+        owner = _friendly_owner(view, key, side, neutral_nation=row["nation"] if side == "neutral" else None)
+        if record.get("external") and not record["external_owned"]:
+            owner = False
+        city["owners"].append(owner)
+        if record["capital"]:
+            capital = name
+        if record["designated"]:
+            designated.add(name)
+    for city in cities.values():
+        owners = city.pop("owners")
+        city["friendly"] = False if False in owners else None if None in owners else True
+    candidate = sites.get(site)
+    options = {"capital": capital, "roster_complete": row["complete"], "political_rules_checked": True,
+               "political_rule": (designated, row["required_peers"]) if row["required_peers"] is not None else None}
+    initial = source_eligibility(candidate, cities, set(), **options)
+    if initial[0] != "unknown" or candidate is None or cities[candidate]["friendly"] is not True:
+        return initial
+    peers = {key: city for key, city in sites.items() if city != candidate and cities[city]["friendly"] is True}
+    linked, complete = _rail_linked_cities(view, site, side, row["gauge"], peers, None,
+                                         neutral_nation=row["nation"] if side == "neutral" else None,
+                                         report_completeness=True)
+    return source_eligibility(candidate, cities, {frozenset((candidate, peer)) for peer in linked},
+                              rail_complete=complete, **options)
+
+
+def _rail_linked_cities(view, site, side, gauge, peer_sites, required, *, neutral_nation=None, report_completeness=False):
     """Return distinct rail-linked peer cities using current campaign conditions."""
-    if not peer_sites:
+    if not peer_sites and not report_completeness:
         return set()
     rail = RailNetwork(view)
     found, reached = set(), {site}
     pending = deque([site])
-    while pending and len(found) < required:
+    complete = True
+    while pending and (required is None or len(found) < required):
         start = pending.popleft()
+        if report_completeness and getattr(view, "map_definitions", {}).get(start, {}).get("transport_review_status") != "Verified":
+            complete = False
         for end, kind in rail.links.get(start, ()):
-            if end in reached or _friendly_owner(view, end, side, neutral_nation=neutral_nation) is not True:
+            if end in reached:
+                continue
+            owner = _friendly_owner(view, end, side, neutral_nation=neutral_nation)
+            if owner is None:
+                complete = False
+            if owner is not True:
                 continue
             use = reviewed_supply_rail_use(rail, start, end, kind)
+            if use is None or use.pending:
+                complete = False
             if use is None or use.supply or use.gauge != gauge:
                 continue
             if end in peer_sites:
                 found.add(peer_sites[end])
             reached.add(end)
             pending.append(end)
-    return found
+    return (found, complete) if report_completeness else found
 
 
-def reviewed_supply_rail_use(rail, start, end, kind):
+def reviewed_supply_rail_use(rail, start, end, kind, *, support_side=None):
     segment = rail_segment(start, end, kind)
     if segment in SWEDISH_SAVED_GAUGE_CONFLICTS:
         crossing = SWEDISH_NORTHERN_CROSSINGS[rail_segment(start, end, "Low Capacity Railway")]
@@ -130,7 +231,7 @@ def reviewed_supply_rail_use(rail, start, end, kind):
     if crossing:
         return rail.state.use(start, end, kind, crossing=crossing, printed_bridge="intact")
     if rail.reviewed(start, end):
-        return rail.use(start, end, kind)
+        return rail.use(start, end, kind, support_side=support_side) if support_side else rail.use(start, end, kind)
     return None
 
 
@@ -192,13 +293,14 @@ def _default_supply_status(view, nation, site, side):
 def national_supply_status(view, nation, site, side, *, general_supply=False):
     """Return a ruling for a supported national source, or None for manual review."""
     label = nationality_key(nation or "")
+    nation_id = source_nation(label)
+    if general_supply and nation_id == "slovakia" and side == "axis" and _home_nation(site, view.map_definitions.get(site, {})) == "germany":
+        status, reason = national_supply_status(view, "germany", site, side)
+        return status, (f"German General Supply for Slovak forces. {reason} "
+                        "Confirm applicable restrictions east of the Inter-Polish Border (R16a 17.C.4.e.viii).")
+    if row := source_rosters(view).get(nation_id):
+        return _roster_supply_status(view, row, site, side)
     if home := _DEFAULT_SOURCE_NATIONS.get(label):
-        # R16a 17.B.5.d and the Minor Axis OB p38 allow German General Supply for Slovak forces.
-        if (general_supply and home == "slovakia" and side == "axis"
-                and _home_nation(site, view.map_definitions.get(site, {})) == "germany"):
-            status, reason = _default_supply_status(view, "germany", site, side)
-            return status, (f"German General Supply for Slovak forces. {reason} "
-                            "Confirm applicable restrictions east of the Inter-Polish Border (R16a 17.C.4.e.viii).")
         return _default_supply_status(view, home, site, side)
     if label in ("sweden", "swedish"):
         return _named_supply_status(view, site, side, SWEDISH_SOURCES, 2, "standard", neutral_nation="sweden")

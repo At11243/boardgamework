@@ -1,0 +1,1566 @@
+{
+  "source": "native_visual_20261203_target29129",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Original calibrated campaign art, reviewed against UICFB PDF page 4. Matching v2 terrain predictions are supporting evidence. Local paired native strips preserve the distinction between shared river ribbons and nearby water or weather ink. Transport approaches were confirmed where pending.",
+  "manifest": "tmp\\target29129\\native_wadi_census_a-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 28717,
+    "terrain_verified": 29155,
+    "details_verified": 28744,
+    "transport_verified": 30205
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 28719,
+    "terrain_verified": 29157,
+    "details_verified": 28746,
+    "transport_verified": 30207
+  },
+  "backup": "mapping_backups\\before-native-20261203-target29129-native_wadi_census_a-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        27,
+        26
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "hexsides": {
+          "4": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "3": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CD",
+        "hexsides": {
+          "4": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "3": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "2": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        28,
+        27
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "hexsides": {
+          "0": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Wadi"
+          },
+          "1": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Iran"
+      },
+      "after": {
+        "weather_zone": "CD",
+        "hexsides": {
+          "0": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Wadi"
+          },
+          "1": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "5": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Iran",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261203_target29129",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261203_target29129",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261203_target29129"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        10,
+        57
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "3": {
+            "waterway": "Wadi"
+          }
+        }
+      },
+      "after": {
+        "weather_zone": "CD",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "3": {
+            "waterway": "Wadi"
+          }
+        },
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Sandy Desert"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261203_target29129",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261203_target29129",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261203_target29129"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        10,
+        57
+      ],
+      "panel": 1,
+      "sheet": "wadicensus-sweep-12-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "93a06d8c87db44bc9d4afbc4e0ab1a5497fc51bcdf75a7957e1289ca6773029b",
+      "terrain": [
+        "Sandy Desert"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        2,
+        2,
+        4,
+        1,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "3": "Wadi"
+      },
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [
+        {
+          "side": 3,
+          "neighbor_key": [
+            "Map 12",
+            "FB-SE",
+            11,
+            56
+          ],
+          "neighbor_side": 0,
+          "field": "waterway",
+          "value": "Wadi"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        28,
+        27
+      ],
+      "panel": 6,
+      "sheet": "wadicensus-sweep-12-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "93a06d8c87db44bc9d4afbc4e0ab1a5497fc51bcdf75a7957e1289ca6773029b",
+      "terrain": [
+        "Hills"
+      ],
+      "surface": "Land",
+      "borders": {
+        "0": "International Border",
+        "1": "International Border",
+        "5": "International Border"
+      },
+      "widths": [
+        13,
+        13,
+        1,
+        2,
+        3,
+        12
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "0": "Minor River",
+        "1": "Minor River",
+        "4": "Wadi",
+        "5": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          0,
+          8
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [
+        {
+          "side": 0,
+          "neighbor_key": [
+            "Map 12",
+            "FB-RE",
+            27,
+            27
+          ],
+          "neighbor_side": 3,
+          "label": "International Border"
+        },
+        {
+          "side": 1,
+          "neighbor_key": [
+            "Map 12",
+            "FB-RE",
+            28,
+            28
+          ],
+          "neighbor_side": 4,
+          "label": "International Border"
+        },
+        {
+          "side": 5,
+          "neighbor_key": [
+            "Map 12",
+            "FB-RE",
+            27,
+            26
+          ],
+          "neighbor_side": 2,
+          "label": "International Border"
+        }
+      ],
+      "observations": [
+        {
+          "side": 0,
+          "neighbor_key": [
+            "Map 12",
+            "FB-RE",
+            27,
+            27
+          ],
+          "neighbor_side": 3,
+          "field": "waterway",
+          "value": "Minor River"
+        },
+        {
+          "side": 1,
+          "neighbor_key": [
+            "Map 12",
+            "FB-RE",
+            28,
+            28
+          ],
+          "neighbor_side": 4,
+          "field": "waterway",
+          "value": "Minor River"
+        },
+        {
+          "side": 4,
+          "neighbor_key": [
+            "Map 12",
+            "FB-RE",
+            28,
+            26
+          ],
+          "neighbor_side": 1,
+          "field": "waterway",
+          "value": "Wadi"
+        },
+        {
+          "side": 5,
+          "neighbor_key": [
+            "Map 12",
+            "FB-RE",
+            27,
+            26
+          ],
+          "neighbor_side": 2,
+          "field": "waterway",
+          "value": "Minor River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "23bb223f3787cbf239086bfc6f6efab557a751240263e134a288dc9e98d3b7a7",
+  "transport_sha256": "e9dc8436f9928f016018524370effb4b31a035212f14ed1731474978646b50ac",
+  "direct_native_evidence": [
+    {
+      "key": [
+        "Map 12",
+        "FB-SE",
+        10,
+        57
+      ],
+      "terrain": [
+        "Sandy Desert"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "waterways": {
+        "3": "Wadi"
+      },
+      "high_mountains": [],
+      "settlement": null,
+      "inspect_for_unrecorded_site": true,
+      "compact_lake_spans": false,
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "exact_source": {
+        "fresh_calibrated_source": {
+          "file": "assets\\maps\\Map 12.FBMN.png",
+          "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+        },
+        "needs_direct_visual_signoff": true
+      },
+      "preflight_width": {},
+      "preflight_water": {
+        "0": [
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 12",
+              "FB-SE",
+              10,
+              57
+            ],
+            "side": 0,
+            "bank": {
+              "side": 0,
+              "depth": 37,
+              "endpoint_margin": 3,
+              "banks": [
+                {
+                  "flank": 0,
+                  "near_pixels": 1150,
+                  "far_pixels": 290,
+                  "max_depth": 37,
+                  "far_span": 51
+                },
+                {
+                  "flank": 1,
+                  "near_pixels": 1216,
+                  "far_pixels": 507,
+                  "max_depth": 37,
+                  "far_span": 68
+                }
+              ],
+              "source_strip_sha256": "9b8112254ceebedbc91f2097b4a6a32656b79f500e17473b41e28e59fdfc9925"
+            },
+            "source_sha256": "5f7833546d861f1acd602f2d74f992e714ea9cbb8cd67b901409bfd5b3c9a07f"
+          },
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 12",
+              "FB-SE",
+              9,
+              57
+            ],
+            "side": 3,
+            "bank": {
+              "side": 3,
+              "depth": 37,
+              "endpoint_margin": 3,
+              "banks": [
+                {
+                  "flank": 0,
+                  "near_pixels": 1216,
+                  "far_pixels": 507,
+                  "max_depth": 37,
+                  "far_span": 68
+                },
+                {
+                  "flank": 1,
+                  "near_pixels": 1150,
+                  "far_pixels": 290,
+                  "max_depth": 37,
+                  "far_span": 51
+                }
+              ],
+              "source_strip_sha256": "f219f9d6ad43dc11fbd2119b8007d9afe21aa26b788c71d8a6a10805f5ea9174"
+            },
+            "source_sha256": "e5ca94c441bd6ce1d8235294537414c5f33b2dc7aa1da56267b6f94fe0056842"
+          }
+        ],
+        "1": [
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 12",
+              "FB-SE",
+              10,
+              57
+            ],
+            "side": 1,
+            "bank": {
+              "side": 1,
+              "depth": 37,
+              "endpoint_margin": 3,
+              "banks": [
+                {
+                  "flank": 1,
+                  "near_pixels": 521,
+                  "far_pixels": 486,
+                  "max_depth": 37,
+                  "far_span": 62
+                }
+              ],
+              "source_strip_sha256": "ddc5287f39272fb8360c569b42e8fb2060f2eedc275afc6dfe5f5339924a5907"
+            },
+            "source_sha256": "5e64c84113fad858789f03b59622d37c7e2602a07b39c62196c88f385a12c06f"
+          },
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 12",
+              "FB-SE",
+              10,
+              58
+            ],
+            "side": 4,
+            "bank": {
+              "side": 4,
+              "depth": 37,
+              "endpoint_margin": 3,
+              "banks": [
+                {
+                  "flank": 0,
+                  "near_pixels": 521,
+                  "far_pixels": 486,
+                  "max_depth": 37,
+                  "far_span": 62
+                }
+              ],
+              "source_strip_sha256": "74f03003d1b5a78272a03238e5ba12567aca72f6db63bca85394c74917da9319"
+            },
+            "source_sha256": "07edd80d3f30f595bc6d25273d6a5b8f3df747ca4ee5645ef7c4629fc61f7619"
+          }
+        ],
+        "4": [
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 12",
+              "FB-SE",
+              10,
+              57
+            ],
+            "side": 4,
+            "bank": {
+              "side": 4,
+              "connected_water_body": [
+                [
+                  788,
+                  636,
+                  49,
+                  51
+                ],
+                [
+                  898,
+                  974,
+                  74,
+                  62
+                ]
+              ],
+              "land_pixels": 879,
+              "exact_water_fraction": 0.7534,
+              "source_strip_sha256": "62bed9264fe7b059a684615c7f7a22c7b1d17474686757a979ff611e09f1b15a"
+            },
+            "source_sha256": "37dbcc76036a8174c171a7b7b8c0d05301213b6bdf7ded80016d5a7e56289cbe"
+          },
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 12",
+              "FB-SE",
+              10,
+              56
+            ],
+            "side": 1,
+            "bank": {
+              "side": 1,
+              "connected_water_body": [
+                [
+                  898,
+                  974,
+                  74,
+                  62
+                ],
+                [
+                  788,
+                  636,
+                  49,
+                  51
+                ]
+              ],
+              "land_pixels": 879,
+              "exact_water_fraction": 0.7534,
+              "source_strip_sha256": "2fc66cb53d0729c53e2f807ca76ee6fb2530a65bdccbda4cabd7217065beff5a"
+            },
+            "source_sha256": "4880cff623462ce50b413ace79c75c80e5cd8783455700f04ee1b257c9b2aa58"
+          }
+        ],
+        "5": [
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 12",
+              "FB-SE",
+              10,
+              57
+            ],
+            "side": 5,
+            "bank": {
+              "side": 5,
+              "depth": 37,
+              "endpoint_margin": 3,
+              "banks": [
+                {
+                  "flank": 0,
+                  "near_pixels": 1147,
+                  "far_pixels": 552,
+                  "max_depth": 37,
+                  "far_span": 68
+                },
+                {
+                  "flank": 1,
+                  "near_pixels": 1259,
+                  "far_pixels": 491,
+                  "max_depth": 37,
+                  "far_span": 64
+                }
+              ],
+              "source_strip_sha256": "1dd722c314af299d3ff9ec836eb60999c7285071875dcfe050f588c66d5e5e5b"
+            },
+            "source_sha256": "c329f014d7dffbf715eac5230379a1f67cdd87d5d742c796a722130c3c8151ef"
+          },
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 12",
+              "FB-SE",
+              9,
+              56
+            ],
+            "side": 2,
+            "bank": {
+              "side": 2,
+              "depth": 37,
+              "endpoint_margin": 3,
+              "banks": [
+                {
+                  "flank": 0,
+                  "near_pixels": 1259,
+                  "far_pixels": 491,
+                  "max_depth": 37,
+                  "far_span": 64
+                },
+                {
+                  "flank": 1,
+                  "near_pixels": 1147,
+                  "far_pixels": 552,
+                  "max_depth": 37,
+                  "far_span": 68
+                }
+              ],
+              "source_strip_sha256": "90355e950b231d43f993451513da0438e39386ffa1cbe76e89da660eb7002e65"
+            },
+            "source_sha256": "2365f49cddb3dce31e9cc543e36797405d38758011b91d6145fb96a542dbd703"
+          }
+        ]
+      },
+      "positive_river": {
+        "3": [
+          {
+            "key": [
+              "Map 12",
+              "FB-SE",
+              10,
+              57
+            ],
+            "side": 3,
+            "method": "Native calibrated teal Wadi",
+            "teal_width": 6,
+            "source_sha256": "75a4b1437fbf65fae488a2d46e94e590f9cd33934c5af140c60f3966e42e5785"
+          },
+          {
+            "key": [
+              "Map 12",
+              "FB-SE",
+              11,
+              56
+            ],
+            "side": 0,
+            "method": "Native calibrated teal Wadi",
+            "teal_width": 6,
+            "source_sha256": "ece96a849f1eda7a32fbf8b2d3ce78f8a841edf379105dc2e9945bf9640768be"
+          }
+        ]
+      },
+      "positive_border": {},
+      "positive_high": {},
+      "verified_lake_spans": null,
+      "surface_resolution": null,
+      "river_corrections": {},
+      "coast_corrections": {},
+      "weather_corrections": {},
+      "expected_terrain": [
+        "Sandy Desert"
+      ],
+      "number": "1536",
+      "clipped": false,
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "v2": {
+        "key": [
+          "Map 12",
+          "FB-SE",
+          10,
+          57
+        ],
+        "labels": [],
+        "confidence": 0.5155807733535767,
+        "margin": 0.03116154670715332,
+        "status": "deferred",
+        "review_priority_reasons": [
+          "terrain_review_pending",
+          "details_review_pending",
+          "transport_review_pending",
+          "missing_or_unknown_terrain"
+        ]
+      },
+      "known_site": null,
+      "source_saved": {
+        "weather_zone": "CD",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "3": {
+            "waterway": "Wadi"
+          }
+        }
+      },
+      "question_water": {
+        "3": [
+          {
+            "key": [
+              "Map 12",
+              "FB-SE",
+              10,
+              57
+            ],
+            "side": 3,
+            "method": "Native calibrated teal Wadi",
+            "teal_width": 6,
+            "source_sha256": "75a4b1437fbf65fae488a2d46e94e590f9cd33934c5af140c60f3966e42e5785"
+          },
+          {
+            "key": [
+              "Map 12",
+              "FB-SE",
+              11,
+              56
+            ],
+            "side": 0,
+            "method": "Native calibrated teal Wadi",
+            "teal_width": 6,
+            "source_sha256": "ece96a849f1eda7a32fbf8b2d3ce78f8a841edf379105dc2e9945bf9640768be"
+          }
+        ]
+      },
+      "question_transport": [],
+      "saved_transport_sides": {},
+      "paired_native_transport": {
+        "0": [
+          {
+            "key": [
+              "Map 12",
+              "FB-SE",
+              10,
+              57
+            ],
+            "side": 0,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "bcc23f224d2e23fc4422f6bfd8ee8b15e6b045159595b3e57675bb75e01de931"
+          },
+          {
+            "key": [
+              "Map 12",
+              "FB-SE",
+              9,
+              57
+            ],
+            "side": 3,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "61dd7918bc8f5f4c03d7f45600b72a30af3b4d4af5ccf8bb874ebf4597e7120a"
+          }
+        ],
+        "1": [
+          {
+            "key": [
+              "Map 12",
+              "FB-SE",
+              10,
+              57
+            ],
+            "side": 1,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "b2d4e42916a739a4e65b5f6bbb0bdeeeb3fe68d5f6a9041fa11d767a241bd70c"
+          },
+          {
+            "key": [
+              "Map 12",
+              "FB-SE",
+              10,
+              58
+            ],
+            "side": 4,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "49d2504992657d659a759f5c6ab6052976278c15c31e6ca34a94989f5bce86f3"
+          }
+        ],
+        "2": [
+          {
+            "key": [
+              "Map 12",
+              "FB-SE",
+              10,
+              57
+            ],
+            "side": 2,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "c8593ddd195dfd745cbb49401839f7438749f8719eee7570a2d09d0f14c2549d"
+          },
+          {
+            "key": [
+              "Map 12",
+              "FB-SE",
+              11,
+              57
+            ],
+            "side": 5,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "7026f93741f7f3510e19d9bd71142ff3b03c8a08951b91e1aa22d7e4503fcad1"
+          }
+        ],
+        "3": [
+          {
+            "key": [
+              "Map 12",
+              "FB-SE",
+              10,
+              57
+            ],
+            "side": 3,
+            "vertex_score": 0.153846,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "833c9abf10f697beab9c985359b8a9ab33846e0f9b120106319d949f61e58fef"
+          },
+          {
+            "key": [
+              "Map 12",
+              "FB-SE",
+              11,
+              56
+            ],
+            "side": 0,
+            "vertex_score": 0.153846,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "c5d0530a5210bd0f0aeb191e83154e9396751f8ecddca5828b8c999192c3bbf5"
+          }
+        ],
+        "4": [
+          {
+            "key": [
+              "Map 12",
+              "FB-SE",
+              10,
+              57
+            ],
+            "side": 4,
+            "vertex_score": 0.384615,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "572b56072a3d145c3a4f291de21a94859d4f89beb2d9d882c1c2b2e9befb5bd8"
+          },
+          {
+            "key": [
+              "Map 12",
+              "FB-SE",
+              10,
+              56
+            ],
+            "side": 1,
+            "vertex_score": 0.384615,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "649c0788778f962c75a4128d0b1552c05db204a407919ca01951c5f21e65bbc6"
+          }
+        ],
+        "5": [
+          {
+            "key": [
+              "Map 12",
+              "FB-SE",
+              10,
+              57
+            ],
+            "side": 5,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "570cdc65c087ecc0f546ae4794989d9b5ebf5058e96c2036e27c8b22586e9af6"
+          },
+          {
+            "key": [
+              "Map 12",
+              "FB-SE",
+              9,
+              56
+            ],
+            "side": 2,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "a837d5f209e9bc891ac69267516ef684e593920cb53935da9e661e253ceb1481"
+          }
+        ]
+      },
+      "panel": 1,
+      "direct_signoff": {
+        "transport": {},
+        "water": {
+          "3": "Wadi"
+        },
+        "source_review_page": "priority-wadicensus-01.png"
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        28,
+        27
+      ],
+      "terrain": [
+        "Hills"
+      ],
+      "surface": "Land",
+      "borders": {
+        "0": "International Border",
+        "1": "International Border",
+        "5": "International Border"
+      },
+      "waterways": {
+        "0": "Minor River",
+        "1": "Minor River",
+        "4": "Wadi",
+        "5": "Minor River"
+      },
+      "high_mountains": [],
+      "settlement": null,
+      "inspect_for_unrecorded_site": false,
+      "compact_lake_spans": false,
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "exact_source": {
+        "fresh_calibrated_source": {
+          "file": "assets\\maps\\Map 12.FBMN.png",
+          "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+        },
+        "needs_direct_visual_signoff": true
+      },
+      "preflight_width": {},
+      "preflight_water": {},
+      "positive_river": {
+        "0": [
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              28,
+              27
+            ],
+            "side": 0,
+            "source_sha256": "d8adfc6669e744470732400b535cdb8dd140cb56913873dfcc637d09ec4d855d",
+            "effective_width": 8,
+            "coverage": 0.893333,
+            "candidate_kind": "Minor River",
+            "method": "interrupted ribbon carrying native pigment",
+            "overlap": 1.0
+          },
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              27,
+              27
+            ],
+            "side": 3,
+            "source_sha256": "11a232408ba1643985eb677af786ec9137401bbbd3de8755ca3d788940e1a6a6",
+            "effective_width": 8,
+            "coverage": 0.893333,
+            "candidate_kind": "Minor River",
+            "method": "interrupted ribbon carrying native pigment",
+            "overlap": 1.0
+          }
+        ],
+        "1": [
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              28,
+              27
+            ],
+            "side": 1,
+            "native_strip_sha256": "041bca57e8c1a4261b9407d6cf57c5effecbaf748628064bfe9ae49979b1547e",
+            "sample_depth": 28,
+            "endpoint_margin": 2,
+            "measured_widths": [
+              0,
+              8
+            ],
+            "exact_blue_band_width": 8.0,
+            "exact_blue_coverage": 0.9859154929577465,
+            "method": "connected original ribbon"
+          },
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              28,
+              28
+            ],
+            "side": 4,
+            "native_strip_sha256": "8ffd04a75a08161f7fb8afde542e93a100b60a24db6c288e6f8428c7254fa540",
+            "sample_depth": 28,
+            "endpoint_margin": 2,
+            "measured_widths": [
+              0,
+              8
+            ],
+            "exact_blue_band_width": 8.0,
+            "exact_blue_coverage": 0.9859154929577465,
+            "method": "connected original ribbon"
+          }
+        ],
+        "4": [
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              28,
+              27
+            ],
+            "side": 4,
+            "method": "Native calibrated teal Wadi",
+            "teal_width": 5,
+            "source_sha256": "328a4ac6a80e5b21943cd246a99caf81aab209f3a9fca0fab830258510f4aff2"
+          },
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              28,
+              26
+            ],
+            "side": 1,
+            "method": "Native calibrated teal Wadi",
+            "teal_width": 5,
+            "source_sha256": "f59246c4c4ca9094652399647b3db33c5123d736c23057599415ee2cde8d277b"
+          }
+        ],
+        "5": [
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              28,
+              27
+            ],
+            "side": 5,
+            "method": "native river width requiring direct visual inspection",
+            "source_sha256": "f2fc044ef23d09b4ff58e05fcc3c7cf43b6fad8a3667eebff4fb5f481d395d5c",
+            "candidate_median_width": 8.0,
+            "native_occupied_columns": 67,
+            "candidate_kind": "Minor River",
+            "paired_blue_overlap": 1.0
+          },
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              27,
+              26
+            ],
+            "side": 2,
+            "method": "native river width requiring direct visual inspection",
+            "source_sha256": "0d5fec09a204233d1bd1cde8a86fd08c26dce947d5877cb860909af65120e55f",
+            "candidate_median_width": 8.0,
+            "native_occupied_columns": 67,
+            "candidate_kind": "Minor River",
+            "paired_blue_overlap": 1.0
+          }
+        ]
+      },
+      "positive_border": {
+        "0": [
+          {
+            "accepted": true,
+            "coverage": 1.0,
+            "native_span_pixels": [
+              75
+            ],
+            "source_strip_sha256": "5c2d63d9e59f8bc9ee76ff41f7923f3b70fc101a7c9ec8a6133a3b3008086e8d"
+          },
+          {
+            "accepted": true,
+            "coverage": 1.0,
+            "native_span_pixels": [
+              75
+            ],
+            "source_strip_sha256": "74c8d243b7b75a8a4fcec5dd7a70cc5ef61c665535003fb9ed1d5165188d8c57"
+          }
+        ],
+        "1": [
+          {
+            "accepted": true,
+            "coverage": 1.0,
+            "native_span_pixels": [
+              75
+            ],
+            "source_strip_sha256": "457be8aeb046b9b480d1f4ef51e397f29f94a78435dac618c6c87279ef5d7c0e"
+          },
+          {
+            "accepted": true,
+            "coverage": 1.0,
+            "native_span_pixels": [
+              75
+            ],
+            "source_strip_sha256": "64a2deaf72d746e4cc3f3daa08a440f809de3f0c67ca0d6c66111f1b18e88945"
+          }
+        ],
+        "5": [
+          {
+            "accepted": true,
+            "coverage": 0.64,
+            "native_span_pixels": [
+              24,
+              24
+            ],
+            "source_strip_sha256": "f9de207d06ce055ed73ce04111fc8fcddd603affd3093d1af00fcc28b338c83c"
+          },
+          {
+            "accepted": true,
+            "coverage": 0.64,
+            "native_span_pixels": [
+              24,
+              24
+            ],
+            "source_strip_sha256": "08bc0e72e1ffa82d3d4a4e2d91d76f62628d44173d09601003f428a6f81ebd1e"
+          }
+        ]
+      },
+      "positive_high": {},
+      "verified_lake_spans": null,
+      "surface_resolution": null,
+      "river_corrections": {},
+      "coast_corrections": {},
+      "weather_corrections": {},
+      "expected_terrain": [
+        "Hills"
+      ],
+      "number": "1518",
+      "clipped": false,
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "v2": {
+        "key": [
+          "Map 12",
+          "FB-RE",
+          28,
+          27
+        ],
+        "labels": [
+          "Hills"
+        ],
+        "confidence": 0.7119576930999756,
+        "margin": 0.42391538619995117,
+        "status": "deferred",
+        "review_priority_reasons": [
+          "terrain_review_pending",
+          "details_review_pending",
+          "transport_review_pending",
+          "missing_or_unknown_terrain"
+        ]
+      },
+      "known_site": null,
+      "source_saved": {
+        "weather_zone": "CD",
+        "hexsides": {
+          "0": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Wadi"
+          },
+          "1": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Iran"
+      },
+      "question_water": {
+        "0": [
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              28,
+              27
+            ],
+            "side": 0,
+            "source_sha256": "d8adfc6669e744470732400b535cdb8dd140cb56913873dfcc637d09ec4d855d",
+            "effective_width": 8,
+            "coverage": 0.893333,
+            "candidate_kind": "Minor River",
+            "method": "interrupted ribbon carrying native pigment",
+            "overlap": 1.0
+          },
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              27,
+              27
+            ],
+            "side": 3,
+            "source_sha256": "11a232408ba1643985eb677af786ec9137401bbbd3de8755ca3d788940e1a6a6",
+            "effective_width": 8,
+            "coverage": 0.893333,
+            "candidate_kind": "Minor River",
+            "method": "interrupted ribbon carrying native pigment",
+            "overlap": 1.0
+          }
+        ],
+        "4": [
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              28,
+              27
+            ],
+            "side": 4,
+            "method": "Native calibrated teal Wadi",
+            "teal_width": 5,
+            "source_sha256": "328a4ac6a80e5b21943cd246a99caf81aab209f3a9fca0fab830258510f4aff2"
+          },
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              28,
+              26
+            ],
+            "side": 1,
+            "method": "Native calibrated teal Wadi",
+            "teal_width": 5,
+            "source_sha256": "f59246c4c4ca9094652399647b3db33c5123d736c23057599415ee2cde8d277b"
+          }
+        ],
+        "5": [
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              28,
+              27
+            ],
+            "side": 5,
+            "method": "native river width requiring direct visual inspection",
+            "source_sha256": "f2fc044ef23d09b4ff58e05fcc3c7cf43b6fad8a3667eebff4fb5f481d395d5c",
+            "candidate_median_width": 8.0,
+            "native_occupied_columns": 67,
+            "candidate_kind": "Minor River",
+            "paired_blue_overlap": 1.0
+          },
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              27,
+              26
+            ],
+            "side": 2,
+            "method": "native river width requiring direct visual inspection",
+            "source_sha256": "0d5fec09a204233d1bd1cde8a86fd08c26dce947d5877cb860909af65120e55f",
+            "candidate_median_width": 8.0,
+            "native_occupied_columns": 67,
+            "candidate_kind": "Minor River",
+            "paired_blue_overlap": 1.0
+          }
+        ]
+      },
+      "question_transport": [],
+      "saved_transport_sides": {},
+      "paired_native_transport": {
+        "0": [
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              28,
+              27
+            ],
+            "side": 0,
+            "vertex_score": 0.076923,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "01cfaec9c1c0923fedf4928c81f0998d93a2910c0a45e5fab86d7fb5b2118064"
+          },
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              27,
+              27
+            ],
+            "side": 3,
+            "vertex_score": 0.076923,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "dc9b8a245ef67a909423646a1bac7ded9d103628a27b3760b0279eea0ac2d6c0"
+          }
+        ],
+        "1": [
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              28,
+              27
+            ],
+            "side": 1,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "4e8d8bc0fd5985182d264c8e9729b261d875887a5c8e57e7a79864285ec1c5fe"
+          },
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              28,
+              28
+            ],
+            "side": 4,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "fd498b3bb285a130cedc29cdbe648ae3b20d1a66428d3c0bfaea4c605d602940"
+          }
+        ],
+        "2": [
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              28,
+              27
+            ],
+            "side": 2,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "f5e5229d5739c1a0dc9f7617a58ac8ce687039e9aa6db1884cbfda68a9ee810e"
+          },
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              29,
+              27
+            ],
+            "side": 5,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "6fd8b6876788f1c3769536ce8a9dd2f1ae0a02190bd1780e92b304e917a6e55a"
+          }
+        ],
+        "3": [
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              28,
+              27
+            ],
+            "side": 3,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "fbc0da630165629768ec280abf54ce8730139885e715ac4df0ed3f57f68a26bf"
+          },
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              29,
+              26
+            ],
+            "side": 0,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "45108b7a572c58cd764217518901a69f3d61bb378bfb6c582b153600307d6d2b"
+          }
+        ],
+        "4": [
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              28,
+              27
+            ],
+            "side": 4,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "981b7b3c463f0ca03f2186adcb17b8c22ad722c35d70e40595f251e0e5b7245d"
+          },
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              28,
+              26
+            ],
+            "side": 1,
+            "vertex_score": 0.0,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "82e5e41c78d648863e2499cc78dededb99638fd14d42ae83f2149e84543393f5"
+          }
+        ],
+        "5": [
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              28,
+              27
+            ],
+            "side": 5,
+            "vertex_score": 0.076923,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "50f690e7846f510b483a4931add407daba3251ab35ee54176cee58596c2e9901"
+          },
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              27,
+              26
+            ],
+            "side": 2,
+            "vertex_score": 0.076923,
+            "visible_stroke": false,
+            "possible_ferry": false,
+            "native_approach_sha256": "52cdc2c57dead71ff355606892b9a113dfdf5fdf0e3ad7ff7c70d0279f377213"
+          }
+        ]
+      },
+      "panel": 6,
+      "direct_signoff": {
+        "transport": {},
+        "water": {
+          "0": "Minor River",
+          "4": "Wadi",
+          "5": "Minor River"
+        },
+        "source_review_page": "priority-wadicensus-01.png"
+      }
+    }
+  ],
+  "paired_atlas_sha256": {
+    "native_wadi_census_a-paired-01.png": "007039501b37f9577ca289d4386592df1c9f4432a4a3db1de052682afcd58ae3"
+  },
+  "priority_atlas_sha256": {
+    "priority-wadicensus-01.png": "9a288d856fd3dc17782ba1b63a28c35ffc41016d0e3b93d2e46d1dd8f112e61a"
+  }
+}

@@ -1,0 +1,1616 @@
+{
+  "source": "native_ob_carpathian_and_danube_approaches_20261203",
+  "scope": "June II 1941 guided placement hexes and first connected approaches. No opening scenario rows or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29268,
+    "terrain_verified": 29679,
+    "details_verified": 29314,
+    "transport_verified": 30625
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29269,
+    "terrain_verified": 29687,
+    "details_verified": 29317,
+    "transport_verified": 30629
+  },
+  "remaining_playable": 5033,
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        27,
+        50
+      ],
+      "reference": "FB-OF:1523",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            27,
+            51
+          ],
+          "reference": "FB-PF:0023",
+          "kind": "High Capacity Railway"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_romania_outer\\read-301.png",
+      "native_panel_sha256": "c8d44b3217a015db8cb51e402f21ef4fdb382c78d57ae6f018e79d4f1263d4f9",
+      "native_context": "tmp\\map_opening_romania_outer\\context-301.png",
+      "native_context_sha256": "efa4a0a0bdd735d2dd5ff6cbb0eb29a753c7ba1a5f86f6a8f12c2020043afc18",
+      "native_observation": "The ringed small-city glyph lies inside a separate fortress mark. Three paired black rail crossings enter from the east, southeast and northwest. The east border subtype and representation of the inland fortress remain pending.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            26,
+            51
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            27,
+            51
+          ],
+          "existing_positive": {
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            28,
+            51
+          ],
+          "existing_positive": {
+            "border": "Future Border"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            28,
+            50
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            27,
+            49
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            26,
+            50
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC13",
+        "hexsides": {
+          "0": {
+            "border": "International Border"
+          },
+          "4": {
+            "border": "International Border"
+          },
+          "2": {
+            "border": "Future Border"
+          },
+          "1": {
+            "border": "Internal Border"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Small City",
+          "name": "Przemysl"
+        },
+        "settlement_component_verification_source": "native_ob_carpathian_and_danube_approaches_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_carpathian_and_danube_approaches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_carpathian_and_danube_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        32,
+        50
+      ],
+      "reference": "FB-OF:1518",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            31,
+            50
+          ],
+          "reference": "FB-OF:1519",
+          "kind": "Low Capacity Railway"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_romania_outer\\read-302.png",
+      "native_panel_sha256": "3b8addf6c893b39ffbb568a1aee3a1a21cf39d9fc3462d8d5c33902b082b8f33",
+      "native_context": "tmp\\map_opening_romania_outer\\context-302.png",
+      "native_context_sha256": "fe547c9f0862b7d1b224cfaeb3b17489dab987bcbc0194a79179cafaa850a2de",
+      "native_observation": "The unnamed site has dark olive mountain fill, plus a brown edge feature by its eastern neighbor. One black single barred rail continues through the west boundary, whose previously verified opposite lists a paired high-capacity type.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            31,
+            50
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            32,
+            51
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            33,
+            50
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            33,
+            49
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            32,
+            49
+          ],
+          "existing_positive": {
+            "border": "Future Border"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            31,
+            49
+          ],
+          "existing_positive": {
+            "border": "Future Border"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC13",
+        "hexsides": {
+          "5": {
+            "border": "Future Border"
+          },
+          "1": {
+            "border": "International Border"
+          },
+          "0": {
+            "border": "International Border"
+          },
+          "4": {
+            "border": "Future Border"
+          }
+        },
+        "starting_nation": "Hungary"
+      },
+      "patch": {
+        "terrain": [
+          "Mountain"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_carpathian_and_danube_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        34,
+        45
+      ],
+      "reference": "FB-OF:1016",
+      "before": {
+        "weather_zone": "CC6",
+        "starting_nation": "Hungary",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "border": "Future Border"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "border": "Future Border"
+          },
+          "3": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 303,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        36,
+        45
+      ],
+      "reference": "FB-OF:1014",
+      "before": {
+        "weather_zone": "CC6",
+        "hexsides": {
+          "4": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Hungary"
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 303,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        35,
+        44
+      ],
+      "reference": "FB-OF:0915",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            36,
+            44
+          ],
+          "reference": "FB-OF:0914",
+          "kind": "Low Capacity Railway"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_romania_outer\\read-303.png",
+      "native_panel_sha256": "d92230e5375990ae6f08cefbec016bb3088d409495f51db1423de958892c4a55",
+      "native_context": "tmp\\map_opening_romania_outer\\context-303.png",
+      "native_context_sha256": "8b6797414d6487e774370d3ef27128bccc93d253142713aad2fcf2296f3c2b30",
+      "native_observation": "The RD VII label is a district, with no settlement glyph. Two dark internal-border sides match the adjacent district pattern. The narrow stream accompanies the southeastern boundary. Route geometry and the older east rail still need review.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            34,
+            45
+          ],
+          "existing_positive": {
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            35,
+            45
+          ],
+          "existing_positive": {
+            "waterway": "Minor River",
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            36,
+            45
+          ],
+          "existing_positive": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            36,
+            44
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            35,
+            43
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            34,
+            44
+          ],
+          "existing_positive": {
+            "border": "Internal Border"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC6",
+        "starting_nation": "Hungary",
+        "hexsides": {
+          "1": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "5": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "5": {
+            "border": "Internal Border"
+          },
+          "0": {
+            "border": "Internal Border"
+          },
+          "2": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          }
+        },
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_carpathian_and_danube_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        37,
+        45
+      ],
+      "reference": "FB-OF:1013",
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Hungary"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 304,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        37,
+        44
+      ],
+      "reference": "FB-OF:0913",
+      "before": {
+        "weather_zone": "CC6",
+        "hexsides": {
+          "5": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Hungary"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 304,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        36,
+        45
+      ],
+      "reference": "FB-OF:1014",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-OF",
+            36,
+            44
+          ],
+          "reference": "FB-OF:0914",
+          "kind": "High Capacity Railway"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_romania_outer\\read-304.png",
+      "native_panel_sha256": "ca9ea8d377b902f2b470139144d1f08b0f8f171e143138580dc427da855c994d",
+      "native_context": "tmp\\map_opening_romania_outer\\context-304.png",
+      "native_context_sha256": "af430bfa9cf9922209c187ef6c8554019ccdb9c3b007a3c77ad7a4d90e86beee",
+      "native_observation": "The Szerencs diamond lies in clear land. Narrow river strokes and the northwestern district boundaries meet the five adjacent shared sides. The single barred black southeastern route is confirmed. The northeast route enters a previously verified endpoint and remains a correction proposal.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            35,
+            45
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            36,
+            46
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            37,
+            45
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            37,
+            44
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            36,
+            44
+          ],
+          "existing_positive": {
+            "waterway": "Minor River",
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            35,
+            44
+          ],
+          "existing_positive": {
+            "waterway": "Minor River",
+            "border": "Internal Border"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC6",
+        "hexsides": {
+          "4": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Hungary"
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Szerencs"
+        },
+        "settlement_component_verification_source": "native_ob_carpathian_and_danube_approaches_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_carpathian_and_danube_approaches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_carpathian_and_danube_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        51,
+        66
+      ],
+      "reference": "FB-PE:1525",
+      "before": {
+        "weather_zone": "ST1",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "1": {
+            "border": "Future Border"
+          },
+          "2": {
+            "border": "Future Border"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "Future Border"
+          },
+          "2": {
+            "border": "Future Border"
+          },
+          "3": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 305,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        53,
+        66
+      ],
+      "reference": "FB-PE:1523",
+      "before": {
+        "weather_zone": "ST1",
+        "starting_nation": "Romania",
+        "hexsides": {
+          "0": {
+            "border": "International Border",
+            "waterway": "Major River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "border": "International Border",
+            "waterway": "Major River"
+          },
+          "5": {
+            "border": "International Border",
+            "waterway": "Major River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 305,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        53,
+        65
+      ],
+      "reference": "FB-PE:1423",
+      "before": {
+        "weather_zone": "ST1",
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "border": "International Border",
+            "waterway": "Major River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 305,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        52,
+        66
+      ],
+      "reference": "FB-PE:1524",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PE",
+            52,
+            67
+          ],
+          "reference": "FB-PE:1624",
+          "kind": "Low Capacity Railway"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_romania_outer\\read-305.png",
+      "native_panel_sha256": "550601918838d638dbb06899a555d2396434877cfe1dc37fe74e5ef9e9fa3f9e",
+      "native_context": "tmp\\map_opening_romania_outer\\context-305.png",
+      "native_context_sha256": "aa8fa561e38e4457171f7cd56d7ba2ef4786a897437f522e4c1684502157b818",
+      "native_observation": "Reni’s diamond is in clear land. Printed frontier shares the two northern minor river crossings and the two southern wide Danube sides. Two black single rails lead north and east, and the black paired line runs west toward Galați. The nearest anchor is in Galați.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            51,
+            66
+          ],
+          "existing_positive": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            52,
+            67
+          ],
+          "existing_positive": {
+            "waterway": "Minor River",
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            53,
+            66
+          ],
+          "existing_positive": {
+            "border": "International Border",
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            53,
+            65
+          ],
+          "existing_positive": {
+            "border": "International Border",
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            52,
+            65
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            51,
+            65
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST1",
+        "starting_nation": "Romania",
+        "hexsides": {
+          "1": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "0": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "2": {
+            "border": "International Border",
+            "waterway": "Major River"
+          },
+          "3": {
+            "border": "International Border",
+            "waterway": "Major River"
+          }
+        },
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Reni"
+        },
+        "settlement_component_verification_source": "native_ob_carpathian_and_danube_approaches_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_carpathian_and_danube_approaches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_carpathian_and_danube_approaches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_carpathian_and_danube_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        32,
+        54
+      ],
+      "reference": "FB-PF:0318",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            32,
+            55
+          ],
+          "reference": "FB-PF:0418",
+          "kind": "Low Capacity Railway"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_romania_outer\\read-306.png",
+      "native_panel_sha256": "5fe516b80c9e594a693a214b8da5498a0036935eb5d3a2ea4447c5ebd74482e7",
+      "native_context": "tmp\\map_opening_romania_outer\\context-306.png",
+      "native_context_sha256": "b6367a15a30a6b1f282fac45b4915a5ab1d1b9db84679b6eda99a6c01110d863",
+      "native_observation": "The wooded hills on the Stryy–Kalush approach have no settlement or other marked sides. The black single railway crosses east and northwest. The west route suggestion belongs to a different hex and has a verified opposing endpoint.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            31,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            32,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            33,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            33,
+            53
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            32,
+            53
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            31,
+            53
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC17",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_carpathian_and_danube_approaches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_carpathian_and_danube_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        37,
+        62
+      ],
+      "reference": "FB-PF:1113",
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "hexsides": {
+          "0": {
+            "border": "International Border"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "border": "International Border"
+          },
+          "5": {
+            "border": "International Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 307,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        36,
+        62
+      ],
+      "reference": "FB-PF:1114",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            35,
+            61
+          ],
+          "reference": "FB-PF:1015",
+          "kind": "Broad Gauge Low Cap RR"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_romania_outer\\read-307.png",
+      "native_panel_sha256": "1f65495eb1aea652c0749bc72d9df47acb35bbdf6fd1728792abd2a38a10f072",
+      "native_context": "tmp\\map_opening_romania_outer\\context-307.png",
+      "native_context_sha256": "f9cc14b255e0c154bc6ea073e66539ccddc419f5e076e99ea2b690dcdfb19cbf",
+      "native_observation": "The Lipcani diamond lies in hills. Confirm the thick border southeast and the paired ragged road crossing the southwestern approach to Dărăbani. This supplements the established east road and gray single rail arcs. Final Prut-side attribution remains pending.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            35,
+            62
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            36,
+            63
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            37,
+            62
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            37,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            36,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            35,
+            61
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "border": "International Border"
+          }
+        },
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Lipcani"
+        },
+        "settlement_component_verification_source": "native_ob_carpathian_and_danube_approaches_20261203",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_carpathian_and_danube_approaches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_carpathian_and_danube_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        44,
+        66
+      ],
+      "reference": "FB-PF:1506",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            43,
+            65
+          ],
+          "reference": "FB-PF:1407",
+          "kind": "Tarmac Road"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_romania_outer\\read-308.png",
+      "native_panel_sha256": "abaae0574bd0703ab258f97cef60748d7befc02bdf89e7d668ad684ad1f9f184",
+      "native_context": "tmp\\map_opening_romania_outer\\context-308.png",
+      "native_context_sha256": "82c7e3f587271826d5c524572372208bac66718b87552b14a4a129bd84527c7a",
+      "native_observation": "The unnamed Nisporeni approach shows spaced steppe tufts and a smooth gray road continuing from northwest to southeast. The nearby boundary river and fortifications conflict with earlier verified neighboring records.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            43,
+            66
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            44,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            45,
+            66
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            45,
+            65
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            44,
+            65
+          ],
+          "existing_positive": {
+            "waterway": "Minor River",
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            43,
+            65
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "hexsides": {
+          "4": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "3": {
+            "border": "International Border"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_carpathian_and_danube_approaches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_carpathian_and_danube_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    }
+  ],
+  "connections_added": [
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        36,
+        45
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        37,
+        45
+      ],
+      "target_side": 5,
+      "type": "Low Capacity Railway",
+      "source_reference": "FB-OF:1014",
+      "target_reference": "FB-OF:1013",
+      "review_case": 304
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PE",
+        52,
+        66
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 8",
+        "FB-PE",
+        51,
+        66
+      ],
+      "target_side": 3,
+      "type": "Low Capacity Railway",
+      "source_reference": "FB-PE:1524",
+      "target_reference": "FB-PE:1525",
+      "review_case": 305
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PE",
+        52,
+        66
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 8",
+        "FB-PE",
+        52,
+        65
+      ],
+      "target_side": 1,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-PE:1524",
+      "target_reference": "FB-PE:1424",
+      "review_case": 305
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        32,
+        54
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        31,
+        53
+      ],
+      "target_side": 2,
+      "type": "Low Capacity Railway",
+      "source_reference": "FB-PF:0318",
+      "target_reference": "FB-PF:0219",
+      "review_case": 306
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        36,
+        62
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        37,
+        61
+      ],
+      "target_side": 0,
+      "type": "Gravel Road",
+      "source_reference": "FB-PF:1114",
+      "target_reference": "FB-PF:1013",
+      "review_case": 307
+    }
+  ],
+  "backup": "mapping_backups\\before-opening-carpathian-and-danube-approaches-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 08.HFB.png": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+  },
+  "input_sha256": {
+    "map_terrain.json": "b223c36907b07547de82c2bf72cfc28f0841855faf3a24adae76e861b8e5b55b",
+    "map_transport.json": "9e8e1d2cbd5bee353e9c592c0a58b906cde6a9814e449c83e799b6ec20ceaf03",
+    "AI\\verification-queue.json": "2c732aeca1ab8ceb2553e256a1121cdfa686d302e5fec3f33b40f9483bd62dbe",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "47a9904354d2832accacb7e2bce8cb07a939a6c1d00dda2ff98718c18658d132",
+    "map_transport.json": "1fe7b82f79db1c20fcdfa7054fa0369e2ccbedf2a563698547704852885217cc",
+    "AI\\verification-queue.json": "57cb68bc8200c6ac446ec16265a837108371ce76f3dd4cd10ce7705c6f608f8e"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-OF:1523": "The east border where the USSR lettering overlays the blocks needs subtype correction. Record the fortress glyph in the audit pending a land fortress field.",
+    "FB-OF:1518": "The west railway class and eastern high-mountain edge touch verified endpoints and require separate pair correction.",
+    "FB-OF:0915": "The saved east rail does not cross that face in the artwork. Keep the reviewed partner intact.",
+    "FB-OF:1014": "The northeast black paired rail crosses into already transport-verified FB-OF:1015. Keep the saved record unchanged pending a pair correction.",
+    "FB-PF:0318": "The saved western route appears outside this hex. Its endpoint is already transport-verified.",
+    "FB-PF:1114": "The heavy border and Prut near the southwestern crossing need a dedicated paired read.",
+    "FB-PF:1506": "The southeast fortification triangles and the southwestern stream remain pending against previously reviewed endpoints."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 153
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 10
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 163
+    },
+    "first_linked_neighbor": {
+      "total": 576,
+      "verified": 461
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

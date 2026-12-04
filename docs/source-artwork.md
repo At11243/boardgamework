@@ -7,12 +7,15 @@ The campaign and unit editor resolve artwork relative to the working project fol
 | `assets/maps/` | The eight original Barbarossa board PNGs listed below. The installed files match the map images in `Maps - Barbarossa v1.7h.vmdx` byte for byte. |
 | `assets/counters/counter_catalog.json` | The working catalog imported from `Counters - Barbarossa v1.7g.vmdx`. It supplies the `vassal:133:…` IDs used by the reviewed definitions and older campaign saves. |
 | `assets/counters/images/` | The extracted counter PNGs from the working installation, including any faces recovered from other editions. The saved paths use hashed filenames. The filename hash identifies an archive member name, so two files with the same name can still contain different artwork. |
+| `assets/counters/airbase_marker.png` | The original `images/Airbase.Mrk.png` from the TSWW base VASSAL module v1.7g. Its `buildFile.xml` assigns the image to Airbase piece 93413. Guided opening deployment uses this file to place the fixed airfields that host starting aircraft. |
 | `reference/` | Private rulebooks, charts, orders of battle, and other evidence. Use the filenames and editions in the [reference inventory](../REFERENCE_SOURCES.md). |
 | `assets/generated_map/uic/` | Four optional PNG motifs for the standalone terrain generator: `broadleaf.png`, `conifer.png`, `steppe.png`, and `reeds.png`. See the [terrain generator setup](../AI/terrain-generator.md#standalone-expansion-maps). |
 
 Keep the Git copy of `assets/counters/unit_definitions.json`, `map_terrain.json`, and `map_transport.json` when restoring private assets. Transfer campaign saves and local recovery ZIPs separately as needed.
 
 ## Campaign board files
+
+The separate **Game → Strategic Map** review opens the original `FB SZ Map 440 -256.png` from `Maps - MBBHAB v1.7g.vmdx`. Open the extension directly or place the original extracted PNG under `assets/maps/` using that filename. It contains FBSZ1 and FBSZ2 and is separate from the eight tactical campaign boards.
 
 The campaign layout in [maps/campaign_layout.py](../maps/campaign_layout.py) expects these exact names under `assets/maps/`.
 

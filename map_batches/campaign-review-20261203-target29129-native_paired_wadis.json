@@ -1,0 +1,1217 @@
+{
+  "source": "native_visual_20261203_target29129",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Original calibrated campaign art, reviewed against UICFB PDF page 4. Matching v2 terrain predictions are supporting evidence. Local paired native strips preserve the distinction between shared river ribbons and nearby water or weather ink. Transport approaches were confirmed where pending.",
+  "manifest": "tmp\\target29129\\native_paired_wadis-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 28470,
+    "terrain_verified": 28906,
+    "details_verified": 28486,
+    "transport_verified": 30061
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 28473,
+    "terrain_verified": 28909,
+    "details_verified": 28489,
+    "transport_verified": 30061
+  },
+  "backup": "mapping_backups\\before-native-20261203-target29129-native_paired_wadis-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        40,
+        39
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "hexsides": {
+          "1": {
+            "waterway": "Wadi"
+          },
+          "4": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Wadi"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Iran",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CD",
+        "hexsides": {
+          "1": {
+            "waterway": "Wadi"
+          },
+          "4": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Wadi"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Iran",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261203_target29129",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261203_target29129"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        46,
+        3
+      ],
+      "before": {
+        "weather_zone": "ST5",
+        "hexsides": {
+          "2": {
+            "waterway": "Wadi"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "ST5",
+        "hexsides": {
+          "2": {
+            "waterway": "Wadi"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261203_target29129",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261203_target29129",
+        "settlement": {
+          "name": "Starominskaya",
+          "type": "Point of Interest"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        48,
+        22
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "5": {
+            "waterway": "Wadi"
+          }
+        }
+      },
+      "after": {
+        "weather_zone": "CD",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "5": {
+            "waterway": "Wadi"
+          }
+        },
+        "surface": "Land",
+        "terrain": [
+          "Steppe",
+          "Lakes"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261203_target29129",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261203_target29129"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        46,
+        3
+      ],
+      "panel": 1,
+      "sheet": "wadi-sweep-9-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "0d88da4689c9bdc8f26cd6343fceb02bf5a1b595ea330d441c599d5e9483c474",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        1,
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "2": "Wadi"
+      },
+      "water_widths": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Starominskaya",
+        "Point of Interest"
+      ],
+      "paired": [],
+      "observations": [
+        {
+          "side": 2,
+          "neighbor_key": [
+            "Map 9",
+            "FB-QF",
+            47,
+            3
+          ],
+          "neighbor_side": 5,
+          "field": "waterway",
+          "value": "Wadi"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        48,
+        22
+      ],
+      "panel": 5,
+      "sheet": "wadi-sweep-9-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "sheet_sha256": "0d88da4689c9bdc8f26cd6343fceb02bf5a1b595ea330d441c599d5e9483c474",
+      "terrain": [
+        "Steppe",
+        "Lakes"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        1,
+        2,
+        2,
+        1,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "5": "Wadi"
+      },
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "compact_lake_spans": [
+        10.659567726647794,
+        12.0,
+        11.024983633636957,
+        26.05305792827743,
+        10.0,
+        10.159181394022358
+      ],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [
+        {
+          "side": 5,
+          "neighbor_key": [
+            "Map 9",
+            "FB-RF",
+            47,
+            21
+          ],
+          "neighbor_side": 2,
+          "field": "waterway",
+          "value": "Wadi"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        40,
+        39
+      ],
+      "panel": 5,
+      "sheet": "wadi-sweep-12-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "sheet_sha256": "d495bc0f532c5b33685c020783cb0b76dcec157161809ec347d2aeb69ed3e33a",
+      "terrain": [
+        "Hills"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        3,
+        5,
+        2,
+        2,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "3": "Minor River",
+        "4": "Minor River",
+        "1": "Wadi",
+        "2": "Wadi"
+      },
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [
+        {
+          "side": 1,
+          "neighbor_key": [
+            "Map 12",
+            "FB-RE",
+            40,
+            40
+          ],
+          "neighbor_side": 4,
+          "field": "waterway",
+          "value": "Wadi"
+        },
+        {
+          "side": 2,
+          "neighbor_key": [
+            "Map 12",
+            "FB-RE",
+            41,
+            39
+          ],
+          "neighbor_side": 5,
+          "field": "waterway",
+          "value": "Wadi"
+        },
+        {
+          "side": 3,
+          "neighbor_key": [
+            "Map 12",
+            "FB-RE",
+            41,
+            38
+          ],
+          "neighbor_side": 0,
+          "field": "waterway",
+          "value": "Minor River"
+        },
+        {
+          "side": 4,
+          "neighbor_key": [
+            "Map 12",
+            "FB-RE",
+            40,
+            38
+          ],
+          "neighbor_side": 1,
+          "field": "waterway",
+          "value": "Minor River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "7fa7e0ac426d6a171d52d87343866502988d50d0c861b3224b920a8d37c2dff2",
+  "transport_sha256": "d39018c1024ca9524ad7d07d80a6f85ebc11010eb4da4f4511a128730cebb71f",
+  "direct_native_evidence": [
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        46,
+        3
+      ],
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "waterways": {
+        "2": "Wadi"
+      },
+      "high_mountains": [],
+      "settlement": null,
+      "inspect_for_unrecorded_site": false,
+      "compact_lake_spans": false,
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "exact_source": {
+        "fresh_calibrated_source": {
+          "file": "assets\\maps\\Map 09.FB.png",
+          "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+        },
+        "needs_direct_visual_signoff": true
+      },
+      "preflight_width": {},
+      "preflight_water": {},
+      "positive_river": {
+        "2": [
+          {
+            "key": [
+              "Map 9",
+              "FB-QF",
+              46,
+              3
+            ],
+            "side": 2,
+            "method": "Native calibrated teal Wadi",
+            "teal_width": 6,
+            "source_sha256": "820a6a4087ecef839535cfb5d8c7e4161dc3df00acaeba76c4fb232109d83e57"
+          },
+          {
+            "key": [
+              "Map 9",
+              "FB-QF",
+              47,
+              3
+            ],
+            "side": 5,
+            "method": "Native calibrated teal Wadi",
+            "teal_width": 6,
+            "source_sha256": "1c89c9fea516741bd3c6168b7f98e373655a4ff6802afff38f7ce5bccb78dd4f"
+          }
+        ]
+      },
+      "positive_border": {},
+      "positive_high": {},
+      "verified_lake_spans": null,
+      "surface_resolution": null,
+      "river_corrections": {},
+      "coast_corrections": {},
+      "weather_corrections": {},
+      "expected_terrain": [
+        "Steppe"
+      ],
+      "number": "2005",
+      "clipped": false,
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "v2": {
+        "key": [
+          "Map 9",
+          "FB-QF",
+          46,
+          3
+        ],
+        "labels": [
+          "Clear",
+          "Steppe"
+        ],
+        "confidence": 0.5038947463035583,
+        "margin": 0.007789492607116699,
+        "status": "deferred",
+        "review_priority_reasons": [
+          "queued:model_disagreement",
+          "terrain_review_pending",
+          "details_review_pending",
+          "missing_or_unknown_terrain"
+        ]
+      },
+      "known_site": null,
+      "source_saved": {
+        "weather_zone": "ST5",
+        "hexsides": {
+          "2": {
+            "waterway": "Wadi"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "question_water": {
+        "2": [
+          {
+            "key": [
+              "Map 9",
+              "FB-QF",
+              46,
+              3
+            ],
+            "side": 2,
+            "method": "Native calibrated teal Wadi",
+            "teal_width": 6,
+            "source_sha256": "820a6a4087ecef839535cfb5d8c7e4161dc3df00acaeba76c4fb232109d83e57"
+          },
+          {
+            "key": [
+              "Map 9",
+              "FB-QF",
+              47,
+              3
+            ],
+            "side": 5,
+            "method": "Native calibrated teal Wadi",
+            "teal_width": 6,
+            "source_sha256": "1c89c9fea516741bd3c6168b7f98e373655a4ff6802afff38f7ce5bccb78dd4f"
+          }
+        ]
+      },
+      "question_transport": [],
+      "saved_transport_sides": {},
+      "paired_native_transport": null,
+      "panel": 1,
+      "direct_signoff": {
+        "transport": {},
+        "water": {
+          "2": "Wadi"
+        },
+        "source_review_page": "priority-wadi-01.png",
+        "site": [
+          "Starominskaya",
+          "Point of Interest"
+        ]
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        48,
+        22
+      ],
+      "terrain": [
+        "Steppe",
+        "Lakes"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "waterways": {
+        "5": "Wadi"
+      },
+      "high_mountains": [],
+      "settlement": null,
+      "inspect_for_unrecorded_site": false,
+      "compact_lake_spans": true,
+      "artwork": {
+        "file": "assets\\maps\\Map 09.FB.png",
+        "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+      },
+      "exact_source": {
+        "fresh_calibrated_source": {
+          "file": "assets\\maps\\Map 09.FB.png",
+          "sha256": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+        },
+        "needs_direct_visual_signoff": true
+      },
+      "preflight_width": {},
+      "preflight_water": {
+        "3": [
+          {
+            "kind": "water artwork away from aligned hexside",
+            "key": [
+              "Map 9",
+              "FB-RF",
+              48,
+              22
+            ],
+            "side": 3,
+            "nearby_columns": 11,
+            "component_spans": [
+              1,
+              0,
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "source_sha256": "905595601fe915b7b0c35b75bc5fc8134474b4e779a0bd5866b46dc688991cc9"
+          },
+          {
+            "kind": "water artwork away from aligned hexside",
+            "key": [
+              "Map 9",
+              "FB-RF",
+              49,
+              21
+            ],
+            "side": 0,
+            "nearby_columns": 11,
+            "component_spans": [
+              1,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "source_sha256": "afedab4c8440baa29858e0aad271c399837bee821c808e8707b75f6f43d87749"
+          }
+        ]
+      },
+      "positive_river": {
+        "5": [
+          {
+            "key": [
+              "Map 9",
+              "FB-RF",
+              48,
+              22
+            ],
+            "side": 5,
+            "method": "Native calibrated teal Wadi",
+            "teal_width": 6,
+            "source_sha256": "d25f52a8f0625100fa1de1ea6f4562eee71cb29de8fdb92c7c72cc80e3afa6e2"
+          },
+          {
+            "key": [
+              "Map 9",
+              "FB-RF",
+              47,
+              21
+            ],
+            "side": 2,
+            "method": "Native calibrated teal Wadi",
+            "teal_width": 6,
+            "source_sha256": "94aff7e3e1b19baf2d374cb56834b4bb41237d86e25b271358b4962b14624ea9"
+          }
+        ]
+      },
+      "positive_border": {},
+      "positive_high": {},
+      "verified_lake_spans": [
+        10.659567726647794,
+        12.0,
+        11.024983633636957,
+        26.05305792827743,
+        10.0,
+        10.159181394022358
+      ],
+      "surface_resolution": null,
+      "river_corrections": {},
+      "coast_corrections": {},
+      "weather_corrections": {},
+      "expected_terrain": [
+        "Steppe",
+        "Lakes"
+      ],
+      "number": "1002",
+      "clipped": false,
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "v2": {
+        "key": [
+          "Map 9",
+          "FB-RF",
+          48,
+          22
+        ],
+        "labels": [
+          "Clear",
+          "Lakes"
+        ],
+        "confidence": 0.5132622718811035,
+        "margin": 0.02652454376220703,
+        "status": "deferred",
+        "review_priority_reasons": [
+          "terrain_review_pending",
+          "details_review_pending",
+          "missing_or_unknown_terrain"
+        ]
+      },
+      "known_site": null,
+      "source_saved": {
+        "weather_zone": "CD",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "5": {
+            "waterway": "Wadi"
+          }
+        }
+      },
+      "question_water": {
+        "5": [
+          {
+            "key": [
+              "Map 9",
+              "FB-RF",
+              48,
+              22
+            ],
+            "side": 5,
+            "method": "Native calibrated teal Wadi",
+            "teal_width": 6,
+            "source_sha256": "d25f52a8f0625100fa1de1ea6f4562eee71cb29de8fdb92c7c72cc80e3afa6e2"
+          },
+          {
+            "key": [
+              "Map 9",
+              "FB-RF",
+              47,
+              21
+            ],
+            "side": 2,
+            "method": "Native calibrated teal Wadi",
+            "teal_width": 6,
+            "source_sha256": "94aff7e3e1b19baf2d374cb56834b4bb41237d86e25b271358b4962b14624ea9"
+          }
+        ]
+      },
+      "question_transport": [],
+      "saved_transport_sides": {},
+      "paired_native_transport": null,
+      "panel": 5,
+      "direct_signoff": {
+        "transport": {},
+        "water": {
+          "5": "Wadi"
+        },
+        "source_review_page": "priority-wadi-01.png"
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        40,
+        39
+      ],
+      "terrain": [
+        "Hills"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "waterways": {
+        "3": "Minor River",
+        "4": "Minor River",
+        "1": "Wadi",
+        "2": "Wadi"
+      },
+      "high_mountains": [],
+      "settlement": null,
+      "inspect_for_unrecorded_site": true,
+      "compact_lake_spans": false,
+      "artwork": {
+        "file": "assets\\maps\\Map 12.FBMN.png",
+        "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+      },
+      "exact_source": {
+        "fresh_calibrated_source": {
+          "file": "assets\\maps\\Map 12.FBMN.png",
+          "sha256": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7"
+        },
+        "needs_direct_visual_signoff": true
+      },
+      "preflight_width": {
+        "2": [
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              40,
+              39
+            ],
+            "side": 2,
+            "border_pigment_cols": 9,
+            "thick_runs": [],
+            "thin_fraction": 1.0,
+            "source_sha256": "94b33e9a1275958782f80f10bc705934ff1673ddca86ae03fdb5ca7fca3eadf7"
+          },
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              41,
+              39
+            ],
+            "side": 5,
+            "border_pigment_cols": 9,
+            "thick_runs": [],
+            "thin_fraction": 1.0,
+            "source_sha256": "1092e30b28c8f47354b6b9c52cba5f1f62cb4bfba84a9ad75544eb22bbfd91f8"
+          }
+        ],
+        "3": [
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              40,
+              39
+            ],
+            "side": 3,
+            "border_pigment_cols": 6,
+            "thick_runs": [
+              5,
+              1
+            ],
+            "thin_fraction": 0.9041,
+            "source_sha256": "39b7c7c9b0edd17aaef3cd109664d71c2bb53f10c799670d14daf487e89425fa"
+          },
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              41,
+              38
+            ],
+            "side": 0,
+            "border_pigment_cols": 6,
+            "thick_runs": [
+              1,
+              5
+            ],
+            "thin_fraction": 0.9041,
+            "source_sha256": "f94cb02bf19fd0fd4fe79f3ee310c309a770aedababd8bc2230dcad62f8f08ed"
+          }
+        ]
+      },
+      "preflight_water": {},
+      "positive_river": {
+        "1": [
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              40,
+              39
+            ],
+            "side": 1,
+            "method": "Native calibrated teal Wadi",
+            "teal_width": 8,
+            "source_sha256": "9dae23cec0a10921e606aceaa0f8dc1131845954cc8fc25f7f8260267c8ba52c"
+          },
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              40,
+              40
+            ],
+            "side": 4,
+            "method": "Native calibrated teal Wadi",
+            "teal_width": 8,
+            "source_sha256": "759560711e9ade12eb7e70b5eb18874470950666eb2d05433c07019eb56f87ef"
+          }
+        ],
+        "2": [
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              40,
+              39
+            ],
+            "side": 2,
+            "method": "Native calibrated teal Wadi",
+            "teal_width": 6,
+            "source_sha256": "94b33e9a1275958782f80f10bc705934ff1673ddca86ae03fdb5ca7fca3eadf7"
+          },
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              41,
+              39
+            ],
+            "side": 5,
+            "method": "Native calibrated teal Wadi",
+            "teal_width": 6,
+            "source_sha256": "1092e30b28c8f47354b6b9c52cba5f1f62cb4bfba84a9ad75544eb22bbfd91f8"
+          }
+        ],
+        "3": [
+          {
+            "label": "Minor River",
+            "sha256": "f96c72ea652714292a278ab3a5eaf857a94a2194d757d9001750a5e65d20c911",
+            "effective_width": 5.970223141259937,
+            "coverage": 0.913,
+            "center_endpoints": [
+              -2.5,
+              -4.5
+            ]
+          },
+          {
+            "label": "Minor River",
+            "sha256": "b2c58eadcaceda79ceae0f6842cc9b34da5b0e596270965c4c88179fd09bf54a",
+            "effective_width": 5.970223141259934,
+            "coverage": 0.913,
+            "center_endpoints": [
+              4.5,
+              2.5
+            ]
+          }
+        ],
+        "4": [
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              40,
+              39
+            ],
+            "side": 4,
+            "native_strip_sha256": "e2d9ac30fce4a3927823c1789076212a20ddda36130a4978535d135ae553b017",
+            "sample_depth": 28,
+            "endpoint_margin": 2,
+            "measured_widths": [
+              0,
+              8
+            ],
+            "exact_blue_band_width": 7.0,
+            "exact_blue_coverage": 1.0,
+            "method": "connected original ribbon"
+          },
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              40,
+              38
+            ],
+            "side": 1,
+            "native_strip_sha256": "176d7d54311dfcd4d39ac9a85b3ed81b152a41e5a0bd43915c3738ade8920359",
+            "sample_depth": 28,
+            "endpoint_margin": 2,
+            "measured_widths": [
+              0,
+              8
+            ],
+            "exact_blue_band_width": 7.0,
+            "exact_blue_coverage": 1.0,
+            "method": "connected original ribbon"
+          }
+        ]
+      },
+      "positive_border": {},
+      "positive_high": {},
+      "verified_lake_spans": null,
+      "surface_resolution": null,
+      "river_corrections": {},
+      "coast_corrections": {},
+      "weather_corrections": {},
+      "expected_terrain": [
+        "Hills"
+      ],
+      "number": "2706",
+      "clipped": false,
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "v2": {
+        "key": [
+          "Map 12",
+          "FB-RE",
+          40,
+          39
+        ],
+        "labels": [
+          "Hills"
+        ],
+        "confidence": 0.6422961354255676,
+        "margin": 0.28459227085113525,
+        "status": "deferred",
+        "review_priority_reasons": [
+          "terrain_review_pending",
+          "details_review_pending",
+          "missing_or_unknown_terrain"
+        ]
+      },
+      "known_site": null,
+      "source_saved": {
+        "weather_zone": "CD",
+        "hexsides": {
+          "1": {
+            "waterway": "Wadi"
+          },
+          "4": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Wadi"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Iran",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "question_water": {
+        "1": [
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              40,
+              39
+            ],
+            "side": 1,
+            "method": "Native calibrated teal Wadi",
+            "teal_width": 8,
+            "source_sha256": "9dae23cec0a10921e606aceaa0f8dc1131845954cc8fc25f7f8260267c8ba52c"
+          },
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              40,
+              40
+            ],
+            "side": 4,
+            "method": "Native calibrated teal Wadi",
+            "teal_width": 8,
+            "source_sha256": "759560711e9ade12eb7e70b5eb18874470950666eb2d05433c07019eb56f87ef"
+          }
+        ],
+        "2": [
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              40,
+              39
+            ],
+            "side": 2,
+            "method": "Native calibrated teal Wadi",
+            "teal_width": 6,
+            "source_sha256": "94b33e9a1275958782f80f10bc705934ff1673ddca86ae03fdb5ca7fca3eadf7"
+          },
+          {
+            "key": [
+              "Map 12",
+              "FB-RE",
+              41,
+              39
+            ],
+            "side": 5,
+            "method": "Native calibrated teal Wadi",
+            "teal_width": 6,
+            "source_sha256": "1092e30b28c8f47354b6b9c52cba5f1f62cb4bfba84a9ad75544eb22bbfd91f8"
+          }
+        ]
+      },
+      "question_transport": [],
+      "saved_transport_sides": {},
+      "paired_native_transport": null,
+      "panel": 5,
+      "direct_signoff": {
+        "transport": {},
+        "water": {
+          "1": "Wadi",
+          "2": "Wadi"
+        },
+        "source_review_page": "priority-wadi-01.png"
+      }
+    }
+  ],
+  "paired_atlas_sha256": {
+    "native_paired_wadis-paired-01.png": "58e7d48bc026f58c5db862ebce19974a93d1dd7dc69927572b8e4cd6291ebf46"
+  },
+  "priority_atlas_sha256": {
+    "priority-wadi-01.png": "f1f06a362a6ce72964d2443117b76ccec7f4ef9ab387e11d167ea5cfa346d9cc"
+  }
+}

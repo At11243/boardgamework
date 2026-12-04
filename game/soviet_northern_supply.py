@@ -3,13 +3,14 @@
 from game.action_history import append_event
 from rules.foundations import to_fraction
 from rules.national_operations import LENINGRAD_CORE
+from rules.positional_aa import is_positional_aa
 from rules.sides import nationality_key
 from rules.soviet_northern_supply import (
     KRONSHTADT, LADOGA_ENGINEER, ORANIENBAUM, ORANIENBAUM_SUPPLY, ROAD_OF_LIFE_REVIEW, ROAD_OF_LIFE_SITES,
     VOLKHOV, road_of_life_leg, road_of_life_needs_engineers, road_of_life_track_sites,
 )
 from rules.supply import assess_supply_marker
-from rules.turn_sequence import phasing_side
+from rules.turn_sequence import phasing_side, unit_stacking_points
 
 
 class SovietNorthernSupply:
@@ -72,7 +73,16 @@ class SovietNorthernSupply:
         changes, points = [], {}
         for uid in unit_ids:
             before, definition = candidates[uid]
-            sp = view.combat_stacking_points(definition, view.effective_unit_face(before), before["name"])
+            face = view.effective_unit_face(before)
+            if is_positional_aa(definition, face):
+                # R16a 17.C.10.d.vi includes positional AA in the barge
+                # allowance, so use its transport size under 5.A.3.g.
+                size = unit_stacking_points(definition, active_face=face, for_transport=True)
+                if size["status"] != "allowed":
+                    raise ValueError(size["explanation"])
+                sp = size["value"]
+            else:
+                sp = view.combat_stacking_points(definition, face, before["name"])
             after = view._ground_supply_assessment(before, status)
             if status == "E1":
                 after["supply_marker"] = assess_supply_marker(None, "Overextended", view.turn_state)

@@ -1,0 +1,1225 @@
+{
+  "source": "native_ob_detail_stretches_20261203",
+  "scope": "June II 1941 guided placement hexes and first connected approaches. No opening scenario rows or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    1,
+    2,
+    4,
+    5,
+    9,
+    11,
+    12,
+    13,
+    15,
+    16,
+    17,
+    18,
+    19,
+    85,
+    109
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29194,
+    "terrain_verified": 29605,
+    "details_verified": 29217,
+    "transport_verified": 30529
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29200,
+    "terrain_verified": 29605,
+    "details_verified": 29223,
+    "transport_verified": 30529
+  },
+  "remaining_playable": 5102,
+  "edits": [
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        13,
+        20
+      ],
+      "reference": "FB-RE:0833",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-fixed-re-0833-4-240866",
+          "unit": "4 Infantry Division",
+          "source": "soviet",
+          "printed_page": 22,
+          "pdf_page": 23,
+          "reference": "RE:0833",
+          "label": "Gori",
+          "map_evidence": "Map 12 shows Gori in the printed RE:0833 hex.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-re-0833-25-239182",
+          "unit": "25 Artillery Regiment",
+          "source": "soviet",
+          "printed_page": 22,
+          "pdf_page": 23,
+          "reference": "RE:0833",
+          "label": "Gori",
+          "map_evidence": "Map 12 shows Gori in the printed RE:0833 hex.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-re-0833-456-239241",
+          "unit": "456 Artillery Regiment",
+          "source": "soviet",
+          "printed_page": 22,
+          "pdf_page": 23,
+          "reference": "RE:0833",
+          "label": "Gori",
+          "map_evidence": "Map 12 shows Gori in the printed RE:0833 hex.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_details\\read-1.png",
+      "native_panel_sha256": "3db53b023c2beb5b475636372fe68720ce809ea3ffe2148205043d3b665c2df2",
+      "native_observation": "A hollow circle marks Gori. The blue Kura and its tributary follow the east-of-south diagonal, west-of-south diagonal and west side. Their three saved opposing minor-river values match. The diagonal translucent MW band is weather notation.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            12,
+            21
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            13,
+            21
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            14,
+            21
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            14,
+            20
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            13,
+            19
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            12,
+            20
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          }
+        },
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Large Town",
+          "name": "Gori"
+        },
+        "settlement_component_verification_source": "native_ob_detail_stretches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_detail_stretches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 5",
+        "FB-PG",
+        39,
+        72
+      ],
+      "reference": "FB-PG:2133",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-43-rifle",
+          "unit": "43 Rifle Division",
+          "source": "soviet",
+          "printed_page": 11,
+          "pdf_page": 12,
+          "reference": "PG:2133",
+          "label": "Kurkijoki",
+          "map_evidence": "Map 5 shows the Kurkijoki diamond in PG:2133 immediately east of Kurkiyeki at Lake Ladoga.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_details\\read-2.png",
+      "native_panel_sha256": "2a0b8c78dd29def68271ef6109e78c241838274e96d1d42b027ccae282211a0c",
+      "native_observation": "Kurkijoki is the central diamond. The heavy international border is northwest, blue minor river southwest, and the Lake Ladoga shore lies on the eastern edge of the land portion.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            38,
+            73
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            39,
+            73
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            40,
+            73
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            40,
+            72
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            39,
+            71
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 5",
+            "FB-PG",
+            38,
+            72
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        }
+      ],
+      "before": {
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "International Border",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "transport_review_status": "Verified",
+        "weather_zone": "CC20",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_ph_pg_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Kurkijoki"
+        },
+        "settlement_component_verification_source": "native_ob_detail_stretches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_detail_stretches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-QG",
+        64,
+        7
+      ],
+      "reference": "FB-QG:2508",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-fixed-qg-2508-46t-239825",
+          "unit": "46t Reduced Armour Division",
+          "source": "soviet",
+          "printed_page": 19,
+          "pdf_page": 20,
+          "reference": "QG:2508",
+          "label": "Dzerzhinsk",
+          "map_evidence": "Map 6 shows Dzerzhinsk in the printed QG:2508 hex.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-qg-2508-42t-239821",
+          "unit": "42t Reduced Armour Division",
+          "source": "soviet",
+          "printed_page": 19,
+          "pdf_page": 20,
+          "reference": "QG:2508",
+          "label": "Dzerzhinsk",
+          "map_evidence": "Map 6 shows Dzerzhinsk in the printed QG:2508 hex.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_details\\read-11.png",
+      "native_panel_sha256": "3e08edccc42306c9d005304d5efb858d54b73778fbf93e39c54301680cc2c7ae",
+      "native_observation": "Dzerzhinsk stippling and unboxed anchor. The Oka runs along the wide southeast side, with a narrower river approaching the southern vertex on the southwest side. Both opposite records agree.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 6",
+            "FB-QG",
+            63,
+            7
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 6",
+            "FB-QG",
+            64,
+            8
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 6",
+            "FB-QG",
+            65,
+            7
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 6",
+            "FB-QG",
+            65,
+            6
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 6",
+            "FB-QG",
+            64,
+            6
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 6",
+            "FB-QG",
+            63,
+            6
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "transport_review_status": "Verified",
+        "weather_zone": "CC28",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Major City",
+          "name": "Dzerzhinsk"
+        },
+        "settlement_component_verification_source": "native_ob_detail_stretches_20261203",
+        "port": {
+          "type": "Small Port",
+          "name": "Dzerzhinsk",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_component_verification_source": "native_ob_detail_stretches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_detail_stretches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        31,
+        78
+      ],
+      "reference": "FB-PF:2719",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-fixed-pf-2719-199-240750",
+          "unit": "199 Reduced Infantry Division",
+          "source": "soviet",
+          "printed_page": 17,
+          "pdf_page": 18,
+          "reference": "PF:2719",
+          "label": "Cherkassy",
+          "map_evidence": "Map 8 shows Cherkassy in the printed PF:2719 hex.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-pf-2719-207-239203",
+          "unit": "207 Artillery Regiment",
+          "source": "soviet",
+          "printed_page": 17,
+          "pdf_page": 18,
+          "reference": "PF:2719",
+          "label": "Cherkassy",
+          "map_evidence": "Map 8 shows Cherkassy in the printed PF:2719 hex.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_details\\read-15.png",
+      "native_panel_sha256": "3f4db2bf8949bdd598f75c5dbf2d8aef5efdae1eacf4c2ff4cd012a26afbff6b",
+      "native_observation": "Cherkassy is the bullseye with an unboxed river port anchor. The broad Dniepr fills the three saved sides from northwest through east; all opposite records agree.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            30,
+            79
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            31,
+            79
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            32,
+            79
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            32,
+            78
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            31,
+            77
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            30,
+            78
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "ST2",
+        "surface": "Land",
+        "terrain": [
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "hexsides": {
+          "1": {
+            "waterway": "Major River"
+          },
+          "5": {
+            "waterway": "Major River"
+          },
+          "0": {
+            "waterway": "Major River"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Small City",
+          "name": "Cherkassy"
+        },
+        "settlement_component_verification_source": "native_ob_detail_stretches_20261203",
+        "port": {
+          "type": "Small Port",
+          "name": "Cherkassy",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_component_verification_source": "native_ob_detail_stretches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_detail_stretches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        46,
+        74
+      ],
+      "reference": "FB-PF:2304",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-fixed-pf-2304-southern-240212",
+          "unit": "Southern Army HQ",
+          "source": "soviet",
+          "printed_page": 18,
+          "pdf_page": 19,
+          "reference": "PF:2304",
+          "label": "Odessa",
+          "map_evidence": "Map 8 shows Odessa in the printed PF:2304 hex.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-pf-2304-coastal-240295",
+          "unit": "Coastal Corps HQ",
+          "source": "soviet",
+          "printed_page": 18,
+          "pdf_page": 19,
+          "reference": "PF:2304",
+          "label": "Odessa",
+          "map_evidence": "Map 8 shows Odessa in the printed PF:2304 hex.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-pf-2304-268-239214",
+          "unit": "268 Artillery Regiment",
+          "source": "soviet",
+          "printed_page": 18,
+          "pdf_page": 19,
+          "reference": "PF:2304",
+          "label": "Odessa",
+          "map_evidence": "Map 8 shows Odessa in the printed PF:2304 hex.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-pf-2304-8-241049",
+          "unit": "8 Combat Engineer Battalion",
+          "source": "soviet",
+          "printed_page": 18,
+          "pdf_page": 19,
+          "reference": "PF:2304",
+          "label": "Odessa",
+          "map_evidence": "Map 8 shows Odessa in the printed PF:2304 hex.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_details\\read-18.png",
+      "native_panel_sha256": "3dcc704676a77f6f3a87e7aaf65ffb5ee67bc5db11c1b9bd7b9d5770890768d6",
+      "native_observation": "The Odessa city stippling fills the southern part of PF:2304. The anchor lies in the separate adjacent Odessa Port hex. The two wide blue sides follow the mutually saved west and southwest boundaries.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            45,
+            74
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            46,
+            75
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            47,
+            74
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            47,
+            73
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            46,
+            73
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            45,
+            73
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST1",
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "hexsides": {
+          "4": {
+            "waterway": "Major River"
+          },
+          "3": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "patch": {
+        "settlement": {
+          "type": "Major City",
+          "name": "Odessa"
+        },
+        "settlement_component_verification_source": "native_ob_detail_stretches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_detail_stretches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        12,
+        90
+      ],
+      "reference": "FB-QF:0839",
+      "before": {
+        "weather_zone": "CC25",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 109,
+      "native_observation": "The same printed river continues between both vertices of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        12,
+        91
+      ],
+      "reference": "FB-QF:0939",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-fixed-qf-0939-48t-239827",
+          "unit": "48t Reduced Armour Division",
+          "source": "soviet",
+          "printed_page": 19,
+          "pdf_page": 20,
+          "reference": "QF:0939",
+          "label": "Orel",
+          "map_evidence": "Map 8 shows Orel in the printed QF:0939 hex.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-qf-0939-51t-239830",
+          "unit": "51t Reduced Armour Division",
+          "source": "soviet",
+          "printed_page": 19,
+          "pdf_page": 20,
+          "reference": "QF:0939",
+          "label": "Orel",
+          "map_evidence": "Map 8 shows Orel in the printed QF:0939 hex.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-qf-0939-217-240752",
+          "unit": "217 Reduced Infantry Division",
+          "source": "soviet",
+          "printed_page": 19,
+          "pdf_page": 20,
+          "reference": "QF:0939",
+          "label": "Orel",
+          "map_evidence": "Map 8 shows Orel in the printed QF:0939 hex.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_details\\read-109.png",
+      "native_panel_sha256": "b1c67f831825aa7a85e388ead74a3520d6bb9ab3848ffb2986ce89f4299fbc48",
+      "native_observation": "The narrow blue river hugs the west side between both vertices. It turns into adjacent hex sides outside Orel rather than along Orel’s two diagonals. The saved endpoint fields on that crossing were both empty.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            11,
+            91
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            12,
+            92
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            13,
+            91
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            13,
+            90
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            12,
+            90
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            11,
+            90
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC25",
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "starting_nation": "Soviet Union",
+        "settlement": {
+          "type": "Major City",
+          "name": "Orel"
+        },
+        "settlement_component_verification_source": "native_ob_eastern_stretches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_eastern_stretches_20261203"
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "waterway": "Minor River"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_detail_stretches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    }
+  ],
+  "connections_added": [],
+  "backup": "mapping_backups\\before-opening-detail-stretches-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 12.FBMN.png": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7",
+    "assets\\maps\\Map 05.BHB.png": "0f11eef6337c46ac28a3f09bd39c54f570eb160524859f3de7dbe30140646868",
+    "assets\\maps\\Map 06.FB.png": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f",
+    "assets\\maps\\Map 08.HFB.png": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+  },
+  "input_sha256": {
+    "map_terrain.json": "81f840fcafaf85fef725a5b93bd714c8b058d6caad6fad1e3ae2859cac00f31c",
+    "map_transport.json": "2c369e2a74da422877634161033585280da10b207e9f75d6adaa83a266a27495",
+    "AI\\verification-queue.json": "3002e13274d1e5dbb731fa8685e1cd6ffc1efdf019515828b122042e0510a9bc",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "b807062d3bb14001e78286c0e71ea445a1ffc242945ccd5d4ca762d2d0caa698",
+    "map_transport.json": "2c369e2a74da422877634161033585280da10b207e9f75d6adaa83a266a27495",
+    "AI\\verification-queue.json": "8a7a405d0971ba60d59d14aa8cacd264b358adc739c7ebf381caa7671977810f"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-PG:1426": "Two upper international border sides conflict with the saved endpoint coverage on previously verified water hexes.",
+    "FB-PG:0924": "The Rohuneeme diamond is legible. The dark blue enclosing band still needs a dedicated annotation check.",
+    "FB-QH:1314": "Coastal-channel subtype on the west side remains unresolved.",
+    "FB-OF:1541": "Black directional symbols and the northern river-border overlap need separate feature checks.",
+    "FB-PF:0040": "Black directional symbols along the northwest boundary remain pending.",
+    "FB-PF:0615": "The black directional marking and higher side on the upper boundary remain pending.",
+    "FB-PF:1408": "Western border and river artwork need checks on both shared boundaries.",
+    "FB-QE:2023": "The native crop is clipped by the board margin. Use the stitched context for all six sides.",
+    "FB-PF:0434": "The west border is legible. The northwest river runs partly beneath the Brzesc fort and railway and needs a stitched approach check."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 114
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 10
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 124
+    },
+    "first_linked_neighbor": {
+      "total": 515,
+      "verified": 420
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  },
+  "schema_correction": {
+    "hex": "FB-PF:2719",
+    "original_patch_port": {
+      "type": "Small Port",
+      "name": "Cherkassy",
+      "naval_base_type": null
+    },
+    "reason": "The native app requires facility and anchorage enum values on a present port. The unboxed Cherkassy anchor has no printed facilities, anchorage or naval-base markings.",
+    "superseded_output_sha256": {
+      "map_terrain.json": "403141428742d8d97fffadc20a9c5799927cf00c0365cbe222df7148bceab8ee",
+      "AI/verification-queue.json": "feae891a5fdf75d50b9073523418e190b372ca10d4ea79c0eee0c20448c0fd4d"
+    }
+  }
+}

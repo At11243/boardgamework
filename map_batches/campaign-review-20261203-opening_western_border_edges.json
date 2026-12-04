@@ -1,0 +1,924 @@
+{
+  "source": "native_ob_western_border_edges_20261203",
+  "scope": "June II 1941 guided placement hexes and first connected approaches. No opening scenario rows or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    12,
+    13,
+    16,
+    69,
+    77,
+    82,
+    100
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29255,
+    "terrain_verified": 29654,
+    "details_verified": 29298,
+    "transport_verified": 30608
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29257,
+    "terrain_verified": 29654,
+    "details_verified": 29300,
+    "transport_verified": 30608
+  },
+  "remaining_playable": 5045,
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        10,
+        51
+      ],
+      "reference": "FB-PF:0040",
+      "before": {
+        "weather_zone": "CC14",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "fortification": "Fortifications"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 12,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        10,
+        50
+      ],
+      "reference": "FB-OF:1540",
+      "before": {
+        "weather_zone": "CC14",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "hexsides": {
+          "3": {
+            "border": "International Border"
+          },
+          "5": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "border": "International Border"
+          },
+          "5": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "0": {
+            "fortification": "Fortifications"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 12,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        9,
+        50
+      ],
+      "reference": "FB-OF:1541",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-fixed-of-1541-13-240780",
+          "unit": "13 Infantry Division",
+          "source": "soviet",
+          "printed_page": 14,
+          "pdf_page": 15,
+          "reference": "OF:1541",
+          "label": "Lomza",
+          "map_evidence": "Map 8 shows the Lomza town symbol in the OF edge hex between OF:1441 and the PF seam. The artwork uses abbreviated edge numbering in this column.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-of-1541-262-239210",
+          "unit": "262 Artillery Regiment",
+          "source": "soviet",
+          "printed_page": 14,
+          "pdf_page": 15,
+          "reference": "OF:1541",
+          "label": "Lomza",
+          "map_evidence": "Map 8 shows the Lomza town symbol in the OF edge hex between OF:1441 and the PF seam. The artwork uses abbreviated edge numbering in this column.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_western_edges\\read-12.png",
+      "native_panel_sha256": "17e50eadbf90b1f7b57ff387b7bd40f7ab8dbc6bd4bf6973ed69a14ff6aeb808",
+      "native_observation": "The hollow circle marks Lomza as a large town. The two separate lines of black triangle fortifications follow sides 2 and 3. The Narew and international border on side 0 conflict with the reviewed opposing record, so other details remain pending.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            8,
+            51
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            9,
+            51
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            10,
+            51
+          ],
+          "existing_positive": {
+            "fortification": "Fortifications"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            10,
+            50
+          ],
+          "existing_positive": {
+            "fortification": "Fortifications"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            9,
+            49
+          ],
+          "existing_positive": {
+            "waterway": "Minor River",
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            8,
+            50
+          ],
+          "existing_positive": {
+            "waterway": "Minor River",
+            "border": "International Border"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC14",
+        "hexsides": {
+          "5": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "4": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          }
+        },
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "4": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "fortification": "Fortifications"
+          },
+          "3": {
+            "fortification": "Fortifications"
+          }
+        },
+        "settlement": {
+          "type": "Large Town",
+          "name": "Lomza"
+        },
+        "settlement_component_verification_source": "native_ob_western_border_edges_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        10,
+        51
+      ],
+      "reference": "FB-PF:0040",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-fixed-of-1640-8-240832",
+          "unit": "8 Infantry Division",
+          "source": "soviet",
+          "printed_page": 14,
+          "pdf_page": 15,
+          "reference": "PF:0040",
+          "label": "",
+          "map_evidence": "Map 8 shows the single land hex printed PF0040 beside Lomza. The OB also calls this same edge hex OF:1640.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-of-1640-ii-6-239571",
+          "unit": "II/6 Anti Tank Regiment",
+          "source": "soviet",
+          "printed_page": 14,
+          "pdf_page": 15,
+          "reference": "PF:0040",
+          "label": "",
+          "map_evidence": "Map 8 shows the single land hex printed PF0040 beside Lomza. The OB also calls this same edge hex OF:1640.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_western_edges\\read-13.png",
+      "native_panel_sha256": "d050dd63e972a9bfc73cf138c24137e024c24539b4e936012c7c46f2c6325ef0",
+      "native_observation": "The north shared side traces the minor river, and the northwest shared side traces the printed triangle fortification strip also read from Lomza. The triangles at the northwest vertex turn away from side 4. This hex has no settlement glyph; adjacent Tykocin is outside the east edge.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            9,
+            51
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            10,
+            52
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            11,
+            51
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            11,
+            50
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            10,
+            50
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            9,
+            50
+          ],
+          "existing_positive": {
+            "fortification": "Fortifications"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC14",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "fortification": "Fortifications"
+          }
+        }
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_western_border_edges_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        35,
+        58
+      ],
+      "reference": "FB-PF:0715",
+      "before": {
+        "weather_zone": "CC17",
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "fortification": "Fortifications"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 16,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        35,
+        57
+      ],
+      "reference": "FB-PF:0615",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-fixed-pf-0615-96-241040",
+          "unit": "96 Infantry Division",
+          "source": "soviet",
+          "printed_page": 18,
+          "pdf_page": 19,
+          "reference": "PF:0615",
+          "label": "Sniatyn",
+          "map_evidence": "Map 8 shows Sniatyn in the printed PF:0615 hex.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-pf-0615-ii-4-239569",
+          "unit": "II/4 Anti Tank Regiment",
+          "source": "soviet",
+          "printed_page": 18,
+          "pdf_page": 19,
+          "reference": "PF:0615",
+          "label": "Sniatyn",
+          "map_evidence": "Map 8 shows Sniatyn in the printed PF:0615 hex.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_western_edges\\read-16.png",
+      "native_panel_sha256": "61d43fd7d83be0085c03c2072b8988c37721bc82b2fa03da145bc9f21bfd9b3d",
+      "native_observation": "The Sniatyn diamond is centered in the hex. The east shared side carries a line of black fortification triangles. The northeast continuation reaches an earlier verified endpoint missing the strip, so the overall details remain pending.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            34,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            35,
+            58
+          ],
+          "existing_positive": {
+            "fortification": "Fortifications"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            36,
+            58
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            36,
+            57
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            35,
+            56
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            34,
+            57
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC17",
+        "hexsides": {
+          "4": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "fortification": "Fortifications"
+          }
+        },
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Sniatyn"
+        },
+        "settlement_component_verification_source": "native_ob_western_border_edges_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        53,
+        66
+      ],
+      "reference": "FB-PE:1523",
+      "before": {
+        "weather_zone": "ST1",
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "border": "International Border",
+            "waterway": "Major River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 69,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        52,
+        66
+      ],
+      "reference": "FB-PE:1524",
+      "before": {
+        "weather_zone": "ST1",
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 69,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        51,
+        66
+      ],
+      "reference": "FB-PE:1525",
+      "before": {
+        "weather_zone": "ST1",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "1": {
+            "border": "Future Border"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "Future Border"
+          },
+          "2": {
+            "border": "Future Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 69,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        52,
+        67
+      ],
+      "reference": "FB-PE:1624",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-fixed-pe-1624-25-chapaev-240837",
+          "unit": "25 Chapaev Infantry Division",
+          "source": "soviet",
+          "printed_page": 18,
+          "pdf_page": 19,
+          "reference": "PE:1624",
+          "label": "",
+          "map_evidence": "Map 8 shows the printed PE:1624 on the approved land hex in the opening map.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_western_edges\\read-69.png",
+      "native_panel_sha256": "88bb6cf6b1562269268511dccbb2b5001bd59f2d7054cfc45b5b30bd1f11e9d1",
+      "native_observation": "The unnamed Izmail approach has the heavy international line and the wide Danube on side 3, the same border and a narrower stream on side 4, and the separated gray blocks of a future border on side 5. Izmail, Reni and Bolgrad settlement glyphs are outside the reviewed hex.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            51,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            52,
+            68
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            53,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            53,
+            66
+          ],
+          "existing_positive": {
+            "border": "International Border",
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            52,
+            66
+          ],
+          "existing_positive": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            51,
+            66
+          ],
+          "existing_positive": {
+            "border": "Future Border"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "ST1",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_izmail_and_wilno_fixed_sites_20261203"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "border": "International Border",
+            "waterway": "Major River"
+          },
+          "4": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "5": {
+            "border": "Future Border"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_western_border_edges_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    }
+  ],
+  "connections_added": [],
+  "backup": "mapping_backups\\before-opening-western-border-edges-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 08.HFB.png": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+  },
+  "input_sha256": {
+    "map_terrain.json": "1e20cc385f4f39c1a189d978d33e4eace3a9e4c5b355a4bf150179bf2d2df1f4",
+    "map_transport.json": "262280e3c647b0873d6d6f2afdf994061e79cdbf5e7e3621da49e323eefa8a0d",
+    "AI\\verification-queue.json": "1809bbce455068876dba5f21455cb245f0459de6fabaad207f0c2512acff643c",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "ad9bdfbe81859b3d95d6a1d79213b19e73be26b9645655f2c64ed1b1232aa476",
+    "map_transport.json": "262280e3c647b0873d6d6f2afdf994061e79cdbf5e7e3621da49e323eefa8a0d",
+    "AI\\verification-queue.json": "fbcc081e4f5498afe3bce9af63c6d28d8395695bae10836a1c1809e02518d89d"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-OF:1541": "The side 0 Narew and historical border conflict with the opposing reviewed endpoint.",
+    "FB-PF:0615": "The side 0 fortification continuation conflicts with an opposing reviewed record.",
+    "FB-PF:0041": "The thick western international boundary at side 5 is missing from the reviewed endpoint. Preserve it for paired correction approval.",
+    "FB-PF:0037": "The visible Bug on side 3 is missing at both endpoints, one already reviewed. Preserve the earlier review pending correction.",
+    "FB-PF:1413": "Check the offset fortification strip where it crosses the labeled future border and two weather bands before assigning the side."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 152
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 10
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 162
+    },
+    "first_linked_neighbor": {
+      "total": 576,
+      "verified": 450
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

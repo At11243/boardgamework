@@ -1,0 +1,1470 @@
+{
+  "source": "native_ob_broad_volga_seam_1_20261203",
+  "scope": "Map 9 Ulyanovsk and Arzamas seam native cluster, independently read candidate records with multiple unfinished components. No opening setup or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29343,
+    "terrain_verified": 29906,
+    "details_verified": 29422,
+    "transport_verified": 30756
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29345,
+    "terrain_verified": 29918,
+    "details_verified": 29432,
+    "transport_verified": 30759
+  },
+  "remaining_playable": 4957,
+  "edits": [
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        3,
+        21
+      ],
+      "reference": "FB-RF:0947",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-9-1\\read-301.png",
+      "native_panel_sha256": "e3e7a5e6e12736c3e3f26880e1730bfa159cf854b31524b4c61925eae35e1441",
+      "native_context": "tmp\\map_broad_native\\group-9-1\\context-301.png",
+      "native_context_sha256": "c322b3391ff211aa256b9266a65c612f71352b183f3832ae6d7941428e8ac31c",
+      "native_observation": "Barysh is a hollow circle on steppe. The gray line crosses west and east, and the southern track remains visible through the translucent CC31 band.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            2,
+            22
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            3,
+            22
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            4,
+            22
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            4,
+            21
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            3,
+            20
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            2,
+            21
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC31",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Large Town",
+          "name": "Barysh"
+        },
+        "settlement_component_verification_source": "native_ob_broad_volga_seam_1_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_volga_seam_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_volga_seam_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        4,
+        21
+      ],
+      "reference": "FB-RF:0946",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-9-1\\read-302.png",
+      "native_panel_sha256": "d8fd44e4d2d273d5b8f81728f6343adc3593d5071830eb95ea8283ced79b8c26",
+      "native_context": "tmp\\map_broad_native\\group-9-1\\context-302.png",
+      "native_context_sha256": "fd995973ebebfd15d56359cee2e7aa537a2bfaa8bfc0abb14db2c366759641b9",
+      "native_observation": "The Zhadovka diamond lies on steppe between two black dashed arms. The CC31 weather band is distinct from both tracks. All six sides lack separate printed features.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            3,
+            21
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            4,
+            22
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            5,
+            21
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            5,
+            20
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            4,
+            20
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            3,
+            20
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC31",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Zhadovka"
+        },
+        "settlement_component_verification_source": "native_ob_broad_volga_seam_1_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_volga_seam_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_volga_seam_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_volga_seam_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RG",
+        0,
+        23
+      ],
+      "reference": "FB-RG:1100",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-9-1\\read-303.png",
+      "native_panel_sha256": "e44f4cca56763debd896eac3690469ed752111d7f30c3bf7f2edcdfd881a65f8",
+      "native_context": "tmp\\map_broad_native\\group-9-1\\context-303.png",
+      "native_context_sha256": "3ed6fe44dee334d6885f83d66469050104548eb597bf0f55b48188b3a44515f9",
+      "native_observation": "The wooded hills carry a paired gray railway northwest and southeast beside a blue channel. The broad river on the northeast and east still needs paired review.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 6",
+            "FB-RG",
+            70,
+            24
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-RG",
+            0,
+            24
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            1,
+            23
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            1,
+            22
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-RG",
+            0,
+            22
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 6",
+            "FB-RG",
+            70,
+            23
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC31",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_volga_seam_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_volga_seam_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RG",
+        0,
+        20
+      ],
+      "reference": "FB-RG:0800",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-9-1\\read-304.png",
+      "native_panel_sha256": "ca380efb7bcd055e1efd2f110343e29710d25e53656dfcb3afc01f88b6e4c30d",
+      "native_context": "tmp\\map_broad_native\\group-9-1\\context-304.png",
+      "native_context_sha256": "04e7df69c3242347c3a2d4e9fb64b79a5b4be899ddbd5f880047ff176472dca3",
+      "native_observation": "The Kolyupanovka diamond is among wooded hills. The dashed land track arms face northwest and southeast, but the earlier reviewed neighboring records omit them.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 6",
+            "FB-RG",
+            70,
+            21
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-RG",
+            0,
+            21
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            1,
+            20
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            1,
+            19
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-RG",
+            0,
+            19
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 6",
+            "FB-RG",
+            70,
+            20
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC31",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Kolyupanovka"
+        },
+        "settlement_component_verification_source": "native_ob_broad_volga_seam_1_20261203",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_volga_seam_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_volga_seam_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RG",
+        0,
+        24
+      ],
+      "reference": "FB-RG:1200",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-9-1\\read-305.png",
+      "native_panel_sha256": "f6492afc1717038b23461586b654f69c4d8980f770e66d9b6f6a20961caa631b",
+      "native_context": "tmp\\map_broad_native\\group-9-1\\context-305.png",
+      "native_context_sha256": "08f21581fed50c44a14cd08b40166dd261d4fa59079f0dcfb49fecc23a4d1334",
+      "native_observation": "Enganaevo lies among swamp tufts and short strokes. The wide western river is separate from the rough double-outline route, whose older north subtype needs reconciliation.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 6",
+            "FB-RG",
+            70,
+            25
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-RG",
+            0,
+            25
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            1,
+            24
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            1,
+            23
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-RG",
+            0,
+            23
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 6",
+            "FB-RG",
+            70,
+            24
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC33",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Enganaevo"
+        },
+        "settlement_component_verification_source": "native_ob_broad_volga_seam_1_20261203",
+        "terrain": [
+          "Swamp"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_volga_seam_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RG",
+        0,
+        25
+      ],
+      "reference": "FB-RG:1300",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-9-1\\read-306.png",
+      "native_panel_sha256": "f2d7db9c558efe4fb6eea52d3aad3d90bdaac9eef3da2dd80794d8def17efe12",
+      "native_context": "tmp\\map_broad_native\\group-9-1\\context-306.png",
+      "native_context_sha256": "14e994dc591387be47b5cc94ea302117f199ca2a82a7650e4df18534a3e56509",
+      "native_observation": "Scattered steppe tufts surround the dashed land track. The southeastern track faces an earlier reviewed counterpart that omits it; the six sides bear no separate marks.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 6",
+            "FB-RG",
+            70,
+            26
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-RG",
+            0,
+            26
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            1,
+            25
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            1,
+            24
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-RG",
+            0,
+            24
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 6",
+            "FB-RG",
+            70,
+            25
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC33",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_volga_seam_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_volga_seam_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RG",
+        0,
+        16
+      ],
+      "reference": "FB-RG:0400",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-9-1\\read-307.png",
+      "native_panel_sha256": "614528681cc293f4d27a447c28aca96762f0492de21c4587716c97eb1ad0bb8c",
+      "native_context": "tmp\\map_broad_native\\group-9-1\\context-307.png",
+      "native_context_sha256": "2a40ea3765d6492c7d90c382fd0afebfd491ccdb5e2f28cc502098d5cacceb93",
+      "native_observation": "The dashed land route crosses east and west over a wooded olive hill beneath the CC29 weather stripe. The western new crossing connects with Chamzinka; the east meets an earlier approval.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 6",
+            "FB-RG",
+            70,
+            17
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-RG",
+            0,
+            17
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            1,
+            16
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            1,
+            15
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-RG",
+            0,
+            15
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 6",
+            "FB-RG",
+            70,
+            16
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC29",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_volga_seam_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_volga_seam_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        10,
+        20
+      ],
+      "reference": "FB-RF:0840",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-9-1\\read-308.png",
+      "native_panel_sha256": "bf217d7c80711a76becd665705ca26f00b28b05dba89ace5ad86a2089c1c70ec",
+      "native_context": "tmp\\map_broad_native\\group-9-1\\context-308.png",
+      "native_context_sha256": "89c35bd939cba536dbb715813f185937f332be045d30cd0944e8df17f1e88943",
+      "native_observation": "The Alekseevka diamond is in steppe. The two single gray rail arms are distinct from the northbound dashed track that reaches an earlier approved endpoint.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            9,
+            20
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            10,
+            21
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            11,
+            20
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            11,
+            19
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            10,
+            19
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            9,
+            19
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC31",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Alekseevka"
+        },
+        "settlement_component_verification_source": "native_ob_broad_volga_seam_1_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_volga_seam_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_volga_seam_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RG",
+        0,
+        15
+      ],
+      "reference": "FB-RG:0300",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-9-1\\read-309.png",
+      "native_panel_sha256": "ffbad4997398bb987a60e0035b0c8e097ecee9a8e72863b514fb3103616df03b",
+      "native_context": "tmp\\map_broad_native\\group-9-1\\context-309.png",
+      "native_context_sha256": "613e9d42491d31cb69ebc963b453190494ce1b76fa9c5ec2f087b94e99601320",
+      "native_observation": "Chamzinka is the diamond among trees. The paired gray main railway branches northeast and southwest and a dashed track crosses east under the weather stripe.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 6",
+            "FB-RG",
+            70,
+            16
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-RG",
+            0,
+            16
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            1,
+            15
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            1,
+            14
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-RG",
+            0,
+            14
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 6",
+            "FB-RG",
+            70,
+            15
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC29",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Chamzinka"
+        },
+        "settlement_component_verification_source": "native_ob_broad_volga_seam_1_20261203",
+        "terrain": [
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_volga_seam_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_volga_seam_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_volga_seam_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RG",
+        0,
+        14
+      ],
+      "reference": "FB-RG:0200",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-9-1\\read-310.png",
+      "native_panel_sha256": "241ed560b754672fcd03fb29e9d798aedcd389ecd88d27a801f14d1f554be429",
+      "native_context": "tmp\\map_broad_native\\group-9-1\\context-310.png",
+      "native_context_sha256": "88198a24ec95ff8f0a7397b803c375354b5e821963891a178da37d8a7a4ed08f",
+      "native_observation": "The Ichalki diamond lies among woods and oval hill shading. The single gray railroad enters northwest and southeast. The earlier Tarmac Road label does not match the bar printed to its south.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 6",
+            "FB-RG",
+            70,
+            15
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-RG",
+            0,
+            15
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            1,
+            14
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            1,
+            13
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-RG",
+            0,
+            13
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 6",
+            "FB-RG",
+            70,
+            14
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC29",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Ichalki"
+        },
+        "settlement_component_verification_source": "native_ob_broad_volga_seam_1_20261203",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_volga_seam_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_volga_seam_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        9,
+        27
+      ],
+      "reference": "FB-RF:1541",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-9-1\\read-311.png",
+      "native_panel_sha256": "adb7a05da23451331bd4ce0ccb8a55893363e12c3f08bad86b32b43bccfeae21",
+      "native_context": "tmp\\map_broad_native\\group-9-1\\context-311.png",
+      "native_context_sha256": "d967632974e8ad3990c95188ce47395ff20252dea7fe80f52a0123aa2173e427",
+      "native_observation": "The Marykevka diamond lies among tree symbols on two single gray railway legs and two dashed track branches. The western branch reaches an earlier reviewed opposing record.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            8,
+            28
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            9,
+            28
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            10,
+            28
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            10,
+            27
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            9,
+            26
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            8,
+            27
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC33",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Marykevka"
+        },
+        "settlement_component_verification_source": "native_ob_broad_volga_seam_1_20261203",
+        "terrain": [
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_volga_seam_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_volga_seam_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        11,
+        17
+      ],
+      "reference": "FB-RF:0539",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-9-1\\read-312.png",
+      "native_panel_sha256": "6e2068afda188405bcdc163a4184ef800271f9493b58de3edad5e282a9cf3cf2",
+      "native_context": "tmp\\map_broad_native\\group-9-1\\context-312.png",
+      "native_context_sha256": "d64e14d6770618c8bfc5df8ac8cf4a6e28cb8ccd3629038b453a6120bec3ad58",
+      "native_observation": "Sedovka is the diamond in steppe on two single gray rail arms and one northwest dashed track. The small blue bend southwest lies outside this hex.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            10,
+            18
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            11,
+            18
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            12,
+            18
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            12,
+            17
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            11,
+            16
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            10,
+            17
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC31",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Sedovka"
+        },
+        "settlement_component_verification_source": "native_ob_broad_volga_seam_1_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_volga_seam_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_volga_seam_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    }
+  ],
+  "connections_added": [
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        3,
+        21
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        4,
+        21
+      ],
+      "target_side": 0,
+      "type": "Track",
+      "source_reference": "FB-RF:0947",
+      "target_reference": "FB-RF:0946",
+      "review_case": 301
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RF",
+        3,
+        21
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        3,
+        20
+      ],
+      "target_side": 1,
+      "type": "Broad Gauge Low Cap RR",
+      "source_reference": "FB-RF:0947",
+      "target_reference": "FB-RF:0847",
+      "review_case": 301
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RG",
+        0,
+        23
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 9",
+        "FB-RF",
+        1,
+        23
+      ],
+      "target_side": 5,
+      "type": "Broad Gauge High Cap RR",
+      "source_reference": "FB-RG:1100",
+      "target_reference": "FB-RF:1149",
+      "review_case": 303
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-RG",
+        0,
+        16
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 9",
+        "FB-RG",
+        0,
+        15
+      ],
+      "target_side": 1,
+      "type": "Track",
+      "source_reference": "FB-RG:0400",
+      "target_reference": "FB-RG:0300",
+      "review_case": 307
+    }
+  ],
+  "backup": "mapping_backups\\before-broad-volga-seam-1-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 09.FB.png": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd",
+    "assets\\maps\\Map 06.FB.png": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+  },
+  "input_sha256": {
+    "map_terrain.json": "07f5879ebba2db1fc13ba7ab2fa365a44352bf96d654e129d511acbf6d8e1b11",
+    "map_transport.json": "3c2a4038de4a869e0a0cde72aa0d0292b718061814342b8a60dcf6a5b9eae1ed",
+    "AI\\verification-queue.json": "a9289ac48eeb4c1af7ed8560fa30a066a79ece007dab2c17a48fb3e44ba2ace6",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "dd89ad56d51fe4e5bb27f11f2bff5d3d52f622184a8959e9fe8874628dbc645b",
+    "map_transport.json": "c78c575a488f8098bf06950256e594cdb5b8c6db262e4d0dc9edb79cb80d41d0",
+    "AI\\verification-queue.json": "f460eb07cbe0a06545957a6095a116b06bebd2738feb609c0ad71389e8234470"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-RF:0947": "The eastern rail has an earlier Tarmac Road subtype and needs a paired correction.",
+    "FB-RG:1100": "The blue northeast river reaches an earlier approved counterpart.",
+    "FB-RG:0800": "Both tracks reach earlier transport-verified records that lack the crossings.",
+    "FB-RG:1200": "River classifications and earlier route subtypes require paired review.",
+    "FB-RG:1300": "Southeast dashed track is missing at the earlier approved opposing record.",
+    "FB-RG:0400": "East dash leg reaches an earlier approved endpoint that omits it.",
+    "FB-RF:0840": "North dashed branch reaches an earlier transport-verified neighbor that lacks it.",
+    "FB-RG:0200": "Southeast printed single gray rail is recorded as Tarmac Road on the earlier reciprocal approval.",
+    "FB-RF:1541": "West dashed connection reaches an earlier approved endpoint that omits it.",
+    "FB-RF:0539": "The northwest track and possibly the northeastern rail enter different sides than the older data and need wider paired review."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 154
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 25
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 179
+    },
+    "first_linked_neighbor": {
+      "total": 612,
+      "verified": 484
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

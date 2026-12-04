@@ -1,0 +1,579 @@
+{
+  "source": "native_details_only_20261203",
+  "reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "visual_screened": 52,
+  "focused_enlargements": 37,
+  "newly_complete": 5,
+  "before": {
+    "total": 34302,
+    "fully_verified": 29176,
+    "terrain_verified": 29603,
+    "details_verified": 29198,
+    "transport_verified": 30511
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29181,
+    "terrain_verified": 29603,
+    "details_verified": 29203,
+    "transport_verified": 30511
+  },
+  "remaining_playable": 5121,
+  "remaining_to_29743": 562,
+  "files_before_sha256": {
+    "map_terrain.json": "c0e5bee0006ed9ebd47cb977dc7e792c05c47383425675e79b84924d6fe59bbc",
+    "map_transport.json": "48f0d6b1340cc1d409dcd63be2a1bdb748eb1201874dbf664d9dce4223a94a25",
+    "AI\\verification-queue.json": "8d1bcf4ed4224c82adc27649bf9c59df8e62bf95d689fd65eab1a5982d01d18e",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4"
+  },
+  "proposed_terrain_sha256": "a9abddbc53db9d64983500face08e147cdf288044a7d1451ba3d814cc4b5399b",
+  "proposed_queue_sha256": "1208ac0a012df906a01c8b11a951af3c874c9efc0c40b37f2ef03bb0b3b40c54",
+  "native_artwork": {
+    "assets\\maps\\Map 08.HFB.png": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003",
+    "assets\\maps\\Map 09.FB.png": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+  },
+  "backup": "mapping_backups\\before-details-only-native-20261203.zip",
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        11,
+        65
+      ],
+      "printed_number": "1439",
+      "native_panel": "tmp\\map_detail_tail\\final-check-33.png",
+      "native_panel_sha256": "5f3a609e29ff5ab9cd064a53f5853391247afc4f90dceed7533d360b54ec32a7",
+      "observation": "Hollow urban circle in 1439. CC17 is a weather-zone band. Reviewed the complete perimeter, with saved endpoints for the four route arms.",
+      "reciprocal": [
+        {
+          "side": 0,
+          "neighbor": [
+            "Map 8",
+            "FB-PF",
+            10,
+            66
+          ],
+          "reverse": 3,
+          "fields": {}
+        },
+        {
+          "side": 1,
+          "neighbor": [
+            "Map 8",
+            "FB-PF",
+            11,
+            66
+          ],
+          "reverse": 4,
+          "fields": {}
+        },
+        {
+          "side": 2,
+          "neighbor": [
+            "Map 8",
+            "FB-PF",
+            12,
+            66
+          ],
+          "reverse": 5,
+          "fields": {}
+        },
+        {
+          "side": 3,
+          "neighbor": [
+            "Map 8",
+            "FB-PF",
+            12,
+            65
+          ],
+          "reverse": 0,
+          "fields": {}
+        },
+        {
+          "side": 4,
+          "neighbor": [
+            "Map 8",
+            "FB-PF",
+            11,
+            64
+          ],
+          "reverse": 1,
+          "fields": {}
+        },
+        {
+          "side": 5,
+          "neighbor": [
+            "Map 8",
+            "FB-PF",
+            10,
+            65
+          ],
+          "reverse": 2,
+          "fields": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC17",
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_details_only_20261203",
+        "settlement": {
+          "type": "Large Town",
+          "name": "Slutsk"
+        }
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        33,
+        56
+      ],
+      "printed_number": "0517",
+      "native_panel": "tmp\\map_detail_tail\\final-check-37.png",
+      "native_panel_sha256": "b64810c065bba37414af74f2e9c6137525ba27c35b1570a11d1bab1cb70e468b",
+      "observation": "Solid circle with ring, label Stanislawow. The two blue river reaches on sides 0 and 1 match the saved reciprocal Minor River records.",
+      "reciprocal": [
+        {
+          "side": 0,
+          "neighbor": [
+            "Map 8",
+            "FB-PF",
+            32,
+            57
+          ],
+          "reverse": 3,
+          "fields": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "neighbor": [
+            "Map 8",
+            "FB-PF",
+            33,
+            57
+          ],
+          "reverse": 4,
+          "fields": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 2,
+          "neighbor": [
+            "Map 8",
+            "FB-PF",
+            34,
+            57
+          ],
+          "reverse": 5,
+          "fields": {}
+        },
+        {
+          "side": 3,
+          "neighbor": [
+            "Map 8",
+            "FB-PF",
+            34,
+            56
+          ],
+          "reverse": 0,
+          "fields": {}
+        },
+        {
+          "side": 4,
+          "neighbor": [
+            "Map 8",
+            "FB-PF",
+            33,
+            55
+          ],
+          "reverse": 1,
+          "fields": {}
+        },
+        {
+          "side": 5,
+          "neighbor": [
+            "Map 8",
+            "FB-PF",
+            32,
+            56
+          ],
+          "reverse": 2,
+          "fields": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC17",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          }
+        },
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_details_only_20261203",
+        "settlement": {
+          "type": "Small City",
+          "name": "Stanislawow"
+        }
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        47,
+        68
+      ],
+      "printed_number": "1703",
+      "native_panel": "tmp\\map_detail_tail\\final-check-41.png",
+      "native_panel_sha256": "6805ec63f811a2309d85be0183c44c2e130f61fb51f17f7c478721b7797d3683",
+      "observation": "Hollow diamond at the Romanovka junction. The large gray squares along sides 1 and 2 are the printed future border and match both opposing records.",
+      "reciprocal": [
+        {
+          "side": 0,
+          "neighbor": [
+            "Map 8",
+            "FB-PF",
+            46,
+            69
+          ],
+          "reverse": 3,
+          "fields": {}
+        },
+        {
+          "side": 1,
+          "neighbor": [
+            "Map 8",
+            "FB-PF",
+            47,
+            69
+          ],
+          "reverse": 4,
+          "fields": {
+            "border": "Future Border"
+          }
+        },
+        {
+          "side": 2,
+          "neighbor": [
+            "Map 8",
+            "FB-PF",
+            48,
+            69
+          ],
+          "reverse": 5,
+          "fields": {
+            "border": "Future Border"
+          }
+        },
+        {
+          "side": 3,
+          "neighbor": [
+            "Map 8",
+            "FB-PF",
+            48,
+            68
+          ],
+          "reverse": 0,
+          "fields": {}
+        },
+        {
+          "side": 4,
+          "neighbor": [
+            "Map 8",
+            "FB-PF",
+            47,
+            67
+          ],
+          "reverse": 1,
+          "fields": {}
+        },
+        {
+          "side": 5,
+          "neighbor": [
+            "Map 8",
+            "FB-PF",
+            46,
+            68
+          ],
+          "reverse": 2,
+          "fields": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST1",
+        "hexsides": {
+          "1": {
+            "border": "Future Border"
+          },
+          "2": {
+            "border": "Future Border"
+          }
+        },
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_details_only_20261203",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Romanovka"
+        }
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        39,
+        89
+      ],
+      "printed_number": "0812",
+      "native_panel": "tmp\\map_detail_tail\\final-check-44.png",
+      "native_panel_sha256": "b4c50ab2bc5624889193fc1013c3811916e3995aeec658c51965ac95adefa440",
+      "observation": "Hollow diamond at Vilniansk, on the paired railway; Zaporozhe city stipple lies outside the lower-left edge. No positive boundary feature inside the perimeter.",
+      "reciprocal": [
+        {
+          "side": 0,
+          "neighbor": [
+            "Map 8",
+            "FB-QF",
+            38,
+            90
+          ],
+          "reverse": 3,
+          "fields": {}
+        },
+        {
+          "side": 1,
+          "neighbor": [
+            "Map 8",
+            "FB-QF",
+            39,
+            90
+          ],
+          "reverse": 4,
+          "fields": {}
+        },
+        {
+          "side": 2,
+          "neighbor": [
+            "Map 8",
+            "FB-QF",
+            40,
+            90
+          ],
+          "reverse": 5,
+          "fields": {}
+        },
+        {
+          "side": 3,
+          "neighbor": [
+            "Map 8",
+            "FB-QF",
+            40,
+            89
+          ],
+          "reverse": 0,
+          "fields": {}
+        },
+        {
+          "side": 4,
+          "neighbor": [
+            "Map 8",
+            "FB-QF",
+            39,
+            88
+          ],
+          "reverse": 1,
+          "fields": {}
+        },
+        {
+          "side": 5,
+          "neighbor": [
+            "Map 8",
+            "FB-QF",
+            38,
+            89
+          ],
+          "reverse": 2,
+          "fields": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST3",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_fixed_airfields_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_details_only_20261203",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Vilniansk"
+        }
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        29,
+        23
+      ],
+      "printed_number": "1121",
+      "native_panel": "tmp\\map_detail_tail\\final-check-49.png",
+      "native_panel_sha256": "ee15d44e15c213950d16872f3b56a8501ac5d372e3a841401e57339e76f7cfa6",
+      "observation": "Printed solid border runs follow sides 1 and 2 with no other local symbols or positive sides. Both saved subtypes already agree across the verified opposing sides and were retained.",
+      "reciprocal": [
+        {
+          "side": 0,
+          "neighbor": [
+            "Map 9",
+            "FB-RF",
+            28,
+            24
+          ],
+          "reverse": 3,
+          "fields": {}
+        },
+        {
+          "side": 1,
+          "neighbor": [
+            "Map 9",
+            "FB-RF",
+            29,
+            24
+          ],
+          "reverse": 4,
+          "fields": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 2,
+          "neighbor": [
+            "Map 9",
+            "FB-RF",
+            30,
+            24
+          ],
+          "reverse": 5,
+          "fields": {
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 3,
+          "neighbor": [
+            "Map 9",
+            "FB-RF",
+            30,
+            23
+          ],
+          "reverse": 0,
+          "fields": {}
+        },
+        {
+          "side": 4,
+          "neighbor": [
+            "Map 9",
+            "FB-RF",
+            29,
+            22
+          ],
+          "reverse": 1,
+          "fields": {}
+        },
+        {
+          "side": 5,
+          "neighbor": [
+            "Map 9",
+            "FB-RF",
+            28,
+            23
+          ],
+          "reverse": 2,
+          "fields": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST9",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_steppe_v2",
+        "hexsides": {
+          "1": {
+            "border": "International Border"
+          },
+          "2": {
+            "border": "Internal Border"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "review_status": "Verified",
+        "details_verification_source": "native_details_only_20261203"
+      }
+    }
+  ],
+  "scope": "Only target detail status/source and four printed settlement fields changed. Both terrain and transport verification flags, transport data, and survey flags are preserved. Every positive shared border or waterway already matched both endpoints.",
+  "deferred_examples": {
+    "Map 6 FB-SG:1711": "The native print also shows a side 2 border, absent from the saved opposite side.",
+    "Map 8 FB-PF:0837": "The diamond Iwacewicze is clear. Artwork also shows a Track at side 5 omitted by the verified transport record."
+  },
+  "saved_terrain_sha256": "a9abddbc53db9d64983500face08e147cdf288044a7d1451ba3d814cc4b5399b",
+  "saved_queue_sha256": "1208ac0a012df906a01c8b11a951af3c874c9efc0c40b37f2ef03bb0b3b40c54",
+  "format_check": "Both edited files retain their original CRLF and end-of-file convention."
+}

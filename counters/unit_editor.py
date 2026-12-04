@@ -201,6 +201,7 @@ unit_type_choices = (
     "Naval Infantry",
     "Bicycle Infantry",
     "Light Infantry",
+    "Mountain Infantry",
     "Fortress",
     "Machine Gun",
     "Political Police",
@@ -247,6 +248,11 @@ unit_size_choices = (
 unit_descriptors = (
     "Motorized",
     "Air Droppable",
+    "Air Landing",
+    "Glider",
+    "Airborne",
+    "Infantry",
+    "Commando/Special Forces",
     "Ski",
     "Railway",
     "Mountain",
@@ -1332,6 +1338,11 @@ class UnitEditor(QMainWindow):
                     record.get("image_paths", []),
                 ):
                     combo.addItem(image_name, image_path)
+
+                for candidate in values.get("supplemental_art_review", {}).get("sources", ()):
+                    image_path = candidate.get("image_path")
+                    if image_path and combo.findData(image_path) < 0:
+                        combo.addItem(candidate["original_name"], image_path)
 
                 saved_path = values.get(field_name)
 

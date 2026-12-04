@@ -3,6 +3,7 @@
 from counters.counter_faces import face_pixmap
 from game.action_history import append_event
 from game.airbase_strike import AirbaseStrike
+from game.movement_sequence import sortie
 from rules.sides import nationality_key
 from rules.foundations import to_fraction
 from rules.strategic_strike import (OIL_THRESHOLDS, SIGNIFICANT_DAMAGE_SUCCESS, STRATEGIC_STRIKE, flight_factors, oil_damage,
@@ -26,6 +27,37 @@ def oil_facilities(view):
     return {uid: (unit, OIL_TYPES[definition["unit_type"]]) for uid, unit in view.units.items()
             if unit["hex_key"] is not None and (definition := definitions.get(unit["type_id"], {})).get("review_status") == "Verified"
             and definition.get("unit_type") in OIL_TYPES}
+
+
+def refine_oil(view, oilfield, refinery, *, amount, nation, ruling):
+    from game.resource_logistics import ResourceLogistics
+
+    fields = oil_facilities(view)
+    definitions = view.load_unit_definitions_lookup()
+    side = phasing_side(view.turn_state)
+    capacity = []
+    sites = []
+    for uid, kind in ((oilfield, "Oil Field"), (refinery, "Oil Refinery")):
+        if uid not in fields:
+            raise ValueError("Select reviewed oilfield and refinery counters from the Order of Battle.")
+        unit, _ = fields[uid]
+        definition = definitions[unit["type_id"]]
+        if (definition.get("unit_type") not in (("Oil Field", "Oilfield") if kind == "Oil Field" else (kind,))
+                or view.hexes.get(unit["hex_key"], {}).get("owner_side") != side):
+            raise ValueError("Both oil facilities must be of the selected type and friendly owned.")
+        category = to_fraction(definition.get("industry", {}).get("printed_category"))
+        if category < 1 or category.denominator != 1:
+            raise ValueError("Review the facility's printed oil category.")
+        capacity.append(int(category))
+        sites.append(unit["hex_key"])
+    stock = ResourceLogistics(view)
+    row = stock.row(nationality_key(nation or ""), sites[1], "refine_oil", ruling)
+    points = to_fraction(amount)
+    row.update(oilfield=oilfield, refinery=refinery, oil_site=list(sites[0]), field_category=capacity[0],
+               refinery_category=capacity[1], oil_points=str(points), fuel_points=str(points * 200),
+               side_order=list(view.turn_state["side_order"]))
+    stock.record(row, f"Refined {points} Oil Points into {points * 200} Fuel Points")
+    return row
 
 
 class DaylightOilFlight(AirbaseStrike):
@@ -67,6 +99,7 @@ class DaylightOilFlight(AirbaseStrike):
         if not reference.strip() or not ruling.strip() or not confirmed:
             raise ValueError("Confirm the mission reference and reviewed Heavy AA and operating evidence before rolling.")
         check_unique_reference(self.view, reference)
+        sortie(self.view, side, STRATEGIC_STRIKE, committed, site)
         loads, reports, changes, _ = self.resolve_flight(site, side, committed, defense, defense_faces,
                                                          mission_kind="strategic_bombing")
         return record_strategic_strike(self.view, "oil", facility=facility, reference=reference, ruling=ruling, confirmed=confirmed,
@@ -104,6 +137,8 @@ def record_strategic_strike(view, operation, *, reference="", ruling, confirmed,
             raise ValueError("Choose an on-map oil facility with a reviewed order-of-battle counter.")
         unit, kind = target
         site = unit["hex_key"]
+        if flight is not None:
+            row.update(sortie(view, side, STRATEGIC_STRIKE, [load["unit_id"] for load in flight["loads"]], site))
         owner = view.hexes.get(site, {}).get("owner_side")
         if owner not in ("axis", "allied") or (owner == side) != (operation == "repair"):
             raise ValueError("Bomb an opposing oil facility or repair one under friendly control.")

@@ -7,7 +7,7 @@ from PySide6.QtWidgets import (
 )
 
 from game.dice_dialog import DiceReveal
-from game.opening_campaign import OpeningCampaign, fortified_region_summary
+from game.opening_campaign import OpeningCampaign, fortified_region_summary, starting_rail_placement
 from maps.hex_model import hex_vertices
 from rules.opening_setup import (
     NAVAL_READINESS_LABELS, opening_destination_key, opening_destinations, opening_location, review_opening,
@@ -477,13 +477,25 @@ class OpeningReviewDialog(QDialog):
         self.show_entry(index)
 
     def confirm_option(self, row, option):
+        destination = opening_destination_key(option)
+        entrained = None
+        if row.get("starting_rail_choice"):
+            answer = QMessageBox.question(
+                self, "Kalino Starting Rail Mode",
+                "Start the 153rd Rifle Division entrained at Kalino?\n"
+                "Choose Yes to start entrained or No to start on foot.",
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No | QMessageBox.StandardButton.Cancel,
+                QMessageBox.StandardButton.Cancel,
+            )
+            if answer == QMessageBox.StandardButton.Cancel:
+                return False
+            entrained = answer == QMessageBox.StandardButton.Yes
         if self.campaign is not None:
             try:
-                return self.campaign.choose(row, option)
+                return self.campaign.choose(row, option, entrained=entrained)
             except (OSError, ValueError, KeyError) as error:
                 QMessageBox.warning(self, "Opening Placement Failed", str(error))
                 return False
-        destination = opening_destination_key(option)
         status, _, _ = self.view.opening_placement_status(row, destination)
         if status != "Ready":
             return False
@@ -510,7 +522,8 @@ class OpeningReviewDialog(QDialog):
         if answer != QMessageBox.StandardButton.Yes:
             return False
         try:
-            self.view.place_opening_entry(row, destination, opening=self.opening)
+            placement = starting_rail_placement(self.view, row, destination, entrained)
+            self.view.place_opening_entry(placement, destination, opening=self.opening)
         except (OSError, ValueError, KeyError) as error:
             QMessageBox.warning(self, "Opening Placement Failed", str(error))
             return False

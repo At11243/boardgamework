@@ -113,6 +113,10 @@ def lose_cargo(cargo, key, ground_loss):
     elif item["kind"] == "srp":
         points = to_fraction(item["sp"]) - 1
         result = {**item, "sp": str(points)} if points > 0 else None
+    elif item["kind"] in ("fuel", "base_stores"):
+        field, loss = ("fuel_points", 30) if item["kind"] == "fuel" else ("nsp", 1)
+        amount = to_fraction(item[field]) - loss
+        result = {**item, field: str(amount) if field == "fuel_points" else int(amount)} if amount > 0 else None
     else:
         gsp, thirds = to_fraction(item["gsp"]), item["lp_thirds"]
         if gsp:

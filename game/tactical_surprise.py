@@ -2,7 +2,7 @@
 from fractions import Fraction
 
 from game.action_history import append_event
-from game.airborne import airborne_surprise_options
+from game.airborne import airborne_surprise_options, amphibious_surprise_options
 from game.ground_special_effects import COMMANDO, active_kind, active_points
 from rules.soviet_special_units import is_omsbon
 from rules.tactical_surprise import commando_modifier, ground_surprise_drm
@@ -54,8 +54,8 @@ def resolve_ground_surprise(view, attack_id, *, manual_faces=None):
         raise ValueError("Choose a pending attack during Ground Combat Resolution.")
     if recorded_tactical_surprise(view, attack):
         raise ValueError("Tactical surprise was already rolled for this attack.")
-    if airborne_surprise_options(view, attack):
-        raise ValueError("Use the airborne surprise roll for this attack.")
+    if airborne_surprise_options(view, attack) or amphibious_surprise_options(view, attack):
+        raise ValueError("Use the landing surprise roll for this attack.")
     force, alone, modifier, omsbon = ground_surprise_review(view, attack)
     roll = view.dice_service.roll("1D10", purpose="Ground tactical surprise", manual_faces=manual_faces)
     drm = ground_surprise_drm(roll["value"], modifier, commando=bool(force))

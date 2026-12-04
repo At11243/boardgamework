@@ -29,13 +29,18 @@ def air_steps(definition, face):
 
 
 def loss_credit(steps, disposition):
-    if type(steps) is not int or steps not in (1, 2) or disposition not in ("EFT", "EHT"):
+    if type(steps) is not int or steps not in (1, 2) or disposition not in ("EFT", "EHT", "interned"):
         raise ValueError("Review one or two aircraft steps and their territory disposition.")
+    if disposition == "interned":
+        return Fraction(0)
     return Fraction(steps, 2 if disposition == "EFT" else 4)
 
 
 def rebuild_step_cost(definition, face, standard_t=False):
-    code = (definition.get("aircraft", {}).get(face, {}).get("capacity_code") or "").strip().upper()
+    profile = definition.get("aircraft", {}).get(face, {})
+    if (profile.get("aircraft_type_code") or "").strip().upper() == "G":
+        return 1  # R16a 10.N.4.a.viii, one ARP per glider squadron.
+    code = (profile.get("capacity_code") or "").strip().upper()
     if code in ("", "UNKNOWN"):
         raise ValueError("Review the aircraft's code before rebuilding.")
     # Numeric markings record transport payload rather than an aircraft code.

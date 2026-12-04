@@ -20,6 +20,19 @@ from rapid_map_reviewer import RapidMapReviewer, UNFINISHED_REVIEW, analyze_hex_
 
 
 class RapidReviewQueueTests(unittest.TestCase):
+    def test_priority_file_sorts_groups_and_keeps_both_banks_of_one_finding(self):
+        from rapid_map_reviewer import priority_findings
+        a = ["Map 6", "FB-QG", 57, 11]
+        b = ["Map 6", "FB-RG", 55, 12]
+        file = {"status": "review_required", "groups": [
+            {"priority": 4, "category": "rail_leaf_metadata", "items": [{"key": a, "missing": ["terrain"]}]},
+            {"priority": 1, "category": "crossing_consistency", "items": [{"keys": [a, b]}]},
+        ]}
+        stops = priority_findings(file)
+        self.assertEqual([s["priority"] for s in stops], [1, 4])
+        self.assertEqual([end["ref"] for end in stops[0]["ends"]], ["FB-QG:2915", "FB-RG:0016"])
+        self.assertIn("Missing terrain", stops[1]["note"])
+
     @classmethod
     def setUpClass(cls):
         cls.app = QApplication.instance() or QApplication([])

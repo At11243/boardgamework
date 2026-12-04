@@ -1,0 +1,933 @@
+{
+  "source": "native_ob_sambor_routes_20261203",
+  "scope": "June II 1941 guided placement hexes and first connected approaches. No opening scenario rows or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    87,
+    89,
+    90,
+    93,
+    94,
+    95,
+    98
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29213,
+    "terrain_verified": 29605,
+    "details_verified": 29236,
+    "transport_verified": 30536
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29214,
+    "terrain_verified": 29605,
+    "details_verified": 29240,
+    "transport_verified": 30538
+  },
+  "remaining_playable": 5088,
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        27,
+        56
+      ],
+      "reference": "FB-PF:0523",
+      "before": {
+        "weather_zone": "CC17",
+        "surface": "Land",
+        "terrain": [
+          "Swamp",
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 89,
+      "native_observation": "The same printed river continues between both vertices of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        27,
+        55
+      ],
+      "reference": "FB-PF:0423",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-fixed-pf-0423-8t-239796",
+          "unit": "8t Armour Division",
+          "source": "soviet",
+          "printed_page": 17,
+          "pdf_page": 18,
+          "reference": "PF:0423",
+          "label": "Krasne",
+          "map_evidence": "Map 8 shows Krasne in the printed PF:0423 hex.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-pf-0423-81m-240179",
+          "unit": "81m Mechanised Division",
+          "source": "soviet",
+          "printed_page": 17,
+          "pdf_page": 18,
+          "reference": "PF:0423",
+          "label": "Krasne",
+          "map_evidence": "Map 8 shows Krasne in the printed PF:0423 hex.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_west\\read-89.png",
+      "native_panel_sha256": "deaaaf31cb7f574ebe9253e937e46f97f12e6bad3a7ccdd5632b25fc95a529b9",
+      "native_observation": "The town dot is inside the west hex at the southeast vertex. A minor river follows the northeast and east faces. The pair of black bars continues east across the east face. The northwest gauge remains pending against the saved value.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            26,
+            56
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            27,
+            56
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            28,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            28,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            27,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            26,
+            55
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC17",
+        "surface": "Land",
+        "terrain": [
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          }
+        },
+        "settlement": {
+          "type": "Town",
+          "name": "Krasne"
+        },
+        "settlement_component_verification_source": "native_ob_sambor_routes_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_sambor_routes_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        28,
+        56
+      ],
+      "reference": "FB-PF:0522",
+      "before": {
+        "weather_zone": "CC17",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 90,
+      "native_observation": "The same printed river continues between both vertices of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        27,
+        56
+      ],
+      "reference": "FB-PF:0523",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-fixed-pf-0523-32t-239815",
+          "unit": "32t Armour Division",
+          "source": "soviet",
+          "printed_page": 17,
+          "pdf_page": 18,
+          "reference": "PF:0523",
+          "label": "",
+          "map_evidence": "Map 8 shows the printed PF:0523 on the approved land hex in the opening map.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_west\\read-90.png",
+      "native_panel_sha256": "5a514bb666c7ab3f389a2b397d969b9ae550570ed0ada0120a29ef3d2d4b0e5f",
+      "native_observation": "The Krasne town marker is just outside this hex. Narrow blue river spans the southeast, southwest, and west faces. The eastern double black rail is distinct from the lower route whose saved side needs reconciliation.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            26,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            27,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            28,
+            57
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            28,
+            56
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            27,
+            55
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            26,
+            56
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC17",
+        "surface": "Land",
+        "terrain": [
+          "Swamp",
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_sambor_routes_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        28,
+        54
+      ],
+      "reference": "FB-PF:0322",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-fixed-pf-0322-12t-239799",
+          "unit": "12t Armour Division",
+          "source": "soviet",
+          "printed_page": 17,
+          "pdf_page": 18,
+          "reference": "PF:0322",
+          "label": "L’vov",
+          "map_evidence": "Map 8 shows L’vov in the printed PF:0322 hex.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-pf-0322-7m-240199",
+          "unit": "7m Mechanised Division",
+          "source": "soviet",
+          "printed_page": 17,
+          "pdf_page": 18,
+          "reference": "PF:0322",
+          "label": "L’vov",
+          "map_evidence": "Map 8 shows L’vov in the printed PF:0322 hex.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_west\\read-93.png",
+      "native_panel_sha256": "98bbd269cb08e75a1ab8104fb27c3f02b7c5ff1d443a3b86f6d5bd73e81e3eb0",
+      "native_observation": "Four black barred arms match existing records: paired west and east, single northeast and southwest. The Lviv city stippling and a second point of interest share this hex and need a representation decision.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            27,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            28,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            29,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            29,
+            53
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            28,
+            53
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            27,
+            53
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC13",
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_sambor_routes_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        28,
+        68
+      ],
+      "reference": "FB-PF:1722",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-ur-2-1722",
+          "unit": "2 UR · PF:1722",
+          "source": "soviet",
+          "printed_page": 16,
+          "pdf_page": 17,
+          "reference": "PF:1722",
+          "label": "Berdichev",
+          "map_evidence": null,
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-pf-1722-ii-1-239547",
+          "unit": "II/1 Anti Tank Regiment",
+          "source": "soviet",
+          "printed_page": 16,
+          "pdf_page": 17,
+          "reference": "PF:1722",
+          "label": "Berdichev",
+          "map_evidence": "Map 8 shows Berdichev in the printed PF:1722 hex.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-pf-1722-swestern-240214",
+          "unit": "SWestern Army HQ",
+          "source": "soviet",
+          "printed_page": 17,
+          "pdf_page": 18,
+          "reference": "PF:1722",
+          "label": "Berdichev",
+          "map_evidence": "Map 8 shows Berdichev in the printed PF:1722 hex.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-pf-1722-305-239307",
+          "unit": "305 Artillery Regiment",
+          "source": "soviet",
+          "printed_page": 17,
+          "pdf_page": 18,
+          "reference": "PF:1722",
+          "label": "Berdichev",
+          "map_evidence": "Map 8 shows Berdichev in the printed PF:1722 hex.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-pf-1722-505-239321",
+          "unit": "505 Artillery Regiment",
+          "source": "soviet",
+          "printed_page": 17,
+          "pdf_page": 18,
+          "reference": "PF:1722",
+          "label": "Berdichev",
+          "map_evidence": "Map 8 shows Berdichev in the printed PF:1722 hex.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-pf-1722-i-5-239561",
+          "unit": "I/5 Anti Tank Regiment",
+          "source": "soviet",
+          "printed_page": 17,
+          "pdf_page": 18,
+          "reference": "PF:1722",
+          "label": "Berdichev",
+          "map_evidence": "Map 8 shows Berdichev in the printed PF:1722 hex.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-pf-1722-45-241065",
+          "unit": "45 Combat Engineer Battalion",
+          "source": "soviet",
+          "printed_page": 17,
+          "pdf_page": 18,
+          "reference": "PF:1722",
+          "label": "Berdichev",
+          "map_evidence": "Map 8 shows Berdichev in the printed PF:1722 hex.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-pf-1722-13t-239800",
+          "unit": "13t Armour Division",
+          "source": "soviet",
+          "printed_page": 17,
+          "pdf_page": 18,
+          "reference": "PF:1722",
+          "label": "Berdichev",
+          "map_evidence": "Map 8 shows Berdichev in the printed PF:1722 hex.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_west\\read-94.png",
+      "native_panel_sha256": "8b70522e0c1bdb0d7ef41c860ce244e603febb0daadfdd261f249b473e659d71",
+      "native_observation": "The bullseye marks Berdichev and the Huiva follows northeast, east, and southeast. The eastbound dashed line conflicts with the saved railway, so transport remains pending.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            27,
+            68
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            28,
+            69
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            29,
+            68
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            29,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            28,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            27,
+            67
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST2",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "settlement": {
+          "type": "Small City",
+          "name": "Berdichev"
+        },
+        "settlement_component_verification_source": "native_ob_sambor_routes_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_sambor_routes_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        29,
+        51
+      ],
+      "reference": "FB-PF:0021",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-fixed-pf-0021-34t-239816",
+          "unit": "34t Armour Division",
+          "source": "soviet",
+          "printed_page": 17,
+          "pdf_page": 18,
+          "reference": "PF:0021",
+          "label": "Sambor",
+          "map_evidence": "Map 8 shows Sambor in the printed PF:0021 hex.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_west\\read-95.png",
+      "native_panel_sha256": "3b2b5742810572b520f6c672e25c05379564a1eb0de9251e361096d4df11c8a8",
+      "native_observation": "The hollow Sambor circle and westbound paired black rail are distinct. Single black barred rails leave east, southeast and southwest. The three eastern and southern minor-river sides agree across the calibrated board pair.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            28,
+            52
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            29,
+            52
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            30,
+            52
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            30,
+            51
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            29,
+            50
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            28,
+            51
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC13",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Large Town",
+          "name": "Sambor"
+        },
+        "settlement_component_verification_source": "native_ob_sambor_routes_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_sambor_routes_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_sambor_routes_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    }
+  ],
+  "connections_added": [
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        27,
+        55
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        27,
+        56
+      ],
+      "target_side": 4,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-PF:0423",
+      "target_reference": "FB-PF:0523",
+      "review_case": 89
+    }
+  ],
+  "backup": "mapping_backups\\before-opening-sambor-routes-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 08.HFB.png": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+  },
+  "input_sha256": {
+    "map_terrain.json": "95e65249e1f81da511564ff19fe0ab1cf73b7ebe7f7d3626f447f7ed6e8ae622",
+    "map_transport.json": "e94c7301a227a7e0deb0ff3b10d60c4cdc479d48fe3cb805d49665f665ce48bd",
+    "AI\\verification-queue.json": "e294df4280562b11a6ee3b15f5de9369cf221de4cf43683e2a7cb456036437d7",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "b4a67ea09199831c07e8f0548f5a272747dc17fa4bf2367daebe41b87984971f",
+    "map_transport.json": "b4f59f1060051e195df6d3f67691c1f6f5d5a9d0d5ca134fe3be82b47d100ace",
+    "AI\\verification-queue.json": "a15885211399f697f954d7958982ac93e80a05ef76591f219c3e70fbf495db45"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-PF:0426": "Black directional markings and four separate route strokes require broader boundary and symbol review.",
+    "FB-PF:0423": "Northwest black railway does not agree with the saved broad-gauge class.",
+    "FB-PF:0523": "The lower paired gray route appears near the southern vertex; reconcile its saved southeast attachment before approving transport.",
+    "FB-PF:0322": "One city and a point of interest share a hex; the model currently stores one settlement.",
+    "FB-PF:1722": "The eastern dashed Track conflicts with the saved Broad Gauge Low Cap RR.",
+    "FB-PF:0715": "The north-face black directional markings are still unresolved."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 128
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 10
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 138
+    },
+    "first_linked_neighbor": {
+      "total": 516,
+      "verified": 420
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

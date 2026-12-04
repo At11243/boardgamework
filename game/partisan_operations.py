@@ -56,8 +56,16 @@ def recruitment_site(view, site, definitions, friendly_exception=False):
         raise ValueError("Select a hex away from an Axis ground stack.")
 
 
-def recruit_partisan(view, *, reference, limit, confirmed, ruling, type_id=None, friendly_exception=False):
+def recruit_partisan(view, *, reference, limit, confirmed, ruling, type_id=None, friendly_exception=False,
+                     slave_labour=False):
     window = check_common(view, confirmed, ruling, ("initial_supply_and_events", "initial_administration"))
+    if slave_labour:
+        from rules.engineering import slave_labour_allowance
+        history = view.action_history
+        limit = slave_labour_allowance(history["entries"][:history["cursor"]], window[0], "axis")
+        if not limit:
+            raise ValueError("Axis slave labour has not generated a Soviet recruitment allowance this Game Turn.")
+        reference = f"R16a 14.B.3.l · Game Turn {window[0]}"
     if not reference.strip() or type(limit) is not int or limit < 1:
         raise ValueError("Enter the reviewed OB or chart allowance and its source reference.")
     site, definitions = view.selected_hex_key, view.load_unit_definitions_lookup()
@@ -71,6 +79,8 @@ def recruit_partisan(view, *, reference, limit, confirmed, ruling, type_id=None,
            "reference": reference.strip(), "limit": limit, "pool": pool, "random": type_id is None,
            "friendly_exception": friendly_exception,
            "counter_changes": [{"unit_id": band["unit_id"], "before": None, "after": band}]}
+    if slave_labour:
+        row["slave_labour"] = True
     return commit_partisan(view, row, f"{band['name']} recruited")
 
 

@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (
     QPushButton,
     QScrollArea,
     QGroupBox,
+    QMessageBox,
     QSpinBox,
 )
 from PySide6.QtGui import QShortcut, QKeySequence
@@ -18,6 +19,7 @@ from maps.mapping_fields import (
     hex_text_fields,
     side_options,
 )
+from rules.movement import terrain_ruling_rows
 
 terrain_types = [
     "Clear",
@@ -331,6 +333,15 @@ class TerrainEditor(QWidget):
             "Mixed land/water"
         ])
         fields_layout.addWidget(self.surface_type)
+        fields_layout.addWidget(QLabel("Reviewed equivalent TEC row"))
+        self.tec_row = QComboBox()
+        self.tec_row.addItem("Use printed terrain", "")
+        for row in terrain_ruling_rows():
+            self.tec_row.addItem(row, row)
+        fields_layout.addWidget(self.tec_row)
+        self.tec_source = QLineEdit()
+        self.tec_source.setPlaceholderText("Source for an unlisted terrain combination")
+        fields_layout.addWidget(self.tec_source)
         
 
         fields_layout.addWidget(QLabel("Terrain -- Select all that apply"))
@@ -624,6 +635,9 @@ class TerrainEditor(QWidget):
         )
 
         terrain = properties.get("terrain") or []
+        ruling = properties.get("tec_ruling") or {}
+        self.tec_row.setCurrentIndex(max(0, self.tec_row.findData(ruling.get("row", ""))))
+        self.tec_source.setText(ruling.get("source", ""))
 
         for name, checkbox in self.terrain_checks.items():
             checkbox.setChecked(name in terrain)
@@ -824,6 +838,12 @@ class TerrainEditor(QWidget):
             field: control.text().strip()
             for field, control in self.extra_text_controls.items()
         })
+        tec_row = self.tec_row.currentData()
+        source = self.tec_source.text().strip()
+        if tec_row and not source:
+            QMessageBox.warning(self, "Terrain ruling needs evidence", "Enter the source for the equivalent terrain row.")
+            return
+        extra_values["tec_ruling"] = {"row": tec_row, "source": source} if tec_row else None
 
         self.applied.emit({
             **extra_values, 

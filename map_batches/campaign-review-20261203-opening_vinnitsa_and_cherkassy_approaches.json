@@ -1,0 +1,990 @@
+{
+  "source": "native_ob_vinnitsa_and_cherkassy_approaches_20261203",
+  "scope": "June II 1941 guided placement hexes and first connected approaches. No opening scenario rows or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29232,
+    "terrain_verified": 29614,
+    "details_verified": 29261,
+    "transport_verified": 30561
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29234,
+    "terrain_verified": 29620,
+    "details_verified": 29266,
+    "transport_verified": 30563
+  },
+  "remaining_playable": 5068,
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        31,
+        67
+      ],
+      "reference": "FB-PF:1619",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            30,
+            68
+          ],
+          "reference": "FB-PF:1720",
+          "kind": "Broad Gauge High Cap RR"
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            32,
+            68
+          ],
+          "reference": "FB-PF:1718",
+          "kind": "Broad Gauge High Cap RR"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_vinnitsa\\read-301.png",
+      "native_panel_sha256": "c96a0b19878e1fa18c24d77526b2d42550d9c44ac26db29ce55c109fcbd83049",
+      "native_context": "tmp\\map_opening_vinnitsa\\context-301.png",
+      "native_context_sha256": "4b2dd845d049f61f6045bd07048642efef3c5c75d73f37a46cd3a7e5c759243c",
+      "native_observation": "Swamp tufts and striations surround the Strizhavka diamond. The narrow river follows west and southwest, and the paired gray lines enter northeast and leave southeast for Vinnitsa. A distinct single gray railway runs east.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            30,
+            68
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            31,
+            68
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            32,
+            68
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            32,
+            67
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            31,
+            66
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            30,
+            67
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST2",
+        "hexsides": {
+          "4": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Strizhavka"
+        },
+        "settlement_component_verification_source": "native_ob_vinnitsa_and_cherkassy_approaches_20261203",
+        "terrain": [
+          "Swamp"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_vinnitsa_and_cherkassy_approaches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_vinnitsa_and_cherkassy_approaches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_vinnitsa_and_cherkassy_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        26,
+        69
+      ],
+      "reference": "FB-PF:1824",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            26,
+            70
+          ],
+          "reference": "FB-PF:1924",
+          "kind": "Tarmac Road"
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            26,
+            68
+          ],
+          "reference": "FB-PF:1724",
+          "kind": "Broad Gauge Low Cap RR"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_vinnitsa\\read-302.png",
+      "native_panel_sha256": "2db11d4d93aada1cabc538e3ea8f0ef70bf3e3bc20ba0346ab6485b40512655f",
+      "native_context": "tmp\\map_opening_vinnitsa\\context-302.png",
+      "native_context_sha256": "c90099b83edd391c653f22025316898145ccf1c331768f5683429ac6630f136a",
+      "native_observation": "Steppe tufts cover the central land and the narrow Teteriv follows both southern diagonals. The sole eastbound route bears crossbars but the current eastern link is saved as a Tarmac Road.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            25,
+            69
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            26,
+            70
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            27,
+            69
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            27,
+            68
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            26,
+            68
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            25,
+            68
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST2",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_vinnitsa_and_cherkassy_approaches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_vinnitsa_and_cherkassy_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        25,
+        71
+      ],
+      "reference": "FB-PF:2025",
+      "before": {
+        "weather_zone": "ST2",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 303,
+      "native_observation": "The same printed river continues between both vertices of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        26,
+        71
+      ],
+      "reference": "FB-PF:2024",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            26,
+            70
+          ],
+          "reference": "FB-PF:1924",
+          "kind": "Track"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_vinnitsa\\read-303.png",
+      "native_panel_sha256": "2a59744446426554b6a0a9c98b8f4b97bdb827dc876337aea3472f8b4c5f8f8f",
+      "native_context": "tmp\\map_opening_vinnitsa\\context-303.png",
+      "native_context_sha256": "1f3e174a805270797dd369ec4a7948693d6ff44cc9759e51acc53fcce7502be1",
+      "native_observation": "Steppe tufts cover the center. The narrow blue river follows the west, northwest and northeast. The visible Track crosses west and east along the center. The saved northwest track conflicts with the empty northwest land portion.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            25,
+            71
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            26,
+            72
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            27,
+            71
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            27,
+            70
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            26,
+            70
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            25,
+            70
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "ST2",
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          }
+        },
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_vinnitsa_and_cherkassy_approaches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_vinnitsa_and_cherkassy_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        28,
+        66
+      ],
+      "reference": "FB-PF:1522",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            29,
+            65
+          ],
+          "reference": "FB-PF:1421",
+          "kind": "Track"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_vinnitsa\\read-304.png",
+      "native_panel_sha256": "444ac60b391fe4214501b23217c24102cdb7f216890f0283c6e48f4821661126",
+      "native_context": "tmp\\map_opening_vinnitsa\\context-304.png",
+      "native_context_sha256": "4a82a92631ef20f4fd373ab4387f6015d22b49ce36f2f2e91f1be95caf3b4d35",
+      "native_observation": "Salnitsa diamond lies on steppe. A separate dashed Track to Chudniv crosses the northeast face visibly. The visible river continues underneath the map label near a previously verified opposing side and remains pending.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            27,
+            66
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            28,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            29,
+            66
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            29,
+            65
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            28,
+            65
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            27,
+            65
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "ST2",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Salnitsa"
+        },
+        "settlement_component_verification_source": "native_ob_vinnitsa_and_cherkassy_approaches_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_vinnitsa_and_cherkassy_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        31,
+        77
+      ],
+      "reference": "FB-PF:2619",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            31,
+            78
+          ],
+          "reference": "FB-PF:2719",
+          "kind": "Broad Gauge High Cap RR"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_vinnitsa\\read-305.png",
+      "native_panel_sha256": "b3f02cda6edd103f67bddf89957e1653f72ddd29e53eb2c1238222ec541fcbe9",
+      "native_context": "tmp\\map_opening_vinnitsa\\context-305.png",
+      "native_context_sha256": "58d6b19ed507cca1de966c25f11cff90a2ec64d4b881dc7012f27c8974e8f8cd",
+      "native_observation": "Korsun Shevchenka diamond sits in woods. The broad Dniepr northeast and narrow Ros branches northwest and west match the saved sides. The printed eastbound route differs from the previously saved paired rail class.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            30,
+            78
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            31,
+            78
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            32,
+            78
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            32,
+            77
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            31,
+            76
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            30,
+            77
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "ST2",
+        "hexsides": {
+          "4": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Major River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Korsun Shevchenka"
+        },
+        "settlement_component_verification_source": "native_ob_vinnitsa_and_cherkassy_approaches_20261203",
+        "terrain": [
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_vinnitsa_and_cherkassy_approaches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_vinnitsa_and_cherkassy_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        36,
+        2
+      ],
+      "reference": "FB-QF:1915",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 9",
+            "FB-QF",
+            35,
+            2
+          ],
+          "reference": "FB-QF:2016",
+          "kind": "Broad Gauge High Cap RR"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_vinnitsa\\read-306.png",
+      "native_panel_sha256": "18d06946d6ff0c7a04f6e56bd65668e6df240d51cdea28b509cf5440c19efcf0",
+      "native_context": "tmp\\map_opening_vinnitsa\\context-306.png",
+      "native_context_sha256": "dcc82349fc49116e3564b8addd571d0ab5daed8b882e6190c5c5ecf8ff01e850",
+      "native_observation": "The Voroshilovsk bullseye lies on the muted hill fill. Paired gray rails cross northeast and west, and the eastern branch is single barred gray. All six boundaries lack separate printed map details.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            35,
+            2
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            36,
+            3
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            37,
+            2
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            37,
+            1
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            36,
+            1
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            35,
+            1
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST5",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Small City",
+          "name": "Voroshilovsk"
+        },
+        "settlement_component_verification_source": "native_ob_vinnitsa_and_cherkassy_approaches_20261203",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_vinnitsa_and_cherkassy_approaches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_vinnitsa_and_cherkassy_approaches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_vinnitsa_and_cherkassy_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    }
+  ],
+  "connections_added": [
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        28,
+        66
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        27,
+        66
+      ],
+      "target_side": 3,
+      "type": "Track",
+      "source_reference": "FB-PF:1522",
+      "target_reference": "FB-PF:1523",
+      "review_case": 304
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-QF",
+        36,
+        2
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 9",
+        "FB-QF",
+        36,
+        3
+      ],
+      "target_side": 4,
+      "type": "Broad Gauge Low Cap RR",
+      "source_reference": "FB-QF:1915",
+      "target_reference": "FB-QF:2015",
+      "review_case": 306
+    },
+    {
+      "source_key": [
+        "Map 9",
+        "FB-QF",
+        36,
+        2
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 9",
+        "FB-QF",
+        36,
+        1
+      ],
+      "target_side": 1,
+      "type": "Broad Gauge High Cap RR",
+      "source_reference": "FB-QF:1915",
+      "target_reference": "FB-QF:1815",
+      "review_case": 306
+    }
+  ],
+  "backup": "mapping_backups\\before-opening-vinnitsa-and-cherkassy-approaches-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 08.HFB.png": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003",
+    "assets\\maps\\Map 09.FB.png": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+  },
+  "input_sha256": {
+    "map_terrain.json": "86f7da46d30060d9aeaec447f041b103ef422d6c4f3d67d3871085b38f0f2bdc",
+    "map_transport.json": "83ad40e74542ceebef807940fe2c89c1141272607bea189c03e2fdd0a3ae82a7",
+    "AI\\verification-queue.json": "47ace306d54fb204ac114d698aadc6aa7a9138d538cce38dd1e53b5ee9580395",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "b8d95adde5675bda73051ae81c97efb6ced0fd45edb5532d1fb2b444fd50e21c",
+    "map_transport.json": "52797dfcc93ca180c1376856e2d41d6594823c281995843aac00496a523f6d23",
+    "AI\\verification-queue.json": "2b58f7bd7e9ff8ed35935ec7b6fdadf91ef3bb4b88f4ff4f81a938deaf568736"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-PF:1824": "Eastbound route bars conflict with its saved Tarmac Road class.",
+    "FB-PF:2024": "The saved northwest Track has no matching printed crossing along the river-facing boundary.",
+    "FB-PF:1522": "The west river beneath the printed margin requires a reciprocal check against a previously verified record.",
+    "FB-PF:2619": "The single gray eastern rail conflicts with the saved Broad Gauge High Cap RR toward Cherkassy."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 137
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 10
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 147
+    },
+    "first_linked_neighbor": {
+      "total": 545,
+      "verified": 437
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

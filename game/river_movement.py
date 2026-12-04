@@ -97,10 +97,16 @@ class RiverMovement:
             raise ValueError(reason)
         self.definitions = view.load_unit_definitions_lookup()
         definition = self.definitions.get(self.unit["type_id"], {})
+        if issue := view.campaign_control_issue(definition):
+            raise ValueError(issue)
+        self.nation = view.campaign_identity().nation_id(definition.get("nationality"))
         self.points = river_stack_points(definition, view.effective_unit_face(self.unit), self.unit)
         if not self.points or view.campaign_unit_side(definition) != self.side:
             raise ValueError("Select a phasing-side River Flotilla or RSP with verified ratings.")
         self.uid = self.unit["unit_id"]
+        from game.interdiction import zone_levels
+
+        self.bai = zone_levels(view) if definition.get("unit_type") == "River Flotilla" else {}
         self.origin = self.unit["hex_key"]
         history = view.action_history
         ledger = river_movement_history(history["entries"][:history["cursor"]])
@@ -122,6 +128,8 @@ class RiverMovement:
         return self.local_zoi[bank]
 
     def _legal_bank(self, bank):
+        if bank != self.origin and self.view.territorial_access(self.nation, bank, "ground") == "blocked":
+            raise ValueError("Neutral territory requires reviewed transit permission (R16a 2.F.3).")
         if river_bank_blocked(self.view, bank, self.side, self.definitions, self.residents[bank]):
             raise ValueError("An enemy ground counter with a defence factor blocks this bank.")
 
@@ -151,10 +159,14 @@ class RiverMovement:
         self._legal_bank(bank)
         levels = [self._zone(origin), self._zone(bank)]
         cost = river_edge_cost(origin, bank, levels, water=bool(water_kind))
+        from rules.interdiction import BAI_MOVE_COST
+
+        bai_level = self.bai.get(bank, 0) if bank != origin else 0
+        cost += BAI_MOVE_COST[bai_level]
         if spent + cost > RIVER_ALLOWANCE:
             raise ValueError("This river movement would exceed the 120-point allowance.")
         return {"banks": [list(site) for site in edge], "bank": list(bank), "waterway": kind,
-                "ezoi": levels, "cost": str(cost)}
+                "ezoi": levels, "cost": str(cost), **({"bai_level": bai_level} if bai_level else {})}
 
     def _water_reach(self, site, kind):
         props = self.view.map_definitions.get(site, {})
@@ -243,6 +255,12 @@ class RiverMovement:
         if navigation_review and not ruling.strip():
             raise ValueError("Record navigation evidence for the reviewed stretch.")
         steps, spent, _, bank = self.quote(itinerary, navigation_review=navigation_review)
+        from game.river_engineer_hq import river_hq_issue
+        from rules.river_cargo import cargo_manifest
+        history = self.view.action_history
+        if cargo_manifest(history["entries"][:history["cursor"]], self.uid):
+            if issue := river_hq_issue(self.view, self.side, [item[0] for item in itinerary]):
+                raise ValueError(issue)
         if steps[-1]["waterway"] in ("Full Lake", "Partial Sea"):
             raise ValueError("A river counter cannot finish in a full lake or partial sea hex.")
         self._legal_end(bank)
@@ -302,6 +320,9 @@ class RiverMovement:
             raise ValueError(reason)
         if kind == "river":
             inland_river_waterway(view, self.routes, (origin, destination), True, shoreline=True)
+            from game.river_engineer_hq import river_hq_issue
+            if issue := river_hq_issue(view, self.side, [(origin, destination)]):
+                raise ValueError(issue)
         else:
             if all(p["surface"] == "Land" for p in props):
                 raise ValueError("A full lake hexside must touch a reviewed lake shore.")

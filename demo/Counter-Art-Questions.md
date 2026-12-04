@@ -2,11 +2,13 @@
 
 ## Ask first
 
-1. **German Light AA Battalion 28 (1.7g 133:235652, 1.73b FB-C:154).** Both Barbarossa extensions contain the piece slot and reference `GE Mot Lt AA II 28.FB.png`. The referenced image was not found in the searched core or counter extensions. Is this a playable battalion with a missing image, or is there a replacement or alias in the roster?
-2. **Soviet heavy artillery regiment 56 (1.7g 133:239289).** The older Barbarossa extension lists 56 and 556 as separate slots. Its 56 slot references a missing image. The newer Barbarossa extension contains 556 and its image, while the exact 56 slot is absent. Was 56 retired as a duplicate, renamed, or meant to remain separate?
+1. **German Light AA Battalion 28 (1.7g 133:235652, 1.73b FB-C:154).** Tom supplied the front as `GE Mot Lt AA II 28.FB.png`. It shows II, 1 AA and 1–20. Is the physical reverse blank, or does it show another face?
+2. **Soviet heavy artillery regiment 56 (1.7g 133:239289).** Tom supplied `SU SMot Art III 56.FB.png`. It shows regiment 56 at 5–12, so the distinct 56 and 556 slots now have distinct artwork. Can you confirm the “Heavy” classification in the older slot and identify the physical reverse?
 3. **Optional if time permits.** For the positional AA entries, which light, heavy, rail or static states should a digital roster expose? For NSP/RSP shipping points, should the numbered images be selectable marker values, and are there any intended reverse-face pairings?
 
 ## Findings we can bring to the meeting
+
+- The December 3 pass added Tom's supplemental evidence to 33 drafts. The queue below records the older assignments. Current matched fronts and alternative candidates are visible in Unit Editor. The three packages did not include new artwork for Italian NSS, the Soviet RSP or the British SSF Dummy. [Saved review status](../COUNTER_REVIEW_STATUS.md)
 
 - **Monte Cervino and Rotta are Barbarossa entries.** Both slots are present in both versions. The 1.7g extension includes exact-name artwork showing MC and Rotta, both 1–6. The 1.73b slots explicitly reference separate ski and mountain PNGs, all four present in that extension. Axis Minor Nations OB PDF p23 expands MC to Monte Cervino, and pp30 and 34 list Rotta as 1–6 Mountain Ski. Both are now Verified in the working catalog, with mountain as the base face and ski as a full-strength alternate.
 - **Shared markers can depend on the core module.** The 1.73c core includes the country-flag assets used by Seat of Government and NSS slots, and all five relevant SSF Dummy images. Cross-title appearances use shared prototypes. Those appearances are evidence of reuse and do not establish where a marker originated.

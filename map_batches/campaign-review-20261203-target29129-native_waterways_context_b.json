@@ -1,0 +1,597 @@
+{
+  "source": "native_visual_20261203_target29129",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Original calibrated campaign art, reviewed against UICFB PDF page 4. Matching v2 terrain predictions are supporting evidence. Local paired native strips preserve the distinction between shared river ribbons and nearby water or weather ink. Transport approaches were confirmed where pending.",
+  "manifest": "tmp\\target29129\\native_waterways_context_b-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 28720,
+    "terrain_verified": 29158,
+    "details_verified": 28747,
+    "transport_verified": 30208
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 28721,
+    "terrain_verified": 29159,
+    "details_verified": 28748,
+    "transport_verified": 30208
+  },
+  "backup": "mapping_backups\\before-native-20261203-target29129-native_waterways_context_b-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        34,
+        46
+      ],
+      "before": {
+        "weather_zone": "CC6",
+        "starting_nation": "Hungary",
+        "hexsides": {
+          "0": {
+            "border": "International Border"
+          }
+        }
+      },
+      "after": {
+        "weather_zone": "CC6",
+        "starting_nation": "Hungary",
+        "hexsides": {
+          "0": {
+            "border": "International Border"
+          },
+          "1": {
+            "border": "Future Border"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        34,
+        47
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Hungary",
+        "hexsides": {
+          "5": {
+            "border": "International Border"
+          },
+          "2": {
+            "border": "Future Border",
+            "waterway": "Minor River"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "CC",
+        "starting_nation": "Hungary",
+        "hexsides": {
+          "5": {
+            "border": "International Border"
+          },
+          "2": {
+            "border": "Future Border",
+            "waterway": "Minor River"
+          },
+          "3": {
+            "border": "Future Border"
+          },
+          "4": {
+            "border": "Future Border"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Waterways"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261203_target29129",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261203_target29129",
+        "settlement": {
+          "name": "Sátoraljaújhely",
+          "type": "Town"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        35,
+        46
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "border": "Internal Border"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Hungary"
+      },
+      "after": {
+        "weather_zone": "CC",
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "border": "Internal Border"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "border": "Future Border"
+          }
+        },
+        "starting_nation": "Hungary"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        34,
+        47
+      ],
+      "panel": 2,
+      "sheet": "palettefresh-sweep-8-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "58b0e66e659d587fb2bc280ce974a674e32f33dd4eb76995a271ae72ebff9389",
+      "terrain": [
+        "Waterways"
+      ],
+      "surface": "Land",
+      "borders": {
+        "5": "International Border",
+        "2": "Future Border",
+        "3": "Future Border",
+        "4": "Future Border"
+      },
+      "widths": [
+        2,
+        1,
+        9,
+        2,
+        13,
+        14
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "waterways": {
+        "2": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Sátoraljaújhely",
+        "Town"
+      ],
+      "paired": [
+        {
+          "side": 2,
+          "neighbor_key": [
+            "Map 8",
+            "FB-OF",
+            35,
+            47
+          ],
+          "neighbor_side": 5,
+          "label": "Future Border"
+        },
+        {
+          "side": 3,
+          "neighbor_key": [
+            "Map 8",
+            "FB-OF",
+            35,
+            46
+          ],
+          "neighbor_side": 0,
+          "label": "Future Border"
+        },
+        {
+          "side": 4,
+          "neighbor_key": [
+            "Map 8",
+            "FB-OF",
+            34,
+            46
+          ],
+          "neighbor_side": 1,
+          "label": "Future Border"
+        },
+        {
+          "side": 5,
+          "neighbor_key": [
+            "Map 8",
+            "FB-OF",
+            33,
+            46
+          ],
+          "neighbor_side": 2,
+          "label": "International Border"
+        }
+      ],
+      "observations": [
+        {
+          "side": 2,
+          "neighbor_key": [
+            "Map 8",
+            "FB-OF",
+            35,
+            47
+          ],
+          "neighbor_side": 5,
+          "field": "waterway",
+          "value": "Minor River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "13e2a3968cc281865da066d3bee5e6e53e2aed06adce483e2e2f2cbabb6405aa",
+  "transport_sha256": "e9dc8436f9928f016018524370effb4b31a035212f14ed1731474978646b50ac",
+  "direct_native_evidence": [
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        34,
+        47
+      ],
+      "terrain": [
+        "Waterways"
+      ],
+      "surface": "Land",
+      "borders": {
+        "2": "Future Border",
+        "3": "Future Border",
+        "4": "Future Border",
+        "5": "International Border"
+      },
+      "waterways": {
+        "2": "Minor River"
+      },
+      "high_mountains": [],
+      "settlement": null,
+      "inspect_for_unrecorded_site": true,
+      "compact_lake_spans": false,
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "exact_source": {
+        "fresh_calibrated_source": {
+          "file": "assets\\maps\\Map 08.HFB.png",
+          "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+        },
+        "needs_direct_visual_signoff": true
+      },
+      "preflight_width": {},
+      "preflight_water": {},
+      "positive_river": {
+        "2": [
+          {
+            "key": [
+              "Map 8",
+              "FB-OF",
+              34,
+              47
+            ],
+            "side": 2,
+            "method": "native river width requiring direct visual inspection",
+            "source_sha256": "7fe0d33bed09b2cc8da5713fc3f8192060c2e93087b327d610f3151e20f3a566",
+            "candidate_median_width": 8.0,
+            "native_occupied_columns": 54,
+            "candidate_kind": "Minor River",
+            "paired_blue_overlap": 1.0
+          },
+          {
+            "key": [
+              "Map 8",
+              "FB-OF",
+              35,
+              47
+            ],
+            "side": 5,
+            "method": "native river width requiring direct visual inspection",
+            "source_sha256": "bff11cf00f05530ffd31b7b97fccafb96934951b774aae38d95baf768c40e28d",
+            "candidate_median_width": 7.5,
+            "native_occupied_columns": 54,
+            "candidate_kind": "Minor River",
+            "paired_blue_overlap": 1.0
+          }
+        ]
+      },
+      "positive_border": {
+        "2": [
+          {
+            "accepted": true,
+            "coverage": 0.5466666666666666,
+            "native_span_pixels": [
+              13,
+              14,
+              12,
+              2
+            ],
+            "source_strip_sha256": "76da7716de4e5a7dfaf4e466a91198cdca59d76d4f1eaeda620791ac1fbd2ebd"
+          },
+          {
+            "accepted": true,
+            "coverage": 0.5466666666666666,
+            "native_span_pixels": [
+              2,
+              12,
+              14,
+              13
+            ],
+            "source_strip_sha256": "ed42e33524200d423b52a8df8804d76f38b09a8bf2c075c0242617858925f4c0"
+          }
+        ],
+        "3": [
+          {
+            "accepted": true,
+            "coverage": 0.3333333333333333,
+            "native_span_pixels": [
+              1,
+              13,
+              9,
+              1,
+              1
+            ],
+            "source_strip_sha256": "e18d431d4a3914c992163a761bd47dd1ff4c02e4ef2c9cdaf6ce9127dd295499"
+          },
+          {
+            "accepted": true,
+            "coverage": 0.3333333333333333,
+            "native_span_pixels": [
+              1,
+              1,
+              9,
+              13,
+              1
+            ],
+            "source_strip_sha256": "f2af0b4addc59ba989b904f96d02f83e6e27bedc54020522acdb5708422c2cd1"
+          }
+        ],
+        "4": [
+          {
+            "accepted": true,
+            "coverage": 0.5466666666666666,
+            "native_span_pixels": [
+              3,
+              2,
+              12,
+              12,
+              12
+            ],
+            "source_strip_sha256": "cefa1e10bfe4e341abaaf39ef7edab1ebe70e30c58dfe02e1334d3a0d8ea87f8"
+          },
+          {
+            "accepted": true,
+            "coverage": 0.5466666666666666,
+            "native_span_pixels": [
+              12,
+              12,
+              12,
+              2,
+              3
+            ],
+            "source_strip_sha256": "522ca36e017414565f578b44e6549fac7cdba043cd66fc5a8891194930e8acfa"
+          }
+        ],
+        "5": [
+          {
+            "accepted": true,
+            "coverage": 0.88,
+            "native_span_pixels": [
+              15,
+              2,
+              2,
+              1,
+              46
+            ],
+            "source_strip_sha256": "0684b5d01950dda6c4830a093aab87f2e949cf8dbc2c5820b32d97ea2c9d5b9b"
+          },
+          {
+            "accepted": true,
+            "coverage": 0.88,
+            "native_span_pixels": [
+              46,
+              1,
+              2,
+              2,
+              15
+            ],
+            "source_strip_sha256": "291d8de83809b7fd7304c9b752a2f85e94a7ed32a266362db65e0cc2bac2f87d"
+          }
+        ]
+      },
+      "positive_high": {},
+      "verified_lake_spans": null,
+      "surface_resolution": null,
+      "river_corrections": {},
+      "coast_corrections": {},
+      "weather_corrections": {},
+      "expected_terrain": [
+        "Waterways"
+      ],
+      "number": "1216",
+      "clipped": false,
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "v2": {
+        "key": [
+          "Map 8",
+          "FB-OF",
+          34,
+          47
+        ],
+        "labels": [
+          "Clear",
+          "Swamp"
+        ],
+        "confidence": 0.5204793214797974,
+        "margin": 0.04095864295959473,
+        "status": "deferred",
+        "review_priority_reasons": [
+          "queued:model_disagreement",
+          "terrain_review_pending",
+          "details_review_pending",
+          "missing_or_unknown_terrain"
+        ]
+      },
+      "known_site": null,
+      "source_saved": {
+        "weather_zone": "CC",
+        "starting_nation": "Hungary",
+        "hexsides": {
+          "5": {
+            "border": "International Border"
+          },
+          "2": {
+            "border": "Future Border",
+            "waterway": "Minor River"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "question_water": {
+        "2": [
+          {
+            "key": [
+              "Map 8",
+              "FB-OF",
+              34,
+              47
+            ],
+            "side": 2,
+            "method": "native river width requiring direct visual inspection",
+            "source_sha256": "7fe0d33bed09b2cc8da5713fc3f8192060c2e93087b327d610f3151e20f3a566",
+            "candidate_median_width": 8.0,
+            "native_occupied_columns": 54,
+            "candidate_kind": "Minor River",
+            "paired_blue_overlap": 1.0
+          },
+          {
+            "key": [
+              "Map 8",
+              "FB-OF",
+              35,
+              47
+            ],
+            "side": 5,
+            "method": "native river width requiring direct visual inspection",
+            "source_sha256": "bff11cf00f05530ffd31b7b97fccafb96934951b774aae38d95baf768c40e28d",
+            "candidate_median_width": 7.5,
+            "native_occupied_columns": 54,
+            "candidate_kind": "Minor River",
+            "paired_blue_overlap": 1.0
+          }
+        ]
+      },
+      "question_transport": [],
+      "saved_transport_sides": {},
+      "paired_native_transport": null,
+      "ground_context_number": 53,
+      "review_source": "canonical palette context",
+      "panel": 2,
+      "direct_signoff": {
+        "transport": {},
+        "water": {
+          "2": "Minor River"
+        },
+        "site": [
+          "Sátoraljaújhely",
+          "Town"
+        ]
+      }
+    }
+  ],
+  "paired_atlas_sha256": {
+    "native_waterways_context_b-paired-01.png": "f724d3c71f5f6da95c4968e6f96bfa020eeab5fb8d4974790d423179771eec35"
+  },
+  "priority_atlas_sha256": {}
+}

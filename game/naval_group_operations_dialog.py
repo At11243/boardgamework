@@ -4,7 +4,7 @@ from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFormLayout, QLabe
 from PySide6.QtCore import Qt
 from game.naval_replenishment import NavalReplenishment
 from rules.naval_ras import US_NAVY, US_OILER_CARRIER_CLASSES
-from rules.naval_task_groups import fuel_available
+from rules.naval_task_groups import ESCORT_GROUP, active_escort_groups, fuel_available, ship_fuel, ship_spent
 from rules.sides import nationality_key
 
 
@@ -13,40 +13,73 @@ class NavalReorganizeDialog(QDialog):
         super().__init__(parent)
         self.setWindowTitle("Reorganize Task Group")
         self.model, self.group = model, group
-        self.join, self.ships = QComboBox(), QListWidget()
+        self.join, self.ships, self.cargo = QComboBox(), QListWidget(), QListWidget()
         self.join.addItem("Detach selected ships to a new group", None)
         self.name, self.ruling, self.status = QLineEdit(), QLineEdit(), QLabel()
         view = model.view
         states = model.states()
         source = states[group]
+        self.escort_divisions = active_escort_groups(source)
+        for key, entry in self.escort_divisions.items():
+            if set(entry["ships"]) < set(source["members"]):
+                self.join.addItem(f"Detach {entry['name']} as an Escort/Support Group", key)
         sides = {row["group_id"]: row["side"] for row in model.entries()}
         for key, state in states.items():
             if (key != group and sides[key] == sides[group] and state["members"] and state["port"] == source["port"]
                     and (state["site"] == source["site"] if state["port"] else state["zone"].upper() == source["zone"].upper())):
-                self.join.addItem(f"Recombine with {state['name']}", key)
+                if state["kind"] == ESCORT_GROUP and "Convoy" in source["kind"]:
+                    self.join.addItem(f"Attach {state['name']} to this convoy", key)
+                elif source["kind"] != ESCORT_GROUP and state["kind"] != ESCORT_GROUP:
+                    self.join.addItem(f"Recombine with {state['name']}", key)
         for uid in source["members"]:
-            item = QListWidgetItem(view.units[uid]["name"])
+            fuel, spent = ship_fuel(source, uid), ship_spent(source, uid, source["segment"])
+            item = QListWidgetItem(f"{view.units[uid]['name']} · {fuel} SMA · {spent} SMP used")
             item.setData(Qt.ItemDataRole.UserRole, uid)
             item.setCheckState(Qt.CheckState.Unchecked)
             self.ships.addItem(item)
+        for number, (cid, load) in enumerate(source.get("cargo", {}).items(), 1):
+            unit = view.units.get(load.get("unit_id"), {})
+            label = unit.get("name") or f"{load.get('nation', '').title()} {load['kind'].replace('_', ' ')}"
+            item = QListWidgetItem(f"{label.strip()} ({number})")
+            item.setData(Qt.ItemDataRole.UserRole, cid)
+            item.setCheckState(Qt.CheckState.Unchecked)
+            self.cargo.addItem(item)
         form = QFormLayout(self)
         form.addRow("Operation", self.join)
         form.addRow("Ships to detach", self.ships)
+        form.addRow("Consignments to detach", self.cargo)
         form.addRow("New or combined group name", self.name)
+        self.escort_refit = QCheckBox("Selected ships have a reviewed major upgrade next Game Turn")
+        form.addRow(self.escort_refit)
         form.addRow("Reviewed action", self.ruling)
         self.status.setWordWrap(True)
         form.addRow(self.status)
-        self.join.currentIndexChanged.connect(lambda: form.setRowVisible(self.ships, self.join.currentData() is None))
+        def show_split():
+            splitting = self.join.currentData() is None
+            form.setRowVisible(self.ships, splitting)
+            form.setRowVisible(self.cargo, splitting and bool(self.cargo.count()))
+            form.setRowVisible(self.escort_refit, splitting and source["kind"] == ESCORT_GROUP)
+
+        self.join.currentIndexChanged.connect(show_split)
+        show_split()
         button = QPushButton("Reorganize")
         button.clicked.connect(self.apply)
         form.addRow(button)
 
     def apply(self):
         join = self.join.currentData()
-        detach = [] if join else [self.ships.item(i).data(Qt.ItemDataRole.UserRole) for i in range(self.ships.count())
+        named_escort = self.escort_divisions.get(join)
+        detach = list(named_escort["ships"]) if named_escort else [] if join else [
+            self.ships.item(i).data(Qt.ItemDataRole.UserRole) for i in range(self.ships.count())
                                   if self.ships.item(i).checkState() == Qt.CheckState.Checked]
+        cargo = [self.cargo.item(i).data(Qt.ItemDataRole.UserRole) for i in range(self.cargo.count())
+                 if self.cargo.item(i).checkState() == Qt.CheckState.Checked]
         try:
-            self.model.reorganize(self.group, detach=detach, join=join, name=self.name.text(), ruling=self.ruling.text())
+            self.model.reorganize(self.group, detach=detach, join=None if named_escort else join,
+                                  name=self.name.text() or (named_escort["name"] if named_escort else ""), ruling=self.ruling.text(),
+                                  detached_cargo=cargo or None,
+                                  escort_refit_due=self.model.view.movement_window()[0] + 1
+                                  if not join and self.escort_refit.isChecked() else None)
         except ValueError as error:
             self.status.setText(str(error))
             return
@@ -145,6 +178,8 @@ class NavalRasDialog(QDialog):
         self.points, self.capacity, self.ruling, self.status = QLineEdit(), QLineEdit("1"), QLineEdit(), QLabel()
         self.named, self.supplied = QCheckBox("Named oiler"), QCheckBox("Confirm friendly port supply")
         self.torpedoes = QCheckBox("Replenish torpedoes on the receiving ships")
+        self.aa = QCheckBox("Replenish AA ammunition on the receiving ships")
+        self.provisions = QCheckBox("Restock provisions for the receiving group")
         self.fuel = QSpinBox()
         self.fuel.setRange(1, 9999)
         if self.port:
@@ -161,6 +196,8 @@ class NavalRasDialog(QDialog):
             form.addRow("Rendezvous sea conditions", self.conditions)
             form.addRow("Reviewed limiting SMA after transfer", self.fuel)
             form.addRow(self.torpedoes)
+            form.addRow(self.aa)
+            form.addRow(self.provisions)
         form.addRow("Fuel Points", self.points)
         form.addRow("Capacity, conditions and transfer evidence", self.ruling)
         self.status.setWordWrap(True)
@@ -179,6 +216,10 @@ class NavalRasDialog(QDialog):
         self.points.setPlaceholderText("Maximum 20 FP" if self.port and asr else "")
         self.torpedoes.setChecked(False)
         self.torpedoes.setEnabled(asr and not self.port)
+        self.aa.setChecked(False)
+        self.aa.setEnabled(asr and not self.port)
+        self.provisions.setChecked(False)
+        self.provisions.setEnabled(asr and not self.port)
 
     def apply(self):
         asr = self.supply_kinds.get(self.oiler.currentData()) == "ASR"
@@ -187,7 +228,9 @@ class NavalRasDialog(QDialog):
                               target_id=self.receiver.currentData() if not self.port else None,
                               sea=self.conditions.currentText(), points=self.points.text(), target_fuel=self.fuel.value(),
                               named=not asr and self.named.isChecked(), capacity=1 if asr else self.capacity.text(),
-                              supplied=self.supplied.isChecked(), rearm_torpedoes=asr and self.torpedoes.isChecked())
+                              supplied=self.supplied.isChecked(), rearm_torpedoes=asr and self.torpedoes.isChecked(),
+                              rearm_aa=asr and self.aa.isChecked(),
+                              restock_provisions=asr and self.provisions.isChecked())
         except ValueError as error:
             self.status.setText(str(error))
             return

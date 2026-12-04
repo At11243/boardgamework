@@ -1,0 +1,2232 @@
+{
+  "source": "native_ob_broad_ionian_1_20261203",
+  "scope": "Map 11 Patrai, Gulf of Corinth and Ionian Islands native ports and ferries, independently read candidate records with multiple unfinished components. No opening setup or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29375,
+    "terrain_verified": 30080,
+    "details_verified": 29483,
+    "transport_verified": 30816
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29380,
+    "terrain_verified": 30097,
+    "details_verified": 29496,
+    "transport_verified": 30822
+  },
+  "remaining_playable": 4922,
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        34,
+        41
+      ],
+      "reference": "MN-OE:2012",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-south-11-continued\\read-301.png",
+      "native_panel_sha256": "1e5f59e702e293bce281346872873d878f249ea1a766ef9c7dc5be046734b796",
+      "native_context": "tmp\\map_broad_native\\group-south-11-continued\\context-301.png",
+      "native_context_sha256": "2526fe7a3bd7ae9ed6d479420e7b90eef01177c0b9554d7ed00d122112c03acb",
+      "native_observation": "Patrai is the filled-ring Small City and has a dashed-box anchor for a General Port. A dashed ferry approaches west. The already saved southwestern route disagrees with the paired black railway.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            33,
+            41
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            34,
+            42
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            35,
+            41
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            35,
+            40
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            34,
+            40
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            33,
+            40
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Greece"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Small City",
+          "name": "Patrai"
+        },
+        "settlement_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "port": {
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "shipbuilding_capacity": null,
+          "type": "General Port",
+          "name": "Patrai",
+          "naval_base_type": null
+        },
+        "port_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "water_body": "Sea",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_ionian_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        34,
+        40
+      ],
+      "reference": "MN-OE:1912",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-south-11-continued\\read-302.png",
+      "native_panel_sha256": "6160586ee53bfc87a06e17cb61f13a777c9f6f7d734c4d8fb5fe09c7b1214c11",
+      "native_context": "tmp\\map_broad_native\\group-south-11-continued\\context-302.png",
+      "native_context_sha256": "cf83a8c44842948bfb08775e0744189ecd22491b6b7f0cabeb8767744c7acf5e",
+      "native_observation": "The Kato Achaia diamond lies on pale coastal ground. A dashed ferry crosses west and east with a distinct northwest branch. The paired black main line crosses southwest and southeast.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            33,
+            40
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            34,
+            41
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            35,
+            40
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            35,
+            39
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            34,
+            39
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            33,
+            39
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Greece"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Kato Achaia"
+        },
+        "settlement_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "water_body": "Sea",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_ionian_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        33,
+        40
+      ],
+      "reference": "MN-OE:1913",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-south-11-continued\\read-303.png",
+      "native_panel_sha256": "9763f1871c5d4e0c057e5a5ecfa9b602a47dfff6257760f8b77e9950636bd7f9",
+      "native_context": "tmp\\map_broad_native\\group-south-11-continued\\context-303.png",
+      "native_context_sha256": "a331e59d63e87b146880d881a215f4d43d814b1d75559cc0cc17761107994866",
+      "native_observation": "Kryoneri is the diamond in low olive hills. The coast borders the gulf. Smooth gray crossings run east and northwest, and the east subtype disagrees with earlier approved transport.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            32,
+            41
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            33,
+            41
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            34,
+            41
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            34,
+            40
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            33,
+            39
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            32,
+            40
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Greece"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Kryoneri"
+        },
+        "settlement_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "water_body": "Sea",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_ionian_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        35,
+        39
+      ],
+      "reference": "MN-OE:1811",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-south-11-continued\\read-304.png",
+      "native_panel_sha256": "815a69bdfcbb963ff28f99cd131aee76c6e0bd6bd7601d03fa09b64a41a82c2c",
+      "native_context": "tmp\\map_broad_native\\group-south-11-continued\\context-304.png",
+      "native_context_sha256": "d3452b6d8a1a0ae189829b0df083268cb9561e91961c0bcc4bb922f5faf3c1eb",
+      "native_observation": "The Manolas diamond and unboxed anchor are on pale coastal terrain. The western dashed ferry and southwest single rail are clearly distinct from the northeastern paired rail.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            34,
+            40
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            35,
+            40
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            36,
+            40
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            36,
+            39
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            35,
+            38
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            34,
+            39
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Greece"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Manolas"
+        },
+        "settlement_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "port": {
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "shipbuilding_capacity": null,
+          "type": "Small Port",
+          "name": "Manolas",
+          "naval_base_type": null
+        },
+        "port_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "water_body": "Sea",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_ionian_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        36,
+        39
+      ],
+      "reference": "MN-OE:1810",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-south-11-continued\\read-305.png",
+      "native_panel_sha256": "6448b11a41eb57788f3fe9984daa0b4644cf98ba8374cc81d995f31b17100dec",
+      "native_context": "tmp\\map_broad_native\\group-south-11-continued\\context-305.png",
+      "native_context_sha256": "4574219eca000371f444650f9cd9822ced8828db421068bff9b7a42da415065e",
+      "native_observation": "Amaliada is the town dot on pale coastal ground. The same single black barred railway crosses northeast and southeast. Blue river touches the southern side.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            35,
+            39
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            36,
+            40
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            37,
+            39
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            37,
+            38
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            36,
+            38
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            35,
+            38
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Greece"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Town",
+          "name": "Amaliada"
+        },
+        "settlement_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "water_body": "Sea",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_ionian_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        36,
+        38
+      ],
+      "reference": "MN-OE:1710",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-south-11-continued\\read-306.png",
+      "native_panel_sha256": "0479de1563e3b361f947685f7ccd5091b8e9b1e3b30bc789e56c39bd8ade4870",
+      "native_context": "tmp\\map_broad_native\\group-south-11-continued\\context-306.png",
+      "native_context_sha256": "53cc6f8929dc6a9e6148f3965350e08c2468ede8bee4595794037bf34c58b9d4",
+      "native_observation": "Zakinthos is the town beside a plain anchor on a pale coastal tip. The forked dashed ferry crosses northeast and northwest.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            35,
+            38
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            36,
+            39
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            37,
+            38
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            37,
+            37
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            36,
+            37
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            35,
+            37
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Greece"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Town",
+          "name": "Zakinthos"
+        },
+        "settlement_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "port": {
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "shipbuilding_capacity": null,
+          "type": "Small Port",
+          "name": "Zakinthos",
+          "naval_base_type": null
+        },
+        "port_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "water_body": "Sea",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_ionian_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_ionian_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        32,
+        38
+      ],
+      "reference": "MN-OE:1714",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-south-11-continued\\read-307.png",
+      "native_panel_sha256": "b7429950fcdf4e2a30fd0fb9c2336dab17c87089aabddbe88f128254903dde51",
+      "native_context": "tmp\\map_broad_native\\group-south-11-continued\\context-307.png",
+      "native_context_sha256": "72aa5548c30a88f074eda1bf7d5065ab9db6bc1341635aa72cfce320c205abc6",
+      "native_observation": "Low olive islets lie within this otherwise open-water hex. A dashed ferry crosses southwest and a separate one reaches the southeastern and western sides.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            31,
+            38
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            32,
+            39
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            33,
+            38
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            33,
+            37
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            32,
+            37
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            31,
+            37
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_ionian_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        35,
+        37
+      ],
+      "reference": "MN-OE:1611",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-south-11-continued\\read-308.png",
+      "native_panel_sha256": "9a3a4952462f5d5bf543324de9e74b617168d4427bab5fc2ba772202240e9aa0",
+      "native_context": "tmp\\map_broad_native\\group-south-11-continued\\context-308.png",
+      "native_context_sha256": "14af1a2972e9e88dc1af436eb9c2e05cef0f0b36cb2b94c5b995804b15f0e746",
+      "native_observation": "Four dashed routes cross northeast, east, southeast and southwest, and another enters west. The land tails and port marks are beyond the polygon.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            34,
+            38
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            35,
+            38
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            36,
+            38
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            36,
+            37
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            35,
+            36
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            34,
+            37
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "surface": "Water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_ionian_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_ionian_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        33,
+        37
+      ],
+      "reference": "MN-OE:1613",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-south-11-continued\\read-309.png",
+      "native_panel_sha256": "638540667752e09e501ac88e539dc1a8b6ff3bca59118a9ae62f913b470e084d",
+      "native_context": "tmp\\map_broad_native\\group-south-11-continued\\context-309.png",
+      "native_context_sha256": "c5dd835cf0407e51672c5d0430f434f2900d112a72b5ecaea769db2e5bcc2453",
+      "native_observation": "The Ithaki diamond and plain unboxed anchor are on the olive coastal island. A dashed branch comes from the northeast. The dark surrounding stripe is the sea-zone boundary.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            32,
+            38
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            33,
+            38
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            34,
+            38
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            34,
+            37
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            33,
+            36
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            32,
+            37
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Greece"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Ithaki"
+        },
+        "settlement_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "port": {
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "shipbuilding_capacity": null,
+          "type": "Small Port",
+          "name": "Ithaki",
+          "naval_base_type": null
+        },
+        "port_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "water_body": "Sea",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_ionian_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        34,
+        37
+      ],
+      "reference": "MN-OE:1612",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-south-11-continued\\read-310.png",
+      "native_panel_sha256": "2bcd18382da84109cfaedf000401765a7a96e3da7ebc4567f314abebecfc4d28",
+      "native_context": "tmp\\map_broad_native\\group-south-11-continued\\context-310.png",
+      "native_context_sha256": "f0a11d7ee2f4bb3e9f9a7ea6d400b90fd5c02e8b4632fc186c5aa47122c431e0",
+      "native_observation": "The Sami diamond and unboxed Small Port anchor lie on the olive headland. The offshore dash trace near the north boundary needs separate route review.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            33,
+            37
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            34,
+            38
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            35,
+            37
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            35,
+            36
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            34,
+            36
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            33,
+            36
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Greece"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Sami"
+        },
+        "settlement_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "port": {
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "shipbuilding_capacity": null,
+          "type": "Small Port",
+          "name": "Sami",
+          "naval_base_type": null
+        },
+        "port_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "water_body": "Sea",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_ionian_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        36,
+        37
+      ],
+      "reference": "MN-OE:1610",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-south-11-continued\\read-311.png",
+      "native_panel_sha256": "e2334207542d4be15ef63d8489b03904c942949eebbbe15011e53832c81cfdfa",
+      "native_context": "tmp\\map_broad_native\\group-south-11-continued\\context-311.png",
+      "native_context_sha256": "9749c4b0ec42872947a512c0c9bb72c8f3dcaf49ce7acff977e26ed2e73b4c30",
+      "native_observation": "Agios Nikolaos is the diamond and unboxed anchor on pale coastal land. One dashed ferry approaches the port from the northeast.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            35,
+            37
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            36,
+            38
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            37,
+            37
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            37,
+            36
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            36,
+            36
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            35,
+            36
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Greece"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Agios Nikolaos"
+        },
+        "settlement_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "port": {
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "shipbuilding_capacity": null,
+          "type": "Small Port",
+          "name": "Agios Nikolaos",
+          "naval_base_type": null
+        },
+        "port_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "water_body": "Sea",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_ionian_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_ionian_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        31,
+        44
+      ],
+      "reference": "MN-OE:2315",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-south-11-continued\\read-312.png",
+      "native_panel_sha256": "5222b506bd0cb064126e352f9dcde5eefde5c02660426ef5e3b1eaf9b23a4e67",
+      "native_context": "tmp\\map_broad_native\\group-south-11-continued\\context-312.png",
+      "native_context_sha256": "eacaf24df4d9daf9c815d47e288f0e9b80a5677a5c0ad5882f7bb7180ef1c97f",
+      "native_observation": "Stylida is the eastern diamond in this hilly coastal hex. A smooth gray road crosses west to Lamia. A separate dark edge mark is near Thermopylae.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            30,
+            45
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            31,
+            45
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            32,
+            45
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            32,
+            44
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            31,
+            43
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            30,
+            44
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Greece"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Stylida"
+        },
+        "settlement_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "water_body": "Sea",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_ionian_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        33,
+        36
+      ],
+      "reference": "MN-OE:1513",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-south-11-continued\\read-313.png",
+      "native_panel_sha256": "ee3a01e01e54aad3e74158b7311e5927de0cb58d06e42046aa936a7b7dfd7b7c",
+      "native_context": "tmp\\map_broad_native\\group-south-11-continued\\context-313.png",
+      "native_context_sha256": "798372aa1e472cf5e9da3373be6a3d87724d338042b6a5b093c4353ee30678fc",
+      "native_observation": "The Argostolion town dot and Small Port anchor lie on the olive coastal land. The dashed ferry crosses southwest. The other channel route is east of the hex.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            32,
+            37
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            33,
+            37
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            34,
+            37
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            34,
+            36
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            33,
+            35
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            32,
+            36
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Greece"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Town",
+          "name": "Argostolion"
+        },
+        "settlement_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "port": {
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "shipbuilding_capacity": null,
+          "type": "Small Port",
+          "name": "Argostolion",
+          "naval_base_type": null
+        },
+        "port_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "water_body": "Sea",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_ionian_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_ionian_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        34,
+        36
+      ],
+      "reference": "MN-OE:1512",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-south-11-continued\\read-314.png",
+      "native_panel_sha256": "d2a42fe2f156b8db8f5605ebddcb05077e0fe96ca5e7edc1968e9944de787c30",
+      "native_context": "tmp\\map_broad_native\\group-south-11-continued\\context-314.png",
+      "native_context_sha256": "a53a3d9607dedf48add93fa13991ce12e4d9b4fb2ff34930753ded3551577e6f",
+      "native_observation": "A small part of the coastal headland lies within the polygon. The dashed ferry crosses northeast toward Argostolion and southeast into the next open gulf hex.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            33,
+            36
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            34,
+            37
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            35,
+            36
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            35,
+            35
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            34,
+            35
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            33,
+            35
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Greece"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_ionian_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_ionian_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        29,
+        38
+      ],
+      "reference": "MN-OE:1717",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-south-11-continued\\read-315.png",
+      "native_panel_sha256": "1f43c7bd721a689da5f801fef1008a4bb3a20aace883626668831a21939d990b",
+      "native_context": "tmp\\map_broad_native\\group-south-11-continued\\context-315.png",
+      "native_context_sha256": "a5864b7a1bcfc8b25f62b650c3c758d30b06701ad9a61afb6c63b9295cc48fc9",
+      "native_observation": "Arta is the town in pale coastal terrain. The smooth lines lead northwest, east and west. The eastbound approach can be paired with Menidi without revising the older southeastern route.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            28,
+            39
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            29,
+            39
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            30,
+            39
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            30,
+            38
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            29,
+            37
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            28,
+            38
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Greece"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Town",
+          "name": "Arta"
+        },
+        "settlement_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "water_body": "Sea",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_ionian_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        31,
+        45
+      ],
+      "reference": "MN-OE:2415",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-south-11-continued\\read-316.png",
+      "native_panel_sha256": "fec6f453929725b576826915f855882ea77f61ee49102df63f4c51883688650f",
+      "native_context": "tmp\\map_broad_native\\group-south-11-continued\\context-316.png",
+      "native_context_sha256": "6ffe5d6fae4efe4c05ed8d206354f732370d8304e2aa2689dd02472335609ccc",
+      "native_observation": "The coastal hex contains water and several olive headlands. The Stylida diamond itself lies just west of the target side. The earlier route and shoreline descriptions need separate reconciliation.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            30,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            31,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            32,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            32,
+            45
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            31,
+            44
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            30,
+            45
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Greece"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_ionian_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        31,
+        46
+      ],
+      "reference": "MN-OE:2515",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-south-11-continued\\read-317.png",
+      "native_panel_sha256": "03a091683043045b22b016b72bc22e71ff6f77c5a76d711fd7c81d057acc3c9d",
+      "native_context": "tmp\\map_broad_native\\group-south-11-continued\\context-317.png",
+      "native_context_sha256": "a1e1168718a7043c4031c7dab7433d75b815187ed39fa4926a72f92f58135a5a",
+      "native_observation": "The Loutra diamond sits on the south coast of the olive land. The smooth gray road heads northeast toward the distinct Istaia diamond. A wide sea-zone stripe lies off the northern shore.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            30,
+            47
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            31,
+            47
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            32,
+            47
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            32,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            31,
+            45
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            30,
+            46
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Greece"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Loutra"
+        },
+        "settlement_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "water_body": "Sea",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_ionian_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_ionian_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    }
+  ],
+  "connections_added": [
+    {
+      "source_key": [
+        "Map 11",
+        "MN-OE",
+        34,
+        41
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 11",
+        "MN-OE",
+        34,
+        40
+      ],
+      "target_side": 1,
+      "type": "Ferry",
+      "source_reference": "MN-OE:2012",
+      "target_reference": "MN-OE:1912",
+      "review_case": 301
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-OE",
+        34,
+        40
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 11",
+        "MN-OE",
+        35,
+        39
+      ],
+      "target_side": 0,
+      "type": "High Capacity Railway",
+      "source_reference": "MN-OE:1912",
+      "target_reference": "MN-OE:1811",
+      "review_case": 302
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-OE",
+        34,
+        40
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 11",
+        "MN-OE",
+        33,
+        39
+      ],
+      "target_side": 2,
+      "type": "Ferry",
+      "source_reference": "MN-OE:1912",
+      "target_reference": "MN-OE:1813",
+      "review_case": 302
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-OE",
+        35,
+        39
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 11",
+        "MN-OE",
+        36,
+        39
+      ],
+      "target_side": 0,
+      "type": "Low Capacity Railway",
+      "source_reference": "MN-OE:1811",
+      "target_reference": "MN-OE:1810",
+      "review_case": 304
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-OE",
+        36,
+        39
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 11",
+        "MN-OE",
+        37,
+        39
+      ],
+      "target_side": 5,
+      "type": "Low Capacity Railway",
+      "source_reference": "MN-OE:1810",
+      "target_reference": "MN-OE:1809",
+      "review_case": 305
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-OE",
+        36,
+        38
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 11",
+        "MN-OE",
+        35,
+        37
+      ],
+      "target_side": 2,
+      "type": "Ferry",
+      "source_reference": "MN-OE:1710",
+      "target_reference": "MN-OE:1611",
+      "review_case": 306
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-OE",
+        32,
+        38
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 11",
+        "MN-OE",
+        33,
+        37
+      ],
+      "target_side": 0,
+      "type": "Ferry",
+      "source_reference": "MN-OE:1714",
+      "target_reference": "MN-OE:1613",
+      "review_case": 307
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-OE",
+        35,
+        37
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 11",
+        "MN-OE",
+        36,
+        37
+      ],
+      "target_side": 0,
+      "type": "Ferry",
+      "source_reference": "MN-OE:1611",
+      "target_reference": "MN-OE:1610",
+      "review_case": 308
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-OE",
+        31,
+        44
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 11",
+        "MN-OE",
+        31,
+        43
+      ],
+      "target_side": 1,
+      "type": "Tarmac Road",
+      "source_reference": "MN-OE:2315",
+      "target_reference": "MN-OE:2215",
+      "review_case": 312
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-OE",
+        33,
+        36
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 11",
+        "MN-OE",
+        34,
+        36
+      ],
+      "target_side": 0,
+      "type": "Ferry",
+      "source_reference": "MN-OE:1513",
+      "target_reference": "MN-OE:1512",
+      "review_case": 313
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-OE",
+        29,
+        38
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 11",
+        "MN-OE",
+        29,
+        39
+      ],
+      "target_side": 4,
+      "type": "Tarmac Road",
+      "source_reference": "MN-OE:1717",
+      "target_reference": "MN-OE:1817",
+      "review_case": 315
+    }
+  ],
+  "backup": "mapping_backups\\before-broad-ionian-1-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 11.FBMNMKx.png": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+  },
+  "input_sha256": {
+    "map_terrain.json": "da0a91461196777a1af904554695a6b8be3be6e5d1d85b07c1760f857ea68bbd",
+    "map_transport.json": "64691fbaa7061ce5d8bdc103a5fc0b26c7410b587bbe05541bb1316230583c42",
+    "AI\\verification-queue.json": "c20df22a3a14a40551627109036def91be46e541a94507bf5eb15ed244642f12",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "8fe05fb00f1a8a9e8c579021b27a2e2841878e6edd828ed5e39dfc569aafd5bd",
+    "map_transport.json": "df7be1b72205e7fa705f48856f84a11fc764d8045c8881773c5324f1f3436e7f",
+    "AI\\verification-queue.json": "09399a16fe111e07a1218e6f812140917208dba98ff618238c8d571dbfdfc54a"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "MN-OE:2012": "The southwest railway is recorded earlier as Gravel Road.",
+    "MN-OE:1912": "The southeastern rail reaches a previously reviewed opposite that omits the crossing.",
+    "MN-OE:1913": "The smooth east road is recorded as Gravel Road at a previously reviewed opposite.",
+    "MN-OE:1811": "The earlier east Gravel Road does not agree with the alignment of the native paired rail.",
+    "MN-OE:1810": "The river near the south side requires a paired width and bank check.",
+    "MN-OE:1714": "The dashed west approach reaches an earlier reviewed opposite that omits it.",
+    "MN-OE:1613": "The western-channel ferry continuations near the north and south vertices still need separate paired checks.",
+    "MN-OE:1612": "The Sami ferry trace stops near the north side and its connection needs an independent continuity check.",
+    "MN-OE:2315": "The northern road reaches a protected opposing record. The Thermopylae boundary mark also needs a separate shared-side review.",
+    "MN-OE:1717": "The southeast road differs from the earlier approved geometry and the coastal boundary remains pending.",
+    "MN-OE:2415": "The nearby road and the painted channel require paired review against prior approvals.",
+    "MN-OE:2515": "The previous road lies southeast but the one shown heads toward Istaia at the northeast corner."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 154
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 25
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 179
+    },
+    "first_linked_neighbor": {
+      "total": 612,
+      "verified": 484
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

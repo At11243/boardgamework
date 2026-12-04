@@ -1,0 +1,1906 @@
+{
+  "source": "native_ob_broad_silesia_lodz_1_20261203",
+  "scope": "Upper Silesia and Lodz railway and canal approaches native cases, independently read candidate records with multiple unfinished components. No opening setup or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29538,
+    "terrain_verified": 30449,
+    "details_verified": 29697,
+    "transport_verified": 30931
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29539,
+    "terrain_verified": 30459,
+    "details_verified": 29699,
+    "transport_verified": 30935
+  },
+  "remaining_playable": 4763,
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        20,
+        40
+      ],
+      "reference": "FB-OF:0530",
+      "before": {
+        "weather_zone": "CC13",
+        "starting_nation": "Poland",
+        "hexsides": {
+          "0": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "border": "Internal Border"
+          },
+          "4": {
+            "fortification": "Fortifications"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 301,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        20,
+        39
+      ],
+      "reference": "FB-OF:0430",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-fresh-post-urmia-8-1\\read-301.png",
+      "native_panel_sha256": "e3e0d5d530f70ca172ac21a0af71e6e1aa45f6c67b7ad95278b79f3c2714f2aa",
+      "native_context": "tmp\\map_broad_native\\group-fresh-post-urmia-8-1\\context-301.png",
+      "native_context_sha256": "c10f76035521b343ea9b36f387d37fc66360b1935a42cb5fd462d3dc1d61483a",
+      "native_observation": "Olesno is the diamond on pale land. The paired barred railway crosses northwest and southeast. Regular printed fortifications cover the east face.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            19,
+            39
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            20,
+            40
+          ],
+          "existing_positive": {
+            "fortification": "Fortifications"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            21,
+            39
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            21,
+            38
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            20,
+            38
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            19,
+            38
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC13",
+        "starting_nation": "Germany"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "fortification": "Fortifications"
+          }
+        },
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Olesno"
+        },
+        "settlement_component_verification_source": "native_ob_broad_silesia_lodz_1_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_silesia_lodz_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        23,
+        39
+      ],
+      "reference": "FB-OF:0427",
+      "before": {
+        "weather_zone": "CC13",
+        "starting_nation": "Germany",
+        "settlement": {
+          "name": "Hindenburg",
+          "type": "Major City"
+        },
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "Map 8 native artwork and UICFB PDF p4",
+        "hexsides": {
+          "1": {
+            "fortification": "Fortifications"
+          },
+          "2": {
+            "fortification": "Fortifications"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "fortification": "Fortifications"
+          },
+          "2": {
+            "fortification": "Fortifications"
+          },
+          "5": {
+            "waterway": "Canal",
+            "navigation": "Navigable"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 302,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        23,
+        38
+      ],
+      "reference": "FB-OF:0327",
+      "before": {
+        "weather_zone": "CC5",
+        "starting_nation": "Germany",
+        "settlement": {
+          "name": "Gleiwitz",
+          "type": "Major City"
+        },
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "Map 8 native artwork and UICFB PDF p4"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "Canal",
+            "navigation": "Navigable"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 302,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        39
+      ],
+      "reference": "FB-OF:0428",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-fresh-post-urmia-8-1\\read-302.png",
+      "native_panel_sha256": "da6a470f3ef192152bed248776c98d1e26b0d8db4f4848747cf15f47376ba32e",
+      "native_context": "tmp\\map_broad_native\\group-fresh-post-urmia-8-1\\context-302.png",
+      "native_context_sha256": "17e4833d75d255ffe3977b60ffdb701b02e5c158191c5f8c592c3f460941a9eb",
+      "native_observation": "Tarnowskie Gory is the hollow ring on pale land. The eastern and southwest paired barred rails, western single barred rail and two straight blue canals share exact paired faces.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            21,
+            39
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            22,
+            40
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            23,
+            39
+          ],
+          "existing_positive": {
+            "waterway": "Canal",
+            "navigation": "Navigable"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            23,
+            38
+          ],
+          "existing_positive": {
+            "waterway": "Canal",
+            "navigation": "Navigable"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            22,
+            38
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            21,
+            38
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC13",
+        "starting_nation": "Poland"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Canal",
+            "navigation": "Navigable"
+          },
+          "3": {
+            "waterway": "Canal",
+            "navigation": "Navigable"
+          }
+        },
+        "settlement": {
+          "type": "Large Town",
+          "name": "Tarnowskie Gory"
+        },
+        "settlement_component_verification_source": "native_ob_broad_silesia_lodz_1_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_silesia_lodz_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_silesia_lodz_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_silesia_lodz_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        23,
+        38
+      ],
+      "reference": "FB-OF:0327",
+      "before": {
+        "weather_zone": "CC5",
+        "starting_nation": "Germany",
+        "settlement": {
+          "name": "Gleiwitz",
+          "type": "Major City"
+        },
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "Map 8 native artwork and UICFB PDF p4",
+        "hexsides": {
+          "0": {
+            "waterway": "Canal",
+            "navigation": "Navigable"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "Canal",
+            "navigation": "Navigable"
+          },
+          "5": {
+            "waterway": "Canal",
+            "navigation": "Navigable"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 303,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        23,
+        37
+      ],
+      "reference": "FB-OF:0227",
+      "before": {
+        "weather_zone": "CC5",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Germany"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 303,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        37
+      ],
+      "reference": "FB-OF:0228",
+      "before": {
+        "weather_zone": "CC5",
+        "starting_nation": "Germany"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 303,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        38
+      ],
+      "reference": "FB-OF:0328",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-fresh-post-urmia-8-1\\read-303.png",
+      "native_panel_sha256": "c87f83bcbe91aa0c6cc6898fa95fe8d868241d754f874bbf0b3dfbbf16fdba23",
+      "native_context": "tmp\\map_broad_native\\group-fresh-post-urmia-8-1\\context-303.png",
+      "native_context_sha256": "6389dcd0418786dccf538a8db4b178f7c358da396cc37f68f05f18f15389b20a",
+      "native_observation": "Kandzin is the town dot among broadleaf symbols. Paired rails cross northwest and west, and a single barred railway heads east. The Oder follows west and southwest while a straight canal follows the southeastern edge.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            21,
+            38
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            22,
+            39
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            23,
+            38
+          ],
+          "existing_positive": {
+            "waterway": "Canal",
+            "navigation": "Navigable"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            23,
+            37
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            22,
+            37
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            21,
+            37
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC5",
+        "starting_nation": "Germany"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Canal",
+            "navigation": "Navigable"
+          },
+          "3": {
+            "waterway": "Major River"
+          },
+          "4": {
+            "waterway": "Major River"
+          }
+        },
+        "settlement": {
+          "type": "Town",
+          "name": "Kandzin"
+        },
+        "settlement_component_verification_source": "native_ob_broad_silesia_lodz_1_20261203",
+        "terrain": [
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_silesia_lodz_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_silesia_lodz_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        21,
+        37
+      ],
+      "reference": "FB-OF:0229",
+      "before": {
+        "weather_zone": "CC5",
+        "starting_nation": "Germany",
+        "hexsides": {
+          "4": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "waterway": "Major River"
+          },
+          "3": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 304,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        37
+      ],
+      "reference": "FB-OF:0228",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-fresh-post-urmia-8-1\\read-304.png",
+      "native_panel_sha256": "e2a3123cff965d67ea7b0a61f56be90bdf5def88aa5e5f1b5cd9d270496e701a",
+      "native_context": "tmp\\map_broad_native\\group-fresh-post-urmia-8-1\\context-304.png",
+      "native_context_sha256": "9bf265017ea572de76fa7e522c54d596df8a2cc808ff4adcf5ce02c4fb82e000",
+      "native_observation": "Pale plain between Neustadt and Kandzin has paired barred tracks east, southeast and west. The Oder follows the northeastern shared face.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            21,
+            37
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            22,
+            38
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            23,
+            37
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            23,
+            36
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            22,
+            36
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            21,
+            36
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC5",
+        "starting_nation": "Germany",
+        "hexsides": {
+          "1": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "waterway": "Major River"
+          },
+          "0": {
+            "waterway": "Major River"
+          }
+        },
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_silesia_lodz_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_silesia_lodz_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        17,
+        34
+      ],
+      "reference": "FB-OF:-133",
+      "before": {
+        "weather_zone": "GP4",
+        "starting_nation": "Germany"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "waterway": "Major River",
+            "fortification": "Fortifications"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 305,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        17,
+        35
+      ],
+      "reference": "FB-OF:0033",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-fresh-post-urmia-8-1\\read-305.png",
+      "native_panel_sha256": "9a9c56a3b32b859267d6c91851128560932d398caf11a98b19684e205864b77f",
+      "native_context": "tmp\\map_broad_native\\group-fresh-post-urmia-8-1\\context-305.png",
+      "native_context_sha256": "bf595a9afb9d8c6b0da691fa9fc234726dac7cdd47ed476bd0563e8d59b8832a",
+      "native_observation": "Oels in Schlesien is the hollow ring on pale land. The westward paired railway crosses the southwest face. Regular fortification teeth follow the west bank alongside the Oder.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            16,
+            36
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            17,
+            36
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            18,
+            36
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            18,
+            35
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            17,
+            34
+          ],
+          "existing_positive": {
+            "waterway": "Major River",
+            "fortification": "Fortifications"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            16,
+            35
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "GP4",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Germany"
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "waterway": "Major River",
+            "fortification": "Fortifications"
+          }
+        },
+        "settlement": {
+          "type": "Large Town",
+          "name": "Oels in Schlesien"
+        },
+        "settlement_component_verification_source": "native_ob_broad_silesia_lodz_1_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_silesia_lodz_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        25,
+        39
+      ],
+      "reference": "FB-OF:0425",
+      "before": {
+        "weather_zone": "CC5",
+        "starting_nation": "Poland",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Major River",
+            "fortification": "Fortifications"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 306,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        25,
+        38
+      ],
+      "reference": "FB-OF:0325",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-fresh-post-urmia-8-1\\read-306.png",
+      "native_panel_sha256": "a52f93026c29c203136cc226e07046bdffc2279a6bc6b50bb22fc11538973e7f",
+      "native_context": "tmp\\map_broad_native\\group-fresh-post-urmia-8-1\\context-306.png",
+      "native_context_sha256": "f376161c640b0c850668a162a43b7895bf1230f130d043b6211af4155d4a91d5",
+      "native_observation": "Jastrzebie Zdroj is the diamond on pale land. The smooth gray road goes northeast beside paired east to west rail. The river and regular fortifications both follow the east edge.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            24,
+            39
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            25,
+            39
+          ],
+          "existing_positive": {
+            "waterway": "Major River",
+            "fortification": "Fortifications"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            26,
+            39
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            26,
+            38
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            25,
+            37
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            24,
+            38
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC5",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Poland"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "waterway": "Major River",
+            "fortification": "Fortifications"
+          }
+        },
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Jastrzebie Zdroj"
+        },
+        "settlement_component_verification_source": "native_ob_broad_silesia_lodz_1_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_silesia_lodz_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        16,
+        42
+      ],
+      "reference": "FB-OF:0734",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-fresh-post-urmia-8-1\\read-307.png",
+      "native_panel_sha256": "1505b7f4ea94e6436bde08ed3ab427701eb593d2796091cb02a22be3c6886a40",
+      "native_context": "tmp\\map_broad_native\\group-fresh-post-urmia-8-1\\context-307.png",
+      "native_context_sha256": "536e88cff7ebc7b61f3ed9bee7bcc9747d945ad85c7cf104b60b2c3f673c1c01",
+      "native_observation": "Lodz is the rectangular major-city overprint. A single barred railway heads southwest to Pabianice and a smooth gray road heads northwest to Aleksandrow Lodzki. All other saved rail crossings match the paired panels.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            15,
+            42
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            16,
+            43
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            17,
+            42
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            17,
+            41
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            16,
+            41
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            15,
+            41
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "GP",
+        "starting_nation": "Poland"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Major City",
+          "name": "Łódź"
+        },
+        "settlement_component_verification_source": "native_ob_broad_silesia_lodz_1_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_silesia_lodz_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_silesia_lodz_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        15,
+        41
+      ],
+      "reference": "FB-OF:0635",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-fresh-post-urmia-8-1\\read-308.png",
+      "native_panel_sha256": "cb924e48b9210ab5b77e37c224572abb2163433578671e40babb5e9e2b546a85",
+      "native_context": "tmp\\map_broad_native\\group-fresh-post-urmia-8-1\\context-308.png",
+      "native_context_sha256": "fa1b57905b5d424fac7ac1e27900386428a6a3c77f3cb939559e2e3af771b286",
+      "native_observation": "The Aleksandrow Lodzki dot occupies pale terrain around the printed district name. The smooth gray road crosses toward Lodz.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            14,
+            42
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            15,
+            42
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            16,
+            42
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            16,
+            41
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            15,
+            40
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            14,
+            41
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "GP4",
+        "starting_nation": "Poland"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Town",
+          "name": "Aleksandrów Łódzki"
+        },
+        "settlement_component_verification_source": "native_ob_broad_silesia_lodz_1_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_silesia_lodz_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_silesia_lodz_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        26,
+        39
+      ],
+      "reference": "FB-OF:0424",
+      "before": {
+        "weather_zone": "CC5",
+        "hexsides": {
+          "3": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Poland",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "1": {
+            "fortification": "Fortifications"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 309,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        26,
+        40
+      ],
+      "reference": "FB-OF:0524",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-fresh-post-urmia-8-1\\read-309.png",
+      "native_panel_sha256": "73f49fabd9621500e248d6bff4875f5ec765689eba586e870d3a69bc773f78a4",
+      "native_context": "tmp\\map_broad_native\\group-fresh-post-urmia-8-1\\context-309.png",
+      "native_context_sha256": "6dfac70be872f931ce5bf5540382d3b7aa0e57e5640ff04d4c7f98c8db925487",
+      "native_observation": "The hollow Zywiec ring lies inside medium olive hills. A single barred railway runs north and east. Typical triangular fortifications follow the west edge.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            25,
+            40
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            26,
+            41
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            27,
+            40
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            27,
+            39
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            26,
+            39
+          ],
+          "existing_positive": {
+            "fortification": "Fortifications"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            25,
+            39
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC13",
+        "starting_nation": "Poland"
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "fortification": "Fortifications"
+          }
+        },
+        "settlement": {
+          "type": "Large Town",
+          "name": "Żywiec"
+        },
+        "settlement_component_verification_source": "native_ob_broad_silesia_lodz_1_20261203",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_silesia_lodz_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        27,
+        36
+      ],
+      "reference": "FB-OF:0123",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-fresh-post-urmia-8-1\\read-310.png",
+      "native_panel_sha256": "d7cb899f5c3a9bbcdad69c5e3f55ae5abdbeaa8f0af76e439fd57468e7069f22",
+      "native_context": "tmp\\map_broad_native\\group-fresh-post-urmia-8-1\\context-310.png",
+      "native_context_sha256": "40a656642146c3660e28f24f9f5cd7b132057fd271cbb630f18bdefad8521fdd",
+      "native_observation": "The Novy Jicin hollow ring lies among wooded olive hills. Single barred rail goes east and west. Paired barred rail crosses northwest and southeast.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            26,
+            37
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            27,
+            37
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            28,
+            37
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            28,
+            36
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            27,
+            35
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            26,
+            36
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC5",
+        "starting_nation": "Bohemia and Moravia"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Large Town",
+          "name": "Nový Jičín"
+        },
+        "settlement_component_verification_source": "native_ob_broad_silesia_lodz_1_20261203",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_silesia_lodz_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    }
+  ],
+  "connections_added": [
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        20,
+        39
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        21,
+        39
+      ],
+      "target_side": 5,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-OF:0430",
+      "target_reference": "FB-OF:0429",
+      "review_case": 301
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        20,
+        39
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        19,
+        38
+      ],
+      "target_side": 2,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-OF:0430",
+      "target_reference": "FB-OF:0331",
+      "review_case": 301
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        39
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        40
+      ],
+      "target_side": 4,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-OF:0428",
+      "target_reference": "FB-OF:0528",
+      "review_case": 302
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        39
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        23,
+        38
+      ],
+      "target_side": 0,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-OF:0428",
+      "target_reference": "FB-OF:0327",
+      "review_case": 302
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        39
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        38
+      ],
+      "target_side": 1,
+      "type": "Low Capacity Railway",
+      "source_reference": "FB-OF:0428",
+      "target_reference": "FB-OF:0328",
+      "review_case": 302
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        38
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        37
+      ],
+      "target_side": 1,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-OF:0328",
+      "target_reference": "FB-OF:0228",
+      "review_case": 303
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        38
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        21,
+        37
+      ],
+      "target_side": 2,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-OF:0328",
+      "target_reference": "FB-OF:0229",
+      "review_case": 303
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        22,
+        37
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        23,
+        37
+      ],
+      "target_side": 5,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-OF:0228",
+      "target_reference": "FB-OF:0227",
+      "review_case": 304
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        17,
+        35
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        18,
+        35
+      ],
+      "target_side": 0,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-OF:0033",
+      "target_reference": "FB-OF:0032",
+      "review_case": 305
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        25,
+        38
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        24,
+        39
+      ],
+      "target_side": 3,
+      "type": "Tarmac Road",
+      "source_reference": "FB-OF:0325",
+      "target_reference": "FB-OF:0426",
+      "review_case": 306
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        16,
+        42
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        17,
+        41
+      ],
+      "target_side": 0,
+      "type": "Low Capacity Railway",
+      "source_reference": "FB-OF:0734",
+      "target_reference": "FB-OF:0633",
+      "review_case": 307
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        16,
+        42
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        15,
+        41
+      ],
+      "target_side": 2,
+      "type": "Tarmac Road",
+      "source_reference": "FB-OF:0734",
+      "target_reference": "FB-OF:0635",
+      "review_case": 307
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        26,
+        40
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        25,
+        40
+      ],
+      "target_side": 3,
+      "type": "Low Capacity Railway",
+      "source_reference": "FB-OF:0524",
+      "target_reference": "FB-OF:0525",
+      "review_case": 309
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-OF",
+        27,
+        36
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 8",
+        "FB-OF",
+        28,
+        37
+      ],
+      "target_side": 5,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-OF:0123",
+      "target_reference": "FB-OF:0222",
+      "review_case": 310
+    }
+  ],
+  "backup": "mapping_backups\\before-broad-silesia-lodz-1-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 08.HFB.png": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+  },
+  "input_sha256": {
+    "map_terrain.json": "0c75b7f0514159a6e7cdd3932579b0ad955c05dd9fafc49696b0ada10f999eb2",
+    "map_transport.json": "2b55706bdc8a2dc688820f9f9f0500e15551b2be504d72e26bbc10b92565a52f",
+    "AI\\verification-queue.json": "31d326447ea055cbda43217b3cf6d933a7ddfd7b08e882beca38ea0834d161b8",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "fa0ac4fa3c5c032bf496066dbddd4b5344b4466d5c39939bb2b1b3d33434a9dd",
+    "map_transport.json": "d62b243e696f4c9e8965b69aa9ef5d361d18388f40220cc6ca8940f902669a77",
+    "AI\\verification-queue.json": "ff8f9efdcb3f0f666ae0605d53ad8c84ffab793b14299734252774bc87e77b8d"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-OF:0430": "The west road approaches earlier approved transport that omits it.",
+    "FB-OF:0328": "The type is clear on the Oder but surface navigation and nearby marks need a separate review before whole approval.",
+    "FB-OF:0228": "The mirrored main river segments remain pending for navigation review.",
+    "FB-OF:0033": "The western rails touch the boundary close to the vertex. The prior record and navigation need separate review.",
+    "FB-OF:0325": "The southwest printed border and eastern river navigation need exact source reconciliation.",
+    "FB-OF:0734": "The heavy southern boundary still needs a military district classification.",
+    "FB-OF:0635": "The west connection is stored as broad gauge while native art matches a smooth road.",
+    "FB-OF:0524": "The west paired rail on an earlier record conflicts with the north line and the remaining fortification side is protected.",
+    "FB-OF:0123": "Earlier reviewed west and northwest line types conflict with the art."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 154
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 25
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 179
+    },
+    "first_linked_neighbor": {
+      "total": 613,
+      "verified": 484
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

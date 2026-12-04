@@ -15,6 +15,7 @@ from rules.river_battle import flotilla_capacity
 from rules.sides import nationality_key
 from rules.river_cargo import (ASSAULT_HANDLING_MP, RIVER_ASSAULT_RESULT, RIVER_CARGO, cargo_manifest, cargo_weight,
                                occupied_river_assault, river_landing, shipment_id, tactical_landings)
+from rules.artillery_effects import ARTILLERY_HQ_TYPES
 from rules.turn_sequence import pending_ground_attacks, phasing_side, unit_stacking_points
 
 
@@ -44,13 +45,23 @@ class RiverCargo:
         self.capacity = flotilla_capacity(self.plan.unit.get("naval_hits", 0)) if self.flotilla else self.plan.points
         self.manifest = cargo_manifest(_entries(view), self.carrier)
 
+    def require_river_hq(self):
+        from game.river_engineer_hq import river_hq_issue
+        edge = self.plan.start_edge
+        if edge and (issue := river_hq_issue(self.view, self.side, [edge])):
+            raise ValueError(issue)
+
     def _ground(self, unit, *, allow_stopped=False):
+        from game.resource_logistics import qm_freight_issue
+
+        if reason := qm_freight_issue(self.view, unit, "River"):
+            raise ValueError(reason)
         ground = {key: value for key, value in unit.items() if key != "naval_cargo"}
         if not self.plan._ferry_ground_counter(ground) or not allow_stopped and self.view.overrun_movement_ended(unit):
             raise ValueError("Choose an available friendly ground counter with a reviewed movement face.")
         definition = self.plan.definitions[unit["type_id"]]
         face = self.view.effective_unit_face(unit)
-        stacking = unit_stacking_points(definition, active_face=face)
+        stacking = unit_stacking_points(definition, active_face=face, for_transport=True)
         if stacking["status"] != "allowed":
             raise ValueError("Review the ground counter's stacking size.")
         value = stacking["value"]
@@ -60,6 +71,7 @@ class RiverCargo:
         movement = classify_campaign_movement(definition, ground, active_face=face)["value"]
         heavy = heavy or movement.get("is_motorised", False) or movement.get("is_semi_motorised", False)
         kind = active_kind(definition, face) or ""
+        heavy = heavy or kind in ARTILLERY_HQ_TYPES
         if movement.get("is_rail_only"):
             raise ValueError("Rail-only counters cannot board this transport.")
         trained = "Amphibious" in descriptors
@@ -74,16 +86,22 @@ class RiverCargo:
                 if (unit.get("naval_cargo") == self.shipment if operation != "load"
                     else unit["hex_key"] == self.site and self.plan._ferry_ground_counter(unit))}
 
-    def record_stock(self, operation, *, ruling, stock_id=None, nation="", lp_thirds=0, gsp="0"):
+    def record_stock(self, operation, *, ruling, stock_id=None, nation="", lp_thirds=0, gsp="0", convert=False):
+        from game.resource_logistics import port_delivery
+        from game.supply_profiles import emplaced_terminal
+        self.require_river_hq()
+
         if self.window[2] != "movement_ground_and_air" or self.flotilla or operation not in ("load", "unload") or not ruling.strip():
             raise ValueError("Select River Shipping Points and record the stockpile handling evidence.")
         if operation == "load":
             nation = nationality_key(nation)
-            if not any(nationality_key(row["name"]) == nation and row["allegiance"] == self.side
-                       for row in self.view.player_setup["nations"]):
+            if not any(nationality_key(row["name"]) == nation
+                       for row in self.view.campaign_identity().nations_on(self.side)):
                 raise ValueError("Choose a friendly campaign nation for these supplies.")
             stock_id = uuid4().hex
             cargo = {"kind": "stock", "nation": nation, "lp_thirds": lp_thirds, "gsp": str(to_fraction(gsp))}
+            if lp_thirds and emplaced_terminal(self.view, nation, self.site):
+                cargo["from_terminal"] = True
         else:
             cargo = self.manifest.get(stock_id, {})
             if cargo.get("kind") != "stock":
@@ -96,6 +114,9 @@ class RiverCargo:
         row = {"window": self.window, "carrier": self.carrier, "side": self.side, "site": list(self.site),
                "station": list(self.site), "operation": operation, "cargo": cargo, "stock_id": stock_id,
                "capacity": self.capacity, "ruling": ruling.strip(), "counter_changes": [], "ownership_changes": []}
+        if operation == "unload":
+            row.update(port_delivery(self.view, cargo["nation"], self.site, cargo["lp_thirds"],
+                                     from_terminal=cargo.get("from_terminal"), convert=convert))
         append_event(self.view.action_history, RIVER_CARGO, row, f"{operation.title()} LP/GSP · river transport")
         self.view.stack_changed.emit()
         self.view.history_changed.emit()
@@ -157,6 +178,7 @@ class RiverCargo:
         return {"window": self.window, "mode": mode, "spent": str(max(prior, min(spent, allowance)))}, short
 
     def record(self, operation, uid, *, ruling, target=None, planned_turn=None, follow_through=None):
+        self.require_river_hq()
         phase = self.window[2]
         if (operation == "withdraw") != (phase == "combat_resolution"):
             raise ValueError("Use Ground Movement for cargo and landings, or Combat Resolution for tactical withdrawal.")
@@ -168,6 +190,14 @@ class RiverCargo:
         owner_changes = []
         site = self.site
         after = dict(unit)
+        committed = view.committed_movement(unit) or {}
+        has_handling_charge = (operation == "load" and target is not None) or operation == "land"
+        mode = view.counter_movement_allowance(unit)[1] if has_handling_charge else committed.get("mode")
+        if operation != "withdraw" and mode == "Administrative":
+            if issue := view.administrative_site_issue(site, self.side, {"definitions": self.plan.definitions}):
+                raise ValueError(issue)
+            if has_handling_charge:
+                raise ValueError("An Administrative move cannot combat-load or land at an enemy shore (R16a 7.D.2.c.i).")
         if operation == "withdraw":
             landing = river_landing(unit, self.window)
             site = unit["hex_key"]

@@ -1,0 +1,2166 @@
+{
+  "source": "native_ob_broad_moldavia_1_20261203",
+  "scope": "Map 8 Moldavia and Danube Delta native cluster, independently read candidate records with multiple unfinished components. No opening setup or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29351,
+    "terrain_verified": 29937,
+    "details_verified": 29438,
+    "transport_verified": 30767
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29355,
+    "terrain_verified": 29952,
+    "details_verified": 29446,
+    "transport_verified": 30776
+  },
+  "remaining_playable": 4947,
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        51,
+        65
+      ],
+      "reference": "FB-PE:1425",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-ro-0\\read-301.png",
+      "native_panel_sha256": "28d4cf0716cd62ac300c62dae40bf5343744e652a3b4257e4681359d6964183c",
+      "native_context": "tmp\\map_broad_native\\group-ro-0\\context-301.png",
+      "native_context_sha256": "a1fd4575e4d06b77260f65f10594bce7c5a2363517c8f75b92ca5e042e1fa540",
+      "native_observation": "Sparse steppe tufts flank the thin rail and translucent weather band. The broad border and river to the north and east need coordinated comparison.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            50,
+            66
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            51,
+            66
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            52,
+            66
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            52,
+            65
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            51,
+            64
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            50,
+            65
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_moldavia_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        53,
+        64
+      ],
+      "reference": "FB-PE:1323",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-ro-0\\read-302.png",
+      "native_panel_sha256": "ccfb4f210329404c0350eadb47778edf1fc5bc8175e1d39f2700b77e84f3c627",
+      "native_context": "tmp\\map_broad_native\\group-ro-0\\context-302.png",
+      "native_context_sha256": "b058fd3c3f8d9e334534519b4f9375d57073b0cd2523479afd73654d41e82326",
+      "native_observation": "The Braila filled-ring city and unboxed anchor sit on the Danube. Paired black standard-gauge railway legs go northeast and west. A separate dashed track turns southwest.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            52,
+            65
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            53,
+            65
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            0,
+            65
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            0,
+            64
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            53,
+            63
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            52,
+            64
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST",
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Small City",
+          "name": "Braila"
+        },
+        "settlement_component_verification_source": "native_ob_broad_moldavia_1_20261203",
+        "port": {
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "shipbuilding_capacity": null,
+          "type": "Small Port",
+          "name": "Braila",
+          "naval_base_type": null
+        },
+        "port_component_verification_source": "native_ob_broad_moldavia_1_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_moldavia_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_moldavia_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        53,
+        67
+      ],
+      "reference": "FB-PE:1623",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-ro-0\\read-303.png",
+      "native_panel_sha256": "4d42a5a8a57d1fbc59aa0e764d19e231e1ba0d12fc3ab64257d697faa3bb371f",
+      "native_context": "tmp\\map_broad_native\\group-ro-0\\context-303.png",
+      "native_context_sha256": "3e8c5e71d2022f7ba4a071026118770c85007e483167bd163cd75a9c87b16889",
+      "native_observation": "Clear delta land is bordered by large river and international demarcation. No native road, rail, ferry or track crosses the six faces.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            52,
+            68
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            53,
+            68
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            0,
+            68
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            0,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            53,
+            66
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            52,
+            67
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_moldavia_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_moldavia_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        52,
+        64
+      ],
+      "reference": "FB-PE:1324",
+      "before": {
+        "weather_zone": "CC",
+        "hexsides": {
+          "0": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "3": {
+            "border": "Internal Border",
+            "waterway": "Major River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 304,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        53,
+        62
+      ],
+      "reference": "FB-PE:1123",
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 304,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        52,
+        63
+      ],
+      "reference": "FB-PE:1224",
+      "before": {
+        "weather_zone": "CC",
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Romania",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 304,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        53,
+        63
+      ],
+      "reference": "FB-PE:1223",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-ro-0\\read-304.png",
+      "native_panel_sha256": "19c04f8df907e12cb11871228e06aaf2d087a0c4204cd47598657f34907a1f0a",
+      "native_context": "tmp\\map_broad_native\\group-ro-0\\context-304.png",
+      "native_context_sha256": "cbf6790398c932b5d5513ec09b3ad9da1ef1e5130e2379d7f299111a2a3cc6f2",
+      "native_observation": "The Ianca diamond is on clear land along two paired black standard-gauge arms. Three thick regional district sides are marked, with the north river following the northeast boundary.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            52,
+            64
+          ],
+          "existing_positive": {
+            "border": "Internal Border",
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            53,
+            64
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            0,
+            64
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            0,
+            63
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            53,
+            62
+          ],
+          "existing_positive": {
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            52,
+            63
+          ],
+          "existing_positive": {
+            "border": "Internal Border"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "border": "Internal Border",
+            "waterway": "Major River"
+          },
+          "4": {
+            "border": "Internal Border"
+          },
+          "5": {
+            "border": "Internal Border"
+          }
+        },
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Ianca"
+        },
+        "settlement_component_verification_source": "native_ob_broad_moldavia_1_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_moldavia_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_moldavia_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_moldavia_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        0,
+        63
+      ],
+      "reference": "FB-PE:1222",
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 305,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        0,
+        62
+      ],
+      "reference": "FB-PE:1122",
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Romania",
+        "hexsides": {
+          "3": {
+            "border": "Internal Border"
+          },
+          "5": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "border": "Internal Border"
+          },
+          "5": {
+            "border": "Internal Border"
+          },
+          "0": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 305,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        53,
+        62
+      ],
+      "reference": "FB-PE:1123",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-ro-0\\read-305.png",
+      "native_panel_sha256": "1aadbf70fbbd8ee67a62672364c606ba020b539f28e9856ededb16b8c2ba40b1",
+      "native_context": "tmp\\map_broad_native\\group-ro-0\\context-305.png",
+      "native_context_sha256": "8162905f89c5f238a1bc675a983e6e1435e64c72028e503620acd29ceef9f4ab",
+      "native_observation": "Steppe tufts fill the rail corridor northwest of Faurei. The paired black standard-gauge line crosses northeasterly and southeasterly. The east, southeast and southwest regional borders are distinct.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            52,
+            63
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            53,
+            63
+          ],
+          "existing_positive": {
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            0,
+            63
+          ],
+          "existing_positive": {
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            0,
+            62
+          ],
+          "existing_positive": {
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            53,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            52,
+            62
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Romania",
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          },
+          "2": {
+            "border": "Internal Border"
+          },
+          "3": {
+            "border": "Internal Border"
+          }
+        },
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_moldavia_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_moldavia_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_moldavia_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        51,
+        70
+      ],
+      "reference": "FB-PE:1925",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-ro-0\\read-306.png",
+      "native_panel_sha256": "ba5bad71a68b9567ef0a3caa23288c1c85b39bcaf94f928e81e92d3725ffea81",
+      "native_context": "tmp\\map_broad_native\\group-ro-0\\context-306.png",
+      "native_context_sha256": "3b4b8b7db400a5ee4a7ab4e39f69e0f396d71f17084f88ffc297fddc52228285",
+      "native_observation": "The Prymorske diamond lies among steppe tufts at a coastal lagoon. Dotted shallows are visible. The northeast track reaches an earlier transport-verified neighbor that omits it.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            50,
+            71
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            51,
+            71
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            52,
+            71
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            52,
+            70
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            51,
+            69
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            50,
+            70
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST1",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Prymorske"
+        },
+        "settlement_component_verification_source": "native_ob_broad_moldavia_1_20261203",
+        "water_body": "Sea",
+        "restricted_waters": "Present",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_moldavia_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        52,
+        71
+      ],
+      "reference": "FB-PE:2024",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-ro-0\\read-307.png",
+      "native_panel_sha256": "fca2cae4719e932400aabe92cc420496149b2b4194f937a063c26bbd4b2d6ff1",
+      "native_context": "tmp\\map_broad_native\\group-ro-0\\context-307.png",
+      "native_context_sha256": "a1e3b5934dfd855d4796e848f4d4f7709a4865b2d616821f3d86e1a198914ad9",
+      "native_observation": "Vilkovo is the town dot among coastal reeds and short marsh strokes. Its only printed land track crosses west. The Danube and national boundary at its southwest remain pending.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            51,
+            71
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            52,
+            72
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            53,
+            71
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            53,
+            70
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            52,
+            70
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            51,
+            70
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Town",
+          "name": "Vilkovo"
+        },
+        "settlement_component_verification_source": "native_ob_broad_moldavia_1_20261203",
+        "water_body": "Sea",
+        "terrain": [
+          "Swamp"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_moldavia_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_moldavia_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        51,
+        71
+      ],
+      "reference": "FB-PE:2025",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-ro-0\\read-308.png",
+      "native_panel_sha256": "784e70b4a3d1da5271fe0360f96489343f5d546b599be103ae941ad88622380a",
+      "native_context": "tmp\\map_broad_native\\group-ro-0\\context-308.png",
+      "native_context_sha256": "d17d96acfd9b750a0d02501fa0ebeb7e88695bb2a120691f013e6371d174d32e",
+      "native_observation": "The Tuzli diamond is on clear delta land surrounded by dotted coastal shallows. The sole dashed land track goes northwest and all other side features are unmarked.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            50,
+            72
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            51,
+            72
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            52,
+            72
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            52,
+            71
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            51,
+            70
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            50,
+            71
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST1",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Tuzli"
+        },
+        "settlement_component_verification_source": "native_ob_broad_moldavia_1_20261203",
+        "water_body": "Sea",
+        "restricted_waters": "Present",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_moldavia_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_moldavia_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_moldavia_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        53,
+        59
+      ],
+      "reference": "FB-PE:0823",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-ro-0\\read-309.png",
+      "native_panel_sha256": "16df7aa26b71e6448b6a88fca58df8942fe99a01679a9d0185900f42997e13ca",
+      "native_context": "tmp\\map_broad_native\\group-ro-0\\context-309.png",
+      "native_context_sha256": "cb53efef28c244bf549d6c1438f8c9282f3bffcdca05ac958b958ea0c93d36c5",
+      "native_observation": "Boldești-Scăeni lies in wooded hills. The small railway goes northwest and the line to Ploesti reaches an earlier approved or unresolved opposing endpoint.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            52,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            53,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            0,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            0,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            53,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            52,
+            59
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Boldești-Scăeni"
+        },
+        "settlement_component_verification_source": "native_ob_broad_moldavia_1_20261203",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_moldavia_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_moldavia_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        44,
+        68
+      ],
+      "reference": "FB-PF:1706",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-ro-0\\read-310.png",
+      "native_panel_sha256": "c023484653059f0d39b9894039f9a241f8ff56fad9f4329d2b156592c772d81c",
+      "native_context": "tmp\\map_broad_native\\group-ro-0\\context-310.png",
+      "native_context_sha256": "8da772cb9f2c0a30c4cfe74f3b35393db857a6b59599114f8d9854ede7e8447f",
+      "native_observation": "The Chișinău city stipple occupies an open pocket below the hills. The black paired east and northwest lines are distinct from two rough road connections and a dashed southwest track.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            43,
+            68
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            44,
+            69
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            45,
+            68
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            45,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            44,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            43,
+            67
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST1",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Major City",
+          "name": "Chișinău"
+        },
+        "settlement_component_verification_source": "native_ob_broad_moldavia_1_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_moldavia_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_moldavia_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        53,
+        58
+      ],
+      "reference": "FB-PE:0723",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-ro-0\\read-311.png",
+      "native_panel_sha256": "e8205ec1f3434d8f1a44a5f7c31d95ad3d6242c49dfddcde1f73c886f4340ede",
+      "native_context": "tmp\\map_broad_native\\group-ro-0\\context-311.png",
+      "native_context_sha256": "0dacf6bcd7828995cbb7dd7be6ff46c1a587c5981deedd9546ab77ba54742211",
+      "native_observation": "The Băicoi diamond lies between two single black rail arms in wooded hills. The southwest arm is visible in both adjacent panels. The older northwest paired line belongs outside the hex.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            52,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            53,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            0,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            0,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            53,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PE",
+            52,
+            58
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Băicoi"
+        },
+        "settlement_component_verification_source": "native_ob_broad_moldavia_1_20261203",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_moldavia_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_moldavia_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        43,
+        68
+      ],
+      "reference": "FB-PF:1707",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-ro-0\\read-312.png",
+      "native_panel_sha256": "d4416b170f6d583b7a42ffce7a1aa0dd3dd1f82929b8ffe715086eadc234da9b",
+      "native_context": "tmp\\map_broad_native\\group-ro-0\\context-312.png",
+      "native_context_sha256": "e78827524645515ae4d705456e6b1495dac51e6c6352c1bba19acf7203d5b6cd",
+      "native_observation": "The Criuleni diamond occupies open ground. The east dashed track and rough-edged northwestern and southwestern roads cross visible distinct sides. The lower triangles and eastern river still need paired checking.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            42,
+            69
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            43,
+            69
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            44,
+            69
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            44,
+            68
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            43,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            42,
+            68
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST1",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Criuleni"
+        },
+        "settlement_component_verification_source": "native_ob_broad_moldavia_1_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_moldavia_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_moldavia_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        42,
+        67
+      ],
+      "reference": "FB-PF:1608",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-ro-0\\read-313.png",
+      "native_panel_sha256": "1ec4027e074fdaeac1958d85b7f55532a70244d8a47049d5dc22cc9becf0f35e",
+      "native_context": "tmp\\map_broad_native\\group-ro-0\\context-313.png",
+      "native_context_sha256": "9c25127d1a996cf8e76f4790cdb2fabe522c8a8660eb8e35a7ec8cf1aaa0754a",
+      "native_observation": "The Călărași diamond is in wooded hills. The eastern dashed track to Orhei can be entered reciprocally. The previously recorded gauge of the west and southeast rail legs differs.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            41,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            42,
+            68
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            43,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            43,
+            66
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            42,
+            66
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            41,
+            66
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Călărași"
+        },
+        "settlement_component_verification_source": "native_ob_broad_moldavia_1_20261203",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_moldavia_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_moldavia_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        49,
+        73
+      ],
+      "reference": "FB-PF:2201",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-ro-0\\read-314.png",
+      "native_panel_sha256": "7078e69b53ba951eb5223338628a21e06f607c6239a728c0a4f64e722f8eab27",
+      "native_context": "tmp\\map_broad_native\\group-ro-0\\context-314.png",
+      "native_context_sha256": "d34b45ce1d630714b2364eb1b02f6f292212c456cf5342a2c97c2a4e9410e9ca",
+      "native_observation": "The Zatoca diamond and small unboxed anchor share the clear coastal neck. The northwest gray rail arm reaches an earlier approved counterpart and remains pending.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            48,
+            74
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            49,
+            74
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            50,
+            74
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            50,
+            73
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            49,
+            72
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            48,
+            73
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST1",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Zatoca"
+        },
+        "settlement_component_verification_source": "native_ob_broad_moldavia_1_20261203",
+        "port": {
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "shipbuilding_capacity": null,
+          "type": "Small Port",
+          "name": "Zatoca",
+          "naval_base_type": null
+        },
+        "port_component_verification_source": "native_ob_broad_moldavia_1_20261203",
+        "water_body": "Sea",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_moldavia_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_moldavia_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        42,
+        68
+      ],
+      "reference": "FB-PF:1708",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-ro-0\\read-315.png",
+      "native_panel_sha256": "8f4cb620dc365bee6765aeabff35e5cf496f1e6844d390e44bdbc1dd1fc9fd98",
+      "native_context": "tmp\\map_broad_native\\group-ro-0\\context-315.png",
+      "native_context_sha256": "76a0b8718b7e62c898e1704a101cce9240e43f8a584034fcb2328d66a41333dd",
+      "native_observation": "The hollow Orhei circle is in wooded olive hills. Three rough double-outline roads and two dashed arms meet around the town, with no additional feature on the six paired sides.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            41,
+            68
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            42,
+            69
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            43,
+            68
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            43,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            42,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            41,
+            67
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Large Town",
+          "name": "Orhei"
+        },
+        "settlement_component_verification_source": "native_ob_broad_moldavia_1_20261203",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_moldavia_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_moldavia_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_moldavia_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    }
+  ],
+  "connections_added": [
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PE",
+        53,
+        64
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 8",
+        "FB-PE",
+        52,
+        65
+      ],
+      "target_side": 3,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-PE:1323",
+      "target_reference": "FB-PE:1424",
+      "review_case": 302
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PE",
+        53,
+        64
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        0,
+        64
+      ],
+      "target_side": 0,
+      "type": "Track",
+      "source_reference": "FB-PE:1323",
+      "target_reference": "FB-PE:1322",
+      "review_case": 302
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PE",
+        53,
+        64
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 8",
+        "FB-PE",
+        53,
+        63
+      ],
+      "target_side": 1,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-PE:1323",
+      "target_reference": "FB-PE:1223",
+      "review_case": 302
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PE",
+        53,
+        63
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        0,
+        63
+      ],
+      "target_side": 0,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-PE:1223",
+      "target_reference": "FB-PE:1222",
+      "review_case": 304
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PE",
+        53,
+        62
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        0,
+        63
+      ],
+      "target_side": 5,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-PE:1123",
+      "target_reference": "FB-PE:1222",
+      "review_case": 305
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        44,
+        68
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        43,
+        68
+      ],
+      "target_side": 3,
+      "type": "Gravel Road",
+      "source_reference": "FB-PF:1706",
+      "target_reference": "FB-PF:1707",
+      "review_case": 310
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PE",
+        53,
+        58
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        0,
+        58
+      ],
+      "target_side": 0,
+      "type": "Low Capacity Railway",
+      "source_reference": "FB-PE:0723",
+      "target_reference": "FB-PE:0722",
+      "review_case": 311
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        43,
+        68
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        43,
+        69
+      ],
+      "target_side": 4,
+      "type": "Track",
+      "source_reference": "FB-PF:1707",
+      "target_reference": "FB-PF:1807",
+      "review_case": 312
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        43,
+        68
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        42,
+        68
+      ],
+      "target_side": 2,
+      "type": "Gravel Road",
+      "source_reference": "FB-PF:1707",
+      "target_reference": "FB-PF:1708",
+      "review_case": 312
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-PF",
+        42,
+        67
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 8",
+        "FB-PF",
+        42,
+        68
+      ],
+      "target_side": 4,
+      "type": "Track",
+      "source_reference": "FB-PF:1608",
+      "target_reference": "FB-PF:1708",
+      "review_case": 313
+    }
+  ],
+  "backup": "mapping_backups\\before-broad-moldavia-1-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 08.HFB.png": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003",
+    "assets\\maps\\Map 11.FBMNMKx.png": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+  },
+  "input_sha256": {
+    "map_terrain.json": "5fdca6b9f47e1914838ef32fba11a3b8537e8b21eee0fbdeb92334a071ca4b1c",
+    "map_transport.json": "97afdf4ba797b2fb357e93f6eb9a52366a9782dbbb5a0efa287aae1cd2d93921",
+    "AI\\verification-queue.json": "f1e882bb4d20136d2bc6a324c5795449dc3abafd5e2207d90e37ffab2ce83870",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "5ec1bc95b7e62fe6dc50af7c746754299057b9ef085235e40f97fe3393d6dd77",
+    "map_transport.json": "d98b6b2cd4083ad8cadc283d3b62728803c789f4dcf44fd485c31b16cb017a59",
+    "AI\\verification-queue.json": "0df9c8c44696ce033242190170f8712177299da498e0eccbe0c1f8931858a830"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-PE:1425": "The recurring broad blue river and gray border overlay both need coordinated paired review.",
+    "FB-PE:1323": "River and regional district edges remain pending.",
+    "FB-PE:1623": "The Danube and international river border need exact paired classification.",
+    "FB-PE:1925": "An older approved north track omits the native connection. Lagoon margins still need individual side review.",
+    "FB-PE:2024": "The broad southwest river and international boundary are pending.",
+    "FB-PE:0823": "The southern line requires wider subtype review.",
+    "FB-PF:1706": "Earlier reciprocal data and fortification returns remain open.",
+    "FB-PE:0723": "Earlier northwest double-rail entry does not match the supported native crossing geometry.",
+    "FB-PF:1707": "River and fortification sides remain pending.",
+    "FB-PF:1608": "Visible western and eastern paired rail styles need reconciliation with different saved gauges.",
+    "FB-PF:2201": "Existing verified northwest endpoint is missing a printed route."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 154
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 25
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 179
+    },
+    "first_linked_neighbor": {
+      "total": 612,
+      "verified": 484
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

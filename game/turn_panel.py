@@ -5,11 +5,18 @@ from dataclasses import dataclass
 from fractions import Fraction
 from functools import partial
 from game.close_air_support_dialog import CloseAirSupportDialog
-from game.airborne import airborne_surprise_options, resolve_airborne_surprise
+from game.carpet_bombing import carpet_review_due
+from game.combat_orders_dialog import CarpetReviewDialog, CombatOrdersDialog
+from game.combat_sequence import orders as combat_orders, require_attack_resolution
+from game.movement_orders_dialog import MovementOrdersDialog
+from game.turn_handoff import AirRecovery, handoff
+from game.turn_handoff_dialog import AirRecoveryDialog, EndTurnDialog
+from game.movement_sequence import orders as movement_orders
+from game.airborne import airborne_surprise_options, amphibious_surprise_options, resolve_airborne_surprise
 from game.tactical_surprise import ground_surprise_plan, recorded_tactical_surprise, resolve_ground_surprise
 from game.ground_reconnaissance import recce_combat, resolve_recce
 from game.airborne_dialog import AirborneDialog
-from rules.airborne import AIRBORNE_PLANNING, AIRBORNE_WINDOW
+from rules.airborne import AIRBORNE_PLANNING, CRASH_WINDOWS
 from typing import Callable
 import re
 
@@ -38,7 +45,8 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from rules.foundations import OPTIONAL_RULES_REGISTRY, format_fraction, to_fraction, validate_rules_profile
+from rules.foundations import (OPTIONAL_RULES_REGISTRY, format_fraction, optional_rule_blocker,
+                               optional_rule_notices, to_fraction)
 from rules.combat_modifiers import GroundCombatFactors
 from game.dice_dialog import show_dice_reveal
 from rules.dice import roll_dice
@@ -52,10 +60,12 @@ from rules.combat_odds import (
     ice_adjusted_loss_requirement,
     validate_combat_loss_selection,
 )
+from game.turn_progress import acting_label, record_reminder, reminder_rows
 from rules.turn_sequence import (
     GROUND_SUPPLY_STATES,
     PLAYER_TURN_SUBSTEPS,
     StackingReviewRequired,
+    can_choose_fog,
     current_substep,
     initiative_required,
     initiative_rule,
@@ -72,6 +82,9 @@ from game.supply_review import SupplyReviewDialog
 from game.combat_retreat import CombatRetreatPlan
 from game.overrun_dialog import GroundOverrunDialog
 from game.logistics_dialog import LogisticsDialog
+from game.initial_phase_dialog import InitialPhaseDialog
+from game.initial_phase import naval_air_status
+from rules.initial_phase import INITIAL_TASKS
 from game.replacements_dialog import GroundReplacementsDialog
 from game.field_fortifications import FieldWorks
 from game.field_fortification_dialog import FieldFortificationDialog
@@ -88,7 +101,7 @@ class OptionalRulesDialog(QDialog):
         self.view = view
         self.profile = deepcopy(view.turn_state["rules_profile"])
         self.setWindowTitle("Campaign Rules Profile & Optional Rules")
-        self.resize(560, 480)
+        self.resize(620, 540)
 
         layout = QVBoxLayout(self)
         header = QLabel(
@@ -100,28 +113,45 @@ class OptionalRulesDialog(QDialog):
         header.setWordWrap(True)
         layout.addWidget(header)
 
-        form = QFormLayout()
-        layout.addLayout(form)
+        scroll = QScrollArea(self)
+        scroll.setWidgetResizable(True)
+        body = QWidget(scroll)
+        form = QFormLayout(body)
+        scroll.setWidget(body)
+        layout.addWidget(scroll)
         self.controls = {}
+        self.option_status = {}
 
         for key, spec in OPTIONAL_RULES_REGISTRY.items():
-            src = spec["source"]
-            citation = f"{src['document']} {src['rule']} (p{src['printed_page']} / PDF p{src['pdf_page']})"
             current_val = self.profile["options"].get(key, spec["default"])
-
+            row = QWidget(body)
+            controls = QHBoxLayout(row)
+            controls.setContentsMargins(0, 0, 0, 0)
             if "modes" in spec:
                 combo = QComboBox()
                 for mode in spec["modes"]:
                     combo.addItem(mode.replace("_", " ").title(), mode)
                 combo.setCurrentIndex(spec["modes"].index(current_val))
-                combo.setToolTip(citation)
-                form.addRow(f"{spec['name']} ({src['rule']})", combo)
                 self.controls[key] = ("modes", combo)
+                combo.currentIndexChanged.connect(self.refresh_availability)
+                controls.addWidget(combo)
             else:
-                checkbox = QCheckBox(citation)
+                checkbox = QCheckBox()
                 checkbox.setChecked(bool(current_val))
-                form.addRow(spec["name"], checkbox)
+                checkbox.setAccessibleName(spec["name"])
                 self.controls[key] = ("bool", checkbox)
+                checkbox.toggled.connect(self.refresh_availability)
+                controls.addWidget(checkbox)
+            status = QLabel()
+            self.option_status[key] = status
+            controls.addWidget(status)
+            controls.addStretch()
+            form.addRow(f"{spec['name']} ({spec['source']['rule']})", row)
+
+        self.option_notice = QLabel()
+        self.option_notice.setWordWrap(True)
+        self.option_notice.setTextFormat(Qt.TextFormat.PlainText)
+        form.addRow(self.option_notice)
 
         buttons = QDialogButtonBox(
             QDialogButtonBox.StandardButton.Save | QDialogButtonBox.StandardButton.Cancel
@@ -129,21 +159,43 @@ class OptionalRulesDialog(QDialog):
         buttons.accepted.connect(self.save_profile)
         buttons.rejected.connect(self.reject)
         layout.addWidget(buttons)
+        self.refresh_availability()
+
+    def option_choices(self):
+        return {key: widget.currentData() if kind == "modes" else widget.isChecked()
+                for key, (kind, widget) in self.controls.items()}
+
+    def refresh_availability(self, *_):
+        options = {**self.profile["options"], **self.option_choices()}
+        for key, spec in OPTIONAL_RULES_REGISTRY.items():
+            _, widget = self.controls[key]
+            status = self.option_status[key]
+            chosen = options[key] != spec["default"]
+            blocked = optional_rule_blocker(options, key)
+            locked = key == "fog_of_war" and not can_choose_fog(self.view.turn_state)
+            src = spec["source"]
+            citation = f"{src['document']} {src['rule']} · printed p{src['printed_page']} / PDF p{src['pdf_page']}"
+            if locked:
+                label, reason = "Opening choice locked", "Choose the Fog of War level at the start of play."
+            elif blocked:
+                label, reason = ("Saved, inactive" if chosen else "Unavailable"), blocked
+            else:
+                label, reason = ("Partial support" if spec.get("support") == "partial" else "Available"), spec["coverage"]
+            status.setText(label)
+            status.setToolTip(f"{citation}\n{reason}")
+            widget.setToolTip(status.toolTip())
+            widget.setEnabled(not locked and (not blocked or chosen))
+        notices = optional_rule_notices(options)
+        self.option_notice.setText("\n".join(notices))
+        self.option_notice.setVisible(bool(notices))
 
     def save_profile(self):
-        updated = deepcopy(self.profile)
-        for key, (kind, widget) in self.controls.items():
-            if kind == "modes":
-                updated["options"][key] = widget.currentData()
-            else:
-                updated["options"][key] = widget.isChecked()
+        updates = {key: value for key, value in self.option_choices().items() if value != self.profile["options"].get(key)}
         try:
-            validated = validate_rules_profile(updated)
+            self.view.set_optional_rules(updates)
         except ValueError as error:
             QMessageBox.warning(self, "Invalid Rules Profile", str(error))
             return
-        self.view.turn_state["rules_profile"] = validated
-        self.view.turn_changed.emit()
         self.accept()
 
 
@@ -305,6 +357,8 @@ class DeclaredCombatTarget:
     retreat_warning: Callable[[Fraction], str] | None = None
     field_level: int = 0
     combined_factors: Callable[..., GroundCombatFactors] | None = None
+    recompute_factors: Callable[..., GroundCombatFactors] | None = None
+    contingent_names: dict | None = None
 
 
 class GroundCombatOddsDialog(QDialog):
@@ -335,6 +389,8 @@ class GroundCombatOddsDialog(QDialog):
         self.calculated_result = None
         self.retreat_warnings = {}
         self.fortification_rulings = {}
+        self.factor_rulings = {}
+        self.factor_cache = {}
         self.modifier = QLineEdit()
         self.modifier_label = QLabel("Total die roll modifier")
         self.target_choice = QComboBox()
@@ -346,6 +402,8 @@ class GroundCombatOddsDialog(QDialog):
         self.factor_details = QPushButton("View Combat Factors")
         self.load_factors = QPushButton("Use Strength Subtotals")
         self.review_fortification = QPushButton("Review Combined Fortifications")
+        self.review_factors = QPushButton("Review Combat Rulings")
+        self.review_factors.clicked.connect(self.review_factor_inputs)
         self.review_fortification.clicked.connect(self.review_combination)
         self.factor_details.clicked.connect(self.show_factors)
         self.load_factors.clicked.connect(self.copy_factors)
@@ -363,8 +421,9 @@ class GroundCombatOddsDialog(QDialog):
             factor_buttons.addWidget(self.load_factors)
             factor_buttons.addWidget(self.review_fortification)
             chart_layout.addLayout(factor_buttons)
+            chart_layout.addWidget(self.review_factors)
         else:
-            for button in (self.factor_details, self.load_factors, self.review_fortification):
+            for button in (self.factor_details, self.load_factors, self.review_fortification, self.review_factors):
                 button.hide()
                 button.setParent(self)
         chart_layout.addLayout(form)
@@ -540,6 +599,27 @@ class GroundCombatOddsDialog(QDialog):
             other, note, _, _ = self.fortification_rulings[target.attack_id]
             row["field_fortification"] = {"level": target.field_level, "other_equivalent": other,
                                           "applied": field_contribution(target.field_level, other), "ruling": note}
+        factors = self.current_factors(target)
+        if target and target.recompute_factors and factors:
+            rulings = self.factor_rulings.get(target.attack_id, {})
+            die = self.percentile.text().strip() if self.percentile.isEnabled() else ""
+            row["factors"] = {
+                "attack": format_fraction(to_fraction(self.attack.text())),
+                "defence": format_fraction(to_fraction(self.defence.text())),
+                "calculated_attack": format_fraction(factors.attack) if factors.attack is not None else None,
+                "calculated_defence": format_fraction(factors.defence) if factors.defence is not None else None,
+                "attack_adjustments_complete": factors.attack_crossings_known,
+                "manual_drm": int(self.modifier.text().strip() or "0"),
+                "concentric_drm": concentric_attack_modifier(target.hexsides or ()),
+                "modifiers": [list(pair) for pair in factors.modifiers],
+                "round_down": self.round_down.isChecked(), "percentile": int(die) if die else None,
+                "assume_full_supply": self.assume_supply.isChecked(),
+                "contingent_leads": rulings.get("contingent_leads", {}),
+                "bai": rulings.get("bai", {}), "bai_source": rulings.get("bai_source", ""),
+                "heavy_aa": rulings.get("heavy_aa", []),
+                "ade_ready": rulings.get("ade_ready", []), "ade_source": rulings.get("ade_source", ""),
+                "at_terrain_scale": rulings.get("at_terrain_scale"), "at_terrain_source": rulings.get("at_terrain_source", ""),
+            }
         return row
 
     @staticmethod
@@ -549,12 +629,134 @@ class GroundCombatOddsDialog(QDialog):
     def current_factors(self, target):
         if target is None:
             return None
+        if target.recompute_factors and target.attack_id in self.factor_rulings:
+            key = target.attack_id, self.assume_supply.isChecked()
+            if key not in self.factor_cache:
+                rulings = self.factor_rulings[target.attack_id]
+                other = self.fortification_rulings.get(target.attack_id)
+                self.factor_cache[key] = target.recompute_factors(
+                    contingent_leads=rulings["contingent_leads"], bai=rulings["bai"],
+                    other_fortification_level=other[0] if other else None, assume_full_supply=key[1],
+                    heavy_aa=rulings["heavy_aa"],
+                    ade_ready=rulings["ade_ready"],
+                    at_terrain_scale=(to_fraction(rulings["at_terrain_scale"])
+                                      if rulings["at_terrain_scale"] is not None else None),
+                )
+            return self.factor_cache[key]
         if target.attack_id in self.fortification_rulings:
             _, _, checked, full = self.fortification_rulings[target.attack_id]
             return full if self.assume_supply.isChecked() else checked
         if self.assume_supply.isChecked() and target.full_supply_factors is not None:
             return target.full_supply_factors
         return target.factors
+
+    def set_factor_rulings(self, target, leads, bai, source, *, heavy_aa=(), ade_ready=(), ade_source="",
+                           at_terrain_scale=None, at_terrain_source=""):
+        eligible = dict(target.factors.ground_units)
+        choices = dict(target.factors.contingent_choices)
+        if any(label not in choices or nation not in choices[label] for label, nation in leads.items()):
+            raise ValueError("Choose a tied contingent for its side of the combat.")
+        if any(uid not in eligible or not levels or any(type(level) is not int or level not in (1, 2, 3, 4) for level in levels)
+               for uid, levels in bai.items()):
+            raise ValueError("Assign BAI levels 1–4 to participating counters.")
+        if bai and not source.strip():
+            raise ValueError("Record the mission or route evidence for BAI.")
+        if len(set(heavy_aa)) != len(heavy_aa) or set(heavy_aa) - dict(target.factors.heavy_aa_candidates).keys():
+            raise ValueError("Choose reviewed defending Heavy AA counters.")
+        if (len(set(ade_ready)) != len(ade_ready) or set(ade_ready) - dict(target.factors.ade_candidates).keys()
+                or ade_ready and not ade_source.strip()):
+            raise ValueError("Choose the eligible defending armour and record its national rule evidence.")
+        if at_terrain_scale is not None:
+            scale = to_fraction(at_terrain_scale)
+            if scale < 0 or not at_terrain_source.strip():
+                raise ValueError("Enter a nonnegative AT terrain factor and record the ruling.")
+            at_terrain_scale = format_fraction(scale)
+        self.factor_rulings[target.attack_id] = {
+            "contingent_leads": dict(leads), "bai": {uid: list(levels) for uid, levels in bai.items()},
+            "bai_source": source.strip(),
+            "heavy_aa": list(heavy_aa),
+            "ade_ready": list(ade_ready), "ade_source": ade_source.strip(),
+            "at_terrain_scale": at_terrain_scale, "at_terrain_source": at_terrain_source.strip(),
+        }
+        self.factor_cache.clear()
+        self.refresh_target()
+
+    def review_factor_inputs(self):
+        target = self.target_choice.currentData()
+        if not target or not target.recompute_factors or not target.factors:
+            return
+        previous = self.factor_rulings.get(target.attack_id, {})
+        dialog = QDialog(self)
+        dialog.setWindowTitle("Combat Factor Rulings")
+        dialog.resize(590, 430)
+        layout = QVBoxLayout(dialog)
+        form = QFormLayout()
+        layout.addLayout(form)
+        nations, counters = {}, {}
+        for side, choices in target.factors.contingent_choices:
+            choice = QComboBox()
+            choice.addItem("Choose the full-strength contingent", None)
+            for nation in choices:
+                choice.addItem((target.contingent_names or {}).get(nation, nation), nation)
+            choice.setCurrentIndex(max(0, choice.findData(previous.get("contingent_leads", {}).get(side))))
+            nations[side] = choice
+            form.addRow(side, choice)
+        note = QLabel("Enter the effective BAI level of each distinct applicable zone, separated by commas. "
+                      "Use the overlap level for a single area. Leave unaffected counters blank.")
+        note.setWordWrap(True)
+        layout.addWidget(note)
+        area = QScrollArea()
+        area.setWidgetResizable(True)
+        body = QWidget()
+        entries = QFormLayout(body)
+        area.setWidget(body)
+        layout.addWidget(area, 1)
+        for uid, name in target.factors.ground_units:
+            field = QLineEdit(",".join(map(str, previous.get("bai", {}).get(uid, ()))))
+            counters[uid] = field
+            entries.addRow(name, field)
+        source = QLineEdit(previous.get("bai_source", ""))
+        entries.addRow("Mission or route evidence", source)
+        deployments = {}
+        for uid, name in target.factors.heavy_aa_candidates:
+            box = QCheckBox("Deploy as anti-tank")
+            box.setChecked(uid in previous.get("heavy_aa", ()))
+            deployments[uid] = box
+            entries.addRow(name, box)
+        armour = {}
+        eligibility = QLineEdit(previous.get("ade_source", ""))
+        for uid, name in target.factors.ade_candidates:
+            box = QCheckBox("National armour defence requirement met")
+            box.setChecked(uid in previous.get("ade_ready", ()))
+            armour[uid] = box
+            entries.addRow(name, box)
+        if armour:
+            entries.addRow("National rule and qualifying evidence", eligibility)
+        else:
+            eligibility.hide()
+        at_scale = QLineEdit(previous.get("at_terrain_scale") or "")
+        at_scale.setPlaceholderText("Leave blank unless a rule adjusts defending AT")
+        at_source = QLineEdit(previous.get("at_terrain_source", ""))
+        entries.addRow("Defending AT terrain factor", at_scale)
+        entries.addRow("AT terrain ruling", at_source)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
+        buttons.accepted.connect(dialog.accept)
+        buttons.rejected.connect(dialog.reject)
+        layout.addWidget(buttons)
+        while dialog.exec():
+            try:
+                self.set_factor_rulings(
+                    target, {side: box.currentData() for side, box in nations.items() if box.currentData()},
+                    {uid: [int(level) for level in field.text().split(",")] for uid, field in counters.items()
+                     if field.text().strip()}, source.text(),
+                    heavy_aa=[uid for uid, box in deployments.items() if box.isChecked()],
+                    ade_ready=[uid for uid, box in armour.items() if box.isChecked()], ade_source=eligibility.text(),
+                    at_terrain_scale=at_scale.text().strip() or None, at_terrain_source=at_source.text(),
+                )
+            except ValueError as error:
+                QMessageBox.warning(dialog, "Combat Factor Rulings", str(error))
+            else:
+                break
 
     def review_combination(self):
         target = self.target_choice.currentData()
@@ -572,6 +774,7 @@ class GroundCombatOddsDialog(QDialog):
         checked = target.combined_factors(other_fortification_level=other)
         full = target.combined_factors(other_fortification_level=other, assume_full_supply=True)
         self.fortification_rulings[target.attack_id] = other, note.strip(), checked, full
+        self.factor_cache.clear()
         self.refresh_target()
 
     def refresh_target(self):
@@ -579,6 +782,7 @@ class GroundCombatOddsDialog(QDialog):
         self.assume_supply.setEnabled(target is not None and target.full_supply_factors is not None)
         factors = self.current_factors(target)
         self.review_fortification.setVisible(bool(target and target.combined_factors))
+        self.review_factors.setVisible(bool(target and target.recompute_factors))
         self.factor_details.setEnabled(factors is not None)
         self.load_factors.setEnabled(factors is not None and factors.attack is not None and factors.defence is not None)
         self.load_factors.setText("Use Partial Subtotals" if factors and not factors.attack_crossings_known
@@ -595,7 +799,8 @@ class GroundCombatOddsDialog(QDialog):
                            (self.defence, factors.printed_defence if factors else None)):
             field.setPlaceholderText(f"Printed {format_fraction(raw)} · enter adjusted" if raw is not None
                                      else "Enter adjusted strength")
-        supply_statuses = set(target.supply_statuses) if target is not None else set()
+        supply_statuses = set(factors.supply_statuses if factors and factors.supply_statuses is not None
+                              else target.supply_statuses if target else ())
         if self.assume_supply.isEnabled() and self.assume_supply.isChecked() and None in supply_statuses:
             supply_statuses = (supply_statuses - {None}) | {"Offensive"}
         round_down_statuses = set(GROUND_SUPPLY_STATES) - {"Offensive"}
@@ -614,12 +819,14 @@ class GroundCombatOddsDialog(QDialog):
                 if target.attack_id in self.fortification_rulings:
                     other = self.fortification_rulings[target.attack_id][0]
                     notes.append(f"Combined fortifications · {field_contribution(target.field_level, other)} field levels "
-                                 f"+ {other} other levels. Apply the reviewed effects of the other works separately.")
+                                 f"+ {other} other levels. Check the breakdown for calculated effects and any remaining rulings.")
                 else:
                     notes.append("Review the other fortifications and the combined Level 4 cap before resolving.")
             if self.assume_supply.isEnabled() and self.assume_supply.isChecked():
                 notes.append("Full supply assumed for units with no recorded status.")
             if factors is not None:
+                if factors.contingent_choices:
+                    notes.append("The owning player must choose the full-strength contingent for each tied side.")
                 printed_attack = format_fraction(factors.printed_attack) if factors.printed_attack is not None else "unknown"
                 printed_defence = format_fraction(factors.printed_defence) if factors.printed_defence is not None else "unknown"
                 notes.append(f"Printed strengths · attack {printed_attack}, defence {printed_defence}.")
@@ -637,7 +844,9 @@ class GroundCombatOddsDialog(QDialog):
             if None in supply_statuses or ("Offensive" in supply_statuses and supply_statuses & round_down_statuses):
                 notes.append("Confirm whether supply rounding applies before using the column.")
             self.target_note.setText("\n".join(notes))
-        self.round_down.setChecked(bool(supply_statuses) and supply_statuses <= round_down_statuses)
+        required_rounding = bool(supply_statuses) and supply_statuses <= round_down_statuses
+        self.round_down.setChecked(required_rounding)
+        self.round_down.setEnabled(not required_rounding)
         self.refresh_odds()
         self.refresh_row()
 
@@ -667,18 +876,18 @@ class GroundCombatOddsDialog(QDialog):
         calculated = factors.modifiers if factors else ()
         self.modifier_label.setText("Other die roll modifiers" if sides is not None or calculated else "Total die roll modifier")
         face = self.die_face.text().strip()
-        if not face:
-            self.row_result.setText("Enter the combat die face to find the CRT row.")
-            self.refresh_crt_result()
-            return
         try:
             modifier = int(self.modifier.text().strip() or "0") + concentric + sum(value for _, value in calculated)
+            if not face:
+                self.row_result.setText(f"Combined DRM {modifier:+d}. Enter the combat die face to find the CRT row.")
+                self.refresh_crt_result()
+                return
             adjusted, row = ground_combat_row(int(face), modifier)
         except ValueError:
             self.row_result.setText("Enter a die face from 0 to 9 and an integer modifier.")
             self.refresh_crt_result()
             return
-        message = f"Use CRT row {row}."
+        message = f"Combined DRM {modifier:+d}. Use CRT row {row}."
         if adjusted != row:
             message += f" Adjusted die roll {adjusted} is outside the table."
         self.crt_row = row
@@ -725,6 +934,10 @@ class GroundCombatOddsDialog(QDialog):
         points = self.defending_points.text().strip()
         retreated = self.retreated_points.text().strip()
         target = self.target_choice.currentData()
+        factors = self.current_factors(target)
+        if factors and factors.contingent_choices:
+            self.loss_result.setText("Record the tied contingent choice before committing this result.")
+            return
         if target and target.combined_factors and target.attack_id not in self.fortification_rulings:
             self.loss_result.setText("Review combined fortifications before committing this result.")
             return
@@ -750,6 +963,7 @@ class GroundCombatOddsDialog(QDialog):
             code, _ = result
             attacker, defender, retreat = ground_combat_losses(
                 code, points, retreated or "0", hold=is_hq and self.defender_holds.isChecked(),
+                political_police=bool(factors and factors.political_police),
             )
         except (ValueError, ZeroDivisionError) as error:
             self.loss_result.setText(str(error))
@@ -766,7 +980,7 @@ class GroundCombatOddsDialog(QDialog):
             if factors.sea_ice_defenders:
                 defender *= 2
             if factors.all_attackers_on_ice or factors.sea_ice_defenders:
-                ice_note = " Sea-ice losses are limited to the strength available."
+                ice_note = " Ice losses are limited to the strength available."
         message = f"Minimum losses: attacker {attacker} SP, defender {defender} SP. {instruction}{ice_note}"
         if is_hq and retreat and target and target.retreat_warning is not None:
             basis = to_fraction(retreated or "0")
@@ -845,10 +1059,12 @@ class DecisiveCasualtyDialog(QDialog):
 
 
 class GroundCombatLossDialog(QDialog):
-    def __init__(self, reference, defending_points, options, parent=None, *, result="AH", previously_retreated=0, defender_options=(), hold=False):
+    def __init__(self, reference, defending_points, options, parent=None, *, result="AH", previously_retreated=0,
+                 defender_options=(), hold=False, political_police=False):
         super().__init__(parent)
         self.result_code = result
         self.hold = hold
+        self.political_police = political_police
         self.previously_retreated = previously_retreated
         attacker_quarters, _, retreat = GROUND_COMBAT_LOSS_RESULTS[result]
         defence = "The defender must retreat" if retreat and not hold else "The defender holds"
@@ -938,7 +1154,8 @@ class GroundCombatLossDialog(QDialog):
             retreated = to_fraction(self.retreated.text())
             if retreated < self.previously_retreated:
                 raise ValueError("Previously retreated SP cannot be below the recorded total.")
-            required, defender_required, _ = ground_combat_losses(self.result_code, self.defending_points, retreated, hold=self.hold)
+            required, defender_required, _ = ground_combat_losses(
+                self.result_code, self.defending_points, retreated, hold=self.hold, political_police=self.political_police)
             required = ice_adjusted_loss_requirement(required, self.options)
             defender_required = ice_adjusted_loss_requirement(defender_required, self.defender_options)
         except (ValueError, ZeroDivisionError) as error:
@@ -966,9 +1183,10 @@ class GroundCombatLossDialog(QDialog):
 
 
 class CombatAdvanceChoices(QGroupBox):
-    def __init__(self, view, attack_id, *, units=None, parent=None):
+    def __init__(self, view, attack_id, *, units=None, organic_cleared=False, parent=None):
         super().__init__("Advance After Combat (Optional)", parent)
         self.view, self.attack_id, self.units = view, attack_id, units
+        self.organic_cleared = organic_cleared
         layout = QVBoxLayout(self)
         self.choices = QListWidget()
         self.choices.setMaximumHeight(130)
@@ -984,7 +1202,8 @@ class CombatAdvanceChoices(QGroupBox):
             return
         self.initialized = True
         try:
-            target, options, issue = self.view.combat_advance_options(self.attack_id, units=self.units)
+            target, options, issue = self.view.combat_advance_options(
+                self.attack_id, units=self.units, organic_cleared=self.organic_cleared)
         except ValueError as error:
             target, options, issue = None, {}, str(error)
         units = self.view.units if self.units is None else self.units
@@ -1011,7 +1230,8 @@ class CombatAdvanceChoices(QGroupBox):
 
     def validate_selection(self):
         try:
-            changes, ownership = self.view.prepare_combat_advance(self.attack_id, self.selected_ids(), units=self.units)
+            changes, ownership = self.view.prepare_combat_advance(
+                self.attack_id, self.selected_ids(), units=self.units, organic_cleared=self.organic_cleared)
         except ValueError as error:
             self.note.setText(str(error))
             return False
@@ -1055,7 +1275,8 @@ class GroundCombatRetreatDialog(QDialog):
         self.summary.setTextFormat(Qt.TextFormat.PlainText)
         self.summary.setProperty("ruleResult", True)
         layout.addWidget(self.summary)
-        self.advance = CombatAdvanceChoices(plan.view, plan.attack_id, units=plan.units, parent=self)
+        self.advance = CombatAdvanceChoices(plan.view, plan.attack_id, units=plan.units,
+                                            organic_cleared=plan.clears_organic_defence(), parent=self)
         self.advance.setVisible(False)
         layout.addWidget(self.advance)
         layout.addStretch()
@@ -1097,7 +1318,11 @@ class GroundCombatRetreatDialog(QDialog):
         self.stage.setEnabled(False)
         self.refresh_apply()
         if not remaining:
-            self.summary.setText(f"All counters accounted for. Apply {self.plan.result} to commit the result.")
+            summary = f"All counters accounted for. Apply {self.plan.result} to commit the result."
+            if self.plan.clears_organic_defence() and self.plan.view.combat_organic_defence(
+                    self.plan.target, definitions=self.plan.definitions):
+                summary += " The fixed organic AA is destroyed and yields no SRPs."
+            self.summary.setText(summary)
             self.advance.setVisible(self.plan.advance_allowed)
             if self.plan.advance_allowed:
                 self.advance.populate()
@@ -1177,6 +1402,8 @@ class TurnPanel(QWidget):
 
         self.roll_weather_button = QPushButton("Roll Weather (2D10)")
         self.manual_weather_button = QPushButton("Enter Weather Dice…")
+        self.local_weather_button = QPushButton("Roll Subzone Weather…")
+        self.regional_ice_button = QPushButton("Regional Sea Ice…")
         self.initiative_button = QPushButton("Review Initiative")
         self.initiative_label = QLabel()
         self.initiative_label.setWordWrap(True)
@@ -1188,28 +1415,40 @@ class TurnPanel(QWidget):
         self.combat_odds_button = QPushButton("Preview Combat Chart")
         self.surprise_button = QPushButton("Attempt Tactical Surprise…")
         self.surprise_button.clicked.connect(self.roll_tactical_surprise)
+        self.amphibious_surprise_button = QPushButton("Review Amphibious Surprise…")
+        self.amphibious_surprise_button.clicked.connect(self.roll_reviewed_amphibious_surprise)
         self.recce_button = QPushButton("Resolve Ground Reconnaissance…")
         self.recce_button.clicked.connect(self.roll_ground_recce)
+        self.carpet_review_button = QPushButton("Short Bombing Policy Review…")
+        self.carpet_review_button.clicked.connect(lambda: CarpetReviewDialog(self.view, self).exec())
+        self.combat_orders_button = QPushButton("Combat Orders…")
+        self.combat_orders_button.clicked.connect(lambda: CombatOrdersDialog(self.view, self).exec())
         self.cas_button = QPushButton("Record Close Air Support…")
         self.cas_button.clicked.connect(lambda: CloseAirSupportDialog(self.view, self).exec())
+        self.movement_orders_button = QPushButton("Movement Orders…")
+        self.movement_orders_button.clicked.connect(lambda: MovementOrdersDialog(self.view, self).exec())
         self.airbase_strike_button = QPushButton("Resolve Airbase Attack…")
         self.airbase_strike_button.clicked.connect(lambda: CloseAirSupportDialog(self.view, self, bombing=True).exec())
-        self.infrastructure_strike_button = QPushButton("Bomb Port or Railway…")
+        self.infrastructure_strike_button = QPushButton("Operational Bombing…")
         self.infrastructure_strike_button.clicked.connect(lambda: CloseAirSupportDialog(self.view, self, infrastructure=True).exec())
         self.airborne_button = QPushButton("Airborne Landing…")
         self.airborne_button.clicked.connect(lambda: AirborneDialog(self.view, self).exec())
+        self.air_return_button = QPushButton("Air Return…")
+        self.air_return_button.clicked.connect(lambda: AirRecoveryDialog(self.view, self).exec())
+        self.end_turn_button = QPushButton("End Player Turn Review…")
+        self.end_turn_button.clicked.connect(lambda: EndTurnDialog(self.view, self).exec())
         self.advance_button = QPushButton("Advance Substep (F9)")
         self.overrun_button = QPushButton("Record Cleared Overrun")
         self.resolve_overrun_button = QPushButton("Resolve Ground Overrun")
         self.active_primary = None
         for widget in (
-            self.roll_weather_button, self.manual_weather_button, self.initiative_label,
+            self.roll_weather_button, self.manual_weather_button, self.local_weather_button, self.regional_ice_button, self.initiative_label,
             self.initiative_button, self.supply_review_button,
             self.logistics_button, self.replacements_button, self.field_maintenance,
             self.resolve_overrun_button, self.overrun_button,
             self.declare_button,
-            self.cas_button, self.airbase_strike_button, self.infrastructure_strike_button, self.airborne_button,
-            self.surprise_button, self.recce_button, self.combat_odds_button, self.advance_button,
+            self.carpet_review_button, self.combat_orders_button, self.cas_button, self.movement_orders_button, self.airbase_strike_button, self.infrastructure_strike_button, self.airborne_button,
+            self.surprise_button, self.amphibious_surprise_button, self.recce_button, self.combat_odds_button, self.air_return_button, self.end_turn_button, self.advance_button,
         ):
             layout.addWidget(widget)
         self.next_label = QLabel()
@@ -1255,7 +1494,7 @@ class TurnPanel(QWidget):
         self.reminders_list.setResizeMode(QListWidget.ResizeMode.Adjust)
         self.reminders_list.setMinimumHeight(86)
         self.reminders_list.setMaximumHeight(136)
-        self.reminder_step = None
+        self.reminders_list.itemChanged.connect(self.record_reminder)
         layout.addWidget(self.reminders_list)
 
         self.weather_box = QGroupBox("Weather")
@@ -1286,10 +1525,19 @@ class TurnPanel(QWidget):
         layout.addWidget(self.stacking_audit_label)
         self.options_button = QPushButton("Optional Rules…")
         layout.addWidget(self.options_button)
+        self.options_notice = QLabel()
+        self.options_notice.setWordWrap(True)
+        layout.addWidget(self.options_notice)
+        self.naval_air_notice = QLabel()
+        self.naval_air_notice.setWordWrap(True)
+        self.naval_air_notice.setTextFormat(Qt.TextFormat.PlainText)
+        layout.addWidget(self.naval_air_notice)
         layout.addStretch()
 
         self.roll_weather_button.clicked.connect(self.roll_weather_auto)
         self.manual_weather_button.clicked.connect(self.roll_weather_manual)
+        self.local_weather_button.clicked.connect(self.roll_weather_subzone)
+        self.regional_ice_button.clicked.connect(self.open_regional_ice)
         self.initiative_button.clicked.connect(self.record_initiative)
         self.advance_button.clicked.connect(self.advance_clicked)
         self.overrun_button.clicked.connect(self.record_overrun)
@@ -1331,6 +1579,7 @@ class TurnPanel(QWidget):
         self.advance_button.setEnabled(ready)
         self.options_button.setEnabled(ready)
         substep = current_substep(state)["substep_id"]
+        self.advance_button.setText("Review and Advance (F9)" if substep in INITIAL_TASKS else "Advance Substep (F9)")
         movement = substep == "movement_ground_and_air"
         self.overrun_button.setVisible(movement)
         self.overrun_button.setEnabled(ready and movement and self.view.selected_hex_key in self.view.hexes)
@@ -1353,6 +1602,7 @@ class TurnPanel(QWidget):
         can_resolve = ready and substep == "combat_resolution" and bool(pending_ground_attacks(state))
         self.combat_odds_button.setEnabled(can_resolve)
         self.surprise_button.setEnabled(can_resolve and bool(self.surprise_targets()))
+        self.amphibious_surprise_button.setEnabled(can_resolve and bool(self.surprise_targets()))
         self.recce_button.setEnabled(can_resolve and bool(self.recce_targets()))
         for button in self.combat_result_buttons:
             button.setEnabled(can_resolve)
@@ -1360,8 +1610,14 @@ class TurnPanel(QWidget):
             primary = self.roll_weather_button
         elif can_check:
             primary = self.initiative_button
+        elif ready and substep == "air_return" and AirRecovery(self.view).pending():
+            primary = self.air_return_button
+        elif ready and substep == "end_player_turn" and self.end_turn_button.isEnabled() and handoff(self.view)[1] is None:
+            primary = self.end_turn_button
         elif initial_supply and ready:
             primary = self.supply_review_button
+        elif ready and (orders := movement_orders(self.view)) is not None and orders.current is not None:
+            primary = self.movement_orders_button
         elif self.declare_button.isEnabled():
             primary = self.declare_button
         elif can_resolve:
@@ -1380,6 +1636,14 @@ class TurnPanel(QWidget):
     def refresh(self, *_):
         state = self.view.turn_state
         sub = current_substep(state)
+        notices = optional_rule_notices(state["rules_profile"]["options"])
+        self.options_button.setToolTip("\n".join(notices))
+        self.options_notice.setText(f"{len(notices)} optional-rule notices · see Optional Rules")
+        self.options_notice.setVisible(bool(notices))
+        naval_air = naval_air_status(self.view)
+        self.naval_air_notice.setText("\n".join(naval_air[:4]))
+        self.naval_air_notice.setToolTip("\n".join(naval_air))
+        self.naval_air_notice.setVisible(bool(naval_air))
         phasing = phasing_side(state).title()
         non_phasing = non_phasing_side(state).title()
 
@@ -1401,6 +1665,10 @@ class TurnPanel(QWidget):
         initiative_pending = state["at_game_turn_start"] and state["weather_determined"] and initiative and not check
         self.roll_weather_button.setVisible(weather_needed)
         self.manual_weather_button.setVisible(weather_needed)
+        self.local_weather_button.setVisible(state["weather_determined"])
+        self.local_weather_button.setEnabled(bool(self.view.board_records) and not self.view.history_blocked())
+        self.regional_ice_button.setVisible(state["at_game_turn_start"] and state["weather_determined"])
+        self.regional_ice_button.setEnabled(bool(self.view.board_records) and not self.view.history_blocked())
         self.initiative_button.setVisible(bool(initiative_pending))
         self.initiative_label.setVisible(state["at_game_turn_start"] and bool(check or initiative_pending))
         if check:
@@ -1451,14 +1719,9 @@ class TurnPanel(QWidget):
             self.hex_weather_label.setText("")
         self.hex_weather_label.setVisible(self.view.selected_hex_key is not None)
 
-        acting_map = {
-            "phasing": f"{phasing} (Phasing)",
-            "non_phasing": f"{non_phasing} (Non-Phasing)",
-            "both": "Both Players",
-        }
         self.phase_title.setText(sub["phase"])
         self.substep_title.setText(self.step_title(sub))
-        self.acting_label.setText(f"Acting · {acting_map[sub['acting']]}")
+        self.acting_label.setText(f"Acting · {acting_label(self.view)}")
         self.citation_label.setText(
             f"R16a {sub['rule']} · printed p{sub['printed_page']} / PDF p{sub['pdf_page']}"
         )
@@ -1477,12 +1740,29 @@ class TurnPanel(QWidget):
         self.declare_button.setVisible(declaring)
         self.combat_odds_button.setVisible(resolving)
         self.surprise_button.setVisible(resolving and bool(self.surprise_targets()))
+        self.amphibious_surprise_button.setVisible(resolving and bool(self.surprise_targets()))
         self.recce_button.setVisible(resolving and bool(self.recce_targets()))
-        self.cas_button.setVisible(substep == "combat_cas_and_carpet_bombing")
-        self.airbase_strike_button.setVisible(substep == "movement_pre_airbase_attacks")
-        self.infrastructure_strike_button.setVisible(substep in ("movement_naval_segments", "movement_ground_and_air"))
+        self.carpet_review_button.setVisible(substep == "initial_air_and_naval_coop" and carpet_review_due(self.view))
+        self.carpet_review_button.setEnabled(not self.view.history_blocked())
+        end_active = substep in ("air_return", "end_player_turn") and bool(self.view.board_records)
+        self.air_return_button.setVisible(end_active and substep == "air_return")
+        self.air_return_button.setEnabled(end_active and not self.view.history_blocked())
+        self.end_turn_button.setVisible(end_active and substep == "end_player_turn")
+        self.end_turn_button.setEnabled(end_active and not self.view.history_blocked())
+        guided_combat = combat_orders(self.view) is not None
+        self.combat_orders_button.setVisible(guided_combat and bool(pending_ground_attacks(self.view.turn_state)))
+        self.combat_orders_button.setEnabled(not self.view.history_blocked())
+        self.cas_button.setVisible(substep == "combat_cas_and_carpet_bombing" and not guided_combat)
+        guided_movement = movement_orders(self.view) is not None
+        self.movement_orders_button.setText("Pursuit Orders…" if substep == "pursuit_movement" else "Movement Orders…")
+        self.movement_orders_button.setVisible(guided_movement)
+        self.movement_orders_button.setEnabled(not self.view.history_blocked())
+        self.airbase_strike_button.setVisible(substep == "movement_pre_airbase_attacks" and not guided_movement)
+        self.infrastructure_strike_button.setVisible(substep in ("movement_naval_segments", "movement_ground_and_air")
+                                                    or substep == "pursuit_movement" and (
+                                                        not guided_movement or movement_orders(self.view).current is not None))
         self.infrastructure_strike_button.setEnabled(not self.view.history_blocked())
-        self.airborne_button.setVisible(substep in (*AIRBORNE_PLANNING, AIRBORNE_WINDOW))
+        self.airborne_button.setVisible(substep in (*AIRBORNE_PLANNING, *CRASH_WINDOWS))
         self.airborne_button.setEnabled(not self.view.history_blocked())
         self.airbase_strike_button.setEnabled(not self.view.history_blocked())
         self.cas_button.setEnabled(bool(pending_ground_attacks(self.view.turn_state)) and not self.view.history_blocked())
@@ -1511,18 +1791,19 @@ class TurnPanel(QWidget):
         if substep == "movement_ground_and_air" and phasing == "Allied":
             records = politics_history(self.view)
             soviet_breakout = bool(active_order_227(records) or active_order_270(records, state["game_turn"]))
-        step = (state["game_turn"], state["player_turn_index"], substep, soviet_breakout)
-        if self.reminder_step != step:
-            self.reminder_step = step
+        rows = reminder_rows(self.view, sub, soviet_breakout)
+        existing = [(item.data(Qt.ItemDataRole.UserRole), item.text(), item.checkState() == Qt.CheckState.Checked)
+                    for index in range(self.reminders_list.count()) if (item := self.reminders_list.item(index))]
+        if existing != rows:
+            self.reminders_list.blockSignals(True)
             self.reminders_list.clear()
-            reminders = list(sub.get("manual_reminders", ()))
-            if soviet_breakout:
-                reminders.append("The active Soviet political order requires surrounded units to attempt to reach un-isolated forces in General Supply.")
-            for reminder in reminders:
+            for key, reminder, checked in rows:
                 item = QListWidgetItem(reminder)
+                item.setData(Qt.ItemDataRole.UserRole, key)
                 item.setFlags(item.flags() | Qt.ItemFlag.ItemIsUserCheckable)
-                item.setCheckState(Qt.CheckState.Unchecked)
+                item.setCheckState(Qt.CheckState.Checked if checked else Qt.CheckState.Unchecked)
                 self.reminders_list.addItem(item)
+            self.reminders_list.blockSignals(False)
 
         overstacked, unknown = self.view.audit_campaign_stacking()
         if overstacked:
@@ -1540,6 +1821,11 @@ class TurnPanel(QWidget):
             )
 
         self.refresh_controls()
+
+    def record_reminder(self, item):
+        key, text = item.data(Qt.ItemDataRole.UserRole), item.text()
+        if not record_reminder(self.view, key, text, item.checkState() == Qt.CheckState.Checked):
+            self.refresh()
 
     @staticmethod
     def step_title(substep):
@@ -1574,6 +1860,23 @@ class TurnPanel(QWidget):
         except ValueError as error:
             QMessageBox.warning(self, "Cannot Record Weather Dice", str(error))
 
+    def roll_weather_subzone(self, *_):
+        from rules.weather import parse_climate_zone_parts
+
+        props = self.view.map_definitions.get(self.view.selected_hex_key, {})
+        _, current = parse_climate_zone_parts(props.get("weather_zone", ""))
+        code, accepted = QInputDialog.getText(self, "Subzone Weather", "Numbered climate subzone", text=current or "")
+        if accepted:
+            try:
+                self.view.roll_local_weather(code)
+            except ValueError as error:
+                QMessageBox.warning(self, "Cannot Roll Subzone Weather", str(error))
+
+    def open_regional_ice(self, *_):
+        from game.regional_ice_dialog import RegionalIceDialog
+
+        RegionalIceDialog(self.view, self).exec()
+
     def advance_clicked(self, *_):
         if not self.view.board_records:
             if self.view.window() and self.view.window().statusBar():
@@ -1582,6 +1885,9 @@ class TurnPanel(QWidget):
         if self.view.history_blocked():
             if self.view.window() and self.view.window().statusBar():
                 self.view.window().statusBar().showMessage("Finish counter movement or turn off mapping tools before advancing the phase.")
+            return
+        if current_substep(self.view.turn_state)["substep_id"] in INITIAL_TASKS:
+            InitialPhaseDialog(self.view, self).exec()
             return
         try:
             self.view.advance_turn_phase()
@@ -1681,7 +1987,7 @@ class TurnPanel(QWidget):
             return
         try:
             airborne = airborne_surprise_options(self.view, attack)
-            if airborne:
+            if airborne or amphibious_surprise_options(self.view, attack):
                 row = resolve_airborne_surprise(self.view, attack["attack_id"])
             else:
                 commandos, _, modifier = ground_surprise_plan(self.view, attack)
@@ -1702,6 +2008,35 @@ class TurnPanel(QWidget):
     def recce_targets(self):
         return [attack for attack in pending_ground_attacks(self.view.turn_state)
                 if (review := recce_combat(self.view, attack)) and review["outcome"] == "contested"]
+
+    def roll_reviewed_amphibious_surprise(self):
+        attack = self.choose_ground_attack(self.surprise_targets())
+        if not attack:
+            return
+        definitions = ("Assault", "Raid", "Tactical landing")
+        kind, accepted = QInputDialog.getItem(self, "Amphibious Surprise", "Reviewed landing type",
+                                              definitions, editable=False)
+        if not accepted:
+            return
+        counters = {f"{self.view.units[uid]['name']} ({index})": uid
+                    for index, uid in enumerate(attack["attacker_ids"], 1) if uid in self.view.units}
+        if not counters:
+            return
+        unit, accepted = QInputDialog.getItem(self, "Amphibious Surprise", "Participating landing counter",
+                                              list(counters), editable=False)
+        if not accepted:
+            return
+        source, accepted = QInputDialog.getText(self, "Amphibious Surprise", "Evidence for the same-turn landing")
+        if not accepted:
+            return
+        try:
+            row = resolve_airborne_surprise(self.view, attack["attack_id"], reviewed_landing=(
+                counters[unit], {"Assault": "assault", "Raid": "raid", "Tactical landing": "tactical"}[kind], source))
+        except ValueError as error:
+            QMessageBox.warning(self, "Cannot Roll Amphibious Surprise", str(error))
+            return
+        QMessageBox.information(self, "Amphibious Surprise",
+                                f"D10 {row['roll']['value']} {row['modifier']:+d}. Combat DRM {row['combat_drm']:+d}.")
 
     def roll_ground_recce(self):
         attack = self.choose_ground_attack(self.recce_targets())
@@ -1731,6 +2066,7 @@ class TurnPanel(QWidget):
             try:
                 attack_id = attack["attack_id"]
                 advance_ids = []
+                defender_retreated = False
                 _, options, issue = self.view.combat_advance_options(attack_id)
                 if not issue and any(not reason for reason in options.values()):
                     dialog = QDialog(self)
@@ -1739,6 +2075,8 @@ class TurnPanel(QWidget):
                     advance = CombatAdvanceChoices(self.view, attack_id, parent=dialog)
                     advance.populate()
                     layout.addWidget(advance)
+                    retreat = QCheckBox("Combat forced a defending retreat. Reduce printed works if an attacker advances.")
+                    layout.addWidget(retreat)
                     buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
                     buttons.button(QDialogButtonBox.StandardButton.Ok).setText("Record Result")
                     buttons.accepted.connect(dialog.accept)
@@ -1750,7 +2088,9 @@ class TurnPanel(QWidget):
                     if not dialog.exec():
                         return
                     advance_ids = advance.selected_ids()
-                self.view.complete_manual_ground_combat(attack_id, outcome, advance_ids=advance_ids, chart=chart)
+                    defender_retreated = retreat.isChecked()
+                self.view.complete_manual_ground_combat(attack_id, outcome, advance_ids=advance_ids, chart=chart,
+                                                        defender_retreated=defender_retreated)
             except ValueError as error:
                 QMessageBox.warning(self, "Cannot Record Combat", str(error))
 
@@ -1766,12 +2106,14 @@ class TurnPanel(QWidget):
         try:
             target, _, defending_points, options = self.view.combat_attacker_loss_context(attack_id)
             defenders = []
+            political_police = False
             if result in ("QH", "HQ", "DQ", "DH"):
                 _, _, definitions, defending_ids = self.view.combat_retreat_context(attack_id)
                 defenders = self.view.combat_casualty_options(defending_ids, definitions, battle_hex=target)
+                political_police = self.view.combat_political_police(attack_id, definitions, defending_ids)
             dialog = GroundCombatLossDialog(self.view.hex_reference(target), defending_points, options, self,
                                             result=result, previously_retreated=self.view.recorded_retreat_sp(target),
-                                            defender_options=defenders, hold=hold)
+                                            defender_options=defenders, hold=hold, political_police=political_police)
             if retreated_points is not None:
                 dialog.retreated.setText(retreated_points)
             if not dialog.exec():
@@ -1919,6 +2261,10 @@ class TurnPanel(QWidget):
             for attack in attacks:
                 if attack in awaiting_surprise or attack in awaiting_recce:
                     continue
+                try:
+                    require_attack_resolution(self.view, attack["attack_id"])
+                except ValueError:
+                    continue
                 key = tuple(attack["target_hex"])
                 label = f"{self.view.hex_reference(key)} ({key[0]})"
                 try:
@@ -1940,12 +2286,13 @@ class TurnPanel(QWidget):
                 full_supply = self.view.ground_combat_factors(attack, edges=edges, assume_full_supply=True)
                 works = FieldWorks(self.view)
                 level = works.level(key)
-                combined = (partial(self.view.ground_combat_factors, attack, edges=edges)
-                            if level and works.needs_combination(key, edges) else None)
+                recompute = partial(self.view.ground_combat_factors, attack, edges=edges)
+                combined = recompute if factors.fortification_ruling_required else None
+                names = {nation: row["name"] for nation, row in self.view.campaign_identity().nations.items()}
                 targets.append(DeclaredCombatTarget(label, sides, statuses, factors, previously_retreated,
                                                     defending_points, full_supply, attack["attack_id"],
                                                     partial(self.view.hq_retreat_warning, attack["attack_id"]),
-                                                    level, combined))
+                                                    level, combined, recompute, names))
         dialog = GroundCombatOddsDialog(self, declared_targets=targets)
         if not dialog.exec():
             return

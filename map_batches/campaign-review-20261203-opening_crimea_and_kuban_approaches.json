@@ -1,0 +1,1390 @@
+{
+  "source": "native_ob_crimea_and_kuban_approaches_20261203",
+  "scope": "June II 1941 guided placement hexes and first connected approaches. No opening scenario rows or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29269,
+    "terrain_verified": 29687,
+    "details_verified": 29317,
+    "transport_verified": 30629
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29273,
+    "terrain_verified": 29694,
+    "details_verified": 29321,
+    "transport_verified": 30633
+  },
+  "remaining_playable": 5029,
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        95
+      ],
+      "reference": "FB-QE:1323",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-QE",
+            54,
+            94
+          ],
+          "reference": "FB-QE:1223",
+          "kind": "Broad Gauge High Cap RR"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_crimea_outer\\read-301.png",
+      "native_panel_sha256": "53fda5df22fda79044666d808ce0bcf5f76aa53aae7963129ccadadd8021731c",
+      "native_context": "tmp\\map_opening_crimea_outer\\context-301.png",
+      "native_context_sha256": "4db57f270d3c7bf1a3588eac57a1b25fa34f4c85b76fb4274191884a8d290248",
+      "native_observation": "Strelka’s diamond lies in a partly coastal plain at the four-way gray railway junction. Dotted inlets and the dark sea-zone stripe stay distinct. Preserve the existing verified transport.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QE",
+            53,
+            95
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QE",
+            54,
+            96
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            0,
+            95
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            0,
+            94
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QE",
+            54,
+            94
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QE",
+            53,
+            94
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Strelka"
+        },
+        "settlement_component_verification_source": "native_ob_crimea_and_kuban_approaches_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_crimea_and_kuban_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-QE",
+        0,
+        83
+      ],
+      "reference": "FB-QE:0222",
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 302,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-QE",
+        0,
+        84
+      ],
+      "reference": "FB-QE:0322",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 11",
+            "FB-QE",
+            0,
+            85
+          ],
+          "reference": "FB-QE:0422",
+          "kind": "Broad Gauge Low Cap RR"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_crimea_outer\\read-302.png",
+      "native_panel_sha256": "bf0bdb47ae15b084f3b2e1efcab4fc8903b2e8a7a7ff4f1f85a25a46cf7e2969",
+      "native_context": "tmp\\map_opening_crimea_outer\\context-302.png",
+      "native_context_sha256": "a40037d89418b5f2fae3dcf621a40c2917fd22d70315a3c0b523bf785eedbf7c",
+      "native_observation": "The plain hex immediately west of Simferopol has narrow river on four consecutive edges, distinct from the weather band. The same single gray barred rail runs east and west. Saky and Simferopol settlement marks lie outside.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QE",
+            54,
+            85
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            0,
+            85
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            1,
+            84
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            1,
+            83
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            0,
+            83
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QE",
+            54,
+            84
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          }
+        },
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_crimea_and_kuban_approaches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_crimea_and_kuban_approaches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_crimea_and_kuban_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        99
+      ],
+      "reference": "FB-QE:1723",
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 303,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-QE",
+        0,
+        99
+      ],
+      "reference": "FB-QE:1822",
+      "before": {
+        "weather_zone": "MW",
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 303,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-QE",
+        0,
+        98
+      ],
+      "reference": "FB-QE:1722",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 11",
+            "FB-QE",
+            1,
+            97
+          ],
+          "reference": "FB-QE:1621",
+          "kind": "Broad Gauge High Cap RR"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_crimea_outer\\read-303.png",
+      "native_panel_sha256": "0fc38d6967dd054fff361b713d521737f98e91b3235b8464808fb1de00535b08",
+      "native_context": "tmp\\map_opening_crimea_outer\\context-303.png",
+      "native_context_sha256": "9569d6815c745f7f598d8bc1b726870287eca511dadf7c2012030ecf27a4d761",
+      "native_observation": "The Krymskaja diamond lies in olive hills, with three narrow stream crossings. Four paired gray railway arms are distinguishable across the weather band and local junction.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QE",
+            54,
+            99
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            0,
+            99
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            1,
+            98
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            1,
+            97
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            0,
+            97
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QE",
+            54,
+            98
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          }
+        },
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Krymskaja"
+        },
+        "settlement_component_verification_source": "native_ob_crimea_and_kuban_approaches_20261203",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_crimea_and_kuban_approaches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_crimea_and_kuban_approaches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_crimea_and_kuban_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-QE",
+        4,
+        84
+      ],
+      "reference": "FB-QE:0318",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 11",
+            "FB-QE",
+            3,
+            83
+          ],
+          "reference": "FB-QE:0219",
+          "kind": "Gravel Road"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_crimea_outer\\read-304.png",
+      "native_panel_sha256": "9e3e19a88799064c4f86b4c028e02d7cb43e963d5b159452608cf4d625648c0a",
+      "native_context": "tmp\\map_opening_crimea_outer\\context-304.png",
+      "native_context_sha256": "ef214a5656e83defd37b6269630ec7fd471810a3e1ba2e035289f45fc5b8fa67",
+      "native_observation": "Only a thin olive hill-and-coast strip lies inside the approach between Sevastopol and Alupka. A rough paired road crosses through to both settlements, which are outside this hex. The fortification boundary needs attribution at the northwest edge.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            3,
+            84
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            4,
+            85
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            5,
+            84
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            5,
+            83
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            4,
+            83
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            3,
+            83
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_crimea_and_kuban_approaches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_crimea_and_kuban_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-QE",
+        0,
+        2
+      ],
+      "reference": "FB-QE:2022",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 9",
+            "FB-QE",
+            53,
+            2
+          ],
+          "reference": "FB-QE:2023",
+          "kind": "Broad Gauge High Cap RR"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_crimea_outer\\read-305.png",
+      "native_panel_sha256": "bad3530bc93d3e35e404f06ec5c1adf0dad3b2131e143925434d4fb43772cbb1",
+      "native_context": "tmp\\map_opening_crimea_outer\\context-305.png",
+      "native_context_sha256": "7907259834c236187c23ea8800ec5bc3d15a0ff390332dc8c503fdc90bb614cd",
+      "native_observation": "The Enem diamond and paired gray railway sit in olive hills. The Kuban traverses the northeast and northwest sides. The light weather strip overlays the west crossing without changing the physical route.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-QE",
+            53,
+            2
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 12",
+            "FB-QE",
+            0,
+            3
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 12",
+            "FB-QE",
+            1,
+            2
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 12",
+            "FB-QE",
+            1,
+            1
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 12",
+            "FB-QE",
+            0,
+            1
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-QE",
+            53,
+            1
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Enem"
+        },
+        "settlement_component_verification_source": "native_ob_crimea_and_kuban_approaches_20261203",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_crimea_and_kuban_approaches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_crimea_and_kuban_approaches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_crimea_and_kuban_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        34,
+        83
+      ],
+      "reference": "FB-QF:0117",
+      "before": {
+        "weather_zone": "ST3",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "2": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Major River",
+            "border": "Internal Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 306,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        35,
+        82
+      ],
+      "reference": "FB-QF:0116",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-QF",
+            34,
+            83
+          ],
+          "reference": "FB-QF:0117",
+          "kind": "Broad Gauge High Cap RR"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_crimea_outer\\read-306.png",
+      "native_panel_sha256": "81ae275d5eb8a90cc562c9b3c246245d54d1c0f0975e542ab7c9bfe17bca368b",
+      "native_context": "tmp\\map_opening_crimea_outer\\context-306.png",
+      "native_context_sha256": "8a13755aef9fb019699e4ca0ad05f14b9199743e14726d585225286999d18f5c",
+      "native_observation": "Burty’s diamond lies in woods. The broad Dniepr follows the northeast face with the dark internal border. Preserve the old southeast border classification for paired correction against the prior reviewed endpoint.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            34,
+            83
+          ],
+          "existing_positive": {
+            "waterway": "Major River",
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            35,
+            83
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            36,
+            83
+          ],
+          "existing_positive": {
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            36,
+            82
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            35,
+            81
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            34,
+            82
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST3",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "2": {
+            "border": "Internal Border"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "border": "Internal Border"
+          },
+          "0": {
+            "waterway": "Major River",
+            "border": "Internal Border"
+          }
+        },
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Burty"
+        },
+        "settlement_component_verification_source": "native_ob_crimea_and_kuban_approaches_20261203",
+        "terrain": [
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_crimea_and_kuban_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        45,
+        71
+      ],
+      "reference": "FB-PF:2005",
+      "before": {
+        "weather_zone": "ST1",
+        "hexsides": {
+          "0": {
+            "border": "Future Border"
+          },
+          "1": {
+            "border": "Future Border"
+          },
+          "5": {
+            "border": "Future Border"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "border": "Future Border"
+          },
+          "1": {
+            "border": "Future Border"
+          },
+          "5": {
+            "border": "Future Border"
+          },
+          "3": {
+            "waterway": "Minor River",
+            "fortification": "Fortifications"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 307,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        46,
+        72
+      ],
+      "reference": "FB-PF:2104",
+      "before": {
+        "weather_zone": "ST1",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "0": {
+            "border": "Future Border"
+          },
+          "1": {
+            "border": "Future Border"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "border": "Future Border"
+          },
+          "1": {
+            "border": "Future Border"
+          },
+          "4": {
+            "waterway": "Minor River",
+            "fortification": "Fortifications"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 307,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        46,
+        71
+      ],
+      "reference": "FB-PF:2004",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            47,
+            70
+          ],
+          "reference": "FB-PF:1903",
+          "kind": "Track"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_crimea_outer\\read-307.png",
+      "native_panel_sha256": "e2f568d219ccac989b5af94e5a18a8ac383fa641b23873a7a90d2d03da0eb354",
+      "native_context": "tmp\\map_opening_crimea_outer\\context-307.png",
+      "native_context_sha256": "9e9bebc5d4b8360dd778fb25a2e61a6b33133d9c0501d4995b7491380ee97f36",
+      "native_observation": "Slobodzeya’s diamond is in clear ground. Narrow Dniester water and the triangle fortification line run along the northeast and east sides, and the broken-square Future Border follows the southwest. The triangle line turns at the eastern vertex into the next hex. Saved transport stays intact.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            45,
+            71
+          ],
+          "existing_positive": {
+            "waterway": "Minor River",
+            "fortification": "Fortifications"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            46,
+            72
+          ],
+          "existing_positive": {
+            "waterway": "Minor River",
+            "fortification": "Fortifications"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            47,
+            71
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            47,
+            70
+          ],
+          "existing_positive": {
+            "border": "Future Border"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            46,
+            70
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            45,
+            70
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST1",
+        "hexsides": {
+          "3": {
+            "border": "Future Border"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "border": "Future Border"
+          },
+          "0": {
+            "waterway": "Minor River",
+            "fortification": "Fortifications"
+          },
+          "1": {
+            "waterway": "Minor River",
+            "fortification": "Fortifications"
+          }
+        },
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Slobodzeya"
+        },
+        "settlement_component_verification_source": "native_ob_crimea_and_kuban_approaches_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_crimea_and_kuban_approaches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_crimea_and_kuban_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    }
+  ],
+  "connections_added": [
+    {
+      "source_key": [
+        "Map 11",
+        "FB-QE",
+        0,
+        84
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 11",
+        "FB-QE",
+        0,
+        83
+      ],
+      "target_side": 1,
+      "type": "Broad Gauge Low Cap RR",
+      "source_reference": "FB-QE:0322",
+      "target_reference": "FB-QE:0222",
+      "review_case": 302
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-QE",
+        0,
+        98
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        99
+      ],
+      "target_side": 3,
+      "type": "Broad Gauge High Cap RR",
+      "source_reference": "FB-QE:1722",
+      "target_reference": "FB-QE:1723",
+      "review_case": 303
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-QE",
+        0,
+        98
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 11",
+        "FB-QE",
+        0,
+        99
+      ],
+      "target_side": 4,
+      "type": "Broad Gauge High Cap RR",
+      "source_reference": "FB-QE:1722",
+      "target_reference": "FB-QE:1822",
+      "review_case": 303
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-QE",
+        0,
+        98
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 11",
+        "FB-QE",
+        0,
+        97
+      ],
+      "target_side": 1,
+      "type": "Broad Gauge High Cap RR",
+      "source_reference": "FB-QE:1722",
+      "target_reference": "FB-QE:1622",
+      "review_case": 303
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-QE",
+        4,
+        84
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 11",
+        "FB-QE",
+        4,
+        85
+      ],
+      "target_side": 4,
+      "type": "Gravel Road",
+      "source_reference": "FB-QE:0318",
+      "target_reference": "FB-QE:0418",
+      "review_case": 304
+    },
+    {
+      "source_key": [
+        "Map 12",
+        "FB-QE",
+        0,
+        2
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 12",
+        "FB-QE",
+        0,
+        1
+      ],
+      "target_side": 1,
+      "type": "Broad Gauge High Cap RR",
+      "source_reference": "FB-QE:2022",
+      "target_reference": "FB-QE:1922",
+      "review_case": 305
+    }
+  ],
+  "backup": "mapping_backups\\before-opening-crimea-and-kuban-approaches-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 08.HFB.png": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003",
+    "assets\\maps\\Map 11.FBMNMKx.png": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a",
+    "assets\\maps\\Map 12.FBMN.png": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7",
+    "assets\\maps\\Map 09.FB.png": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+  },
+  "input_sha256": {
+    "map_terrain.json": "47a9904354d2832accacb7e2bce8cb07a939a6c1d00dda2ff98718c18658d132",
+    "map_transport.json": "1fe7b82f79db1c20fcdfa7054fa0369e2ccbedf2a563698547704852885217cc",
+    "AI\\verification-queue.json": "57cb68bc8200c6ac446ec16265a837108371ce76f3dd4cd10ce7705c6f608f8e",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "1b6067a5925be5423affcdcf365e475a3be190fb8c11c29d0a56cdb3dd884e7b",
+    "map_transport.json": "44e17cf0ddbecc0a861bb60f999d42a97c9a6828bcb7b16a09b4569d39c95fdf",
+    "AI\\verification-queue.json": "75c86327d7337c7cc017b2f5179c8a8093ab171cdde676dda4434d8c21751af0"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-QE:1323": "Identify the printed dotted shallows on the coastal approach against the route and naval reference before approving details.",
+    "FB-QE:0318": "The northwest boundary needs orientation review next to Sevastopol’s deep-defense graphic.",
+    "FB-QF:0116": "The southeast Internal Border is saved at a reviewed endpoint, but the map shows conventional hex boundary there. Preserve this pending a paired correction."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 153
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 10
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 163
+    },
+    "first_linked_neighbor": {
+      "total": 576,
+      "verified": 465
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

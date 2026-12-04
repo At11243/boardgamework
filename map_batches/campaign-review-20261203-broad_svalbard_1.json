@@ -1,0 +1,5457 @@
+{
+  "source": "native_ob_broad_svalbard_1_20261203",
+  "scope": "Map 2 Svalbard native shore and glacier cluster, independently read candidate records with multiple unfinished components. No opening setup or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320,
+    321,
+    322,
+    323,
+    324
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29386,
+    "terrain_verified": 30105,
+    "details_verified": 29504,
+    "transport_verified": 30828
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29410,
+    "terrain_verified": 30129,
+    "details_verified": 29528,
+    "transport_verified": 30828
+  },
+  "remaining_playable": 4892,
+  "edits": [
+    {
+      "key": [
+        "Map 2",
+        "HP-ZF",
+        22,
+        60
+      ],
+      "reference": "HP-ZF:2233",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-high-north-2-0\\read-301.png",
+      "native_panel_sha256": "f94ad89d9efe607029a4010de1adc0b9de184f2d1a39678e2d48842a2bbac0f1",
+      "native_context": "tmp\\map_broad_native\\group-high-north-2-0\\context-301.png",
+      "native_context_sha256": "dfd0aa034352b4aab77d14e33a14d428a83447ad43486571fca9b35d23516e05",
+      "native_observation": "The bright glacier fills the north and west of the hex. The connected coastal arm cuts through the southeast. The bold Svalbard text is a map label.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            21,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            22,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            23,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            23,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            22,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            21,
+            59
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "terrain": [
+          "Glacier"
+        ],
+        "surface": "Mixed land/water",
+        "review_status": "In progress",
+        "transport_review_status": "Verified",
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_fortification": "Absent",
+        "rocky_coast": "Absent",
+        "reefs": "Absent",
+        "restricted_waters": "Absent",
+        "sea_zone": "",
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "map_review": {
+          "batch": "svalbard_20261027",
+          "reference": "HP-ZF:2233",
+          "confidence": 0.94,
+          "issues": [
+            "Near 20% threshold: Clear. Classification provisional.",
+            "SVALBARD lettering resembles Clear fill; Clear is not added from these pixels."
+          ],
+          "source_sheet": 10,
+          "tile": 14,
+          "scope": "Printed map metadata, not gameplay legality or terrain effects.",
+          "convention": "User project >20% whole-hex threshold; tiny spillover ignored; not a published rule.",
+          "visual_inspection": "Full archipelago overview and all 17 full-resolution outline sheets inspected; terrain fills checked against UICFB PDF p4. Raster color samples corroborate inspection only. No printed river, border, cliff, fortification, High Mountain bar, reef or restricted-water symbol identified in this hex. Settlements/ports/tracks are recorded separately where printed.",
+          "annotations": [],
+          "unknown_fields": [
+            "weather_zone",
+            "sea_zone",
+            "hexside navigation",
+            "hexside relief",
+            "hexside higher_ground",
+            "hexside navigable_strait"
+          ]
+        },
+        "weather_zone": "A",
+        "starting_nation": "Norway"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Glacier"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_svalbard_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_svalbard_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "HP-ZF",
+        22,
+        61
+      ],
+      "reference": "HP-ZF:2333",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-high-north-2-0\\read-302.png",
+      "native_panel_sha256": "da3b9ccb05fdab0b9ecc8f177e75d12543a995210641d4b642ad3527ebf40e2d",
+      "native_context": "tmp\\map_broad_native\\group-high-north-2-0\\context-302.png",
+      "native_context_sha256": "1a6210ad688629572e5d3c4da84e345c7dfd39bbeb25bab1f7d138b86f5ff9dc",
+      "native_observation": "The center is sea with two pale rocky land margins on either side. The large lettering conceals neither a site nor a transport line on the paired panels.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            21,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            22,
+            62
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            23,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            23,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            22,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            21,
+            60
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "surface": "Mixed land/water",
+        "terrain": null,
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "review_status": "In progress",
+        "transport_review_status": "Verified",
+        "port_fortification": "Absent",
+        "rocky_coast": "Absent",
+        "reefs": "Absent",
+        "restricted_waters": "Absent",
+        "sea_zone": "",
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "map_review": {
+          "batch": "barentsoya_20261027",
+          "geographical_area": "Barentsoya (Nor)",
+          "printed_annotations": [
+            "Barentsoya (Nor) geographic name; not a settlement symbol",
+            "Blue sea-zone boundary strokes; no road/rail symbols"
+          ],
+          "printed_reference": "HP-ZF:2333",
+          "confidence": 0.9,
+          "issues": [
+            "Tiny western Clear tip; no land type confidently exceeds 20%. Text and adjacent Spitsbergen land contaminate whole-hex color samples."
+          ],
+          "scope": "Printed terrain and feature metadata; no movement/stacking rules implemented.",
+          "terrain_convention": "Project: >20% of whole hex area; ignore incidental spillover unless clearly combined.",
+          "unknown_fields": [
+            "weather_zone",
+            "sea_zone",
+            "hexside navigation",
+            "hexside relief",
+            "hexside higher_ground",
+            "hexside navigable_strait"
+          ],
+          "inspection": "Full-resolution artwork, full island crop and hex-outline contact sheets; UICFB PDF p4 Terrain Key. No printed settlements, ports, facilities, anchorage, roads, railways, ferries, rivers, borders, fortifications, cliffs or High Mountain bars. Geographic names are not settlement symbols. Blue ice/weather and sea-zone lines are not roads."
+        },
+        "weather_zone": "A",
+        "starting_nation": "Norway"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_svalbard_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_svalbard_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "HP-ZF",
+        21,
+        60
+      ],
+      "reference": "HP-ZF:2334",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-high-north-2-0\\read-303.png",
+      "native_panel_sha256": "71ddb93786960c2dc2adc3a302c9d79fb7f8e36521255619d04f970d50d01eb8",
+      "native_context": "tmp\\map_broad_native\\group-high-north-2-0\\context-303.png",
+      "native_context_sha256": "990ae06bb74ff922a5bf93b5f5860f26df849c5f2bd01b5c3e78f2f52729d2a4",
+      "native_observation": "The olive hills of Olav V Land fill the interior. The white glacier is beyond the east edge. No shoreline, site or other side mark enters the hex.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            20,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            21,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            22,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            22,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            21,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            20,
+            60
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "review_status": "In progress",
+        "transport_review_status": "Verified",
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_fortification": "Absent",
+        "rocky_coast": "Absent",
+        "reefs": "Absent",
+        "restricted_waters": "Absent",
+        "sea_zone": "",
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "map_review": {
+          "batch": "svalbard_20261027",
+          "reference": "HP-ZF:2334",
+          "confidence": 0.94,
+          "issues": [
+            "Near 20% threshold: Clear. Classification provisional."
+          ],
+          "source_sheet": 9,
+          "tile": 13,
+          "scope": "Printed map metadata, not gameplay legality or terrain effects.",
+          "convention": "User project >20% whole-hex threshold; tiny spillover ignored; not a published rule.",
+          "visual_inspection": "Full archipelago overview and all 17 full-resolution outline sheets inspected; terrain fills checked against UICFB PDF p4. Raster color samples corroborate inspection only. No printed river, border, cliff, fortification, High Mountain bar, reef or restricted-water symbol identified in this hex. Settlements/ports/tracks are recorded separately where printed.",
+          "annotations": [],
+          "unknown_fields": [
+            "weather_zone",
+            "sea_zone",
+            "hexside navigation",
+            "hexside relief",
+            "hexside higher_ground",
+            "hexside navigable_strait"
+          ]
+        },
+        "weather_zone": "A",
+        "starting_nation": "Norway"
+      },
+      "patch": {
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_svalbard_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_svalbard_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "HP-ZF",
+        24,
+        60
+      ],
+      "reference": "HP-ZF:2231",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-high-north-2-0\\read-304.png",
+      "native_panel_sha256": "18b0d5687a76a6d031e5e8ed6f370a4afcea2d08b9adf7ce7171ed04ae725aff",
+      "native_context": "tmp\\map_broad_native\\group-high-north-2-0\\context-304.png",
+      "native_context_sha256": "355187a6db7fa88a112eec55e9c1afe8e812d75e31dc76b99b56db48fa44d1ff",
+      "native_observation": "A narrow pale coast enters along the west side. The wide horizontal seawater marking denotes a sea zone.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            23,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            24,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            25,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            25,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            24,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            23,
+            59
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "terrain": null,
+        "surface": "Unknown",
+        "review_status": "In progress",
+        "transport_review_status": "Verified",
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_fortification": "Absent",
+        "rocky_coast": "Absent",
+        "reefs": "Absent",
+        "restricted_waters": "Absent",
+        "sea_zone": "",
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "map_review": {
+          "batch": "svalbard_20261027",
+          "reference": "HP-ZF:2231",
+          "confidence": 0.94,
+          "issues": [
+            "Small land area: no individual land type confidently exceeds 20% of whole hex.",
+            "Tiny coastal vertex or lettering obscures exact land/water boundary; surface unresolved."
+          ],
+          "source_sheet": 12,
+          "tile": 7,
+          "scope": "Printed map metadata, not gameplay legality or terrain effects.",
+          "convention": "User project >20% whole-hex threshold; tiny spillover ignored; not a published rule.",
+          "visual_inspection": "Full archipelago overview and all 17 full-resolution outline sheets inspected; terrain fills checked against UICFB PDF p4. Raster color samples corroborate inspection only. No printed river, border, cliff, fortification, High Mountain bar, reef or restricted-water symbol identified in this hex. Settlements/ports/tracks are recorded separately where printed.",
+          "annotations": [],
+          "unknown_fields": [
+            "weather_zone",
+            "sea_zone",
+            "hexside navigation",
+            "hexside relief",
+            "hexside higher_ground",
+            "hexside navigable_strait"
+          ]
+        },
+        "weather_zone": "A",
+        "starting_nation": "Norway"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_svalbard_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_svalbard_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "HP-ZF",
+        24,
+        61
+      ],
+      "reference": "HP-ZF:2331",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-high-north-2-0\\read-305.png",
+      "native_panel_sha256": "4e7eeeb77bcdc5b2a39324faf236169eca3da242701a38f67c71514532f0f324",
+      "native_context": "tmp\\map_broad_native\\group-high-north-2-0\\context-305.png",
+      "native_context_sha256": "85f4a910314281af5463bd38c629615cda730247fc779a6f4df6cd53662d7f21",
+      "native_observation": "A small clear coastal point from Barentsoya enters the eastern edge. The blue stripe across the water is the sea-zone marking.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            23,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            24,
+            62
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            25,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            25,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            24,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            23,
+            60
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "terrain": null,
+        "surface": "Unknown",
+        "review_status": "In progress",
+        "transport_review_status": "Verified",
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_fortification": "Absent",
+        "rocky_coast": "Absent",
+        "reefs": "Absent",
+        "restricted_waters": "Absent",
+        "sea_zone": "",
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "map_review": {
+          "batch": "svalbard_20261027",
+          "reference": "HP-ZF:2331",
+          "confidence": 0.94,
+          "issues": [
+            "Small land area: no individual land type confidently exceeds 20% of whole hex.",
+            "Tiny coastal vertex or lettering obscures exact land/water boundary; surface unresolved."
+          ],
+          "source_sheet": 12,
+          "tile": 8,
+          "scope": "Printed map metadata, not gameplay legality or terrain effects.",
+          "convention": "User project >20% whole-hex threshold; tiny spillover ignored; not a published rule.",
+          "visual_inspection": "Full archipelago overview and all 17 full-resolution outline sheets inspected; terrain fills checked against UICFB PDF p4. Raster color samples corroborate inspection only. No printed river, border, cliff, fortification, High Mountain bar, reef or restricted-water symbol identified in this hex. Settlements/ports/tracks are recorded separately where printed.",
+          "annotations": [],
+          "unknown_fields": [
+            "weather_zone",
+            "sea_zone",
+            "hexside navigation",
+            "hexside relief",
+            "hexside higher_ground",
+            "hexside navigable_strait"
+          ]
+        },
+        "weather_zone": "A",
+        "starting_nation": "Norway"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_svalbard_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_svalbard_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "HP-ZF",
+        20,
+        62
+      ],
+      "reference": "HP-ZF:2435",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-high-north-2-0\\read-306.png",
+      "native_panel_sha256": "17d8a7167dcdbc3f6e61ca4678c237ecf6e21897409a57b1e8761324d4e0820e",
+      "native_context": "tmp\\map_broad_native\\group-high-north-2-0\\context-306.png",
+      "native_context_sha256": "3c359316210e00e7a0732bf95012b0ca260bfb1fa5079c98daefafac6b56ad39",
+      "native_observation": "A clearly visible glacier wedge enters from the southwest. The rest of the hex is seawater except the narrow pale glacier margin.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            19,
+            62
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            20,
+            63
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            21,
+            62
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            21,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            20,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            19,
+            61
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "terrain": [
+          "Glacier"
+        ],
+        "surface": "Mixed land/water",
+        "review_status": "In progress",
+        "transport_review_status": "Verified",
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_fortification": "Absent",
+        "rocky_coast": "Absent",
+        "reefs": "Absent",
+        "restricted_waters": "Absent",
+        "sea_zone": "",
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "map_review": {
+          "batch": "svalbard_20261027",
+          "reference": "HP-ZF:2435",
+          "confidence": 0.94,
+          "issues": [
+            "Near 20% threshold: Glacier. Classification provisional."
+          ],
+          "source_sheet": 9,
+          "tile": 2,
+          "scope": "Printed map metadata, not gameplay legality or terrain effects.",
+          "convention": "User project >20% whole-hex threshold; tiny spillover ignored; not a published rule.",
+          "visual_inspection": "Full archipelago overview and all 17 full-resolution outline sheets inspected; terrain fills checked against UICFB PDF p4. Raster color samples corroborate inspection only. No printed river, border, cliff, fortification, High Mountain bar, reef or restricted-water symbol identified in this hex. Settlements/ports/tracks are recorded separately where printed.",
+          "annotations": [],
+          "unknown_fields": [
+            "weather_zone",
+            "sea_zone",
+            "hexside navigation",
+            "hexside relief",
+            "hexside higher_ground",
+            "hexside navigable_strait"
+          ]
+        },
+        "weather_zone": "A",
+        "starting_nation": "Norway"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Glacier"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_svalbard_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_svalbard_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "HP-ZF",
+        20,
+        58
+      ],
+      "reference": "HP-ZF:2035",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-high-north-2-0\\read-307.png",
+      "native_panel_sha256": "81521d2c48e58d5b08fe84aa7acfef2e6d93dc1dd38837b5856005cd7f114510",
+      "native_context": "tmp\\map_broad_native\\group-high-north-2-0\\context-307.png",
+      "native_context_sha256": "67fc0907604164d840a8adec7648e7499fe21e718a79a9c1777adde57b67e289",
+      "native_observation": "Dark olive mountain fill makes up the center with adjacent hills around the rim. Pyramiden is the labeled diamond west of the boundary.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            19,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            20,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            21,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            21,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            20,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            19,
+            57
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "terrain": [
+          "Mountain"
+        ],
+        "surface": "Land",
+        "review_status": "In progress",
+        "transport_review_status": "Verified",
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_fortification": "Absent",
+        "rocky_coast": "Absent",
+        "reefs": "Absent",
+        "restricted_waters": "Absent",
+        "sea_zone": "",
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "map_review": {
+          "batch": "svalbard_20261027",
+          "reference": "HP-ZF:2035",
+          "confidence": 0.94,
+          "issues": [
+            "Near 20% threshold: Hills. Classification provisional."
+          ],
+          "source_sheet": 8,
+          "tile": 14,
+          "scope": "Printed map metadata, not gameplay legality or terrain effects.",
+          "convention": "User project >20% whole-hex threshold; tiny spillover ignored; not a published rule.",
+          "visual_inspection": "Full archipelago overview and all 17 full-resolution outline sheets inspected; terrain fills checked against UICFB PDF p4. Raster color samples corroborate inspection only. No printed river, border, cliff, fortification, High Mountain bar, reef or restricted-water symbol identified in this hex. Settlements/ports/tracks are recorded separately where printed.",
+          "annotations": [],
+          "unknown_fields": [
+            "weather_zone",
+            "sea_zone",
+            "hexside navigation",
+            "hexside relief",
+            "hexside higher_ground",
+            "hexside navigable_strait"
+          ]
+        },
+        "weather_zone": "A",
+        "starting_nation": "Norway"
+      },
+      "patch": {
+        "terrain": [
+          "Mountain"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_svalbard_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_svalbard_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "HP-ZF",
+        25,
+        58
+      ],
+      "reference": "HP-ZF:2130",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-high-north-2-0\\read-308.png",
+      "native_panel_sha256": "b53be70649a21b122718957c81843ad834d8fd350f9de6e97a7412912c810679",
+      "native_context": "tmp\\map_broad_native\\group-high-north-2-0\\context-308.png",
+      "native_context_sha256": "bff7167ef8fcade246efa29d126ab771bea114fcdbd72dedc857b6a30502204d",
+      "native_observation": "The broad olive hills overlook the sea entering along the east. Adjacent dark mountain fill touches the southwest rim.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            24,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            25,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            26,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            26,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            25,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            24,
+            58
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Mixed land/water",
+        "review_status": "In progress",
+        "transport_review_status": "Verified",
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_fortification": "Absent",
+        "rocky_coast": "Absent",
+        "reefs": "Absent",
+        "restricted_waters": "Absent",
+        "sea_zone": "",
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "map_review": {
+          "batch": "svalbard_20261027",
+          "reference": "HP-ZF:2130",
+          "confidence": 0.94,
+          "issues": [
+            "Near 20% threshold: Mountain. Classification provisional."
+          ],
+          "source_sheet": 13,
+          "tile": 2,
+          "scope": "Printed map metadata, not gameplay legality or terrain effects.",
+          "convention": "User project >20% whole-hex threshold; tiny spillover ignored; not a published rule.",
+          "visual_inspection": "Full archipelago overview and all 17 full-resolution outline sheets inspected; terrain fills checked against UICFB PDF p4. Raster color samples corroborate inspection only. No printed river, border, cliff, fortification, High Mountain bar, reef or restricted-water symbol identified in this hex. Settlements/ports/tracks are recorded separately where printed.",
+          "annotations": [],
+          "unknown_fields": [
+            "weather_zone",
+            "sea_zone",
+            "hexside navigation",
+            "hexside relief",
+            "hexside higher_ground",
+            "hexside navigable_strait"
+          ]
+        },
+        "weather_zone": "A",
+        "starting_nation": "Norway"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_svalbard_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_svalbard_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "HP-ZF",
+        25,
+        62
+      ],
+      "reference": "HP-ZF:2530",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-high-north-2-0\\read-309.png",
+      "native_panel_sha256": "31fe42d78f959bbe9d8242197d558b7f6d4ffec84b69086be8c84d0026fb5da6",
+      "native_context": "tmp\\map_broad_native\\group-high-north-2-0\\context-309.png",
+      "native_context_sha256": "5aeb471b41feee4f0416b5df1580f761b4fe7e0e1397b6da5a09269805ccbac9",
+      "native_observation": "The southern olive point and adjoining sea fill the polygon. The dark region in the upper channel is the sea-zone marking.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            24,
+            63
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            25,
+            63
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            26,
+            63
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            26,
+            62
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            25,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            24,
+            62
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Hills"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "review_status": "In progress",
+        "transport_review_status": "Verified",
+        "port_fortification": "Absent",
+        "rocky_coast": "Absent",
+        "reefs": "Absent",
+        "restricted_waters": "Absent",
+        "sea_zone": "",
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "map_review": {
+          "batch": "edgeoya_20261027",
+          "geographical_area": "Edgeoya (Nor)",
+          "printed_reference": "HP-ZF:2530",
+          "confidence": 0.94,
+          "issues": [
+            "Mountain patch about 18%; near threshold and boundary/antialiasing uncertainty."
+          ],
+          "scope": "Printed terrain and feature metadata; no movement/stacking rules implemented.",
+          "terrain_convention": "Project: >20% of whole hex area; ignore incidental spillover unless clearly combined.",
+          "unknown_fields": [
+            "weather_zone",
+            "sea_zone",
+            "hexside navigation",
+            "hexside relief",
+            "hexside higher_ground",
+            "hexside navigable_strait"
+          ],
+          "inspection": "Full-resolution artwork, full island crop and hex-outline contact sheets; UICFB PDF p4 Terrain Key. No printed settlements, ports, facilities, anchorage, roads, railways, ferries, rivers, borders, fortifications, cliffs or High Mountain bars. Geographic names are not settlement symbols. Blue ice/weather and sea-zone lines are not roads."
+        },
+        "weather_zone": "A",
+        "starting_nation": "Norway"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_svalbard_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_svalbard_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "HP-ZF",
+        26,
+        59
+      ],
+      "reference": "HP-ZF:2129",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-high-north-2-0\\read-310.png",
+      "native_panel_sha256": "cf3390b0e0208cad0cfd95cc543742ac124e1cda2edaea6fc1fd944fdfde4099",
+      "native_context": "tmp\\map_broad_native\\group-high-north-2-0\\context-310.png",
+      "native_context_sha256": "aee896c78f3c2877b0002ecd93463d9b62849a0e741ec8094a07bcaea337f7b9",
+      "native_observation": "A narrow dark olive mountain shore rises from the sea along the western edge. The southeastern route marking stays outside the hex.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            25,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            26,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            27,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            27,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            26,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            25,
+            58
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "terrain": null,
+        "surface": "Mixed land/water",
+        "review_status": "In progress",
+        "transport_review_status": "Verified",
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_fortification": "Absent",
+        "rocky_coast": "Absent",
+        "reefs": "Absent",
+        "restricted_waters": "Absent",
+        "sea_zone": "",
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "map_review": {
+          "batch": "svalbard_20261027",
+          "reference": "HP-ZF:2129",
+          "confidence": 0.94,
+          "issues": [
+            "Small land area: no individual land type confidently exceeds 20% of whole hex."
+          ],
+          "source_sheet": 13,
+          "tile": 13,
+          "scope": "Printed map metadata, not gameplay legality or terrain effects.",
+          "convention": "User project >20% whole-hex threshold; tiny spillover ignored; not a published rule.",
+          "visual_inspection": "Full archipelago overview and all 17 full-resolution outline sheets inspected; terrain fills checked against UICFB PDF p4. Raster color samples corroborate inspection only. No printed river, border, cliff, fortification, High Mountain bar, reef or restricted-water symbol identified in this hex. Settlements/ports/tracks are recorded separately where printed.",
+          "annotations": [],
+          "unknown_fields": [
+            "weather_zone",
+            "sea_zone",
+            "hexside navigation",
+            "hexside relief",
+            "hexside higher_ground",
+            "hexside navigable_strait"
+          ]
+        },
+        "weather_zone": "A",
+        "starting_nation": "Norway"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Mountain"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_svalbard_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_svalbard_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "HP-ZF",
+        19,
+        56
+      ],
+      "reference": "HP-ZF:1936",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-high-north-2-0\\read-311.png",
+      "native_panel_sha256": "aea16a27807be864f0d2d7437cc9f31889195a2aaa9741bcea432f2af908ce30",
+      "native_context": "tmp\\map_broad_native\\group-high-north-2-0\\context-311.png",
+      "native_context_sha256": "b25b5e2de7adbbfafae613e4a9d2eec3ecca3fd6b7d34e93346c3bc4e9e70ca5",
+      "native_observation": "A large white glacier contrasts with the dark mountain fill. A small marine inlet touches the south tip. Existing dashed tracks cross toward the nearby bay.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            18,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            19,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            20,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            20,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            19,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            18,
+            56
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "terrain": [
+          "Mountain",
+          "Glacier"
+        ],
+        "surface": "Land",
+        "review_status": "In progress",
+        "transport_review_status": "Verified",
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_fortification": "Absent",
+        "rocky_coast": "Absent",
+        "reefs": "Absent",
+        "restricted_waters": "Absent",
+        "sea_zone": "",
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "map_review": {
+          "batch": "svalbard_20261027",
+          "reference": "HP-ZF:1936",
+          "confidence": 0.94,
+          "issues": [
+            "Very small blue area near grid boundary: surface classification needs confirmation."
+          ],
+          "source_sheet": 7,
+          "tile": 14,
+          "scope": "Printed map metadata, not gameplay legality or terrain effects.",
+          "convention": "User project >20% whole-hex threshold; tiny spillover ignored; not a published rule.",
+          "visual_inspection": "Full archipelago overview and all 17 full-resolution outline sheets inspected; terrain fills checked against UICFB PDF p4. Raster color samples corroborate inspection only. No printed river, border, cliff, fortification, High Mountain bar, reef or restricted-water symbol identified in this hex. Settlements/ports/tracks are recorded separately where printed.",
+          "annotations": [
+            {
+              "kind": "Track",
+              "note": "Single dashed black line; traced through matching hexsides."
+            }
+          ],
+          "unknown_fields": [
+            "weather_zone",
+            "sea_zone",
+            "hexside navigation",
+            "hexside relief",
+            "hexside higher_ground",
+            "hexside navigable_strait"
+          ]
+        },
+        "weather_zone": "A",
+        "starting_nation": "Norway"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Mountain",
+          "Glacier"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_svalbard_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_svalbard_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "HP-ZF",
+        25,
+        55
+      ],
+      "reference": "HP-ZF:1830",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-high-north-2-0\\read-312.png",
+      "native_panel_sha256": "f53ccbbad24900f75b6762f452b3c4dfffb9821d62d9bba62ce88cf355f6c7b4",
+      "native_context": "tmp\\map_broad_native\\group-high-north-2-0\\context-312.png",
+      "native_context_sha256": "ecfc486d7a5801cbaaa3a3143314eec08d2493a8d7ad93f54a23a080a163a719",
+      "native_observation": "The dark olive mountain shore north of Van Mijenfjord enters the upper center. Open water fills most of the polygon.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            24,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            25,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            26,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            26,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            25,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            24,
+            55
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "terrain": null,
+        "surface": "Mixed land/water",
+        "review_status": "In progress",
+        "transport_review_status": "Verified",
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_fortification": "Absent",
+        "rocky_coast": "Absent",
+        "reefs": "Absent",
+        "restricted_waters": "Absent",
+        "sea_zone": "",
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "map_review": {
+          "batch": "svalbard_20261027",
+          "reference": "HP-ZF:1830",
+          "confidence": 0.94,
+          "issues": [
+            "Small land area: no individual land type confidently exceeds 20% of whole hex."
+          ],
+          "source_sheet": 12,
+          "tile": 15,
+          "scope": "Printed map metadata, not gameplay legality or terrain effects.",
+          "convention": "User project >20% whole-hex threshold; tiny spillover ignored; not a published rule.",
+          "visual_inspection": "Full archipelago overview and all 17 full-resolution outline sheets inspected; terrain fills checked against UICFB PDF p4. Raster color samples corroborate inspection only. No printed river, border, cliff, fortification, High Mountain bar, reef or restricted-water symbol identified in this hex. Settlements/ports/tracks are recorded separately where printed.",
+          "annotations": [],
+          "unknown_fields": [
+            "weather_zone",
+            "sea_zone",
+            "hexside navigation",
+            "hexside relief",
+            "hexside higher_ground",
+            "hexside navigable_strait"
+          ]
+        },
+        "weather_zone": "A",
+        "starting_nation": "Norway"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Mountain"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_svalbard_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_svalbard_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "HP-YF",
+        16,
+        61
+      ],
+      "reference": "HP-YF:2301",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-high-north-2-0\\read-313.png",
+      "native_panel_sha256": "2de10fdda35e87fc4f5d35de439bb8bcb79804bc7de75df79aa2f41fbb939a4c",
+      "native_context": "tmp\\map_broad_native\\group-high-north-2-0\\context-313.png",
+      "native_context_sha256": "5e8d7887d4260c07133e133559c09822e38983bd9cf3bc64fbc23d7796a42f74",
+      "native_observation": "Pale exposed coastal ground enters from the north along Walenbergfjorden. The surrounding glacier belongs to the adjacent hexes.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            15,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            16,
+            62
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            17,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            17,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            16,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            15,
+            60
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Mixed land/water",
+        "review_status": "In progress",
+        "transport_review_status": "Verified",
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_fortification": "Absent",
+        "rocky_coast": "Absent",
+        "reefs": "Absent",
+        "restricted_waters": "Absent",
+        "sea_zone": "",
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "map_review": {
+          "batch": "svalbard_20261027",
+          "reference": "HP-YF:2301",
+          "confidence": 0.94,
+          "issues": [
+            "Near 20% threshold: Clear. Classification provisional."
+          ],
+          "source_sheet": 4,
+          "tile": 16,
+          "scope": "Printed map metadata, not gameplay legality or terrain effects.",
+          "convention": "User project >20% whole-hex threshold; tiny spillover ignored; not a published rule.",
+          "visual_inspection": "Full archipelago overview and all 17 full-resolution outline sheets inspected; terrain fills checked against UICFB PDF p4. Raster color samples corroborate inspection only. No printed river, border, cliff, fortification, High Mountain bar, reef or restricted-water symbol identified in this hex. Settlements/ports/tracks are recorded separately where printed.",
+          "annotations": [],
+          "unknown_fields": [
+            "weather_zone",
+            "sea_zone",
+            "hexside navigation",
+            "hexside relief",
+            "hexside higher_ground",
+            "hexside navigable_strait"
+          ]
+        },
+        "weather_zone": "A",
+        "starting_nation": "Norway"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_svalbard_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_svalbard_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "HP-ZF",
+        26,
+        55
+      ],
+      "reference": "HP-ZF:1729",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-high-north-2-0\\read-314.png",
+      "native_panel_sha256": "a0d269c54b902266b248efe139cae292aa7aa1803df6dc9e32f86efd8ad3fa06",
+      "native_context": "tmp\\map_broad_native\\group-high-north-2-0\\context-314.png",
+      "native_context_sha256": "50005c2b6d5d8f478a51c6f8dc5f845b99c6139052bf6c2643ee61ba4cdeffb3",
+      "native_observation": "Olive hills form the tip of the northern peninsula. A second pale margin borders the connected bay on the southwest.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            25,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            26,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            27,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            27,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            26,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            25,
+            54
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Mixed land/water",
+        "review_status": "In progress",
+        "transport_review_status": "Verified",
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_fortification": "Absent",
+        "rocky_coast": "Absent",
+        "reefs": "Absent",
+        "restricted_waters": "Absent",
+        "sea_zone": "",
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "map_review": {
+          "batch": "svalbard_20261027",
+          "reference": "HP-ZF:1729",
+          "confidence": 0.94,
+          "issues": [
+            "Near 20% threshold: Clear, Hills. Classification provisional."
+          ],
+          "source_sheet": 13,
+          "tile": 9,
+          "scope": "Printed map metadata, not gameplay legality or terrain effects.",
+          "convention": "User project >20% whole-hex threshold; tiny spillover ignored; not a published rule.",
+          "visual_inspection": "Full archipelago overview and all 17 full-resolution outline sheets inspected; terrain fills checked against UICFB PDF p4. Raster color samples corroborate inspection only. No printed river, border, cliff, fortification, High Mountain bar, reef or restricted-water symbol identified in this hex. Settlements/ports/tracks are recorded separately where printed.",
+          "annotations": [],
+          "unknown_fields": [
+            "weather_zone",
+            "sea_zone",
+            "hexside navigation",
+            "hexside relief",
+            "hexside higher_ground",
+            "hexside navigable_strait"
+          ]
+        },
+        "weather_zone": "A",
+        "starting_nation": "Norway"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_svalbard_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_svalbard_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "HP-YF",
+        15,
+        60
+      ],
+      "reference": "HP-YF:2302",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-high-north-2-0\\read-315.png",
+      "native_panel_sha256": "b741824d32d8bfae9df5fbe89995e6fceb30404cb054d828a17186658ce48f1e",
+      "native_context": "tmp\\map_broad_native\\group-high-north-2-0\\context-315.png",
+      "native_context_sha256": "f5901e857b231c359618923ca93fd1c17704f17968dcaf6f301f7a53cb215c77",
+      "native_observation": "Pale exposed land lies east of Hinlopenstretet. The glacier starts beyond the eastern border and the dark marine stripe follows the strait.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            14,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            15,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            16,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            16,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            15,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            14,
+            60
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Mixed land/water",
+        "review_status": "In progress",
+        "transport_review_status": "Verified",
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_fortification": "Absent",
+        "rocky_coast": "Absent",
+        "reefs": "Absent",
+        "restricted_waters": "Absent",
+        "sea_zone": "",
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "map_review": {
+          "batch": "svalbard_20261027",
+          "reference": "HP-YF:2302",
+          "confidence": 0.94,
+          "issues": [
+            "Large text/grid/uncategorized area prevents a confident percentage estimate."
+          ],
+          "source_sheet": 3,
+          "tile": 13,
+          "scope": "Printed map metadata, not gameplay legality or terrain effects.",
+          "convention": "User project >20% whole-hex threshold; tiny spillover ignored; not a published rule.",
+          "visual_inspection": "Full archipelago overview and all 17 full-resolution outline sheets inspected; terrain fills checked against UICFB PDF p4. Raster color samples corroborate inspection only. No printed river, border, cliff, fortification, High Mountain bar, reef or restricted-water symbol identified in this hex. Settlements/ports/tracks are recorded separately where printed.",
+          "annotations": [],
+          "unknown_fields": [
+            "weather_zone",
+            "sea_zone",
+            "hexside navigation",
+            "hexside relief",
+            "hexside higher_ground",
+            "hexside navigable_strait"
+          ]
+        },
+        "weather_zone": "A",
+        "starting_nation": "Norway"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_svalbard_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_svalbard_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "HP-ZF",
+        17,
+        55
+      ],
+      "reference": "HP-ZF:1838",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-high-north-2-0\\read-316.png",
+      "native_panel_sha256": "d11fdcda617a12c783ebc902b3f3d398b3881fc853c7df8a7415e0f29f233bc0",
+      "native_context": "tmp\\map_broad_native\\group-high-north-2-0\\context-316.png",
+      "native_context_sha256": "7b050e2c348181aa91e80e243ba1d85af81edc3c8d9389e09a5966b2f22bed75",
+      "native_observation": "Dark olive mountains surround a narrow inlet connected to the fjord through the north. The black summit marker is entirely in the neighboring hex.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            16,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            17,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            18,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            18,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            17,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            16,
+            55
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "terrain": [
+          "Mountain"
+        ],
+        "surface": "Mixed land/water",
+        "review_status": "In progress",
+        "transport_review_status": "Verified",
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_fortification": "Absent",
+        "rocky_coast": "Absent",
+        "reefs": "Absent",
+        "restricted_waters": "Absent",
+        "sea_zone": "",
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "map_review": {
+          "batch": "svalbard_20261027",
+          "reference": "HP-ZF:1838",
+          "confidence": 0.94,
+          "issues": [
+            "Near 20% threshold: Hills. Classification provisional."
+          ],
+          "source_sheet": 5,
+          "tile": 12,
+          "scope": "Printed map metadata, not gameplay legality or terrain effects.",
+          "convention": "User project >20% whole-hex threshold; tiny spillover ignored; not a published rule.",
+          "visual_inspection": "Full archipelago overview and all 17 full-resolution outline sheets inspected; terrain fills checked against UICFB PDF p4. Raster color samples corroborate inspection only. No printed river, border, cliff, fortification, High Mountain bar, reef or restricted-water symbol identified in this hex. Settlements/ports/tracks are recorded separately where printed.",
+          "annotations": [],
+          "unknown_fields": [
+            "weather_zone",
+            "sea_zone",
+            "hexside navigation",
+            "hexside relief",
+            "hexside higher_ground",
+            "hexside navigable_strait"
+          ]
+        },
+        "weather_zone": "A",
+        "starting_nation": "Norway"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Mountain"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_svalbard_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_svalbard_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "HP-YF",
+        15,
+        57
+      ],
+      "reference": "HP-YF:2002",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-high-north-2-0\\read-317.png",
+      "native_panel_sha256": "81f053c8a6b0344d7e9f841d00b94190b3145edf39bbbae9b59f5fee95f8dc2e",
+      "native_context": "tmp\\map_broad_native\\group-high-north-2-0\\context-317.png",
+      "native_context_sha256": "f28cce8b9c3be8b62855953d28e45346371f085aa9a2cc6ee9c82fcd95549ba5",
+      "native_observation": "The bright glacier enters the eastern shore of Wijdefjorden. The offshore Y-shaped sea-zone marking is continuous across the open water.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            14,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            15,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            16,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            16,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            15,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            14,
+            57
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "terrain": [
+          "Glacier"
+        ],
+        "surface": "Mixed land/water",
+        "review_status": "In progress",
+        "transport_review_status": "Verified",
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_fortification": "Absent",
+        "rocky_coast": "Absent",
+        "reefs": "Absent",
+        "restricted_waters": "Absent",
+        "sea_zone": "",
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "map_review": {
+          "batch": "svalbard_20261027",
+          "reference": "HP-YF:2002",
+          "confidence": 0.94,
+          "issues": [
+            "Near 20% threshold: Glacier. Classification provisional.",
+            "Large text/grid/uncategorized area prevents a confident percentage estimate."
+          ],
+          "source_sheet": 3,
+          "tile": 10,
+          "scope": "Printed map metadata, not gameplay legality or terrain effects.",
+          "convention": "User project >20% whole-hex threshold; tiny spillover ignored; not a published rule.",
+          "visual_inspection": "Full archipelago overview and all 17 full-resolution outline sheets inspected; terrain fills checked against UICFB PDF p4. Raster color samples corroborate inspection only. No printed river, border, cliff, fortification, High Mountain bar, reef or restricted-water symbol identified in this hex. Settlements/ports/tracks are recorded separately where printed.",
+          "annotations": [],
+          "unknown_fields": [
+            "weather_zone",
+            "sea_zone",
+            "hexside navigation",
+            "hexside relief",
+            "hexside higher_ground",
+            "hexside navigable_strait"
+          ]
+        },
+        "weather_zone": "A",
+        "starting_nation": "Norway"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Glacier"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_svalbard_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_svalbard_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "HP-ZF",
+        29,
+        62
+      ],
+      "reference": "HP-ZF:2526",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-high-north-2-0\\read-318.png",
+      "native_panel_sha256": "b0932c30429c82fbc9a686d549664241298b0e6f3388bc9af154914851f9e504",
+      "native_context": "tmp\\map_broad_native\\group-high-north-2-0\\context-318.png",
+      "native_context_sha256": "fb5df45c6cb82e26fa5988276ca6c7e89bc946658730563a02aea7605cf41677",
+      "native_observation": "The olive tip of a headland reaches across the eastern edge. The diagonal broad blue stripe across Tjuvfjorden is a sea-zone mark.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            28,
+            63
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            29,
+            63
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            30,
+            63
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            30,
+            62
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            29,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            28,
+            62
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "surface": "Mixed land/water",
+        "terrain": null,
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "review_status": "In progress",
+        "transport_review_status": "Verified",
+        "port_fortification": "Absent",
+        "rocky_coast": "Absent",
+        "reefs": "Absent",
+        "restricted_waters": "Absent",
+        "sea_zone": "",
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "map_review": {
+          "batch": "edgeoya_20261027",
+          "geographical_area": "Edgeoya (Nor)",
+          "printed_reference": "HP-ZF:2526",
+          "confidence": 0.9,
+          "issues": [
+            "Tiny peninsula tip below 20%; Hills visible, classification unresolved."
+          ],
+          "scope": "Printed terrain and feature metadata; no movement/stacking rules implemented.",
+          "terrain_convention": "Project: >20% of whole hex area; ignore incidental spillover unless clearly combined.",
+          "unknown_fields": [
+            "weather_zone",
+            "sea_zone",
+            "hexside navigation",
+            "hexside relief",
+            "hexside higher_ground",
+            "hexside navigable_strait"
+          ],
+          "inspection": "Full-resolution artwork, full island crop and hex-outline contact sheets; UICFB PDF p4 Terrain Key. No printed settlements, ports, facilities, anchorage, roads, railways, ferries, rivers, borders, fortifications, cliffs or High Mountain bars. Geographic names are not settlement symbols. Blue ice/weather and sea-zone lines are not roads."
+        },
+        "weather_zone": "A",
+        "starting_nation": "Norway"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_svalbard_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_svalbard_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "HP-ZF",
+        29,
+        57
+      ],
+      "reference": "HP-ZF:2026",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-high-north-2-0\\read-319.png",
+      "native_panel_sha256": "c4e63be4b5414763376836e220b2e258f49c3512604b4e5524555fad77850f7d",
+      "native_context": "tmp\\map_broad_native\\group-high-north-2-0\\context-319.png",
+      "native_context_sha256": "ace1c4ab7799bc07b3beb35a6f5c2fabaa112f0933cca96eb0efe38621b68b4f",
+      "native_observation": "A pale land margin enters from the west. The opposite sea-zone marking in the northeast stays separate from the coast.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            28,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            29,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            30,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            30,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            29,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            28,
+            57
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "terrain": null,
+        "surface": "Mixed land/water",
+        "review_status": "In progress",
+        "transport_review_status": "Verified",
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_fortification": "Absent",
+        "rocky_coast": "Absent",
+        "reefs": "Absent",
+        "restricted_waters": "Absent",
+        "sea_zone": "",
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "map_review": {
+          "batch": "svalbard_20261027",
+          "reference": "HP-ZF:2026",
+          "confidence": 0.94,
+          "issues": [
+            "Small land area: no individual land type confidently exceeds 20% of whole hex."
+          ],
+          "source_sheet": 15,
+          "tile": 11,
+          "scope": "Printed map metadata, not gameplay legality or terrain effects.",
+          "convention": "User project >20% whole-hex threshold; tiny spillover ignored; not a published rule.",
+          "visual_inspection": "Full archipelago overview and all 17 full-resolution outline sheets inspected; terrain fills checked against UICFB PDF p4. Raster color samples corroborate inspection only. No printed river, border, cliff, fortification, High Mountain bar, reef or restricted-water symbol identified in this hex. Settlements/ports/tracks are recorded separately where printed.",
+          "annotations": [],
+          "unknown_fields": [
+            "weather_zone",
+            "sea_zone",
+            "hexside navigation",
+            "hexside relief",
+            "hexside higher_ground",
+            "hexside navigable_strait"
+          ]
+        },
+        "weather_zone": "A",
+        "starting_nation": "Norway"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_svalbard_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_svalbard_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "HP-YF",
+        14,
+        60
+      ],
+      "reference": "HP-YF:2203",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-high-north-2-0\\read-320.png",
+      "native_panel_sha256": "3260cb7d88290ac58ecbeaae04cd0b874983ef81677aa115611b80d9b1db2d6c",
+      "native_context": "tmp\\map_broad_native\\group-high-north-2-0\\context-320.png",
+      "native_context_sha256": "7cccf4e2672b197bd6b4b7504e351bec3bef0fe239cc76dc2b9acbef57cd063c",
+      "native_observation": "A white glacier spur and its narrow pale margin enter from the east. Hinlopenstretet is printed across the seawater.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            13,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            14,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            15,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            15,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            14,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            13,
+            59
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "terrain": null,
+        "surface": "Unknown",
+        "review_status": "In progress",
+        "transport_review_status": "Verified",
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_fortification": "Absent",
+        "rocky_coast": "Absent",
+        "reefs": "Absent",
+        "restricted_waters": "Absent",
+        "sea_zone": "",
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "map_review": {
+          "batch": "svalbard_20261027",
+          "reference": "HP-YF:2203",
+          "confidence": 0.94,
+          "issues": [
+            "Small land area: no individual land type confidently exceeds 20% of whole hex.",
+            "Tiny coastal vertex or lettering obscures exact land/water boundary; surface unresolved."
+          ],
+          "source_sheet": 2,
+          "tile": 9,
+          "scope": "Printed map metadata, not gameplay legality or terrain effects.",
+          "convention": "User project >20% whole-hex threshold; tiny spillover ignored; not a published rule.",
+          "visual_inspection": "Full archipelago overview and all 17 full-resolution outline sheets inspected; terrain fills checked against UICFB PDF p4. Raster color samples corroborate inspection only. No printed river, border, cliff, fortification, High Mountain bar, reef or restricted-water symbol identified in this hex. Settlements/ports/tracks are recorded separately where printed.",
+          "annotations": [],
+          "unknown_fields": [
+            "weather_zone",
+            "sea_zone",
+            "hexside navigation",
+            "hexside relief",
+            "hexside higher_ground",
+            "hexside navigable_strait"
+          ]
+        },
+        "weather_zone": "A",
+        "starting_nation": "Norway"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Glacier"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_svalbard_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_svalbard_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "HP-ZF",
+        29,
+        56
+      ],
+      "reference": "HP-ZF:1926",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-high-north-2-0\\read-321.png",
+      "native_panel_sha256": "070b95d6564986bc244864c87d4c7a02245b83744101018014415544adce7ac3",
+      "native_context": "tmp\\map_broad_native\\group-high-north-2-0\\context-321.png",
+      "native_context_sha256": "631beee45c877dae72201ba5342797297e067edd5453e5818657a1471fc7dc13",
+      "native_observation": "The center of Hornsundtind is broad olive hill fill. The eastern edge reaches an open sea inlet and the black summit triangle is in the adjacent hex.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            28,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            29,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            30,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            30,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            29,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 2",
+            "HP-ZF",
+            28,
+            56
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Mixed land/water",
+        "review_status": "In progress",
+        "transport_review_status": "Verified",
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_fortification": "Absent",
+        "rocky_coast": "Absent",
+        "reefs": "Absent",
+        "restricted_waters": "Absent",
+        "sea_zone": "",
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "map_review": {
+          "batch": "svalbard_20261027",
+          "reference": "HP-ZF:1926",
+          "confidence": 0.94,
+          "issues": [
+            "Near 20% threshold: Clear. Classification provisional."
+          ],
+          "source_sheet": 15,
+          "tile": 10,
+          "scope": "Printed map metadata, not gameplay legality or terrain effects.",
+          "convention": "User project >20% whole-hex threshold; tiny spillover ignored; not a published rule.",
+          "visual_inspection": "Full archipelago overview and all 17 full-resolution outline sheets inspected; terrain fills checked against UICFB PDF p4. Raster color samples corroborate inspection only. No printed river, border, cliff, fortification, High Mountain bar, reef or restricted-water symbol identified in this hex. Settlements/ports/tracks are recorded separately where printed.",
+          "annotations": [],
+          "unknown_fields": [
+            "weather_zone",
+            "sea_zone",
+            "hexside navigation",
+            "hexside relief",
+            "hexside higher_ground",
+            "hexside navigable_strait"
+          ]
+        },
+        "weather_zone": "A",
+        "starting_nation": "Norway"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_svalbard_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_svalbard_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "HP-YF",
+        14,
+        58
+      ],
+      "reference": "HP-YF:2003",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-high-north-2-0\\read-322.png",
+      "native_panel_sha256": "fd2777385fbd9adc452cbe243dcdb61511ba9ff0aca3f44b060e8a586840a3e4",
+      "native_context": "tmp\\map_broad_native\\group-high-north-2-0\\context-322.png",
+      "native_context_sha256": "a3a8457986271d6bbe1eb444a17dbc2274e1ef19a5bd47562c0dd555a4f2f1ea",
+      "native_observation": "White glacier forms the eastern and southeastern shore. The dark diagonal stripe in the water denotes a sea zone.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            13,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            14,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            15,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            15,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            14,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            13,
+            57
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "terrain": [
+          "Glacier"
+        ],
+        "surface": "Mixed land/water",
+        "review_status": "In progress",
+        "transport_review_status": "Verified",
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_fortification": "Absent",
+        "rocky_coast": "Absent",
+        "reefs": "Absent",
+        "restricted_waters": "Absent",
+        "sea_zone": "",
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "map_review": {
+          "batch": "svalbard_20261027",
+          "reference": "HP-YF:2003",
+          "confidence": 0.94,
+          "issues": [
+            "Near 20% threshold: Glacier. Classification provisional.",
+            "Large text/grid/uncategorized area prevents a confident percentage estimate."
+          ],
+          "source_sheet": 2,
+          "tile": 7,
+          "scope": "Printed map metadata, not gameplay legality or terrain effects.",
+          "convention": "User project >20% whole-hex threshold; tiny spillover ignored; not a published rule.",
+          "visual_inspection": "Full archipelago overview and all 17 full-resolution outline sheets inspected; terrain fills checked against UICFB PDF p4. Raster color samples corroborate inspection only. No printed river, border, cliff, fortification, High Mountain bar, reef or restricted-water symbol identified in this hex. Settlements/ports/tracks are recorded separately where printed.",
+          "annotations": [],
+          "unknown_fields": [
+            "weather_zone",
+            "sea_zone",
+            "hexside navigation",
+            "hexside relief",
+            "hexside higher_ground",
+            "hexside navigable_strait"
+          ]
+        },
+        "weather_zone": "A",
+        "starting_nation": "Norway"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Glacier"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_svalbard_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_svalbard_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "HP-YF",
+        15,
+        55
+      ],
+      "reference": "HP-YF:1802",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-high-north-2-0\\read-323.png",
+      "native_panel_sha256": "64fe534412981c53ca515b359ed065d69a989ec72ae6f67c071afd59ad69e1d1",
+      "native_context": "tmp\\map_broad_native\\group-high-north-2-0\\context-323.png",
+      "native_context_sha256": "0caa20a809a708a87e7be523d1ba09d01ffc48fc2aca8cd4323e9d22322036b2",
+      "native_observation": "Dark olive land forms the lower shore of Liedefjorden, and hill fill is visible on the north margin. The wide center stripe belongs to the sea zone.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            14,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            15,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            16,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            16,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            15,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            14,
+            55
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "terrain": null,
+        "surface": "Mixed land/water",
+        "review_status": "In progress",
+        "transport_review_status": "Verified",
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_fortification": "Absent",
+        "rocky_coast": "Absent",
+        "reefs": "Absent",
+        "restricted_waters": "Absent",
+        "sea_zone": "",
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "map_review": {
+          "batch": "svalbard_20261027",
+          "reference": "HP-YF:1802",
+          "confidence": 0.94,
+          "issues": [
+            "Small land area: no individual land type confidently exceeds 20% of whole hex.",
+            "Large text/grid/uncategorized area prevents a confident percentage estimate."
+          ],
+          "source_sheet": 3,
+          "tile": 8,
+          "scope": "Printed map metadata, not gameplay legality or terrain effects.",
+          "convention": "User project >20% whole-hex threshold; tiny spillover ignored; not a published rule.",
+          "visual_inspection": "Full archipelago overview and all 17 full-resolution outline sheets inspected; terrain fills checked against UICFB PDF p4. Raster color samples corroborate inspection only. No printed river, border, cliff, fortification, High Mountain bar, reef or restricted-water symbol identified in this hex. Settlements/ports/tracks are recorded separately where printed.",
+          "annotations": [],
+          "unknown_fields": [
+            "weather_zone",
+            "sea_zone",
+            "hexside navigation",
+            "hexside relief",
+            "hexside higher_ground",
+            "hexside navigable_strait"
+          ]
+        },
+        "weather_zone": "A",
+        "starting_nation": "Norway"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Mountain"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_svalbard_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_svalbard_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 2",
+        "HP-YF",
+        14,
+        57
+      ],
+      "reference": "HP-YF:1903",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-high-north-2-0\\read-324.png",
+      "native_panel_sha256": "df92b38f92152b24c8ee23b9f833f06e0583a1d6326b06786f9fb9042b2bba70",
+      "native_context": "tmp\\map_broad_native\\group-high-north-2-0\\context-324.png",
+      "native_context_sha256": "9ee4885f40a3247f05ffcd8b105373ac26768a7091af199c5dda561e5b86bb23",
+      "native_observation": "A small olive coastal point enters from the southwest, against otherwise continuous seawater. There is no printed site or crossing.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            13,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            14,
+            58
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            15,
+            57
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            15,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            14,
+            56
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 2",
+            "HP-YF",
+            13,
+            56
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "terrain": null,
+        "surface": "Unknown",
+        "review_status": "In progress",
+        "transport_review_status": "Verified",
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "port_fortification": "Absent",
+        "rocky_coast": "Absent",
+        "reefs": "Absent",
+        "restricted_waters": "Absent",
+        "sea_zone": "",
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "Unknown",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "map_review": {
+          "batch": "svalbard_20261027",
+          "reference": "HP-YF:1903",
+          "confidence": 0.94,
+          "issues": [
+            "Small land area: no individual land type confidently exceeds 20% of whole hex.",
+            "Tiny coastal vertex or lettering obscures exact land/water boundary; surface unresolved."
+          ],
+          "source_sheet": 2,
+          "tile": 6,
+          "scope": "Printed map metadata, not gameplay legality or terrain effects.",
+          "convention": "User project >20% whole-hex threshold; tiny spillover ignored; not a published rule.",
+          "visual_inspection": "Full archipelago overview and all 17 full-resolution outline sheets inspected; terrain fills checked against UICFB PDF p4. Raster color samples corroborate inspection only. No printed river, border, cliff, fortification, High Mountain bar, reef or restricted-water symbol identified in this hex. Settlements/ports/tracks are recorded separately where printed.",
+          "annotations": [],
+          "unknown_fields": [
+            "weather_zone",
+            "sea_zone",
+            "hexside navigation",
+            "hexside relief",
+            "hexside higher_ground",
+            "hexside navigable_strait"
+          ]
+        },
+        "weather_zone": "A",
+        "starting_nation": "Norway"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_svalbard_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_svalbard_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    }
+  ],
+  "connections_added": [],
+  "backup": "mapping_backups\\before-broad-svalbard-1-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 02.HAB.png": "39058285481001ea3149d47c74ec41ec034408c45bb4311796318cd4d9b52dda"
+  },
+  "input_sha256": {
+    "map_terrain.json": "e7ee33f6ecd337a89b771a4dde47ce344b13baf2b62038e1aa1764eaeb16ac22",
+    "map_transport.json": "20b38355bc43bd79576c768fbc238c1787a048f40ed8b11de8012aab3ab24f45",
+    "AI\\verification-queue.json": "06f808a79c7c45b1a2904cf11d84fad14d483ccdba054d6ea400fc916220160d",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "3e78bf074a0e15c279b310aced3015c8a9d8ebd8fc016659990371cd0d59ffea",
+    "map_transport.json": "20b38355bc43bd79576c768fbc238c1787a048f40ed8b11de8012aab3ab24f45",
+    "AI\\verification-queue.json": "99658a6306e4ea4364993700154ebf867dadb22a089ab32d850b1c76acb17b66"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {},
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 154
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 25
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 179
+    },
+    "first_linked_neighbor": {
+      "total": 612,
+      "verified": 484
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

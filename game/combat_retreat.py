@@ -5,10 +5,12 @@ from dataclasses import dataclass
 
 from counters.counter_faces import flipped_instance, identified_face
 from counters.counter_state import stack_ids
-from game.ground_special_effects import COMMANDO, active_kind
 from game.sea_ice import reviewed_surface, sea_ice_conditions
 from game.soviet_opening import campaign_stacking
+from rules.airborne import ground_airborne_markings
+from rules.movement import ground_unit_is_commando
 from rules.sea_ice import FULL_ICE
+from rules.national_operations import german_ground
 from rules.soviet_special_units import is_dovator
 
 
@@ -22,7 +24,8 @@ class RetreatChoice:
 class CombatRetreatPlan:
     """Stage choices without moving any live counter until the entire DR is settled."""
 
-    def __init__(self, view, attack_id, target, defender_side, definitions, defenders, *, result="DR", losses=None, hold=False):
+    def __init__(self, view, attack_id, target, defender_side, definitions, defenders, *, result="DR", losses=None,
+                 hold=False, ignore_zoi=()):
         self.view = view
         self.attack_id = attack_id
         self.target = target
@@ -35,6 +38,7 @@ class CombatRetreatPlan:
         self.hold = hold
         self.advance_allowed = not hold
         self.losses = losses
+        self.initial_eliminations_staged = False
         if losses is not None:
             for change in losses["counter_changes"]:
                 if change["after"] is None:
@@ -45,6 +49,12 @@ class CombatRetreatPlan:
         self.current = None
         self.paths = {uid: [self.original[uid]["hex_key"]] for uid in defenders}
         self.effects = {uid: [] for uid in defenders}
+        self.ignore_zoi = set(ignore_zoi)
+
+    def clears_organic_defence(self):
+        decisive = getattr(self, "decisive", None)
+        return (decisive["loss_side"] == "defender" or decisive.get("defender_retires", False)
+                if decisive is not None else not self.hold)
 
     def stacking(self, unit, destination, face=None):
         entries = []
@@ -67,9 +77,15 @@ class CombatRetreatPlan:
         definition = self.definitions[unit["type_id"]]
         assignment = unit.get("face_assignment") or definition
         face = identified_face(unit, assignment, self.view.counter_project_dir)
+        ratings = definition.get("ground", {}).get(face, {})
+        kind = ratings.get("unit_type_override") or definition.get("unit_type")
+        if definition.get("review_status") == "Verified" and (kind == "Fortified Region (UR)"
+                                                               or ratings.get("format") == "Coastal defense"):
+            return [RetreatChoice(None, "no legal retreat")]
         other = "back" if face == "front" else "front"
         faces = definition.get("faces", {})
-        commando = definition.get("review_status") == "Verified" and active_kind(definition, face) == COMMANDO
+        commando = ground_unit_is_commando(*ground_airborne_markings(definition, face))
+        german = german_ground(definition)
         ignores_axis_zoi = self.side == "allied" and is_dovator(definition)
         can_reduce = (assignment.get("back_appearance") == "Printed image"
                       and faces.get(face, {}).get("status") == "Full strength"
@@ -78,10 +94,12 @@ class CombatRetreatPlan:
         uncertain = False
         context = {"definitions": self.definitions, "mode": "Tactical", "ezoi": {}, "unit_side": self.side,
                    "retreat_check": True}
+        zoi_units = self.units
         ice = sea_ice_conditions(self.view, self.turn["game_turn"])
-        if self.losses is not None or self.result in ("AE", "EX", "HX", "DE", "DA"):
+        if self.losses is not None or self.ignore_zoi or self.result in ("AE", "EX", "HX", "DE", "DA"):
             context["enemy_ground_hexes"] = self.view.enemy_ground_hexes(self.side, self.definitions, units=self.units)
-            context["zoi_units"] = self.units
+            zoi_units = {uid: unit for uid, unit in self.units.items() if uid not in self.ignore_zoi} if self.ignore_zoi else self.units
+            context["zoi_units"] = zoi_units
         for key, side in self.view.movement_neighbors(origin, {}):
             if key in self.paths[uid]:
                 continue
@@ -94,7 +112,7 @@ class CombatRetreatPlan:
                 if not any(kind.endswith("RR") or kind.endswith("Road") for kind in connecting):
                     continue
             residents = stack_ids(self.units, key)
-            empty_for_commando = commando and all(
+            empty = all(
                 self.definitions.get(self.units[resident_id]["type_id"], {}).get("counter_category") == "Marker"
                 for resident_id in residents
             )
@@ -112,14 +130,16 @@ class CombatRetreatPlan:
                 continue
             if key not in context["ezoi"]:
                 context["ezoi"][key] = (
-                    self.view.get_hex_ezoi_level(key, self.side, units=self.units) if "zoi_units" in context
+                    self.view.get_hex_ezoi_level(key, self.side, units=zoi_units) if "zoi_units" in context
                     else self.view.get_hex_ezoi_level(key, self.side)
                 )
-            commando_exception = empty_for_commando and context["ezoi"][key] != "None"
-            enemy_zoi = context["ezoi"][key] != "None" and not (commando_exception or ignores_axis_zoi)
+            level = context["ezoi"][key]
+            commando_exception = commando and empty and level in ("Reduced", "Full")
+            german_exception = german and empty and level == "Reduced"
+            enemy_zoi = level != "None" and not (commando_exception or german_exception or ignores_axis_zoi)
             if enemy_zoi and not allow_ezoi:
                 continue
-            step_context = {**context, "ignore_zoi_cost": True} if empty_for_commando else context
+            step_context = {**context, "ignore_zoi_cost": True} if commando_exception or german_exception else context
             if ice.get(origin) in FULL_ICE:
                 if reviewed_surface(self.view, key) not in ("Land", "Mixed land/water"):
                     continue

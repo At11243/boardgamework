@@ -7,16 +7,57 @@ from uuid import uuid4
 from counters.counter_faces import validate_assignment
 from counters.counter_state import restore_units, valid_setup_location
 from rules import to_fraction, validate_roll, validate_attack_result, validate_turn_state
+from rules.grand_campaign_arrivals import (LENINGRAD_PORT, LENIN_BATTALION, LENIN_LINK, LENIN_REFERENCE, LENIN_SITE,
+                                          OB_NAVAL_READINESS, READINESS_ORDERS, SOVIET_JUNE_II, STRASHNY_COMMISSION, STRASHNY_TYPE,
+                                          complete_opening_naval_readiness, require_lenin_at_liepaja)
+from rules.naval_air_spotting import AIR_SPOTTING, validate_air_spotting
+from rules.air_engagement import formation_loss_disposition, night_formation, replay_engagement
+from rules.carrier_air import cap_orders
+from rules.antiaircraft import (HEAVY_AA_MODE, ORGANIC_AA_DESTROYED, bombing_aa_payload, organic_aa, organic_ground_strength,
+                                replenish_naval_aa, validate_aa_fire)
+from rules.naval_air_strike import (
+    NAVAL_AIR_STRIKE, aerial_torpedo_points, carrier_strike_loss_disposition, naval_bombing_points, naval_deck_launches, naval_flights,
+    recorded_air_supply, require_attempt_slot,
+    rolled_aerial_torpedoes, rolled_naval_bombing,
+    validate_attack as validate_naval_air_result, validate_naval_flight,
+)
+from rules.combat_sequence import (CARPET, CARPET_REVIEW, COMBAT_ORDER, DECLARE, SUPPORT, carpet_factors,
+                                   carpet_incidents, combat_orders, validate_carpet_review,
+                                   isolation_findings, validate_combat_history, validate_combat_order)
+from rules.movement_sequence import NAVAL_ORDER_WINDOWS, ORDER, PURSUIT, RAIDS, validate_movement_history, validate_order
+from rules.turn_handoff import (AIR_LOSS_SOURCES, AIR_RECOVERY, AIR_RETURN, END_TURN, HANDOFF_OPENED, TURN_END_REVIEW,
+                                validate_end_review, validate_handoff_history, validate_opened, validate_recovery, validate_roster)
+from rules.foundations import OPTIONAL_RULES_CHANGE, OPTIONAL_RULES_REGISTRY, change_optional_rules, effective_option
+from rules.initial_phase import (INITIAL_ADMIN, INITIAL_OFFENSIVE_PURPOSES, NAVAL_AIR_ASSIGNMENT,
+                                 validate_initial_review, validate_naval_air_assignment)
+from rules.campaign_identity import IDENTITY_REVIEW, validate_identity_review
 from rules.combat_odds import (
     DECISIVE_GROUND_RESULTS, GROUND_CRT_COLUMNS, decisive_loss_side, exchange_loss,
-    ground_combat_losses, ground_combat_result, ground_combat_row,
+    ground_combat_losses, ground_combat_odds, ground_combat_result, ground_combat_row,
 )
+from rules.combat_modifiers import interdicted_combat_supply
 from rules.hex_control import SIDES
 from rules.field_fortifications import FIELD_EVENT, FIELD_PHASE, FieldFortificationLedger, field_contribution
+from rules.factory_supply import charge_isolated_factory, factory_supply_scale, validate_factory_supply_history
+from rules.port_capture import (PORT_RESTORATION, PORT_SHIPPING, TRANSPORT_TYPES, demolition_result, port_capture,
+                                released_shipping, shipping_outcomes)
+from rules.fortification_state import FORT_STATUS, FortificationLedger, bombing_hits, legacy_bombing_suppression
+from rules.airborne_plans import (active_breakdown, active_plans, assigned_drop_sites, formation_identity,
+                                 reinforcement_options, validate_airborne_batches)
+from rules.engineer_support import (CONSTRUCTION, RIVER_HQ_OPERATIONS, SUPPORT_OPERATIONS, active_engineer_support, beach_delivery_limit,
+                                    support_points)
+from rules.engineering import (BRIDGE_OPERATIONS, BRIDGE_SABOTAGE, ENGINEERING_EVENT, FACILITY_WORK, FORMATION_EVENT, FORMATION_PHASES,
+                               GROUND_WORK, INDUSTRIAL_WORK, NAVAL_ENGINEERING_FACILITIES, ROAD_STAGES, WORK_OPERATIONS,
+                               engineering_bai_cost, production_hits, slave_labour_allowance, validate_project_history)
 from rules.logistics import air_supply_available, infantry_air_stock, logistics_delta, supply_balances
+from rules.supply_profiles import (SUPPLY_FUND, SUPPLY_PROFILE, SUPPLY_RAIL, SUPPLY_USE, SupplyProfileLedger,
+                                   air_dropped_general, validate_system_event)
+from rules.terminal_supply import TERMINAL_EMPLACEMENT, TERMINAL_TRANSIT, terminal_work
+from rules.resources import RESOURCE_EVENT, ownership_changes, validate_capture_stamp, validate_port_delivery, validate_resource_event
 from rules.amphibious_evacuation import (EVACUATION, EVACUATION_INITIAL, abandoned_equipment, capture_equipment,
                                           evacuation_beach_key, evacuation_booking, evacuation_equipment, evacuation_freight)
 from rules.national_operations import (
+    active_operations_srp,
     LENINGRAD_CORE, check_dkm_departure, record_dkm_departure, validate_dkm_departure,
     validate_national_operation, validate_national_operation_history,
 )
@@ -40,14 +81,17 @@ from rules.soviet_guards import (
 )
 from rules.ground_reconnaissance import GROUND_RECCE, recce_outcome
 from rules.partisans import PARTISAN_ACTION, PARTISAN_ALLOCATION, SOVIET_PARTISAN_IDS, partisan_shipping_damage, raid_outcome
-from rules.national_surrender import (NATIONAL_SURRENDER, SURRENDER_RESULTS, closed_replacement_nation,
+from rules.national_surrender import (FINNISH_TERRITORIAL_DECISIONS, NATIONAL_SURRENDER, SURRENDER_RESULTS, closed_replacement_nation, finnish_internment,
                                       national_terms, naval_disposition, validate_government_history)
 from rules.strategic_strike import (OTHER_ENGINEERING_EVENTS, STRATEGIC_STRIKE, flight_factors, oil_damage,
                                     oil_strike_hits, strategic_after_defense, targeted_factors, validate_strategic_history)
-from rules.romanian_defection import (ROMANIAN_DEFECTION, ROMANIAN_NAMES, replacement_blackout,
+from rules.national_defection import (DEFECTION_NAMES, FINNISH_DECISION, FINNISH_RETREAT, finnish_rejection_result, replacement_barred,
+                                       validate_finnish_decision_history)
+from rules.romanian_defection import (ROMANIAN_DEFECTION,
                                       romanian_campaign_state, romanian_conditions, romanian_result, romanian_roll)
 from rules.ground_intelligence import GROUND_NIM, GROUND_NIM_CONTACT, GROUND_NIM_ROWS, NIM_PHASE as GROUND_NIM_PHASE, ground_nim_allowance
-from rules.barbarossa_victory import VICTORY_EVENT, VICTORY_FIRST, VICTORY_LAST, victory_award, victory_date, victory_level
+from rules.barbarossa_victory import (AGREED_WINNERS, REVIEWED_CAPTURE_BONUSES, VICTORY_EVENT, VICTORY_FIRST, VICTORY_LAST,
+                                     victory_award, victory_date, victory_level)
 from rules.stack_reveals import STACK_REVEAL
 from rules.soviet_special_units import SKI_CONVERSION_CITIES, SKI_CONVERSION_PAIRS, SOVIET_SKI_CONVERSION, SOVIET_SPECIAL_ACTION
 from rules.soviet_recovery import FoodEffects, SOVIET_MANPOWER, SOVIET_RECOVERY, WEATHER_STAGES, SovietRecoveryLedger, manpower_credit
@@ -58,6 +102,16 @@ from rules.soviet_naval_maintenance import (
     naval_wear_limit,
 )
 from rules.norway_ssf import NORWAY_SSF_LOSS, norway_ssf_pending, norway_ssf_replacement
+from rules.submarine_patrol import (PATROL_MODES, SUBMARINE_PATROL, coverage as submarine_coverage,
+                                    range_limit as submarine_range_limit, refit_release, shadow_contacts, validate_encounter_result,
+                                    contact_legs, coordination_candidate, coordination_open, patrol_group_leg,
+                                    patrol_members, patrol_updates, survivor_patrol, update_pair)
+from rules.naval_dispersal import NAVAL_DISPERSAL, choose_excluded, combat_manifests, dispersed_arms, reserve_evasion
+from rules.naval_divisions import DIVISION_ROUND, DIVISION_SPLIT, after_division_split, divisions_for_round, run_division_round
+from rules.carrier_air import (
+    CARRIER_AIR, carrier_air_outcome, deck_fuel, deck_load, eligible_deck_aircraft, operating_deck_capacity, require_ready_deck,
+)
+from rules.air_asw import AIR_ASW, validate_air_asw_dice
 from rules.national_politics import (
     SWEDISH_RAIL_CONCESSION, campaign_month, swedish_concession_state, swedish_transit_charge,
     validate_swedish_concession,
@@ -67,36 +121,47 @@ from rules.air_supply import air_supply_capacity, drop_groups
 from rules.air_replacements import SOVIET_AIR_PRODUCTION, arp_spend, loss_credit, soviet_air_factory_credit
 from rules.close_air_support import CAS_PHASE, cas_after_defense, cas_ceiling, cas_factors
 from rules.airbase_strike import AIRBASE_ATTACK_PHASE, strike_factors, strike_hits
-from rules.airborne import AIRBORNE_PLANNING, AIRBORNE_WINDOW, disruption_result, occupied_airborne_site, parachute_capacity
+from rules.airborne import (AIRBORNE_PLANNING, AIRBORNE_WINDOW, CRASH_WINDOWS, airborne_crash_capture, disruption_result, landing_disrupted,
+                            glider_capacity, glider_recovery_slots, occupied_airborne_site, parachute_capacity,
+                            AMPHIBIOUS_SURPRISE, glider_tug_gsp_capacity)
 from rules.airborne import surprise_combat_drm, surprise_modifier
 from rules.tactical_surprise import commando_modifier, ground_surprise_drm
 from rules.infrastructure_strike import (
-    INFRASTRUCTURE_PHASES, PortDamage, infrastructure_hits, port_capacity, port_hit_total, port_repair_rate,
+    INFRASTRUCTURE_PHASES, PortDamage, infrastructure_hits, port_hit_total, port_repair_rate,
 )
+from rules.interdiction import BAI_KINDS, BAI_MOVE_COST, BAI_RAIL_COST, bai_ceiling, bai_delivery
+from rules.air_weather import reviewed_ground_bombing_scale, reviewed_sea_bombing_scale
 from rules.rail_marshalling import YARD_CITY_LIMITS, yard_hits_remaining, yard_impact, yard_repair_cost
-from rules.naval_task_groups import (apply_sea_route_review, naval_segment, naval_zone_cost, require_reviewed_route,
-                                     cruising_allowance, finish_cruising_leg, group_station_cost, reorganized_groups, require_depleted_return,
-                                     fuel_available, search_sailing, sea_time_available, surface_group_type, with_fuel)
+from rules.naval_task_groups import (ESCORT_GROUP, apply_sea_route_review, escort_group_formation, naval_segment,
+                                     naval_zone_cost, require_reviewed_route,
+                                     cruising_allowance, finish_cruising_leg, group_station_cost, hold_station, reorganized_groups, require_depleted_return,
+                                     fuel_available, search_sailing, sea_time_available, surface_group_type, with_fuel,
+                                     joint_contact_stop, validate_joint_sailing_row, validate_joint_sailings)
 from rules.naval_ras import capital_ras_transfer, oiler_stock, replenish_receiver, replenish_torpedoes
 from rules.naval_night import contingent_day_torpedoes, night_effects, night_opening, polar_night_check
-from rules.naval_gunfire import support_position, support_strength
+from rules.naval_gunfire import (BOMBARDMENT_TARGETS, allocate_bombardment, bombardment_hits, gunfire_targets,
+                                recorded_bombardments, support_factors, support_position, support_strength)
 from rules.coastal_defence import (
     COASTAL_SUPPLY_OPERATIONS, COASTAL_SUPPLY_STATES, CoastalSupplyLedger, coastal_fire_result, coastal_gunnery_drms,
-    coastal_torpedo_result, validate_coastal_torpedo_orders,
+    coastal_range_exception, coastal_torpedo_result, validate_coastal_torpedo_orders,
 )
 from rules.coastal_artillery import COASTAL_EMPLACEMENT_PHASE, emplacement_transition
 from rules.naval_cargo import convoy_booking, convoy_load, embarked_points, surviving_srp
 from rules.convoy_scatter import escort_evasion, scatter_gunnery, scatter_losses, scatter_manifest, scattering_light
-from rules.naval_spotting import CoastalWatchContacts, coastal_watcher_result, spotting_chart_modifiers, surface_spotting
-from rules.naval_intelligence import NIM_KINDS, NIM_PHASE, NavalIntelligenceContacts, nim_kind, nim_result
+from rules.naval_spotting import (CoastalWatchContacts, coastal_watcher_result, floatplane_coverage, floatplane_drm,
+                                 floatplane_leg, spotting_chart_modifiers, surface_spotting)
+from rules.naval_intelligence import NIM_KINDS, NIM_PHASE, NavalIntelligenceContacts, nim_kind, nim_result, nim_submarine_allowance
+from rules.naval_ice import NAVAL_ICE_REVIEW, icebreaker_review, icebreaker_use, winter_route_zones
+from rules.arctic_sorties import ARCTIC_TURNAROUND, cleared_turnarounds, guided_aircraft_used, interception_count, turnaround_debit
 from rules.naval_combat import (
-    HIT_POINTS, RANGE_BANDS, SURFACE_SHIPS, change_range, critical_hits, evaded_attack_pairs, gunnery_columns, gunnery_critical_required,
+    valid_hull_hits, fall_of_shot_orders, fall_of_shot_drm, fall_of_shot_fuel,
+    HIT_POINTS, RANGE_BANDS, SEA_EFFECTS_DRM, SURFACE_SHIPS, change_range, critical_hits, evaded_attack_pairs, gunnery_columns, gunnery_critical_required,
     gunnery_range, gunnery_result, maneuver_efficiencies, maneuver_efficiency_drm,
     naval_success, planned_group_salvos, planned_surface_salvos, surface_gunnery_drms, torpedo_allocation,
-    torpedo_damage, transit_round_status,
+    torpedo_damage, torpedo_ship_orders, transit_round_status,
     transit_weather_effects,
 )
-from rules.naval_service import (DOCKYARD_INITIAL, EMERGENCY_SUPPORT, GAME_TURN_SERVICE, MAGAZINE_CHARGES,
+from rules.naval_service import (CAPITAL_SHIPS, MAJOR_COMBATANTS, DOCKYARD_INITIAL, EMERGENCY_SUPPORT, GAME_TURN_SERVICE, MAGAZINE_CHARGES,
                                  MAJOR_DOCKYARD_OWNERS, SERVICE_FACILITIES, SERVICE_KINDS, complete_service,
                                  dockyard_capacity_check, dockyard_repair_hits, emergency_capability, emergency_return_due,
                                    fuel_damage_duration, refuel_duration,
@@ -104,12 +169,17 @@ from rules.naval_service import (DOCKYARD_INITIAL, EMERGENCY_SUPPORT, GAME_TURN_
                                    prepare_cruising_leg, require_full_departure_ammunition, service_ready, transit_counter_result)
 from rules.movement import MOVEMENT_MODE_MULTIPLIERS
 from rules.sea_ice import FULL_ICE, ICE_CONDITIONS, ICE_MOVEMENT_PHASES, ice_survives
-from rules.air_operations import AIR_TRANSFER_PHASE, WING_SIZES, operational_air_capacity
+from rules.air_operations import AIR_TRANSFER_PHASE, WING_SIZES, airbase_loss_disposition, operational_air_capacity, u3_atac_modifier
 from rules.air_defense import air_to_air_result, antiaircraft_result
 from rules.air_transport import airlift_group_cost
-from rules.opening_setup import PORT_BASING_CAPACITY, validate_fortified_region_event
+from rules.airlift_aa import airlift_loss_disposition, validate_airlift_route
+from rules.airlift_interception import airlift_atac_disposition, validate_airlift_atac
+from rules.opening_setup import PORT_BASING_CAPACITY, on_map_location_id, validate_fortified_region_event
 from rules.overrun import OVERRUN_WINDOWS, july_shock_review, opening_shock_odds, opening_shock_usage, overrun_loss, overrun_odds
 from rules.rail import BRIDGE_RULINGS, GAUGES, RAIL_EVENTS, RAIL_POINTS, RAIL_TYPES, rail_trip_cost
+from rules.strategic_map import (BASE_TYPES, STRATEGIC_EVENTS, STRATEGIC_RAIL_MOVE, STRATEGIC_REVIEW, STRATEGIC_SWITCH,
+                                 port_anchor, rail_spending, rail_transfer_result, strategic_rate,
+                                 validate_history as validate_strategic_map_history)
 from rules.river_movement import (FERRY_COSTS, RIVER_ALLOWANCE, RIVER_FERRY, RIVER_MOVE, RIVER_MOVEMENT_PHASE,
                                   RIVER_SUPPORT, RIVER_SUPPORT_PHASE, RIVER_SUPPORT_FACTORS, WATER_REACHES,
                                   river_edge_cost, river_movement_history, river_support_history)
@@ -122,47 +192,57 @@ from rules.river_operations import (RIVER_OPERATION, RSP_POOL, remaining_river_c
 from rules.rail_capacity import (CAPACITY_EVENT, CHART_NETWORKS, SOVIET_FACTORY_EVACUATION, SOVIET_RAIL_CAPTURE,
                                  SOVIET_FACTORY_CAPTURE, SOVIET_RAIL_TRANSFER, CapacityLedger, compact_networks,
                                  extend_journey, valid_network)
-from rules.replacements import (BRANCHES, CARRIED_REDUCED, FACTORY_SRP_PRODUCTION, LOSS_ACTIONS, REPLACEMENT_ACTIONS,
+from rules.foreign_aid import AID_PHASES, AID_RATES, FOREIGN_AID, aid_air_scope, aid_quantity, aid_scope, apply_aid
+from rules.replacements import (BRANCHES, CARRIED_REDUCED, DEAD_PILE_TRANSFER, FACTORY_SRP_PRODUCTION, LOSS_ACTIONS, NATIONAL_SRP_POOL,
+                                REPLACEMENT_ACTIONS, SCHEDULED_SRP_RECEIPT, SRP_SHIPMENT, receipt_date, reinforcement_date,
                                 SOVIET_SRP_FACTORIES, cargo_replacement_losses, casualty_window, combat_credit, donation_amounts, loss_disposition, rebuild_cost,
                                 soviet_factory_credit)
 from rules.replacements import amounts as replacement_amounts
 from rules.water_transport import (OPEN_WATER, RAIL_FERRIES, WATERWAYS, WATER_EVENTS, WATER_SERVICE, WATER_DAMAGE, WATER_MOVE,
                                    WATER_CARGO, WATER_KINDS, WaterLedger, ferry_load, river_mp)
-from rules.supply import collapse_modifiers, pending_collapse, supply_marker_status, validate_collapse_check
+from rules.supply import collapse_modifiers, pending_collapse, supply_marker_status, validate_collapse_check, validate_supply_marker
+from rules.national_supply import SOURCE_ROSTER, validate_source_roster
+from rules.turn_progress import TURN_REMINDER, reminder_window, validate_reminder
 from rules.turn_sequence import (
-    PHASE_END_STACKING_SUBSTEPS, advance_turn_state, apply_initiative_check, current_substep, initiative_required,
-    initiative_rule, pending_ground_attacks, phasing_side, record_cleared_overrun, record_ground_combat_complete,
+    PHASE_END_STACKING_SUBSTEPS, advance_turn_state, apply_initiative_check, can_choose_fog, current_substep, initiative_required,
+    initiative_rule, non_phasing_side, pending_ground_attacks, phasing_side, record_cleared_overrun, record_ground_combat_complete,
 )
 
-COUNTER_ACTIONS = ("place", "flip", "move", "ground_supply", "detrain")
+COUNTER_ACTIONS = ("place", "flip", "move", "ground_supply", "detrain", "movement_profile")
 GROUND_MOVEMENT_EVENTS = ("stack_move", "motor_breakdown")
 AIR_MOVEMENT_EVENTS = ("air_transfer", "air_transport", "air_supply")
-FACILITY_COUNTER_EVENTS = ("airbase_operation", "naval_task_group", "naval_transit", "naval_port_service", "naval_refuel",
-                           "air_rebuild", "close_air_support", "naval_reorganize", "naval_ras", "naval_cargo",
+FACILITY_COUNTER_EVENTS = (SUPPLY_USE, TERMINAL_EMPLACEMENT, TERMINAL_TRANSIT, PORT_RESTORATION, PORT_SHIPPING, ARCTIC_TURNAROUND, SUBMARINE_PATROL, AIR_ASW, "airbase_operation", CARRIER_AIR, "naval_task_group", "naval_transit", DIVISION_ROUND, DIVISION_SPLIT, "naval_port_service", "naval_refuel", OB_NAVAL_READINESS,
+                           "reinforcement_arrival",
+                           "air_rebuild", "glider_arp_replace", "close_air_support", CARPET, NAVAL_AIR_STRIKE, AIR_RECOVERY, "naval_reorganize", "naval_ras", "naval_cargo",
                            "airbase_strike", "convoy_engagement", "infrastructure_strike", "airborne_plan", "airborne_drop",
-                           "naval_gunfire", "yard_repair", "port_repair", "coastal_fire", "coastal_emplacement", "coastal_supply",
+                           "naval_gunfire", "yard_repair", "port_repair", "coastal_fire", "coastal_emplacement", "coastal_supply", FORT_STATUS,
                            "airborne_assault_result", "airborne_surprise", "ground_surprise", "sea_ice_survival", "sea_ice_thaw",
                            NORWAY_SSF_LOSS, SOVIET_FACTORY_COMMISSION, SOVIET_FACTORY_CAPTURE, SOVIET_POCKET_SURRENDER,
                            FACTORY_RECONSTRUCTION, SOVIET_MANPOWER, GUARDS_CONVERSION, SOVIET_SPECIAL_ACTION,
                            SOVIET_SKI_CONVERSION, GROUND_RECCE, GUARDS_FORMATION, PARTISAN_ACTION, PARTISAN_ALLOCATION, STACK_REVEAL,
-                           NATIONAL_SURRENDER, STRATEGIC_STRIKE, ROMANIAN_DEFECTION, RIVER_MOVE, RIVER_SUPPORT, RIVER_FERRY,
+                           NATIONAL_SURRENDER, STRATEGIC_STRIKE, *STRATEGIC_EVENTS, *DEFECTION_NAMES, FINNISH_RETREAT, RIVER_MOVE, RIVER_SUPPORT, RIVER_FERRY,
                            RIVER_CARGO, RIVER_ASSAULT_RESULT, RIVER_DAMAGE, RIVER_REPAIR, RIVER_OPERATION, EVACUATION)
-AIR_REPLACEMENT_EVENTS = ("air_arp_post", "air_arp_receipt", "air_rebuild", "air_arp_schedule", "air_wing_allowance",
-                          SOVIET_AIR_PRODUCTION)
+AIR_REPLACEMENT_EVENTS = ("air_arp_post", "air_arp_receipt", "air_rebuild", "glider_arp_replace", "air_arp_schedule", "air_wing_allowance",
+                          "air_arp_transfer", SOVIET_AIR_PRODUCTION)
 COMBAT_TURN_ACTIONS = ("combat_declaration", "combat_completion")
 EVENT_ACTIONS = (
-    "dice_roll", "attack_result", "turn_advance", "weather_roll", "initiative_check",
-    "hex_ownership", "combat_losses", "combat_retreat", "supply_collapse", "supply_batch",
+    RESOURCE_EVENT,
+    ORDER, AIR_SPOTTING, NAVAL_DISPERSAL, COMBAT_ORDER, CARPET_REVIEW, TURN_END_REVIEW, HANDOFF_OPENED, TURN_REMINDER, SOURCE_ROSTER,
+    SUPPLY_PROFILE, SUPPLY_FUND, SUPPLY_RAIL,
+    "dice_roll", "attack_result", "turn_advance", "weather_roll", "subzone_weather", "regional_ice_roll", "regional_ice_apply",
+    "initiative_check", OPTIONAL_RULES_CHANGE,
+    NAVAL_AIR_ASSIGNMENT,
+    "hex_ownership", "combat_losses", "combat_retreat", "supply_collapse", "supply_batch", IDENTITY_REVIEW,
     "supply_logistics", "soviet_attack_on_finland", "swedish_transit", "swedish_dominance", "national_operation", SWEDISH_RAIL_CONCESSION,
     ORANIENBAUM_SUPPLY, ROAD_OF_LIFE_REVIEW,
     OPENING_AIR_REVIEW, ORDER_227, ORDER_270, STAVKA_WITHDRAWAL, *BAKU_EVENTS, SOVIET_NAVAL_MAINTENANCE,
     SOVIET_CAMPAIGN_REVIEW, SOVIET_RECOVERY,
     "axis_rail_boundary", "combat_advance", "opening_ur", *COMBAT_TURN_ACTIONS,
     "reaction_overrun", "combat_decisive", "combat_stavka", "ground_overrun", FIELD_EVENT, *REPLACEMENT_ACTIONS, *RAIL_EVENTS, *WATER_EVENTS,
-    *GROUND_MOVEMENT_EVENTS, *AIR_MOVEMENT_EVENTS, "ownership_ruling", "sea_ice_review", "air_readiness",
-    "air_aa_review", "air_atac_review", "infantry_air_stock", "air_arp_post", "air_arp_receipt",
-    "air_arp_schedule", "air_wing_allowance", SOVIET_AIR_PRODUCTION,
-    "sea_route_review", "naval_spotting", "coastal_watch", "naval_nim", "nim_contact",
+    *GROUND_MOVEMENT_EVENTS, *AIR_MOVEMENT_EVENTS, FORMATION_EVENT, ENGINEERING_EVENT, "ownership_ruling", "sea_ice_review", "air_readiness",
+    "air_aa_review", "air_atac_review", HEAVY_AA_MODE, ORGANIC_AA_DESTROYED, "infantry_air_stock", "air_arp_post", "air_arp_receipt",
+    "air_arp_schedule", "air_wing_allowance", "air_arp_transfer", SOVIET_AIR_PRODUCTION, FOREIGN_AID,
+    "sea_route_review", NAVAL_ICE_REVIEW, "naval_spotting", "coastal_watch", "naval_nim", "nim_contact",
     GROUND_NIM, GROUND_NIM_CONTACT, VICTORY_EVENT, *FACILITY_COUNTER_EVENTS,
 )
 
@@ -187,18 +267,9 @@ def validate_ownership_changes(changes, canonical_key=tuple, hexes=None, *, allo
         if (any(field not in change or change[field] not in sides
                 for field in ("before", "after")) or change["before"] == change["after"]):
             raise ValueError("Invalid hex ownership transition.")
+        validate_capture_stamp(change)
         change["key"] = list(key)
     return changes
-
-
-def ownership_changes(entry):
-    if entry["kind"] == "hex_ownership":
-        return entry["payload"]
-    if entry["kind"] in ("combat_advance", "combat_retreat", "combat_decisive", "combat_stavka", "ground_overrun", "stack_move",
-                         "ownership_ruling", "airborne_drop", "airborne_assault_result", NATIONAL_SURRENDER, ROMANIAN_DEFECTION,
-                         RIVER_CARGO, RIVER_ASSAULT_RESULT):
-        return entry["payload"].get("ownership_changes", [])
-    return entry.get("ownership_changes", []) if entry["kind"] == "move" else []
 
 
 def validate_ownership_ruling(row, canonical_key=tuple, hexes=None):
@@ -289,7 +360,10 @@ def validate_ground_movement_event(kind, row, canonical_key=tuple, hexes=None):
             if prior.get("window") != window:
                 prior = {}
             charge = to_fraction(change.get("mp"))
-            if (charge <= 0 or movement.get("mode") not in modes
+            minimum = "terrain_mp" in change
+            if (charge < 0 or not minimum and charge == 0
+                    or minimum and (prior or to_fraction(change["terrain_mp"]) <= charge)
+                    or movement.get("mode") not in modes
                     or prior and prior["mode"] != movement["mode"]):
                 raise ValueError("Invalid mode or MP charge for a stack step.")
             expected.update(hex_key=after["hex_key"], stack_order=after["stack_order"],
@@ -330,6 +404,13 @@ def field_site(raw, canonical_key=tuple, hexes=None):
     return key
 
 
+def validate_campaign_identity_event(row, canonical_key):
+    row = validate_identity_review(row)
+    if row["operation"] == "access":
+        row["key"] = list(field_site(row["key"], canonical_key))
+    return row
+
+
 def validate_sea_ice_review(row, canonical_key=tuple, hexes=None):
     if (not isinstance(row, dict) or type(row.get("game_turn")) is not int or row["game_turn"] < 1
             or not isinstance(row.get("ruling"), str) or not row["ruling"].strip()
@@ -344,18 +425,29 @@ def validate_air_readiness(row, canonical_key=tuple, hexes=None):
             or not isinstance(row.get("aircraft"), list)):
         raise ValueError("Record the airbase, side and availability evidence.")
     validate_collapse_check({"player_turn": row.get("player_turn"), "u3_rolls": 0})
-    capacity = operational_air_capacity(row.get("capacity"), row.get("hits"))
-    selected, total = set(), to_fraction(0)
+    water_only = row.get("water_only", False)
+    capacity = operational_air_capacity(row.get("capacity"), row.get("hits"), row.get("supply_status"), water_only=water_only)
+    selected, total, water_total = set(), to_fraction(0), to_fraction(0)
     for aircraft in row["aircraft"]:
         if not isinstance(aircraft, dict) or not isinstance(uid := aircraft.get("unit_id"), str) or not uid or uid in selected:
             raise ValueError("Availability must refer to distinct aircraft counters.")
         wings = to_fraction(aircraft.get("wings"))
-        if wings not in WING_SIZES.values():
+        if (wings not in WING_SIZES.values() or type(aircraft.get("towed", False)) is not bool
+                or type(aircraft.get("port_floatplane", False)) is not bool
+                or water_only and not aircraft.get("port_floatplane")
+                or aircraft.get("towed") and aircraft.get("port_floatplane")):
             raise ValueError("Record a reviewed Wing or Squadron for each available aircraft counter.")
         selected.add(uid)
-        total += wings
+        if not aircraft.get("towed") and not aircraft.get("port_floatplane"):
+            total += wings
+        if aircraft.get("port_floatplane"):
+            water_total += wings
     if total > capacity:
         raise ValueError("The aircraft exceed the airbase's launch capacity.")
+    if "water_capacity" in row:
+        supported = to_fraction(row["water_capacity"])
+        if not water_only or supported < 0 or (2 * supported).denominator != 1 or water_total > supported:
+            raise ValueError("Record at most one ready squadron per reviewed DAV.")
     return {**row, "site": list(field_site(row.get("site"), canonical_key, hexes))}
 
 
@@ -368,9 +460,28 @@ def validate_air_transfer(row, canonical_key=tuple, hexes=None):
         raise ValueError("Invalid air transfer phase.")
     validate_collapse_check({"player_turn": window[:2], "u3_rolls": 0})
     distance = row.get("distance")
-    if type(distance) is not int or not 0 < distance <= 6 * to_fraction(row.get("printed_range")):
+    tow = row.get("tow")
+    if "tow" in row and (not isinstance(tow, dict) or tow.get("tug_type") != "T" or tow.get("glider_type") != "G"
+                         or to_fraction(tow.get("wings")) not in (Fraction(1, 2), 1)):
+        raise ValueError("Record an equal-sized Type T tug and Type G glider.")
+    maximum = to_fraction(row.get("printed_range")) * (Fraction(3, 2) if tow else 6)
+    if type(distance) is not int or not 0 < distance <= maximum:
         raise ValueError("The transfer distance exceeds the recorded aircraft range.")
-    change = row.get("counter_change")
+    change = validate_transfer_counter(row.get("counter_change"), window, canonical_key, hexes)
+    if tow:
+        glider = validate_transfer_counter(tow.get("glider"), window, canonical_key, hexes)
+        if (glider["unit_id"] == change["unit_id"] or any(
+                tuple(glider[field]["hex_key"]) != tuple(change[field]["hex_key"])
+                for field in ("before", "after"))
+                or glider["after"]["air_base"] != change["after"]["air_base"]
+                or glider["after"]["stack_order"] != change["after"]["stack_order"] + 1
+                or glider["before"].get("glider_recovery_turn", 0) > window[0]):
+            raise ValueError("The ready glider must transfer with its tug between the same two bases.")
+        row = {**row, "tow": {**tow, "glider": glider}}
+    return {**row, "counter_change": change}
+
+
+def validate_transfer_counter(change, window, canonical_key, hexes):
     if not isinstance(change, dict) or not isinstance(uid := change.get("unit_id"), str):
         raise ValueError("An air transfer needs the aircraft's counter snapshots.")
     before, after = change.get("before"), change.get("after")
@@ -395,7 +506,7 @@ def validate_air_transfer(row, canonical_key=tuple, hexes=None):
     if hexes is not None:
         before = restore_units([before], canonical_key, hexes)[uid]
         after = restore_units([after], canonical_key, hexes)[uid]
-    return {**row, "counter_change": {**change, "before": before, "after": after}}
+    return {**change, "before": before, "after": after}
 
 
 def validate_air_transport(row, canonical_key=tuple, hexes=None):
@@ -418,28 +529,58 @@ def validate_air_transport(row, canonical_key=tuple, hexes=None):
     if mode_mp != to_fraction(row.get("mode_mp")):
         raise ValueError("The airlift charge does not match the ground movement mode.")
     changes = row.get("counter_changes")
-    if not isinstance(changes, list) or len(changes) != len(loads) + 1:
+    if (not isinstance(changes, list) or len(changes) < len(loads) + 1
+            or "outbound_atac" not in row and len(changes) != len(loads) + 1):
         raise ValueError("An airlift must record the cargo counter and each participating aircraft.")
     checked = []
-    for change in changes:
+    for index, change in enumerate(changes):
         if not isinstance(change, dict) or not isinstance(uid := change.get("unit_id"), str):
             raise ValueError("Invalid airlift counter record.")
         before, after = change.get("before"), change.get("after")
-        if any(not isinstance(unit, dict) or unit.get("unit_id") != uid for unit in (before, after)):
+        snapshots = (before,) if index and ("outbound_aa" in row or "outbound_atac" in row) and after is None else (before, after)
+        if any(not isinstance(unit, dict) or unit.get("unit_id") != uid for unit in snapshots):
             raise ValueError("Airlift snapshots must reference matching counters.")
         if hexes is not None:
             before = restore_units([before], canonical_key, hexes)[uid]
-            after = restore_units([after], canonical_key, hexes)[uid]
+            after = restore_units([after], canonical_key, hexes)[uid] if after is not None else None
         checked.append({**change, "before": before, "after": after})
     cargo, *aircraft = checked
     ids = [change["unit_id"] for change in checked]
-    if len(set(ids)) != len(ids) or ("aircraft_loads" in row and [load.get("unit_id") for load in loads] != ids[1:]):
+    transports = ids[1:1 + len(loads)]
+    if len(set(ids)) != len(ids) or ("aircraft_loads" in row and [load.get("unit_id") for load in loads] != transports):
         raise ValueError("An airlift must record distinct aircraft and their individual loads.")
     before, after = cargo["before"], cargo["after"]
     origin = field_site(before.get("hex_key"), canonical_key, hexes)
-    destination = field_site(after.get("hex_key"), canonical_key, hexes)
+    route, fighter_route, losses, kinds = None, None, {}, {}
+    destination = field_site(row.get("destination", after.get("hex_key")), canonical_key, hexes)
+    if "outbound_aa" in row:
+        route, losses = validate_airlift_route(
+            row["outbound_aa"], transports, origin, destination, row["distance"], row["side"],
+            lambda site: field_site(site, canonical_key))
+    if "outbound_atac" in row:
+        fighter_route, kinds, combat_losses = validate_airlift_atac(
+            row["outbound_atac"], transports, origin, destination, row["distance"], row["side"],
+            lambda site: field_site(site, canonical_key))
+        if set(ids[1 + len(loads):]) != set(kinds):
+            raise ValueError("Record all escort and reached interceptor snapshots.")
+        if route and (route["path"] != fighter_route["path"]
+                      or fighter_route["stopped"] and any(contact["index"] >= fighter_route["stopped"] for contact in route["contacts"])
+                      or not route["arrived"] and any(contact["index"] > route["contacts"][-1]["index"]
+                                                       for contact in fighter_route["contacts"])):
+            raise ValueError("Resolve ATAC before AA at each waypoint and stop after the first disruption.")
+        losses.update(combat_losses)
+    arrived = (route is None or route["arrived"]) and (fighter_route is None or fighter_route["stopped"] is None)
     if origin == destination or type(after.get("stack_order")) is not int or after["stack_order"] < 0:
         raise ValueError("The airlift must land the cargo at a different base.")
+    owners = row.get("ownership_changes", [])
+    if ("water_landing" in row and (row["water_landing"] is not True or owners
+                                    or not all(load.get("floatplane") is True for load in loads))):
+        raise ValueError("A water airlift requires Code F on every transport and a destination already friendly owned.")
+    if owners != []:
+        owners = validate_ownership_changes(owners, canonical_key, hexes)
+    if owners and (not arrived or len(owners) != 1 or tuple(owners[0]["key"]) != destination
+                   or owners[0]["after"] != row["side"] or owners[0]["before"] not in ("axis", "allied")):
+        raise ValueError("An airlift can transfer only its destination to the delivering side.")
     prior = before.get("ground_movement", {})
     if not isinstance(prior, dict):
         raise ValueError("The airlift cargo has an invalid movement ledger.")
@@ -448,19 +589,36 @@ def validate_air_transport(row, canonical_key=tuple, hexes=None):
     if prior and prior.get("mode") != mode:
         raise ValueError("The cargo must retain its committed movement mode.")
     movement = {**prior, "window": window, "mode": mode, "spent": str(to_fraction(prior.get("spent", 0)) + mode_mp)}
-    if before.get("entrained") or after != {**before, "hex_key": after["hex_key"],
-                                             "stack_order": after["stack_order"], "ground_movement": movement}:
-        raise ValueError("Airlift changes only the cargo's position and MP spending.")
+    expected = ({**before, "hex_key": after["hex_key"], "stack_order": after["stack_order"], "ground_movement": movement}
+                if arrived else before)
+    if (before.get("entrained") or after != expected
+            or arrived and field_site(after["hex_key"], canonical_key, hexes) != destination):
+        raise ValueError("Only a completed airlift changes the cargo's position and MP spending.")
     for change in aircraft:
         plane = change["before"]
+        kind = kinds.get(change["unit_id"], "airlift")
         base = plane.get("air_base")
         prior_flight = plane.get("last_air_mission") or {}
-        if (field_site(plane.get("hex_key"), canonical_key, hexes) != origin or not valid_setup_location(base)
-                or base["kind"] != "airbase" or field_site(base.get("hex_key"), canonical_key, hexes) != origin
-                or plane.get("mission") or not isinstance(prior_flight, dict) or prior_flight.get("player_turn") == window[:2]
-                or change["after"] != {**plane, "last_air_mission": {"kind": "airlift", "player_turn": window[:2]}}):
+        launch = field_site(plane.get("hex_key"), canonical_key, hexes)
+        if (kind != "interception" and launch != origin or not valid_setup_location(base)
+                or base["kind"] != "airbase" or field_site(base.get("hex_key"), canonical_key, hexes) != launch
+                or plane.get("mission") or not isinstance(prior_flight, dict) or prior_flight.get("player_turn") == window[:2]):
             raise ValueError("Each aircraft must depart and return to the cargo's original base and spend its mission.")
-    return {**row, "counter_changes": checked}
+        loss, steps = losses.get(change["unit_id"], (0, 1))
+        expected = None if loss >= steps else {**plane, "last_air_mission": {"kind": kind, "player_turn": window[:2]}}
+        if loss and expected is not None:
+            reduced = change["after"]
+            if (not reduced or reduced.get("active_face") not in ("front", "back")
+                    or reduced.get("active_face") == plane.get("active_face")
+                    or not isinstance(reduced.get("face_assignment"), dict)
+                    or not isinstance(reduced.get("image_path"), str)):
+                raise ValueError("An outbound AA step loss needs the aircraft's reduced face.")
+            expected.update({key: reduced[key] for key in ("active_face", "image_path", "face_assignment")})
+        if change["after"] != expected:
+            raise ValueError("Airlift aircraft snapshots must match the AA losses and the spent mission at their base.")
+    return {**row, "counter_changes": checked, **({"ownership_changes": owners} if "ownership_changes" in row else {}),
+            **({"destination": list(destination)} if route or fighter_route else {}),
+            **({"outbound_aa": route} if route else {}), **({"outbound_atac": fighter_route} if fighter_route else {})}
 
 
 def validate_contact_route(route, transport, origin, destination, canonical_key, hexes):
@@ -487,6 +645,12 @@ def validate_contact_route(route, transport, origin, destination, canonical_key,
         if (side == "target" and site != destination) or (side != "target" and site in (origin, destination)):
             raise ValueError("Air contacts must match their route hexes.")
         paired, pending_reply, overflight, aa_done = False, None, None, False
+        dtm = contact.get("determined")
+        if dtm is not None and (side != "target" or not isinstance(dtm, dict)
+                or any(type(dtm.get(field)) is not int for field in ("base", "adjacent", "drm"))
+                or min(dtm["base"], dtm["adjacent"]) < 0 or type(dtm.get("automatic_loss")) is not bool
+                or dtm["automatic_loss"] != (max(dtm["base"], dtm["adjacent"]) >= 10)):
+            raise ValueError("Determined transport needs a reviewed target and adjacent AA threshold.")
         for index, shot in enumerate(contact["shots"]):
             if not isinstance(shot, dict) or stopped:
                 raise ValueError("Invalid air contact shot.")
@@ -525,6 +689,9 @@ def validate_contact_route(route, transport, origin, destination, canonical_key,
                 if target != transport or source is not None or aa_done or side != "target" and (
                         not overflight or overflight != shot.get("strength")):
                     raise ValueError("AA must match the recorded overflight engagement and supply aircraft.")
+                if dtm and (shot.get("strength") != 2 * dtm["base"]
+                            or shot.get("modifier") != dtm["drm"] + 3 * dtm["automatic_loss"]):
+                    raise ValueError("Double target AA and apply the reviewed mandatory-hit DRM for a determined drop.")
                 aa_done = True
             else:
                 raise ValueError("Unknown air route result.")
@@ -541,6 +708,10 @@ def validate_contact_route(route, transport, origin, destination, canonical_key,
                 if kind == "interception" and isinstance(next_shot, dict) and next_shot.get("kind") == "return fire":
                     stopped = False
             stopped |= stop_after_reply
+        if dtm:
+            if bool(dtm["base"]) != aa_done:
+                raise ValueError("Record the target AA shot for the determined transport if the hex has AA.")
+            losses[transport] = losses.get(transport, 0) + dtm["automatic_loss"]
         if overflight and not aa_done or contact.get("escort_engagements") != escort_engagements or type(contact.get("escort_home")) is not bool:
             raise ValueError("Air route AA or escort state does not match the engagement sequence.")
         if escort_home and not contact["escort_home"] or escort_engagements >= 2 and not contact["escort_home"]:
@@ -568,6 +739,9 @@ def validate_air_supply(row, canonical_key=tuple, hexes=None):
     loads = row.get("aircraft_loads")
     _, capacity = air_supply_capacity(row.get("distance"), loads, row.get("freezing"), operation, resource)
     sent, delivered = (to_fraction(row.get(field)) for field in ("amount", "delivered"))
+    if (resource == "lp" and (sent.denominator != 1 or delivered.denominator != 1 or type(row.get("delay_lp")) is not bool)
+            or resource != "lp" and "delay_lp" in row):
+        raise ValueError("Record LP airlift in thirds and whether it transferred between terminals.")
     defense = row.get("defense")
     contact_route = row.get("contact_route")
     planned = to_fraction(row.get("requested_amount", sent))
@@ -707,7 +881,7 @@ def validate_infantry_air_stock(row, canonical_key=tuple, hexes=None):
     return {**row, "site": list(field_site(row.get("site"), canonical_key, hexes))}
 
 
-def validate_facility_snapshots(changes, canonical_key, hexes, *, allow_unchanged=False):
+def validate_facility_snapshots(changes, canonical_key, hexes, *, allow_unchanged=False, allow_arrival=False):
     if not isinstance(changes, list):
         raise ValueError("Expected reviewed counter changes.")
     result, seen = [], set()
@@ -716,17 +890,19 @@ def validate_facility_snapshots(changes, canonical_key, hexes, *, allow_unchange
             raise ValueError("Facility actions must affect distinct counters.")
         seen.add(uid)
         before, after = change.get("before"), change.get("after")
-        if (not isinstance(before, dict) or before.get("unit_id") != uid or before == after and not allow_unchanged
+        if ((before is not None or not allow_arrival or after is None)
+                and (not isinstance(before, dict) or before.get("unit_id") != uid)
+                or before == after and not allow_unchanged
                 or after is not None and (not isinstance(after, dict) or after.get("unit_id") != uid)):
             raise ValueError("Invalid facility counter snapshots.")
         if hexes is not None:
-            before = restore_units([before], canonical_key, hexes)[uid]
+            before = restore_units([before], canonical_key, hexes)[uid] if before is not None else None
             after = restore_units([after], canonical_key, hexes)[uid] if after is not None else None
         result.append({**change, "before": before, "after": after})
     return result
 
 
-def validate_facility_review(row, canonical_key=tuple, hexes=None, *, allow_unchanged=False):
+def validate_facility_review(row, canonical_key=tuple, hexes=None, *, allow_unchanged=False, allow_arrival=False):
     if not isinstance(row, dict) or not isinstance(row.get("ruling"), str) or not row["ruling"].strip():
         raise ValueError("Record facility or route evidence.")
     window = row.get("window")
@@ -734,7 +910,349 @@ def validate_facility_review(row, canonical_key=tuple, hexes=None, *, allow_unch
         raise ValueError("Invalid facility action phase.")
     validate_collapse_check({"player_turn": window[:2], "u3_rolls": 0})
     return window, validate_facility_snapshots(row.get("counter_changes"), canonical_key, hexes,
-                                               allow_unchanged=allow_unchanged)
+                                               allow_unchanged=allow_unchanged, allow_arrival=allow_arrival)
+
+
+def validate_fortification_status(row, canonical_key=tuple, hexes=None):
+    window, changes = validate_facility_review(row, canonical_key, hexes)
+    site = field_site(row.get("site"), canonical_key, hexes)
+    operation, uid = row.get("operation"), row.get("battery_id")
+    if row.get("side") not in SIDES or not isinstance(uid, str) or not uid:
+        raise ValueError("A fortification action requires a battery and side.")
+    if operation != "capture" and "ownership_changes" in row:
+        raise ValueError("Only a captured battery can record an ownership change.")
+    if operation == "naval_hits":
+        if type(row.get("hits")) is not int or row["hits"] < 1 or changes:
+            raise ValueError("Record a positive number of resolved naval bombardment hits.")
+    elif operation == "bombing":
+        if changes or window[2] != GROUND_WORK:
+            raise ValueError("Record coastal-defense bombing during Non-CAS Air Missions.")
+        mission, delivered = row.get("mission"), row.get("delivered")
+        if "bombing_hits" in row:
+            hits = row["bombing_hits"]
+            if ({"basis", "levels", "duration"} & row.keys() or type(hits) is not int
+                    or hits != bombing_hits(mission, delivered)):
+                raise ValueError("Recorded bombing hits must match the mission and delivered points.")
+        elif (row.get("levels"), row.get("duration")) != legacy_bombing_suppression(mission, delivered, row.get("basis")):
+            raise ValueError("Saved bombing suppression must match its recorded basis and delivered points.")
+    elif operation == "repair":
+        if (window[2] != GROUND_WORK or len(changes) != 1 or row.get("weather") not in ("G", "P", "S")
+                or type(row.get("mud")) is not bool):
+            raise ValueError("Repair a battery with one engineer during Ground Movement.")
+        cost = Fraction(1, 2) * (2 if row["weather"] == "S" else 1) * (2 if row["mud"] else 1)
+        before, after = changes[0]["before"], changes[0]["after"]
+        prior = (before or {}).get("ground_movement", {})
+        prior = prior if prior.get("window") == window else {}
+        movement = {**prior, "window": window, "mode": "Tactical", "spent": str(to_fraction(prior.get("spent", 0)) + cost)}
+        if (not before or tuple(before["hex_key"]) != site or after != {**before, "ground_movement": movement}
+                or to_fraction(row.get("mp")) != cost):
+            raise ValueError("Rail-equivalent repair spends the reviewed engineer's MPs in place.")
+    elif operation == "port_supply":
+        isolated, start, allocations = row.get("isolated"), row.get("isolated_since"), row.get("allocations")
+        if (window[2] not in ("initial_supply_and_events", "initial_administration") or type(isolated) is not bool
+                or (type(start) is not int or not 1 <= start <= window[0] if isolated else start is not None)
+                or not isinstance(allocations, dict) or any(not isinstance(member, str) or not member for member in allocations)):
+            raise ValueError("Record the port fort's isolation and any General Supply allocations.")
+        grace = row.get("special_supply", isolated and window[0] < start + 6)
+        if type(grace) is not bool or grace and (not isolated or window[0] >= start + 6):
+            raise ValueError("Special General Supply is available during the first six isolated turns.")
+        if grace:
+            supplied = {member: to_fraction(points) for member, points in allocations.items()}
+            if (supplied.pop(uid, None) != 0 or sum(supplied.values()) > 2
+                    or any(points <= 0 for points in supplied.values())):
+                raise ValueError("During the six-turn allowance a port fort supplies itself plus at most 2 SP.")
+        elif allocations:
+            raise ValueError("The fort's special supply allowance is unavailable.")
+        if isolated and not grace:
+            roll = validate_roll(row.get("roll"))
+            flags = [row.get(key) for key in ("all_full", "code_b", "adverse", "surrender")]
+            if roll["roll_type"] != "1D10" or any(type(flag) is not bool for flag in flags):
+                raise ValueError("Record the surround, bomber, weather or enemy division findings and Success roll.")
+            surrounded, bombed, adverse, result = flags
+            if result != (surrounded and roll["value"] + int(bombed) + int(adverse) >= 7):
+                raise ValueError("The port fort surrender must match the reviewed Success Table result.")
+        elif any(key in row for key in ("roll", "surrender")):
+            raise ValueError("A fort with General Supply does not roll for surrender.")
+        if changes and (not row.get("surrender") or any(
+                not change["before"] or tuple(change["before"]["hex_key"]) != site or change["after"] is not None
+                for change in changes)) or row.get("surrender") and uid not in {change["unit_id"] for change in changes}:
+            raise ValueError("A surrendered port fort and garrison are removed together.")
+    elif operation == "capture":
+        occupier = row.get("occupier")
+        if (not isinstance(occupier, str) or not occupier or occupier == uid or len(changes) != 1
+                or changes[0]["unit_id"] != uid or not changes[0]["before"] or changes[0]["after"] is not None
+                or tuple(changes[0]["before"]["hex_key"]) != site):
+            raise ValueError("Record the opposing occupier and remove only the battery at this site.")
+        if "ownership_changes" in row:
+            owners = validate_ownership_changes(row["ownership_changes"], canonical_key, hexes)
+            if (len(owners) != 1 or tuple(owners[0]["key"]) != site or owners[0]["after"] not in SIDES
+                    or owners[0]["after"] == row["side"]):
+                raise ValueError("Battery capture may transfer only its hex to the opposing side.")
+            row = {**row, "ownership_changes": owners}
+    else:
+        raise ValueError("Unknown fortification operation.")
+    return {**row, "site": list(site), "counter_changes": changes}
+
+
+def validate_formation_change(row, canonical_key=tuple, hexes=None):
+    if not isinstance(row, dict):
+        raise ValueError("Invalid formation change.")
+    site = field_site(row.get("site"), canonical_key, hexes)
+    operation, window, formation = row.get("operation"), row.get("window"), row.get("formation")
+    if (not isinstance(window, list) or len(window) != 3 or window[2] not in FORMATION_PHASES.get(operation, ())
+            or row.get("side") not in ("axis", "allied") or not str(row.get("ruling") or "").strip()):
+        raise ValueError("Review the formation's authority and timing.")
+    validate_collapse_check({"player_turn": window[:2], "u3_rolls": 0})
+    raw = row.get("counter_changes")
+    if (not isinstance(raw, list) or len(raw) < 3 or any(not isinstance(item, dict) for item in raw)
+            or raw[0].get("unit_id") != formation):
+        raise ValueError("A formation event needs the parent and all participating counters.")
+    changes, seen = [], set()
+    shapes = {"split": ((True, False), (False, True)), "reassemble": ((False, True), (True, False)),
+              "assemble_arko": ((True, True), (True, False)), "disassemble_arko": ((True, True), (False, True))}
+    for index, item in enumerate(raw):
+        uid = item.get("unit_id")
+        if not isinstance(uid, str) or not uid or uid in seen:
+            raise ValueError("Formation counter identities must be distinct.")
+        seen.add(uid)
+        snapshots = [item.get("before"), item.get("after")]
+        if tuple(snapshot is not None for snapshot in snapshots) != shapes[operation][int(index != 0)]:
+            raise ValueError("Formation snapshots do not match the operation.")
+        for i, snapshot in enumerate(snapshots):
+            if snapshot is None:
+                continue
+            if not isinstance(snapshot, dict) or snapshot.get("unit_id") != uid or tuple(snapshot.get("hex_key") or ()) != site:
+                raise ValueError("All formation counter snapshots must match the selected hex.")
+            if hexes is not None:
+                snapshots[i] = restore_units([snapshot], canonical_key, hexes)[uid]
+        changes.append({**item, "before": snapshots[0], "after": snapshots[1]})
+    if operation in ("split", "reassemble"):
+        field = "after" if operation == "split" else "before"
+        children = [change[field] for change in changes[1:]]
+        if (type(row.get("fixed")) is not bool or row.get("component_types") != [child["type_id"] for child in children]
+                or any(child.get("breakdown_parent") != formation for child in children)):
+            raise ValueError("Division components must match the recorded breakdown box.")
+    elif len(changes) != 3 or changes[0]["before"]["type_id"] != changes[0]["after"]["type_id"]:
+        raise ValueError("Arko assembly changes the face on one of three battalions.")
+    return {**row, "site": list(site), "counter_changes": changes}
+
+
+def validate_formation_history(entries):
+    active, fixed = {}, {}
+    for entry in entries:
+        if entry["kind"] != FORMATION_EVENT:
+            if active:
+                for change in counter_changes(entry):
+                    uid = change["unit_id"]
+                    if active.get(uid, (None,))[0] == "assemble_arko" and change["before"] and change["after"] is None:
+                        del active[uid]
+            continue
+        row = entry["payload"]
+        uid, operation = row["formation"], row["operation"]
+        participants = [change["unit_id"] for change in row["counter_changes"]]
+        types = row.get("component_types")
+        if operation in ("split", "assemble_arko"):
+            if uid in active:
+                raise ValueError("Finish the existing breakdown or Arko assembly before opening another box.")
+            if operation == "split":
+                if uid in fixed and (not row["fixed"] or sorted(types) != fixed[uid]):
+                    raise ValueError("Use the division's fixed OB breakdown components.")
+                if row["fixed"]:
+                    fixed[uid] = sorted(types)
+            active[uid] = operation, participants
+        elif active.pop(uid, None) != ({"reassemble": "split", "disassemble_arko": "assemble_arko"}[operation], participants):
+            raise ValueError("Only the corresponding held formation and original components can close the box.")
+
+
+def validate_engineering_work(row, canonical_key=tuple, hexes=None):
+    window, changes = validate_facility_review(row, canonical_key, hexes)
+    site = field_site(row.get("site"), canonical_key, hexes)
+    operation = row.get("operation")
+    if operation not in WORK_OPERATIONS or row.get("side") not in ("axis", "allied"):
+        raise ValueError("Invalid engineering operation or side.")
+    engineering_bai_cost(row.get("bai_level", 0))
+    if operation in RIVER_HQ_OPERATIONS:
+        if row["side"] != "axis" or not isinstance(row.get("river"), str) or not row["river"].strip():
+            raise ValueError("Identify the Axis scenario's supported river.")
+        if operation == "review_river_hq":
+            reaches = row.get("reaches")
+            if changes or not isinstance(reaches, list) or not reaches or any(
+                    not isinstance(edge, list) or len(edge) != 2 for edge in reaches):
+                raise ValueError("Confirm the river's reviewed navigation reaches.")
+            reaches = [[list(field_site(key, canonical_key, hexes)) for key in edge] for edge in reaches]
+            if any(a == b for a, b in reaches) or list(site) not in reaches[0]:
+                raise ValueError("A reviewed reach must start at the designated port.")
+            return {**row, "site": list(site), "reaches": reaches, "counter_changes": []}
+        uid = row.get("hq")
+        if window[2] != "initial_administration" or not isinstance(uid, str) or not uid:
+            raise ValueError("Emplace or pack the reviewed HQ during Initial Administration.")
+        flip = operation == "complete_river_hq" or operation == "pack_river_hq" and changes
+        if flip:
+            if len(changes) != 1 or changes[0]["unit_id"] != uid:
+                raise ValueError("Change only the recorded HQ's face.")
+            before, after = changes[0]["before"], changes[0]["after"]
+            face = "back" if operation == "complete_river_hq" else "front"
+            if (not after or tuple(after["hex_key"]) != site or before.get("active_face") == face or after.get("active_face") != face
+                    or any(before.get(field) != after.get(field) for field in before.keys() | after.keys()
+                           if field not in ("active_face", "image_path", "face_assignment"))):
+                raise ValueError("Emplacement must use the reviewed operational face in the selected port.")
+        elif changes:
+            raise ValueError("Starting a project records the HQ in place.")
+        return {**row, "site": list(site), "counter_changes": changes}
+    if operation in SUPPORT_OPERATIONS:
+        if changes:
+            raise ValueError("An engineer commitment records the assigned counters without moving them.")
+        if operation == "release_engineer_support":
+            if not isinstance(row.get("support_id"), str) or not row["support_id"]:
+                raise ValueError("Choose a previous engineer assignment to release.")
+            return {**row, "site": list(site), "counter_changes": []}
+        end = field_site(row.get("end"), canonical_key, hexes) if operation == "support_bridge_loc" else None
+        if (end == site or end is None and window[2] not in ("initial_supply_and_events", "initial_administration")
+                or not isinstance(row.get("engineers"), list) or not row["engineers"]):
+            raise ValueError("Record the working bridge banks or owning Initial Phase beach assignments.")
+        members, seen = [], set()
+        for member in row["engineers"]:
+            if (not isinstance(member, dict) or not isinstance(uid := member.get("unit_id"), str) or not uid
+                    or uid in seen or member.get("kind") not in (*CONSTRUCTION, "Port Engineer")
+                    or to_fraction(member.get("sp")) <= 0):
+                raise ValueError("Each commitment needs a distinct reviewed engineer with positive SP.")
+            key = field_site(member.get("site"), canonical_key, hexes)
+            if key not in (site, end):
+                raise ValueError("An assigned engineer must occupy a working hex.")
+            seen.add(uid)
+            members.append({**member, "site": list(key)})
+        if type(row.get("capacity")) is not int or row["capacity"] != support_points(operation, members):
+            raise ValueError("The reviewed allowance must match the assigned engineers.")
+        return {**row, "site": list(site), "engineers": members, "counter_changes": [],
+                **({"end": list(end)} if end else {})}
+    if row.get("labour") not in (None, "civilian", "slave") or row.get("labour") == "slave" and operation not in (
+            "build_airfield", "build_airstrip", "upgrade_road"):
+        raise ValueError("Invalid reviewed labour assistance.")
+    review = operation in ("review_bridge", "register_road", "rebuild_bridge", "review_naval_facility", "record_factory_hits",
+                           "record_naval_facility_hits", "record_port_hits",
+                           BRIDGE_SABOTAGE)
+    demolition = operation == "demolish_bridge"
+    phases = (GROUND_WORK, "pursuit_movement", "reaction_movement") if demolition else (GROUND_WORK,)
+    if review and changes or not review and (window[2] not in phases or not changes):
+        raise ValueError("Only working engineers spend MPs during Ground Movement.")
+    if "glider_landing" in row and (operation != "build_airstrip" or "end" in row or len(changes) != 1
+                                    or not isinstance(row["glider_landing"], str) or not row["glider_landing"]):
+        raise ValueError("An immediate airstrip must name its glider landing and one engineer at the site.")
+    end = None
+    if operation in ("register_road", "upgrade_road", *BRIDGE_OPERATIONS) or operation == "build_airstrip" and "end" in row:
+        end = field_site(row.get("end"), canonical_key, hexes)
+        if end == site:
+            raise ValueError("An engineering edge needs two different hexes.")
+    progress = Fraction(0)
+    for change in changes:
+        before, after = change["before"], change["after"]
+        amount, rate = to_fraction(change.get("mp")), to_fraction(change.get("rate"))
+        prior = before.get("ground_movement", {})
+        prior = prior if prior.get("window") == window else {}
+        spent = to_fraction(prior.get("spent", 0))
+        movement = after.get("ground_movement", {}) if after else {}
+        modes = {GROUND_WORK: ("Tactical",), "pursuit_movement": ("Pursuit", "Road Pursuit"),
+                 "reaction_movement": ("Reaction",)}
+        mode = movement.get("mode")
+        if (tuple(before["hex_key"]) not in (site, end) or amount < 1 or rate <= 0
+                or mode not in modes.get(window[2], ()) or prior and mode != prior["mode"]
+                or after != {**before, "ground_movement": {**prior, "window": window, "mode": mode, "spent": str(spent + amount)}}):
+            raise ValueError("Engineering must spend at least one Tactical MP per contributing counter in place.")
+        progress += amount / rate
+    projects = row.get("repair_hits", 1) if operation == "repair_airbase" else 1
+    if not review and (type(projects) is not int or projects < 1 or progress != projects):
+        raise ValueError("Fund the recorded number of complete engineering jobs.")
+    if operation in ("register_road", "upgrade_road") and row.get("stage") not in ROAD_STAGES:
+        raise ValueError("Select a recognized road stage.")
+    if operation in BRIDGE_OPERATIONS:
+        if (row.get("bridge_class") not in ("minor", "major", "soviet_major")
+                or type(row.get("hits")) is not int or not 0 <= row["hits"] <= (1 if row["bridge_class"] == "minor" else 3)
+                or type(row.get("connected")) is not bool or not isinstance(row.get("rail_lines"), list)
+                or any(line not in RAIL_TYPES for line in row["rail_lines"])
+                or operation not in ("review_bridge", "demolish_bridge")
+                and (type(row.get("prior_hits")) is not int or type(row.get("prior_connected")) is not bool)
+                or "available_hits" in row and (type(row["available_hits"]) is not int or not 0 <= row["available_hits"] <= 3
+                                                 or type(row.get("available_connected")) is not bool)):
+            raise ValueError("Review the bridge class, hits and rail connection.")
+        if demolition and (len(changes) != 1 or changes[0]["mp"] != 1 or row["connected"]
+                           or row["hits"] != (1 if row["bridge_class"] == "minor" else 3)):
+            raise ValueError("A ground counter spends 1 MP to destroy its bridge.")
+        if operation == BRIDGE_SABOTAGE:
+            roll = validate_roll(row.get("roll"))
+            dmg_limit = 1 if row["bridge_class"] == "minor" else 3
+            if (window[2] not in ("combat_declare_all_attacks", "combat_cas_and_carpet_bombing",
+                                  "combat_isolation_check", "combat_resolution")
+                    or not isinstance(row.get("unit_id"), str) or not row["unit_id"]
+                    or roll["roll_type"] != "1D10" or type(row.get("drm")) is not int
+                    or type(row.get("success")) is not bool
+                    or row["success"] != (roll["value"] + row["drm"] >= 7)
+                    or not 0 <= row["prior_hits"] < dmg_limit
+                    or row["hits"] != (dmg_limit if row["success"] else row["prior_hits"])
+                    or row["connected"] != (not row["success"] and row["prior_connected"])):
+                raise ValueError("Bridge sabotage must match the recorded Combat Phase Success Table result.")
+        if operation == "rebuild_bridge":
+            if (window[2] != "initial_administration" or row.get("duration") not in (6, 40)
+                    or type(row.get("elapsed")) is not int or not 0 <= row["elapsed"] <= row["duration"]
+                    or not isinstance(row.get("engineers"), list) or not row["engineers"]
+                    or any(not isinstance(uid, str) for uid in row["engineers"])):
+                raise ValueError("Record a timed rebuild and engineer assignment in Initial Administration.")
+        if operation == "reconnect_bridge" and "roll" in row:
+            roll = validate_roll(row["roll"])
+            if roll["roll_type"] != "1D10" or row["connected"] != (roll["value"] >= 7):
+                raise ValueError("A construction engineer's reconnection must follow the Success Table roll.")
+    if operation in ("build_airfield", "build_airstrip"):
+        before, after = row.get("before_base"), row.get("after_base")
+        delta = (2 if (before or {}).get("strip") else 3) if operation == "build_airfield" else 1
+        intrinsic = row.get("starting_airport_capacity", 0)
+        if (type(intrinsic) is not int or intrinsic not in (0, 1, 3, 6)
+                or intrinsic and (before is not None or operation != "build_airfield")
+                or not isinstance(after, dict) or after.get("side") != row["side"]
+                or "glider_landing" in row and after.get("strip") is not True
+                or after.get("capacity") != (before or {}).get("capacity", 0) + delta + intrinsic
+                or after.get("hits") != (before or {}).get("hits", 0)):
+            raise ValueError("Record the capacity and condition of the new air works.")
+    if operation == "repair_airbase":
+        before, after = row.get("before_base"), row.get("after_base")
+        if (not isinstance(before, dict) or not isinstance(after, dict)
+                or before["side"] != row["side"] or before["hits"] < projects
+                or after != {**before, "base": after.get("base"), "hits": before["hits"] - projects,
+                             "engineering_repairs": [*before.get("engineering_repairs", []),
+                                                     *({"window": window[:2], "side": row["side"]} for _ in range(projects))]}):
+            raise ValueError("Airbase repairs become available the following owning Player Turn.")
+    if "after_base" in row:
+        base = row["after_base"]
+        descriptor = base.get("base")
+        if not valid_setup_location(descriptor) or field_site(descriptor.get("hex_key"), canonical_key, hexes) != site:
+            raise ValueError("Engineering needs the matching on-map airbase descriptor.")
+        operational_air_capacity(base["capacity"], base["hits"])
+    if operation in FACILITY_WORK:
+        facility = row.get("facility")
+        if facility not in NAVAL_ENGINEERING_FACILITIES:
+            raise ValueError("Review the correct separate naval engineering target.")
+        if operation == "review_naval_facility":
+            capacity = row.get("capacity")
+            printed = {"Shipbuilding centre": [(24, 24)], "Shipyard": [(12, 12), (6, 6), (6, 1)],
+                       "Naval dockyard": [(6, 0)], "Naval base": [(12, 0)], "Magazine": [(0, 0)]}
+            if (not isinstance(capacity, list) or len(capacity) != 2 or tuple(capacity) not in printed[facility]
+                    or type(row.get("facility_hits")) is not int or row["facility_hits"] < 0):
+                raise ValueError("Check the printed facility's repair/build capacity and starting damage against C16 p10.")
+        if operation == "record_naval_facility_hits" and (type(row.get("facility_hits")) is not int or row["facility_hits"] < 1):
+            raise ValueError("Record positive resolved hits against this naval facility alone.")
+    if operation == "record_port_hits" and (type(row.get("port_hits")) is not int or row["port_hits"] < 1):
+        raise ValueError("Record positive resolved hits against the port alone.")
+    if operation in INDUSTRIAL_WORK:
+        ids = row.get("factory_ids")
+        if (not isinstance(ids, list) or not 1 <= len(ids) <= 2 or any(not isinstance(uid, str) or not uid for uid in ids)
+                or len(set(ids)) != len(ids)):
+            raise ValueError("Record distinct, identified factories.")
+        if operation == "record_factory_hits" and (len(ids) != 1 or type(row.get("factory_hits")) is not int
+                                                    or row["factory_hits"] < 1):
+            raise ValueError("Record positive production hits against one reviewed factory.")
+        if operation == "repair_factory" and (not isinstance(row.get("factory_work"), list)
+                                               or len(row["factory_work"]) != len(ids) or len(changes) != 1
+                                               or any(type(work) is not int or work not in (1, 2) for work in row["factory_work"])):
+            raise ValueError("Factory repair must record the completed work of one full engineer allowance.")
+    return {**row, "site": list(site), **({"end": list(end)} if end else {}), "counter_changes": changes}
 
 
 def validate_river_move(row, canonical_key=tuple, hexes=None):
@@ -789,7 +1307,10 @@ def validate_river_move(row, canonical_key=tuple, hexes=None):
         levels = step.get("ezoi")
         if not isinstance(levels, list):
             raise ValueError("Record the bank's enemy zone of influence.")
-        cost = river_edge_cost(bank, end, levels, water=water)
+        bai = step.get("bai_level", 0)
+        if type(bai) is not int or not 0 <= bai <= 4 or bai and bank == end:
+            raise ValueError("BAI river movement charges apply when entering an interdicted hex.")
+        cost = river_edge_cost(bank, end, levels, water=water) + BAI_MOVE_COST[bai]
         if cost != to_fraction(step.get("cost")):
             raise ValueError("River movement cost does not match its recorded route.")
         spent += cost
@@ -857,6 +1378,7 @@ def validate_river_cargo(row, canonical_key=tuple, hexes=None):
     site, station = (field_site(row.get(field), canonical_key, hexes) for field in ("site", "station"))
     operation, carrier, capacity, cargo = (row.get(field) for field in ("operation", "carrier", "capacity", "cargo"))
     if isinstance(cargo, dict) and cargo.get("kind") == "stock":
+        validate_port_delivery(row, cargo, unloading=operation == "unload")
         if (window[2] != RIVER_MOVEMENT_PHASE or row.get("side") not in SIDES or operation not in ("load", "unload")
                 or not isinstance(carrier, str) or not carrier or type(capacity) is not int or not 0 <= capacity <= 5
                 or not isinstance(row.get("stock_id"), str) or not row["stock_id"] or site != station or changes
@@ -1021,6 +1543,8 @@ def validate_river_operation(row, canonical_key=tuple, hexes=None):
         expected["nsp_losses"] -= points
         if not expected["nsp_losses"]:
             expected.pop("nsp_losses")
+        if before["hex_key"] is None and "ground_supply" in after:
+            expected["ground_supply"] = {"status": "General", "player_turn": window[:2]}
         if expected != after:
             raise ValueError("New-build lift must preserve the counter and restore only the authorized capacity.")
         return {**row, "counter_changes": changes}
@@ -1498,7 +2022,7 @@ def validate_partisan_action(row, canonical_key=tuple, hexes=None):
 
 def validate_partisan_history(entries):
     recruitments, raids, allocations = {}, {}, set()
-    for entry in entries:
+    for index, entry in enumerate(entries):
         if entry["kind"] == PARTISAN_ALLOCATION:
             row = entry["payload"]
             source = row["source_id"]
@@ -1516,6 +2040,11 @@ def validate_partisan_history(entries):
                 raids[entry["action_id"]] = row
             continue
         key = row["reference"].strip().casefold()
+        if row.get("slave_labour"):
+            turn = row["window"][0]
+            if (row["reference"] != f"R16a 14.B.3.l · Game Turn {turn}"
+                    or row["limit"] != slave_labour_allowance(entries[:index], turn, "axis")):
+                raise ValueError("The slave-labour recruitment bonus requires Axis use of that labour in this Game Turn.")
         limit, count = recruitments.get(key, (row["limit"], 0))
         if row["limit"] != limit or count >= limit:
             raise ValueError("This partisan recruitment allowance is already used or its limit changed.")
@@ -1579,30 +2108,31 @@ def validate_strategic_strike(row, canonical_key=tuple, hexes=None):
     return {**row, "site": list(site)}
 
 
-def validate_romanian_defection(row, canonical_key=tuple, hexes=None):
+def validate_minor_peace(row, canonical_key=tuple, hexes=None, *, finnish=False):
     window, changes = validate_facility_review(row, canonical_key, hexes)
-    romanian_conditions(row)
+    if not finnish:
+        romanian_conditions(row)
     ownership = row.get("ownership_changes")
     if not isinstance(ownership, list):
-        raise ValueError("Record the Romanian political ownership changes.")
+        raise ValueError("Record the political ownership changes.")
     if row["operation"] == "instability":
         if changes or ownership:
             raise ValueError("Instability has no immediate disposition or ownership effect.")
         return row
-    outcome = romanian_result(row.get("decision"), row.get("roll"))
+    outcome = finnish_rejection_result(row) if finnish else romanian_result(row.get("decision"), row.get("roll"))
     if row.get("result") != outcome:
-        raise ValueError("The Romanian peace outcome must match its decision and D10.")
+        raise ValueError("The peace outcome must match the recorded decision.")
     if ownership:
         ownership = validate_ownership_changes(ownership, canonical_key, hexes)
         if any(change["before"] != "axis" or change["after"] != "allied" for change in ownership):
-            raise ValueError("The Romanian event can transfer only Axis-owned territory to the Allies.")
+            raise ValueError("The peace decision can transfer only Axis-owned territory to the Allies.")
     for field in ("sites", "pending_sites"):
         sites = row.get(field)
         if not isinstance(sites, list):
-            raise ValueError("Identify the reviewed and pending Romanian territory.")
+            raise ValueError("Identify the reviewed and pending national territory.")
         keys = [field_site(site, canonical_key, None) for site in sites]
         if len(set(keys)) != len(keys):
-            raise ValueError("List each reviewed Romanian hex once.")
+            raise ValueError("List each reviewed hex once.")
         row[field] = [list(site) for site in keys]
     dispositions, port_rolls = row.get("dispositions"), row.get("port_rolls")
     before, after, sides = (row.get(field) for field in ("before_groups", "after_groups", "group_sides"))
@@ -1610,10 +2140,15 @@ def validate_romanian_defection(row, canonical_key=tuple, hexes=None):
     if (not all(isinstance(item, dict) for item in (dispositions, before, after, sides, pending))
             or not isinstance(port_rolls, list) or set(after) != set(sides)
             or any(result not in ("retreat", "air_escape", "naval_escape") for result in pending.values())):
-        raise ValueError("Record the Romanian counter and group dispositions and pending separation.")
+        raise ValueError("Record the national counter and group dispositions and pending separation.")
+    if finnish:
+        origins = row.get("separation_origins")
+        if not isinstance(origins, dict) or origins.keys() != pending.keys():
+            raise ValueError("Record the original hex of each Finnish separation order.")
+        row["separation_origins"] = {uid: list(field_site(site, canonical_key, hexes)) for uid, site in origins.items()}
     if outcome == "stays_axis":
         if any((changes, ownership, dispositions, port_rolls, before, after, pending, row["pending_sites"])):
-            raise ValueError("A failed demand leaves Romania in the Axis with no changes.")
+            raise ValueError("A rejection that leaves the nation in the Axis has no immediate changes.")
         return row
     shipping = {}
     for port in port_rolls:
@@ -1621,7 +2156,7 @@ def validate_romanian_defection(row, canonical_key=tuple, hexes=None):
         units = port.get("units")
         if (port.get("code") not in ("NSP", "LC") or not isinstance(units, list) or not units
                 or len(set(units)) != len(units) or shipping.keys() & set(units)):
-            raise ValueError("Roll once per port and category for Romanian shipping.")
+            raise ValueError("Roll once per port and category for national shipping.")
         count = len(units) * romanian_roll(port.get("roll")) // 10
         shipping.update((uid, "captured" if index < count else "escape") for index, uid in enumerate(units))
     gone = set()
@@ -1639,19 +2174,19 @@ def validate_romanian_defection(row, canonical_key=tuple, hexes=None):
         elif mode == "field" and order.get("modifier") in (0, 2):
             expected = "removed" if romanian_roll(order.get("roll")) + order["modifier"] >= 6 else "defects"
         else:
-            raise ValueError("Review the Romanian unit's applicable disposition procedure.")
+            raise ValueError("Review the unit's applicable disposition procedure.")
         if not expected or order.get("result") != expected or (mode == "shipping" and expected == "captured"
                                                                and order.get("available_turn") != window[0] + 6):
-            raise ValueError("A Romanian unit's disposition must match the recorded roll and capture delay.")
+            raise ValueError("A unit's disposition must match the recorded roll and capture delay.")
         if expected in ("removed", "captured", "scuttled"):
             gone.add(uid)
     if shipping or gone != {change["unit_id"] for change in changes if change["after"] is None} or gone & pending.keys():
-        raise ValueError("Remove exactly the Romanian units lost or captured and preserve pending survivors.")
+        raise ValueError("Remove exactly the units lost or captured and preserve pending survivors.")
     members = {}
     for group, state in before.items():
         for uid in state.get("members", ()):
             if uid in members:
-                raise ValueError("A Romanian fleet member cannot start in two groups.")
+                raise ValueError("A fleet member cannot start in two groups.")
             members[uid] = group
     for group, state in after.items():
         for uid in state.get("members", ()):
@@ -1661,11 +2196,34 @@ def validate_romanian_defection(row, canonical_key=tuple, hexes=None):
                 raise ValueError("Keep surviving ships at their anchor and in groups of the correct allegiance.")
             change = next((item for item in changes if item["unit_id"] == uid), None)
             if group != previous and (not change or change["after"] != {**change["before"], "naval_task_group": group}):
-                raise ValueError("A split group must update its Romanian counter snapshots.")
+                raise ValueError("A split group must update its counter snapshots.")
     if set(members) - gone or any(change["after"] is not None and (change["unit_id"] not in dispositions
             or change["after"].get("naval_task_group") not in after) for change in changes):
         raise ValueError("The peace order must preserve every unaffected member and record any group split.")
     return {**row, "counter_changes": changes, "ownership_changes": ownership}
+
+
+def validate_finnish_retreat(row, canonical_key=tuple, hexes=None):
+    _, changes = validate_facility_review(row, canonical_key, hexes)
+    path, effects = row.get("path"), row.get("effects")
+    if (len(changes) != 1 or not isinstance(row.get("source_id"), str) or not row["source_id"]
+            or not isinstance(path, list) or not path or not isinstance(effects, list) or not effects
+            or any(effect not in ("retreat", "commando retreat", "stacking reduction", "enemy ZOI reduction",
+                                  "enemy ZOI elimination", "no legal retreat") for effect in effects)):
+        raise ValueError("Record the linked counter, route and ground retreat effects.")
+    path = [field_site(site, canonical_key, hexes) for site in path]
+    before, after = changes[0]["before"], changes[0]["after"]
+    eliminated = effects[-1] in ("no legal retreat", "enemy ZOI elimination")
+    if (not before or before["hex_key"] != path[0] or len(set(path)) != len(path)
+            or (after is None) != eliminated or after and after["hex_key"] != path[-1]
+            or len(path) != 1 + len(effects) - (effects[-1] == "no legal retreat")):
+        raise ValueError("Retreat counter snapshots must match the recorded route and disposition.")
+    ownership = row.get("ownership_changes", [])
+    if ownership != []:
+        ownership = validate_ownership_changes(ownership, canonical_key, hexes)
+        if ownership != [{"key": list(path[0]), "before": "axis", "after": "allied"}]:
+            raise ValueError("Transfer only the cleared homeland hex after the recorded retreat.")
+    return {**row, "path": [list(site) for site in path], "counter_changes": changes, "ownership_changes": ownership}
 
 
 def validate_srp_split(item, result, retained=0):
@@ -1852,13 +2410,26 @@ def validate_victory_event(row, canonical_key=tuple, hexes=None):
     date = victory_date(row.get("date"))
     operation = row.get("operation")
     if operation == "objective":
-        if (not isinstance(row.get("name"), str) or not row["name"].strip() or row.get("class") not in ("named", "city_port")
+        if (not isinstance(row.get("name"), str) or not row["name"].strip()
+                or row.get("class") not in ("named", "city_port", "capture")
+                or row["class"] == "capture" and row["name"].casefold() not in REVIEWED_CAPTURE_BONUSES
                 or not isinstance(row.get("sites"), list) or not row["sites"]):
             raise ValueError("Record a named city or reviewed major city or qualifying port.")
         sites = [field_site(site, canonical_key, None) for site in row["sites"]]
         if len(set(sites)) != len(sites):
             raise ValueError("A victory objective must use distinct city or port hexes.")
         return {**row, "sites": [list(site) for site in sites]}
+    if operation == "objective_roster":
+        objects = row.get("objectives")
+        if not isinstance(objects, list) or not objects or any(not isinstance(item, dict) for item in objects):
+            raise ValueError("Register at least one reviewed scoring location.")
+        reviewed = [validate_victory_event({**row, **item, "operation": "objective", "class": "city_port"},
+                                            canonical_key, hexes) for item in objects]
+        names = [item["name"].casefold() for item in reviewed]
+        sites = [tuple(site) for item in reviewed for site in item["sites"]]
+        if len(names) != len(set(names)) or len(sites) != len(set(sites)):
+            raise ValueError("Score each reviewed city or port footprint only once.")
+        return {**row, "objectives": [{"name": item["name"], "sites": item["sites"]} for item in reviewed]}
     if operation == "award":
         if not isinstance(row.get("reference"), str) or not row["reference"].strip() or row.get("category") == "government_move":
             raise ValueError("Record a unique source for the reviewed VP award.")
@@ -1867,8 +2438,31 @@ def validate_victory_event(row, canonical_key=tuple, hexes=None):
             raise ValueError("The VP award must match the printed side and date.")
     elif operation == "final":
         axis, allied = to_fraction(row.get("axis")), to_fraction(row.get("allied"))
-        if date <= VICTORY_LAST or min(axis, allied) < 0 or victory_level(axis, allied)[0] != row.get("result"):
+        method = row.get("method", "chart")
+        if min(axis, allied) < 0 or method not in ("chart", "agreed"):
+            raise ValueError("Record valid totals and the governing victory method.")
+        if method == "chart" and (date <= VICTORY_LAST or victory_level(axis, allied)[0] != row.get("result")):
             raise ValueError("Only a completed campaign can record its matching final victory level.")
+        if method == "agreed" and (not isinstance(row.get("agreed_winner"), str)
+                                   or row["agreed_winner"] not in AGREED_WINNERS
+                                   or AGREED_WINNERS[row["agreed_winner"]] != row.get("result")
+                                   or row.get("axis_accept") is not True or row.get("allied_accept") is not True
+                                   or not isinstance(row.get("terms"), str) or not row["terms"].strip()
+                                   or "lines" not in row):
+            raise ValueError("Record agreed victory conditions and both players' acceptance.")
+        if "lines" in row:
+            lines = row["lines"]
+            unresolved = row.get("unresolved")
+            if (not isinstance(lines, list) or not isinstance(unresolved, list)
+                    or any(not isinstance(name, str) for name in unresolved) or method == "chart" and unresolved
+                    or any(not isinstance(line, list) or len(line) != 3
+                           or any(not isinstance(value, str) for value in line[:2])
+                           or to_fraction(line[2]) < 0
+                           or line[1] not in ("Axis", "Allied") and to_fraction(line[2]) != 0 for line in lines)):
+                raise ValueError("Record the reviewed final scoring rows and outstanding objectives.")
+            if any(sum(to_fraction(line[2]) for line in lines if line[1] == side) != total
+                   for side, total in (("Axis", axis), ("Allied", allied))):
+                raise ValueError("The final score breakdown must match the recorded totals.")
     else:
         raise ValueError("Unknown Barbarossa victory event.")
     return row
@@ -1885,7 +2479,7 @@ def validate_victory_history(entries):
         if row["operation"] == "final":
             final = True
         elif row["operation"] == "award":
-            key = row["reference"].strip().casefold(), row["category"], row["side"]
+            key = row["reference"].strip().casefold().removeprefix("source:"), row["category"], row["side"]
             if key in used:
                 raise ValueError("This source and VP category already posted for that side.")
             used.add(key)
@@ -1894,7 +2488,8 @@ def validate_victory_history(entries):
 def validate_national_surrender(row, canonical_key=tuple, hexes=None):
     _, changes = validate_facility_review(row, canonical_key, hexes)
     operation, side = row.get("operation"), row.get("side")
-    if (operation not in {"seat", "evade", "transfer", "fleet_arrival", *SURRENDER_RESULTS} or side not in ("axis", "allied")
+    if (operation not in {"seat", "evade", "transfer", "fleet_arrival", "finnish_internment", *SURRENDER_RESULTS, *FINNISH_TERRITORIAL_DECISIONS}
+            or side not in ("axis", "allied")
             or not isinstance(row.get("nation"), str) or not row["nation"].strip()):
         raise ValueError("Identify the government, side and national decision.")
     if row.get("cause") is not None and (not isinstance(row["cause"], str) or not row["cause"].strip()):
@@ -1906,7 +2501,8 @@ def validate_national_surrender(row, canonical_key=tuple, hexes=None):
             raise ValueError("Choose a distinct government destination.")
     elif operation != "fleet_arrival" and row.get("destination") is not None:
         raise ValueError("Only a seat, evasion or exile has a government destination.")
-    if operation not in ("seat", "transfer", "armistice", "national_terms") and row.get("origin") is None:
+    if operation not in ("seat", "transfer", "armistice", "national_terms", "finnish_internment",
+                         *FINNISH_TERRITORIAL_DECISIONS) and row.get("origin") is None:
         raise ValueError("Register the government's current seat first.")
     ownership = row.get("ownership_changes")
     if not isinstance(ownership, list):
@@ -1915,10 +2511,24 @@ def validate_national_surrender(row, canonical_key=tuple, hexes=None):
         ownership = validate_ownership_changes(ownership, canonical_key, hexes, allow_neutral=True)
         if not ownership or not row.get("cause") or any(item["after"] != side for item in ownership):
             raise ValueError("Transfer eligible homeland hexes to the recorded victor.")
+    elif operation in FINNISH_TERRITORIAL_DECISIONS:
+        territory = row.get("territory")
+        if row["nation"] != "finland" or side != "allied" or not row.get("cause") or not isinstance(territory, list) or not territory:
+            raise ValueError("Record a reviewed Finnish territorial action linked to the mutual armistice.")
+        territory = [field_site(site, canonical_key, hexes) for site in territory]
+        if type(row.get("at_game_turn_start")) is not bool:
+            raise ValueError("Record when the Finnish territorial action took effect.")
+        if ownership != []:
+            ownership = validate_ownership_changes(ownership, canonical_key, hexes, allow_neutral=True)
+        recipient = "allied" if operation == "petsamo" else "neutral"
+        if len(set(territory)) != len(territory) or any(
+                tuple(change["key"]) not in territory or change["after"] != recipient for change in ownership):
+            raise ValueError("Apply only the reviewed Finnish territory to the proper recipient.")
+        row["territory"] = [list(site) for site in territory]
     elif ownership:
         raise ValueError("Territory transfer is recorded separately on the following Game Turn.")
-    if (operation not in (*SURRENDER_RESULTS, "fleet_arrival") and changes
-            or any(item["before"] is None or item["after"] is not None for item in changes)):
+    if (operation not in (*SURRENDER_RESULTS, "fleet_arrival", "finnish_internment") and changes
+            or any(item["before"] is None or operation != "fleet_arrival" and item["after"] is not None for item in changes)):
         raise ValueError("Only surrender or exile can remove reviewed national forces.")
     orders = row.get("naval_orders")
     if not isinstance(orders, dict) or (operation != "unconditional" and orders):
@@ -1938,6 +2548,19 @@ def validate_national_surrender(row, canonical_key=tuple, hexes=None):
         expected = {}
         if changes:
             unit = changes[0]["before"]
+            new = changes[0]["after"]
+            if "nearest_port" in row:
+                if row["nearest_port"] is not True:
+                    raise ValueError("Confirm the nearest eligible port before capture or scuttling.")
+                expected_ship = None
+                if result == "capture":
+                    expected_ship = {**unit, "naval_owner": side}
+                    for field in ("naval_task_group", "naval_readiness", "naval_port_work", "naval_start_location"):
+                        expected_ship.pop(field, None)
+                if new != expected_ship:
+                    raise ValueError("Transfer a captured hull to its new side and preserve its damage.")
+            elif new is not None:
+                raise ValueError("A legacy naval surrender record removes its original counter.")
             if list(unit["hex_key"] or ()) != row["destination"] or set(before) != ({unit["naval_task_group"]} if unit.get("naval_task_group") else set()):
                 raise ValueError("Apply the surrender order at the arrived ship's recorded port.")
             for key, group in before.items():
@@ -1948,7 +2571,7 @@ def validate_national_surrender(row, canonical_key=tuple, hexes=None):
                 if members:
                     expected[key] = {**group, "members": members}
         if after != expected or (not changes and before):
-            raise ValueError("The fleet change must remove only the captured or scuttled ship.")
+            raise ValueError("Detach only the captured or scuttled ship from its former fleet.")
     if operation == "national_terms":
         evidence, date = row.get("terms"), row.get("date")
         if not isinstance(evidence, dict) or not isinstance(row.get("nation_name"), str) or side != "allied":
@@ -1958,6 +2581,17 @@ def validate_national_surrender(row, canonical_key=tuple, hexes=None):
         if len(sites) != len(set(sites)):
             raise ValueError("National surrender objectives must be distinct.")
         row["terms"] = {**evidence, "sites": [list(site) for site in sites]}
+        if "withdrawal_sites" in evidence:
+            if evidence["policy"] != "finnish_armistice" or not isinstance(evidence["withdrawal_sites"], list):
+                raise ValueError("The German and Soviet withdrawal area belongs to the mutual Finnish armistice.")
+            area = [field_site(site, canonical_key, None) for site in evidence["withdrawal_sites"]]
+            if not area or len(set(area)) != len(area):
+                raise ValueError("Record distinct hexes in the reviewed withdrawal area.")
+            row["terms"]["withdrawal_sites"] = [list(site) for site in area]
+    if operation == "finnish_internment" and (row["nation"] != "finland" or side != "allied" or not row["cause"]
+                                              or row["window"][2] != "end_player_turn"):
+        raise ValueError("Record Finnish internment during the German end of turn.")
+    if operation in ("national_terms", "finnish_internment"):
         before, after = row.get("before_groups"), row.get("after_groups")
         removed = {item["unit_id"] for item in changes}
         removed_by_group = defaultdict(set)
@@ -2124,7 +2758,8 @@ def validate_ground_recce(row, canonical_key=tuple, hexes=None):
     if (not attack or tuple(attack["target_hex"]) != site
             or window != [turn["game_turn"], turn["player_turn_index"], "combat_resolution"]
             or current_substep(turn)["substep_id"] != "combat_resolution"
-            or turn["rules_profile"]["options"]["fog_of_war"] == "off" or not isinstance(groups, list) or len(groups) != 2):
+            or effective_option(turn["rules_profile"]["options"], "fog_of_war") == "off"
+            or not isinstance(groups, list) or len(groups) != 2):
         raise ValueError("Record reconnaissance for a pending combat using Fog of War.")
     members, counts, standalone = set(), [], set()
     attack_members = set(attack["attacker_ids"])
@@ -2240,21 +2875,157 @@ def validate_ice_exposure(row, canonical_key=tuple, hexes=None, *, thaw=False):
     return {**row, "checks": checked, "counter_changes": changes}
 
 
+def validate_port_restoration(row, canonical_key=tuple, hexes=None):
+    window, changes = validate_facility_review(row, canonical_key, hexes)
+    site = field_site(row.get("site"), canonical_key, hexes)
+    if (window[2] != "initial_administration" or changes or row.get("side") not in SIDES
+            or not isinstance(row.get("capture_id"), str) or not row["capture_id"]):
+        raise ValueError("Review captured-port restoration in the new owner's Initial Administration.")
+    if row.get("operation") == "repair_roll":
+        if validate_roll(row.get("roll"))["roll_type"] != "1D10":
+            raise ValueError("Captured ports need one D10 for repair restoration.")
+    elif row.get("operation") == "demolition":
+        roll = validate_roll(row.get("roll"))
+        damage_roll = validate_roll(row["damage_roll"]) if row.get("damage_roll") is not None else None
+        if (roll["roll_type"] != "1D10" or damage_roll and damage_roll["roll_type"] != "1D10"
+                or row.get("port_type") not in PORT_BASING_CAPACITY
+                or row.get("approach_drm") and row.get("approach_eligible") is not True
+                or demolition_result(roll["value"], row.get("national_drm"), row.get("approach_drm"),
+                                     (damage_roll or {}).get("value")) != (row.get("outcome"), row.get("hits"))):
+            raise ValueError("Port demolition damage must match C16 p15 and the reviewed dice.")
+    elif row.get("operation") == "allocate_demolition":
+        allocation = row.get("allocations")
+        if (not isinstance(allocation, dict) or not allocation or any(
+                key not in ("Port", *NAVAL_ENGINEERING_FACILITIES) or type(value) is not int or value < 1
+                for key, value in allocation.items()) or row.get("reviewed_destroyed", False) not in (True, False)):
+            raise ValueError("Record whole hits against the port and its distinct reviewed facilities.")
+    elif row.get("operation") != "supply" or row.get("method") not in (None, "high_capacity_rail", "delivered_gsp", "delivered_fp"):
+        raise ValueError("Review a qualifying supply route or the interruption of supply.")
+    return {**row, "site": list(site), "counter_changes": []}
+
+
+def validate_port_shipping(row, canonical_key=tuple, hexes=None):
+    site = field_site(row.get("site"), canonical_key, hexes)
+    if row.get("side") not in SIDES or not isinstance(row.get("capture_id"), str) or not row["capture_id"]:
+        raise ValueError("Captured shipping needs a recorded port capture and recipient side.")
+    if row.get("operation") == "release":
+        destination = field_site(row.get("destination"), canonical_key, hexes)
+        changes = row.get("counter_changes")
+        if (not isinstance(changes, list) or not changes or any(not isinstance(change, dict) or change.get("before") is not None
+                for change in changes) or not isinstance(row.get("source_id"), str)):
+            raise ValueError("Release only shipping held outside play by a recorded capture.")
+        inverse = [{**change, "before": change.get("after"), "after": None} for change in changes]
+        window, normalized = validate_facility_review({**row, "counter_changes": inverse}, canonical_key, hexes)
+        if window[2] != "initial_administration" or any(tuple(change["before"]["hex_key"]) != destination
+                                                       for change in normalized):
+            raise ValueError("Release shipping at the reviewed port in its owning Initial Administration.")
+        return {**row, "site": list(site), "destination": list(destination), "counter_changes": [
+            {**change, "before": None, "after": change["before"]} for change in normalized]}
+
+    _, changes = validate_facility_review(row, canonical_key, hexes)
+    anchor = field_site(row.get("anchor"), canonical_key, hexes)
+    if (row.get("operation") != "resolve" or anchor == site or not isinstance(row.get("zone"), str) or not row["zone"]
+            or any(type(row.get(key)) is not int or row[key] < 0 for key in ("escape_order", "escape_fuel"))
+            or not isinstance(row.get("transport_rolls"), dict) or not isinstance(row.get("before_groups"), dict)
+            or not isinstance(row.get("fleet"), list) or not row["fleet"]):
+        raise ValueError("Review the fleet roster and its escape anchorage.")
+    roster = {change["unit_id"]: change["before"] for change in changes}
+    ids, prize_ids, escape_ids, types, manifests = set(), set(), set(), set(), set()
+    fleet = []
+    for ship in row["fleet"]:
+        if not isinstance(ship, dict) or not isinstance(ship.get("unit"), dict) or not isinstance(ship.get("code"), str):
+            raise ValueError("Record each reviewed ship and its printed type.")
+        original = ship["unit"]
+        uid, code = original.get("unit_id"), ship["code"]
+        if (uid not in roster or uid in ids or tuple(original.get("hex_key") or ()) != site
+                or {**original, "hex_key": site} != {**roster[uid], "hex_key": site}):
+            raise ValueError("Each capture roll must match a distinct ship at the captured port.")
+        ids.add(uid)
+        fleet.append({**ship, "unit": roster[uid]})
+        if gid := original.get("naval_task_group"):
+            manifests.add(gid)
+            group = row["before_groups"].get(gid, {})
+            if not group.get("port") or group.get("site") != list(site) or group.get("cargo") or uid not in group["members"]:
+                raise ValueError("Resolve only the reviewed unloaded docked task groups.")
+        if code in TRANSPORT_TYPES:
+            prize = ship.get("prize_id")
+            if (not isinstance(prize, str) or not prize or prize in prize_ids or prize in roster
+                    or type(ship.get("capacity")) is not int or ship["capacity"] < 1 or code == "LC" and ship["capacity"] != 1):
+                raise ValueError("Record the whole LC or NSP capacity and a distinct prize identifier.")
+            types.add(code)
+            prize_ids.add(prize)
+        elif (type(ship.get("protection")) is not int or not 1 <= ship["protection"] <= len(HIT_POINTS)
+              or validate_roll(ship.get("roll"))["roll_type"] != "1D10"):
+            raise ValueError("Record one D10 and the reviewed hull protection per combatant.")
+        if gid := ship.get("escape_group"):
+            if not isinstance(gid, str) or gid in escape_ids or gid in row["before_groups"]:
+                raise ValueError("Each new escape group needs a distinct identifier.")
+            escape_ids.add(gid)
+    if (ids != roster.keys() or manifests != row["before_groups"].keys() or types != row["transport_rolls"].keys()
+            or any(validate_roll(roll)["roll_type"] != "1D10" for roll in row["transport_rolls"].values())):
+        raise ValueError("Supply one D10 per transport type and every affected manifest.")
+    checked = {**row, "site": list(site), "anchor": list(anchor), "fleet": fleet, "counter_changes": changes}
+    expected, groups, _, results = shipping_outcomes(checked)
+    if expected != changes or groups != row.get("after_groups") or results != row.get("results"):
+        raise ValueError("Shipping dispositions must match Rule 4.C.7.c–e and the recorded rolls.")
+    return checked
+
+
 def validate_airbase_operation(row, canonical_key=tuple, hexes=None):
+    from rules.air_operations import airbase_escape_modifier, basing_facilities, remove_airbase_capacity
+
     window, changes = validate_facility_review(row, canonical_key, hexes)
     site = field_site(row.get("site"), canonical_key, hexes)
     before, after = row.get("before_base"), row.get("after_base")
     operation, amount = row.get("operation"), row.get("amount")
+    escapes = row.get("escape_reviews", {})
+    if (not isinstance(escapes, dict) or escapes and (operation != "capture" or type(row.get("escape_year")) is not int
+            or row["escape_year"] < 1939 or set(escapes) - {change["unit_id"] for change in changes})):
+        raise ValueError("Air escape attempts belong to the affected aircraft at a captured airbase.")
     if (not isinstance(after, dict) or after.get("side") not in ("axis", "allied")
             or not valid_setup_location(base := after.get("base")) or base["kind"] != "airbase"
             or field_site(base.get("hex_key"), canonical_key, hexes) != site or type(amount) is not int or amount < 0):
         raise ValueError("Invalid airbase operation.")
-    operational_air_capacity(after.get("capacity"), after.get("hits"))
+    if after.get("removed"):
+        if after.get("capacity") != 0 or after.get("hits") != 0 or operation not in ("capture", "expire_strip", "remove_airfields"):
+            raise ValueError("A removed airbase has zero capacity and no damage.")
+    else:
+        operational_air_capacity(after.get("capacity"), after.get("hits"), water_only=after.get("water_only", False))
+    if after.get("water_only") and operation not in ("register", "capture"):
+        raise ValueError("A port-only floatplane base has no runway operation.")
+    if "water_tender" in after and (after["water_tender"] is not True or after.get("water_only") is not True):
+        raise ValueError("A DAV supports water operations without a runway.")
     if operation == "register":
         if before is not None or after["hits"] != amount or changes:
             raise ValueError("Initial registration records a base and its starting damage.")
-    elif not isinstance(before, dict) or before.get("capacity") != after["capacity"] or before.get("side") not in ("axis", "allied"):
+    elif not isinstance(before, dict) or before.get("side") not in ("axis", "allied"):
         raise ValueError("Review the airbase's prior condition.")
+    elif operation == "review_basing":
+        facilities = basing_facilities(before)
+        if (len(facilities) < 2 or not changes or amount != 0 or after != {**before, "base": base}):
+            raise ValueError("Basing review assigns aircraft within a mixed airbase.")
+        for change in changes:
+            original, assigned = change["before"], change["after"]
+            old_base, new_base = original.get("air_base") or {}, (assigned or {}).get("air_base") or {}
+            facility = new_base.get("facility")
+            if (old_base.get("kind") != "airbase" or tuple(old_base.get("hex_key") or ()) != site
+                    or facility not in facilities or assigned != {**original, "air_base": {**old_base, "facility": facility}}):
+                raise ValueError("Assign grounded aircraft to a reviewed facility at their existing base.")
+    elif operation in ("expire_strip", "remove_airfields") or (
+            operation == "capture" and before.get("strip") and row.get("loss_disposition") == "EHT"):
+        strip = operation != "remove_airfields"
+        expected = {**remove_airbase_capacity(before, field_capacity=amount, strip=strip), "base": base}
+        if operation == "capture" and not expected.get("removed"):
+            expected.update(side=after["side"], capture_turn=window[:2])
+        phase_ok = (operation == "capture" or operation == "expire_strip" and window[2] == "initial_supply_and_events"
+                    or not strip and window[2] in ("initial_supply_and_events", "initial_administration",
+                                                   "initial_air_and_naval_coop", "pursuit_movement"))
+        if (not phase_ok or expected != after or not strip and changes
+                or any(not change["before"].get("air_base") for change in changes)
+                or operation == "expire_strip" and not after.get("removed") and any(
+                    change["before"]["air_base"].get("facility") != "airstrip" for change in changes)
+                or strip and row.get("loss_disposition") != ("EHT" if operation == "capture" else "EFT")):
+            raise ValueError("Review the removal phase, facility capacity and affected aircraft.")
     elif operation in ("repair", "damage"):
         delta = amount * (-1 if operation == "repair" else 1)
         if amount <= 0 or after != {**before, "hits": before["hits"] + delta, "base": base}:
@@ -2265,13 +3036,45 @@ def validate_airbase_operation(row, canonical_key=tuple, hexes=None):
         if operation == "damage" and changes:
             raise ValueError("Record airbase damage after resolving the aircrew casualties separately.")
     elif operation == "capture":
-        if (after["side"] == before["side"] or after != {**before, "side": after["side"], "capture_turn": window[:2], "base": base}
-                or any(change["after"] is not None or not change["before"].get("air_base") for change in changes)):
+        if (row.get("loss_disposition", "EFT") != "EFT" or after["side"] == before["side"]
+                or after != {**before, "side": after["side"], "capture_turn": window[:2], "base": base}
+                or any(not change["before"].get("air_base") for change in changes)):
             raise ValueError("Capture transfers the base and removes reviewed opposing aircraft.")
     else:
         raise ValueError("Unknown airbase operation.")
     if any(tuple(change["before"].get("hex_key") or ()) != site for change in changes):
         raise ValueError("The affected counters must be at the airbase.")
+    if "aircraft_dispositions" in row:
+        expected = {change["unit_id"]: ("EHT" if before and before.get("strip") and
+                    (after.get("removed") or change["before"]["air_base"].get("facility") == "airstrip") else "EFT")
+                    for change in changes}
+        if operation != "capture" or row["aircraft_dispositions"] != expected:
+            raise ValueError("Match each aircraft's capture disposition to its reviewed facility.")
+    if operation in ("capture", "expire_strip"):
+        for change in changes:
+            review, escaped = escapes.get(change["unit_id"]), change["after"]
+            if review is None:
+                if escaped is not None:
+                    raise ValueError("A surviving based aircraft needs a reviewed air escape.")
+                continue
+            if not isinstance(review, dict) or not isinstance(review.get("nation"), str):
+                raise ValueError("Identify the nation and its escape modifier.")
+            modifier = airbase_escape_modifier(review["nation"], row["escape_year"])
+            roll = validate_roll(review.get("roll"))
+            destination = field_site(review.get("destination"), canonical_key, hexes)
+            if (modifier is None or review.get("modifier") != modifier or roll["roll_type"] != "1D10"
+                    or destination == site or type(review.get("distance")) is not int
+                    or not 0 < review["distance"] <= to_fraction(review.get("range"))
+                    or bool(escaped) != (roll["value"] + modifier >= 7)):
+                raise ValueError("An air escape must match the reviewed range and Success Table roll.")
+            if escaped:
+                destination_base = escaped.get("air_base")
+                if (not valid_setup_location(destination_base) or destination_base["kind"] != "airbase"
+                        or field_site(destination_base["hex_key"], canonical_key, hexes) != destination
+                        or escaped != {**change["before"], "hex_key": escaped["hex_key"], "air_base": destination_base,
+                                       "air_escape_until": window[0] + 1, "stack_order": escaped["stack_order"]}
+                        or tuple(escaped["hex_key"]) != destination):
+                    raise ValueError("An escaped aircraft moves to its reviewed base and records its inactivity.")
     return {**row, "site": list(site), "counter_changes": changes}
 
 
@@ -2280,17 +3083,49 @@ def validate_naval_task_group(row, canonical_key=tuple, hexes=None):
     segment = naval_segment(window)
     group_id = row.get("group_id")
     before, after = row.get("before_group"), row.get("after_group")
+    if "joint_sailing" in row:
+        validate_joint_sailing_row(row)
+        field_site(row["joint_sailing"]["destination"], canonical_key, None)
+    ice = row.get("naval_ice", {})
+    if "naval_ice" in row and (not isinstance(ice, dict) or before is None or row.get("hold")
+            or not isinstance(ice.get("winter_zones"), list) or not ice["winter_zones"]
+            or ice["winter_zones"] != winter_route_zones(row["zones"], not before["port"], ice["winter_zones"])):
+        raise ValueError("Record the entered W-line zones for the sailing leg.")
+    if ice.get("icebreaker") and (not isinstance(ice["icebreaker"], str) or type(ice.get("distance")) is not int
+                                   or not 0 <= ice["distance"] <= 4):
+        raise ValueError("An icebreaker needs a reviewed W-line no more than four hexes from port.")
+    if "sea_variations" in row:
+        from rules.weather import parse_climate_zone_parts, subzone_sea_variation
+
+        zones = row.get("zones") or ()
+        pairs = set(zip(zones, zones[1:]))
+        seen = set()
+        if before is None or row.get("hold") or not isinstance(row["sea_variations"], list):
+            raise ValueError("Sea condition variation is recorded only on a sailing leg.")
+        for change in row["sea_variations"]:
+            roll = validate_roll(change.get("roll"))
+            parent, subzone = parse_climate_zone_parts(change.get("subzone"))
+            prior, origin = parse_climate_zone_parts(change.get("from_subzone"))
+            if (not subzone or not origin or parent != prior or subzone == origin or subzone in seen
+                    or roll["roll_type"] != "1D10" or (change.get("entry_from"), change.get("zone")) not in pairs
+                    or change.get("sea") != subzone_sea_variation(change.get("base_sea"), roll["faces"][0])):
+                raise ValueError("Sea variation must match a same-climate subzone entry and its die roll.")
+            seen.add(subzone)
     search = row.get("search")
+    floats = row.get("floatplane_search")
     emergency = row.get("fuel_emergency")
     if emergency is not None and (before is None or row.get("hold") or not isinstance(emergency, dict)):
         raise ValueError("Record fuel emergency rolls on a sailing leg to port.")
     full_supply, extended_codes = row.get("full_supply", False), row.get("extended_codes")
-    cruise_fields = ("departure_fuel", "extended_supply", "recovery_until", "depleted_refuel_segments", "fuel_fraction")
+    long_sea_time = row.get("long_sea_time", False)
+    cruise_fields = ("departure_fuel", "extended_supply", "recovery_until", "depleted_refuel_segments", "fuel_fraction",
+                     "long_sea_time", "ship_departure_fuel")
     repair_turns = 0
-    if type(full_supply) is not bool or (full_supply or extended_codes is not None) and (before is None or row.get("hold")):
+    if (type(full_supply) is not bool or type(long_sea_time) is not bool
+            or (full_supply or extended_codes is not None or long_sea_time) and (before is None or row.get("hold"))):
         raise ValueError("Review Extended Supply when sailing a formed task group.")
-    if search is not None and (before is None or row.get("hold")):
-        raise ValueError("Search Mode requires sailing into a sea zone.")
+    if (search is not None or floats is not None) and (before is None or row.get("hold")):
+        raise ValueError("Search Mode and floatplane scouting require sailing into a sea zone.")
     if "dkm" in row:
         if not isinstance(before, dict) or before.get("port") is not True or row.get("hold") or row.get("side") != "axis":
             raise ValueError("Record the DKM fuel restriction on an Axis departure from port.")
@@ -2300,11 +3135,16 @@ def validate_naval_task_group(row, canonical_key=tuple, hexes=None):
                 or not isinstance(before, dict) or before.get("port") or before.get("segment") == segment):
             raise ValueError("Holding station requires a task group at sea in a fresh segment.")
         field_site(before.get("site"), canonical_key, hexes)
+        if "beach_base" in row:
+            if (not isinstance(row["beach_base"], str) or not row["beach_base"] or row.get("cost") != 0
+                    or row.get("idle_fuel", 0) or after != hold_station(before, segment, 0, 0, beach=True)):
+                raise ValueError("A supported beach station restarts only the landing craft's sea-time allowance.")
+            return row
         cost = group_station_cost(before)
         idle_fuel = max(0, segment - before["segment"] - 1) * cost
         if (before["fuel"] < cost + idle_fuel or not sea_time_available(before, segment) or row.get("cost") != cost
-                or row.get("idle_fuel", 0) != idle_fuel or after != {**before, "fuel": before["fuel"] - cost - idle_fuel,
-                     "segment": segment, "spent": cost, "held_segment": segment}):
+                or before.get("long_sea_time") and segment - before["at_sea_since"] == 7
+                or row.get("idle_fuel", 0) != idle_fuel or after != hold_station(before, segment, cost, idle_fuel)):
             raise ValueError("Holding station exceeds the task group's sea time or fuel.")
         return row
     if (not isinstance(group_id, str) or not group_id or row.get("side") not in ("axis", "allied")
@@ -2317,20 +3157,51 @@ def validate_naval_task_group(row, canonical_key=tuple, hexes=None):
         ratings = row.get("ratings")
         if not isinstance(ratings, list) or len(ratings) != len(changes):
             raise ValueError("The formation needs each ship's reviewed tactical rating.")
-        kind, allowance = surface_group_type([(rating["code"], to_fraction(rating["speed"])) for rating in ratings])
+        if any("fast_cruising" in rating and rating["fast_cruising"] is not True for rating in ratings):
+            raise ValueError("A fast cruising exception requires an explicit chart confirmation.")
+        fast = {index for index, rating in enumerate(ratings) if rating.get("fast_cruising")}
+        kind, allowance = surface_group_type([(rating["code"], to_fraction(rating["speed"])) for rating in ratings],
+                                             fast_exceptions=fast)
+        escort_reviews = row.get("escort_reviews")
+        expected_escorts = {}
+        if escort_reviews is not None:
+            if (not isinstance(escort_reviews, dict) or set(escort_reviews) != set(after["members"]) or fast
+                    or any(not isinstance(escort_reviews[uid], dict) or escort_reviews[uid].get("code") != rating["code"]
+                           for uid, rating in zip(after["members"], ratings))):
+                raise ValueError("Escort/Support Group reviews must match all ships in the formation.")
+            expected_escorts = escort_group_formation(group_id, after["name"], escort_reviews)
+            kind, allowance = ESCORT_GROUP, 14
+        if after.get("escort_groups", {}) != expected_escorts:
+            raise ValueError("Record the original Escort/Support Group within its formation.")
         if ((after.get("kind"), after.get("allowance")) != (kind, allowance) or not after["port"]
                 or any(field in after for field in cruise_fields)
+                or after.get("fast_cruising_ships", []) != [uid for i, uid in enumerate(after["members"]) if i in fast]
                 or row.get("cost") != 0 or row.get("zones") != [] or after.get("spent") != 0 or after.get("at_sea_since") is not None):
             raise ValueError("Invalid task-group formation or cruising class.")
+        surplus = after.get("ship_fuel_surplus", {})
+        if (not isinstance(surplus, dict) or surplus.keys() - set(after["members"])
+                or len(surplus) == len(after["members"]) or any(to_fraction(value) <= 0 for value in surplus.values())):
+            raise ValueError("Ship fuel reviews must retain a limiting balance and name only ships in the group.")
     else:
-        if not isinstance(before, dict) or any(before.get(field) != after.get(field) for field in ("members", "kind", "allowance", "name", "cargo")):
+        if not isinstance(before, dict) or any(before.get(field) != after.get(field)
+                                               for field in ("members", "kind", "allowance", "name", "cargo", "fast_cruising_ships", "escort_groups")):
             raise ValueError("A sailing leg preserves the task-group manifest and cruising class.")
         prior_site = field_site(before.get("site"), canonical_key, hexes)
-        cost = naval_zone_cost(row.get("zones"), not before["port"], before["zone"])
-        spent = cost + (before["spent"] if before["segment"] == segment else 0)
+        entered = naval_zone_cost(row.get("zones"), not before["port"], before["zone"])
+        cost = entered + len(ice.get("winter_zones", ()))
+        float_fuel = 0
+        if floats is not None:
+            if (not isinstance(floats, dict) or after["port"] or emergency is not None
+                    or not any(label in before["kind"] for label in ("Task Force", "Battle Group"))
+                    or floats != floatplane_leg(floats.get("ships"), entered, floats.get("previous_entries"))
+                    or not set(floats["ships"]) <= set(before["members"])):
+                raise ValueError("Record the reviewed floatplane ships, sailing leg and additional SMA.")
+            float_fuel = floats["fuel"]
+        spent = cost + float_fuel + (before["spent"] if before["segment"] == segment else 0)
         if full_supply:
             require_full_departure_ammunition(change["before"] for change in changes)
-        cruising = prepare_cruising_leg(before, segment, full_supply=full_supply, extended_codes=extended_codes)
+        cruising = prepare_cruising_leg(before, segment, full_supply=full_supply, extended_codes=extended_codes,
+                                        long_sea_time=long_sea_time)
         idle_fuel = 0 if before["port"] else max(0, segment - before["segment"] - 1) * group_station_cost(before)
         search_fuel = 0
         if search is not None:
@@ -2339,7 +3210,7 @@ def validate_naval_task_group(row, canonical_key=tuple, hexes=None):
                     or search != search_sailing(before["kind"], search["codes"], row["zones"], not before["port"])):
                 raise ValueError("Search Mode must match the destroyer manifest, entered zones, and fuel cost.")
             search_fuel = search["fuel"]
-        fuel_spent = cost + idle_fuel + search_fuel
+        fuel_spent = cost + idle_fuel + search_fuel + float_fuel
         if emergency is not None:
             require_depleted_return(before, arrive=after["port"], confirmed=row.get("emergency_port_confirmed"),
                                     spent=spent, search=search is not None)
@@ -2355,7 +3226,8 @@ def validate_naval_task_group(row, canonical_key=tuple, hexes=None):
             expected_cruise.pop("fuel_fraction", None)
         if (site == prior_site or before.get("held_segment") == segment or row.get("cost") != cost
                 or before.get("refueling") or before.get("depleted_refuel_segments") or after.get("refueling")
-                or any(after.get(field) != expected_cruise.get(field) for field in cruise_fields)
+                or any(after.get(field) != expected_cruise.get(field) for field in (*cruise_fields, "ship_fuel_surplus",
+                       "ship_sea_start", "ship_movement_credit", "ship_held"))
                 or row.get("idle_fuel", 0) != idle_fuel or fuel_spent > cruising["fuel"] or after.get("fuel") != expected_cruise["fuel"]
                 or after.get("spent") != spent
                 or emergency is None and spent > cruising_allowance(cruising) * min(
@@ -2363,7 +3235,8 @@ def validate_naval_task_group(row, canonical_key=tuple, hexes=None):
                 or after.get("segment") != segment
                 or after.get("at_sea_since") != (None if after["port"] else cruising["at_sea_since"])
                 or after.get("zone") != ("" if after["port"] else row["zones"][-1])
-                or not after["port"] and (cost < 1 or not sea_time_available(cruising, segment))):
+                or not after["port"] and cost < 1
+                or (not after["port"] or cruising.get("long_sea_time")) and not sea_time_available(cruising, segment)):
             raise ValueError("The task-group leg disagrees with movement, fuel, or sea time.")
     for change in changes:
         old, new = change["before"], change["after"]
@@ -2388,6 +3261,207 @@ def validate_naval_task_group(row, canonical_key=tuple, hexes=None):
     return {**row, "after_group": {**after, "site": list(site)}, "counter_changes": changes}
 
 
+def validate_patrol_partner(row):
+    partner = row.get("partner")
+    if partner is not None and (not isinstance(partner, dict) or not isinstance(partner.get("uid"), str)
+            or not partner["uid"] or partner["uid"] == row["uid"] or not isinstance(partner.get("before"), dict)
+            or "after" not in partner or not coordination_candidate(row["before_patrol"], partner["before"])):
+        raise ValueError("Record two different reduced flotillas on the same side and in the same patrol zone.")
+    return partner
+
+
+def validate_air_asw(row, canonical_key=tuple, hexes=None):
+    window, changes = validate_facility_review(row, canonical_key, hexes, allow_unchanged=True)
+    naval_segment(window)
+    before, after = row.get("before_patrol"), row.get("after_patrol")
+    if (row.get("operation") != AIR_ASW or row.get("side") not in SIDES or row.get("mover") not in SIDES
+            or not isinstance(before, dict) or not before.get("active") or before.get("side") == row["side"]
+            or type(before.get("reduced")) is not bool
+            or any(not isinstance(row.get(key), str) or not row[key] for key in ("uid", "aircraft", "zone"))
+            or row["uid"] == row["aircraft"] or row.get("group_id") is not None and (
+                not isinstance(row.get("group_id"), str) or not isinstance(row.get("leg"), str))):
+        raise ValueError("Record an eligible Code A sortie against an opposing active submarine.")
+    site = field_site(row.get("site"), canonical_key, hexes)
+    partner = validate_patrol_partner(row)
+    effect = validate_air_asw_dice(row)
+    expected = None if effect["destroyed"] else {**before, "reduced": effect["reduced"]}
+    damaged = effect["destroyed"] or effect["reduced"] != before["reduced"]
+    relocated = row.get("reduced_station")
+    losses = set()
+    if partner:
+        loss = row.get("loss_uid")
+        if effect["destroyed"]:
+            losses = patrol_members(row)
+        elif effect["reduced"] and loss in patrol_members(row):
+            losses = {loss}
+        if (relocated is not None or (loss is not None) != (effect["reduced"] and not effect["destroyed"])
+                or effect["reduced"] and not losses
+                or partner["after"] != (None if partner["uid"] in losses else partner["before"])):
+            raise ValueError("Apply Air ASW to the paired flotillas using the owner's single-loss choice.")
+        expected = None if row["uid"] in losses else before
+        damaged = False
+    elif "loss_uid" in row:
+        raise ValueError("An individual patrol cannot nominate a paired loss.")
+    if relocated is not None:
+        if (not isinstance(relocated, dict) or not damaged or effect["destroyed"] or before["mode"] == "forward"
+                or not isinstance(relocated.get("zone"), str) or not relocated["zone"]):
+            raise ValueError("Choose a new station only for a surviving flotilla just reduced in open water.")
+        station = field_site(relocated.get("site"), canonical_key, hexes)
+        if station == tuple(before["site"]):
+            raise ValueError("Keep the original station without recording a relocation.")
+        expected.update(site=list(station), zone=relocated["zone"])
+        row = {**row, "reduced_station": {"site": list(station), "zone": relocated["zone"]}}
+    if before == {} or after != expected or len(changes) != 1 + int(damaged) + len(losses):
+        raise ValueError("Record the air sortie and any submarine reduction or loss.")
+    aircraft = changes[0]
+    if (aircraft["unit_id"] != row["aircraft"] or aircraft["after"] != {**aircraft["before"], "last_air_mission": {
+            "kind": AIR_ASW, "player_turn": window[:2]}}):
+        raise ValueError("An air ASW sortie must preserve its aircraft and record the mission.")
+    if deck := row.get("carrier"):
+        if (not isinstance(deck, dict) or not isinstance(deck.get("before_group"), dict)
+                or not isinstance(deck.get("group_id"), str) or not isinstance(deck.get("ship"), str)
+                or not isinstance(deck.get("codes"), str) or "A" not in deck["codes"] or deck["codes"] == "N/A"
+                or not eligible_deck_aircraft(deck.get("deck_type"), deck.get("printed_type"), deck["codes"])
+                or "I" in deck["codes"]):
+            raise ValueError("Carrier ASW needs a reviewed Code A aircraft on an operating deck.")
+        mapped = {key: list(field_site(deck.get(key), canonical_key, hexes)) for key in ("origin", "launch", "station")}
+        cost = deck.get("launch_cost", 1)
+        if (type(cost) is not int or cost not in (0, 1) or mapped["origin"] != deck["before_group"].get("site")
+                or type(deck.get("leg_distance")) is not int or not 0 <= deck["leg_distance"] <= row["distance"]
+                or deck.get("after_group") != deck_fuel(deck["before_group"], deck["ship"], cost)):
+            raise ValueError("Record the carrier's live position, ASW flight distance and launch SMA.")
+        require_ready_deck(deck, aircraft["before"], window, row["wings"], repeat=not cost)
+        row = {**row, "carrier": {**deck, **mapped}}
+    elif (aircraft["before"] or {}).get("naval_air_home"):
+        raise ValueError("Record the ASW aircraft's operating carrier.")
+    if partner:
+        stations = {row["uid"]: before["site"], partner["uid"]: partner["before"]["site"]}
+        if {change["unit_id"] for change in changes[1:]} != losses or any(
+                change["after"] is not None or not change["before"]
+                or change["before"]["hex_key"] != tuple(stations[change["unit_id"]]) for change in changes[1:]):
+            raise ValueError("Remove only the paired flotillas lost to the air sortie.")
+    if damaged:
+        submarine = changes[1]
+        old, new = submarine["before"], submarine["after"]
+        allowed = {"face_assignment", "active_face", "image_path"}
+        if relocated is not None:
+            allowed.update(("hex_key", "stack_order"))
+        if (submarine["unit_id"] != row["uid"] or tuple(before["site"]) != old["hex_key"]
+                or (new is None) != effect["destroyed"] or new and (
+                    new["hex_key"] != tuple(after["site"]) or old["active_face"] == new["active_face"]
+                    or any(old.get(key) != new.get(key) for key in old.keys() | new.keys() if key not in allowed))):
+            raise ValueError("Apply the recorded ASW hit to the flotilla's reviewed combat face.")
+    return {**row, "site": list(site), "counter_changes": changes}
+
+
+def validate_submarine_patrol(row, canonical_key=tuple, hexes=None):
+    arrival = isinstance(row, dict) and row.get("operation") == "consolidate"
+    window, changes = validate_facility_review(row, canonical_key, hexes, allow_unchanged=True, allow_arrival=arrival)
+    operation, before, after = (row.get(key) for key in ("operation", "before_patrol", "after_patrol"))
+    if (not isinstance(row.get("uid"), str) or not row["uid"] or operation not in
+            ("deploy", "return", "spot", "detect", "evade", "shadow", "asw", "attack", "consolidate", "replenish", "coordinate")):
+        raise ValueError("Choose a submarine patrol operation.")
+    partner = validate_patrol_partner(row)
+    if partner and operation in ("deploy", "return", "replenish", "consolidate"):
+        raise ValueError("Resolve deployment, support and port movement for each flotilla separately.")
+    if operation == "coordinate":
+        if not partner or changes or before != after or partner["before"] != partner["after"]:
+            raise ValueError("A coordination order joins the two patrols while preserving both counters.")
+        naval_segment(window)
+        return {**row, "counter_changes": changes}
+    if operation == "consolidate":
+        lost = row.get("lost")
+        if (window[2] != "initial_administration" or not isinstance(lost, list) or len(lost) != 3
+                or type(lost[0]) is not int or window[0] < lost[0] + 3 or row.get("side") not in SIDES
+                or before is not None or after is not None or len(changes) != 1 or changes[0]["unit_id"] != row["uid"]
+                or changes[0]["before"] is not None or not changes[0]["after"] or changes[0]["after"]["hex_key"] is None):
+            raise ValueError("Record one consolidated submarine reinforcement due three Game Turns after its loss.")
+        return {**row, "counter_changes": changes}
+    segment = naval_segment(window)
+    for patrol in (before, after):
+        if patrol is None:
+            continue
+        if (not isinstance(patrol, dict) or patrol.get("side") not in SIDES or patrol.get("mode") not in PATROL_MODES
+                or type(patrol.get("active")) is not bool or type(patrol.get("reduced")) is not bool
+                or any(not isinstance(patrol.get(key), str) or not patrol[key] for key in ("zone", "home_zone"))
+                or type(patrol.get("attacks")) is not int or patrol["attacks"] < 0):
+            raise ValueError("Review the submarine patrol position and strength.")
+        for key in ("site", "home"):
+            field_site(patrol.get(key), canonical_key, hexes)
+        submarine_range_limit(patrol.get("range"), patrol["mode"])
+    if operation in ("deploy", "return"):
+        if not after or len(changes) != 1 or changes[0]["unit_id"] != row["uid"]:
+            raise ValueError("A submarine patrol movement requires one flotilla snapshot.")
+        old, new = changes[0]["before"], changes[0]["after"]
+        if (not old or not new or tuple(after["site"]) != new["hex_key"]
+                or any(old.get(key) != new.get(key) for key in old.keys() | new.keys() if key not in ("hex_key", "stack_order"))):
+            raise ValueError("The submarine patrol must preserve the repositioned flotilla.")
+        if operation == "deploy":
+            route = after.get("route")
+            if (not after["active"] or after.get("deployed") != window or after["attacks"] != 0
+                    or old["hex_key"] != tuple(after["home"]) or not isinstance(route, list) or not route
+                    or any(not isinstance(zone, str) or not zone for zone in route) or len(set(route)) != len(route)
+                    or route[0] != after["home_zone"] or route[-1] != after["zone"]
+                    or len(route) - 1 > submarine_range_limit(after["range"], after["mode"])):
+                raise ValueError("The patrol route must match the flotilla's home and deployment range.")
+        else:
+            route = row.get("return_route")
+            if (not before or not before["active"] or after["active"] or old["hex_key"] != tuple(before["site"])
+                    or after != {**before, "active": False, "site": after["site"], "zone": after["zone"],
+                                 "refit_release": refit_release(window, before["mode"])}
+                    or not isinstance(route, list) or not route or route[0] != before["zone"] or route[-1] != after["zone"]):
+                raise ValueError("Return the active flotilla and record its two following Game Turns of refit.")
+    else:
+        group = row.get("before_group")
+        if (not before or not before["active"] or not isinstance(group, dict) or group.get("port")
+                or row.get("zone") != group.get("zone") or not group.get("members") or row.get("mover") not in SIDES
+                or not isinstance(row.get("group_id"), str)):
+            raise ValueError("Select an active submarine patrol and a surface group at sea.")
+        if operation == "replenish":
+            spent = (group["spent"] if group["segment"] == segment else 0) + 6
+            if (changes or before.get("replenished") or before["mode"] not in ("extended_range", "extended_supply")
+                    or row.get("support") not in group["members"] or group["zone"] != before["zone"]
+                    or spent > cruising_allowance(group) or row["after_group"] != {**group, "spent": spent, "segment": segment}
+                    or after != {**before, "replenished": True, "supply_attacks": 4}):
+                raise ValueError("Replenishment must use a support vessel and six SMPs once per extended patrol.")
+        else:
+            validate_encounter_result(row, changes, validate_srp_split)
+    return {**row, "counter_changes": changes}
+
+
+def validate_arctic_turnaround(row, canonical_key=tuple, hexes=None):
+    _, changes = validate_facility_review(row, canonical_key, hexes, allow_unchanged=True)
+    site = field_site(row.get("site"), canonical_key, hexes)
+    loads = row.get("loads")
+    if (row.get("side") not in SIDES or not isinstance(row.get("nation"), str) or not row["nation"]
+            or not isinstance(loads, list) or not changes or len(loads) != len(changes)
+            or any(not isinstance(load, dict) for load in loads)):
+        raise ValueError("Record the side, national stockpile and confirmed charges for the additional sortie.")
+    turnaround_debit(row)
+    for change in changes:
+        before, after = change["before"], change["after"]
+        base = (before or {}).get("air_base") or {}
+        if (not before or tuple(before["hex_key"] or ()) != site or base.get("kind") != "airbase"
+                or tuple(base.get("hex_key") or ()) != site
+                or before.get("mission") or after != {key: value for key, value in before.items() if key != "last_air_mission"}):
+            raise ValueError("The summer turnaround preserves the aircraft and its based location.")
+    return {**row, "site": list(site), "counter_changes": changes}
+
+
+def validate_naval_ice_review(row, canonical_key=tuple, hexes=None):
+    window, _ = validate_facility_review({**row, "counter_changes": []})
+    site = field_site(row.get("site"), canonical_key, hexes)
+    if row.get("operation") == "winter_line":
+        if not isinstance(row.get("zone"), str) or not row["zone"].strip():
+            raise ValueError("Record a reviewed W-line sea zone.")
+    elif (row.get("operation") not in ("station", "replenish") or row.get("side") not in SIDES
+          or not isinstance(row.get("marker"), str) or not row["marker"].strip() or row.get("supplied") is not True):
+        raise ValueError("Record an identified and replenished icebreaker at a friendly port.")
+    if row["operation"] == "replenish":
+        naval_segment(window)
+    return {**row, "site": list(site)}
+
+
 def validate_sea_route(row, canonical_key=tuple, hexes=None):
     if not isinstance(row, dict) or not isinstance(row.get("ruling"), str) or not row["ruling"].strip():
         raise ValueError("Record the printed sea-route evidence.")
@@ -2402,6 +3476,164 @@ def validate_sea_route(row, canonical_key=tuple, hexes=None):
     else:
         raise ValueError("Unknown sea-route review operation.")
     return {**row, "site": list(field_site(row.get("site"), canonical_key, hexes))}
+
+
+def validate_naval_dispersal(row):
+    window, _ = validate_facility_review({**row, "counter_changes": []})
+    naval_segment(window)
+    groups, members, allocations = (row.get(field) for field in ("groups", "members", "allocations"))
+    if (not all(isinstance(value, list) and len(value) == 2 for value in (groups, members, allocations))
+            or any(not isinstance(uid, str) or not uid for uid in groups) or groups[0] == groups[1]
+            or all(item is None for item in allocations)):
+        raise ValueError("Record opposing groups and their reviewed dispersed search formations.")
+    for manifest, allocation in zip(members, allocations):
+        if (not isinstance(manifest, list) or not manifest or any(not isinstance(ship, str) for ship in manifest)
+                or len(set(manifest)) != len(manifest)):
+            raise ValueError("Record the original task-group manifests.")
+        if allocation is None:
+            continue
+        if not isinstance(allocation, dict) or not isinstance(allocation.get("rolls"), list):
+            raise ValueError("Record the dice that randomly selected the excluded ships.")
+        dice = iter(allocation["rolls"])
+
+        def roll():
+            die = validate_roll(next(dice, None))
+            if die["roll_type"] != "percentile":
+                raise ValueError("The excluded division uses uniform percentile draws.")
+            return die
+
+        selected, used = choose_excluded(manifest, allocation.get("count"), roll)
+        if allocation.get("excluded") != selected or used != allocation["rolls"]:
+            raise ValueError("The excluded division must match its recorded random draw.")
+    return row
+
+
+def validate_division_split(row, canonical_key=tuple, hexes=None):
+    checked = validate_naval_reorganize(row, canonical_key, hexes)
+    naval_segment(checked["window"])
+    source, new = checked.get("primary"), checked.get("division")
+    if (not isinstance(checked.get("engagement"), str) or not checked["engagement"]
+            or type(checked.get("round")) is not int or checked["round"] < 1
+            or not isinstance(new, str) or not new or new == source
+            or set(checked["before_groups"]) != {source} or set(checked["after_groups"]) != {source, new}
+            or checked["before_groups"][source]["port"] or checked["before_groups"][source].get("cargo")
+            or checked.get("cargo_destinations") != {} or "escort_refit_due" in checked):
+        raise ValueError("Record the just-completed combat round and two independent divisions at sea.")
+    return checked
+
+
+def validate_division_round(row, canonical_key=tuple, hexes=None):
+    window, changes = validate_facility_review(row, canonical_key, hexes)
+    naval_segment(window)
+    before, ratings, counters = (row.get(field) for field in ("before_groups", "ratings", "counters"))
+    lineup, bands, date = (row.get(field) for field in ("lineup", "bands", "date"))
+    if (not isinstance(row.get("engagement"), str) or not row["engagement"]
+            or type(row.get("round")) is not int or row["round"] < 1
+            or not isinstance(before, dict) or not isinstance(ratings, dict) or ratings.keys() != before.keys()
+            or not isinstance(counters, dict) or not isinstance(lineup, list) or len(lineup) != 2
+            or any(not isinstance(side, list) or not side for side in lineup)
+            or not isinstance(bands, dict) or bands.keys() != before.keys() or any(band not in RANGE_BANDS for band in bands.values())
+            or not isinstance(date, list) or len(date) != 3 or type(date[0]) is not int or type(date[1]) is not int
+            or not 1 <= date[1] <= 12 or date[2] not in ("I", "II")
+            or type(row.get("soviet_famine")) is not bool or type(row.get("full_secondary")) is not bool
+            or type(row.get("augmented_screen")) is not bool
+            or not isinstance(row.get("prior_fired"), list) or not isinstance(row.get("prior_screens"), dict)
+            or not isinstance(row.get("orders"), dict) or any(not isinstance(item, dict) for item in row["orders"].values())
+            or not isinstance(row.get("gunnery"), list) or any(not isinstance(item, dict) for item in row["gunnery"])
+            or not isinstance(row.get("winter"), list) or set(row["winter"]) - set(lineup[1])):
+        raise ValueError("Record the divisional forces, orders and combat conditions.")
+    links = row.get("escort_links", {})
+    if (not isinstance(links, dict) or any(not isinstance(escort, str) or not isinstance(capitals, list)
+            or not capitals or any(not isinstance(uid, str) or uid == escort for uid in capitals)
+            or len(set(capitals)) != len(capitals) for escort, capitals in links.items())):
+        raise ValueError("Record the original capital ships associated with a split division's escorts.")
+    if {uid for side in lineup for uid in side} != before.keys():
+        raise ValueError("The tactical lineups must match both manifests.")
+    efficiencies = list(maneuver_efficiencies(date[0], row.get("maneuver_navies"), soviet_famine=row["soviet_famine"]))
+    if efficiencies != row.get("efficiencies"):
+        raise ValueError("Divisional maneuvers must use the reviewed naval efficiency table.")
+    restored, members = {}, set()
+    for gid, group in before.items():
+        site = field_site(group.get("site"), canonical_key, hexes)
+        manifest = ratings[gid]
+        if (not group.get("members") or group.get("port") or members.intersection(group["members"])
+                or not isinstance(manifest, dict) or set(group["members"]) != manifest.keys()):
+            raise ValueError("Each ship must belong to one reviewed division at sea.")
+        members.update(manifest)
+        for uid, ship in manifest.items():
+            unit = counters.get(uid)
+            if (not isinstance(unit, dict) or unit.get("unit_id") != uid or unit.get("naval_task_group") != gid
+                    or tuple(unit.get("hex_key", ())) != site or not isinstance(ship, dict)
+                    or ship.get("code") not in SURFACE_SHIPS or type(ship.get("protection")) is not int
+                    or not 1 <= ship["protection"] <= len(HIT_POINTS)
+                    or to_fraction(ship.get("speed")) < 0
+                    or not valid_hull_hits(ship.get("hull_hits")) or ship["hull_hits"] >= HIT_POINTS[ship["protection"] - 1]
+                    or ship["hull_hits"] != unit.get("naval_hits", 0) or ship.get("ammo") != unit.get("naval_ammo_spent", 0)
+                    or ship.get("torpedo_spent") != unit.get("naval_torpedo_spent", 0)
+                    or not isinstance(ship.get("nation"), str)
+                    or ship.get("torpedo") is not None and (type(ship["torpedo"]) is not int or ship["torpedo"] < 0)):
+                raise ValueError("Divisional ordnance must describe each recorded counter and its hull and ammunition.")
+            restored[uid] = restore_units([unit], canonical_key, hexes)[uid] if hexes is not None else unit
+    if counters.keys() != members:
+        raise ValueError("Review only the counters belonging to the current divisions.")
+    guns = row.get("guns")
+    if (not isinstance(guns, dict) or guns.keys() - members or any(
+            not isinstance(profile, dict) or uid != profile.get("source")
+            or profile.get("hull_hits") != counters[uid].get("naval_hits", 0)
+            or profile.get("ngs_spent") is not bool(counters[uid].get("naval_ngs_spent"))
+            for uid, profile in guns.items())
+            or any(order.get("source") not in guns for order in row["gunnery"])):
+        raise ValueError("Gunnery needs a reviewed firing profile for each allocated ship.")
+    checked = {**row, "window": window, "counter_changes": changes, "counters": restored}
+    if not isinstance(row.get("rolls"), list):
+        raise ValueError("Record the ordered die results for the divisions.")
+    dice = iter(row["rolls"])
+
+    def roll(purpose):
+        die = naval_combat_die(next(dice, None))
+        if die.get("purpose") != purpose:
+            raise ValueError("Replay the naval division dice in the order they were used.")
+        return die
+
+    conditions = row.get("conditions")
+    if (not isinstance(conditions, dict) or conditions.get("sea") != row.get("sea")
+            or row.get("opening") not in ("Long", "Short")):
+        raise ValueError("Review the engagement's opening range and sea conditions.")
+    if "gunnery_sea" in row and (row["gunnery_sea"] not in ("Rough", "Stormy") or row["gunnery_sea"] != row["sea"]):
+        raise ValueError("The divisional gunnery reduction must match the recorded sea conditions.")
+    if "torpedo_sea" in row and (row["torpedo_sea"] != "Stormy" or row["torpedo_sea"] != row["sea"]):
+        raise ValueError("The divisional torpedo reduction must match the recorded sea conditions.")
+    opening = transit_weather_effects(conditions.get("weather"), row["sea"])[0]
+    if opening and opening != row["opening"]:
+        raise ValueError("The daytime opening range must follow the recorded weather.")
+    if row["round"] == 1:
+        order = row.get("night_order")
+        night = night_opening(order, date[1], row.get("weather_zone"), row["opening"], roll) if order else None
+        if night != row.get("night") or not order and polar_night_check(date[1], row.get("weather_zone")):
+            raise ValueError("Reproduce the opening night combat check.")
+    screen = row.get("scattering")
+    if screen is not None:
+        if (not isinstance(screen, dict) or not isinstance(screen.get("convoy"), str)
+                or screen["convoy"] in before or type(screen.get("exempt")) is not bool
+                or type(screen.get("prior_rounds")) is not int or not 0 <= screen["prior_rounds"] <= 4
+                or not isinstance(screen.get("profiles"), dict)
+                or to_fraction(screen.get("gunnery")) != sum(scatter_gunnery(screen["profiles"]).values())):
+            raise ValueError("Record the screen's convoy and its opening attacking strength.")
+        if row["round"] == 1:
+            source = ratings[row["anchors"][0]]
+            if (screen["prior_rounds"] != 0 or set(screen["profiles"]) != {
+                    uid for uid, ship in source.items() if ship["ammo"] < MAGAZINE_CHARGES}
+                    or any(profile["protection"] != source[uid]["protection"]
+                           or profile["hull_hits"] != source[uid]["hull_hits"]
+                           or profile["ngs_spent"] != bool(counters[uid].get("naval_ngs_spent"))
+                           for uid, profile in screen["profiles"].items())):
+                raise ValueError("Use the ships armed when the convoy's screen opens.")
+    expected = run_division_round(checked, roll)
+    if row.get("floatplane_paid", []) != expected.get("floatplane_paid", []):
+        raise ValueError("Keep a record of each divisional Code F launch.")
+    if any(value != checked.get(field) for field, value in expected.items()) or next(dice, None) is not None:
+        raise ValueError("Division results, reinforcement disposition and losses must match the recorded orders and dice.")
+    return checked
 
 
 def validate_naval_transit(row, canonical_key=tuple, hexes=None):
@@ -2432,6 +3664,8 @@ def validate_naval_transit(row, canonical_key=tuple, hexes=None):
         if (part is withdrawals or gunnery_rules is None) and len({item["group"] for item in part}) != len(part):
             raise ValueError("Each side can withdraw or fire once in this round.")
     conditions = row.get("conditions", {})
+    if "torpedo_sea" in row and (row["torpedo_sea"] != "Stormy" or row["torpedo_sea"] != conditions.get("sea")):
+        raise ValueError("The torpedo reduction must match the recorded sea conditions.")
     if not isinstance(conditions, dict):
         raise ValueError("Invalid recorded transit conditions.")
     environments = row.get("gunnery_environment")
@@ -2463,6 +3697,49 @@ def validate_naval_transit(row, canonical_key=tuple, hexes=None):
     elif row["range"] == "Torpedo" or opening is not None and row["range"] != opening:
         raise ValueError("Opening range must match the recorded weather.")
     night_by_side = [night_effects(night, index) for index in (0, 1)]
+    dispersal = row.get("dispersal")
+    raw_ordnance = row.get("ordnance")
+    excluded, escaped, reserve = [[], []], [[], []], [None, None]
+    if dispersal is not None:
+        if not isinstance(dispersal, dict):
+            raise ValueError("Record both divisions' dispersal and reserve decisions.")
+        excluded, escaped, reserve = (dispersal.get(field) for field in ("excluded", "escaped", "reserve"))
+        if (not all(isinstance(value, list) and len(value) == 2 for value in (excluded, escaped, reserve, raw_ordnance))
+                or number > 1 and (any(excluded) or any(item is not None for item in reserve))):
+            raise ValueError("Only the opening round excludes reserves and checks their evasion.")
+        for group, held, gone, evasion in zip(before, excluded, escaped, reserve):
+            if (not isinstance(held, list) or not isinstance(gone, list)
+                    or any(not isinstance(uid, str) or uid not in group["members"] for uid in held + gone)
+                    or len(set(held)) != len(held) or len(set(gone)) != len(gone)
+                    or not set(group["members"]) - (set(held) | set(gone))
+                    or evasion is not None and (not held or not isinstance(evasion, dict))
+                    or number == 1 and gone != (held if evasion and evasion.get("result") == "S" else [])):
+                raise ValueError("The reserve division must be a reviewed subset of its original group.")
+    unavailable = [set(held) | set(gone) for held, gone in zip(excluded, escaped)]
+    if raw_ordnance is not None:
+        if (not isinstance(raw_ordnance, list) or len(raw_ordnance) != 2
+                or any(not isinstance(manifest, dict) or set(manifest) != set(group["members"])
+                       for manifest, group in zip(raw_ordnance, before))):
+            raise ValueError("The engagement needs both complete recorded ship manifests.")
+        fighting, ordnance = combat_manifests(before, raw_ordnance, unavailable)
+    else:
+        fighting, ordnance = before, None
+    floatplane_ships, prior_spotters = (row.get(field, []) for field in ("floatplane_ships", "prior_floatplanes"))
+    if (floatplane_ships or prior_spotters) and (ordnance is None or not (calculated or pooled)):
+        raise ValueError("Code F fall-of-shot spotting requires recorded calculated gunnery.")
+    spotting = fall_of_shot_orders(floatplane_ships, prior_spotters, ordnance or [], bool(night and night["active"]))
+    spotted_firing = set()
+    for index, evasion in enumerate(reserve):
+        if evasion is None:
+            continue
+        opponent = 1 - index
+        modifiers = {"weather": weather_bonus, "efficiency": efficiencies[index] or 0,
+                     "night": night_by_side[index]["evasion"], "winter": row.get("winter_line") is True and index == 1}
+        result = reserve_evasion(before[index], before[opponent], raw_ordnance[index], raw_ordnance[opponent],
+                                 excluded[index], fighting[opponent]["members"], evasion.get("modifier"), modifiers,
+                                 lambda: naval_combat_die(evasion.get("roll")))
+        if evasion != result:
+            raise ValueError("The reserve evasion roll must apply its recorded +2 modifier.")
     for attempt in withdrawals:
         if len(withdrawals) == 2:
             success = "S"
@@ -2478,20 +3755,23 @@ def validate_naval_transit(row, canonical_key=tuple, hexes=None):
             night_drm = night_by_side[attempt["group"]]["evasion"] if number == 1 else 0
             if attempt.get("night_drm", 0) != night_drm:
                 raise ValueError("Apply the correct night evasion bonus.")
-            success = naval_success(roll["value"], attempt["modifier"] + to_fraction(attempt.get("speed_drm"))
-                                    + weather_bonus + (efficiency or 0) + night_drm)
+            winter_defender = row.get("winter_line") is True and attempt["group"] == 1
+            success = ("S" if winter_defender and roll["value"] == 10 else
+                       naval_success(roll["value"], attempt["modifier"] + to_fraction(attempt.get("speed_drm"))
+                                     + weather_bonus + (efficiency or 0) + night_drm - (2 if winter_defender else 0)
+                                     - (2 if excluded[attempt["group"]] else 0)))
         if attempt.get("result") != success:
             raise ValueError("Withdrawal must match the Naval Success Table.")
     initial = transit_round_status(number, withdrawals, [], before)
     entitled = {0, 1} if initial == "engaged" else {1 - withdrawals[0]["group"]} if (
         number > 1 and len(withdrawals) == 1 and withdrawals[0]["result"] == "F*") else set()
-    ordnance, armed = row.get("ordnance"), row.get("armed")
+    armed = row.get("armed")
     firing = entitled
     expending = set()
     if ordnance is not None:
         if (not isinstance(ordnance, list) or len(ordnance) != 2 or not isinstance(armed, list) or len(armed) != 2):
             raise ValueError("Record both groups' available surface ammunition.")
-        for group, manifest, active in zip(before, ordnance, armed):
+        for group, manifest, active in zip(fighting, ordnance, armed):
             if (not isinstance(manifest, dict) or set(manifest) != set(group["members"])
                     or not isinstance(active, list) or any(not isinstance(uid, str) or uid not in manifest for uid in active)
                     or len(set(active)) != len(active)):
@@ -2519,11 +3799,15 @@ def validate_naval_transit(row, canonical_key=tuple, hexes=None):
     if number > 1 and any(bands[attempt["group"]] == "Torpedo" for attempt in withdrawals):
         raise ValueError("A division must open out of Torpedo range before disengaging.")
     shot_range = gunnery_range(bands, initial == "engaged")
+    gunnery_sea = row.get("gunnery_sea")
+    if gunnery_sea is not None and (gunnery_sea not in ("Rough", "Stormy") or gunnery_sea != conditions.get("sea")
+                                   or not (calculated or pooled)):
+        raise ValueError("The naval gunnery reduction must match the recorded sea conditions.")
     fired = set()
     if calculated:
         fire_plan = row["calculated_fire"]
         salvos = planned_surface_salvos(fire_plan, ordnance, armed, shot_range,
-                                       full_secondary=bool(gunnery_rules and gunnery_rules["full_secondary"]))
+                                       full_secondary=bool(gunnery_rules and gunnery_rules["full_secondary"]), sea=gunnery_sea)
         firing = entitled.intersection(salvos)
         if gunnery_rules:
             for index in firing:
@@ -2535,7 +3819,7 @@ def validate_naval_transit(row, canonical_key=tuple, hexes=None):
     if pooled:
         group_plan = row["group_fire"]
         group_salvos = planned_group_salvos(group_plan, ordnance, armed, shot_range,
-                                            full_secondary=gunnery_rules["full_secondary"])
+                                            full_secondary=gunnery_rules["full_secondary"], sea=gunnery_sea)
         firing = entitled.intersection(group_salvos)
         expected_rolls = []
         for index in sorted(firing):
@@ -2556,6 +3840,15 @@ def validate_naval_transit(row, canonical_key=tuple, hexes=None):
                 or row.get("fired_ships") != sorted(set(prior_fire) | fired)):
             raise ValueError("Calculated fire must record the ships that have fired in the engagement.")
         expending = fired - set(prior_fire)
+    elif dispersal:
+        previous_manual = dispersal.get("prior_manual_fired")
+        if (not isinstance(previous_manual, list) or any(not isinstance(uid, str) for uid in previous_manual)
+                or previous_manual != sorted(set(previous_manual)) or number == 1 and previous_manual):
+            raise ValueError("Record which manually allocated ships have already fired during this engagement.")
+        manual_fired = {uid for index in firing for uid in armed[index]}
+        if dispersal.get("manual_fired") != sorted(manual_fired | set(previous_manual)):
+            raise ValueError("Manually allocated reserves expend ammunition on their first firing round.")
+        expending = manual_fired - set(previous_manual)
     if {shot["group"] for shot in shots} != firing:
         raise ValueError("Gunnery must match the groups entitled to fire.")
     expected = [{**group, "members": list(group["members"]), "fuel": max(0, group["fuel"] - bool(entitled))} for group in before]
@@ -2571,7 +3864,7 @@ def validate_naval_transit(row, canonical_key=tuple, hexes=None):
     for shot in shots:
         target_group = 1 - shot["group"]
         target = shot.get("target")
-        if target not in before[target_group]["members"] or type(shot.get("modifier")) is not int or type(shot.get("critical_drm")) is not int:
+        if target not in fighting[target_group]["members"] or type(shot.get("modifier")) is not int or type(shot.get("critical_drm")) is not int:
             raise ValueError("Gunnery requires an opposing target and reviewed DRMs.")
         if shot.get("range") != shot_range:
             raise ValueError("Parting fire during disengagement uses long range.")
@@ -2588,6 +3881,13 @@ def validate_naval_transit(row, canonical_key=tuple, hexes=None):
         roll = validate_roll(shot.get("roll"))
         modifier = shot["modifier"] + (4 if before[target_group]["fuel"] == 0 else 0)
         modifier += night_by_side[shot["group"]]["gunnery"]
+        shot_sources = shot["calculation"]["sources"] if pooled else [source] if calculated else []
+        floatplane_drm = fall_of_shot_drm(shot_sources, spotting)
+        if shot.get("floatplane_drm", 0) != floatplane_drm:
+            raise ValueError("Apply the Code F modifier only to supported fall-of-shot gunnery.")
+        if floatplane_drm:
+            spotted_firing.update(shot_sources)
+            modifier += floatplane_drm
         if pooled:
             attack = shot["calculation"]
             modifier += attack["split_drm"] + attack["interference_drm"]
@@ -2638,35 +3938,47 @@ def validate_naval_transit(row, canonical_key=tuple, hexes=None):
         for manifest in ordnance:
             for ship in manifest.values():
                 rating = ship.get("torpedo")
-                if (type(ship.get("hull_hits")) is not int or not 0 <= ship["hull_hits"] < HIT_POINTS[ship["protection"] - 1]
+                if (not valid_hull_hits(ship.get("hull_hits")) or ship["hull_hits"] >= HIT_POINTS[ship["protection"] - 1]
                         or type(ship.get("torpedo_spent")) is not int or ship["torpedo_spent"] < 0
                         or rating is not None and (type(rating) is not int or rating < 0)
                         or not isinstance(ship.get("nation"), str)):
                     raise ValueError("Invalid reviewed hull or torpedo ratings.")
         gun_hits = {uid: hits for uid, (hits, _) in damage.items()}
-        for index, (order, actual) in enumerate(zip(orders, torpedoes)):
-            allocation = torpedo_allocation(order, index, bands, ordnance, gun_hits, tuple(date)) if (
-                order is not None and initial == "engaged" and not contingent_day_torpedoes(night, number)) else None
-            if allocation is None:
-                if actual is not None:
+        for index, (salvo, recorded) in enumerate(zip(orders, torpedoes)):
+            plan = torpedo_ship_orders(salvo)
+            if initial != "engaged" or contingent_day_torpedoes(night, number):
+                if recorded is not None:
                     raise ValueError("Only eligible surviving ships may fire torpedoes.")
                 continue
-            attack, target, defect = allocation
-            if not isinstance(actual, dict):
-                raise ValueError("Record the resolved torpedo attacks.")
-            pools = {}
-            for purpose, key in (("Naval torpedo strike", "strikes"), ("Naval torpedo damage", "damage_rolls"),
-                                 ("Naval torpedo critical hit", "critical")):
-                if not isinstance(actual.get(key), list):
-                    raise ValueError("Record the torpedo dice.")
-                pools[purpose] = iter(actual[key])
-            result = torpedo_damage(attack, target["protection"], target["code"], defect,
-                                    lambda purpose: naval_combat_die(next(pools[purpose], None)), night=night_by_side[index])
-            if actual != {**attack, **result}:
-                raise ValueError("Torpedo results must match the recorded rolls and chart inputs.")
-            torpedo_spent[attack["source"]] = attack["attacks"]
-            if result["hits"]:
-                damage[attack["target"]] = gun_hits.get(attack["target"], 0) + result["hits"], target["protection"]
+            if (isinstance(salvo, list) and not isinstance(recorded, list)
+                    or not isinstance(salvo, list) and recorded is not None and not isinstance(recorded, dict)):
+                raise ValueError("The recorded torpedo salvos must match the firing plan.")
+            actuals = iter(torpedo_ship_orders(recorded))
+            for order in plan:
+                allocation = torpedo_allocation(order, index, bands, ordnance, gun_hits, tuple(date),
+                                                sea=row.get("torpedo_sea"))
+                if allocation is None:
+                    continue
+                attack, target, defect = allocation
+                actual = next(actuals, None)
+                if not isinstance(actual, dict):
+                    raise ValueError("Record the resolved torpedo attacks.")
+                pools = {}
+                for purpose, key in (("Naval torpedo strike", "strikes"), ("Naval torpedo damage", "damage_rolls"),
+                                     ("Naval torpedo critical hit", "critical")):
+                    if not isinstance(actual.get(key), list):
+                        raise ValueError("Record the torpedo dice.")
+                    pools[purpose] = iter(actual[key])
+                result = torpedo_damage(attack, target["protection"], target["code"], defect,
+                                        lambda purpose: naval_combat_die(next(pools[purpose], None)), night=night_by_side[index])
+                if actual != {**attack, **result}:
+                    raise ValueError("Torpedo results must match the recorded rolls and chart inputs.")
+                torpedo_spent[attack["source"]] = attack["attacks"]
+                if result["hits"]:
+                    old = damage.get(attack["target"], (0, None))[0]
+                    damage[attack["target"]] = old + result["hits"], target["protection"]
+            if next(actuals, None) is not None:
+                raise ValueError("Record only the eligible torpedo allocations.")
     if set(snapshots) != set(damage) | expending | torpedo_spent.keys():
         raise ValueError("Naval snapshots must match ammunition expenditure and damage.")
     for index, group in enumerate(before):
@@ -2694,15 +4006,24 @@ def validate_naval_transit(row, canonical_key=tuple, hexes=None):
                 raise ValueError("Naval ammunition and damage must preserve the recorded ship instance.")
             if result is None:
                 expected[index]["members"].remove(uid)
-    if after != expected or row.get("status") != transit_round_status(number, withdrawals, shots, after):
+    launched = spotted_firing - set(prior_spotters)
+    if row.get("floatplane_paid", []) != sorted(set(prior_spotters) | launched):
+        raise ValueError("Keep a record of each Code F launch for the engagement.")
+    for index, group in enumerate(before):
+        members = set(group["members"])
+        if members & (launched | set(prior_spotters)):
+            expected[index] = fall_of_shot_fuel(group, expected[index], int(bool(entitled)), members & launched)
+    participating_after, _ = combat_manifests(after, raw_ordnance, escaped) if raw_ordnance else (after, None)
+    if after != expected or row.get("status") != transit_round_status(number, withdrawals, shots, participating_after):
         raise ValueError("Transit results must match the recorded fire, withdrawal, and fuel costs.")
     if detailed:
         checks = row.get("range_checks")
         if not isinstance(checks, list) or any(not isinstance(check, dict) for check in checks):
             raise ValueError("Record any contested range changes.")
         dice = iter(check.get("roll") for check in checks)
+        range_groups, _ = combat_manifests(after, raw_ordnance, unavailable)
         next_bands, expected_checks = change_range(
-            bands, row.get("range_orders") if row["status"] == "engaged" else [None, None], after, ordnance,
+            bands, row.get("range_orders") if row["status"] == "engaged" else [None, None], range_groups, ordnance,
             {uid: hits for uid, (hits, _) in damage.items()}, lambda _: naval_combat_die(next(dice, None)),
             efficiencies=efficiencies, night_drm=night_by_side[0]["range"])
         if row.get("next_bands") != next_bands or checks != expected_checks:
@@ -2717,21 +4038,49 @@ def naval_combat_die(value):
     return die
 
 
+def validate_ob_naval_readiness(row, canonical_key=tuple, hexes=None):
+    from game.arrival_supply import ARRIVAL_WINDOWS
+
+    window, changes = validate_facility_review(row, canonical_key, hexes)
+    site = field_site(row.get("site"), canonical_key, hexes)
+    order = next((order for order in READINESS_ORDERS if order.opening_id == row.get("opening_id")), None)
+    if (order is None or row["ruling"] != order.reference or row.get("due") != list(order.due)
+            or site != order.site or row.get("side") != "allied" or window[2] not in ARRIVAL_WINDOWS
+            or len(changes) != 1):
+        raise ValueError("Record a published readiness order at its specified port in the scheduled Soviet Initial Phase.")
+    change = changes[0]
+    if change["after"] != complete_opening_naval_readiness(change["before"], order):
+        raise ValueError("The OB order changes only the destroyer's opening readiness.")
+    return {**row, "site": list(site), "counter_changes": changes}
+
+
 def validate_naval_port_service(row, canonical_key=tuple, hexes=None):
     window, changes = validate_facility_review(row, canonical_key, hexes)
     site = field_site(row.get("site"), canonical_key, hexes)
     operation, facility, port_type = (row.get(key) for key in ("operation", "facility", "port_type"))
     code, protection = row.get("ship_code"), row.get("protection")
     if (operation not in (*SERVICE_KINDS, "complete") or facility not in SERVICE_FACILITIES or port_type not in PORT_BASING_CAPACITY
-            or code not in SURFACE_SHIPS or type(protection) is not int or not 1 <= protection <= len(HIT_POINTS)
+            or code not in SURFACE_SHIPS | CAPITAL_SHIPS | MAJOR_COMBATANTS or type(protection) is not int or not 1 <= protection <= len(HIT_POINTS)
             or row.get("side") not in ("axis", "allied") or type(row.get("supplied")) is not bool or type(row.get("arrived_now")) is not bool
-            or len(changes) != 1 or changes[0]["after"] is None):
+            or row.get("phasing_side", row.get("side")) not in SIDES or len(changes) != 1 or changes[0]["after"] is None):
         raise ValueError("Invalid ship or facility in naval port work.")
     before, after = changes[0]["before"], changes[0]["after"]
     if field_site(before.get("hex_key"), canonical_key, hexes) != site:
         raise ValueError("Naval work must take place in the ship's recorded port.")
     work = before.get("naval_port_work")
     kind = work["kind"] if operation == "complete" and work else operation
+    recovery_until = row.get("recovery_until", 0)
+    if (code not in SURFACE_SHIPS and kind != "rearm_aa"
+            or type(recovery_until) is not int or recovery_until < 0 or recovery_until and operation != "rearm_aa"):
+        raise ValueError("Invalid AA port service or extended patrol recovery record.")
+    if "continental_reserve" in row and (row["continental_reserve"] is not True or kind != "rearm" or "base_stores_month" in row):
+        raise ValueError("Continental reserve stores are available only for rearming.")
+    if "base_stores_month" in row:
+        month = row["base_stores_month"]
+        if (kind != "rearm" or not isinstance(month, list) or len(month) != 2
+                or not all(type(value) is int for value in month) or not 1941 <= month[0] <= 1943
+                or not 1 <= month[1] <= 12 or port_type not in ("Small Port", "General Port")):
+            raise ValueError("Record the applicable month and effective port for isolated base stores.")
     if kind == "emergency_dockyard":
         if window[2] != DOCKYARD_INITIAL:
             raise ValueError("Use the owning Initial Phase for emergency dockyard repair.")
@@ -2741,7 +4090,11 @@ def validate_naval_port_service(row, canonical_key=tuple, hexes=None):
         if (row.get("major_owner") not in MAJOR_DOCKYARD_OWNERS or type(row.get("fp_spent")) is not int
                 or row["fp_spent"] != 1 or before.get("naval_emergency_repair")):
             raise ValueError("Emergency dockyard repairs require a major-power dockyard and 1 FP.")
-    elif "major_owner" in row or "fp_spent" in row:
+        from rules.sides import nationality_key
+
+        if ("emergency_fuel_nation" in row and row["emergency_fuel_nation"] != nationality_key(row["major_owner"])):
+            raise ValueError("Emergency dockyard work spends fuel from the confirmed dockyard owner's stockpile.")
+    elif any(key in row for key in ("major_owner", "fp_spent", "emergency_fuel_nation")):
         raise ValueError("Emergency dockyard fuel costs apply only on the start of emergency work.")
     if kind == "dockyard" and before.get("naval_emergency_repair") and facility != "Naval dockyard":
         raise ValueError("Follow-up work requires a Naval Dockyard.")
@@ -2758,11 +4111,12 @@ def validate_naval_port_service(row, canonical_key=tuple, hexes=None):
             raise ValueError("Only finished naval work can change ammunition or damage.")
     else:
         hits = before.get("naval_hits", 0)
-        if (work or type(hits) is not int or not 0 <= hits < HIT_POINTS[protection - 1]
+        if (work or not valid_hull_hits(hits) or hits >= HIT_POINTS[protection - 1]
                 or kind == "dockyard" and not dockyard_repair_hits(before) or kind == "emergency_dockyard" and not hits
                 or kind == "fuel_damage" and not before.get("naval_fuel_repair_turns")
                 or kind in GAME_TURN_SERVICE and row["arrived_now"] or kind == "rearm" and not (
-                    before.get("naval_ammo_spent") or before.get("naval_torpedo_spent"))
+                    before.get("naval_ammo_spent") or before.get("naval_torpedo_spent") or before.get("naval_asw_spent") or before.get("naval_aa_spent"))
+                or kind == "rearm_aa" and not before.get("naval_aa_spent")
                 or kind == "seaworthy" and not needs_emergency_service(before, code, protection)):
             raise ValueError("The ship is ineligible for this port work.")
         roll = None
@@ -2773,7 +4127,7 @@ def validate_naval_port_service(row, canonical_key=tuple, hexes=None):
         elif row.get("roll") is not None:
             raise ValueError("Emergency work and rearming require an entire naval segment.")
         ready = service_ready(kind, window, roll["value"] if roll else None, dockyard_repair_hits(before), row["arrived_now"],
-                              fuel_damage=before.get("naval_fuel_repair_turns", 0))
+                              fuel_damage=before.get("naval_fuel_repair_turns", 0), recovery_until=recovery_until)
         new_work = {"kind": kind, "start": window, "ready": ready}
         if support:
             new_work["support"] = support
@@ -2783,30 +4137,53 @@ def validate_naval_port_service(row, canonical_key=tuple, hexes=None):
 
 
 def validate_naval_refuel(row, canonical_key=tuple, hexes=None):
+    from rules.naval_task_groups import reviewed_tank_balances, ship_fuel, with_ship_fuel
+
     window, changes = validate_facility_review(row, canonical_key, hexes)
     segment = naval_segment(window)
     site = field_site(row.get("site"), canonical_key, hexes)
     before, after = row.get("before_group"), row.get("after_group")
+    nation = row.get("fuel_nation")
+    restriction = row.get("fuel_restriction")
+    if restriction is not None and (not isinstance(restriction, dict) or set(restriction) != {"grace_port"}
+            or restriction["grace_port"] not in (None, "Large Port", "General Port", "Small Port")):
+        raise ValueError("Record the applicable reduced port fuel capacity.")
     if (changes or row.get("side") not in ("axis", "allied") or not isinstance(row.get("group_id"), str)
+            or row.get("phasing_side", row.get("side")) not in SIDES
             or not isinstance(before, dict) or not isinstance(after, dict) or not before.get("port")
-            or field_site(before.get("site"), canonical_key, hexes) != site or row.get("supplied") is not True
+            or field_site(before.get("site"), canonical_key, hexes) != site or type(row.get("supplied")) is not bool
+            or not (row["supplied"] or nation or restriction and restriction["grace_port"])
+            or nation is not None and (not isinstance(nation, str) or not nation.strip())
             or not isinstance(row.get("codes"), list) or len(row["codes"]) != len(before.get("members", ()))
             or row.get("fuel_budget") not in (None, "game_turn")):
         raise ValueError("Refueling requires a recorded task group at a supplied friendly port.")
-    limit = port_fuel_limit(row.get("port_type"), row["codes"], row.get("facility"))
+    limit = port_fuel_limit(row.get("port_type"), row["codes"], row.get("facility"), from_stock=bool(nation),
+                            restriction=restriction)
     work = before.get("refueling")
     if row.get("operation") == "start":
         order = after.get("refueling")
         if (work or not isinstance(order, dict) or after != {**before, "refueling": order}
-                or type(order.get("full_fuel")) is not int or order["full_fuel"] <= before["fuel"]
+                or type(order.get("full_fuel")) is not int or order["full_fuel"] <= 0
                 or order.get("segment") != segment + (before["segment"] == segment)
                 or order.get("facility") != row["facility"]
+                or order.get("fuel_nation") != nation
+                or order.get("fuel_restriction") != restriction
                 or not 0 < to_fraction(order.get("points")) <= limit):
             raise ValueError("Refueling must reserve Fuel Points for a full segment in port.")
+        if "ship_tanks" in order:
+            tanks = reviewed_tank_balances(before, order["full_fuel"], order["ship_tanks"])
+            if tanks != order["ship_tanks"] or not any(value > ship_fuel(before, uid) for uid, value in tanks.items()):
+                raise ValueError("Record a full-tank balance for every ship and replenish at least one ship.")
+        elif order["full_fuel"] <= before["fuel"]:
+            raise ValueError("The limiting fuel balance must increase when refueling.")
     elif row.get("operation") == "complete":
-        if (not work or segment < work["segment"] + refuel_duration(before) or row["facility"] != work["facility"]):
+        if (not work or segment < work["segment"] + refuel_duration(before) or row["facility"] != work["facility"]
+                or work.get("fuel_nation") != nation or work.get("fuel_restriction") != restriction):
             raise ValueError("Complete refueling after the recorded full segment at the same facility.")
-        expected = with_fuel(before, work["full_fuel"])
+        if "ship_tanks" in work:
+            expected = with_ship_fuel(before, reviewed_tank_balances(before, work["full_fuel"], work["ship_tanks"]))
+        else:
+            expected = with_fuel(before, work["full_fuel"])
         expected.pop("refueling")
         expected.pop("depleted_refuel_segments", None)
         if after != expected:
@@ -2863,17 +4240,255 @@ def validate_amphibious_evacuation(row, canonical_key=tuple, hexes=None):
     return {**row, "site": list(site), "counter_changes": changes}
 
 
+def validate_carrier_air(row, canonical_key=tuple, hexes=None):
+    window, changes = validate_facility_review(row, canonical_key, hexes, allow_unchanged=True)
+    site = field_site(row.get("site"), canonical_key, hexes)
+    group, operation, ship = (row.get(field) for field in ("before_group", "operation", "ship"))
+    if operation == "turnaround":
+        naval_segment(window)
+        if (len(changes) != 1 or changes[0]["unit_id"] != row.get("aircraft")
+                or changes[0]["before"].get("naval_air_home") != ship or changes[0]["before"] != changes[0]["after"]
+                or row.get("side") not in SIDES or not isinstance(row.get("sortie"), str) or not row["sortie"]
+                or not isinstance(row.get("group_id"), str) or not isinstance(group, dict)
+                or tuple(group.get("site") or ()) != site or group.get("port") or row.get("cost") != 1
+                or row.get("after_group") != deck_fuel(group, ship, 1)
+                or type(row.get("distance")) is not int or not 0 <= row["distance"] <= to_fraction(row.get("range"))
+                or to_fraction(row.get("wings")) not in WING_SIZES.values()):
+            raise ValueError("A turnaround needs the original aircraft, legal return and 1 carrier SMA.")
+        amount = operating_deck_capacity(row["capacity"], group, ship, row.get("support_deck"))
+        deck_load(amount, row.get("occupants"), row["aircraft"], row["wings"])
+        return {**row, "site": list(site), "counter_changes": changes}
+    if (len(changes) != 1 or changes[0]["unit_id"] != row.get("aircraft") or row.get("side") not in SIDES
+            or not isinstance(group, dict) or tuple(group.get("site") or ()) != site
+            or ship not in group.get("members", ())
+            or not isinstance(row.get("group_id"), str) or type(row.get("transport")) is not bool
+            or not eligible_deck_aircraft(row.get("deck_type"), row.get("aircraft_type"), row.get("codes"),
+                                          transport=row["transport"])
+            or to_fraction(row.get("wings")) not in WING_SIZES.values()
+            or to_fraction(row.get("range")) <= 0 or type(row.get("distance")) is not int or row["distance"] < 0
+            or not valid_hull_hits(row.get("ship_condition"))):
+        raise ValueError("Record one aircraft, the reviewed carrier and the active squadron strength.")
+    if operation in ("board", "fly_off"):
+        shore = row.get("shore")
+        if not valid_setup_location(shore) or shore["kind"] != "airbase":
+            raise ValueError("Use a reviewed shore airbase for the flight.")
+        field_site(shore.get("hex_key"), canonical_key, hexes)
+        if operation == "board" and type(row.get("shore_ready")) is not bool:
+            raise ValueError("Record whether a reviewed shore readiness assignment transfers to the carrier.")
+    if operation == "launch":
+        target = field_site(row.get("target"), canonical_key, hexes)
+        if (target == site) != (row["distance"] == 0):
+            raise ValueError("Record the launch and target positions.")
+    state, new_group, cost = carrier_air_outcome({**row, "window": window, "site": list(site)}, changes[0]["before"])
+    if state != changes[0]["after"] or row.get("after_group") != new_group or row.get("cost") != cost:
+        raise ValueError("Carrier basing and launch must use the reviewed ship, range and fuel cost.")
+    return {**row, "site": list(site), "counter_changes": changes}
+
+
+def validate_organic_aa_destruction(row, canonical_key=tuple, hexes=None):
+    window, calendar, assets = row.get("window"), row.get("calendar"), row.get("assets")
+    if (not isinstance(window, list) or len(window) != 3 or type(window[0]) is not int or window[0] < 1
+            or window[1] not in (0, 1) or not isinstance(window[2], str) or row.get("side") not in SIDES
+            or not isinstance(row.get("ruling"), str) or not row["ruling"].strip()
+            or not isinstance(calendar, list) or len(calendar) != 3 or type(calendar[0]) is not int
+            or type(calendar[1]) is not int or not 1 <= calendar[1] <= 12 or calendar[2] not in ("I", "II")
+            or not isinstance(assets, dict) or not assets or any(type(points) is not int or points <= 0
+                or points != organic_aa(feature, row.get("nation"), calendar) for feature, points in assets.items())):
+        raise ValueError("Record the destroyed organic AA using the reviewed national chart ratings.")
+    return {**row, "site": list(field_site(row.get("site"), canonical_key, hexes))}
+
+
+def validate_organic_combat_defence(payload, before, attack, canonical_key, hexes, *, destroyed=None):
+    evidence = payload.get("organic_defence")
+    if evidence is None:
+        if "organic_destroyed" in payload:
+            raise ValueError("Organic AA destruction needs a record of the defending batteries.")
+        return {}
+    if not isinstance(evidence, dict):
+        raise ValueError("Record the reviewed organic AA batteries at the target.")
+    site = field_site(evidence.get("site"), canonical_key, hexes)
+    calendar = [before["year"], before["month"], before["half"]]
+    assets, limit = evidence.get("assets"), evidence.get("recovery_limit")
+    if (site != canonical_key(attack["target_hex"]) or evidence.get("side") != non_phasing_side(before)
+            or evidence.get("calendar") != calendar
+            or limit is not None and (type(limit) is not int or limit < 1)
+            or not isinstance(assets, dict) or not assets
+            or any(type(points) is not int or points <= 0 or points != organic_aa(feature, evidence.get("nation"), calendar)
+                   for feature, points in assets.items()) or not organic_ground_strength(evidence)):
+        raise ValueError("Use the current national chart rating and recovery for organic ground defence.")
+    if destroyed is None:
+        if "organic_destroyed" in payload:
+            raise ValueError("The attacker's losses do not destroy the defender's organic AA.")
+    elif payload.get("organic_destroyed") is not destroyed:
+        raise ValueError("Only a forced retreat or defender elimination destroys organic AA.")
+    return {"organic_defence": {**evidence, "site": list(site)}}
+
+
+def validate_air_recovery(row, canonical_key=tuple, hexes=None):
+    _, changes = validate_facility_review(row, canonical_key, hexes, allow_unchanged=True)
+    checked = validate_recovery(row, changes, lambda site: field_site(site, canonical_key, hexes))
+    if deck := row.get("deck"):
+        before = deck.get("before_group")
+        if (row.get("mode") != "carrier" or not isinstance(before, dict) or before.get("port")
+                or tuple(before.get("site", ())) != tuple(checked["site"])
+                or row.get("carrier") not in before.get("members", ())
+                or type(deck.get("distance")) is not int or not 0 <= deck["distance"] <= to_fraction(deck.get("range"))
+                or to_fraction(deck.get("wings")) not in WING_SIZES.values()
+                or deck.get("after_group") != deck_fuel(before, row["carrier"], 1)):
+            raise ValueError("A deck recovery needs a legal return flight and a recorded 1 SMA debit.")
+        capacity = operating_deck_capacity(deck["capacity"], before, row["carrier"], deck.get("support_deck"))
+        deck_load(capacity, deck.get("occupants"), row["unit_id"], deck["wings"])
+    return checked
+
+
+def validate_naval_air_strike(row, canonical_key=tuple, hexes=None):
+    _, changes = validate_facility_review(row, canonical_key, hexes, allow_unchanged=True)
+    if row.get("carrier"):
+        row = {**row, "carrier": {**row["carrier"], **{
+            field: list(field_site(row["carrier"].get(field), canonical_key, hexes)) for field in ("origin", "target_site")
+        }}}
+    automatic = row.get("automatic")
+    if "naval_raid" in row and (not isinstance(row["naval_raid"], str) or not row["naval_raid"]
+                               or not isinstance(row.get("target_zone"), str) or not row["target_zone"]):
+        raise ValueError("Record the shared naval attack and sea zone.")
+    if automatic is None:
+        if (row.get("defense") or {}).get("cap") is not None or "naval_raid" in row or "shore_sortie" in row:
+            raise ValueError("Use calculated naval bombing to resolve this attack.")
+        return validate_naval_air_result(row, changes)
+    count = row.get("air_count")
+    shore = row.get("shore_sortie")
+    if (bool(row.get("carrier")) == bool(shore) or not isinstance(automatic, dict)
+            or type(count) is not int or not 1 <= count <= len(changes) or not isinstance(row.get("defense"), dict)):
+        raise ValueError("Record the source of the calculated flight and participating aircraft snapshots.")
+    if shore:
+        if not isinstance(shore, dict) or type(shore.get("repeat")) is not bool:
+            raise ValueError("Record the shore flight's station and whether this is its second attempt.")
+        row = {**row, "shore_sortie": {**shore, "station": list(field_site(shore.get("station"), canonical_key, hexes))}}
+    wingmen = row.get("wingmen", {})
+    if not isinstance(wingmen, dict) or row["aircraft"]["unit_id"] in wingmen or wingmen and not row.get("naval_raid"):
+        raise ValueError("Record the other aircraft in a declared naval formation.")
+    station = row["shore_sortie"]["station"] if shore else row["carrier"]["target_site"]
+    normalized = {}
+    charged = {row["carrier"]["ship"]: row["carrier"]} if not shore else {}
+    air_changes = {change["unit_id"]: change for change in changes[:count]}
+    for uid, member in wingmen.items():
+        if (not isinstance(member, dict) or not isinstance(plane := member.get("aircraft"), dict)
+                or plane.get("unit_id") != uid or uid not in air_changes or member.get("role") not in ("bomber", "escort")
+                or bool(member.get("automatic")) != (member["role"] == "bomber")):
+            raise ValueError("Record each bomber or escort in the flight once.")
+        if shore:
+            base = member.get("shore_sortie")
+            if (not isinstance(base, dict) or member.get("carrier") or type(base.get("repeat")) is not bool
+                    or list(field_site(base.get("station"), canonical_key, hexes)) != station):
+                raise ValueError("Review the shore formation's common contact point.")
+            member = {**member, "shore_sortie": {**base, "station": station}}
+        else:
+            deck = member.get("carrier")
+            if not isinstance(deck, dict) or member.get("shore_sortie"):
+                raise ValueError("Record each embarked aircraft's live deck.")
+            deck = {**deck, **{name: list(field_site(deck.get(name), canonical_key, hexes))
+                               for name in ("origin", "target_site")}}
+            launch = charged.setdefault(deck.get("ship"), deck)
+            if deck["target_site"] != station or any(deck.get(key) != launch.get(key) for key in
+                   ("group_id", "origin", "target_site", "before_group", "after_group")):
+                raise ValueError("Aircraft in a deck formation share one carrier launch and SMA charge.")
+            member = {**member, "carrier": deck}
+        validate_naval_flight(plane, air_changes[uid], member.get("carrier"), row["window"], row["method"],
+                              row["target_port"], escort=member["role"] == "escort")
+        normalized[uid] = member
+    if normalized:
+        row = {**row, "wingmen": normalized}
+    cap = row["defense"].get("cap")
+    if cap is not None:
+        if (not isinstance(cap, dict) or not cap or row["target_port"] or not row["group_id"] or row["group_id"] == row.get("friendly")):
+            raise ValueError("Record CAP only against a located enemy mission at sea.")
+        if any(not isinstance(patrol, dict) or any(not isinstance(patrol.get(field), str) or not patrol[field]
+                                                   for field in ("source", "ship", "group", "zone", "type"))
+               or type(patrol.get("gci")) is not bool or patrol.get("side") not in SIDES or patrol["side"] == row["side"]
+               for patrol in cap.values()):
+            raise ValueError("Record the crew's CAP assignment, carrier and live sea zone.")
+        row = {**row, "defense": {**row["defense"], "cap": {uid: {**patrol,
+            "site": list(field_site(patrol.get("site"), canonical_key, hexes))} for uid, patrol in cap.items()}}}
+    bombers = [member for member in naval_flights(row).values() if member.get("automatic")]
+    flight = {**row, "site": station, "loads": [member["automatic"]["load"] for member in bombers],
+              "counter_changes": changes[:count]}
+    validate_cas(flight, canonical_key, hexes, bombing=True, naval=True)
+    checked = validate_naval_air_result(row, [changes[0], *changes[count:]])
+    actual = row["group_id"]
+    torpedo = row["method"] == "Torpedo bombing"
+    if (fire := row["defense"].get("aa_fire")) and (fire["mission"] != ("naval_torpedo" if torpedo else "naval_bombing")
+                                                     or not actual or actual == row.get("friendly")):
+        raise ValueError("Calculated AA must match the located enemy group and the attack method.")
+    if fire and "icebreaker_access" in fire:
+        access = fire["icebreaker_access"]
+        if (not isinstance(access, dict) or access.get("full_supply") is not True or not row["target_port"]
+                or not row.get("ice_drms") or type(access.get("distance")) is not int or not 0 <= access["distance"] <= 4
+                or any(not isinstance(access.get(field), str) or not access[field] for field in ("marker", "zone"))):
+            raise ValueError("Record the target fleet's full replenishment and its icebreaker access to the W-line.")
+        field_site(access.get("anchor"), canonical_key, hexes)
+    friendly = actual == row.get("friendly")
+    has_target = bool(actual and row["before_group"]["members"])
+    hits = defaultdict(int)
+    for member in bombers:
+        plane = member["aircraft"]
+        evidence = member["automatic"]
+        ship = evidence["target_ship"]
+        grade = recorded_air_supply(air_changes[plane["unit_id"]]["before"], row["window"])
+        if evidence["grade"] != grade:
+            raise ValueError("Use the aircraft's saved supply condition.")
+        points = 0
+        if has_target:
+            points = (aerial_torpedo_points(plane, plane["wings"], grade, friendly=friendly) if torpedo
+                      else naval_bombing_points(evidence["printed"], plane["type"], plane["band"], plane["distance"],
+                                                to_fraction(plane["range"]), grade, at_sea=not row["target_port"], friendly=friendly))
+        if (to_fraction(evidence["load"]["sent"]) != points or not actual and (ship is not None or row["defense"]["shots"])
+                or has_target and ship not in row["before_group"]["members"] or not has_target and ship is not None
+                or ship in row["ship_ratings"] and any(row["ship_ratings"][ship][key] != evidence[field]
+                                                       for key, field in (("protection", "protection"), ("code", "target_code")))):
+            raise ValueError("The delivered factors and target must come from the contacted group and reviewed mission.")
+        damage = replay_naval_air_damage(evidence, plane, row["target_port"], torpedo)
+        if damage:
+            hits[ship] += damage
+    if row["hits"] != hits:
+        raise ValueError("Ship damage must match the recorded bombing and critical results.")
+    return {**checked, "counter_changes": changes}
+
+
+def replay_naval_air_damage(evidence, plane, in_port, torpedo):
+    dice = iter(evidence["dice"])
+
+    def take(purpose):
+        die = naval_combat_die(next(dice, None))
+        if die["purpose"] != purpose:
+            raise ValueError("Replay the strike and critical dice in order.")
+        return die
+
+    effect = (rolled_aerial_torpedoes(evidence["load"]["delivered"], evidence, in_port=in_port, roll=take)
+              if torpedo else rolled_naval_bombing(evidence["load"]["delivered"], evidence, plane, in_port, take))
+    if effect != evidence["result"] or next(dice, None) is not None:
+        raise ValueError("Ship damage must match the recorded bombing and critical results.")
+    return effect["hits"]
+
+
 def validate_naval_cargo(row, canonical_key=tuple, hexes=None):
     window, changes = validate_facility_review(row, canonical_key, hexes)
     site = field_site(row.get("site"), canonical_key, hexes)
     before, after, cargo = (row.get(field) for field in ("before_group", "after_group", "cargo"))
+    beach = row.get("beach_support")
+    station = field_site(beach.get("anchor"), canonical_key, hexes) if isinstance(beach, dict) else site
     group, reference, operation, capacity = (row.get(field) for field in ("group_id", "cargo_id", "operation", "capacity"))
     if (row.get("side") not in SIDES or not isinstance(group, str) or not isinstance(reference, str)
-            or not isinstance(before, dict) or tuple(before.get("site", ())) != site
-            or not isinstance(cargo, dict) or cargo.get("kind") not in ("stock", "unit", "srp") or type(cargo.get("heavy")) is not bool
+            or not isinstance(before, dict) or tuple(before.get("site", ())) != station
+            or not isinstance(cargo, dict) or cargo.get("kind") not in ("stock", "unit", "srp", "fuel", "base_stores")
+            or type(cargo.get("heavy")) is not bool
             or type(capacity) is not int or capacity < 1 or operation not in ("load", "unload")):
         raise ValueError("Record the convoy, cargo and verified port evidence.")
-    expected, port_load, smp = convoy_booking(before, window, row.get("port_type"), operation, reference, cargo, capacity)
+    if beach is not None:
+        if (not isinstance(beach, dict) or station == site or operation != "unload" or craft_invalid(beach, before)
+                or row.get("port_type") is not None or row.get("out_of_phase") or changes):
+            raise ValueError("A beach delivery needs a reviewed landing craft manifest and an offshore convoy.")
+    expected, port_load, smp = convoy_booking(before, window, row.get("port_type"), operation, reference, cargo, capacity,
+                                              beach=beach["craft_kind"] if beach else None)
     if expected != after or to_fraction(row.get("port_load")) != port_load or row.get("smp") != smp:
         raise ValueError("Convoy cargo reservation must match the ship and port capacities.")
     if cargo["kind"] == "srp":
@@ -2882,8 +4497,29 @@ def validate_naval_cargo(row, canonical_key=tuple, hexes=None):
                 or not isinstance(row.get("theatre"), str) or not row["theatre"].strip()):
             raise ValueError("Disembark surviving SRPs to a named theatre replacement pool.")
     elif cargo["kind"] == "stock":
+        validate_port_delivery(row, cargo, unloading=operation == "unload")
         if changes or not isinstance(cargo.get("nation"), str) or not cargo["nation"]:
             raise ValueError("Record the nation owning the shipment.")
+    elif cargo["kind"] in ("fuel", "base_stores"):
+        tender = cargo.get("tender") if cargo["kind"] == "fuel" else None
+        if cargo["heavy"] or not isinstance(cargo.get("nation"), str) or not cargo["nation"].strip() or bool(changes) != bool(tender):
+            raise ValueError("Record a dedicated naval supply consignment with its owning nation.")
+        if tender:
+            if len(changes) != 1 or tender != changes[0]["unit_id"] or capacity != 1:
+                raise ValueError("Record the type ST tanker carrying these Fuel Points.")
+            old, updated = changes[0]["before"], changes[0]["after"]
+            load = {"cargo_id": reference, "cargo": cargo}
+            ashore, loaded = (old, updated) if operation == "load" else (updated, old)
+            if (not ashore or not loaded or tuple(ashore["hex_key"]) != site or "tanker_fuel" in ashore
+                    or loaded != {**ashore, "tanker_fuel": load}):
+                raise ValueError("Tanker loading or unloading must preserve the ship and its exact fuel consignment.")
+        if cargo["kind"] == "base_stores":
+            month = row.get("month")
+            origin = field_site(cargo.get("origin"), canonical_key, hexes)
+            if (type(cargo.get("nsp")) is not int or not isinstance(month, list) or len(month) != 2
+                    or not all(type(value) is int for value in month) or not 1941 <= month[0] <= 1943
+                    or not 1 <= month[1] <= 12 or (origin == site) != (operation == "load")):
+                raise ValueError("Record the base stores' departure port, actual delivery month and NSP load.")
     else:
         if len(changes) != 1 or changes[0]["unit_id"] != cargo.get("unit_id") or changes[0]["after"] is None:
             raise ValueError("Cargo must preserve the ground counter's identity.")
@@ -2893,16 +4529,78 @@ def validate_naval_cargo(row, canonical_key=tuple, hexes=None):
         movement = new.get("ground_movement")
         required_phase = "movement_ground_and_air" if window[2] == "movement_naval_segments" else "pursuit_movement"
         if (afloat.get("hex_key") is not None or afloat.get("naval_cargo") != group or ashore.get("naval_cargo") is not None
-                or tuple(ashore["hex_key"]) != site or not isinstance(movement, dict) or movement.get("window") != [*window[:2], required_phase]
+                or tuple(ashore["hex_key"]) != site
                 or any(old.get(field) != new.get(field) for field in old.keys() | new.keys()
                        if field not in ("hex_key", "naval_cargo", "ground_movement", "stack_order"))):
             raise ValueError("The unit must move between this port and its convoy and record handling MPs.")
+        handling = row.get("out_of_phase")
+        if handling is not None:
+            source = handling.get("source") if isinstance(handling, dict) else None
+            if (required_phase != PURSUIT or not isinstance(source, list) or len(source) != 3 or source[2] != PURSUIT
+                    or any(type(value) is not int for value in source[:2]) or source[:2] >= window[:2]
+                    or handling.get("cost") != 1 or to_fraction(handling.get("remaining_before")) < 1
+                    or movement != old.get("ground_movement")):
+                raise ValueError("Record the out-of-phase debit against the prior owning Pursuit.")
+            return {**row, "site": list(site), "counter_changes": changes}
+        if not isinstance(movement, dict) or movement.get("window") != [*window[:2], required_phase]:
+            raise ValueError("Port handling needs a recorded charge against the active ground movement window.")
         prior = old.get("ground_movement", {})
         spent = to_fraction(prior["spent"]) if prior.get("window") == movement["window"] else 0
-        price = MOVEMENT_MODE_MULTIPLIERS.get(movement.get("mode")) if required_phase == "movement_ground_and_air" else 1
-        if price is None or to_fraction(movement.get("spent")) != spent + price:
+        mode = movement.get("mode")
+        price = (MOVEMENT_MODE_MULTIPLIERS.get(mode) if required_phase == "movement_ground_and_air"
+                 else 1 if mode in ("Pursuit", "Road Pursuit") else None)
+        if (price is None or prior.get("window") == movement["window"] and prior.get("mode") != mode
+                or to_fraction(movement.get("spent")) != spent + price):
             raise ValueError("Port handling must charge one tactical movement point.")
     return {**row, "site": list(site), "counter_changes": changes}
+
+
+def craft_invalid(beach, before):
+    craft, nsp = beach.get("craft"), beach.get("nsp")
+    members = set(before["members"])
+    return (beach.get("craft_kind") not in ("LC", "LB") or not isinstance(beach.get("support_id"), str)
+            or beach.get("sea") not in SEA_EFFECTS_DRM
+            or beach.get("sea") == "Stormy" and beach.get("craft_kind") == "LB"
+            or not isinstance(craft, dict) or not craft or not craft.keys() <= members
+            or any(to_fraction(amount) <= 0 for amount in craft.values())
+            or not isinstance(nsp, list) or any(not isinstance(uid, str) for uid in nsp)
+            or not nsp or len(set(nsp)) != len(nsp) or not set(nsp) <= members - craft.keys()
+            or beach.get("basing_id") is not None and not isinstance(beach["basing_id"], str))
+
+
+def recorded_engineer_support(entries, key, window, side, operation, site=None):
+    active = active_engineer_support(entries, {side: window[:2]})
+    index, assignment = active.get(key, (None, {}))
+    if (assignment.get("operation") != operation or assignment["side"] != side
+            or site is not None and tuple(assignment["site"]) != tuple(site)):
+        return None
+    members = {item["unit_id"]: tuple(item["site"]) for item in assignment["engineers"]}
+    banks = set(members.values())
+    for entry in entries[index + 1:]:
+        if any(change["unit_id"] in members and
+               (not change["after"] or change["after"].get("hex_key") != members[change["unit_id"]]
+                or change["after"].get("entrained")) for change in counter_changes(entry)):
+            return None
+        if any(tuple(change["key"]) in banks and change["after"] != side for change in ownership_changes(entry)):
+            return None
+    return assignment
+
+
+def validate_beach_delivery(entries, row):
+    beach, window, side = row["beach_support"], row["window"], row["side"]
+    supply = recorded_engineer_support(entries, beach["support_id"], window, side, "support_beach_supply", row["site"])
+    if not supply or to_fraction(row["cargo"]["gsp"]) > beach_delivery_limit(
+            entries, beach["support_id"], supply["capacity"], window, beach["craft"], sea=beach.get("sea")):
+        raise ValueError("This beach delivery exceeds its committed engineer or landing-craft capacity.")
+    if beach.get("basing_id"):
+        if not recorded_engineer_support(entries, beach["basing_id"], window, side, "base_beach_craft", row["site"]):
+            raise ValueError("Review a continuing assignment of landing craft engineers at this beach.")
+    elif 4 * len(beach["nsp"]) < len(beach["craft"]):
+        raise ValueError("Provide the landing craft's supporting NSPs or a reviewed engineering base.")
+    if any(entry["kind"] == "naval_task_group" and entry["payload"].get("zones") and not entry["payload"].get("hold")
+           and entry["payload"]["window"][:2] == window[:2]
+           and set(entry["payload"]["after_group"]["members"]) & beach["craft"].keys() for entry in entries):
+        raise ValueError("Landing craft must be in their sea zone throughout the owning Player Turn.")
 
 
 def validate_convoy_scatter(row, canonical_key=tuple, hexes=None):
@@ -2916,6 +4614,10 @@ def validate_convoy_scatter(row, canonical_key=tuple, hexes=None):
             or any(type(points) is not int or points <= 0 for points in lift.values())):
         raise ValueError("Record the opposing task group and convoy shipping manifest.")
     source, target = before
+    screened = row.get("screen_engagement")
+    if screened is not None and (not isinstance(screened, str) or not screened or armed or row.get("evaded")
+                                 or any(field in row for field in ("escort_evasion", "lighting", "calculated_scatter_gunnery"))):
+        raise ValueError("Screened scatter losses use an already resolved naval engagement.")
     if (source.get("port") or target.get("port") or source["zone"].upper() != target["zone"].upper()
             or "Task Force" not in source["kind"] or "Convoy" not in target["kind"]
             or not set(lift) <= set(target["members"]) or not set(armed) <= set(source["members"])
@@ -2940,7 +4642,10 @@ def validate_convoy_scatter(row, canonical_key=tuple, hexes=None):
                 or row.get("rounds") and light["order"]["mode"] != "reviewed"):
             raise ValueError("Use the recorded night result and the applicable radar or training exception.")
     count = scatter_losses(row.get("gunnery"), row.get("rounds"), row.get("evaded"), row.get("night"), row.get("radar"))
-    if source["fuel"] <= 0 or row["rounds"] > source["fuel"] or not armed and to_fraction(row["gunnery"]) > 0:
+    if row.get("winter_line") is True:
+        count *= 2
+    if not screened and (source["fuel"] <= 0 or row["rounds"] > source["fuel"]
+                         or not armed and to_fraction(row["gunnery"]) > 0):
         raise ValueError("The attackers need fuel and ammunition to engage.")
     dice = iter(row.get("rolls", ()))
     ground = iter(row.get("ground_losses", ()))
@@ -3021,7 +4726,7 @@ def validate_convoy_scatter(row, canonical_key=tuple, hexes=None):
             if old.get("naval_task_group") != groups[1]:
                 raise ValueError("Only NSPs in this convoy can receive shipping losses.")
             expected[uid] = {**old, "nsp_losses": old.get("nsp_losses", 0) + lost} if points else None
-    after = [{**source, "fuel": source["fuel"] - row["rounds"]},
+    after = [{**source, "fuel": source["fuel"] - (0 if screened else row["rounds"])},
              {**target, "cargo": cargo, "members": [uid for uid in target["members"] if remaining.get(uid, 1)]}]
     if (row.get("after_groups") != after or row.get("losses") != sum(lift.values()) - sum(remaining.values())
             or expected != {uid: record["after"] for uid, record in records.items()}):
@@ -3062,7 +4767,12 @@ def validate_naval_spotting(row):
             chart_bonus = sum(drms.values())
         elif "chart" in shot:
             raise ValueError("Record the chart evidence for both sides of a reciprocal attempt.")
-        result = surface_spotting(shot.get("kind"), roll["value"], shot["modifier"] + search + chart_bonus, reciprocal=shot is not row,
+        ice_drm = 2 if row.get("winter_line_weather") == "G" else 0
+        floats = shot.get("floatplane_ships", [])
+        if not isinstance(floats, list) or any(not isinstance(uid, str) or not uid for uid in floats) or len(set(floats)) != len(floats):
+            raise ValueError("Identify each ship that aided spotting with Code F flight.")
+        result = surface_spotting(shot.get("kind"), roll["value"],
+                                  shot["modifier"] + search + chart_bonus + ice_drm + floatplane_drm(floats), reciprocal=shot is not row,
                                   failed_transit=shot.get("failed_transit", False))
         if roll["roll_type"] != "1D10" or any(shot.get(key) != value for key, value in result.items()):
             raise ValueError("The spotting result does not match its recorded roll.")
@@ -3102,6 +4812,10 @@ def validate_naval_nim(row):
         raise ValueError("Naval intelligence rolls are made during Initial Administration.")
     die = naval_combat_die(row.get("roll"))
     result = nim_result(row.get("agency"), row["side"], row.get("year"), row.get("month"), die["value"])
+    if "submarine_allowance" in row:
+        amount = row["submarine_allowance"]
+        if type(amount) is not int or amount != nim_submarine_allowance(row["agency"], row["year"], result["result"]):
+            raise ValueError("The submarine allowance must match the recorded national intelligence roll.")
     if any(row.get(key) != value for key, value in result.items()):
         raise ValueError("Naval intelligence allowances must match the recorded roll and chart row.")
     return row
@@ -3110,7 +4824,8 @@ def validate_naval_nim(row):
 def validate_nim_contact(row, canonical_key=tuple, hexes=None):
     window = intelligence_window(row)
     operation, category = row.get("operation"), row.get("category")
-    if (operation not in ("group", "port", "departing") or not isinstance(category, str) or category not in NIM_KINDS
+    if (operation not in ("group", "port", "departing", "submarine") or not isinstance(category, str)
+            or category not in NIM_KINDS or (category == "submarine") != (operation == "submarine")
             or not isinstance(row.get("search_id"), str) or not row["search_id"].strip()):
         raise ValueError("Choose a recorded search and an allotted type of naval contact.")
     if operation == "departing":
@@ -3119,6 +4834,14 @@ def validate_nim_contact(row, canonical_key=tuple, hexes=None):
             raise ValueError("Record the port watch assigned to the departure.")
     elif window[2] != NIM_PHASE:
         raise ValueError("Allocate naval intelligence during Initial Administration.")
+    if operation == "submarine":
+        patrol = row.get("patrol")
+        if (not isinstance(patrol, list) or not 1 <= len(patrol) <= 2
+                or any(not isinstance(uid, str) or not uid.strip() for uid in patrol)
+                or len(set(patrol)) != len(patrol) or not isinstance(row.get("zone"), str) or not row["zone"]
+                or {"group_id", "site", "watch_id"} & row.keys()):
+            raise ValueError("Record one submarine patrol or one coordinated pair on station.")
+        return row
     group = row.get("group_id")
     if (operation == "port" and group is not None
             or operation != "port" and (not isinstance(group, str) or not group.strip())):
@@ -3128,12 +4851,19 @@ def validate_nim_contact(row, canonical_key=tuple, hexes=None):
     return row
 
 
-def validate_cas(row, canonical_key=tuple, hexes=None, *, bombing=False, infrastructure=False, strategic=False):
-    window, changes = validate_facility_review(row, canonical_key, hexes)
+def validate_cas(row, canonical_key=tuple, hexes=None, *, bombing=False, infrastructure=False, strategic=False,
+                 carpet=False, naval=False):
+    repeat = naval and bool(row.get("carrier", {}).get("turnaround") or row.get("shore_sortie", {}).get("repeat"))
+    cap = (row.get("defense") or {}).get("cap") if naval else None
+    wingmen = row.get("wingmen", {}) if naval else {}
+    naval_escorts = {uid for uid, member in wingmen.items() if member["role"] == "escort"}
+    repeats = {uid for uid, member in wingmen.items()
+               if member.get("carrier", {}).get("turnaround") or member.get("shore_sortie", {}).get("repeat")}
+    window, changes = validate_facility_review(row, canonical_key, hexes, allow_unchanged=repeat or bool(cap or repeats))
     site = field_site(row.get("site"), canonical_key, hexes)
     side, phasing, loads = row.get("side"), row.get("phasing"), row.get("loads")
     terrain = to_fraction(row.get("terrain_multiplier", 1))
-    phases = (("movement_ground_and_air",) if strategic else INFRASTRUCTURE_PHASES.get(row.get("target_kind"), ()) if infrastructure else
+    phases = (NAVAL_ORDER_WINDOWS if naval else (SUPPORT,) if carpet else ("movement_ground_and_air",) if strategic else INFRASTRUCTURE_PHASES.get(row.get("target_kind"), ()) if infrastructure else
               (AIRBASE_ATTACK_PHASE,) if bombing else (CAS_PHASE,))
     if (window[2] not in phases or side not in SIDES
             or not bombing and (phasing not in SIDES or terrain < 0 or side != phasing and terrain != 1
@@ -3142,7 +4872,11 @@ def validate_cas(row, canonical_key=tuple, hexes=None, *, bombing=False, infrast
         raise ValueError("CAS must belong to one side of a declared attack during the CAS substep.")
     air, aa, replies, returned, fighter_ids, atac_returns = {}, {}, {}, set(), set(), set()
     cas_ids = {change["unit_id"] for change in changes[:len(loads)]}
+    if repeat and cas_ids:
+        repeats.add(changes[0]["unit_id"])
     defense = row.get("defense")
+    formation, outcomes, escorts = None, {}, set()
+    fire, batteries = None, {}
     if strategic and not isinstance(defense, dict):
         raise ValueError("Record the strategic flight's interception and Heavy AA results.")
     if defense is not None:
@@ -3150,16 +4884,48 @@ def validate_cas(row, canonical_key=tuple, hexes=None, *, bombing=False, infrast
                 or not isinstance(defense.get("secondary_returns"), list)):
             raise ValueError("Record the CAS defense rolls and any secondary returns.")
         paired = {}
+        fire = defense.get("aa_fire")
+        if fire is not None:
+            batteries = validate_aa_fire(fire, cas_ids)
+            expected_missions = ((row["target_kind"],) if infrastructure and row.get("target_kind") in BAI_KINDS else
+                                 ("naval_bombing", "naval_torpedo") if naval else ("carpet",) if carpet else
+                                 ("strategic",) if strategic else ("operational",) if bombing else ("cas",))
+            if fire["mission"] not in expected_missions or fire["side"] == side:
+                raise ValueError("The AA evidence must belong to this mission and the defending side.")
+        formation = defense.get("formation")
+        if formation is not None:
+            try:
+                outcomes = replay_engagement(formation, [change["unit_id"] for change in changes[:len(loads)]])
+            except (KeyError, AttributeError, TypeError) as error:
+                raise ValueError("Incomplete formation evidence.") from error
+            fighter_ids = set(outcomes) - cas_ids
+            escorts = set(formation["plan"].get("escorts", ()))
+            enemy = "allied" if side == "axis" else "axis"
+            if (formation.get("territory") not in (*SIDES, None)
+                    or formation.get("sides") != {uid: side if uid in cas_ids | escorts else enemy for uid in outcomes}):
+                raise ValueError("Record both formations' sides and the reviewed target territory.")
+            air = {uid: outcomes[uid]["return"] or ("2" if not outcomes[uid]["steps"] else "1"
+                   if outcomes[uid]["steps"] < formation["profiles"][uid]["steps"] else "-") for uid in cas_ids}
+        if wingmen and (formation is None or escorts != naval_escorts
+                        or fighter_ids != naval_escorts.union(cap or {})):
+            raise ValueError("Replay the declared naval formation's escorts and defending patrols.")
+        if cap and (formation is None or set(cap) != fighter_ids - escorts
+                or set(cap) != set(formation["plan"].get("destroyers", ())) | set(formation["plan"].get("superiority", ()))
+                or set(formation["plan"].get("gci", ())) != {uid for uid, patrol in cap.items() if patrol["gci"]}
+                or any(formation["profiles"][uid]["distance"] != 0
+                       or formation["profiles"][uid]["face"]["kind"] != patrol["type"] for uid, patrol in cap.items())):
+            raise ValueError("Replay the recorded CAP fighters and their reviewed carrier GCI.")
         for shot in defense["shots"]:
             kind, target, source = (shot.get(key) for key in ("kind", "target", "source"))
             roll = validate_roll(shot.get("roll"))
-            if kind == "interception" and target in cas_ids and target not in air and source not in cas_ids | fighter_ids and source:
+            if formation is None and kind == "interception" and target in cas_ids and target not in air and source not in cas_ids | fighter_ids and source:
                 paired[target] = source
                 fighter_ids.add(source)
                 result_map = air
             elif kind == "return_fire" and paired.get(source) == target and target not in replies:
                 result_map = replies
-            elif kind == "aa" and source is None and target in cas_ids and target not in aa:
+            elif (kind == "aa" and source is None and target in cas_ids and target not in aa
+                  and (formation is None or outcomes[target]["delivery"] and outcomes[target]["steps"])):
                 result_map = aa
             else:
                 raise ValueError("Invalid CAS defense engagement order or aircraft pairing.")
@@ -3167,13 +4933,18 @@ def validate_cas(row, canonical_key=tuple, hexes=None, *, bombing=False, infrast
             result = chart(shot.get("strength"), roll["value"], shot.get("modifier"))["result"]
             if roll["roll_type"] != "1D10" or shot.get("result") != result:
                 raise ValueError("CAS defense result must match the recorded chart roll.")
+            if fire is not None and kind == "aa" and (target not in batteries or any(
+                    shot[field] != batteries[target][field] for field in ("strength", "modifier"))):
+                raise ValueError("An AA roll must use its calculated strength and modifier.")
             result_map[target] = result
+        if fire is not None and set(aa) != {uid for uid, battery in batteries.items() if battery["strength"]}:
+            raise ValueError("Roll once per aircraft engaged by calculated target AA.")
         types = defense.get("aircraft_types", {})
         causes = set()
         for allocation in defense.get("interception_returns", ()):
             target, cause = allocation.get("target"), allocation.get("cause")
             results = air if cause in cas_ids else replies
-            if (results.get(cause) != "2R" or cause in causes or target in atac_returns
+            if (formation is not None or results.get(cause) != "2R" or cause in causes or target in atac_returns
                     or target not in (cas_ids if cause in cas_ids else fighter_ids)
                     or not types.get(cause) or types.get(cause) != types.get(target)
                     or results.get(target, "-") in ("R", "R*", "2", "2R") or not allocation.get("rolls")
@@ -3183,7 +4954,8 @@ def validate_cas(row, canonical_key=tuple, hexes=None, *, bombing=False, infrast
             atac_returns.add(target)
         for allocation in defense["secondary_returns"]:
             target = allocation.get("target")
-            if target not in cas_ids - returned - atac_returns or air.get(target, "-") != "-" or aa.get(target, "-") != "-":
+            if (target not in cas_ids - returned - atac_returns or air.get(target, "-") != "-" or aa.get(target, "-") != "-"
+                    or formation is not None and not outcomes[target]["delivery"]):
                 raise ValueError("AA can return only a surviving, previously unaffected aircraft.")
             if not allocation.get("rolls") or any(validate_roll(die)["roll_type"] != "percentile" for die in allocation["rolls"]):
                 raise ValueError("Record the percentile dice for secondary CAS returns.")
@@ -3191,53 +4963,133 @@ def validate_cas(row, canonical_key=tuple, hexes=None, *, bombing=False, infrast
         if len(returned) > sum(result == "1R" and air.get(uid) not in ("R", "R*") and uid not in atac_returns
                                for uid, result in aa.items()):
             raise ValueError("Secondary CAS returns require matching 1R results.")
+        if fire is not None:
+            expected = ({uid for uid in cas_ids if outcomes[uid]["delivery"] and outcomes[uid]["steps"]} if formation is not None else
+                        {change["unit_id"] for change in changes[:len(loads)]
+                         if air.get(change["unit_id"]) not in ("2", "2R")
+                         and (air.get(change["unit_id"]) != "1" or change["after"] is not None or change["unit_id"] in aa)})
+            if set(batteries) != expected:
+                raise ValueError("Calculated AA must account for every aircraft still delivering after interception.")
     if len(changes) != len(loads) + len(fighter_ids) or {c["unit_id"] for c in changes[len(loads):]} != fighter_ids:
         raise ValueError("Record the aircraft snapshots for each CAS interceptor.")
     for change, load in zip(changes, loads):
         before = change["before"]
-        if (not isinstance(load, dict) or load.get("unit_id") != change["unit_id"] or not before.get("air_base")
-                or before.get("mission") or (before.get("last_air_mission") or {}).get("player_turn") == window[:2]
-                or any(type(load.get(key)) is not bool for key in ("code_t", "extended"))
-                or type(load.get("distance")) is not int):
+        if (not isinstance(load, dict) or load.get("unit_id") != change["unit_id"] or not (naval or before.get("air_base"))
+                or before.get("mission") or change["unit_id"] not in repeats
+                and (before.get("last_air_mission") or {}).get("player_turn") == window[:2]
+                or not naval and (any(type(load.get(key)) is not bool for key in ("code_t", "extended"))
+                                 or type(load.get("distance")) is not int)):
             raise ValueError("CAS snapshots must match ready aircraft and expend each mission.")
-        maximum = cas_ceiling(to_fraction(load.get("printed")), load["distance"],
-                              to_fraction(load.get("range")), load["extended"], load["code_t"])
-        if to_fraction(load.get("ceiling")) != maximum or not 0 <= to_fraction(load.get("delivered")) <= maximum:
+        if infrastructure and row.get("target_kind") in BAI_KINDS:
+            bonus, dive = load.get("bai_bonus"), load.get("dive")
+            if type(bonus) is not int or bonus not in (0, 2, 5) or type(dive) is not bool or load["code_t"]:
+                raise ValueError("Record the BAI sortie's Type D and Code T adjustments.")
+            maximum = bai_ceiling(to_fraction(load.get("printed")), load["distance"], to_fraction(load.get("range")),
+                                  load["extended"], dive, bonus)
+        else:
+            maximum = (to_fraction(load["sent"]) if naval else cas_ceiling(to_fraction(load.get("printed")), load["distance"],
+                       to_fraction(load.get("range")), load["extended"], load["code_t"]))
+        if (not naval and to_fraction(load.get("ceiling")) != maximum
+                or not 0 <= to_fraction(load.get("delivered")) <= maximum):
             raise ValueError("CAS bombing factors must match the recorded range ceiling.")
         if defense is not None:
             uid = change["unit_id"]
             launch, surviving = to_fraction(load.get("sent")), to_fraction(load.get("after_interception"))
             air_result = "R" if uid in atac_returns else air.get(uid, "-")
             aa_result = aa.get(uid, "-")
-            if strategic:
+            if fire is not None:
+                battery = batteries.get(uid, {})
+                if bool(battery.get("auto_eliminated")) != (battery.get("steps") == 1 and battery.get("automatic_loss") is True
+                                                            and air_result not in ("R", "R*")):
+                    raise ValueError("A determined attack must apply its mandatory hit before delivery.")
+                targeted, dispersal = bombing_aa_payload(surviving, air_result,
+                    "2" if battery.get("auto_eliminated") else aa_result, extra_return=uid in returned,
+                    determined=fire["determined"], naval=naval)
+                delivery_matches = to_fraction(load["delivered"]) == targeted and (not strategic or to_fraction(load.get("dispersed")) == dispersal)
+            elif strategic:
                 if load.get("bomber_group") not in ("western_hb", "other_bombers") or load["code_t"]:
                     raise ValueError("Record the printed strategic accuracy group for each aircraft.")
                 delivery_matches = (to_fraction(load["delivered"]), to_fraction(load.get("dispersed"))) == strategic_after_defense(
                     surviving, air_result, aa_result, extra_return=uid in returned)
             else:
                 delivery_matches = to_fraction(load["delivered"]) == cas_after_defense(surviving, air_result, aa_result, extra_return=uid in returned)
-            if (not 0 <= surviving <= launch <= maximum or air.get(uid, "-") in ("-", "R", "R*") and surviving != launch
-                    or not delivery_matches):
+            expected_payload = launch
+            if night_formation(defense, resolved=True):
+                accuracy = to_fraction(formation["profiles"][uid].get("night_accuracy"))
+                if strategic or naval or not 0 < accuracy <= 1:
+                    raise ValueError("Use the reviewed night bombing accuracy for the flight.")
+                expected_payload *= accuracy
+            if formation is not None and not outcomes[uid]["delivery"]:
+                expected_payload = 0
+            has_reduction = (formation is not None and outcomes[uid]["delivery"]
+                             and outcomes[uid]["steps"] < formation["profiles"][uid]["steps"])
+            if (not 0 <= surviving <= expected_payload <= launch <= maximum or not delivery_matches
+                    or not has_reduction and air.get(uid, "-") in ("-", "R", "R*") and surviving != expected_payload):
                 raise ValueError("CAS delivery must reflect interception and AA dispersal.")
     for change in changes:
         uid, before, after = change["unit_id"], change["before"], change["after"]
         air_result = air.get(uid, "-")
-        outcomes = (air_result, aa.get(uid, "-") if air_result not in ("R", "R*") and uid not in atac_returns else "-", replies.get(uid, "-"))
-        loss = sum(int(result[0]) for result in outcomes if result[0].isdigit())
-        strike = "strategic_bombing" if strategic else "infrastructure_bombing" if infrastructure else "airbase_attack" if bombing else "cas"
-        mission = {"kind": strike if uid in cas_ids else "interception",
+        aa_effect = aa.get(uid, "-") if air_result not in ("R", "R*") and uid not in atac_returns else "-"
+        mandatory = int(air_result not in ("R", "R*") and uid not in atac_returns and batteries.get(uid, {}).get("automatic_loss", False))
+        if formation is None:
+            loss = mandatory + sum(int(result[0]) for result in (air_result, aa_effect, replies.get(uid, "-")) if result[0].isdigit())
+            if uid in batteries and bool(after) != (batteries[uid]["steps"] > mandatory + (int(aa_effect[0]) if aa_effect[0].isdigit() else 0)):
+                raise ValueError("Calculated AA losses must match the recorded surviving squadrons.")
+        else:
+            initial_steps = formation["profiles"][uid]["steps"]
+            if uid in batteries and batteries[uid]["steps"] != outcomes[uid]["steps"]:
+                raise ValueError("Use the aircraft's post-ATAC strength for AA.")
+            remaining = max(0, outcomes[uid]["steps"] - mandatory - (int(aa_effect[0]) if aa_effect[0].isdigit() else 0))
+            if bool(after) != bool(remaining):
+                raise ValueError("Formation and AA losses must match the surviving squadrons.")
+            loss = initial_steps - remaining
+        strike = ("naval_unit_bombing" if naval else "strategic_bombing" if strategic else "infrastructure_bombing"
+                  if infrastructure else "airbase_attack" if bombing else "cas")
+        if formation is not None and uid in formation["plan"].get("jettison", ()):
+            escorts.add(uid)
+        mission = {"kind": "escort" if uid in escorts else strike if uid in cas_ids else "interception",
                    "player_turn": window[:2]}
         fields = {"active_face", "face_assignment", "image_path"} if loss else set()
         expected = {**before, "last_air_mission": mission}
-        if (not before.get("air_base") or before.get("mission") or (before.get("last_air_mission") or {}).get("player_turn") == window[:2]
+        patrol = cap.get(uid) if cap else None
+        prior = before.get("last_air_mission") or {}
+        if (not (naval and uid in (cas_ids | naval_escorts) or before.get("air_base") or patrol) or before.get("mission")
+                or patrol and (before.get("naval_air_home") != patrol["ship"] or before.get("air_base") or before.get("deck_transport"))
+                or prior.get("player_turn") == window[:2] and not (
+                    uid in repeats or patrol and prior.get("kind") in (CARRIER_AIR, "interception"))
                 or after is None and not loss or after is not None and (loss >= 2 or loss and after.get("active_face") == before.get("active_face")
                     or any(after.get(key) != expected.get(key) for key in after.keys() | expected.keys() if key not in fields))):
             raise ValueError("CAS aircraft losses and mission use must match the recorded defenses.")
     if not bombing:
         roll = validate_roll(row["roll"]) if row.get("roll") else None
-        if ((roll and roll["roll_type"] != "1D10") or row.get("factors") != cas_factors(loads, roll["value"] if roll else None)):
+        scale = reviewed_ground_bombing_scale(row.get("weather_adjustment"))
+        if ((roll and roll["roll_type"] != "1D10")
+                or row.get("factors") != cas_factors(loads, roll["value"] if roll else None, weather_scale=scale)):
             raise ValueError("CAS factors must match the pooled strength and fractional die.")
     return {**row, "site": list(site), "counter_changes": changes}
+
+
+def validate_carpet(row, canonical_key=tuple, hexes=None):
+    window, changes = validate_facility_review(row, canonical_key, hexes)
+    friendly = row.get("friendly_losses")
+    if not isinstance(friendly, list):
+        raise ValueError("Record any short bombing losses.")
+    air_count = len(changes) - len(friendly)
+    air = validate_cas({**row, "counter_changes": changes[:air_count]}, canonical_key, hexes,
+                       bombing=True, strategic=True, carpet=True)
+    short = validate_combat_order(row.get("short"))
+    roll = validate_roll(row["roll"]) if row.get("roll") is not None else None
+    if (row.get("side") != "allied" or to_fraction(row.get("wings")) < 25 or air_count <= 0
+            or to_fraction(row.get("axis_cev")) < to_fraction("1/2")
+            or short["operation"] != "short_roll" or short["window"] != window or short["mission"] != row.get("combat_mission")
+            or roll and roll["roll_type"] != "1D10"
+            or row.get("factors") != carpet_factors(air["loads"], roll["value"] if roll else None)
+            or row["counter_changes"][air_count:] != friendly):
+        raise ValueError("Carpet bombing results must match the staged mission and recorded dice.")
+    for change in friendly:
+        if not short["loss"] or to_fraction(change.get("cf")) <= 0:
+            raise ValueError("Friendly casualties require a recorded short bombing roll and positive combat factors lost.")
+    return {**air, "roll": roll, "friendly_losses": changes[air_count:], "counter_changes": changes}
 
 
 def validate_infrastructure_strike(row, canonical_key=tuple, hexes=None):
@@ -3245,7 +5097,36 @@ def validate_infrastructure_strike(row, canonical_key=tuple, hexes=None):
     kind = row["target_kind"]
     if any(type(load.get("dive")) is not bool or load["code_t"] for load in row["loads"]):
         raise ValueError("Only operational bombing factors contribute to an infrastructure strike.")
-    points = strike_factors(row["loads"])
+    sea = kind == "sea_bai"
+    scale = (reviewed_sea_bombing_scale(row.get("weather_adjustment")) if sea
+             else reviewed_ground_bombing_scale(row.get("weather_adjustment")))
+    if kind in BAI_KINDS:
+        points, level = bai_delivery(row["loads"], weather_scale=scale)
+        area = row.get("bai_area")
+        if not isinstance(area, list) or not area or (not sea and len(area) > 7):
+            raise ValueError("Record the centre and mapped neighbors of the interdiction zone.")
+        keys = [field_site(key, canonical_key, hexes if sea else None) for key in area]
+        if (len(set(keys)) != len(keys) or keys[0] != tuple(checked["site"]) or row.get("bai_level") != level
+                or row.get("hits") != level or to_fraction(row.get("points")) != points
+                or any(row.get(field) is not None for field in ("roll", "before_hits", "after_hits", "port_type"))):
+            raise ValueError("The saved BAI level must match the delivered factors and projected zone.")
+        if sea:
+            zone, link = row.get("sea_zone"), row.get("ferry_link")
+            fire = (row.get("defense") or {}).get("aa_fire")
+            if (not isinstance(zone, str) or not zone or zone != zone.strip().upper()
+                    or not isinstance(link, list) or len(link) != 2
+                    or (a := field_site(link[0], canonical_key)) == (b := field_site(link[1], canonical_key))
+                    or a not in keys or b not in keys or fire and fire["divisor"] < len(keys)):
+                raise ValueError("Record a reviewed sea zone, its ferry link and a valid AA divisor.")
+            for load in row["loads"]:
+                codes = load.get("naval_codes")
+                if (not isinstance(codes, str) or not codes or set(codes) - set("AMOSV")
+                        or bai_ceiling(to_fraction(load["printed"]), load["distance"], to_fraction(load["range"]),
+                                       load["extended"], load["dive"], 0) <= 0):
+                    raise ValueError("Sea-zone interdiction needs naval-coded aircraft with operational factors in range.")
+            checked["ferry_link"] = [list(a), list(b)]
+        return {**checked, "bai_area": [list(key) for key in keys]}
+    points = strike_factors(row["loads"], weather_scale=scale)
     roll = validate_roll(row["roll"]) if row.get("roll") else None
     hits = infrastructure_hits(kind, points, roll["value"] if roll else None)
     before, after, port = (row.get(key) for key in ("before_hits", "after_hits", "port_type"))
@@ -3273,7 +5154,11 @@ def validate_yard_repair(row, canonical_key=tuple, hexes=None):
         raise ValueError("Record one hit repaired in a friendly yard during Ground Movement.")
     before, after = changes[0]["before"], changes[0]["after"]
     allowance = to_fraction(row.get("allowance"))
-    cost = yard_repair_cost(row.get("engineer"), row.get("rail_only"), allowance)
+    weather = row.get("weather")
+    if weather not in (None, "G", "P", "S"):
+        raise ValueError("Review the marshalling yard's weather.")
+    cost = (yard_repair_cost(row.get("engineer"), row.get("rail_only"), allowance) * (2 if weather == "S" else 1)
+            + engineering_bai_cost(row.get("bai_level", 0)))
     prior = before.get("ground_movement", {})
     spent = to_fraction(prior["spent"]) if prior.get("window") == window else 0
     expected = {**before, "ground_movement": {"window": window, "mode": "Tactical", "spent": str(spent + cost)}}
@@ -3286,10 +5171,10 @@ def validate_yard_repair(row, canonical_key=tuple, hexes=None):
 def validate_port_repair(row, canonical_key=tuple, hexes=None):
     window, changes = validate_facility_review(row, canonical_key, hexes)
     site = field_site(row.get("site"), canonical_key, hexes)
-    rate = port_repair_rate(row.get("engineer"), row.get("size"), row.get("weather"))
-    mp = row.get("mp")
+    rate = port_repair_rate(row.get("engineer"), row.get("size"), row.get("weather")) + engineering_bai_cost(row.get("bai_level", 0))
+    mp = to_fraction(row.get("mp"))
     if (window[2] != AIRBORNE_WINDOW or row.get("side") not in SIDES or len(changes) != 1
-            or type(mp) is not int or not 1 <= mp <= rate or row.get("rate") != rate):
+            or not 1 <= mp <= rate or to_fraction(row.get("rate")) != rate):
         raise ValueError("Record valid engineer work on a port during Ground Movement.")
     before, after = changes[0]["before"], changes[0]["after"]
     prior = before.get("ground_movement", {})
@@ -3306,6 +5191,7 @@ def validate_airborne_surprise(row, canonical_key=tuple, hexes=None):
     site = field_site(row.get("site"), canonical_key, hexes)
     roll = validate_roll(row.get("roll"))
     if (window[2] != "combat_resolution" or changes or row.get("side") not in SIDES
+            or row.get("basis", "airborne") not in ("airborne", "amphibious", "reviewed_amphibious")
             or any(not isinstance(row.get(key), str) or not row[key] for key in ("attack_id", "unit_id"))
             or roll["roll_type"] != "1D10"
             or row.get("combat_drm") != surprise_combat_drm(roll["value"], row.get("modifier"))):
@@ -3344,25 +5230,89 @@ def validate_airborne(row, canonical_key=tuple, hexes=None, *, planning=False):
     if row.get("side") not in SIDES:
         raise ValueError("Record the side operating the parachute assault.")
     if planning:
-        if window[2] not in AIRBORNE_PLANNING or changes or not isinstance(row.get("unit_id"), str) or not row["unit_id"]:
+        operation = row.get("operation", "plan")
+        plan_id, uid = row.get("plan_id"), row.get("unit_id")
+        if (operation not in ("plan", "cancel") or operation == "plan" and window[2] not in AIRBORNE_PLANNING or changes
+                or not isinstance(plan_id or uid, str) or not (plan_id or uid)
+                or plan_id is not None and (not isinstance(plan_id, str) or not plan_id.strip())
+                or uid is not None and (not isinstance(uid, str) or not uid.strip())):
             raise ValueError("Record a planned unit and target in the preceding Initial Phase.")
+        if operation == "cancel":
+            return {**row, "site": list(site), "counter_changes": []}
+        arrival, components, formation = row.get("arrival"), row.get("components"), row.get("formation")
+        if arrival is not None and (not isinstance(arrival, dict)
+                or arrival.get("face") not in ("front", "back")
+                or any(not isinstance(arrival.get(key), str) or not arrival[key].strip() for key in ("type_id", "reference"))):
+            raise ValueError("A scheduled drop needs an identified OB reinforcement and its reviewed face.")
+        if components is not None:
+            if (not isinstance(components, list) or len(components) < 2 or not plan_id or uid is not None
+                    or bool(formation) == bool(arrival) or formation and not isinstance(formation, str)):
+                raise ValueError("Specify every breakdown component of the scheduled or on-map division.")
+            checked, types, ids = [], set(), set()
+            for part in components:
+                key = part.get("type_id") if isinstance(part, dict) else None
+                instance = part.get("unit_id") if key else None
+                if (not isinstance(key, str) or not key or key in types
+                        or instance is not None and (not isinstance(instance, str) or not instance or instance in ids)
+                        or arrival and instance is not None):
+                    raise ValueError("Planned division components must have distinct reviewed identities.")
+                types.add(key)
+                ids.add(instance)
+                checked.append({**part, "site": list(field_site(part.get("site"), canonical_key, hexes))})
+            if (checked[0]["site"] != list(site) or len({tuple(item["site"]) for item in checked}) > 3
+                    or len({part.get("unit_id") is not None for part in checked}) != 1):
+                raise ValueError("A division's drop zones must be within one cluster of adjacent hexes.")
+            row = {**row, "components": checked}
+        elif formation is not None or bool(uid) == bool(arrival) or arrival and not plan_id:
+            raise ValueError("Identify exactly one existing unit or scheduled reinforcement.")
         return {**row, "site": list(site), "counter_changes": changes}
-    if window[2] != AIRBORNE_WINDOW or len(changes) < 2 or type(row.get("planned")) is not bool:
+    plan_id, batch = row.get("plan_id"), row.get("batch")
+    if plan_id is not None and (not isinstance(plan_id, str) or not plan_id.strip() or row.get("planned") is not True):
+        raise ValueError("A recorded planned landing needs its plan identifier.")
+    if batch is not None and (not isinstance(batch, dict) or not plan_id or batch.get("plan_id") != plan_id
+                              or type(batch.get("size")) is not int or type(batch.get("index")) is not int
+                              or batch["size"] < 2 or not 0 <= batch["index"] < batch["size"]):
+        raise ValueError("Record the flight's position in the coordinated drop.")
+    crash = row.get("crash_capture")
+    if crash is not None and (not isinstance(crash, str) or not crash or row.get("planned")
+                              or row.get("occupied") or row.get("glider") or len(changes) != 2):
+        raise ValueError("Crash landings require a single transport and a recorded airbase capture.")
+    if (window[2] not in (CRASH_WINDOWS if crash else (AIRBORNE_WINDOW,)) or len(changes) < 2
+            or type(row.get("planned")) is not bool):
         raise ValueError("Parachute assaults need ground cargo and ready aircraft in Ground Movement.")
     ratings = row.get("ratings")
     if not isinstance(ratings, list) or len(ratings) != len(changes) - 1:
         raise ValueError("Record lift ratings for every transport.")
-    capacity = parachute_capacity(row.get("distance"), ratings)
-    die = validate_roll(row.get("roll"))
+    glider = row.get("glider")
+    lost = row.get("tug_lost", False)
+    due = row.get("glider_recovery_turn")
+    if glider is not None:
+        if (not isinstance(glider, dict) or len(changes) != 3 or glider.get("tug_code") not in ("T", "HB")
+                or [glider.get("tug_id"), glider.get("unit_id")] != [item["unit_id"] for item in changes[1:]]
+                or type(lost) is not bool or type(row.get("reviewed_modifier")) is not int
+                or row.get("modifier") != row["reviewed_modifier"] + 2
+                or (due is not None if lost else type(due) is not int or due <= window[0])):
+            raise ValueError("The recorded glider flight must match its tug, lift and recovery evidence.")
+        capacity = glider_capacity(row.get("distance"), glider)
+    else:
+        if lost:
+            raise ValueError("A tug loss requires a glider sortie.")
+        capacity = parachute_capacity(row.get("distance"), ratings)
+    die = None if lost or crash else validate_roll(row.get("roll"))
     occupied = row.get("occupied", False)
-    result = disruption_result(die["value"], row.get("modifier"), occupied=occupied)
-    if (die["roll_type"] != "1D10" or row.get("result") != result
+    result = "normal" if crash else "eliminated" if lost else disruption_result(die["value"], row.get("modifier"), occupied=occupied)
+    if (type(occupied) is not bool or (row.get("roll") is not None if lost or crash else die["roll_type"] != "1D10")
+            or row.get("result") != result
             or not 0 < to_fraction(row.get("load")) <= capacity == to_fraction(row.get("capacity"))):
         raise ValueError("Cargo capacity and disruption must match the recorded flight.")
     cargo, after = changes[0]["before"], changes[0]["after"]
     if cargo.get("hex_key") is None or tuple(cargo["hex_key"]) == site:
         raise ValueError("The airdrop needs a separate departure hex.")
+    if cargo.get("airborne_landing", {}).get("player_turn") == window[:2]:
+        raise ValueError("An airborne counter cannot fly another drop after landing this Player Turn.")
     landing = {"player_turn": window[:2], "result": result, "planned": row["planned"]}
+    if crash:
+        landing["method"] = "crash"
     if occupied:
         landing["assault_hex"] = list(site)
     if result == "eliminated":
@@ -3373,11 +5323,28 @@ def validate_airborne(row, canonical_key=tuple, hexes=None, *, planning=False):
                    if key not in ("hex_key", "airborne_landing", "stack_order"))):
         raise ValueError("A surviving cargo counter must land with its recorded disruption result.")
     mission = {"kind": "airborne_drop", "player_turn": window[:2]}
+    supply = row.get("tug_supply")
+    if supply is not None:
+        if (not glider or not isinstance(supply, dict) or not isinstance(supply.get("nation"), str)
+                or not supply["nation"].strip() or type(supply.get("amount")) is not int or supply["amount"] < 1
+                or type(supply.get("delivered")) is not int or not isinstance(supply.get("rolls"), list)
+                or field_site(supply.get("origin"), canonical_key, hexes) != tuple(cargo["hex_key"])):
+            raise ValueError("Record the tug's GSP stock, loading hex, and drop rolls.")
+        available = glider_tug_gsp_capacity(row["distance"], glider, freezing=supply.get("freezing"))
+        rolls = [validate_roll(roll) for roll in supply["rolls"]]
+        groups = [] if lost else drop_groups(supply["amount"])
+        delivered = sum(group for group, roll in zip(groups, rolls) if roll["value"] + row["reviewed_modifier"] >= 2)
+        if (available != supply.get("capacity") or supply["amount"] > available or len(rolls) != len(groups)
+                or any(roll["roll_type"] != "1D10" for roll in rolls) or delivered != supply["delivered"]):
+            raise ValueError("The tug's GSP delivery must match capacity, aircraft losses and disruption rolls.")
     for change, rating in zip(changes[1:], ratings):
         old = change["before"]
+        expected = None if lost or crash else {**old, "last_air_mission": mission}
+        if glider and not lost and change["unit_id"] == glider["unit_id"]:
+            expected["glider_recovery_turn"] = due
         if (rating.get("unit_id") != change["unit_id"] or not old.get("air_base") or old["hex_key"] != cargo["hex_key"]
                 or old.get("mission") or (old.get("last_air_mission") or {}).get("player_turn") == window[:2]
-                or change["after"] != {**old, "last_air_mission": mission}):
+                or change["after"] != expected):
             raise ValueError("Each surviving ready transport returns to its departure base after the flight.")
     owners = row.get("ownership_changes", [])
     if owners:
@@ -3385,7 +5352,62 @@ def validate_airborne(row, canonical_key=tuple, hexes=None, *, planning=False):
         if (not row["planned"] or occupied or result != "normal" or len(owners) != 1
                 or tuple(owners[0]["key"]) != site or owners[0]["after"] != row["side"]):
             raise ValueError("Only a successful hostile landing may claim its target.")
-    return {**row, "site": list(site), "counter_changes": changes, "ownership_changes": owners}
+    return {**row, "site": list(site), "counter_changes": changes, "ownership_changes": owners,
+            **({"tug_supply": {**supply, "origin": list(cargo["hex_key"])}} if supply else {})}
+
+
+def validate_airborne_plan_registration(entries, row):
+    turn, side = row["window"][0], row["side"]
+    identity = row.get("plan_id") or row["unit_id"]
+    pending = active_plans(entries, side, turn) | active_plans(entries, side, turn + 1)
+    if row.get("operation") == "cancel":
+        original = pending.get(identity, (None, {}))[1]
+        if not original and "plan_id" not in row:
+            # The earlier format allowed an expired plan to be cancelled
+            # manually. Preserve those already-recorded cancellations.
+            for entry in reversed(entries):
+                kind, data = entry["kind"], entry.get("payload")
+                if kind == "airborne_plan" and data.get("unit_id") == identity:
+                    if data["side"] == side and data.get("operation") != "cancel":
+                        original = data
+                    break
+                if (kind == "airborne_drop" and data["planned"]
+                        and data["counter_changes"][0]["unit_id"] == identity):
+                    break
+        if not original or original["site"] != row["site"]:
+            raise ValueError("The cancellation must match an unused airborne plan.")
+        return
+    # Old saves could replace an earlier ordinary plan. New identifiers use an
+    # explicit cancellation and enforce the single-plan limit.
+    if not row.get("plan_id"):
+        return
+    group = formation_identity(row)
+    members = {part.get("unit_id") for part in row.get("components", ())} - {None}
+    if row.get("unit_id"):
+        members.add(row["unit_id"])
+    if row.get("formation") and active_breakdown(entries, row["formation"]) != {
+        item["type_id"]: item["unit_id"] for item in row["components"] if item.get("unit_id")
+    }:
+        raise ValueError("The plan must use the exact components in the active breakdown box.")
+    alternatives = 0
+    for key, (_, previous) in pending.items():
+        if key == identity:
+            raise ValueError("Each airborne plan requires a unique identifier.")
+        if group and formation_identity(previous) == group:
+            if (previous.get("arrival") != row.get("arrival")
+                    or {part["type_id"]: part.get("unit_id") for part in previous["components"]} !=
+                    {part["type_id"]: part.get("unit_id") for part in row["components"]}):
+                raise ValueError("Alternatives must use the same reviewed division and components.")
+            alternatives += 1
+            continue
+        prior_members = {part.get("unit_id") for part in previous.get("components", ())} - {None}
+        if previous.get("unit_id"):
+            prior_members.add(previous["unit_id"])
+        if (members & prior_members or row.get("arrival") and previous.get("arrival")
+                and row["arrival"]["reference"].casefold() == previous["arrival"]["reference"].casefold()):
+            raise ValueError("Cancel the existing plan before assigning these same counters separately.")
+    if alternatives >= 3:
+        raise ValueError("A division may have at most three simultaneous alternatives.")
 
 
 def validate_airborne_assault_result(row, canonical_key=tuple, hexes=None):
@@ -3413,18 +5435,204 @@ def validate_naval_gunfire(row, canonical_key=tuple, hexes=None):
     window, changes = validate_facility_review(row, canonical_key, hexes)
     site = field_site(row.get("site"), canonical_key)
     before, after = row.get("before_group"), row.get("after_group")
+    bombardments = [target for target in BOMBARDMENT_TARGETS if f"{target}_bombardment" in row]
+    split = "bombardments" in row
+    sea = row.get("gunnery_sea")
+    if sea not in SEA_EFFECTS_DRM:
+        raise ValueError("Record the sea condition used for naval gunfire.")
+    strength = support_strength(row.get("gunnery"), row.get("spotted_gunnery"), sea)
     if (row.get("side") not in SIDES or not isinstance(row.get("group_id"), str)
-            or not isinstance(before, dict) or after != support_position(before, window) or not changes
-            or to_fraction(row.get("strength")) != support_strength(row.get("gunnery"), row.get("spotted_gunnery"))):
+            or not isinstance(before, dict)
+            or not changes or len(bombardments) > 1 or split and bombardments
+            or set(bombardments) & {"naval_facility", "airbase", "ship_in_port"}
+            or to_fraction(row.get("strength")) != strength):
         raise ValueError("Gunfire strength and costs must match the task group's recorded firing position.")
-    for item in changes:
+    position = support_position(before, window, bombardment=split or bool(bombardments))
+    if bombardments:
+        field_site(row["site"], canonical_key, hexes)
+        target, = bombardments
+        hits = row[f"{target}_bombardment"]
+        if type(hits) is not int or hits != bombardment_hits(target, strength):
+            raise ValueError("Bombardment requires ten points for a rail break or four points per installation hit.")
+    if ("coastal_battery" in bombardments) != ("battery_id" in row and isinstance(row["battery_id"], str)
+                                             and bool(row["battery_id"])):
+        raise ValueError("Only coastal battery bombardment identifies a battery target.")
+    combined = {item["unit_id"]: item for item in changes if item["unit_id"] in before["members"]}
+    if not combined:
+        raise ValueError("Record the ships firing this mission.")
+    for item in combined.values():
         unit = item["before"]
-        if (item["unit_id"] not in before["members"] or unit.get("naval_task_group") != row["group_id"]
-                or unit.get("naval_ammo_spent") or unit.get("naval_ngs_spent")
-                or tuple(unit["hex_key"]) != tuple(before["site"])
-                or item["after"] != {**unit, "naval_ammo_spent": 1, "naval_ngs_spent": True}):
+        if (unit.get("naval_task_group") != row["group_id"] or unit.get("naval_ammo_spent") or unit.get("naval_ngs_spent")
+                or tuple(unit["hex_key"]) != tuple(before["site"])):
             raise ValueError("Gunfire requires fully munitioned ships in the supporting task group.")
+        combined[item["unit_id"]] = {**item, "after": {**unit, "naval_ammo_spent": 1, "naval_ngs_spent": True}}
+    if split:
+        _, spotted = support_factors(row["gunnery"], row["spotted_gunnery"], sea)
+        orders = allocate_bombardment(row["bombardments"], strength, replay=True, spotted_gunnery=spotted,
+                                      site_key=lambda key: field_site(key, canonical_key, hexes))
+        if tuple(orders[0]["site"]) != site:
+            raise ValueError("The primary bombardment hex must match the first allocated target.")
+        for attack in orders:
+            if attack["target"] != "airbase":
+                continue
+            base = attack.get("before_base")
+            if (not isinstance(base, dict) or base.get("side") not in SIDES or base["side"] == row["side"]
+                    or base.get("removed") or base.get("water_only") or not valid_setup_location(base.get("base"))
+                    or field_site(base["base"].get("hex_key"), canonical_key, hexes) != tuple(attack["site"])):
+                raise ValueError("Shelling an airbase requires a registered opposing airbase at the target hex.")
+            operational_air_capacity(base.get("capacity"), base.get("hits"))
+            hits_before, hits = attack.get("hits_before"), attack.get("airbase_hits")
+            if (type(hits_before) is not int or not base["hits"] <= hits_before <= base["capacity"] + 1
+                    or hits_before > base["hits"] + len(base.get("engineering_repairs", ()))
+                    or type(hits) is not int or hits != min(attack["hits"], base["capacity"] + 1 - hits_before)
+                    or attack.get("after_base") != {**base, "hits": base["hits"] + hits}):
+                raise ValueError("Naval shelling damage must respect the airbase hit limit.")
+            attack["ground_changes"] = validate_based_aircraft_losses(attack, hits, combined, canonical_key, hexes)
+        row = {**row, "bombardments": orders}
+        port_attacks = [attack for attack in orders if attack["target"] == "ship_in_port"]
+        if port_attacks:
+            position = validate_port_bombardment(row, port_attacks, combined, position, canonical_key, hexes)
+    if list(combined.values()) != changes or after != position:
+        raise ValueError("Gunfire damage, ammunition and group changes must match the recorded attacks.")
     return {**row, "site": list(site), "counter_changes": changes}
+
+
+def validate_port_bombardment(row, attacks, combined, position, canonical_key, hexes):
+    from rules.naval_gunfire import bombard_ship, bombardment_survivors, return_port_fire, ship_bombardment_strength
+
+    def roll_from(recorded):
+        remaining = iter(recorded)
+
+        def roll(_):
+            die = validate_roll(next(remaining, None))
+            if die["roll_type"] != "1D10":
+                raise ValueError("A ship bombardment uses recorded D10 rolls.")
+            return die
+
+        return roll
+
+    def profile(value):
+        if (not isinstance(value, dict) or value.get("code") not in SURFACE_SHIPS | CAPITAL_SHIPS | MAJOR_COMBATANTS
+                or type(value.get("protection")) is not int or not 1 <= value["protection"] <= len(HIT_POINTS)):
+            raise ValueError("Record the bombarded ship's reviewed hull protection.")
+        return value
+
+    evidence = row.get("port_firing") or {}
+    available = evidence.get("available")
+    group = row["before_group"]
+    firing = {uid for uid in combined if uid in group["members"]}
+    groups = row.get("defending_groups")
+    if (not isinstance(available, dict) or set(available) != firing or not isinstance(groups, dict)
+            or any(to_fraction(value) < 0 for value in available.values())
+            or to_fraction(row["gunnery"]) > sum(map(to_fraction, available.values()))):
+        raise ValueError("Record the available gunnery and defending groups for port bombardment.")
+    field_site(evidence.get("base"), canonical_key, hexes)
+    route = evidence.get("route")
+    if (not isinstance(route, list) or not 1 <= len(route) <= 6 or any(not isinstance(zone, str) for zone in route)
+            or len(route) != len(set(route)) or route[-1] != group["zone"].upper()):
+        raise ValueError("Record a route of at most six sea zones to the firing position.")
+    sea = row.get("gunnery_sea")
+    ship_bombardment_strength(attacks, available, evidence.get("code_f"), group["members"], sea=sea)
+    victims, damages, replying, in_port = {}, defaultdict(int), set(), set()
+    for attack in attacks:
+        uid = attack["ship_id"]
+        old = attack.get("ship_before")
+        if hexes is not None and isinstance(old, dict):
+            old = restore_units([old], canonical_key, hexes).get(uid)
+        ratings, context, shots = profile(attack.get("ship_profile")), attack.get("context"), attack.get("shots")
+        if (not isinstance(old, dict) or old.get("unit_id") != uid or uid in combined or not isinstance(shots, list)
+                or field_site(old["hex_key"], canonical_key, hexes) != tuple(attack["site"])
+                or not isinstance(context, dict) or not context.get("navy") or not context.get("sea")
+                or sea is not None and context["sea"] != sea):
+            raise ValueError("The ship bombardment must identify a reviewed opposing ship in the port.")
+        attack["ship_before"] = old
+        if "spotting" in attack and attack["spotting"] != ("floatplane" if context.get("floatplane") else "contact"):
+            raise ValueError("Ship spotting evidence must match the recorded flight or contact.")
+        gid = old.get("naval_task_group")
+        if gid:
+            state = groups.get(gid, {})
+            if not state.get("port") or uid not in state["members"] or list(state["site"]) != attack["site"]:
+                raise ValueError("The ship's naval group must be in the bombarded port.")
+            in_port.add(gid)
+        recorded = (shot[key] for shot in shots for key in ("roll", "critical") if shot.get(key))
+        expected = bombard_ship(attack["hits"], ratings["protection"], context, roll_from(recorded))
+        if expected != shots:
+            raise ValueError("Ship bombardment hits must match the recorded rolls and modifiers.")
+        victims[uid] = old, ratings
+        damages[uid] += sum(shot["hits"] + shot["critical_hits"] for shot in shots)
+        reply = attack.get("reply")
+        if reply is None:
+            continue
+        target = reply.get("target")
+        guns = reply.get("guns") or {}
+        if (target not in firing or not attack["hits"] or old.get("naval_port_work") or old.get("naval_readiness")
+                or old.get("naval_ammo_spent", 0) >= MAGAZINE_CHARGES
+                or guns.get("source") != uid or guns.get("target") != target
+                or guns.get("hull_hits") != old.get("naval_hits", 0)
+                or guns.get("ngs_spent") is not bool(old.get("naval_ngs_spent"))):
+            raise ValueError("Return fire must come from a targeted ship and aim at a firing enemy ship.")
+        target_ratings = profile(reply.get("target_profile"))
+        dice = [reply[key] for key in ("clearance", "roll", "critical") if reply.get(key)]
+        if sea is not None and reply["context"].get("sea") != sea:
+            raise ValueError("Return fire uses the firing position's sea condition.")
+        reviewed = return_port_fire(ratings, target_ratings, guns, reply["context"], roll_from(dice), sea=sea)
+        if {**reviewed, "target": target, "guns": guns, "target_profile": target_ratings, "context": reply["context"]} != reply:
+            raise ValueError("Return fire must match the recorded permission and gunnery rolls.")
+        if reviewed["permission"] == "S":
+            replying.add(uid)
+            victims[target] = combined[target]["before"], target_ratings
+            damages[target] += reviewed["hits"] + reviewed["critical_hits"]
+    for uid, (old, ratings) in victims.items():
+        start = combined[uid]["after"] if uid in firing else old
+        after = transit_counter_result(start, ratings, damages[uid], expend=uid in replying)
+        if uid in firing or old != after:
+            combined[uid] = {"unit_id": uid, "before": old, "after": after}
+    sunk = {uid for uid, change in combined.items() if change["after"] is None}
+    if set(groups) != in_port or row.get("after_defending_groups") != {
+        gid: bombardment_survivors(state, sunk) for gid, state in groups.items()
+    }:
+        raise ValueError("Only groups in the targeted ports lose the ships sunk in this bombardment.")
+    if "carrier_losses" in row:
+        validate_bombardment_carrier_losses(row, victims, damages, sunk, combined, canonical_key, hexes)
+    return bombardment_survivors(position, sunk)
+
+
+def validate_bombardment_carrier_losses(row, victims, damages, sunk, combined, canonical_key, hexes):
+    from rules.carrier_air import DECK_TYPES, carrier_damage_check
+
+    affected = [uid for uid, (_, ratings) in victims.items() if damages[uid] and ratings["code"] in DECK_TYPES]
+    losses = row["carrier_losses"]
+    if not isinstance(losses, list) or [entry.get("ship") for entry in losses] != affected:
+        raise ValueError("Record the aircraft disposition for each carrier damaged in the salvo.")
+    for loss in losses:
+        ship, candidates = loss["ship"], loss.get("aboard")
+        if (not isinstance(candidates, list) or any(not isinstance(uid, str) for uid in candidates)
+                or len(candidates) != len(set(candidates))):
+            raise ValueError("Record distinct aircraft aboard each damaged carrier.")
+        changes = validate_facility_snapshots(loss.get("changes"), canonical_key, hexes)
+        check = loss.get("check")
+        if ship in sunk:
+            if check is not None or [change["unit_id"] for change in changes] != candidates or any(
+                    change["after"] is not None for change in changes):
+                raise ValueError("Aircraft still aboard a sunk carrier are lost together.")
+        else:
+            if not isinstance(check, dict):
+                raise ValueError("A damaged carrier needs a recorded Naval Success check.")
+            roll = validate_roll(check.get("roll"))
+            if (roll["roll_type"] != "1D10" or check != carrier_damage_check(loss["year"], loss["navy"], loss["soviet_famine"], roll)
+                    or len(changes) != (check["squadrons"] if candidates else 0)):
+                raise ValueError("A failed Naval Success check costs one embarked squadron when available.")
+        for change in changes:
+            uid, before, after = (change[key] for key in ("unit_id", "before", "after"))
+            if (uid not in candidates or uid in combined or before.get("naval_air_home") != ship or before.get("air_base")
+                    or before["hex_key"] is not None
+                    or before.get("deck_partner") or after and (
+                        after["active_face"] == before["active_face"] or any(
+                            before.get(key) != after.get(key) for key in before.keys() | after.keys()
+                            if key not in ("active_face", "face_assignment", "image_path")))):
+                raise ValueError("Carrier aircraft losses must change an embarked counter's active strength or remove it.")
+            combined[uid] = change
+        loss["changes"] = changes
 
 
 def validate_coastal_fire(row, canonical_key=tuple, hexes=None):
@@ -3468,9 +5676,21 @@ def validate_coastal_fire(row, canonical_key=tuple, hexes=None):
                 or type(evidence.get("isolated")) is not bool):
             raise ValueError("Record the coastal battery's available ammunition and reviewed isolation.")
         supply = evidence["status"]
+    exception = None
+    if "ob_battery" in row:
+        type_id = row["ob_battery"]
+        exception = coastal_range_exception(type_id, "front") if isinstance(type_id, str) else None
+        if exception is None:
+            raise ValueError("Unknown published coastal battery range exception.")
+    gunnery_sea = row.get("gunnery_sea")
+    if gunnery_sea is not None and (gunnery_sea != "Stormy" or fire_context and fire_context.get("sea") != gunnery_sea):
+        raise ValueError("The coastal battery reduction requires Stormy sea conditions.")
     expected_shots, surviving = coastal_fire_result(row.get("level"), row.get("long_range"), row.get("weather"),
                                                     row.get("drm"), row.get("critical_drm"), fleet, counters, roll,
-                                                    transit=transit, chart_drm=chart_drm, supply=supply)
+                                                    transit=transit, chart_drm=chart_drm, supply=supply,
+                                                    range_exception=exception, stormy=gunnery_sea == "Stormy")
+    if row.get("level") == 0 and "torpedoes" not in row:
+        raise ValueError("A battery with no usable gunnery must fire torpedoes.")
     if "torpedoes" in row:
         torpedoes = row["torpedoes"]
         pools_by_purpose = {"Naval torpedo strike": "strikes", "Naval torpedo damage": "damage_rolls",
@@ -3482,7 +5702,10 @@ def validate_coastal_fire(row, canonical_key=tuple, hexes=None):
                                                for field in pools_by_purpose.values()) for shot in torpedo_shots):
             raise ValueError("Invalid recorded coastal torpedo dice.")
         orders = torpedoes.get("orders")
-        validate_coastal_torpedo_orders(torpedoes.get("indicator"), orders, fleet, supply=supply)
+        torpedo_sea = torpedoes.get("sea")
+        if torpedo_sea is not None and (torpedo_sea != "Stormy" or torpedo_sea != gunnery_sea):
+            raise ValueError("Coastal torpedo limits must match the battery's recorded sea condition.")
+        validate_coastal_torpedo_orders(torpedoes.get("indicator"), orders, fleet, supply=supply, sea=torpedo_sea)
         pools = {purpose: iter([die for shot in torpedo_shots for die in shot[key]])
                  for purpose, key in pools_by_purpose.items()}
         expected_torpedoes, surviving = coastal_torpedo_result(
@@ -3540,6 +5763,79 @@ def validate_coastal_emplacement(row, canonical_key=tuple, hexes=None):
     return {**row, "site": list(site), "counter_changes": changes}
 
 
+def validate_terminal_emplacement(row, canonical_key=tuple, hexes=None):
+    window, changes = validate_facility_review(row, canonical_key, hexes)
+    site = field_site(row.get("site"), canonical_key, hexes)
+    faces, face = row.get("faces"), row.get("from_face")
+    if (window[2] != "initial_administration" or row.get("side") not in SIDES or len(changes) != 1
+            or not isinstance(faces, dict) or set(faces) != {"ST", "OP"}
+            or set(faces.values()) != {"front", "back"} or face not in faces.values()):
+        raise ValueError("Terminal work requires reviewed ST and OP faces in Initial Administration.")
+    before, after = changes[0]["before"], changes[0]["after"]
+    if (not before or not after or tuple(before["hex_key"] or ()) != site or before.get("entrained")
+            or before.get("active_face", "unassigned") not in ("unassigned", face)):
+        raise ValueError("Only a placed, detrained terminal can be emplaced or packed.")
+    state, new_face = terminal_work(row.get("operation"), before.get("terminal_emplacement"), face, faces, window)
+    expected = dict(before)
+    if state is None:
+        expected.pop("terminal_emplacement", None)
+    else:
+        expected["terminal_emplacement"] = state
+    if new_face != face:
+        assignment = after.get("face_assignment")
+        if (not isinstance(assignment, dict) or assignment.get("back_appearance") != "Printed image"
+                or before.get("face_assignment") is not None and before["face_assignment"] != assignment
+                or not isinstance(assignment.get(f"{new_face}_image"), str)):
+            raise ValueError("Supply Terminals require reviewed printed faces.")
+        expected.update(active_face=new_face, face_assignment=assignment, image_path=assignment[f"{new_face}_image"])
+    if expected != after:
+        raise ValueError("The terminal's recorded face and emplacement time must match the operation.")
+    return {**row, "site": list(site), "counter_changes": changes}
+
+
+def validate_terminal_transit(row, canonical_key=tuple, hexes=None):
+    window, changes = validate_facility_review(row, canonical_key, hexes)
+    operation, side = row.get("operation"), row.get("side")
+    if len(changes) != 1 or side not in SIDES:
+        raise ValueError("Record the relocating terminal and its owning side.")
+    before, after = changes[0]["before"], changes[0]["after"]
+    if not before or before.get("entrained") or before.get("terminal_emplacement"):
+        raise ValueError("Only a packed Supply Terminal can use the two-turn move.")
+    state = before.get("terminal_transit")
+    if operation == "lost":
+        if not state or after is not None or side != state["side"]:
+            raise ValueError("A relocation loss must remove the in-transit terminal.")
+        return {**row, "counter_changes": changes}
+    path = row.get("path")
+    gauge, networks = row.get("gauge"), row.get("capacity_networks")
+    if (window[2] != "movement_ground_and_air" or not after or gauge not in GAUGES or not isinstance(path, list) or not path
+            or not isinstance(networks, list) or len(path) != len(networks) or not all(map(valid_network, networks))
+            or row.get("capacity_charges") != extend_journey([], networks)[1]
+            or to_fraction(row.get("capacity_sp")) != 5 or not row.get("capacity_nation")):
+        raise ValueError("The relocation needs its reviewed route and five rail SP this Game Turn.")
+    path = [list(field_site(site, canonical_key, hexes)) for site in path]
+    origin, destination = path[0], path[-1]
+    if tuple(origin) != tuple(before["hex_key"]):
+        raise ValueError("The relocated terminal must leave its recorded starting hex.")
+    expected = dict(before)
+    if operation == "start" and not state and origin != destination:
+        expected["terminal_transit"] = {"origin": origin, "destination": destination, "start_turn": window[0],
+                                        "side": side, "gauge": gauge}
+    elif (state and state["gauge"] == gauge and state["side"] == side and origin == state["origin"]
+          and window[0] == state["start_turn"] + 1 and (
+              operation == "return" and destination == origin or operation == "arrive" and destination == state["destination"])):
+        expected.pop("terminal_transit")
+        if operation == "arrive":
+            expected.update(hex_key=after["hex_key"], stack_order=after["stack_order"])
+            if tuple(after["hex_key"]) != tuple(destination):
+                raise ValueError("Arrival must place the terminal at the recorded destination.")
+    else:
+        raise ValueError("A two-turn relocation must arrive at its destination or return next Game Turn.")
+    if after != expected:
+        raise ValueError("Relocation must preserve unrelated counter state.")
+    return {**row, "path": path, "counter_changes": changes}
+
+
 def validate_airbase_strike(row, canonical_key=tuple, hexes=None):
     _, final = validate_facility_review(row, canonical_key, hexes)
     air = validate_cas({**row, "counter_changes": row.get("air_changes")}, canonical_key, hexes, bombing=True)
@@ -3560,19 +5856,31 @@ def validate_airbase_strike(row, canonical_key=tuple, hexes=None):
         if min(operational, strategic) < 0 or to_fraction(load["printed"]) != 2 * max(operational, strategic):
             raise ValueError("The surprise strike must double the greater printed bombing rating.")
     roll = validate_roll(row["roll"]) if row.get("roll") else None
-    scored = strike_hits(air["loads"], roll["value"] if roll else None)
+    scale = reviewed_ground_bombing_scale(row.get("weather_adjustment"))
+    scored = strike_hits(air["loads"], roll["value"] if roll else None, weather_scale=scale)
     hits = min(scored, base["capacity"] + 1 - base["hits"])
     if (roll and roll["roll_type"] != "percentile" or row.get("hits") != hits
-            or to_fraction(row.get("points")) != strike_factors(air["loads"])
+            or to_fraction(row.get("points")) != strike_factors(air["loads"], weather_scale=scale)
             or after != {**base, "hits": base["hits"] + hits}):
         raise ValueError("Airbase damage must match the delivered bombing factors.")
-    candidates, losses = row.get("ground_candidates"), row.get("ground_changes")
-    if (not isinstance(candidates, list) or len(candidates) != len(set(candidates))
-            or any(not isinstance(uid, str) for uid in candidates) or not isinstance(losses, list) or len(losses) > hits):
-        raise ValueError("Record the based aircraft and their random loss allocations.")
     combined = {change["unit_id"]: change for change in air["counter_changes"]}
+    normalized = validate_based_aircraft_losses(row, hits, combined, canonical_key, hexes)
+    if list(combined.values()) != final:
+        raise ValueError("The airbase and aircraft changes must commit together.")
+    return {**row, "site": air["site"], "air_changes": air["counter_changes"], "ground_changes": normalized,
+            "counter_changes": final}
+
+
+def validate_based_aircraft_losses(row, hits, combined, canonical_key, hexes):
+    candidates, losses = row.get("ground_candidates"), row.get("ground_changes")
+    if (not isinstance(candidates, list) or any(not isinstance(uid, str) for uid in candidates)
+            or len(candidates) != len(set(candidates)) or len(candidates) > 100
+            or not isinstance(losses, list) or len(losses) > hits):
+        raise ValueError("Record the based aircraft and their random loss allocations.")
     pool, normalized = list(candidates), []
     for casualty in losses:
+        if not isinstance(casualty, dict):
+            raise ValueError("Record each based aircraft loss as a counter change.")
         uid = casualty.get("unit_id")
         rolls = [validate_roll(die) for die in casualty.get("rolls", ())]
         if not pool or not rolls or any(die["roll_type"] != "percentile" for die in rolls):
@@ -3583,7 +5891,8 @@ def validate_airbase_strike(row, canonical_key=tuple, hexes=None):
             raise ValueError("Based aircraft loss does not match the recorded random selection.")
         change = validate_facility_snapshots([casualty], canonical_key, hexes)[0]
         before, new = change["before"], change["after"]
-        if (tuple(before["hex_key"]) != tuple(air["site"]) or not before.get("air_base")
+        if (field_site(before["hex_key"], canonical_key) != field_site(row["site"], canonical_key)
+                or (before.get("air_base") or {}).get("kind") != "airbase"
                 or uid in combined and combined[uid]["after"] != before
                 or new and (before["active_face"] == new["active_face"] or any(
                     before.get(k) != new.get(k) for k in before.keys() | new.keys() if k not in ("active_face", "face_assignment", "image_path")))):
@@ -3592,15 +5901,20 @@ def validate_airbase_strike(row, canonical_key=tuple, hexes=None):
         if new is None:
             pool.remove(uid)
         normalized.append(change)
-    if (len(losses) != hits and pool) or list(combined.values()) != final:
-        raise ValueError("The airbase and aircraft changes must commit together.")
-    return {**row, "site": air["site"], "air_changes": air["counter_changes"], "ground_changes": normalized,
-            "counter_changes": final}
+    if len(losses) != hits and pool:
+        raise ValueError("Record one based aircraft step loss per hit until the aircraft pool is empty.")
+    return normalized
 
 
-def validate_naval_group_change(row, canonical_key, hexes, *, group_only=False):
+def validate_naval_group_change(row, canonical_key, hexes, *, group_only=False, reorganization=False):
     window, changes = validate_facility_review(row, canonical_key, hexes)
-    naval_segment(window)
+    if reorganization and "cargo_destinations" in row:
+        from rules.turn_sequence import PLAYER_TURN_SUBSTEPS
+
+        if window[2] not in {step["substep_id"] for step in PLAYER_TURN_SUBSTEPS}:
+            raise ValueError("Reorganize a task group during a recorded Player Turn.")
+    else:
+        naval_segment(window)
     before, after = row.get("before_groups"), row.get("after_groups")
     if (row.get("side") not in SIDES or not isinstance(before, dict) or not isinstance(after, dict)
             or not before or not after or not changes and not group_only):
@@ -3614,21 +5928,45 @@ def validate_naval_group_change(row, canonical_key, hexes, *, group_only=False):
 
 
 def validate_naval_reorganize(row, canonical_key=tuple, hexes=None):
-    _, changes, before, after = validate_naval_group_change(row, canonical_key, hexes)
+    window, changes, before, after = validate_naval_group_change(row, canonical_key, hexes, reorganization=True)
     primary, ratings = row.get("primary"), row.get("ratings")
     old_ids = {uid: key for key, group in before.items() for uid in group["members"]}
     new_ids = {uid: key for key, group in after.items() for uid in group["members"]}
     if (primary not in before or primary not in after or not isinstance(ratings, dict) or set(ratings) != set(old_ids)
             or any(not isinstance(info, dict) or not isinstance(info.get("code"), str) for info in ratings.values())):
         raise ValueError("Reorganization requires complete reviewed ship ratings and a surviving primary group.")
+    if len(before) == 2 and before[primary]["kind"] == ESCORT_GROUP:
+        raise ValueError("Attach the Escort/Support Group under the existing convoy ID.")
     ordered = {primary: before[primary], **{uid: group for uid, group in before.items() if uid != primary}}
-    if after != reorganized_groups(ordered, after, ratings):
+    modern = "cargo_destinations" in row
+    if modern and any(type(info.get(field, 0)) is not int or info.get(field, 0) < 0
+                      for info in ratings.values() for field in ("lift", "evacuation_lift")):
+        raise ValueError("Cargo allocation needs nonnegative reviewed shipping capacity.")
+    manifests = {key: {"name": group["name"], "members": group["members"]} for key, group in after.items()}
+    refit = row.get("escort_refit_due")
+    if refit is not None and (not modern or len(after) != 2 or type(refit) is not int or refit != window[0] + 1):
+        raise ValueError("Release scheduled upgrade ships one Game Turn before their reviewed upgrade.")
+    ordered_manifests = {primary: manifests[primary], **{uid: state for uid, state in manifests.items() if uid != primary}}
+    if after != reorganized_groups(ordered, ordered_manifests, ratings, individual=modern,
+                                    cargo_destinations=row.get("cargo_destinations"), escort_refit=refit):
         raise ValueError("Reorganization must preserve reviewed fuel, segment spending, and time at sea.")
     moved = {uid for uid in old_ids if old_ids[uid] != new_ids[uid]}
-    if moved != {change["unit_id"] for change in changes}:
+    cargo_moves = {}
+    if modern:
+        for key, group in before.items():
+            for cid, item in group.get("cargo", {}).items():
+                target = row["cargo_destinations"][cid]
+                if (uid := item.get("unit_id")) and target != key:
+                    cargo_moves[uid] = key, target
+    if moved | cargo_moves.keys() != {change["unit_id"] for change in changes}:
         raise ValueError("Reorganization must reassign every transferred ship.")
     for change in changes:
         uid, old, new = change["unit_id"], change["before"], change["after"]
+        if uid in cargo_moves:
+            source, target = cargo_moves[uid]
+            if old.get("hex_key") is not None or old.get("naval_cargo") != source or new != {**old, "naval_cargo": target}:
+                raise ValueError("An embarked unit's assignment must follow its consignment.")
+            continue
         if (new is None or old.get("naval_port_work") or old.get("naval_task_group") != old_ids[uid]
                 or tuple(old["hex_key"]) != tuple(before[old_ids[uid]]["site"])
                 or new.get("naval_task_group") != new_ids[uid] or tuple(new["hex_key"]) != tuple(after[new_ids[uid]]["site"])
@@ -3654,6 +5992,9 @@ def validate_naval_ras(row, canonical_key=tuple, hexes=None):
             raise ValueError("The supplying ship's SMA debit and escort fuel must match the recorded transfer.")
         return {**row, "counter_changes": changes}
     supply_kind = row.get("supply_kind", "AO")
+    if "restock_provisions" in row and (supply_kind != "ASR" or row.get("operation") != "transfer"
+                                          or row["restock_provisions"] is not True):
+        raise ValueError("Only an ASR fuel transfer can restart sea time by restocking provisions.")
     if (source not in before or before.keys() != after.keys() or not changes or navy not in ("japan", "allied")
             or supply_kind not in ("AO", "ASR")):
         raise ValueError("Record the replenishing oiler and participating group states.")
@@ -3663,7 +6004,7 @@ def validate_naval_ras(row, canonical_key=tuple, hexes=None):
             or tuple(unit["hex_key"]) != tuple(before[source]["site"])):
         raise ValueError("The fuel stock must belong to the source task group's oiler.")
     if row.get("operation") == "load":
-        if (len(before) != 1 or len(changes) != 1 or "torpedoes" in row or not before[source]["port"]
+        if (len(before) != 1 or len(changes) != 1 or {"torpedoes", "aa_rearm"} & row.keys() or not before[source]["port"]
                 or before[source].get("refueling") or row.get("supplied") is not True):
             raise ValueError("Load oiler fuel at a supplied friendly port.")
         stock = updated.get("naval_oiler")
@@ -3680,21 +6021,28 @@ def validate_naval_ras(row, canonical_key=tuple, hexes=None):
         amount = to_fraction(row.get("points"))
         if not isinstance(stock, dict) or stock.get("kind", "AO") != supply_kind or not 0 < amount <= to_fraction(stock["fuel"]):
             raise ValueError("The transfer cannot exceed the oiler's remaining Fuel Points.")
-        receiver, cost, idle = replenish_receiver(before[target], window, navy, stock["named"], row.get("target_fuel"))
+        receiver, cost, idle = replenish_receiver(before[target], window, navy, stock["named"], row.get("target_fuel"),
+                                                  provisions=row.get("restock_provisions", False))
         if (row.get("smp"), row.get("idle")) != (cost, idle):
             raise ValueError("The transfer must use the applicable maneuver and fuel costs.")
         expected_stock = {**stock, "fuel": str(to_fraction(stock["fuel"]) - amount)}
         expected_groups = {**before, target: receiver}
-        torpedoes = row.get("torpedoes", [])
-        if (not isinstance(torpedoes, list) or torpedoes != [item["unit_id"] for item in changes[1:]]
-                or ("torpedoes" in row and (supply_kind != "ASR" or not torpedoes))):
-            raise ValueError("Only ASR fuel transfers can include torpedo replenishment.")
+        torpedoes, aa = row.get("torpedoes", []), row.get("aa_rearm", [])
+        if (any(not isinstance(items, list) or any(not isinstance(uid, str) or not uid for uid in items)
+                or len(items) != len(set(items)) for items in (torpedoes, aa))
+                or list(dict.fromkeys([*torpedoes, *aa])) != [item["unit_id"] for item in changes[1:]]
+                or any(key in row and (supply_kind != "ASR" or not row[key]) for key in ("torpedoes", "aa_rearm"))):
+            raise ValueError("Only ASR fuel transfers can include torpedo and AA replenishment.")
         for change in changes[1:]:
             ship = change["before"]
-            if (change["unit_id"] not in before[target]["members"] or ship.get("naval_task_group") != target
+            uid = change["unit_id"]
+            expected = replenish_torpedoes(ship) if uid in torpedoes else ship
+            if uid in aa:
+                expected = replenish_naval_aa(expected)
+            if (uid not in before[target]["members"] or ship.get("naval_task_group") != target
                     or tuple(ship["hex_key"]) != tuple(before[target]["site"])
-                    or change["after"] != replenish_torpedoes(ship)):
-                raise ValueError("Torpedo replenishment must preserve the receiving ship's other state.")
+                    or change["after"] != expected):
+                raise ValueError("Ammunition replenishment must preserve the receiving ship's other state.")
     else:
         raise ValueError("Unknown oiler operation.")
     if updated != {**unit, "naval_oiler": expected_stock} or after != expected_groups:
@@ -3702,11 +6050,34 @@ def validate_naval_ras(row, canonical_key=tuple, hexes=None):
     return {**row, "counter_changes": changes}
 
 
+def validate_factory_draw_routes(row, canonical_key, hexes):
+    if "local_factory_draws" not in row:
+        return row
+    draws = row["local_factory_draws"]
+    if not isinstance(draws, list) or not draws or any(
+            not isinstance(draw, dict) or not isinstance(draw.get("path"), list) or not draw["path"]
+            or not isinstance(draw.get("paid"), dict) for draw in draws):
+        raise ValueError("Record the direct supply route and amount for each factory draw.")
+    return {**row, "local_factory_draws": [
+        {**draw, "path": [list(field_site(site, canonical_key, hexes)) for site in draw["path"]]} for draw in draws]}
+
+
 def validate_air_replacement(kind, row, canonical_key=tuple, hexes=None):
     if (not isinstance(row, dict) or row.get("side") not in ("axis", "allied")
             or any(not isinstance(row.get(key), str) or not row[key].strip()
                    for key in ("nation", "service", "theatre", "ruling") + (() if kind == "air_wing_allowance" else ("model",)))):
         raise ValueError("Air replacements require a reviewed nation, service, theatre, model and ruling.")
+    if kind == "glider_arp_replace":
+        window, changes = validate_facility_review(row, canonical_key, hexes)
+        if (window[2] != "initial_air_and_naval_coop" or len(changes) != 1
+                or type(row.get("squadrons")) is not int or row["squadrons"] not in (1, 2)):
+            raise ValueError("Replace waiting gliders in Air Pool Balancing at one ARP per squadron.")
+        before, after = changes[0]["before"], changes[0]["after"]
+        if (not before.get("air_base") or type(before.get("glider_recovery_turn")) is not int
+                or before["glider_recovery_turn"] <= window[0]
+                or after != {**before, "glider_recovery_turn": window[0]}):
+            raise ValueError("Glider replacement must resolve a pending recovery without changing other counter state.")
+        return {**row, "counter_changes": changes}
     if kind in ("air_arp_post", "air_rebuild") and any(
             not isinstance(row.get(key), str) or not row[key].strip() for key in ("source_id", "unit_id")):
         raise ValueError("Claim a recorded aircraft loss.")
@@ -3717,7 +6088,7 @@ def validate_air_replacement(kind, row, canonical_key=tuple, hexes=None):
         validate_collapse_check({"player_turn": window[:2], "u3_rolls": 0})
         changes = row.get("counter_changes")
         if (not isinstance(changes, list) or len(changes) != 1 or not isinstance(change := changes[0], dict)
-                or change.get("unit_id") != row.get("unit_id") or not isinstance(change.get("after"), dict)):
+                or change.get("unit_id") != row.get("unit_id")):
             raise ValueError("Rebuilding must restore the posted aircraft instance.")
         if (type(row.get("steps")) is not int or row["steps"] not in (1, 2) or type(row.get("rate")) is not int
                 or row["rate"] not in (1, 2)):
@@ -3728,8 +6099,9 @@ def validate_air_replacement(kind, row, canonical_key=tuple, hexes=None):
         if "wing_steps_before" in row and (type(row["wing_steps_before"]) is not int or row["wing_steps_before"] < 0):
             raise ValueError("Record the active service's Wing Allowance usage in aircraft steps.")
         site = field_site(row.get("site"), canonical_key, hexes)
-        before, after = change.get("before"), change["after"]
-        if (after.get("unit_id") != row["unit_id"] or field_site(after.get("hex_key"), canonical_key, hexes) != site
+        row, after, final = validate_arrival_change(row, change, window[:2], "Air unit", canonical_key, hexes)
+        before = change.get("before")
+        if (not isinstance(after, dict) or after.get("unit_id") != row["unit_id"] or field_site(after.get("hex_key"), canonical_key, hexes) != site
                 or not valid_setup_location(base := after.get("air_base")) or base["kind"] != "airbase"
                 or field_site(base.get("hex_key"), canonical_key, hexes) != site):
             raise ValueError("A rebuilt aircraft must be based at the recorded airfield.")
@@ -3739,8 +6111,8 @@ def validate_air_replacement(kind, row, canonical_key=tuple, hexes=None):
             raise ValueError("A surviving squadron rebuilds at its existing location with the same counter type.")
         if hexes is not None:
             before = restore_units([before], canonical_key, hexes)[row["unit_id"]] if before else None
-            after = restore_units([after], canonical_key, hexes)[row["unit_id"]]
-        return {**row, "site": list(site), "counter_changes": [{**change, "before": before, "after": after}]}
+        row = validate_factory_draw_routes(row, canonical_key, hexes)
+        return {**row, "site": list(site), "counter_changes": [{**change, "before": before, "after": final}]}
     validate_collapse_check({"player_turn": row.get("player_turn"), "u3_rolls": 0})
     if kind == SOVIET_AIR_PRODUCTION:
         date = row.get("date")
@@ -3751,11 +6123,18 @@ def validate_air_replacement(kind, row, canonical_key=tuple, hexes=None):
             raise ValueError("Record an operating Soviet aircraft factory and the date of production.")
         if type(row.get("don_shortfall", False)) is not bool:
             raise ValueError("Invalid Don Basin production status.")
+        if "connected_engines" in row:
+            engines = row["connected_engines"]
+            if (not isinstance(engines, list) or any(not isinstance(uid, str) or not uid for uid in engines)
+                    or len(set(engines)) != len(engines) or type(row.get("engines")) is not int or len(engines) > row["engines"]):
+                raise ValueError("Review the engine factories connected to this aircraft factory.")
         if row.get("site") is not None:
             row = {**row, "site": list(field_site(row["site"], canonical_key, None))}
         credit = soviet_air_factory_credit(row["player_turn"], date, engines=row.get("engines"),
                                            half_capacity=row.get("half_capacity"), don_shortfall=row.get("don_shortfall", False))
-        if credit != to_fraction(row.get("amount")):
+        hits = row.get("production_hits", 0)
+        if (type(hits) is not int or hits < 0
+                or max(0, credit - Fraction(hits, 2)) * factory_supply_scale(row) != to_fraction(row.get("amount"))):
             raise ValueError("Aircraft production must use the recorded engine availability and capacity.")
     elif kind == "air_arp_post":
         loss_credit(row.get("steps"), row.get("disposition"))
@@ -3768,16 +6147,23 @@ def validate_air_replacement(kind, row, canonical_key=tuple, hexes=None):
         validate_collapse_check({"player_turn": row.get("due"), "u3_rolls": 0})
         if row["due"] < row["player_turn"] or not isinstance(row.get("source_ref"), str) or not row["source_ref"].strip():
             raise ValueError("Record a unique Order of Appearance reference and a current or future Player Turn.")
+    if kind == "air_arp_transfer":
+        if (not isinstance(row.get("from_theatre"), str) or not row["from_theatre"].strip()
+                or row["from_theatre"] == row["theatre"]
+                or not isinstance(row.get("reference"), str) or not row["reference"].strip()):
+            raise ValueError("Record distinct ARP pools and a unique transfer reference.")
     return row
 
 
 def air_replacement_history(entries, player_turn=None):
     balances, posted, restored, sources = {}, {}, {}, {}
     specialist, scheduled, paid, allowances, schedule_refs = {}, [], set(), {}, set()
+    transfers = set()
+    aid_deliveries, aid_references = {}, set()
     factory_turns, engine_reviews = set(), {}
     guards_slots = set()
     closed_nations = set()
-    romanian_turn = None
+    defections = {}
     soviet_ledger = SovietCampaignLedger()
 
     def receive(scope, row):
@@ -3790,19 +6176,20 @@ def air_replacement_history(entries, player_turn=None):
         for scope, row in scheduled:
             key = (*scope, row["source_ref"].casefold())
             if key not in paid and row["due"] <= turn:
-                if not replacement_blackout(scope[1], row["due"][0], romanian_turn):
+                if not replacement_barred(defections, scope[1], scope[0], row["due"][0]):
                     receive(scope, row)
                 paid.add(key)
 
-    for entry in entries:
+    for index, entry in enumerate(entries):
         kind, row = entry["kind"], entry.get("payload", {})
-        if kind == ROMANIAN_DEFECTION and row.get("result") == "defected":
+        if kind in DEFECTION_NAMES and row.get("result") == "defected":
             mature(row["window"][:2])
-            romanian_turn = row["window"][0]
+            names = DEFECTION_NAMES[kind]
+            defections.update(dict.fromkeys(names, row["window"][0]))
             for ledger in (balances, specialist, allowances):
-                for scope in [scope for scope in ledger if scope[1] in ROMANIAN_NAMES]:
+                for scope in [scope for scope in ledger if scope[1] in names]:
                     del ledger[scope]
-            scheduled = [(scope, receipt) for scope, receipt in scheduled if scope[1] not in ROMANIAN_NAMES or scope[0] != "axis"]
+            scheduled = [(scope, receipt) for scope, receipt in scheduled if scope[1] not in names or scope[0] != "axis"]
         if kind == NATIONAL_SURRENDER and (nation := closed_replacement_nation(row)):
             mature(row["window"][:2])
             for ledger in (balances, specialist):
@@ -3823,21 +6210,48 @@ def air_replacement_history(entries, player_turn=None):
                 if balances.get(pool, 0) < amount:
                     raise ValueError("The matching Soviet ARP pool cannot cover this Guards upgrade.")
                 balances[pool] -= amount
-        if kind in ("air_supply", "airbase_operation", "close_air_support", "airbase_strike", "infrastructure_strike", STRATEGIC_STRIKE):
+        if kind in AIR_LOSS_SOURCES or finnish_internment(entry):
             sources[entry["action_id"]] = entry
+        if kind == FOREIGN_AID:
+            aid = apply_aid(aid_deliveries, aid_references, entry)
+            if aid["branch"] == "arp":
+                mature(row["window"][:2])
+                amount, _ = aid_quantity(aid)
+                if row["operation"] == "deliver":
+                    scope = aid_air_scope(aid, "donor")
+                    if balances.get(scope, 0) < amount:
+                        raise ValueError("The donor has insufficient ordinary ARPs of the reviewed aircraft model.")
+                    balances[scope] -= amount
+                elif row["operation"] == "release":
+                    scope = aid_air_scope(aid, "recipient")
+                    balances[scope] = balances.get(scope, 0) + amount
+            continue
         if kind not in AIR_REPLACEMENT_EVENTS:
             continue
         service = tuple(row[field] for field in ("side", "nation", "service", "theatre"))
-        if romanian_turn is not None and service[1] in ROMANIAN_NAMES:
-            turn = (row.get("due") or row.get("player_turn") or row.get("window") or [romanian_turn])[0]
-            if service[0] == "axis" or replacement_blackout(service[1], turn, romanian_turn):
-                raise ValueError("Romanian replacements are unavailable for the six Game Turns following defection and on the Axis side thereafter.")
+        turn = (row.get("due") or row.get("player_turn") or row.get("window") or [0])[0]
+        if replacement_barred(defections, service[1], service[0], turn):
+            raise ValueError("National air replacements are suspended after defection and no longer available to the Axis.")
         if service[1] in closed_nations:
             raise ValueError("Finnish air replacements cease after the mutual armistice.")
         if kind == "air_wing_allowance":
             allowances[service] = row["limit_steps"]
             continue
         scope = (*service, row["model"])
+        if kind == "air_arp_transfer":
+            mature(row["player_turn"])
+            reference = service[:3], " ".join(row["reference"].casefold().split())
+            if reference in transfers:
+                raise ValueError("This ARP transfer has already been credited.")
+            origin = (*service[:3], row["from_theatre"], row["model"])
+            ledger = specialist if row.get("specialist") else balances
+            amount = to_fraction(row["amount"])
+            if ledger.get(origin, 0) < amount:
+                raise ValueError("The originating pool has insufficient ARPs of this model and class.")
+            ledger[origin] -= amount
+            ledger[scope] = ledger.get(scope, 0) + amount
+            transfers.add(reference)
+            continue
         if kind == "air_arp_schedule":
             ref = (*scope, row["source_ref"].casefold())
             if ref in schedule_refs:
@@ -3845,19 +6259,28 @@ def air_replacement_history(entries, player_turn=None):
             schedule_refs.add(ref)
             scheduled.append((scope, row))
             continue
-        if kind == "air_rebuild":
+        if kind in ("air_rebuild", "glider_arp_replace"):
             mature(row["window"][:2])
         balance = balances.get(scope, 0)
+        if kind == "glider_arp_replace":
+            if balance < row["squadrons"]:
+                raise ValueError("The matching ARP pool cannot cover the glider replacement.")
+            balances[scope] = balance - row["squadrons"]
+            continue
         if kind == SOVIET_AIR_PRODUCTION:
+            validate_factory_supply_history(entries[:index], row)
             validate_soviet_production_context(row, soviet_ledger)
+            if row.get("production_hits", 0) != production_hits(entries[:index], row["unit_id"]):
+                raise ValueError("Aircraft output must include the factory's recorded production hits.")
             turn = row["player_turn"][0]
             stamp = row["unit_id"], turn
             if stamp in factory_turns:
                 raise ValueError("This aircraft factory's production was already posted for the Game Turn.")
-            if engine_reviews.setdefault(turn, row["engines"]) != row["engines"]:
+            if "connected_engines" not in row and engine_reviews.setdefault(turn, row["engines"]) != row["engines"]:
                 raise ValueError("Soviet aircraft production must use the same engine-factory review throughout the Game Turn.")
             factory_turns.add(stamp)
-            receive(scope, row)
+            if row.get("isolated_since") is None:
+                receive(scope, row)
             continue
         if kind == "air_arp_receipt":
             receive(scope, row)
@@ -3865,12 +6288,28 @@ def air_replacement_history(entries, player_turn=None):
         key = row["source_id"], row["unit_id"]
         source = sources.get(key[0])
         loss = next((change for change in counter_changes(source) if change["unit_id"] == key[1]), None) if source else None
-        if (not loss or not (loss["before"] or {}).get("air_base") or loss["after"] is not None
+        carrier_loss = (source and source["kind"] == NAVAL_AIR_STRIKE and (
+                        naval_flights(source["payload"]).get(key[1], {}).get("carrier")
+                        or key[1] in (source["payload"].get("defense") or {}).get("cap", {})))
+        if (not loss or not ((loss["before"] or {}).get("air_base") or carrier_loss
+                             or source["kind"] == AIR_RECOVERY or finnish_internment(source))
+                or loss["after"] is not None
                 and loss["before"].get("active_face") == loss["after"].get("active_face")):
             raise ValueError("The ARP record must reference a recorded aircraft casualty.")
         if kind == "air_arp_post":
             if (key in posted or source["payload"]["window"][:2] >= row["player_turn"]
-                    or source["kind"] == "airbase_operation" and row["disposition"] != "EFT"):
+                    or (row["disposition"] == "interned") != finnish_internment(source)
+                    or source["kind"] == "airbase_operation" and row["disposition"] != airbase_loss_disposition(source["payload"], key[1])
+                    or source["kind"] == "airborne_drop" and source["payload"].get("crash_capture")
+                    and row["disposition"] != "EHT"
+                    or source["kind"] == NAVAL_AIR_STRIKE
+                    and carrier_strike_loss_disposition(source["payload"]) not in (None, row["disposition"])
+                    or source["kind"] == "air_transport"
+                    and (airlift_atac_disposition(source["payload"], key[1]) or airlift_loss_disposition(source["payload"], key[1]))
+                    not in (None, row["disposition"])
+                    or formation_loss_disposition(source["payload"], key[1]) not in (None, row["disposition"])
+                    or source["kind"] == AIR_RECOVERY and source["payload"].get("disposition")
+                    and source["payload"]["disposition"] != row["disposition"]):
                 raise ValueError("An aircraft loss can post once in a later Initial Phase with the applicable territory rate.")
             posted[key] = row
             balances[scope] = balance + loss_credit(row["steps"], row["disposition"])
@@ -3881,6 +6320,7 @@ def air_replacement_history(entries, player_turn=None):
             ordinary = to_fraction(row["cost"]) - spent
             if "specialist_used" in row and (spent, ordinary) != arp_spend(row["steps"], row["rate"], specialist.get(scope, 0)):
                 raise ValueError("The rebuild must draw from matching specialist stock before ordinary ARPs.")
+            ordinary = charge_isolated_factory(entries[:index], row, {"arp": ordinary}, air=True)["arp"]
             if service in allowances and ("wing_steps_before" not in row
                     or row["wing_steps_before"] + row["steps"] > allowances[service]):
                 raise ValueError("The rebuild would exceed the recorded Wing Allowance.")
@@ -3888,7 +6328,7 @@ def air_replacement_history(entries, player_turn=None):
                     ("side", "nation", "service", "theatre", "model")) != scope or balance < ordinary
                     or credit["player_turn"] > row["window"][:2]
                     or (loss["after"] is None and prior_steps == 0) != (row["counter_changes"][0]["before"] is None)
-                    or row["counter_changes"][0]["after"]["type_id"] != loss["before"]["type_id"]):
+                    or arrival_counter(row, row["counter_changes"][0])["type_id"] != loss["before"]["type_id"]):
                 raise ValueError("Aircraft rebuilding needs matching unrestored steps and sufficient ARPs in its pool.")
             balances[scope] = balance - ordinary
             specialist[scope] = specialist.get(scope, 0) - spent
@@ -3904,6 +6344,21 @@ def validate_air_defense_review(row, canonical_key=tuple, hexes=None, *, air_to_
         raise ValueError("Record the firing side and air combat evidence.")
     validate_collapse_check({"player_turn": row.get("player_turn"), "u3_rolls": 0})
     roll = validate_roll(row.get("roll"))
+    modifier = row.get("modifier")
+    if "u3_atac" in row:
+        supply = row["u3_atac"]
+        if (not air_to_air or not isinstance(supply, dict) or type(supply.get("base_modifier")) is not int
+                or set(supply) - {"base_modifier", "firing", "opposing"} or len(supply) < 2):
+            raise ValueError("Invalid U3 air-to-air combat adjustment.")
+        for role in ("firing", "opposing"):
+            if role in supply and (not isinstance(supply[role], dict)
+                    or not isinstance(supply[role].get("unit_id"), str) or not supply[role]["unit_id"]
+                    or type(supply[role].get("acev")) is not int):
+                raise ValueError("Record the U3 aircraft and its reviewed ACEV.")
+        modifier = supply["base_modifier"]
+        if row.get("modifier") != modifier + u3_atac_modifier(
+                *(supply.get(role, {}).get("acev") for role in ("firing", "opposing"))):
+            raise ValueError("Air combat must use the recorded U3 aircraft adjustment.")
     if "soviet_acev" in row:
         acev = row["soviet_acev"]
         if (not air_to_air or not isinstance(acev, dict)
@@ -3912,7 +6367,7 @@ def validate_air_defense_review(row, canonical_key=tuple, hexes=None, *, air_to_
                 or not 0 <= acev["relief"] < 6 or FoodEffects(famine=True, relief=acev["relief"]).acev(acev["printed"]) != acev["effective"]):
             raise ValueError("Invalid Soviet famine ACEV adjustment.")
         delta = acev["effective"] - acev["printed"]
-        if row.get("modifier") != acev["original_modifier"] + delta * (1 if row["side"] == "allied" else -1):
+        if modifier != acev["original_modifier"] + delta * (1 if row["side"] == "allied" else -1):
             raise ValueError("Air combat must use the adjusted Soviet ACEV difference.")
     evaluator, strength_key = (air_to_air_result, "differential") if air_to_air else (antiaircraft_result, "aa")
     result = evaluator(row.get(strength_key), roll["value"], row.get("modifier"))
@@ -3921,11 +6376,23 @@ def validate_air_defense_review(row, canonical_key=tuple, hexes=None, *, air_to_
     return {**row, "site": list(field_site(row.get("site"), canonical_key, hexes)), "roll": roll}
 
 
+def validate_heavy_aa_mode(row, canonical_key=tuple, hexes=None):
+    window = row.get("window")
+    if (not isinstance(window, list) or len(window) != 3 or not isinstance(window[2], str)
+            or row.get("side") not in SIDES or row.get("mode") not in ("AA", "AT")
+            or not isinstance(row.get("unit_id"), str) or not row["unit_id"]
+            or not isinstance(row.get("ruling"), str) or not row["ruling"].strip()):
+        raise ValueError("Record a reviewed Heavy AA deployment in the current Player Turn.")
+    validate_collapse_check({"player_turn": window[:2], "u3_rolls": 0})
+    return {**row, "site": list(field_site(row.get("site"), canonical_key, hexes))}
+
+
 def validate_field_event(row, canonical_key=tuple, hexes=None):
     if not isinstance(row, dict) or row.get("side") not in ("axis", "allied"):
         raise ValueError("Invalid field fortification record.")
     if not isinstance(row.get("ruling"), str) or not row["ruling"].strip():
         raise ValueError("Record the construction or field fortification evidence.")
+    engineering_bai_cost(row.get("bai_level", 0))
     window = row.get("window")
     if not isinstance(window, list) or len(window) != 3:
         raise ValueError("Invalid field fortification phase.")
@@ -3949,12 +6416,12 @@ def validate_field_event(row, canonical_key=tuple, hexes=None):
     for change in changes:
         if not isinstance(change, dict):
             raise ValueError("Invalid engineer contribution.")
-        uid, amount = change.get("unit_id"), change.get("mp")
+        uid, amount = change.get("unit_id"), to_fraction(change.get("mp"))
         rate = to_fraction(change.get("rate"))
         before, after = change.get("before"), change.get("after")
-        if (not isinstance(uid, str) or uid in seen or type(amount) is not int or amount <= 0 or rate <= 0
+        if (not isinstance(uid, str) or uid in seen or amount < 1 or rate <= 0
                 or any(not isinstance(unit, dict) or unit.get("unit_id") != uid for unit in (before, after))):
-            raise ValueError("Each engineer contributes whole MPs once.")
+            raise ValueError("Each contributing engineer spends at least one MP.")
         seen.add(uid)
         if hexes is not None:
             before = restore_units([before], canonical_key, hexes)[uid]
@@ -3985,8 +6452,91 @@ def validate_turn_transition(payload):
     return {"before_turn": before, "after_turn": after}
 
 
+def validate_optional_rules_change(payload):
+    transition = validate_turn_transition(payload)
+    before, after = transition["before_turn"], transition["after_turn"]
+    options = after["rules_profile"]["options"]
+    prior_options = before["rules_profile"]["options"]
+    updates = {key: options[key] for key in OPTIONAL_RULES_REGISTRY if options[key] != prior_options[key]}
+    expected = change_optional_rules(before["rules_profile"], updates, can_choose_fog=can_choose_fog(before))
+    if not updates or after != {**before, "rules_profile": expected}:
+        raise ValueError("An optional-rule decision can only change registered options in the current turn.")
+    return {**payload, **transition}
+
+
+def validate_optional_rule_history(history, turn):
+    """Check continuity and the active cursor for campaigns with profile decisions."""
+    def choices(state):
+        options = state["rules_profile"]["options"]
+        return tuple(options[key] for key in OPTIONAL_RULES_REGISTRY)
+
+    active = previous = None
+    first = next((entry["payload"]["before_turn"] for entry in history["entries"]
+                  if entry["kind"] == OPTIONAL_RULES_CHANGE), turn)
+    options = first["rules_profile"]["options"]
+    for i, entry in enumerate(history["entries"]):
+        if entry["kind"] == "air_transport":
+            for field, option in (("outbound_aa", "mid_course_aa"), ("outbound_atac", "mid_course_interception")):
+                if entry["payload"].get(field) and not effective_option(options, option):
+                    raise ValueError("Each outbound airlift defence requires its mid-course option in the recorded window.")
+        if entry["kind"] != OPTIONAL_RULES_CHANGE:
+            continue
+        row = entry["payload"]
+        before = choices(row["before_turn"])
+        if previous is not None and before != previous:
+            raise ValueError("Campaign optional-rule history is out of sequence.")
+        if active is None:
+            active = before
+        previous = choices(row["after_turn"])
+        options = row["after_turn"]["rules_profile"]["options"]
+        if i < history["cursor"]:
+            active = previous
+    if active is not None and choices(turn) != active:
+        raise ValueError("Campaign optional-rule settings do not match the active history.")
+
+
 def validate_turn_advance_event(payload, canonical_key=tuple, hexes=None):
     transition = validate_turn_transition(payload)
+    if advance_turn_state(transition["before_turn"]) != transition["after_turn"]:
+        raise ValueError("A phase advance must follow the campaign turn sequence.")
+    if "phase_cleanup" in payload:
+        ids = payload["phase_cleanup"]
+        if not isinstance(ids, list) or not ids or any(not isinstance(uid, str) or not uid for uid in ids) or len(set(ids)) != len(ids):
+            raise ValueError("Invalid phase cleanup references.")
+    if "combat_orders" in payload and (type(payload["combat_orders"]) is not bool
+            or current_substep(transition["after_turn"])["substep_id"] != DECLARE
+            or advance_turn_state(transition["before_turn"]) != transition["after_turn"]):
+        raise ValueError("Guided Combat starts at the normal entry from Movement.")
+    if "pursuit_reserve" in payload:
+        balance = payload["pursuit_reserve"]
+        if (current_substep(transition["before_turn"])["substep_id"] != PURSUIT
+                or advance_turn_state(transition["before_turn"]) != transition["after_turn"]
+                or not isinstance(balance, dict)
+                or any(not isinstance(uid, str) or not uid or to_fraction(value) < 0 for uid, value in balance.items())):
+            raise ValueError("Unused Pursuit MPs must be recorded on the transition to Air Return.")
+    if "air_return_roster" in payload:
+        if (current_substep(transition["after_turn"])["substep_id"] != AIR_RETURN
+                or advance_turn_state(transition["before_turn"]) != transition["after_turn"]):
+            raise ValueError("An Air Return roster belongs at the normal entry from Pursuit.")
+        payload = {**payload, "air_return_roster": validate_roster(
+            payload["air_return_roster"], lambda site: field_site(site, canonical_key))}
+    if "end_turn_review" in payload and (current_substep(transition["before_turn"])["substep_id"] != END_TURN
+            or not isinstance(payload["end_turn_review"], str) or not payload["end_turn_review"]):
+        raise ValueError("A closing review must accompany End Player Turn.")
+    if "pursuit_orders" in payload and (payload["pursuit_orders"] is not True
+            or current_substep(transition["after_turn"])["substep_id"] != PURSUIT
+            or advance_turn_state(transition["before_turn"]) != transition["after_turn"]):
+        raise ValueError("Pursuit orders begin at the normal entry from Reaction.")
+    if "movement_orders" in payload and (payload["movement_orders"] is not True
+            or current_substep(transition["after_turn"])["substep_id"] != RAIDS
+            or advance_turn_state(transition["before_turn"]) != transition["after_turn"]):
+        raise ValueError("Movement orders begin at the normal entry to Movement.")
+    if "initial_review" in payload:
+        before = transition["before_turn"]
+        if advance_turn_state(before) != transition["after_turn"]:
+            raise ValueError("An Initial Phase review must accompany its normal phase transition.")
+        payload = {**payload, "initial_review": validate_initial_review(
+            current_substep(before)["substep_id"], payload["initial_review"])}
     if "norway_ssf_returns" in payload:
         rows = payload["norway_ssf_returns"]
         after = transition["after_turn"]
@@ -4084,7 +6634,8 @@ def validate_ground_overrun(payload, canonical_key=tuple, hexes=None):
     participants = {}
     for field in ("attackers", "defenders"):
         ids = payload.get(field)
-        if (not isinstance(ids, list) or not ids or any(not isinstance(uid, str) for uid in ids)
+        if (not isinstance(ids, list) or (not ids and (field == "attackers" or not payload.get("organic_defence")))
+                or any(not isinstance(uid, str) for uid in ids)
                 or len(set(ids)) != len(ids)):
             raise ValueError("Invalid overrun participants.")
         participants[field] = set(ids)
@@ -4125,7 +6676,16 @@ def validate_ground_overrun(payload, canonical_key=tuple, hexes=None):
     factors = payload.get("factors")
     if not isinstance(factors, list) or len(factors) != 2:
         raise ValueError("Invalid recorded attack and defence factors.")
-    odds = overrun_odds(*factors, operational="Operational" in modes.values())
+    operational = "Operational" in modes.values()
+    # Keep the recorded outcome in legacy saves that predate Rule 7.D.2.b.ii enforcement.
+    if operational and to_fraction(factors[1]) > 0 and "movement_mode_rules" not in review:
+        operational = False
+    odds = overrun_odds(*factors, operational=operational)
+    if "disrupted_airborne_printed" in review:
+        printed = to_fraction(review["disrupted_airborne_printed"])
+        if not 0 <= printed <= to_fraction(factors[0]) or retreat:
+            raise ValueError("Match the disrupted airborne stack's printed strength for its 12:1 overrun.")
+        odds = Fraction(12)
     opening_shock = "opening_shock_ase" in review
     july_shock = "july_shock" in review
     defenders_hold = False
@@ -4137,6 +6697,17 @@ def validate_ground_overrun(payload, canonical_key=tuple, hexes=None):
         if retreat:
             raise ValueError("Opening shock requires an actual overrun against the defending stack.")
         odds = opening_shock_odds(before, odds, review["opening_shock_ase"])
+    organic = validate_organic_combat_defence(payload, before, {"target_hex": target}, canonical_key, hexes,
+                                             destroyed=not defenders_hold)
+    if organic:
+        organic_strength = organic_ground_strength(organic["organic_defence"])
+        subtotal = to_fraction(review.get("defence_input"))
+        fort = review.get("fort")
+        if (retreat or payload["weak_defence"] or subtotal < 0 or not defenders and subtotal
+                or "disrupted_airborne_printed" in review or (not defenders and (opening_shock or july_shock))
+                or type(fort) is not int or fort not in (0, 1, 2)
+                or to_fraction(factors[1]) != (subtotal + organic_strength) * (2 if fort == 2 else 1)):
+            raise ValueError("An overrun must include the fixed organic AA ground defence in its odds.")
     if odds != to_fraction(payload["odds"]) or ((retreat or opening_shock) and roll is not None):
         raise ValueError("The recorded overrun odds or dice are inconsistent.")
     required, da = (0, False) if retreat or opening_shock else overrun_loss(
@@ -4154,6 +6725,13 @@ def validate_ground_overrun(payload, canonical_key=tuple, hexes=None):
     snapshots = payload.get("counter_changes")
     if not isinstance(casualties, list) or not isinstance(snapshots, list):
         raise ValueError("The overrun needs staged casualties and counter snapshots.")
+    if "disrupted_airborne_printed" in review:
+        opposed = {change["unit_id"]: change["before"] for change in snapshots
+                   if isinstance(change, dict) and change.get("unit_id") in defenders}
+        landed_window = [before["game_turn"], before["player_turn_index"], window]
+        if set(opposed) != defenders or not all(isinstance(unit, dict) and landing_disrupted(unit, landed_window)
+                                                for unit in opposed.values()):
+            raise ValueError("The special 12:1 overrun requires a wholly disrupted airborne defending stack.")
     for change in casualties:
         if not isinstance(change, dict):
             raise ValueError("Invalid recorded attacker casualty.")
@@ -4236,11 +6814,11 @@ def validate_ground_overrun(payload, canonical_key=tuple, hexes=None):
             item["unit_id"] in attackers and item["after"] is not None for item in checked
         ):
             raise ValueError("Only an occupied overrun destination can change ownership.")
-    return {**payload, "before_turn": before, "after_turn": after, "target": list(target),
+    return {**payload, **organic, "before_turn": before, "after_turn": after, "target": list(target),
             "counter_changes": checked, "ownership_changes": owners, "roll": roll}
 
 
-def validate_weather_roll_event(payload):
+def validate_weather_roll_event(payload, canonical_key=tuple, hexes=None):
     if not isinstance(payload, dict):
         raise ValueError("Invalid weather roll payload.")
     roll = validate_roll(payload.get("roll"))
@@ -4250,7 +6828,109 @@ def validate_weather_roll_event(payload):
     after = validate_turn_state(payload.get("after_turn"))
     if before == after:
         raise ValueError("Weather roll before and after turn states cannot be identical.")
-    return {"roll": roll, "before_turn": before, "after_turn": after}
+    result = {"roll": roll, "before_turn": before, "after_turn": after}
+    if "subzone_rolls" in payload:
+        from rules.weather import advance_weather_state, roll_subzone_weather
+
+        local_rolls = payload["subzone_rolls"]
+        if not isinstance(local_rolls, dict):
+            raise ValueError("Record one die roll per occupied climate subzone.")
+        expected = advance_weather_state(before["weather_state"], before["month"], faces=roll["faces"],
+                                         roll_id=roll["roll_id"], require_subzones=True)
+        checked = {}
+        for zone, local in local_rolls.items():
+            die = validate_roll(local)
+            if die["roll_type"] != "1D10" or any(prior["roll_id"] == die["roll_id"] for prior in checked.values()):
+                raise ValueError("Each climate subzone requires its own 1D10 roll.")
+            expected = roll_subzone_weather(expected, zone, die_face=die["faces"][0], roll_id=die["roll_id"])
+            checked[zone] = die
+        if after != {**before, "weather_determined": True, "weather_state": expected}:
+            raise ValueError("Weather does not match the Game Turn and local dice.")
+        result["subzone_rolls"] = checked
+    if "lake_thaw_losses" in payload:
+        from rules.weather import hex_weather_status
+
+        changes = validate_facility_snapshots(payload["lake_thaw_losses"], canonical_key, hexes)
+        for change in changes:
+            site = change["before"]["hex_key"]
+            if site is None or change["after"] is not None:
+                raise ValueError("Lake thaw losses must remove counters from the map.")
+            props = {"weather_zone": change.get("weather_zone")}
+            old_ice = hex_weather_status(props, before["weather_state"], allow_pending_subzone=True).get("value") or {}
+            new_ice = hex_weather_status(props, after["weather_state"], allow_pending_subzone=True).get("value") or {}
+            if (old_ice.get("frozen_tier", 0) < 2 or "frozen_tier" not in new_ice or new_ice["frozen_tier"] >= 2):
+                raise ValueError("Lake thaw losses require a recorded change from frozen to open water.")
+        result["lake_thaw_losses"] = changes
+    return result
+
+
+def validate_subzone_weather_event(payload):
+    from rules.weather import parse_climate_zone_parts, roll_subzone_weather
+
+    before = validate_turn_state(payload["before_turn"])
+    after = validate_turn_state(payload["after_turn"])
+    roll = validate_roll(payload["roll"])
+    code = payload["subzone"]
+    if (not before["weather_determined"] or roll["roll_type"] != "1D10" or not code
+            or parse_climate_zone_parts(code)[1] != code):
+        raise ValueError("Record a climate subzone's 1D10 weather roll for this Game Turn.")
+    expected = roll_subzone_weather(before["weather_state"], code, die_face=roll["faces"][0], roll_id=roll["roll_id"])
+    if after != {**before, "weather_state": expected}:
+        raise ValueError("Local weather does not match its recorded die.")
+    return {"before_turn": before, "after_turn": after, "roll": roll, "subzone": code}
+
+
+def validate_regional_ice_roll(row):
+    from game.regional_ice import season
+    from rules.sea_ice import REGIONAL_ICE_NAMES, seasonal_ice_allowance, seasonal_ice_dice
+
+    turn = validate_turn_state(row["turn"])
+    roll = validate_roll(row["roll"])
+    region, direction = row.get("region"), row.get("direction")
+    if (region not in REGIONAL_ICE_NAMES or direction not in ("advance", "retreat")
+            or roll["roll_type"] != seasonal_ice_dice(region) or turn["game_turn"] != row.get("game_turn")
+            or row.get("season") != season(region, turn["year"], turn["month"])
+            or type(row.get("arctic_entry_confirmed")) is not bool
+            or not isinstance(row.get("climate"), str) or not isinstance(row.get("ruling"), str) or not row["ruling"].strip()):
+        raise ValueError("Record the Game Turn, climate and printed boundary for the regional sea ice roll.")
+    if (row.get("allowance"), row.get("unit")) != seasonal_ice_allowance(region, direction, turn["month"], roll["value"]):
+        raise ValueError("The number of regional ice markers or rows must match the recorded roll.")
+    return {**row, "turn": turn, "roll": roll}
+
+
+def validate_regional_ice_apply(row, canonical_key=tuple, hexes=None):
+    from rules.sea_ice import REGIONAL_ICE_NAMES
+
+    if (row.get("region") not in REGIONAL_ICE_NAMES or row.get("direction") not in ("advance", "retreat")
+            or type(row.get("game_turn")) is not int or row["game_turn"] < 1 or not isinstance(row.get("roll_id"), str)
+            or type(row.get("allowance")) is not int or row.get("unit") not in ("markers", "rows")
+            or not isinstance(row.get("ruling"), str) or not row["ruling"].strip()
+            or not isinstance(row.get("remainder_reason"), str) or not isinstance(row.get("markers"), list)):
+        raise ValueError("Record the reviewed marker selection for the regional ice roll.")
+    markers, names, sites = [], set(), {}
+    for marker in row["markers"]:
+        if (not isinstance(marker, dict) or not isinstance(name := marker.get("name"), str) or not name.strip()
+                or name in names or not isinstance(marker.get("band"), str)
+                or row["unit"] == "rows" and not marker["band"].strip()
+                or not isinstance(marker.get("sites"), list) or not marker["sites"]):
+            raise ValueError("Give each marker a distinct name, reviewed hexes and its row when required.")
+        names.add(name)
+        checked = []
+        for record in marker["sites"]:
+            site = field_site(record["site"], canonical_key, hexes)
+            if site in sites or record.get("condition") not in ICE_CONDITIONS.get(record.get("surface"), {}) or record["condition"] == "open":
+                raise ValueError("Sea ice markers must cover distinct water or coastal hexes.")
+            sites[site] = record["condition"]
+            checked.append({**record, "site": list(site)})
+        markers.append({**marker, "sites": checked})
+    used = len(markers) if row["unit"] == "markers" else len({marker["band"] for marker in markers})
+    if used > row["allowance"] or used < row["allowance"] and not row["remainder_reason"].strip():
+        raise ValueError("Select the rolled number of markers or rows, or record the limiting printed boundary.")
+    losses = validate_facility_snapshots(row.get("counter_changes"), canonical_key, hexes)
+    if any(row["direction"] != "retreat" or change["after"] is not None
+           or sites.get(tuple(change["before"]["hex_key"])) not in FULL_ICE for change in losses):
+        raise ValueError("Regional thaw can remove only ground counters on the thawing full ice.")
+    return {**row, "markers": markers, "counter_changes": losses}
 
 
 def validate_initiative_event(payload):
@@ -4272,7 +6952,11 @@ def validate_initiative_event(payload):
 
 
 def counter_changes(entry):
-    if entry["kind"] == STRATEGIC_STRIKE:
+    if entry["kind"] == "regional_ice_apply":
+        return entry["payload"]["counter_changes"]
+    if entry["kind"] == "weather_roll":
+        return entry["payload"].get("lake_thaw_losses", [])
+    if entry["kind"] in (STRATEGIC_STRIKE, CARPET):
         return entry["payload"].get("counter_changes", [])
     if entry["kind"] == "combat_stavka":
         payload = entry["payload"]
@@ -4291,7 +6975,7 @@ def counter_changes(entry):
         return list(changes.values())
     if entry["kind"] in (*GROUND_MOVEMENT_EVENTS, *FACILITY_COUNTER_EVENTS, "air_transport", "air_supply"):
         return entry["payload"]["counter_changes"]
-    if entry["kind"] == FIELD_EVENT:
+    if entry["kind"] in (FIELD_EVENT, FORMATION_EVENT, ENGINEERING_EVENT):
         return entry["payload"].get("counter_changes", [])
     if entry["kind"] == "turn_advance":
         return entry["payload"].get("norway_ssf_returns", [])
@@ -4310,7 +6994,10 @@ def counter_changes(entry):
         return entry["payload"]["counter_changes"]
     if entry["kind"] == "ground_overrun":
         return entry["payload"]["counter_changes"]
-    if entry["kind"] in ("replacement_rebuild", "motor_restore", "air_transfer"):
+    if entry["kind"] == "air_transfer":
+        payload = entry["payload"]
+        return [payload["counter_change"], payload["tow"]["glider"]] if payload.get("tow") else [payload["counter_change"]]
+    if entry["kind"] in ("replacement_rebuild", "motor_restore"):
         return [entry["payload"]["counter_change"]]
     if entry["kind"] in RAIL_EVENTS + WATER_EVENTS:
         change = entry["payload"].get("counter_change")
@@ -4396,6 +7083,7 @@ def validate_water_event(kind, row, canonical_key=tuple, hexes=None):
         raise ValueError("A ferry trip needs a different arrival port.")
     row = {**row, "origin": origin, "destination": destination}
     if kind == WATER_CARGO:
+        validate_port_delivery(row, row, unloading=True)
         if (not isinstance(row.get("nation"), str)
                 or not row["nation"] or ferry_load(row) != to_fraction(row["ferry_sp"])):
             raise ValueError("Invalid ferry stockpile transfer.")
@@ -4421,15 +7109,29 @@ def validate_water_event(kind, row, canonical_key=tuple, hexes=None):
     if origin != key(before.get("hex_key")) or destination != key(after.get("hex_key")):
         raise ValueError("Ferry counter snapshots must match the service ports.")
     price = to_fraction(row.get("mp"))
-    ground_window = [*window[:2], "movement_ground_and_air"]
+    extra = to_fraction(row.get("bai_mp", 0))
+    ferry_path = row.get("bai_ferry_path")
+    if ferry_path is not None:
+        if (service_kind not in OPEN_WATER or not isinstance(ferry_path, (tuple, list)) or len(ferry_path) < 2
+                or key(ferry_path[0]) != origin or key(ferry_path[-1]) != destination
+                or len({key(site, False) for site in ferry_path}) != len(ferry_path) or extra < 0):
+            raise ValueError("Record interdiction on a connected open-water passenger route.")
+        row["bai_ferry_path"] = [list(key(site, False)) for site in ferry_path]
+    elif extra:
+        raise ValueError("Record the ferry path when charging interdiction MPs.")
+    pursuit = row.get("pursuit_handling") is True
+    if pursuit and (window[2] != PURSUIT or service_kind not in OPEN_WATER):
+        raise ValueError("Only an open-water crossing can book Pursuit handling MPs.")
+    ground_window = window if pursuit else [*window[:2], "movement_ground_and_air"]
     prior = before.get("ground_movement", {})
     mode = after.get("ground_movement", {}).get("mode")
-    if (row.get("ground_window") != ground_window or mode not in ("Tactical", "Operational", "Administrative")
+    modes = ("Pursuit", "Road Pursuit") if pursuit else ("Tactical", "Operational", "Administrative")
+    if (row.get("ground_window") != ground_window or mode not in modes
             or prior.get("window") == ground_window and mode != prior["mode"]
             or bool(before.get("entrained")) != (service_kind in RAIL_FERRIES)):
         raise ValueError("The ferry does not match the counter's movement or entrainment state.")
     if row.get("positional_aa") is True:
-        if (service_kind in RAIL_FERRIES or price != 0 or to_fraction(row["ferry_sp"]) != to_fraction("1/4")
+        if (service_kind in RAIL_FERRIES or price != extra or to_fraction(row["ferry_sp"]) != to_fraction("1/4")
                 or service_kind == "river_general" and (
                     type(row.get("river_sides")) is not int or not 1 <= row["river_sides"] <= 120
                     or row.get("printed_ma") != "1"
@@ -4439,13 +7141,13 @@ def validate_water_event(kind, row, canonical_key=tuple, hexes=None):
         sides = row.get("river_sides")
         if type(sides) is not int or sides < 1 or price != 2 + river_mp(sides, row.get("printed_ma")):
             raise ValueError("Incorrect port or river movement cost.")
-    elif (service_kind == "river_rail" and price not in (1, 2)) or (service_kind in OPEN_WATER and price != 2):
+    elif (service_kind == "river_rail" and price not in (1, 2)) or (service_kind in OPEN_WATER and price != 2 + extra):
         raise ValueError("Incorrect ferry MP charge.")
     spent = to_fraction(prior["spent"]) if prior.get("window") == ground_window else 0
     mode_mp = price
     if "mode_mp" in row:
         mode_mp = to_fraction(row["mode_mp"])
-        if mode_mp != price * MOVEMENT_MODE_MULTIPLIERS[mode]:
+        if mode_mp != price * MOVEMENT_MODE_MULTIPLIERS.get(mode, 1):
             raise ValueError("Incorrect proportional ferry MP charge.")
     expected = {**before, "hex_key": after["hex_key"], "stack_order": after["stack_order"],
                 "ground_movement": {"window": ground_window, "mode": mode, "spent": str(spent + mode_mp)}}
@@ -4616,7 +7318,10 @@ def validate_rail_event(kind, payload, canonical_key=tuple, hexes=None):
     mode = after.get("ground_movement", {}).get("mode")
     prior = before.get("ground_movement", {})
     current = prior.get("window") == window
-    if price < 0 or (current and mode != prior.get("mode")) or mode not in ("Tactical", "Operational", "Administrative"):
+    modes = ("Pursuit", "Road Pursuit") if window[2] == PURSUIT else ("Tactical", "Operational", "Administrative")
+    if (price < 0 or current and mode != prior.get("mode") or mode not in modes
+            or window[2] == PURSUIT and (operation != "break" or price != 1)):
+        raise ValueError("Invalid rail action MP spending or movement mode. Only demolition can spend Pursuit MPs.")
         raise ValueError("Invalid rail action MP spending or movement mode.")
     mode_mp = price
     if "mode_mp" in payload:
@@ -4627,10 +7332,14 @@ def validate_rail_event(kind, payload, canonical_key=tuple, hexes=None):
                                              "spent": str((to_fraction(prior["spent"]) if current else 0) + mode_mp)}}
     if operation == "move":
         raw_path, links, points = (payload.get(field) for field in ("path", "lines", "points"))
+        bai_levels = payload.get("bai_levels", [0] * len(points) if isinstance(points, (tuple, list)) else [])
         if (not isinstance(raw_path, (tuple, list)) or len(raw_path) < 2
                 or not isinstance(links, (tuple, list)) or not isinstance(points, (tuple, list))
                 or len(links) != len(raw_path) - 1 or len(points) != len(links)
-                or any(kind not in RAIL_TYPES for kind in links) or any(type(p) is not int or p not in (1, 4) for p in points)
+                or any(kind not in RAIL_TYPES for kind in links)
+                or not isinstance(bai_levels, list) or len(bai_levels) != len(points)
+                or any(type(level) is not int or not 0 <= level <= 4 for level in bai_levels)
+                or any(type(p) is not int or p - BAI_RAIL_COST[level] not in (1, 4) for p, level in zip(points, bai_levels))
                 or window[2] != "movement_ground_and_air" or payload.get("gauge") not in GAUGES):
             raise ValueError("Invalid recorded rail route.")
         path = [key(value) for value in raw_path]
@@ -4684,14 +7393,147 @@ def validate_rail_event(kind, payload, canonical_key=tuple, hexes=None):
         payload = {**payload, "path": path}
     else:
         site = key(before["hex_key"])
+        repair_rate = {None: Fraction(1, 2), "Railway Engineer": Fraction(1, 4),
+                       "Construction Engineer": Fraction(1, 2), "Combat Engineer": Fraction(1, 2)}
+        repair_cost = repair_rate.get(payload.get("repair_engineer"))
+        if operation == "repair" and repair_cost is not None:
+            weather, mud = payload.get("repair_weather"), payload.get("repair_mud", False)
+            if weather not in (None, "G", "P", "S") or type(mud) is not bool:
+                raise ValueError("Review the rail break's weather and mud.")
+            repair_cost = repair_cost * (2 if weather == "S" else 1) * (2 if mud else 1) + engineering_bai_cost(payload.get("bai_level", 0))
         if (operation == "break" and (price != 1 or site != payload["hex"])
-                or operation == "repair" and (price != to_fraction("1/2") or site != payload["hex"])
+                or operation == "repair" and (price != repair_cost or site != payload["hex"])
                 or operation == "regauge" and (not price or site not in payload["segment"][:2])
-                or operation == "bridge" or window[2] != "movement_ground_and_air"):
+                or operation == "bridge" or window[2] != "movement_ground_and_air" and not (window[2] == PURSUIT and operation == "break")):
             raise ValueError("Invalid work site, phase or MP charge for railway work.")
     if after != expected:
         raise ValueError("The rail action changed unrelated counter state.")
     return {**payload, "counter_change": {**change, "before": before, "after": after}}
+
+
+def validate_foreign_aid(row, canonical_key=tuple, hexes=None):
+    if not isinstance(row, dict):
+        raise ValueError("Invalid foreign aid record.")
+    window = row.get("window")
+    if (not isinstance(window, list) or len(window) != 3 or window[2] not in AID_PHASES
+            or row.get("side") not in SIDES or row.get("operation") not in ("deliver", "activate", "release")
+            or not isinstance(row.get("ruling"), str) or not row["ruling"].strip()):
+        raise ValueError("Review foreign aid in the owning Initial Phase.")
+    validate_collapse_check({"player_turn": window[:2], "u3_rolls": 0})
+    if row["operation"] != "deliver":
+        if not isinstance(row.get("delivery_id"), str) or not row["delivery_id"]:
+            raise ValueError("Select a prior foreign aid delivery.")
+        return row
+    fields = ("donor_nation", "recipient_nation", "manifest")
+    if row.get("branch") != "fuel":
+        fields += ("donor_service", "donor_theatre", "recipient_service", "recipient_theatre")
+    if (any(not isinstance(row.get(key), str) or not row[key].strip() for key in fields)
+            or row["donor_nation"] == row["recipient_nation"]
+            or row.get("recipient_theatre") == NATIONAL_SRP_POOL
+            or row.get("branch") not in AID_RATES or to_fraction(row.get("amount")) <= 0
+            or row.get("mode") not in ("rail", "sea", "air")):
+        raise ValueError("Record a positive aid delivery to the theatre of a different recipient nation.")
+    if row["branch"] == "arp" and any(not isinstance(row.get(key), str) or not row[key].strip()
+                                       for key in ("model", "donor_air_service", "recipient_air_service")):
+        raise ValueError("Identify the ordinary ARP model and each air service.")
+    site = field_site(row.get("site"), canonical_key, hexes)
+    result = {**row, "site": list(site)}
+    if row["branch"] == "fuel":
+        result["origin_site"] = list(field_site(row.get("origin_site"), canonical_key, hexes))
+    if row["mode"] == "rail":
+        path = row.get("path")
+        if not isinstance(path, list) or len(path) < 2:
+            raise ValueError("Record the reviewed high-capacity rail route from the source.")
+        path = [field_site(key, canonical_key, hexes) for key in path]
+        if (path[-1] != site or len(set(path)) != len(path)
+                or row["branch"] == "fuel" and list(path[0]) != result["origin_site"]):
+            raise ValueError("The rail route must end at the recipient city without repeating hexes.")
+        result["path"] = [list(key) for key in path]
+    return result
+
+
+def validate_strategic_map_action(kind, row, canonical_key=tuple, hexes=None):
+    window, changes = validate_facility_review(row, canonical_key, hexes)
+    if row.get("side") not in SIDES:
+        raise ValueError("Recognize the side responsible for this strategic map action.")
+    result = {**row, "counter_changes": changes}
+    if kind == STRATEGIC_REVIEW:
+        if changes:
+            raise ValueError("Strategic map review records geography without changing counters.")
+        if row.get("operation") == "base":
+            base = row.get("base")
+            if (not isinstance(base, dict) or not isinstance(base.get("id"), str) or not base["id"].strip()
+                    or not isinstance(base.get("zone"), str) or not base["zone"].strip()
+                    or not valid_setup_location(location := base.get("location"))
+                    or not isinstance(base.get("services"), list) or not base["services"]
+                    or any(service not in BASE_TYPES for service in base["services"])
+                    or len(set(base["services"])) != len(base["services"]) or base.get("owner") != row["side"]
+                    or not isinstance(source := base.get("map_source"), dict)
+                    or any(not isinstance(source.get(field), str) or not source[field].strip() for field in ("file", "edition"))
+                    or type(source.get("segment")) is not int or source["segment"] < 1
+                    or not isinstance(base.get("printed_reference"), str) or not base["printed_reference"].strip()):
+                raise ValueError("Identify the strategic zone, published base, and its services.")
+            if (xy := base.get("xy")) is not None and (not isinstance(xy, list) or len(xy) != 2
+                                                     or any(type(part) is not int or part < 0 for part in xy)):
+                raise ValueError("Use a location read from the original strategic artwork.")
+            if "naval" in base["services"] and (
+                    not isinstance(base.get("naval_exit"), str) or not base["naval_exit"].strip()):
+                raise ValueError("Identify the port's printed sea-zone exit.")
+            if location.get("hex_key") is not None:
+                key = field_site(location["hex_key"], canonical_key, hexes)
+                result["base"] = {**base, "location": {**location, "hex_key": list(key)}}
+            return result
+        if (row.get("operation") != "rail" or row.get("gauge") not in GAUGES
+                or not isinstance(row.get("network"), str) or not valid_network(row["network"])
+                or any(not isinstance(row.get(field), str) or not row[field].strip() for field in ("origin", "destination"))
+                or row["origin"] == row["destination"]
+                or any(type(row.get(field)) is not int or row[field] < 0 for field in ("high_hexes", "low_hexes"))
+                or not (row["high_hexes"] + row["low_hexes"])):
+            raise ValueError("Review a dated non-empty rail corridor and its network.")
+        return result
+    if len(changes) != 1:
+        raise ValueError("Select one strategic-map counter.")
+    before, after = changes[0]["before"], changes[0]["after"]
+    if kind == STRATEGIC_SWITCH:
+        base = row.get("base_id")
+        if (not isinstance(base, str) or not base or type(row.get("notified")) is not bool
+                or type(row.get("to_strategic")) is not bool
+                or not row["notified"] and before.get("naval_task_group")
+                or row["to_strategic"] == (before.get("strategic_display") == base)):
+            raise ValueError("Record the other map and whether the transfer was notified.")
+        expected = None
+        if row["notified"]:
+            expected = dict(before)
+            if row["to_strategic"]:
+                expected["strategic_display"] = base
+            else:
+                expected.pop("strategic_display", None)
+        if after != expected:
+            raise ValueError("A notified map switch preserves location, base and movement expenditure.")
+        return result
+    path = row.get("path")
+    if (window[2] != "movement_ground_and_air" or not after or before.get("entrained")
+            or row.get("mode") not in MOVEMENT_MODE_MULTIPLIERS or row.get("gauge") not in GAUGES
+            or not isinstance(path, list) or len(path) < 2 or any(not isinstance(key, str) for key in path)
+            or len(path) != len(set(path)) or type(row.get("points")) is not int or row["points"] <= 0
+            or type(row.get("rail_only")) is not bool or not isinstance(row.get("capacity_nation"), str)
+            or not row["capacity_nation"] or to_fraction(row.get("capacity_sp")) < 0):
+        raise ValueError("Record a ground movement between reviewed strategic rail bases.")
+    rate = strategic_rate(row.get("printed_ma"), rail_only=row["rail_only"])
+    cost, _ = rail_spending(row["points"], rate, row["rail_only"], MOVEMENT_MODE_MULTIPLIERS[row["mode"]])
+    prior = before.get("ground_movement") or {}
+    spent = to_fraction(prior["spent"]) if prior.get("window") == window else Fraction(0)
+    travel = after.get("off_map_location") or {"hex_key": after["hex_key"]}
+    networks = row.get("capacity_networks")
+    charges = row.get("capacity_charges")
+    if (not isinstance(networks, list) or not networks or not isinstance(charges, list)
+            or any(not isinstance(name, str) or not valid_network(name) for name in (*networks, *charges))
+            or row.get("rate") != rate or to_fraction(row.get("mode_mp")) != cost
+            or after != rail_transfer_result(before, window=window, base={"location": travel}, gauge=row["gauge"],
+                                             order=after["stack_order"], mode=row["mode"], spent=spent + cost,
+                                             load=row["capacity_sp"], networks=compact_networks(networks))):
+        raise ValueError("Strategic rail snapshots must match the converted movement cost and arrival.")
+    return result
 
 
 def validate_replacement_event(kind, payload, canonical_key=tuple, hexes=None):
@@ -4700,6 +7542,8 @@ def validate_replacement_event(kind, payload, canonical_key=tuple, hexes=None):
     fields = ("nation", "service", "theatre", "ruling")
     if kind == "replacement_donation":
         fields += ("recipient_nation", "recipient_service")
+    elif kind in (SCHEDULED_SRP_RECEIPT, SRP_SHIPMENT):
+        fields += ("reference",)
     elif kind in ("motor_restore", FACTORY_SRP_PRODUCTION):
         fields += ("unit_id",)
     else:
@@ -4710,6 +7554,39 @@ def validate_replacement_event(kind, payload, canonical_key=tuple, hexes=None):
     validate_collapse_check({"player_turn": payload.get("player_turn"), "u3_rolls": 0})
     if payload.get("side") not in ("axis", "allied"):
         raise ValueError("Invalid replacement pool side.")
+    if kind in (SCHEDULED_SRP_RECEIPT, SRP_SHIPMENT):
+        quantities = replacement_amounts(payload.get("basis"))
+        if not any(quantities.values()):
+            raise ValueError("Enter a positive quantity in at least one SRP branch.")
+        if quantities["heavy_armour"] and payload["nation"] != "germany":
+            raise ValueError("Heavy Armour is a separate German replacement branch.")
+        if kind == SCHEDULED_SRP_RECEIPT:
+            if (payload["theatre"] != NATIONAL_SRP_POOL
+                    or receipt_date(payload.get("due")) > receipt_date(payload.get("date"))):
+                raise ValueError("Post only a due replacement schedule row to its national pool.")
+            if "active_operations" in payload:
+                page, expected = active_operations_srp(payload["nation"], payload["active_operations"])
+                if (quantities != expected
+                        or payload["reference"] != f"AX-REP p{page} {payload['nation']} monthly active operations"):
+                    raise ValueError("The active-operations receipt must match the published monthly allowance.")
+        else:
+            if (payload["theatre"] == NATIONAL_SRP_POOL or payload.get("mode") not in ("rail", "sea", "air")
+                    or type(payload.get("overseas")) is not bool
+                    or payload["mode"] == "sea" and not payload["overseas"]
+                    or payload["overseas"] and (not isinstance(payload.get("terminal_id"), str)
+                                                or not payload["terminal_id"].strip())
+                    or not payload["overseas"] and payload.get("terminal_id") is not None):
+                raise ValueError("Record the reviewed transport mode and any required overseas port terminal.")
+            if payload["overseas"]:
+                payload = {**payload, "site": list(field_site(payload.get("site"), canonical_key, hexes))}
+        return payload
+    if payload["theatre"] == NATIONAL_SRP_POOL and kind != FACTORY_SRP_PRODUCTION:
+        raise ValueError("National SRPs must be shipped to a theatre before spending or donation.")
+    if kind == DEAD_PILE_TRANSFER:
+        origin = payload.get("from_theatre")
+        if not isinstance(origin, str) or not origin.strip() or origin in (payload["theatre"], NATIONAL_SRP_POOL):
+            raise ValueError("Transfer the dead pile entry between different theatres.")
+        return payload
     if kind == FACTORY_SRP_PRODUCTION:
         date = payload.get("date")
         if (payload["side"] != "allied" or payload["nation"] != "soviet union"
@@ -4717,7 +7594,7 @@ def validate_replacement_event(kind, payload, canonical_key=tuple, hexes=None):
                 or not isinstance(date, list) or len(date) != 3 or type(date[0]) is not int or date[0] < 1941
                 or type(date[1]) is not int or not 1 <= date[1] <= 12 or date[2] not in ("I", "II")
                 or type(payload.get("don_shortfall", False)) is not bool
-                or to_fraction(payload.get("basis")) <= 0 or to_fraction(payload.get("credit")) <= 0):
+                or to_fraction(payload.get("basis")) <= 0 or to_fraction(payload.get("credit")) < 0):
             raise ValueError("Record a Soviet ground factory, calendar date, and verified production capacity.")
         if payload.get("site") is not None:
             payload = {**payload, "site": list(field_site(payload["site"], canonical_key, None))}
@@ -4750,7 +7627,8 @@ def validate_replacement_event(kind, payload, canonical_key=tuple, hexes=None):
     change = payload.get("counter_change")
     if not isinstance(change, dict) or change.get("unit_id") != payload["unit_id"]:
         raise ValueError("Rebuild must change the counter from the recorded loss.")
-    before, after = change.get("before"), change.get("after")
+    payload, after, final = validate_arrival_change(payload, change, payload["player_turn"], "Ground unit", canonical_key, hexes)
+    before = change.get("before")
     for snapshot in (before, after):
         if snapshot is not None and (not isinstance(snapshot, dict) or snapshot.get("unit_id") != payload["unit_id"]):
             raise ValueError("Invalid ground replacement counter snapshot.")
@@ -4770,42 +7648,109 @@ def validate_replacement_event(kind, payload, canonical_key=tuple, hexes=None):
         raise ValueError("A carried reduced formation rebuild changes only its face.")
     if step != "penal_return":
         rebuild_cost(payload.get("basis"), step, payload.get("heavy"), payload.get("heavy_class"), payload["nation"])
+    elif "local_factory_draws" in payload:
+        raise ValueError("Penal returns do not debit factory output.")
     if hexes is not None:
         uid = change["unit_id"]
         before = restore_units([before], canonical_key, hexes)[uid] if before else None
-        after = restore_units([after], canonical_key, hexes)[uid]
-    return {**payload, "counter_change": {**change, "before": before, "after": after}}
+    payload = validate_factory_draw_routes(payload, canonical_key, hexes)
+    return {**payload, "counter_change": {**change, "before": before, "after": final}}
+
+
+def arko_replacement_losses(entries):
+    """Project an eliminated Arko into its held battalions for Rule 14.A.3.c."""
+    active, result = {}, {}
+    legacy_posts = {(entry["payload"]["source_id"], entry["payload"]["unit_id"]) for entry in entries
+                    if entry["kind"] == "replacement_post"}
+    for entry in entries:
+        kind = entry["kind"]
+        if kind == FORMATION_EVENT:
+            row = entry["payload"]
+            uid = row["formation"]
+            if row["operation"] == "assemble_arko":
+                active[uid] = row
+            elif row["operation"] == "disassemble_arko":
+                active.pop(uid, None)
+        if not active:
+            continue
+        for loss in counter_changes(entry):
+            host = loss["unit_id"]
+            if host not in active or loss["after"] is not None or loss["before"] is None:
+                continue
+            assembly = active.pop(host)
+            if loss["before"].get("active_face") != "back" or (
+                    (entry["action_id"], host) in legacy_posts and not assembly.get("component_replacements")):
+                continue
+            before = loss["before"]
+            projected = []
+            for member in assembly["counter_changes"]:
+                saved = dict(member["before"])
+                saved.update(hex_key=before["hex_key"])
+                saved.pop("ground_movement", None)
+                for field in ("ground_supply", "supply_marker"):
+                    saved.pop(field, None)
+                    if field in before:
+                        saved[field] = before[field]
+                projected.append({"unit_id": member["unit_id"], "before": saved, "after": None, "arko_host": host})
+            result.setdefault(entry["action_id"], {})[host] = projected
+    return result
+
+
+def replacement_casualty_changes(entry, arko):
+    snapshots = entry["payload"]["friendly_losses"] if entry["kind"] == CARPET else counter_changes(entry)
+    projected = arko.get(entry.get("action_id"), {})
+    return [member for change in snapshots for member in projected.get(change["unit_id"], (change,))]
+
+
+def replacement_loss_window(entry):
+    row = entry["payload"]
+    if "before_turn" not in row:
+        window = row.get("window") or row.get("player_turn")
+        if window:
+            return window[:2]
+    return casualty_window(entry)
+
+
+def replacement_disposition(entry, uid):
+    if finnish_internment(entry):
+        return "interned"
+    if entry["kind"] not in (*LOSS_ACTIONS, PARTISAN_ALLOCATION, "convoy_engagement", "amphibious_evacuation", SUBMARINE_PATROL):
+        return "annihilated"
+    return loss_disposition(entry, uid)
 
 
 def replacement_history(entries):
     """Reconstruct exact theatre balances and the reviewed dead/reduced records."""
     balances, posts, rebuilt = {}, {}, {}
     sources = {}
+    arko = arko_replacement_losses(entries)
     factory_turns = set()
+    scheduled_receipts, shipments = set(), set()
+    aid_deliveries, aid_references = {}, set()
     baku_capture = None
     soviet_ledger = SovietCampaignLedger()
     ownership_sources, manpower_claims, formations = {}, set(), set()
     closed_nations = set()
-    romanian_turn = None
+    defections = {}
     captured_equipment, evacuation_sources = [], {}
 
     def evacuation_credit(scope, values, game_turn):
-        if (scope[1] in closed_nations or replacement_blackout(scope[1], game_turn, romanian_turn)
-                or romanian_turn is not None and scope[1] in ROMANIAN_NAMES and scope[0] == "axis"):
+        if (scope[1] in closed_nations or replacement_barred(defections, scope[1], scope[0], game_turn)):
             return False
         pool = balances.setdefault(scope, dict.fromkeys(BRANCHES, to_fraction(0)))
         for branch, amount in values.items():
             pool[branch] += to_fraction(amount)
         return True
 
-    def pay(pool, row):
+    def pay(pool, row, prior):
         cost = rebuild_cost(row["basis"], row["step"], row["heavy"], row["heavy_class"], row["nation"])
+        cost = charge_isolated_factory(prior, row, cost)
         if any(cost[branch] > pool[branch] for branch in BRANCHES):
             raise ValueError("This theatre pool has insufficient SRPs in the required branches.")
         for branch in BRANCHES:
             pool[branch] -= cost[branch]
 
-    for entry in entries:
+    for index, entry in enumerate(entries):
         kind = entry["kind"]
         if kind == "turn_advance" and captured_equipment:
             current_turn = entry["payload"]["after_turn"]["game_turn"]
@@ -4835,9 +7780,10 @@ def replacement_history(entries):
                 posts[(source["action_id"], change["unit_id"])] = (
                     {**dict(zip(("side", "nation", "service", "theatre"), scope)), "player_turn": row["window"][:2],
                      "source_id": source["action_id"], "unit_id": change["unit_id"], "replaceable": True, "penal": False}, change)
-        if kind == ROMANIAN_DEFECTION and entry["payload"].get("result") == "defected":
-            romanian_turn = entry["payload"]["window"][0]
-            for scope in [scope for scope in balances if scope[1] in ROMANIAN_NAMES]:
+        if kind in DEFECTION_NAMES and entry["payload"].get("result") == "defected":
+            names = DEFECTION_NAMES[kind]
+            defections.update(dict.fromkeys(names, entry["payload"]["window"][0]))
+            for scope in [scope for scope in balances if scope[1] in names]:
                 del balances[scope]
         if kind == NATIONAL_SURRENDER:
             row = entry["payload"]
@@ -4852,9 +7798,8 @@ def replacement_history(entries):
             if cargo["kind"] == "srp":
                 if cargo["nation"] in closed_nations:
                     raise ValueError("The armistice closed this nation's replacement pools.")
-                if (replacement_blackout(cargo["nation"], row["window"][0], romanian_turn)
-                        or romanian_turn is not None and cargo["nation"] in ROMANIAN_NAMES and row["side"] == "axis"):
-                    raise ValueError("That Romanian replacement pool is suspended after defection.")
+                if replacement_barred(defections, cargo["nation"], row["side"], row["window"][0]):
+                    raise ValueError("That national replacement pool is suspended after defection.")
                 scope = (row["side"], cargo["nation"], cargo["service"], row["theatre"])
                 pool = balances.setdefault(scope, dict.fromkeys(BRANCHES, to_fraction(0)))
                 for branch, share in validate_srp_cargo(cargo).items():
@@ -4899,29 +7844,80 @@ def replacement_history(entries):
             baku_capture = entry["payload"]["window"][0]
         if kind == SOVIET_CAMPAIGN_REVIEW:
             soviet_ledger.apply(entry["payload"])
-        if kind in LOSS_ACTIONS or cargo_replacement_losses(entry):
+        if kind in LOSS_ACTIONS or finnish_internment(entry) or cargo_replacement_losses(entry) or entry.get("action_id") in arko:
             sources[entry["action_id"]] = entry
+        if kind == FOREIGN_AID:
+            row = entry["payload"]
+            aid = apply_aid(aid_deliveries, aid_references, entry)
+            delivery = row["operation"] == "deliver"
+            involved = (aid["donor_nation"], aid["recipient_nation"]) if delivery else (aid["recipient_nation"],)
+            if any(nation in closed_nations or replacement_barred(defections, nation, aid["side"], row["window"][0])
+                   for nation in involved):
+                raise ValueError("The applicable national rules close or suspend this aid pool.")
+            if aid["branch"] == "fuel":
+                continue
+            scope = aid_scope(aid, "donor" if delivery else "recipient")
+            amount, infantry = aid_quantity(aid)
+            pool = balances.setdefault(scope, dict.fromkeys(BRANCHES, Fraction(0)))
+            branch = aid["branch"]
+            if delivery:
+                if branch != "arp":
+                    if pool[branch] < amount:
+                        raise ValueError("The donor has insufficient SRPs in the selected branch.")
+                    pool[branch] -= amount
+                pool["infantry"] += infantry
+            elif row["operation"] == "activate":
+                if pool["infantry"] < infantry:
+                    raise ValueError("The recipient has insufficient Infantry SRPs to activate this aid.")
+                pool["infantry"] -= infantry
+            elif branch != "arp":
+                pool[branch] += amount
+            continue
         if kind not in (*REPLACEMENT_ACTIONS, "infantry_air_stock"):
             continue
         row = entry["payload"]
         scope = tuple(row[field] for field in ("side", "nation", "service", "theatre"))
-        if romanian_turn is not None and (scope[1] in ROMANIAN_NAMES or row.get("recipient_nation") in ROMANIAN_NAMES):
-            if scope[0] == "axis" or row["player_turn"][0] < romanian_turn + 7:
-                raise ValueError("Romanian replacements are unavailable until the six-Game-Turn defection suspension ends.")
+        if any(replacement_barred(defections, nation, scope[0], row["player_turn"][0])
+               for nation in (scope[1], row.get("recipient_nation"))):
+            raise ValueError("National replacements are unavailable until the six-Game-Turn defection suspension ends.")
         if scope[1] in closed_nations or row.get("recipient_nation") in closed_nations:
             raise ValueError("Finnish ground replacements cease after the mutual armistice.")
         pool = balances.setdefault(scope, dict.fromkeys(BRANCHES, to_fraction(0)))
+        if kind == SCHEDULED_SRP_RECEIPT:
+            stamp = scope[1], tuple(row["due"][:2]), " ".join(row["reference"].casefold().split())
+            if stamp in scheduled_receipts:
+                raise ValueError("This schedule row was already received for that date and nation.")
+            scheduled_receipts.add(stamp)
+            for branch, value in replacement_amounts(row["basis"]).items():
+                pool[branch] += value
+            continue
+        if kind == SRP_SHIPMENT:
+            stamp = scope[1], " ".join(row["reference"].casefold().split())
+            if stamp in shipments:
+                raise ValueError("This transport manifest was already credited.")
+            shipments.add(stamp)
+            national = balances.get((*scope[:3], NATIONAL_SRP_POOL), {})
+            values = replacement_amounts(row["basis"])
+            if any(value > national.get(branch, 0) for branch, value in values.items()):
+                raise ValueError("The national pool has insufficient SRPs for this shipment.")
+            for branch, value in values.items():
+                national[branch] -= value
+                pool[branch] += value
+            continue
         if kind == FACTORY_SRP_PRODUCTION:
+            validate_factory_supply_history(entries[:index], row)
             stamp = row["unit_id"], row["player_turn"][0]
             if stamp in factory_turns:
                 raise ValueError("This factory's production was already posted for the Game Turn.")
             shortfall = validate_soviet_production_context(row, soviet_ledger)
             credit = soviet_factory_credit(row["basis"], row["player_turn"], row["date"], baku_capture=baku_capture,
                                            don_shortfall=shortfall and row["factory_type"] == "Armour Factory")
+            credit = max(0, credit - Fraction(production_hits(entries[:index], row["unit_id"]), 3)) * factory_supply_scale(row)
             if credit != to_fraction(row["credit"]):
                 raise ValueError("Factory production must match the recorded Soviet production modifiers.")
             factory_turns.add(stamp)
-            pool[SOVIET_SRP_FACTORIES[row["factory_type"]]] += credit
+            if row.get("isolated_since") is None:
+                pool[SOVIET_SRP_FACTORIES[row["factory_type"]]] += credit
             continue
         if kind == "infantry_air_stock":
             amount = to_fraction(row["amount"])
@@ -4952,25 +7948,28 @@ def replacement_history(entries):
                         change["unit_id"] == row["unit_id"] and change["before"] and (
                             not change["after"] or any(change["before"].get(field) != change["after"].get(field)
                                                       for field in ("active_face", "image_path")))
-                        for entry in sources.values() for change in counter_changes(entry))):
+                        for entry in sources.values() for change in replacement_casualty_changes(entry, arko))):
                 raise ValueError("A carried reduced rebuild requires an existing German counter without a logged casualty.")
-            pay(pool, row)
+            pay(pool, row, entries[:index] if "local_factory_draws" in row else ())
             rebuilt[loss_id] = row
             continue
         source = sources.get(row["source_id"])
-        change = next((change for change in counter_changes(source) if change["unit_id"] == row["unit_id"]), None
+        change = next((change for change in replacement_casualty_changes(source, arko) if change["unit_id"] == row["unit_id"]), None
                       ) if source else None
+        casualty = change.get("arko_host", row["unit_id"]) if change else row["unit_id"]
         if (not change or not change["before"]
-                or (source["kind"] in (PARTISAN_ALLOCATION, "convoy_engagement") and row["unit_id"] not in cargo_replacement_losses(source))
+                or (source["kind"] in (PARTISAN_ALLOCATION, "convoy_engagement", SUBMARINE_PATROL)
+                    and casualty not in cargo_replacement_losses(source))
+                or (source["kind"] == CARPET and casualty not in {item["unit_id"] for item in source["payload"]["friendly_losses"]})
                 or (change["after"] is not None
                 and all(change["before"].get(field) == change["after"].get(field)
                         for field in ("active_face", "image_path")))):
             raise ValueError("Ground replacements must reference an actual earlier combat casualty.")
-        loss_turn = casualty_window(source)
+        loss_turn = replacement_loss_window(source)
         if loss_turn >= row["player_turn"]:
             raise ValueError("Ground replacements are available from the next owning Initial Phase.")
         if kind == "replacement_post":
-            if loss_id in posts or row["disposition"] != loss_disposition(source, row["unit_id"]):
+            if loss_id in posts or row["disposition"] != replacement_disposition(source, casualty):
                 raise ValueError("This casualty has already been reviewed or the combat disposition has changed.")
             credit = combat_credit(row["basis"], row["mode"], row["divisor"], row["share"], row["disposition"])
             posts[loss_id] = (row, change)
@@ -4978,6 +7977,15 @@ def replacement_history(entries):
                 pool[branch] += credit[branch]
             continue
         posted = posts.get(loss_id)
+        if kind == DEAD_PILE_TRANSFER:
+            if (not posted or loss_id in rebuilt or change["after"] is not None
+                    or not posted[0]["replaceable"] or posted[0]["penal"]
+                    or row["player_turn"] < posted[0]["player_turn"]
+                    or row["from_theatre"] != posted[0]["theatre"]
+                    or any(row[field] != posted[0][field] for field in ("side", "nation", "service"))):
+                raise ValueError("Only an available eliminated and rebuildable counter can change theatre dead piles.")
+            posts[loss_id] = ({**posted[0], "theatre": row["theatre"]}, posted[1])
+            continue
         step = row["step"]
         previous = rebuilt.get(loss_id)
         topping_up = (previous and previous["step"] == "dead_to_reduced" and step == "reduced_to_full"
@@ -4986,7 +7994,7 @@ def replacement_history(entries):
                 or any(row[field] != posted[0][field] for field in ("side", "nation", "service", "theatre"))
                 or row["player_turn"] < posted[0]["player_turn"]
                 or (step == "reduced_to_full") != (change["after"] is not None or bool(topping_up))
-                or row["counter_change"]["after"]["type_id"] != change["before"]["type_id"]):
+                or arrival_counter(row, row["counter_change"])["type_id"] != change["before"]["type_id"]):
             raise ValueError("This loss cannot be rebuilt from the selected replacement pool.")
         penal = posted[0]["penal"] and change["after"] is None
         if step == "penal_return":
@@ -4995,15 +8003,45 @@ def replacement_history(entries):
         else:
             if penal:
                 raise ValueError("An eliminated Penal unit belongs on the one-month return track.")
-            pay(pool, row)
+            pay(pool, row, entries[:index] if "local_factory_draws" in row else ())
         rebuilt[loss_id] = row
     return balances, posts, rebuilt
+
+
+def validate_system_action(kind, row, canonical_key=tuple, hexes=None):
+    row = validate_system_event(kind, row, lambda site: field_site(site, canonical_key))
+    if kind == SUPPLY_RAIL and not valid_network(row["network"]):
+        raise ValueError("Record a recognized rail capacity network.")
+    if kind != SUPPLY_USE:
+        return row
+    _, changes = validate_facility_review(row, canonical_key, hexes)
+    if len(changes) != 1 or changes[0]["unit_id"] != row["unit_id"]:
+        raise ValueError("Profiled supply changes only the stated recipient.")
+    before, after = changes[0]["before"], changes[0]["after"]
+    permitted = {"ground_supply", "supply_marker", "collapse_check"}
+    if (not before or not after or after.get("ground_supply", {}).get("status") != row["status"]
+            or after["ground_supply"].get("player_turn") != row["window"][:2]
+            or any(before.get(key) != after.get(key) for key in before.keys() | after.keys() if key not in permitted)
+            or after["ground_supply"].get("profile_mode") != row["mode"]
+            or row["status"] == "Offensive" and before.get("ground_supply", {}).get("status") != "General"
+            and not (row["mode"] == "asr" and air_dropped_general(before, row["window"]))
+            or row["status"] in ("E1", "E2") and ((after.get("supply_marker") or {}).get("kind") != "E"
+                                                   or after["supply_marker"].get("initial_level") != int(row["status"][1]))
+            or row["status"] not in ("E1", "E2") and "supply_marker" in after):
+        raise ValueError("The profiled supply snapshot does not match the reviewed effect.")
+    return {**row, "counter_changes": changes}
 
 
 def validate_logistics_event(payload, canonical_key=tuple, hexes=None):
     if not isinstance(payload, dict):
         raise ValueError("Invalid supply ledger entry.")
     operation = payload.get("operation")
+    if "offensive_preparation" in payload:
+        prep = payload["offensive_preparation"]
+        if (operation not in ("gsp_offensive", "hq_offensive", "hq_gsp_offensive") or not isinstance(prep, dict)
+                or prep.get("phase") != INITIAL_ADMIN or prep.get("purpose") not in INITIAL_OFFENSIVE_PURPOSES
+                or not isinstance(prep.get("ruling"), str) or not prep["ruling"].strip()):
+            raise ValueError("Initial Offensive Supply requires a reviewed air or amphibious operation.")
     if "rail_gauge" in payload and payload["rail_gauge"] not in GAUGES:
         raise ValueError("A supply rail gauge ruling requires a recognized gauge.")
     delta = logistics_delta(payload)
@@ -5027,15 +8065,39 @@ def validate_logistics_event(payload, canonical_key=tuple, hexes=None):
         for name in ("army_id", "route"):
             if not isinstance(payload.get(name), str) or not payload[name]:
                 raise ValueError("A supply allocation needs an Army HQ and a traced route.")
+        if any(type(payload.get(flag, False)) is not bool for flag in ("terminal_moving", "front_hq_lost")):
+            raise ValueError("Invalid terminal operating mode for the allocation.")
+        group, role = payload.get("army_group_id"), payload.get("army_group_role")
+        if (group is not None and (not isinstance(group, str) or not group or group == payload["army_id"]
+                                   or role not in ("front", "rear_bonus", "extended")) or group is None and role is not None
+                or role == "rear_bonus" and (payload["nation"] != "germany" or payload.get("terminal_moving"))):
+            raise ValueError("Invalid Army Group HQ assignment.")
+        if role == "extended":
+            if (not isinstance(payload.get("qm_id"), str) or not payload["qm_id"]
+                    or not isinstance(payload.get("qm_evidence"), str) or payload.get("terminal_moving")
+                    or payload.get("qm_limit") is not None and to_fraction(payload["qm_limit"]) <= 0
+                    or operation == "hq_offensive" and to_fraction(payload.get("qm_sp")) <= 0):
+                raise ValueError("Record the Extended Continental Quartermaster and its capacity.")
+    if operation == "hq_general":
+        if not isinstance(payload.get("route"), str) or not payload["route"].strip() or any(
+                value is not None and (not isinstance(value, str) or not value)
+                for value in (payload.get(role) for role in ("terminal_id", "army_group_id", "army_id", "corps_id"))):
+            raise ValueError("A General Supply distribution requires a verified route and valid relay identities.")
+        if payload.get("army_group_id") is not None and (payload.get("army_group_role") != "front"
+                                                        or payload.get("terminal_id") is None):
+            raise ValueError("A front Army Group HQ needs its Continental terminal.")
+    if operation in ("hq_gsp_general", "hq_gsp_offensive"):
+        if any(not isinstance(payload.get(field), str) or not payload[field].strip() for field in ("army_id", "route")):
+            raise ValueError("GSP distribution requires a co-located Army HQ and a verified route.")
     if operation in ("army_lp", "hq_offensive") and (
         not isinstance(payload.get("terminal_id"), str) or not payload["terminal_id"]
     ):
         raise ValueError("An LP allocation needs a supply terminal.")
-    if operation == "hq_offensive" and payload.get("corps_id") is not None and not isinstance(payload["corps_id"], str):
+    if operation in ("hq_offensive", "hq_gsp_general", "hq_gsp_offensive") and payload.get("corps_id") is not None and not isinstance(payload["corps_id"], str):
         raise ValueError("Invalid Corps HQ assignment.")
     changes = payload.get("counter_changes", [])
-    is_gsp = operation in ("gsp_general", "gsp_offensive")
-    supplies_unit = is_gsp or operation == "hq_offensive"
+    is_gsp = operation in ("gsp_general", "gsp_offensive", "hq_gsp_general", "hq_gsp_offensive")
+    supplies_unit = is_gsp or operation in ("hq_general", "hq_offensive")
     if not isinstance(changes, list) or len(changes) != int(supplies_unit):
         raise ValueError("A unit supply expenditure needs one recipient snapshot.")
     checked = []
@@ -5050,11 +8112,13 @@ def validate_logistics_event(payload, canonical_key=tuple, hexes=None):
         if hexes is not None:
             before = restore_units([before], canonical_key, hexes)[uid]
             after = restore_units([after], canonical_key, hexes)[uid]
-        new_status = "General" if operation == "gsp_general" else "Offensive"
+        new_status = "General" if operation in ("gsp_general", "hq_general", "hq_gsp_general") else "Offensive"
         assessment = after.get("ground_supply", {})
         was_general = before.get("ground_supply", {}).get("status") == "General" and (
             before["ground_supply"].get("player_turn") == window
         )
+        if operation == "gsp_offensive":
+            was_general = was_general or air_dropped_general(before, window)
         permitted = {"ground_supply", "supply_marker", "collapse_check"}
         if (after == before or (new_status == "Offensive" and not was_general)
                 or "supply_marker" in after or assessment.get("status") != new_status
@@ -5065,7 +8129,7 @@ def validate_logistics_event(payload, canonical_key=tuple, hexes=None):
     record = {**payload, "hex_key": list(key), "counter_changes": checked}
     if "national_source" in payload:
         source = payload["national_source"]
-        if (operation not in ("army_lp", "hq_offensive") or not isinstance(source, (list, tuple)) or len(source) != 4
+        if (operation not in ("army_lp", "hq_general", "hq_offensive") or not isinstance(source, (list, tuple)) or len(source) != 4
                 or any(not isinstance(value, str) for value in source[:2])
                 or any(type(value) is not int for value in source[2:])):
             raise ValueError("Invalid national source for the supply allocation.")
@@ -5115,7 +8179,8 @@ def validate_supply_event(payload, kind, canonical_key=tuple, hexes=None):
             if details is None or roll["roll_type"] != "1D10":
                 raise ValueError("A recorded collapse needs a pending U2/U3 check and a 1D10 roll.")
             status, prior = details
-            threshold, modifiers = collapse_modifiers(status, prior, payload.get("city"), payload.get("freezing"))
+            threshold, modifiers = collapse_modifiers(status, prior, payload.get("city"), payload.get("freezing"),
+                                                      aircraft=bool(before["ground_supply"].get("aircraft")))
             adjusted = roll["value"] + sum(modifiers.values())
             outcome = payload.get("outcome")
             expected = "survived" if adjusted < threshold else ("eliminated" if after is None else "reduced")
@@ -5156,6 +8221,104 @@ def validate_supply_event(payload, kind, canonical_key=tuple, hexes=None):
     return {**payload, "counter_changes": checked}
 
 
+def arrival_counter(row, change):
+    return row["arrival_supply"]["prepared"] if "arrival_supply" in row else change["after"]
+
+
+def validate_arrival_change(row, change, window, category, canonical_key, hexes):
+    final = change.get("after")
+    uid = change["unit_id"]
+    if "arrival_supply" not in row:
+        original = final
+        if hexes is not None and final is not None:
+            final = restore_units([final], canonical_key, hexes)[uid]
+        return row, original, final
+    review = row["arrival_supply"]
+    if (change.get("before") is not None or not isinstance(review, dict) or review.get("category") != category
+            or not isinstance(review.get("ruling"), str) or not review["ruling"].strip()
+            or not isinstance(prepared := review.get("prepared"), dict) or prepared.get("unit_id") != uid
+            or review.get("grade") not in ("General", "E1", "E2", "U1", "U2", "U3")
+            or category == "Naval unit" and review["grade"] != "General"):
+        raise ValueError("Record the new counter, its reviewed arrival supply and evidence.")
+    status = prepared.get("ground_supply")
+    marker = prepared.get("supply_marker")
+    if (not isinstance(status, dict) or status.get("player_turn") != window or status.get("status") != review["grade"]
+            or bool(status.get("aircraft")) != (category == "Air unit") or "collapse_check" in prepared
+            or (marker is None if review["grade"] != "General" else marker is not None)
+            or marker is not None and supply_marker_status(validate_supply_marker(marker)) != review["grade"]):
+        raise ValueError("Arrival supply must match the recorded grade before any collapse roll.")
+    field_site(prepared.get("hex_key"), canonical_key, hexes)
+    if hexes is not None:
+        prepared = restore_units([prepared], canonical_key, hexes)[uid]
+        final = restore_units([final], canonical_key, hexes)[uid] if final is not None else None
+    if pending_collapse(prepared, window):
+        check = review.get("collapse")
+        if not isinstance(check, dict) or check.get("player_turn") != window:
+            raise ValueError("A vulnerable arrival must resolve its immediate collapse in the same action.")
+        validate_supply_event({**check, "counter_changes": [{"unit_id": uid, "before": prepared, "after": final}]},
+                              "supply_collapse", canonical_key, hexes)
+    elif final != prepared or "collapse" in review:
+        raise ValueError("An arrival outside a collapse grade must preserve the assessed counter.")
+    return {**row, "arrival_supply": {**review, "prepared": prepared}}, prepared, final
+
+
+def validate_reinforcement_arrival(row, canonical_key=tuple, hexes=None):
+    window = row.get("window")
+    changes = row.get("counter_changes")
+    category = row.get("category")
+    linked = row.get("linked_withdrawal")
+    if (not isinstance(window, list) or len(window) != 3 or window[2] not in (
+            "initial_supply_and_events", "initial_administration", "initial_air_and_naval_coop")
+            or row.get("side") not in SIDES or category not in ("Ground unit", "Air unit", "Naval unit")
+            or not isinstance(changes, list) or len(changes) != (2 if linked is not None else 1)
+            or not isinstance(change := changes[0], dict)
+            or not isinstance(change.get("unit_id"), str) or "arrival_supply" not in row):
+        raise ValueError("Record an on-map reinforcement in the owning Initial Phase.")
+    row, prepared, final = validate_arrival_change(row, change, window[:2], category, canonical_key, hexes)
+    if "naval_commission" in row:
+        if (row["naval_commission"] != STRASHNY_COMMISSION or category != "Naval unit" or row["side"] != "allied"
+                or {"linked_withdrawal", "ground_schedule", "airborne_arrival"} & row.keys()
+                or prepared.get("type_id") != STRASHNY_TYPE or prepared.get("active_face") != "front"
+                or tuple(prepared["hex_key"]) != LENINGRAD_PORT
+                or prepared.get("naval_home_port") != on_map_location_id("port", LENINGRAD_PORT)
+                or any(prepared.get(field) for field in ("naval_readiness", "mission", "naval_task_group", "naval_port_work"))):
+            raise ValueError("Record the published operational June II commissioning of DD Strashny at Leningrad.")
+    if "airborne_arrival" in row and (category != "Ground unit" or not isinstance(row["airborne_arrival"], str)
+                                     or not row["airborne_arrival"].strip()):
+        raise ValueError("A scheduled airborne reinforcement needs an identified ground arrival.")
+    if "ground_schedule" in row:
+        schedule = row["ground_schedule"]
+        if (category != "Ground unit" or "airborne_arrival" in row or not isinstance(schedule, dict)
+                or any(not isinstance(schedule.get(field), str) or not schedule[field].strip()
+                       for field in ("reference", "nation"))
+                or prepared["active_face"] not in ("front", "back")):
+            raise ValueError("Identify the published ground OB slot and the arriving face.")
+        reinforcement_date(schedule.get("mode"), schedule.get("date"), schedule.get("due"))
+    if category == "Air unit" and (not valid_setup_location(base := prepared.get("air_base")) or base["kind"] != "airbase"
+            or field_site(base["hex_key"], canonical_key, hexes) != tuple(prepared["hex_key"])):
+        raise ValueError("An arriving air unit needs its recorded airbase.")
+    checked = [{**change, "after": final}]
+    if linked is not None:
+        schedule, outgoing = row.get("ground_schedule") or {}, changes[1]
+        if (linked != LENIN_LINK or not isinstance(outgoing, dict) or outgoing.get("after") is not None
+                or "after" not in outgoing or not isinstance(uid := outgoing.get("unit_id"), str)
+                or not uid or uid == change["unit_id"] or prepared.get("type_id") != LENIN_BATTALION
+                or prepared.get("active_face") != "front" or row["side"] != "allied"
+                or field_site(prepared.get("hex_key"), canonical_key, hexes) != LENIN_SITE
+                or schedule.get("mode") != "scheduled" or schedule.get("date") != list(SOVIET_JUNE_II)
+                or schedule.get("due") != list(SOVIET_JUNE_II) or schedule.get("reference") != LENIN_REFERENCE
+                or schedule.get("nation") != "soviet union"):
+            raise ValueError("Record the published Lenin withdrawal and static battalion as one Soviet June II arrival.")
+        ship = outgoing.get("before")
+        require_lenin_at_liepaja(ship)
+        if ship.get("unit_id") != uid:
+            raise ValueError("Withdraw the recorded at-start DD Lenin instance.")
+        if hexes is not None:
+            ship = restore_units([ship], canonical_key, hexes)[uid]
+        checked.append({**outgoing, "before": ship})
+    return {**row, "counter_changes": checked}
+
+
 def validate_combat_losses_event(payload, canonical_key=tuple, hexes=None, *, combined=False):
     transition = validate_turn_transition(payload)
     attack_id = payload.get("attack_id")
@@ -5166,6 +8329,7 @@ def validate_combat_losses_event(payload, canonical_key=tuple, hexes=None, *, co
     if record_ground_combat_complete(before, attack_id) != transition["after_turn"]:
         raise ValueError("Recorded combat losses do not match their declared attack.")
     attack = next(item for item in before["declared_attacks"] if item["attack_id"] == attack_id)
+    organic = validate_organic_combat_defence(payload, before, attack, canonical_key, hexes)
     changes = payload.get("counter_changes")
     if not isinstance(changes, list):
         raise ValueError("Invalid recorded combat counter changes.")
@@ -5209,10 +8373,10 @@ def validate_combat_losses_event(payload, canonical_key=tuple, hexes=None, *, co
         if capacity < actual or capacity <= 0:
             raise ValueError("Sea-ice losses cannot exceed the participating force.")
         expected = min(capacity, expected)
-    if defending <= 0 or required != expected or actual < required or (not required and actual):
+    if (not defending and not organic) or required != expected or actual < required or (not required and actual):
         raise ValueError("Recorded combat casualties do not satisfy the required losses.")
     return {**payload, **transition, "defending_sp": str(defending), "retreated_sp": str(retreated),
-            "required_sp": str(required), "counter_changes": checked}
+            "required_sp": str(required), "counter_changes": checked, **organic}
 
 
 def validate_advance_changes(payload, attack, canonical_key, hexes):
@@ -5327,6 +8491,8 @@ def validate_combat_advance_event(payload, canonical_key=tuple, hexes=None):
     checked = validate_advance_changes(payload, attack, canonical_key, hexes)
     if not checked["advances"] or not isinstance(payload.get("outcome"), str) or not payload["outcome"].strip():
         raise ValueError("A manual result with advance needs an outcome and advancing counters.")
+    if "defender_retreated" in payload and payload["defender_retreated"] is not True:
+        raise ValueError("A manual printed-works reduction requires a confirmed defending retreat.")
     return {**payload, **transition, **checked}
 
 
@@ -5340,10 +8506,14 @@ def validate_combat_retreat_event(payload, canonical_key=tuple, hexes=None):
     target = tuple(attack["target_hex"])
     result = payload.get("result", "DR")
     hold = payload.get("hold", False)
+    political_police = payload.get("political_police", False)
+    if type(political_police) is not bool or (political_police and (hold or result not in ("QH", "HQ", "DQ", "DH"))):
+        raise ValueError("Invalid recorded Political Police retreat adjustment.")
     if type(hold) is not bool or (hold and (result != "HQ" or payload.get("advances"))):
         raise ValueError("Invalid HQ hold record.")
+    organic = validate_organic_combat_defence(payload, before, attack, canonical_key, hexes, destroyed=not hold)
     changes = payload.get("counter_changes")
-    if not isinstance(changes, list) or (not changes and not hold):
+    if not isinstance(changes, list) or (not changes and not hold and not organic):
         raise ValueError("A recorded retreat needs defending counters.")
     checked, seen = [], set()
     for change in changes:
@@ -5405,7 +8575,7 @@ def validate_combat_retreat_event(payload, canonical_key=tuple, hexes=None):
         if not isinstance(losses, dict):
             raise ValueError("A combined result requires attacker loss records.")
         validated = validate_combat_losses_event(
-            {**losses, **transition, "attack_id": attack_id, "result": result},
+            {**losses, **transition, **organic, "attack_id": attack_id, "result": result},
             canonical_key, hexes, combined=True,
         )
         after_losses = {change["unit_id"]: change["after"] for change in validated["counter_changes"]}
@@ -5422,14 +8592,15 @@ def validate_combat_retreat_event(payload, canonical_key=tuple, hexes=None):
             physical = ice_losses.get("losses")
             if not isinstance(physical, dict) or set(physical) != casualty_ids:
                 raise ValueError("Record doubled losses for each affected defending casualty.")
-            _, minimum, _ = ground_combat_losses(result, validated["defending_sp"], validated["retreated_sp"], hold=hold)
+            _, minimum, _ = ground_combat_losses(result, validated["defending_sp"], validated["retreated_sp"],
+                                                 hold=hold, political_police=political_police)
             capacity = to_fraction(ice_losses.get("capacity"))
             paid = sum(to_fraction(value) / 2 for value in physical.values())
             if capacity < 0 or paid > capacity or paid < min(capacity, minimum):
                 raise ValueError("Defending sea-ice casualties do not satisfy their doubled losses.")
     elif result != "DR" or "attacker_losses" in payload:
         raise ValueError("Invalid recorded retreat result.")
-    return {**payload, **transition, "counter_changes": checked, **advance, **extra}
+    return {**payload, **transition, "counter_changes": checked, **advance, **extra, **organic}
 
 
 def validate_combat_decisive_event(payload, canonical_key=tuple, hexes=None, *, stand_firm=False):
@@ -5450,7 +8621,8 @@ def validate_combat_decisive_event(payload, canonical_key=tuple, hexes=None, *, 
     attackers = set(expected_attackers)
     defenders = decision.get("defender_ids")
     prior = decision.get("previously_retreated")
-    if (not attackers or decision.get("attacker_ids") != expected_attackers or not isinstance(defenders, list) or not defenders
+    if (not attackers or decision.get("attacker_ids") != expected_attackers or not isinstance(defenders, list)
+            or (not defenders and "organic_defence" not in payload)
             or not isinstance(prior, list) or any(not isinstance(uid, str) for uid in [*defenders, *prior])
             or len(set(defenders)) != len(defenders) or attackers.intersection(defenders)
             or not set(prior).issubset(defenders) or len(set(prior)) != len(prior)):
@@ -5482,6 +8654,10 @@ def validate_combat_decisive_event(payload, canonical_key=tuple, hexes=None, *, 
     changes = payload.get("counter_changes")
     if type(retires) is not bool or not isinstance(changes, list):
         raise ValueError("Invalid decisive combat snapshots.")
+    organic = validate_organic_combat_defence(payload, before, attack, canonical_key, hexes,
+                                              destroyed=not stand_firm and (loser == "defender" or retires))
+    if not defenders and (not organic or to_fraction(decision.get("contributing_defending_sp"))):
+        raise ValueError("Organic AA defending alone supplies no stacking points.")
     retreat_force = attackers if result == "AE" else (
         defenders if retires or (loser == "defender" and result != "DA") else set()
     )
@@ -5575,7 +8751,7 @@ def validate_combat_decisive_event(payload, canonical_key=tuple, hexes=None, *, 
         seen.add(uid)
     if seen != losses_with_effect:
         raise ValueError("Replacement evidence must account for each actual decisive loss.")
-    return {**payload, **transition, **advance, "counter_changes": list(checked.values())}
+    return {**payload, **transition, **advance, **organic, "counter_changes": list(checked.values())}
 
 
 def empty_history():
@@ -5614,10 +8790,63 @@ def validate_move_route(route, before, after, canonical_key=tuple, hexes=None):
     prior = before.get("ground_movement", {})
     if movement is None:
         raise ValueError("Movement route needs a recorded MP ledger.")
+    if prior.get("window") == movement["window"] and prior.get("mode") != movement["mode"]:
+        raise ValueError("A route must retain the counter's committed movement mode.")
     prior_spent = prior["spent"] if prior.get("window") == movement["window"] else 0
     if spent != to_fraction(movement["spent"]) - to_fraction(prior_spent):
         raise ValueError("Movement step costs do not match the counter's MP ledger.")
     return {**route, "path": [list(key) for key in keys]}
+
+
+def validate_chart_factors(record, chart, column):
+    if not isinstance(record, dict) or any(type(record.get(key)) is not bool for key in (
+        "attack_adjustments_complete", "round_down", "assume_full_supply",
+    )):
+        raise ValueError("Invalid recorded combat factors.")
+    for key in ("attack", "defence", "calculated_attack", "calculated_defence"):
+        value = record.get(key)
+        if value is None and key.startswith("calculated_"):
+            continue
+        if not isinstance(value, str) or to_fraction(value) < 0:
+            raise ValueError("Invalid recorded combat strength.")
+    manual, concentric, modifiers = (record.get(key) for key in ("manual_drm", "concentric_drm", "modifiers"))
+    if (type(manual) is not int or type(concentric) is not int or concentric not in (0, 1)
+            or not isinstance(modifiers, list) or any(
+                not isinstance(pair, list) or len(pair) != 2 or not isinstance(pair[0], str)
+                or not pair[0].strip() or type(pair[1]) is not int for pair in modifiers
+            ) or manual + concentric + sum(value for _, value in modifiers) != chart["modifier"]):
+        raise ValueError("Recorded combat factor modifiers do not match the CRT modifier.")
+    leads, bai, evidence = (record.get(key) for key in ("contingent_leads", "bai", "bai_source"))
+    if (not isinstance(leads, dict) or any(side not in ("Attacking", "Defending")
+            or not isinstance(nation, str) or not nation.strip() for side, nation in leads.items())
+            or not isinstance(bai, dict) or not isinstance(evidence, str) or (bai and not evidence.strip())):
+        raise ValueError("Invalid recorded combat factor ruling.")
+    for uid, levels in bai.items():
+        if not isinstance(uid, str) or not uid.strip() or not isinstance(levels, list) or not levels:
+            raise ValueError("Invalid recorded combat BAI levels.")
+        interdicted_combat_supply(None, levels)
+    for key in ("heavy_aa", "ade_ready"):
+        deployments = record.get(key, [])
+        if (not isinstance(deployments, list) or any(not isinstance(uid, str) or not uid.strip() for uid in deployments)
+                or len(set(deployments)) != len(deployments)):
+            raise ValueError("Invalid recorded special combat deployment.")
+    ade_source = record.get("ade_source", "")
+    if not isinstance(ade_source, str) or (record.get("ade_ready") and not ade_source.strip()):
+        raise ValueError("Invalid recorded national armour defence evidence.")
+    at_scale, at_source = record.get("at_terrain_scale"), record.get("at_terrain_source", "")
+    if not isinstance(at_source, str) or (at_scale is not None and (
+            not isinstance(at_scale, str) or to_fraction(at_scale) < 0 or not at_source.strip())):
+        raise ValueError("Invalid recorded anti-tank terrain ruling.")
+    attack, defence = (to_fraction(record[key]) for key in ("attack", "defence"))
+    if not attack or not defence:
+        if not chart["manual_column"]:
+            raise ValueError("A zero combat strength needs a recorded player ruling.")
+        return
+    odds = ground_combat_odds(attack, defence, record.get("percentile"), round_down=record["round_down"])
+    allowed = ((odds.lower, odds.upper) if chart["manual_column"] and odds.threshold is None
+               and odds.column is None else (odds.column,) if not chart["manual_column"] else ())
+    if column not in allowed:
+        raise ValueError("Recorded adjusted combat strengths do not match the CRT column.")
 
 
 def validate_event_chart(kind, payload, checked):
@@ -5641,6 +8870,8 @@ def validate_event_chart(kind, payload, checked):
     if (type(chart.get("row")) is not int or chart["row"] != row or chart.get("result") != result
             or (kind in ("combat_losses", "combat_retreat", "combat_decisive", "combat_stavka") and checked["result"] != result)):
         raise ValueError("Recorded CRT result does not match its column, roll or combat outcome.")
+    if "factors" in chart:
+        validate_chart_factors(chart["factors"], chart, column)
     return {**checked, "chart": deepcopy(chart)}
 
 
@@ -5692,6 +8923,7 @@ def validate_axis_rail_boundary(row, canonical_key=tuple, hexes=None):
 
 def append_event(history, kind, payload, description):
     validator = {
+        RESOURCE_EVENT: lambda row: validate_resource_event(row, lambda site: field_site(site, tuple)),
         "dice_roll": validate_roll,
         "attack_result": validate_attack_result,
         "combat_losses": lambda payload: validate_combat_losses_event(deepcopy(payload)),
@@ -5701,10 +8933,13 @@ def append_event(history, kind, payload, description):
         "combat_advance": lambda payload: validate_combat_advance_event(deepcopy(payload)),
         "supply_collapse": lambda payload: validate_supply_event(deepcopy(payload), "supply_collapse"),
         "supply_batch": lambda payload: validate_supply_event(deepcopy(payload), "supply_batch"),
+        "reinforcement_arrival": validate_reinforcement_arrival,
+        FOREIGN_AID: validate_foreign_aid,
         ORANIENBAUM_SUPPLY: lambda payload: validate_supply_event(deepcopy(payload), ORANIENBAUM_SUPPLY),
         ROAD_OF_LIFE_REVIEW: validate_road_of_life_review,
         "supply_logistics": lambda payload: validate_logistics_event(deepcopy(payload)),
         "soviet_attack_on_finland": validate_soviet_attack_on_finland,
+        IDENTITY_REVIEW: validate_identity_review,
         "swedish_transit": validate_swedish_transit,
         "swedish_dominance": validate_swedish_dominance,
         "national_operation": validate_national_operation,
@@ -5715,12 +8950,31 @@ def append_event(history, kind, payload, description):
         SWEDISH_RAIL_CONCESSION: validate_swedish_concession,
         "axis_rail_boundary": validate_axis_rail_boundary,
         "turn_advance": validate_turn_advance_event,
+        OPTIONAL_RULES_CHANGE: validate_optional_rules_change,
+        NAVAL_AIR_ASSIGNMENT: validate_naval_air_assignment,
+        ORDER: validate_order,
+        COMBAT_ORDER: validate_combat_order,
+        CARPET: validate_carpet,
+        CARPET_REVIEW: validate_carpet_review,
+        AIR_SPOTTING: validate_air_spotting,
+        NAVAL_AIR_STRIKE: validate_naval_air_strike,
+        AIR_RECOVERY: validate_air_recovery,
+        CARRIER_AIR: validate_carrier_air,
+        TURN_END_REVIEW: validate_end_review,
+        TURN_REMINDER: validate_reminder,
+        SOURCE_ROSTER: lambda row: validate_source_roster(row, field_site),
+        **{kind: lambda row, kind=kind: validate_system_action(kind, row)
+           for kind in (SUPPLY_PROFILE, SUPPLY_FUND, SUPPLY_RAIL, SUPPLY_USE)},
+        HANDOFF_OPENED: validate_opened,
         "reaction_overrun": validate_reaction_overrun,
         "ground_overrun": lambda payload: validate_ground_overrun(deepcopy(payload)),
         **dict.fromkeys(COMBAT_TURN_ACTIONS, validate_turn_transition),
         "weather_roll": validate_weather_roll_event,
+        "subzone_weather": validate_subzone_weather_event,
+        "regional_ice_roll": validate_regional_ice_roll,
+        "regional_ice_apply": validate_regional_ice_apply,
         "initiative_check": validate_initiative_event,
-        "hex_ownership": validate_ownership_changes,
+        "hex_ownership": lambda changes: validate_ownership_changes(changes, allow_neutral=True),
         "sea_ice_review": validate_sea_ice_review,
         "sea_ice_survival": validate_ice_exposure,
         "sea_ice_thaw": lambda row: validate_ice_exposure(row, thaw=True),
@@ -5728,9 +8982,15 @@ def append_event(history, kind, payload, description):
         "air_transfer": validate_air_transfer,
         "air_transport": validate_air_transport,
         "airbase_operation": validate_airbase_operation,
+        PORT_RESTORATION: validate_port_restoration,
+        PORT_SHIPPING: validate_port_shipping,
         "naval_task_group": validate_naval_task_group,
         "naval_transit": validate_naval_transit,
+        DIVISION_ROUND: validate_division_round,
+        DIVISION_SPLIT: validate_division_split,
+        NAVAL_DISPERSAL: validate_naval_dispersal,
         "naval_port_service": validate_naval_port_service,
+        OB_NAVAL_READINESS: validate_ob_naval_readiness,
         NORWAY_SSF_LOSS: validate_norway_ssf_loss,
         SOVIET_FACTORY_COMMISSION: validate_factory_commission,
         SOVIET_FACTORY_CAPTURE: validate_factory_capture,
@@ -5745,8 +9005,11 @@ def append_event(history, kind, payload, description):
         PARTISAN_ACTION: validate_partisan_action,
         PARTISAN_ALLOCATION: validate_partisan_allocation,
         NATIONAL_SURRENDER: validate_national_surrender,
-        ROMANIAN_DEFECTION: validate_romanian_defection,
+        ROMANIAN_DEFECTION: validate_minor_peace,
+        FINNISH_DECISION: lambda row: validate_minor_peace(row, finnish=True),
+        FINNISH_RETREAT: validate_finnish_retreat,
         STRATEGIC_STRIKE: validate_strategic_strike,
+        **{event: lambda row, event=event: validate_strategic_map_action(event, row) for event in STRATEGIC_EVENTS},
         GROUND_NIM: validate_ground_nim,
         GROUND_NIM_CONTACT: validate_ground_nim_contact,
         VICTORY_EVENT: validate_victory_event,
@@ -5768,6 +9031,10 @@ def append_event(history, kind, payload, description):
         "naval_cargo": validate_naval_cargo,
         "convoy_engagement": validate_convoy_scatter,
         "sea_route_review": validate_sea_route,
+        NAVAL_ICE_REVIEW: validate_naval_ice_review,
+        ARCTIC_TURNAROUND: validate_arctic_turnaround,
+        SUBMARINE_PATROL: validate_submarine_patrol,
+        AIR_ASW: validate_air_asw,
         "naval_spotting": validate_naval_spotting,
         "coastal_watch": validate_coastal_watch,
         "naval_nim": validate_naval_nim,
@@ -5785,13 +9052,18 @@ def append_event(history, kind, payload, description):
         "naval_gunfire": validate_naval_gunfire,
         "coastal_fire": validate_coastal_fire,
         "coastal_supply": validate_coastal_supply,
+        FORT_STATUS: validate_fortification_status,
         "coastal_emplacement": validate_coastal_emplacement,
+        TERMINAL_EMPLACEMENT: validate_terminal_emplacement,
+        TERMINAL_TRANSIT: validate_terminal_transit,
         "naval_reorganize": validate_naval_reorganize,
         "naval_ras": validate_naval_ras,
         **{event: lambda row, event=event: validate_air_replacement(event, row) for event in AIR_REPLACEMENT_EVENTS},
         "air_supply": validate_air_supply,
         "infantry_air_stock": validate_infantry_air_stock,
         "air_aa_review": validate_air_defense_review,
+        HEAVY_AA_MODE: validate_heavy_aa_mode,
+        ORGANIC_AA_DESTROYED: validate_organic_aa_destruction,
         "air_atac_review": lambda row: validate_air_defense_review(row, air_to_air=True),
         "ownership_ruling": validate_ownership_ruling,
         "opening_ur": validate_fortified_region_event,
@@ -5802,15 +9074,25 @@ def append_event(history, kind, payload, description):
         **{event: lambda value, event=event: validate_rail_event(event, deepcopy(value)) for event in RAIL_EVENTS},
         **{event: lambda value, event=event: validate_water_event(event, deepcopy(value)) for event in WATER_EVENTS},
         FIELD_EVENT: lambda value: validate_field_event(deepcopy(value)),
+        FORMATION_EVENT: validate_formation_change,
+        ENGINEERING_EVENT: validate_engineering_work,
     }.get(kind)
     if validator is None:
         raise ValueError("Unsupported history event.")
+    if (kind in LOSS_ACTIONS and payload.get("attack_id") and isinstance(payload.get("before_turn"), dict)
+            and (state := combat_orders(history["entries"][:history["cursor"]], payload["before_turn"])) is not None):
+        payload = {**payload, "replacement_isolation": isolation_findings(state, payload["attack_id"])}
     entry = {"action_id": uuid4().hex, "timestamp": datetime.now(timezone.utc).isoformat(),
              "kind": kind, "description": description,
              "payload": validate_event_chart(kind, payload, validator(payload)),
              "before": None, "after": None}
     if kind in REPLACEMENT_ACTIONS:
         replacement_history([*history["entries"][:history["cursor"]], entry])
+    if kind == FOREIGN_AID:
+        records = [*history["entries"][:history["cursor"]], entry]
+        replacement_history(records)
+        air_replacement_history(records)
+        supply_balances(records)
     if kind in (EVACUATION, "turn_advance") and any(
             row["kind"] == EVACUATION for row in [*history["entries"][:history["cursor"]], entry]):
         replacement_history([*history["entries"][:history["cursor"]], entry])
@@ -5818,14 +9100,35 @@ def append_event(history, kind, payload, description):
         FactoryReconstructionLedger([*history["entries"][:history["cursor"]], entry])
     if kind in (*MAINTENANCE_ACTIVITY, SOVIET_NAVAL_MAINTENANCE, "naval_task_group"):
         SovietNavalMaintenanceLedger([*history["entries"][:history["cursor"]], entry])
+    if kind in (SOVIET_NAVAL_MAINTENANCE, RIVER_OPERATION, "reinforcement_arrival"):
+        supply_balances([*history["entries"][:history["cursor"]], entry])
     if kind == "ground_overrun" and {"opening_shock_ase", "july_shock"} & entry["payload"]["review"].keys():
         opening_shock_usage([*history["entries"][:history["cursor"]], entry])
-    if kind in (*FACILITY_COUNTER_EVENTS, "naval_spotting", "coastal_watch", "naval_nim", "nim_contact"):
+    if kind == "ground_overrun" and entry["payload"].get("organic_defence"):
         validate_facility_history([*history["entries"][:history["cursor"]], entry])
+    if kind in (*FACILITY_COUNTER_EVENTS, ENGINEERING_EVENT, NAVAL_ICE_REVIEW, NAVAL_DISPERSAL, "naval_spotting", "coastal_watch", "naval_nim", "nim_contact"):
+        validate_facility_history([*history["entries"][:history["cursor"]], entry])
+    from game.target_aa import modes_in_entry, validate_mode_history
+
+    if modes_in_entry(entry)[1]:
+        validate_mode_history([*history["entries"][:history["cursor"]], entry])
+    if kind == FORMATION_EVENT:
+        validate_formation_history([*history["entries"][:history["cursor"]], entry])
+    if kind in ("naval_refuel", "naval_port_service"):
+        supply_balances([*history["entries"][:history["cursor"]], entry])
+    if kind == ARCTIC_TURNAROUND:
+        supply_balances([*history["entries"][:history["cursor"]], entry])
     if kind in (NORWAY_SSF_LOSS, "turn_advance"):
         norway_ssf_pending([*history["entries"][:history["cursor"]], entry])
     if kind == "coastal_supply" and entry["payload"]["operation"] == "gsp":
         supply_balances([*history["entries"][:history["cursor"]], entry])
+    if kind == RESOURCE_EVENT:
+        records = [*history["entries"][:history["cursor"]], entry]
+        supply_balances(records)
+        if entry["payload"]["operation"] == "rail":
+            CapacityLedger(records)
+    if kind == TERMINAL_TRANSIT and entry["payload"]["operation"] != "lost":
+        CapacityLedger([*history["entries"][:history["cursor"]], entry])
     if kind == "swedish_transit":
         supply_balances([*history["entries"][:history["cursor"]], entry])
     if kind == SOVIET_FACTORY_COMMISSION:
@@ -5866,15 +9169,21 @@ def append_event(history, kind, payload, description):
     if kind == NATIONAL_SURRENDER:
         records = [*history["entries"][:history["cursor"]], entry]
         validate_government_history(records)
+        validate_finnish_decision_history(records)
         if closed_replacement_nation(entry["payload"]):
             replacement_history(records)
             air_replacement_history(records)
-    if kind == ROMANIAN_DEFECTION:
+    if kind in DEFECTION_NAMES:
         records = [*history["entries"][:history["cursor"]], entry]
-        romanian_campaign_state(records)
+        if kind == FINNISH_DECISION:
+            validate_finnish_decision_history(records)
+        else:
+            romanian_campaign_state(records)
         if entry["payload"].get("result") == "defected":
             replacement_history(records)
             air_replacement_history(records)
+    if kind == FINNISH_RETREAT:
+        validate_finnish_decision_history([*history["entries"][:history["cursor"]], entry])
     if kind == STRATEGIC_STRIKE or kind in OTHER_ENGINEERING_EVENTS:
         validate_strategic_history([*history["entries"][:history["cursor"]], entry])
     if kind in (STACK_REVEAL, SOVIET_SPECIAL_ACTION):
@@ -5901,8 +9210,10 @@ def append_event(history, kind, payload, description):
                 replacement_history(records)
         infantry_air_stock(records)
     if kind in (CAPACITY_EVENT, SOVIET_RAIL_CAPTURE, SOVIET_RAIL_TRANSFER, SOVIET_FACTORY_EVACUATION,
-                SOVIET_FACTORY_CAPTURE, "rail_move", WATER_MOVE, WATER_CARGO):
+                SOVIET_FACTORY_CAPTURE, STRATEGIC_RAIL_MOVE, "rail_move", WATER_MOVE, WATER_CARGO):
         CapacityLedger([*history["entries"][:history["cursor"]], entry])
+    if kind in STRATEGIC_EVENTS:
+        validate_strategic_map_history([*history["entries"][:history["cursor"]], entry])
     if kind in WATER_EVENTS:
         records = [*history["entries"][:history["cursor"]], entry]
         WaterLedger(records)
@@ -5910,6 +9221,13 @@ def append_event(history, kind, payload, description):
             supply_balances(records)
     if kind == FIELD_EVENT or kind == "turn_advance" and "field_decay" in entry["payload"]:
         field_fortifications([*history["entries"][:history["cursor"]], entry])
+    if kind in (SUPPLY_PROFILE, SUPPLY_FUND, SUPPLY_RAIL, SUPPLY_USE):
+        records = [*history["entries"][:history["cursor"]], entry]
+        SupplyProfileLedger(records)
+        if kind == SUPPLY_RAIL:
+            CapacityLedger(records)
+        if kind in (SUPPLY_FUND, SUPPLY_USE):
+            supply_balances(records)
     history["entries"][history["cursor"]:] = [entry]
     history["cursor"] += 1
 
@@ -5989,6 +9307,11 @@ def river_hull_history(entries):
 
 
 def validate_facility_history(entries):
+    from game.regional_ice import pending_regional_rolls, regional_markers, regional_timing
+    from game.sea_ice import regional_conditions
+    from game.target_aa import organic_recovery_limit
+    validate_project_history(entries)
+    FortificationLedger(entries)
     if any(entry["kind"] in (RIVER_DAMAGE, RIVER_REPAIR, RIVER_OPERATION) for entry in entries):
         river_hull_history(entries)
     bases, groups = {}, {}
@@ -5999,34 +9322,183 @@ def validate_facility_history(entries):
     nim = NavalIntelligenceContacts()
     port_damage = PortDamage()
     yard_strikes = []
-    airborne_plans, airborne_landings, declared_attacks = {}, {}, {}
+    airborne_landings, declared_attacks = {}, {}
+    river_landings, glider_flights = {}, []
     surprise_attacks = set()
     anchors, edges, visited = {}, {}, {}
     spotted_attempts = set()
     spotted_groups, failed_spotters, engagements = set(), set(), {}
+    division_engagements, actual_spotters, pending_screens = {}, defaultdict(set), set()
+    carrier_sorties, carrier_turnarounds = {}, {}
     evaded_attacks = set()
     naval_support, sailing_legs, coastal_responses = {}, {}, set()
     search_by_zone, port_fuel, legacy_port_fuel, port_cargo = {}, {}, {}, {}
+    floatplane_rows = defaultdict(list)
     landed_cargo = set()
+    beach_committed = set()
     scattered = set()
     cas_sides = {}
-    ice_by_site, ice_checks = {}, set()
-    port_work = []
+    ice_by_site, ice_checks, persistent_ice, sea_variation_windows = {}, set(), set(), set()
+    winter_lines, icebreakers = defaultdict(dict), {}
+    submarine_states, submarine_pairs, submarine_rows, dispersals, extended_by_segment = {}, {}, [], {}, {}
     dkm_departures = {}
+    ground_arrivals = set()
+    naval_commissioned = False
+    readiness_orders = set()
+    port_restorations = {}
+    shipping_captures, shipping_releases = {}, set()
 
     def has_contact(turn, side, group):
         key = turn, side, group
         state = groups.get(group, (None, {}))[1]
         return (key in spotted_groups or key in evacuation_contacts and evacuation_contacts[key] == state.get("site")
-                or watchers.spotted(side, group) or nim.spotted(turn, side, group))
+                or watchers.spotted(side, group) or nim.spotted(turn, side, group)
+                or group in shadow_contacts(submarine_rows, list(turn), side))
 
-    for entry in entries:
+    for index, entry in enumerate(entries):
         kind = entry["kind"]
+        payload = entry.get("payload")
+        if kind == OB_NAVAL_READINESS:
+            opening_id = payload["opening_id"]
+            if opening_id in readiness_orders:
+                raise ValueError("Each published opening readiness order may be recorded only once.")
+            readiness_orders.add(opening_id)
+        if kind in ("combat_losses", "combat_retreat", "combat_decisive", "ground_overrun") and (organic := payload.get("organic_defence")):
+            limit = organic_recovery_limit(entries[:index], tuple(organic["site"]), organic["side"],
+                                           payload["before_turn"]["game_turn"])
+            if limit != organic["recovery_limit"]:
+                raise ValueError("Organic AA ground strength must use the recorded destruction and recapture history.")
         coastal_supply.apply(kind, entry.get("payload"))
         watchers.apply(entry)
-        if kind != "nim_contact":
+        if kind not in ("nim_contact", SUBMARINE_PATROL, AIR_ASW):
             nim.apply(entry)
-        if kind in ("sea_ice_review", "sea_ice_thaw"):
+        if kind == CARRIER_AIR or kind == AIR_RECOVERY and entry["payload"].get("deck"):
+            row = entry["payload"]
+            evidence = row.get("deck", row)
+            gid = evidence["group_id"]
+            if groups.get(gid) != (row["side"], evidence["before_group"]) or gid in engagements:
+                raise ValueError("Carrier operations must use the ship's live task group outside surface combat.")
+            if kind == CARRIER_AIR and row.get("shore_ready"):
+                prior = next((item["payload"] for item in reversed(entries[:index])
+                              if item["kind"] == "air_readiness" and item["payload"]["player_turn"] == row["window"][:2]
+                              and item["payload"]["side"] == row["side"]
+                              and item["payload"]["site"] == row["shore"]["hex_key"]), {})
+                if not any(item["unit_id"] == row["aircraft"] and to_fraction(item["wings"]) == to_fraction(row["wings"])
+                           for item in prior.get("aircraft", ())):
+                    raise ValueError("Only the current shore readiness review can transfer to the deck.")
+            if kind == CARRIER_AIR and row["operation"] == "turnaround":
+                from rules.naval_air_spotting import BANDS
+
+                stamp = tuple(row["window"][:2]), row["aircraft"]
+                sortie = carrier_sorties.get(stamp)
+                flight = naval_flights(sortie["payload"])[row["aircraft"]] if sortie else None
+                if (not sortie or sortie["action_id"] != row["sortie"] or stamp in carrier_turnarounds
+                        or flight["carrier"]["ship"] != row["ship"]):
+                    raise ValueError("Recover once from the most recent recorded carrier strike.")
+                plane = flight["aircraft"]
+                if (plane["type"] not in ("A", "D") or to_fraction(row["range"]) !=
+                        to_fraction(plane["range"]) * to_fraction(BANDS[plane["band"]][0])):
+                    raise ValueError("Only a qualifying Type A or D sortie can turn around at this operating range.")
+                carrier_turnarounds[stamp] = entry["action_id"]
+            groups[gid] = row["side"], evidence["after_group"]
+        elif kind == ARCTIC_TURNAROUND:
+            row = entry["payload"]
+            prior = entries[:index]
+            used = guided_aircraft_used(prior, row["window"])
+            cleared = cleared_turnarounds(prior, row["window"])
+            for change in row["counter_changes"]:
+                uid, aircraft = change["unit_id"], change["before"]
+                last = aircraft.get("last_air_mission") or {}
+                this_turn = last.get("player_turn") == row["window"][:2]
+                other_sortie = this_turn and last.get("kind") != "interception"
+                if (uid in cleared or this_turn and last.get("kind") == "transfer"
+                        or int(other_sortie or uid in used) + interception_count(prior, row["window"], uid) != 1):
+                    raise ValueError("Fund only one extra sortie after exactly one completed operation.")
+        elif kind == PORT_SHIPPING:
+            row = entry["payload"]
+            site, side = tuple(row["site"]), row["side"]
+            if row["operation"] == "resolve":
+                capture = port_capture(entries[:index], site)
+                token = site, row["capture_id"]
+                if (not capture or capture[:2] != (row["capture_id"], side) or capture[2] > tuple(row["window"][:2])
+                        or token in shipping_captures or anchors.get(site) != row["zone"]
+                        or anchors.get(tuple(row["anchor"])) != row["zone"]):
+                    raise ValueError("Resolve shipping once for its current capture and reviewed sea zone.")
+                opponent = "allied" if side == "axis" else "axis"
+                before, after = row["before_groups"], row["after_groups"]
+                if (any(groups.get(gid) != (opponent, state) or gid in engagements for gid, state in before.items())
+                        or any(gid in groups for gid in after.keys() - before.keys())):
+                    raise ValueError("Captured shipping must leave its recorded enemy manifests.")
+                for gid in before:
+                    groups.pop(gid)
+                    sailing_legs.pop(gid, None)
+                groups.update((gid, (opponent, state)) for gid, state in after.items())
+                shipping_captures[token] = entry["action_id"], capture[2][0], row
+            else:
+                recorded = shipping_captures.get((site, row["capture_id"]))
+                if (not recorded or recorded[0] != row["source_id"] or recorded[0] in shipping_releases
+                        or recorded[2]["side"] != side or row["window"][0] < recorded[1] + 6):
+                    raise ValueError("Release each transport prize once, at least six Game Turns after capture.")
+                _, _, prizes, _ = shipping_outcomes(recorded[2])
+                changes = row["counter_changes"]
+                if (list(prizes) != [change["unit_id"] for change in changes]
+                        or any(change["after"] != released_shipping(prize, tuple(row["destination"]),
+                                                                    change["after"]["stack_order"])
+                               for change, prize in zip(changes, prizes.values()))):
+                    raise ValueError("Released ships must match the captured transport prizes.")
+                shipping_releases.add(recorded[0])
+        elif kind == PORT_RESTORATION:
+            row = entry["payload"]
+            site = tuple(row["site"])
+            capture = port_capture(entries[:index], site)
+            token = site, row["capture_id"], row["operation"]
+            if (not capture or capture[:2] != (row["capture_id"], row["side"]) or capture[2] >= tuple(row["window"][:2])
+                    or row["operation"] != "supply" and token in port_restorations):
+                raise ValueError("Each captured-port roll and damage allocation belongs to its current capture.")
+            if row["operation"] == "demolition" and row["outcome"] == "destroyed":
+                port_damage.record_destruction(site, row.get("hits"))
+            elif row["operation"] == "allocate_demolition":
+                rolled = port_restorations.get((site, row["capture_id"], "demolition"), {})
+                amount = sum(row["allocations"].values())
+                if row.get("reviewed_destroyed"):
+                    printed = PORT_BASING_CAPACITY.get(rolled.get("port_type"), 0)
+                    if (rolled.get("outcome") != "destroyed" or rolled.get("hits") is not None or set(row["allocations"]) != {"Port"}
+                            or amount < Fraction(printed * 9, 10)):
+                        raise ValueError("Record a reviewed repair-hit count that leaves a destroyed port at residual capacity.")
+                    port_damage.destroyed.discard(site)
+                elif rolled.get("outcome") != "hits" or rolled["hits"] != amount:
+                    raise ValueError("Allocate exactly the hits rolled for this port and its facilities.")
+                port_damage.apply_ordinary(site, row["allocations"].get("Port", 0))
+            port_restorations[token] = row
+        elif kind == "naval_task_group":
+            row = entry["payload"]
+            for variation in row.get("sea_variations", ()):
+                stamp = tuple(row["window"]), variation["subzone"]
+                if stamp in sea_variation_windows:
+                    raise ValueError("Roll each sea subzone only once per naval movement segment.")
+                sea_variation_windows.add(stamp)
+        if kind == "regional_ice_roll":
+            row = entry["payload"]
+            regional_timing(entries[:index], row["turn"], row["region"], row["direction"], row["climate"],
+                            row["arctic_entry_confirmed"])
+        elif kind == "regional_ice_apply":
+            row = entry["payload"]
+            roll = pending_regional_rolls(entries[:index], row["game_turn"]).get(row["region"])
+            if (roll is None or row["roll_id"] != roll["roll"]["roll_id"]
+                    or any(row[field] != roll[field] for field in ("direction", "allowance", "unit"))):
+                raise ValueError("Regional ice resolution must match its unspent roll.")
+            active = regional_markers(entries[:index])
+            coverage = {tuple(site["site"]) for markers in active.values() for marker in markers.values() for site in marker["sites"]}
+            for marker in row["markers"]:
+                recorded = active[row["region"]].get(marker["name"])
+                if row["direction"] == "retreat" and recorded != marker:
+                    raise ValueError("Remove only the matching recorded regional marker.")
+                if row["direction"] == "advance" and (recorded or any(tuple(site["site"]) in coverage for site in marker["sites"])):
+                    raise ValueError("Regional ice advance cannot reuse an active marker or its hexes.")
+            projected = regional_conditions(row)
+            persistent_ice.update(projected)
+            ice_by_site.update({site: (row["game_turn"], condition) for site, condition in projected.items()})
+        elif kind in ("sea_ice_review", "sea_ice_thaw"):
             row = entry["payload"]
             site = tuple(row["site"])
             if kind == "sea_ice_thaw" and ice_by_site.get(site, (None, None))[1] not in FULL_ICE:
@@ -6037,22 +9509,64 @@ def validate_facility_history(entries):
             for check in row["checks"]:
                 stamp = tuple(row["window"]), check["unit_id"]
                 when, condition = ice_by_site.get(tuple(check["site"]), (None, None))
-                if stamp in ice_checks or when != row["window"][0] or condition not in FULL_ICE:
+                persistent = tuple(check["site"]) in persistent_ice and when is not None and when <= row["window"][0]
+                if stamp in ice_checks or (when != row["window"][0] and not persistent) or condition not in FULL_ICE:
                     raise ValueError("Check survival only once each movement window on recorded full ice.")
                 ice_checks.add(stamp)
         elif kind == "airborne_plan":
+            validate_airborne_plan_registration(entries[:index], entry["payload"])
+        elif kind == "reinforcement_arrival" and "naval_commission" in entry["payload"]:
+            if naval_commissioned:
+                raise ValueError("DD Strashny can only be commissioned once.")
+            naval_commissioned = True
+        elif kind == "reinforcement_arrival" and "ground_schedule" in entry["payload"]:
+            schedule = entry["payload"]["ground_schedule"]
+            stamp = schedule["nation"], tuple(schedule["due"]), " ".join(schedule["reference"].casefold().split())
+            if stamp in ground_arrivals:
+                raise ValueError("This ground OB slot has already arrived.")
+            ground_arrivals.add(stamp)
+        elif kind == "reinforcement_arrival" and "airborne_arrival" in entry["payload"]:
             row = entry["payload"]
-            airborne_plans[row["unit_id"]] = row
+            prepared = row["arrival_supply"]["prepared"]
+            if not any(option["reference"] == row["airborne_arrival"] and option["face"] == prepared["active_face"]
+                       for option in reinforcement_options(entries[:index], row["side"], row["window"][0], prepared["type_id"])):
+                raise ValueError("The arrival must match one unused airborne reinforcement of this type and turn.")
         elif kind == "airborne_drop":
             row = entry["payload"]
+            if supply := row.get("tug_supply"):
+                if supply["amount"] > air_supply_available(entries[:index], row["side"], supply["nation"], "",
+                                                             tuple(supply["origin"]), row["window"][:2], "gsp"):
+                    raise ValueError("A glider tug cannot spend GSPs unavailable at the start of its turn.")
+            if crash := row.get("crash_capture"):
+                previous = entries[index - 1] if index else {}
+                if previous.get("action_id") != crash or not airborne_crash_capture(previous, row["site"], row["side"]):
+                    raise ValueError("A crash landing must immediately follow its recorded airbase capture.")
+            if (glider := row.get("glider")) and not row.get("tug_lost"):
+                due = glider_recovery_slots(glider_flights, row["side"], row["window"][0],
+                                            to_fraction(glider["glider_wings"]))
+                if due != row["glider_recovery_turn"] or row["counter_changes"][2]["before"].get(
+                        "glider_recovery_turn", 0) > row["window"][0]:
+                    raise ValueError("The glider must be recovered at the recorded Game Turn rate before it can fly again.")
+                glider_flights.append(entry)
             change = row["counter_changes"][0]
             uid = change["unit_id"]
             airborne_landings[uid] = row["side"], (change["after"] or {}).get("airborne_landing")
             if row["planned"]:
-                plan = airborne_plans.pop(uid, {})
-                if (not plan or plan["side"] != row["side"] or plan["site"] != row["site"]
-                        or plan["window"][0] != row["window"][0] - 1):
+                batch = row.get("batch", {})
+                prefix = entries[:index - batch.get("index", 0)]
+                planned_at, plan = active_plans(prefix, row["side"], row["window"][0]).get(
+                    row.get("plan_id") or uid, (None, {}))
+                if (not plan or bool(formation_identity(plan)) != bool(batch)
+                        or assigned_drop_sites(prefix, plan, row["window"][:2]).get(uid) != tuple(row["site"])):
                     raise ValueError("Hostile parachute landings must use their preceding friendly Initial Phase plan.")
+                from game.airborne import assigned_airborne_attacked
+
+                if assigned_airborne_attacked(entries[:index], planned_at, plan, uid, tuple(change["before"]["hex_key"]), row["window"]):
+                    raise ValueError("Enemy ground combat cancelled this airborne plan before the recorded landing.")
+        elif kind == RIVER_CARGO and entry["payload"]["operation"] == "land":
+            row = entry["payload"]
+            change = row["counter_changes"][0]
+            river_landings[change["unit_id"]] = row["side"], change["after"]["river_landing"]
         elif kind == "combat_declaration":
             state = entry["payload"]["after_turn"]
             player_turn = [state["game_turn"], state["player_turn_index"]]
@@ -6067,22 +9581,40 @@ def validate_facility_history(entries):
                 raise ValueError("Tactical surprise must match its declaration and can be rolled only once per attack.")
             if kind == "airborne_surprise":
                 uid = row["unit_id"]
-                landing_side, landing = airborne_landings.get(uid, (None, None))
-                if (landing_side != side or uid not in attack["attacker_ids"]
-                        or surprise_modifier(landing, row["window"]) != row["modifier"]):
-                    raise ValueError("Airborne surprise must match a participating airborne landing.")
+                if row.get("basis") == "reviewed_amphibious":
+                    if uid not in attack["attacker_ids"] or AMPHIBIOUS_SURPRISE.get(row.get("landing_kind")) != row["modifier"]:
+                        raise ValueError("Reviewed amphibious surprise must identify a participating landing force.")
+                elif row.get("basis") == "amphibious":
+                    landing_side, landing = river_landings.get(uid, (None, {}))
+                    expected = (4 if landing.get("follow_through") == row["site"] else
+                                3 if uid in attack["attacker_ids"] and landing.get("target") == row["site"] else None)
+                    if landing_side != side or landing.get("player_turn") != turn or row["modifier"] != expected:
+                        raise ValueError("Amphibious surprise must match its recorded landing and attack.")
+                else:
+                    landing_side, landing = airborne_landings.get(uid, (None, None))
+                    if (landing_side != side or uid not in attack["attacker_ids"]
+                            or surprise_modifier(landing, row["window"]) != row["modifier"]):
+                        raise ValueError("Airborne surprise must match a participating airborne landing.")
             else:
                 participants = row["commando_sp"].keys()
                 attackers = set(attack["attacker_ids"])
                 if not participants <= attackers or row["alone"] != (participants == attackers):
                     raise ValueError("Commandos contributing to surprise must belong to the declared attack.")
             surprise_attacks.add(attack_id)
+        elif kind == CARPET:
+            row = entry["payload"]
+            attack, turn, side = declared_attacks.get(row["attack_id"], ({}, None, None))
+            if (attack.get("target_hex") != row["site"] or turn != row["window"][:2] or side != row["side"]
+                    or any(change["unit_id"] not in attack["attacker_ids"] for change in row["friendly_losses"])):
+                raise ValueError("Carpet effects must match the declared ground attack and its attacking counters.")
         elif kind == "close_air_support":
             row = entry["payload"]
             seen = cas_sides.setdefault((tuple(row["window"][:2]), row["attack_id"]), set())
-            if row["side"] in seen or row["side"] == row["phasing"] and seen:
-                raise ValueError("CAS pools are recorded once per side, with the phasing side first.")
-            seen.add(row["side"])
+            designation = (row["side"], night_formation(row.get("defense"), resolved=True))
+            if designation in seen or (not row.get("combat_mission") and row["side"] == row["phasing"]
+                                      and any(side != row["phasing"] for side, _ in seen)):
+                raise ValueError("Each side records separate daylight and night CAS pools, with the phasing side first.")
+            seen.add(designation)
         elif kind == RIVER_SUPPORT:
             row = entry["payload"]
             attack, turn, side = declared_attacks.get(row["attack_id"], ({}, None, None))
@@ -6096,7 +9628,16 @@ def validate_facility_history(entries):
             if group in engagements or groups.get(group) != (opponent, row["before_group"]):
                 raise ValueError("The coastal salvo must follow the current opposing task-group state.")
             groups[group] = opponent, row["after_group"]
-        elif kind in ("airbase_operation", "airbase_strike"):
+        elif kind in ("airbase_operation", "airbase_strike") or kind == ENGINEERING_EVENT and "after_base" in entry["payload"]:
+            if kind == ENGINEERING_EVENT and (landing := entry["payload"].get("glider_landing")):
+                work = entry["payload"]
+                uid = work["counter_changes"][0]["unit_id"]
+                source = next((item["payload"] for item in entries[:index]
+                               if item["action_id"] == landing and item["kind"] == "airborne_drop"), None)
+                if (not source or not source.get("glider") or source["result"] != "normal" or source["occupied"]
+                        or source["site"] != work["site"] or source["window"] != work["window"]
+                        or source["side"] != work["side"] or source["counter_changes"][0]["unit_id"] != uid):
+                    raise ValueError("An immediate airstrip requires the same engineer's successful glider landing at this site.")
             row = entry["payload"]
             site = tuple(row["site"])
             if site in bases and row["before_base"] != bases[site]:
@@ -6104,6 +9645,185 @@ def validate_facility_history(entries):
             bases[site] = row["after_base"]
         elif kind == "sea_route_review":
             apply_sea_route_review(anchors, edges, entry["payload"])
+        elif kind == NAVAL_ICE_REVIEW:
+            row = entry["payload"]
+            if row["operation"] == "winter_line":
+                site, zone = tuple(row["site"]), row["zone"]
+                reviews = winter_lines[row["window"][0]]
+                if anchors.get(site) != zone or zone in reviews:
+                    raise ValueError("Review each W-line zone once per Game Turn at its recorded anchor.")
+                reviews[zone] = site
+            else:
+                icebreaker_review(icebreakers, row)
+        elif kind == AIR_ASW:
+            row = entry["payload"]
+            uid, aircraft = row["uid"], row["aircraft"]
+            before = row["before_patrol"]
+            partner = row.get("partner")
+            if (submarine_states.get(uid) != before or uid in submarine_pairs.values()
+                    or submarine_pairs.get(uid) != (partner["uid"] if partner else None)
+                    or partner and submarine_states.get(partner["uid"]) != partner["before"]
+                    or row["zone"] not in submarine_coverage({**before, "reduced": False} if partner else before, edges)):
+                raise ValueError("The air mission must match the currently reviewed submarine patrol.")
+            if "winter_line" in row:
+                game_turn = row["window"][0]
+                if row["winter_line"] is not (row["zone"].upper() in winter_lines[game_turn]):
+                    raise ValueError("Air ASW must use the recorded W-line zone for this Game Turn.")
+            if reduced := row.get("reduced_station"):
+                if (anchors.get(tuple(reduced["site"])) != reduced["zone"]
+                        or reduced["zone"] not in submarine_coverage(before, edges)):
+                    raise ValueError("The new reduced station must lie in the flotilla's original patrol area.")
+            group_id = row.get("group_id")
+            if group_id:
+                side, group = groups.get(group_id, (None, None))
+                if (not group or side != row["side"] or group["port"] or not group["members"] or
+                        "Convoy" not in group["kind"] or group["zone"] != row["zone"] or group["site"] != row["site"]):
+                    raise ValueError("The air escort must join its recorded convoy in the patrol zone.")
+                if any(prior["operation"] == "attack" and patrol_members(prior) & patrol_members(row) and prior.get("group_id") == group_id
+                       and prior["window"] == row["window"] and prior.get("mover") == row["mover"] for prior in submarine_rows):
+                    raise ValueError("Air escort ASW resolves before the submarine fires.")
+            elif row["zone"] != before["zone"] or row["site"] != before["site"]:
+                raise ValueError("An air sweep must use the reviewed submarine station.")
+            prior_air = [prior for prior in submarine_rows if prior["operation"] == AIR_ASW
+                         and prior["aircraft"] == aircraft and prior["window"][:2] == row["window"][:2]]
+            deck = row.get("carrier")
+            if prior_air and bool(prior_air[0].get("carrier")) != bool(deck):
+                raise ValueError("Keep the original launch source for the ongoing ASW sortie.")
+            if deck:
+                carrier_group = deck["group_id"]
+                initial = prior_air[0]["carrier"]["launch"] if prior_air else deck["origin"]
+                start = prior_air[-1]["carrier"]["station"] if prior_air else initial
+                prior_distance = prior_air[-1]["distance"] if prior_air else 0
+                if (groups.get(carrier_group) != (row["side"], deck["before_group"]) or carrier_group in engagements
+                        or deck["launch"] != initial or prior_air and deck["ship"] != prior_air[0]["carrier"]["ship"]
+                        or deck.get("launch_cost", 1) != int(not prior_air)
+                        or row["distance"] != prior_distance + deck["leg_distance"]
+                        or (deck["leg_distance"] == 0) != (start == deck["station"])
+                        or tuple(deck["station"]) in anchors and anchors[tuple(deck["station"])] != row["zone"].upper()):
+                    raise ValueError("Use the live carrier, one launch debit, and the recorded ASW flight path.")
+                groups[carrier_group] = row["side"], deck["after_group"]
+            if prior_air:
+                last = prior_air[-1]
+                if (last["group_id"] != group_id or last["band"] != row["band"]
+                        or any(prior["zone"] == row["zone"] and (not group_id or patrol_members(prior) & patrol_members(row)) for prior in prior_air)
+                        or not group_id and not edges.get(frozenset((last["zone"], row["zone"])))):
+                    raise ValueError("Keep the same ASW sortie and review each new sea zone once.")
+            survivor = survivor_patrol(row)
+            if row.get("survivor_leg") != (patrol_group_leg(entries[:index], group_id, survivor, edges) if survivor else None):
+                raise ValueError("The surviving flotilla must keep the same contact through the current transit.")
+            update_pair(submarine_pairs, submarine_states, row)
+            submarine_rows.append(row)
+            nim.apply(entry)
+        elif kind == SUBMARINE_PATROL:
+            from game.sea_ice import _conditions as submarine_ice_conditions
+
+            row = entry["payload"]
+            uid, operation = row["uid"], row["operation"]
+            before, after = row["before_patrol"], row["after_patrol"]
+            if submarine_states.get(uid) != before:
+                raise ValueError("The submarine operation must follow the recorded patrol state.")
+            if operation == "coordinate":
+                peer = row["partner"]
+                members = patrol_members(row)
+                ice = submarine_ice_conditions(entries[:index], row["window"][0])
+                if (members & (submarine_pairs.keys() | set(submarine_pairs.values()))
+                        or submarine_states.get(peer["uid"]) != peer["before"]
+                        or not coordination_open(submarine_rows, members, row["window"])
+                        or any(ice.get(tuple(state["home"])) == "coastal" for state in (before, peer["before"]))):
+                    raise ValueError("Coordinate eligible reduced flotillas when they first share a patrol zone.")
+            elif operation == "consolidate":
+                loss, lost_patrol = next(((prior, old) for prior in reversed(submarine_rows)
+                                          if prior["operation"] in ("asw", AIR_ASW)
+                                          for member, old, new in patrol_updates(prior) if member == uid and new is None),
+                                         (None, None))
+                if (not loss or row["lost"] != loss["window"] or row["side"] != lost_patrol["side"]
+                        or any(prior["uid"] == uid and prior["operation"] == "consolidate" for prior in submarine_rows)):
+                    raise ValueError("Consolidate only the first recorded loss of a flotilla.")
+                lost = next(change["before"] for change in loss["counter_changes"] if change["unit_id"] == uid)
+                returned = row["counter_changes"][0]["after"]
+                may_change = {"hex_key", "stack_order"}
+                if not lost_patrol["reduced"]:
+                    may_change.update(("active_face", "face_assignment", "image_path"))
+                    if lost["active_face"] == returned["active_face"]:
+                        raise ValueError("A consolidated full-strength loss returns on its reduced face.")
+                if any(lost.get(key) != returned.get(key) for key in lost.keys() | returned.keys() if key not in may_change):
+                    raise ValueError("The surviving submarines return on their recorded reduced face.")
+            elif operation in ("deploy", "return"):
+                if operation == "deploy" and before and (before["active"] or row["window"][:2] < before["refit_release"]):
+                    raise ValueError("Complete refit before redeploying an SSF.")
+                origin = tuple(after["home"] if operation == "deploy" else before["site"])
+                destination = tuple(after["site"])
+                route = after["route"] if operation == "deploy" else row["return_route"]
+                ice = submarine_ice_conditions(entries[:index], row["window"][0])
+                if (operation == "deploy" and ice.get(origin) == "coastal"
+                        or operation == "return" and ice.get(tuple(before["home"])) == "coastal"
+                        and destination != tuple(before["home"])):
+                    raise ValueError("A frozen home port closes submarine departures and requires recall to that port.")
+                if anchors.get(origin) != route[0] or anchors.get(destination) != route[-1]:
+                    raise ValueError("A submarine route requires reviewed sea-zone anchors.")
+                require_reviewed_route(origin, destination, route, anchors, edges)
+            else:
+                group_id = row["group_id"]
+                side, group = groups.get(group_id, (None, None))
+                friendly = operation == "replenish"
+                partner = row.get("partner")
+                if not friendly and (uid in submarine_pairs.values()
+                        or submarine_pairs.get(uid) != (partner["uid"] if partner else None)
+                        or partner and submarine_states.get(partner["uid"]) != partner["before"]):
+                    raise ValueError("Resolve the encounter against the active coordinated patrol.")
+                coverage_patrol = {**before, "reduced": False} if partner else before
+                if (not group or (side == before["side"]) != friendly or group != row["before_group"]
+                        or row["zone"] not in submarine_coverage(coverage_patrol, edges) or group_id in engagements):
+                    raise ValueError("The submarine encounter must match the opposing group and reviewed patrol coverage.")
+                if "winter_line" in row:
+                    game_turn = row["window"][0]
+                    if row["winter_line"] is not (row["zone"].upper() in winter_lines[game_turn]):
+                        raise ValueError("The submarine encounter must use the recorded W-line zone for this Game Turn.")
+                    if operation == "attack":
+                        ice = submarine_ice_conditions(entries[:index], game_turn)
+                        if ice.get(tuple(group["site"])) in (*FULL_ICE, "coastal"):
+                            raise ValueError("A submarine cannot attack iced-up ships.")
+                if friendly and has_contact(tuple(row["window"][:2]), "allied" if side == "axis" else "axis", group_id):
+                    raise ValueError("The replenishing ship's group must be unspotted.")
+                if operation == "asw" and after and after["site"] != before["site"] and (
+                        before["mode"] == "forward" or anchors.get(tuple(after["site"])) != after["zone"]
+                        or after["zone"] not in submarine_coverage(before, edges)):
+                    raise ValueError("Choose the reduced flotilla's new station inside its original patrol zone.")
+                survivor = survivor_patrol(row)
+                if row.get("survivor_leg") != (patrol_group_leg(entries[:index], group_id, survivor, edges) if survivor else None):
+                    raise ValueError("The surviving flotilla must keep the same contact through the current transit.")
+                legs = contact_legs(submarine_rows, uid, group_id, row["window"], row["mover"], row.get("leg"))
+                if any(patrol_members(prior) & patrol_members(row) and prior.get("group_id") == group_id and prior["window"] == row["window"]
+                       and prior["operation"] == operation and prior.get("mover") == row["mover"]
+                       and (operation == "attack" or prior.get("leg") in legs) for prior in submarine_rows):
+                    raise ValueError("A submarine contact or attack has already been resolved for this movement.")
+                if not friendly:
+                    matching = {prior["operation"]: prior for prior in submarine_rows if patrol_members(prior) & patrol_members(row)
+                                and prior.get("group_id") == group_id and prior["window"] == row["window"]
+                                and prior.get("mover") == row["mover"] and prior.get("leg") in legs}
+                    intel = nim.submarine_contact(row["window"], side, patrol_members(row)) if row["zone"] == before["zone"] else None
+                    if row.get("nim_contact") != intel or intel and operation == "detect":
+                        raise ValueError("Apply the live submarine intelligence contact only at its reviewed station.")
+                    detected = matching.get("detect", {}).get("result") == "S" or bool(intel)
+                    asw = matching.get("asw", {}).get("result")
+                    if ("evade" in matching or operation in ("evade", "asw") and not detected
+                            or operation == "spot" and detected or operation == "shadow" and (detected or "attack" in matching)
+                            or operation == "attack" and ("shadow" in matching or detected and asw not in ("F", "F*"))):
+                        raise ValueError("Submarine contact decisions must follow the recorded detection and ASW order.")
+                    if operation == "attack":
+                        multiplier = min((to_fraction(prior["effect"]["torpedo_multiplier"]) for prior in submarine_rows
+                                          if prior["operation"] == AIR_ASW and patrol_members(prior) & patrol_members(row)
+                                          and prior["window"] == row["window"] and prior["mover"] == row["mover"]
+                                          and (prior["group_id"] == group_id or prior["group_id"] is None and prior["zone"] == row["zone"])),
+                                         default=1)
+                        if not multiplier or to_fraction(row.get("air_asw_multiplier", 1)) != multiplier:
+                            raise ValueError("Submarine fire must retain the applicable Air ASW suppression.")
+                groups[group_id] = side, row["after_group"]
+            update_pair(submarine_pairs, submarine_states, row)
+            submarine_rows.append(row)
+            nim.apply(entry)
+        elif kind == STRATEGIC_REVIEW and (anchor := port_anchor(entry["payload"])):
+            anchors[anchor[0]] = anchor[1]
         elif kind == "naval_task_group":
             row = entry["payload"]
             check_dkm_departure(dkm_departures, row.get("dkm"), row["window"][0])
@@ -6112,12 +9832,60 @@ def validate_facility_history(entries):
                 dkm_departures.update(dict.fromkeys(row["after_group"]["members"], row["window"][0]))
             group = row["group_id"]
             previous = groups.get(group)
+            joint = row.get("joint_sailing")
+            if joint and joint["index"] == 0:
+                allied_groups = [groups.get(uid) for uid in joint["groups"]]
+                if any(state is None or state[0] != row["side"] for state in allied_groups):
+                    raise ValueError("Only an intact friendly task group may join the shared leg.")
+                if not previous[1]["port"] and any(state["fuel"] == 0 for _, state in allied_groups):
+                    raise ValueError("Fuel-depleted emergency returns require a separate direct leg.")
+                # Review the full planned route, then replay where the shared leg stopped.
+                destination = tuple(joint["destination"])
+                for _, state in allied_groups:
+                    require_reviewed_route(tuple(state["site"]), destination, joint["zones"], anchors, edges)
+                hostile = {state["zone"].upper() for side, state in groups.values()
+                           if side != row["side"] and not state["port"] and state["members"]}
+                if any("Convoy" in state["kind"] for _, state in allied_groups):
+                    for uid, patrol in submarine_states.items():
+                        if patrol and patrol["active"] and patrol["side"] != row["side"] and uid not in submarine_pairs.values():
+                            effective = {**patrol, "reduced": False} if uid in submarine_pairs else patrol
+                            hostile.update(submarine_coverage(effective, edges))
+                stop = joint_contact_stop(joint["zones"], not previous[1]["port"], joint["arrive"], hostile)
+                if (joint["interrupted"] != (stop is not None)
+                        or stop is not None and (len(row["zones"]) != stop + 1
+                        or anchors.get(tuple(row["after_group"]["site"])) != joint["zones"][stop])):
+                    raise ValueError("All groups must stop together at the first contact on the shared route.")
             if group in engagements:
                 raise ValueError("Resolve the active transit combat before moving its task groups.")
             if row["before_group"] != (previous[1] if previous else None) or previous and row["side"] != previous[0]:
                 raise ValueError("A sailing or station record must match the preceding task-group state.")
+            if row.get("beach_base") and not recorded_engineer_support(
+                    entries[:index], row["beach_base"], row["window"], row["side"], "base_beach_craft"):
+                raise ValueError("A beach station requires continuing support from its assigned engineers.")
             if previous and not row.get("hold"):
+                if any((tuple(row["window"][:2]), member) in beach_committed for member in previous[1]["members"]):
+                    raise ValueError("Craft that landed supplies must stay at their beach this Player Turn.")
                 require_reviewed_route(tuple(previous[1]["site"]), tuple(row["after_group"]["site"]), row["zones"], anchors, edges)
+                if floats := row.get("floatplane_search"):
+                    paid = floatplane_rows[tuple(row["window"]), group]
+                    prior = sum(naval_zone_cost(leg["zones"], not leg["before_group"]["port"], leg["before_group"]["zone"])
+                                for leg in paid)
+                    if floats["previous_entries"] != prior:
+                        raise ValueError("Floatplane scouting pays for each block of four entered sea zones once.")
+                    paid.append(row)
+                when = row["window"][0]
+                condition = row.get("naval_ice", {})
+                winter = winter_lines[when]
+                crossed = winter_route_zones(row["zones"], not previous[1]["port"], winter)
+                if condition.get("winter_zones", []) != crossed:
+                    raise ValueError("The sailing leg must pay the surcharge for each entered W-line zone.")
+                if condition.get("icebreaker"):
+                    source = tuple(previous[1]["site"])
+                    ice_turn, ice = ice_by_site.get(source, (None, None))
+                    if (ice != "coastal" or ice_turn != when and source not in persistent_ice
+                            or tuple(condition.get("anchor", ())) not in {winter[zone] for zone in crossed}):
+                        raise ValueError("An escorted port departure needs reviewed coastal ice and a W-line in the route.")
+                    icebreaker_use(icebreakers, row)
                 visited.setdefault((tuple(row["window"]), group), set()).update(zone.upper() for zone in row["zones"])
                 sailing_legs[group] = entry
                 if row["window"][2] == "movement_naval_segments" and not row["after_group"]["port"]:
@@ -6129,17 +9897,18 @@ def validate_facility_history(entries):
                     key = tuple(row["window"]), group, zone
                     search_by_zone[key] = max(search_by_zone.get(key, 0), search["modifier"])
             groups[group] = row["side"], row["after_group"]
-        elif kind == ROMANIAN_DEFECTION and entry["payload"]["operation"] == "peace":
+        elif kind in DEFECTION_NAMES and entry["payload"]["operation"] == "peace":
             row = entry["payload"]
             prior, updated = row["before_groups"], row["after_groups"]
             if (any(groups.get(uid) != ("axis", state) or uid in engagements for uid, state in prior.items())
                     or any(uid in groups for uid in updated.keys() - prior.keys())):
-                raise ValueError("The Romanian fleet disposition must follow the recorded Axis manifests.")
+                raise ValueError("The national fleet disposition must follow the recorded Axis manifests.")
             for uid in prior:
                 groups.pop(uid)
                 sailing_legs.pop(uid, None)
             groups.update((uid, (row["group_sides"][uid], state)) for uid, state in updated.items())
-        elif kind == PARTISAN_ALLOCATION or (kind == NATIONAL_SURRENDER and entry["payload"]["operation"] in ("fleet_arrival", "national_terms")):
+        elif kind == PARTISAN_ALLOCATION or (kind == NATIONAL_SURRENDER and entry["payload"]["operation"] in
+                                              ("fleet_arrival", "national_terms", "finnish_internment")):
             row = entry["payload"]
             prior, updated = row["before_groups"], row["after_groups"]
             side = "axis" if kind == PARTISAN_ALLOCATION else ("axis" if row["side"] == "allied" else "allied")
@@ -6173,11 +9942,37 @@ def validate_facility_history(entries):
                 raise ValueError("Gunfire support must follow the recorded task group while it is free of combat.")
             groups[group] = row["side"], row["after_group"]
             opponent = "allied" if row["side"] == "axis" else "axis"
+            for gid, defending in row.get("defending_groups", {}).items():
+                if groups.get(gid) != (opponent, defending) or gid in engagements:
+                    raise ValueError("Ships in port must follow the current defending groups outside combat.")
+                groups[gid] = opponent, row["after_defending_groups"][gid]
             detected = has_contact(tuple(row["window"][:2]), opponent, group)
             if "pre_spotted" in row and row["pre_spotted"] is not detected:
                 raise ValueError("Prior detection must match the recorded naval spotting.")
             naval_support[entry["action_id"]] = row
             spotted_groups.add((tuple(row["window"][:2]), opponent, group))
+            if evidence := row.get("port_firing"):
+                from rules.engineering import naval_facility_works
+
+                base, route = tuple(evidence["base"]), evidence["route"]
+                if ((base, "Naval base") not in naval_facility_works(entries[:index])
+                        or anchors.get(base) != route[0]
+                        or any(edges.get(frozenset(pair)) is not True for pair in zip(route, route[1:]))):
+                    raise ValueError("Port bombardment requires a reviewed naval base and its open sea-zone route.")
+            for attack in recorded_bombardments(row):
+                if attack["target"] == "port" and attack["hits"]:
+                    port_damage.apply_ordinary(tuple(attack["site"]), attack["hits"])
+                elif attack["target"] == "airbase":
+                    site = tuple(attack["site"])
+                    if bases.get(site) != attack["before_base"]:
+                        raise ValueError("Naval shelling must follow the airbase's preceding recorded condition.")
+                    bases[site] = attack["after_base"]
+                elif attack["target"] == "ship_in_port":
+                    if anchors.get(tuple(attack["site"])) != row["before_group"]["zone"].upper():
+                        raise ValueError("The bombarded port must be in the firing group's reviewed sea zone.")
+                    if attack.get("spotting") == "contact" and not has_contact(
+                            tuple(row["window"][:2]), row["side"], attack["ship_before"].get("naval_task_group")):
+                        raise ValueError("Port bombardment needs floatplane spotting or an active contact.")
         elif kind == "coastal_fire":
             row = entry["payload"]
             group = row["group_id"]
@@ -6191,7 +9986,8 @@ def validate_facility_history(entries):
                             == row["before_group"] and not row["simultaneous"])
             else:
                 mission = naval_support.get(row["mission_id"])
-                eligible = mission and row["simultaneous"] == (mission["site"] == row["site"] or mission.get("pre_spotted", False))
+                eligible = mission and row["simultaneous"] == (
+                    tuple(row["site"]) in gunfire_targets(mission) or mission.get("pre_spotted", False))
             if (not mission or mission["window"] != row["window"] or mission["group_id"] != group
                     or groups.get(group) != (row["side"], row["before_group"]) or group in engagements
                     or mission["after_group"]["site"] != row["before_group"]["site"] or stamp in coastal_responses
@@ -6211,9 +10007,14 @@ def validate_facility_history(entries):
                 if applied != (row["yard_hits"], row["yard_break"]):
                     raise ValueError("The marshalling-yard hits must match the existing damage and repair schedule.")
                 yard_strikes.append(row)
+        elif kind == ENGINEERING_EVENT and entry["payload"]["operation"] == "demolish_port":
+            port_damage.apply_demolition(tuple(entry["payload"]["site"]))
+        elif kind == ENGINEERING_EVENT and entry["payload"]["operation"] == "record_port_hits":
+            row = entry["payload"]
+            port_damage.apply_ordinary(tuple(row["site"]), row["port_hits"])
         elif kind == "port_repair":
             row = entry["payload"]
-            port_damage.repair(tuple(row["site"]), row["window"], Fraction(row["mp"], row["rate"]))
+            port_damage.repair(tuple(row["site"]), row["window"], to_fraction(row["mp"]) / to_fraction(row["rate"]))
         elif kind == "yard_repair":
             row = entry["payload"]
             site = tuple(row["site"])
@@ -6260,12 +10061,104 @@ def validate_facility_history(entries):
             else:
                 key = tuple(row["site"]), row["window"][0]
                 load = port_cargo.get(key, 0) + convoy_load(row["cargo"])[1]
-                if reference not in evacuation_loads or load > port_capacity(PORT_BASING_CAPACITY[row["port_type"]], port_damage.hits(*key)):
+                if reference not in evacuation_loads or load > port_damage.military_capacity(*key, PORT_BASING_CAPACITY[row["port_type"]]):
                     raise ValueError("The receiving port lacks military throughput for this evacuation load.")
                 port_cargo[key] = load
             groups[group] = side, row["after_group"]
+        elif kind == ORDER and (row := entry["payload"])["operation"] == "naval_raid":
+            from game.naval_air_spotting import contacts
+
+            side, target = groups.get(row["target"], (None, {}))
+            station = tuple(row["station"])
+            turn = tuple(row["window"][:2])
+            if (side is None or side == row["side"] or target.get("port") or target.get("zone") != row["zone"]
+                    or not target.get("members") or row["target"] in engagements
+                    or station in anchors and anchors[station] != row["zone"].upper()
+                    or not (has_contact(turn, row["side"], row["target"])
+                            or row["target"] in contacts(entries[:index], row["window"][:2], row["side"]))):
+                raise ValueError("Declare all attacking forces against the spotted, live opposing task group at sea.")
+        elif (kind == ORDER and (row := entry["payload"])["operation"] == "finish"
+              and (row["window"][2] == PURSUIT or row.get("naval_station_reviewed") is True)):
+            segment = naval_segment(row["window"])
+            window = tuple(row["window"])
+            if (any(when == window for when, _ in pending_screens)
+                    or any("engagement" in battle and battle["window"] == row["window"] for battle in engagements.values())):
+                raise ValueError("Complete active divisional battles and screened scattering before handing over.")
+            if any(side == row["side"] and not group["port"] and group["members"] and group["segment"] != segment
+                   for side, group in groups.values()):
+                raise ValueError("Naval handoff requires recorded sailing or station fuel for every at-sea group.")
+        elif kind == NAVAL_AIR_STRIKE:
+            from game.naval_air_spotting import contacts
+            from rules.naval_ice import air_strike_ice_modifiers
+
+            row = entry["payload"]
+            side, target = groups.get(row["target"], (None, {}))
+            if (side is None or side == row["side"] or target.get("port") != row["target_port"]
+                    or not target.get("members") and not row.get("naval_raid")
+                    or "target_zone" in row and (row["target_port"] or row["target_zone"] != target["zone"])
+                    or not (has_contact(tuple(row["window"][:2]), row["side"], row["target"])
+                            or row["target"] in contacts(entries[:index], row["window"][:2], row["side"]))):
+                raise ValueError("The naval attack must match a spotted opposing group.")
+            if cap := (row.get("defense") or {}).get("cap"):
+                active = cap_orders(entries[:index], row["window"][:2])
+                for uid, patrol in cap.items():
+                    owner, fleet = groups.get(patrol["group"], (None, {}))
+                    if (active.get(uid) != {field: patrol[field] for field in ("source", "ship", "side")}
+                            or owner != side or patrol["side"] != side or fleet.get("port")
+                            or patrol["ship"] not in fleet.get("members", ())
+                            or patrol["site"] != fleet.get("site") or patrol["zone"] != fleet.get("zone")
+                            or patrol["zone"].upper() != target["zone"].upper()):
+                        raise ValueError("The CAP must follow its live carrier in the contacted sea zone and still be active.")
+            for carrier in naval_deck_launches(row):
+                source = carrier["group_id"]
+                station = tuple(carrier["target_site"])
+                if (groups.get(source) != (row["side"], carrier["before_group"]) or source in engagements
+                        or (row["target_port"] and list(station) != target["site"])
+                        or (not row["target_port"] and station in anchors and anchors[station] != target["zone"].upper())):
+                    raise ValueError("Use the live carrier, its opposing target and the relevant printed sea-zone centre.")
+                groups[source] = row["side"], carrier["after_group"]
+            for uid, flight in naval_flights(row).items():
+                repeat = require_attempt_slot(entries[:index], uid, row["window"], row["mover"], flight["aircraft"]["type"])
+                if deck := flight.get("carrier"):
+                    stamp = tuple(row["window"][:2]), uid
+                    if (deck.get("turnaround") != carrier_turnarounds.pop(stamp, None)
+                            or stamp in carrier_sorties and not deck.get("turnaround")):
+                        raise ValueError("A repeated launch needs a recorded recovery from the preceding carrier strike.")
+                    carrier_sorties[stamp] = entry
+                if shore := flight.get("shore_sortie"):
+                    station = tuple(shore["station"])
+                    if (shore["repeat"] != repeat or row["target_port"] and list(station) != target["site"]
+                            or not row["target_port"] and station in anchors and anchors[station] != target["zone"].upper()):
+                        raise ValueError("Use the pending shore sortie and the relevant printed sea-zone centre.")
+            if gid := row["group_id"]:
+                defender, group = groups.get(gid, (None, None))
+                if group != row["before_group"] or gid in engagements or group["zone"] != target["zone"]:
+                    raise ValueError("Air damage must match the located group's current state.")
+                if gid == row.get("friendly") and defender != row["side"]:
+                    raise ValueError("A friendly contact must belong to the aircraft's side.")
+                when = row["window"][0]
+                site = tuple(group["site"])
+                ice_turn, ice = ice_by_site.get(site, (None, None))
+                current = {site: ice} if ice_turn == when or site in persistent_ice else {}
+                if (row.get("ice_drms") != air_strike_ice_modifiers(group, winter_lines[when], current)
+                        and ("ice_drms" in row or winter_lines[when])):
+                    raise ValueError("Naval bombing ice modifiers must match the reviewed target conditions.")
+                if access := ((row.get("defense") or {}).get("aa_fire") or {}).get("icebreaker_access"):
+                    marker = icebreakers.get(access["marker"], {})
+                    if (not group["port"] or current.get(site) != "coastal"
+                            or marker.get("site") != list(site) or marker.get("side") != defender or marker.get("depleted")
+                            or winter_lines[when].get(access["zone"]) != tuple(access["anchor"])):
+                        raise ValueError("The AA icebreaker exception needs a ready marker and the recorded W-line.")
+                groups[gid] = defender, row["after_group"]
         elif kind == "naval_cargo":
             row = entry["payload"]
+            if row.get("out_of_phase"):
+                from game.pursuit import reserve_for
+
+                handling = row["out_of_phase"]
+                source, balance = reserve_for(entries[:index], row["side"], row["cargo"]["unit_id"])
+                if source != handling["source"] or balance != to_fraction(handling["remaining_before"]):
+                    raise ValueError("Out-of-phase handling exceeds or mismatches the saved owning Pursuit ledger.")
             uid = row["group_id"]
             if groups.get(uid) != (row["side"], row["before_group"]) or uid in engagements:
                 raise ValueError("Cargo work must follow the convoy's recorded port state.")
@@ -6275,11 +10168,15 @@ def validate_facility_history(entries):
                     landed_cargo.add(stamp)
                 elif stamp in landed_cargo:
                     raise ValueError("An embarked unit must have been ashore at the start of the naval segment.")
-            key = tuple(row["site"]), row["window"][0]
-            load = port_cargo.get(key, 0) + to_fraction(row["port_load"])
-            if load > port_capacity(PORT_BASING_CAPACITY[row["port_type"]], port_damage.hits(*key)):
-                raise ValueError("The operation exceeds this port's remaining military cargo capacity after any damage.")
-            port_cargo[key] = load
+            if row.get("beach_support"):
+                validate_beach_delivery(entries[:index], row)
+                beach_committed.update((tuple(row["window"][:2]), member) for member in row["beach_support"]["craft"])
+            else:
+                key = tuple(row["site"]), row["window"][0]
+                load = port_cargo.get(key, 0) + to_fraction(row["port_load"])
+                if load > port_damage.military_capacity(*key, PORT_BASING_CAPACITY[row["port_type"]]):
+                    raise ValueError("The operation exceeds this port's remaining military cargo capacity after any damage.")
+                port_cargo[key] = load
             groups[uid] = row["side"], row["after_group"]
         elif kind == "naval_refuel":
             row = entry["payload"]
@@ -6290,7 +10187,8 @@ def validate_facility_history(entries):
                 work = row["after_group"]["refueling"]
                 # R16a 4.C.5 meters the chart's transfer volume per Game Turn.
                 key = tuple(row["site"]), work["segment"] // 4
-                limit = port_fuel_limit(row["port_type"], row["codes"], row["facility"])
+                limit = port_fuel_limit(row["port_type"], row["codes"], row["facility"], from_stock=bool(row.get("fuel_nation")),
+                                        restriction=row.get("fuel_restriction"))
                 points, previous_limit = port_fuel.get(key, (0, limit))
                 required = to_fraction(work["points"])
                 if row.get("fuel_budget") == "game_turn":
@@ -6311,7 +10209,18 @@ def validate_facility_history(entries):
                 raise ValueError("Coastal Watchers must use a coast in the recorded sea zone.")
         elif kind == "nim_contact":
             row = entry["payload"]
-            if row["operation"] == "port":
+            if row["operation"] == "submarine":
+                from game.sea_ice import _conditions as submarine_ice_conditions
+
+                lead = row["patrol"][0]
+                partner = submarine_pairs.get(lead)
+                members = [lead, partner] if partner else [lead]
+                ice = submarine_ice_conditions(entries[:index], row["window"][0])
+                if (lead in submarine_pairs.values() or row["patrol"] != members or any(
+                        not (state := submarine_states.get(uid)) or not state["active"] or state["side"] == row["side"]
+                        or state["zone"] != row["zone"] or ice.get(tuple(state["home"])) == "coastal" for uid in members)):
+                    raise ValueError("A submarine intelligence contact must identify the current opposing patrol on station.")
+            elif row["operation"] == "port":
                 if any(side != row["side"] and state["members"] and nim_kind(state) == row["category"]
                        and not has_contact(row["window"], row["side"], uid) for uid, (side, state) in groups.items()):
                     raise ValueError("Assign a port watch only when no suitable opposing group is available.")
@@ -6328,12 +10237,25 @@ def validate_facility_history(entries):
             source_zone = source[1]["zone"].upper() if source and not source[1]["port"] else ""
             reciprocal = row.get("reciprocal")
             window, zone = tuple(row["window"]), row["zone"].upper()
-            if (row.get("search_modifier", 0) != search_by_zone.get((window, row["spotter"], zone), 0)
+            extended = row.get("extended_search")
+            used_zones = zones | {source_zone}
+            if extended is not None:
+                search_key = (window, row["spotter"])
+                if (not isinstance(extended, dict) or not source or source[1]["port"] or "Task Force" not in source[1]["kind"]
+                        or set(extended) != set(source[1]["members"]) or sum(code in SURFACE_SHIPS for code in extended.values()) < 10
+                        or reciprocal or zone in used_zones
+                        or not any(opened and zone in edge and edge & used_zones for edge, opened in edges.items())
+                        or extended_by_segment.get(search_key, zone) != zone):
+                    raise ValueError("Extended Search needs ten surface combatants and one reviewed adjacent sea zone.")
+                extended_by_segment[search_key] = zone
+            if ("winter_line_weather" in row) != (zone in winter_lines[window[0]]):
+                raise ValueError("Review spotting weather in each active W-line sea zone.")
+            if (row.get("search_modifier", 0) != (0 if extended else search_by_zone.get((window, row["spotter"], zone), 0))
                     or reciprocal and reciprocal.get("search_modifier", 0) != search_by_zone.get((window, row["target"], zone), 0)):
                 raise ValueError("Apply Search Mode bonuses only in sea zones searched this segment.")
             if (not source or not target or source[0] != row["side"] or target[0] == row["side"]
                     or source[1]["kind"] != row["kind"] or target[1]["port"] or target[1]["zone"] != row["zone"]
-                    or row["zone"].upper() not in zones | {source_zone}
+                    or not extended and zone not in used_zones
                     or reciprocal and ("Task Force" not in row["kind"] or reciprocal["kind"] != target[1]["kind"]
                                        or reciprocal["failed_transit"] and (row["spotted"] or row["zone"].upper() not in zones
                                                                           or "Task Force" not in reciprocal["kind"]))
@@ -6342,9 +10264,16 @@ def validate_facility_history(entries):
             for shot, group in ((row, source), (reciprocal, target)):
                 if shot and "chart" in shot and set(shot["chart"]["ships"]) != set(group[1]["members"]):
                     raise ValueError("Spotting chart evidence must match the participating task-group manifest.")
+            for shot, gid, group in ((row, row["spotter"], source), (reciprocal, row["target"], target)):
+                if shot is not None:
+                    paid = floatplane_rows[window, gid]
+                    expected = floatplane_coverage(paid, gid, row["window"], zone, group[1]["members"])
+                    if shot.get("floatplane_ships", []) != expected:
+                        raise ValueError("Use Code F spotting bonuses only from the paid floatplane search legs.")
             spotted_attempts.add(attempt)
             if row["spotted"]:
                 spotted_groups.add((tuple(row["window"][:2]), source[0], row["target"]))
+                actual_spotters[window, row["target"]].add(row["spotter"])
             else:
                 failed_spotters.add(attempt)
             if reciprocal and reciprocal["spotted"]:
@@ -6353,6 +10282,17 @@ def validate_facility_history(entries):
             row = entry["payload"]
             attacker, defender = row["groups"]
             stamp = tuple(row["window"]), attacker, defender
+            if key := row.get("screen_engagement"):
+                screen = division_engagements.get(key)
+                note = (screen or {}).get("scattering")
+                if (not note or screen["status"] != "resolved" or screen["anchors"][0] != attacker
+                        or screen["window"] != row["window"] or note["convoy"] != defender
+                        or row["gunnery"] != note["gunnery"] or row["rounds"] != screen["screened_rounds"]
+                        or row["radar"] != note["exempt"] or row["night"] != bool((screen["night"] or {}).get("active"))):
+                    raise ValueError("Use the completed convoy screen's recorded rounds, opening strength and lighting.")
+                pending_screens.discard((stamp[0], key))
+            if bool(row.get("winter_line")) != (row["before_groups"][1]["zone"].upper() in winter_lines[row["window"][0]]):
+                raise ValueError("Convoy scatter must use the current W-line review.")
             if (stamp in scattered or stamp in failed_spotters or row.get("contact_rules") == 1 and stamp in evaded_attacks
                     or any(uid not in groups or uid in engagements for uid in row["groups"])
                     or groups[attacker][0] == groups[defender][0]
@@ -6364,15 +10304,140 @@ def validate_facility_history(entries):
                 groups[uid] = groups[uid][0], state
             if groups[defender][1]["members"]:
                 spotted_groups.add((tuple(row["window"][:2]), groups[defender][0], attacker))
+        elif kind == NAVAL_DISPERSAL:
+            row = entry["payload"]
+            attacker, defender = row["groups"]
+            stamp = tuple(row["window"]), attacker, defender
+            reverse = tuple(row["window"]), defender, attacker
+            if (stamp in dispersals or reverse in dispersals
+                    or any(uid not in groups or uid in engagements for uid in row["groups"])
+                    or groups[attacker][0] == groups[defender][0]
+                    or any(groups[uid][1]["port"] for uid in row["groups"])
+                    or groups[attacker][1]["zone"] != groups[defender][1]["zone"]
+                    or row["members"] != [groups[uid][1]["members"] for uid in row["groups"]]):
+                raise ValueError("One opening dispersal draw belongs to the reviewed opposing manifests at sea.")
+            if any((stamp[0], uid) in extended_by_segment and allocation is None
+                   for uid, allocation in zip(row["groups"], row["allocations"])):
+                raise ValueError("Draw a reserve for each group with a recorded Extended Search.")
+            dispersals[stamp] = row
+        elif kind == DIVISION_SPLIT:
+            row = entry["payload"]
+            source, new = row["primary"], row["division"]
+            prior = division_engagements.get(row["engagement"])
+            if (not prior or engagements.get(source) is not prior or new in groups
+                    or groups.get(source) != (row["side"], row["before_groups"][source])):
+                raise ValueError("Split a live division in its own battle and use a fresh division ID.")
+            recorded = prior["ratings"].get(source, {})
+            if any(uid not in recorded or rating["code"] != recorded[uid]["code"]
+                   for uid, rating in row["ratings"].items()):
+                raise ValueError("The split must use the ship classes recorded in the battle.")
+            updated = after_division_split(prior, row)
+            for gid, state in row["after_groups"].items():
+                groups[gid] = row["side"], state
+            engagements.update(dict.fromkeys(updated["active"], updated))
+            sailing_legs.pop(source, None)
+            enemy = "allied" if row["side"] == "axis" else "axis"
+            if has_contact(tuple(row["window"][:2]), enemy, source):
+                spotted_groups.add((tuple(row["window"][:2]), enemy, new))
+            division_engagements[row["engagement"]] = updated
+        elif kind == DIVISION_ROUND:
+            row = entry["payload"]
+            attacker, defender = row["anchors"]
+            window = tuple(row["window"])
+            turn = window[:2]
+            stamp = window, attacker, defender
+            prior = division_engagements.get(row["engagement"])
+            sides = prior["sides"] if prior else [groups.get(gid, (None, {}))[0] for gid in row["anchors"]]
+            side_of = {gid: sides[i] for i, lineup in enumerate(row["lineup"]) for gid in lineup}
+            if (None in sides or sides[0] == sides[1] or row.get("sides") != sides
+                    or any(groups.get(gid) != (side_of[gid], state) for gid, state in row["before_groups"].items())
+                    or any((window, gid) in extended_by_segment for gid in side_of)
+                    or any(gid in engagements and engagements[gid] is not prior for gid in side_of)):
+                raise ValueError("Divisional combat requires the recorded opposing task groups and available reinforcements.")
+            if row["winter"] != [gid for gid in row["lineup"][1]
+                                 if row["before_groups"][gid]["zone"].upper() in winter_lines[window[0]]]:
+                raise ValueError("Review the current winter line for defensive divisions.")
+            if row.get("prior_floatplanes", []) != (prior or {}).get("floatplane_paid", []):
+                raise ValueError("Keep the previous Code F launches from this divisional engagement.")
+            if row.get("escort_links", {}) != (prior or {}).get("escort_links", {}):
+                raise ValueError("Keep the capital-ship escort restrictions recorded during the split.")
+            if prior:
+                if (prior["status"] != "engaged" or any(row[field] != prior[field] for field in
+                        ("anchors", "window", "date", "weather_zone", "night", "night_order", "opening", "conditions",
+                         "full_secondary", "counterspot"))
+                        or row["prior_fired"] != prior["fired"] or row["prior_screens"] != prior["screens"]):
+                    raise ValueError("Continue the existing engagement and carry its disposition and ammunition forward.")
+                screen = prior.get("scattering")
+                expected_screen = {**screen, "prior_rounds": prior["screened_rounds"]} if screen else None
+                if row.get("scattering") != expected_screen:
+                    raise ValueError("Keep the original convoy and carry forward the rounds already screened.")
+            elif (stamp in failed_spotters | scattered | evaded_attacks or stamp in dispersals
+                  or row["prior_fired"] or row["prior_screens"] or "Task Force" not in groups[attacker][1]["kind"]
+                  or groups[attacker][1]["fuel"] <= 0 or not has_contact(turn, sides[0], defender)
+                  or actual_spotters[window, defender] and attacker not in actual_spotters[window, defender]
+                  or row["counterspot"] is not has_contact(turn, sides[1], attacker)):
+                raise ValueError("Open divisional combat with the eligible spotter and existing naval contacts.")
+            if not prior and (screen := row.get("scattering")):
+                convoy = screen["convoy"]
+                convoy_side, transport = groups.get(convoy, (None, {}))
+                if (convoy_side != sides[1] or "Task Force" not in groups[defender][1]["kind"]
+                        or "Convoy" not in transport.get("kind", "") or transport["port"] or not transport["members"]
+                        or transport["zone"].upper() != row["before_groups"][attacker]["zone"].upper()
+                        or (window, attacker, convoy) in failed_spotters | scattered | evaded_attacks
+                        or not has_contact(turn, sides[0], convoy)):
+                    raise ValueError("A convoy screen needs a spotted friendly convoy in the same sea zone.")
+                scattered.add(stamp)
+                pending_screens.add((window, row["engagement"]))
+            expected_bands = divisions_for_round(row["before_groups"], row["lineup"], row["anchors"], row["round"],
+                                                prior, row["joins"], "Short" if row.get("scattering") else
+                                                (row["night"] or {}).get("range", row["opening"]),
+                                                row["counterspot"])
+            participants = list(dict.fromkeys([*(prior["participants"] if prior else ()),
+                                               *(gid for lineup in row["lineup"] for gid in lineup)]))
+            if row["bands"] != expected_bands or row["participants"] != participants:
+                raise ValueError("Carry the active tactical ranges forward and add each reinforcement at its joining range.")
+            for gid, state in row["after_groups"].items():
+                groups[gid] = side_of[gid], state
+                if gid in row["active"]:
+                    engagements[gid] = row
+                else:
+                    engagements.pop(gid, None)
+                if gid in row["fighting"] or gid in row["gone"] and row["round"] > 1:
+                    spotted_groups.add((turn, sides[1 - sides.index(side_of[gid])], gid))
+            for gid in row["gone"] if row["round"] == 1 else ():
+                enemy = 1 - sides.index(side_of[gid])
+                evaded_attacks.update((window, peer, gid) for peer in row["lineup"][enemy])
+            division_engagements[row["engagement"]] = row
         elif kind == "naval_transit":
             row = entry["payload"]
             attacker, defender = row["groups"]
             prior = engagements.get(attacker)
+            if prior and "engagement" in prior:
+                raise ValueError("Continue the current battle in Divisional Transit Combat.")
+            if bool(row.get("winter_line")) != (row["before_groups"][1]["zone"].upper() in winter_lines[row["window"][0]]):
+                raise ValueError("Transit combat must use the current W-line review.")
             if (any(uid not in groups for uid in row["groups"]) or groups[attacker][0] == groups[defender][0]
                     or row["before_groups"] != [groups[uid][1] for uid in row["groups"]]):
                 raise ValueError("Transit combat must match the two opposing task groups' recorded states.")
             turn = tuple(row["window"][:2])
             stamp = tuple(row["window"]), attacker, defender
+            opening_draw = None if prior else dispersals.get(stamp)
+            dispersal = row.get("dispersal")
+            previous = (prior or {}).get("dispersal")
+            if not prior and not opening_draw and any((stamp[0], uid) in extended_by_segment for uid in row["groups"]):
+                raise ValueError("The recorded Extended Search requires opening dispersal.")
+            if bool(dispersal) != bool(opening_draw or previous):
+                raise ValueError("Transit must carry forward its recorded dispersed divisions.")
+            if opening_draw and (opening_draw["members"] != [item["members"] for item in row["before_groups"]]
+                    or dispersal["excluded"] != [allocation["excluded"] if allocation else []
+                                                for allocation in opening_draw["allocations"]]):
+                raise ValueError("Opening ordnance must exclude the randomly selected division.")
+            if previous and dispersal["escaped"] != previous["escaped"]:
+                raise ValueError("An escaped reserve remains outside this engagement.")
+            if previous and dispersal.get("prior_manual_fired") != previous.get("manual_fired"):
+                raise ValueError("Keep the fighting and rejoining ships' previous ammunition expenditure.")
+            if row.get("prior_floatplanes", []) != (prior or {}).get("floatplane_paid", []):
+                raise ValueError("Keep the previous Code F launches from this transit engagement.")
             if prior:
                 if (prior["groups"] != row["groups"] or prior["window"] != row["window"]
                         or row["round"] != prior["round"] + 1 or row["range"] != prior["range"]):
@@ -6395,7 +10460,9 @@ def validate_facility_history(entries):
                   or not has_contact(turn, groups[attacker][0], defender)):
                 raise ValueError("Start transit combat with a spotted enemy group in the same sea zone.")
             if "ordnance" in row:
-                expected_armed = ordnance_ships(row["ordnance"], prior.get("armed") if prior else None)
+                unavailable = [set(held) | set(gone) for held, gone in zip(dispersal["excluded"], dispersal["escaped"])] if dispersal else [set(), set()]
+                _, active = combat_manifests(row["before_groups"], row["ordnance"], unavailable)
+                expected_armed = dispersed_arms(active, prior)
                 if any(set(actual) != set(wanted) for actual, wanted in zip(row["armed"], expected_armed)):
                     raise ValueError("Only ships armed when transit combat begins can fire in its rounds.")
             for uid, state in zip(row["groups"], row["after_groups"]):
@@ -6412,19 +10479,57 @@ def validate_facility_history(entries):
                                   for opponent, evader in evaded_attack_pairs(row))
         elif kind == "naval_port_service":
             row = entry["payload"]
-            dockyard_capacity_check(port_work, row)
-            port_work.append(entry)
+            dockyard_capacity_check(entries[:index], row)
             old = row["counter_changes"][0]["before"]
             group_id = old.get("naval_task_group")
             arrived = False
+            recovery = 0
             if group_id is not None:
                 side, state = groups.get(group_id, (None, {}))
                 if (side != row["side"] or group_id in engagements or not state.get("port")
                         or state.get("site") != row["site"] or old["unit_id"] not in state.get("members", ())):
                     raise ValueError("Only an intact task group in port can carry out ship service.")
-                arrived = row["operation"] in ("rearm", "seaworthy") and state["segment"] == naval_segment(row["window"])
-            if arrived != row["arrived_now"]:
+                arrived = row["operation"] in ("rearm", "rearm_aa", "seaworthy") and state["segment"] == naval_segment(row["window"])
+                if row["operation"] == "rearm_aa":
+                    recovery = state.get("recovery_until", 0)
+            if arrived != row["arrived_now"] or recovery != row.get("recovery_until", 0):
                 raise ValueError("A ship arriving during a segment needs the next whole segment in port.")
+
+
+PHASE_CLEANUP_ACTIONS = ("airborne_assault_result", RIVER_ASSAULT_RESULT, "sea_ice_survival")
+
+
+def is_phase_cleanup(entry):
+    return entry["kind"] in PHASE_CLEANUP_ACTIONS or (
+        entry["kind"] == TERMINAL_TRANSIT and entry["payload"]["operation"] == "lost") or (
+        entry["kind"] == "airbase_operation" and entry["payload"]["operation"] == "expire_strip")
+
+
+def phase_cleanup_entries(entries, transition_index):
+    payload = entries[transition_index]["payload"]
+    ids = payload["phase_cleanup"]
+    first = transition_index - len(ids)
+    previous = entries[first:transition_index] if first >= 0 else []
+    window = reminder_window(payload["before_turn"])
+    if ([entry["action_id"] for entry in previous] != ids
+            or any(not is_phase_cleanup(entry) or entry["payload"]["window"] != window
+                   for entry in previous)):
+        raise ValueError("Phase cleanup must immediately precede its recorded phase advance.")
+    return previous
+
+
+def history_action_index(history, redo):
+    cursor, entries = history["cursor"], history["entries"]
+    if not redo:
+        return cursor - 1
+    index = cursor
+    while index < len(entries) and is_phase_cleanup(entries[index]):
+        index += 1
+    if index != cursor and index < len(entries) and entries[index]["kind"] == "turn_advance":
+        ids = entries[index]["payload"].get("phase_cleanup", ())
+        if len(ids) == index - cursor:
+            return index
+    return cursor
 
 
 def restore_history(saved, units, canonical_key, hexes):
@@ -6450,6 +10555,7 @@ def restore_history(saved, units, canonical_key, hexes):
             if entry.get("before", "missing") is not None or entry.get("after", "missing") is not None:
                 raise ValueError("Result-only history events cannot change counters.")
             validator = {
+                RESOURCE_EVENT: lambda row: validate_resource_event(row, lambda site: field_site(site, canonical_key, hexes)),
                 "dice_roll": validate_roll,
                 "attack_result": validate_attack_result,
                 "combat_losses": lambda payload: validate_combat_losses_event(payload, canonical_key, hexes),
@@ -6459,10 +10565,13 @@ def restore_history(saved, units, canonical_key, hexes):
                 "combat_advance": lambda payload: validate_combat_advance_event(payload, canonical_key, hexes),
                 "supply_collapse": lambda payload: validate_supply_event(payload, "supply_collapse", canonical_key, hexes),
                 "supply_batch": lambda payload: validate_supply_event(payload, "supply_batch", canonical_key, hexes),
+                "reinforcement_arrival": lambda row: validate_reinforcement_arrival(row, canonical_key, hexes),
+                FOREIGN_AID: lambda row: validate_foreign_aid(row, canonical_key, hexes),
                 ORANIENBAUM_SUPPLY: lambda payload: validate_supply_event(payload, ORANIENBAUM_SUPPLY, canonical_key, hexes),
                 ROAD_OF_LIFE_REVIEW: lambda payload: validate_road_of_life_review(payload, canonical_key, hexes),
                 "supply_logistics": lambda payload: validate_logistics_event(payload, canonical_key, hexes),
                 "soviet_attack_on_finland": validate_soviet_attack_on_finland,
+                IDENTITY_REVIEW: lambda row: validate_campaign_identity_event(row, canonical_key),
                 "swedish_transit": lambda row: validate_swedish_transit(row, canonical_key, hexes),
                 "swedish_dominance": validate_swedish_dominance,
                 "national_operation": lambda row: validate_national_operation(row, canonical_key, hexes),
@@ -6473,12 +10582,31 @@ def restore_history(saved, units, canonical_key, hexes):
                 SWEDISH_RAIL_CONCESSION: validate_swedish_concession,
                 "axis_rail_boundary": lambda row: validate_axis_rail_boundary(row, canonical_key, hexes),
                 "turn_advance": lambda payload: validate_turn_advance_event(payload, canonical_key, hexes),
+                OPTIONAL_RULES_CHANGE: validate_optional_rules_change,
+                NAVAL_AIR_ASSIGNMENT: validate_naval_air_assignment,
+                ORDER: lambda row: validate_order(row, canonical_key, hexes),
+                COMBAT_ORDER: validate_combat_order,
+                CARPET: lambda row: validate_carpet(row, canonical_key, hexes),
+                CARPET_REVIEW: validate_carpet_review,
+                AIR_SPOTTING: lambda row: validate_air_spotting(row, canonical_key, hexes),
+                NAVAL_AIR_STRIKE: lambda row: validate_naval_air_strike(row, canonical_key, hexes),
+                AIR_RECOVERY: lambda row: validate_air_recovery(row, canonical_key, hexes),
+                CARRIER_AIR: lambda row: validate_carrier_air(row, canonical_key, hexes),
+                TURN_END_REVIEW: validate_end_review,
+                TURN_REMINDER: validate_reminder,
+                SOURCE_ROSTER: lambda row: validate_source_roster(row, lambda site: field_site(site, canonical_key)),
+                **{kind: lambda row, kind=kind: validate_system_action(kind, row, canonical_key, hexes)
+                   for kind in (SUPPLY_PROFILE, SUPPLY_FUND, SUPPLY_RAIL, SUPPLY_USE)},
+                HANDOFF_OPENED: lambda row: validate_opened(row, lambda site: field_site(site, canonical_key)),
                 "reaction_overrun": lambda payload: validate_reaction_overrun(payload, canonical_key, hexes),
                 "ground_overrun": lambda payload: validate_ground_overrun(payload, canonical_key, hexes),
                 **dict.fromkeys(COMBAT_TURN_ACTIONS, validate_turn_transition),
-                "weather_roll": validate_weather_roll_event,
+                "weather_roll": lambda row: validate_weather_roll_event(row, canonical_key, hexes),
+                "subzone_weather": validate_subzone_weather_event,
+                "regional_ice_roll": validate_regional_ice_roll,
+                "regional_ice_apply": lambda row: validate_regional_ice_apply(row, canonical_key, hexes),
                 "initiative_check": validate_initiative_event,
-                "hex_ownership": lambda changes: validate_ownership_changes(changes, canonical_key, hexes),
+                "hex_ownership": lambda changes: validate_ownership_changes(changes, canonical_key, hexes, allow_neutral=True),
                 "sea_ice_review": lambda row: validate_sea_ice_review(row, canonical_key, hexes),
                 "sea_ice_survival": lambda row: validate_ice_exposure(row, canonical_key, hexes),
                 "sea_ice_thaw": lambda row: validate_ice_exposure(row, canonical_key, hexes, thaw=True),
@@ -6486,9 +10614,15 @@ def restore_history(saved, units, canonical_key, hexes):
                 "air_transfer": lambda row: validate_air_transfer(row, canonical_key, hexes),
                 "air_transport": lambda row: validate_air_transport(row, canonical_key, hexes),
                 "airbase_operation": lambda row: validate_airbase_operation(row, canonical_key, hexes),
+                PORT_RESTORATION: lambda row: validate_port_restoration(row, canonical_key, hexes),
+                PORT_SHIPPING: lambda row: validate_port_shipping(row, canonical_key, hexes),
                 "naval_task_group": lambda row: validate_naval_task_group(row, canonical_key, hexes),
                 "naval_transit": lambda row: validate_naval_transit(row, canonical_key, hexes),
+                DIVISION_ROUND: lambda row: validate_division_round(row, canonical_key, hexes),
+                DIVISION_SPLIT: lambda row: validate_division_split(row, canonical_key, hexes),
+                NAVAL_DISPERSAL: validate_naval_dispersal,
                 "naval_port_service": lambda row: validate_naval_port_service(row, canonical_key, hexes),
+                OB_NAVAL_READINESS: lambda row: validate_ob_naval_readiness(row, canonical_key, hexes),
                 NORWAY_SSF_LOSS: lambda row: validate_norway_ssf_loss(row, canonical_key, hexes),
                 SOVIET_FACTORY_COMMISSION: lambda row: validate_factory_commission(row, canonical_key, hexes),
                 SOVIET_FACTORY_CAPTURE: lambda row: validate_factory_capture(row, canonical_key, hexes),
@@ -6503,8 +10637,12 @@ def restore_history(saved, units, canonical_key, hexes):
                 PARTISAN_ACTION: lambda row: validate_partisan_action(row, canonical_key, hexes),
                 PARTISAN_ALLOCATION: lambda row: validate_partisan_allocation(row, canonical_key, hexes),
                 NATIONAL_SURRENDER: lambda row: validate_national_surrender(row, canonical_key, hexes),
-                ROMANIAN_DEFECTION: lambda row: validate_romanian_defection(row, canonical_key, hexes),
+                ROMANIAN_DEFECTION: lambda row: validate_minor_peace(row, canonical_key, hexes),
+                FINNISH_DECISION: lambda row: validate_minor_peace(row, canonical_key, hexes, finnish=True),
+                FINNISH_RETREAT: lambda row: validate_finnish_retreat(row, canonical_key, hexes),
                 STRATEGIC_STRIKE: lambda row: validate_strategic_strike(row, canonical_key, hexes),
+                **{event: lambda row, event=event: validate_strategic_map_action(event, row, canonical_key, hexes)
+                   for event in STRATEGIC_EVENTS},
                 GROUND_NIM: validate_ground_nim,
                 GROUND_NIM_CONTACT: lambda row: validate_ground_nim_contact(row, canonical_key, hexes),
                 VICTORY_EVENT: lambda row: validate_victory_event(row, canonical_key, hexes),
@@ -6526,6 +10664,10 @@ def restore_history(saved, units, canonical_key, hexes):
                 "naval_cargo": lambda row: validate_naval_cargo(row, canonical_key, hexes),
                 "convoy_engagement": lambda row: validate_convoy_scatter(row, canonical_key, hexes),
                 "sea_route_review": lambda row: validate_sea_route(row, canonical_key, hexes),
+                NAVAL_ICE_REVIEW: lambda row: validate_naval_ice_review(row, canonical_key, hexes),
+                ARCTIC_TURNAROUND: lambda row: validate_arctic_turnaround(row, canonical_key, hexes),
+                SUBMARINE_PATROL: lambda row: validate_submarine_patrol(row, canonical_key, hexes),
+                AIR_ASW: lambda row: validate_air_asw(row, canonical_key, hexes),
                 "naval_spotting": validate_naval_spotting,
                 "coastal_watch": lambda row: validate_coastal_watch(row, canonical_key, hexes),
                 "naval_nim": validate_naval_nim,
@@ -6543,7 +10685,10 @@ def restore_history(saved, units, canonical_key, hexes):
                 "naval_gunfire": lambda row: validate_naval_gunfire(row, canonical_key, hexes),
                 "coastal_fire": lambda row: validate_coastal_fire(row, canonical_key, hexes),
                 "coastal_supply": lambda row: validate_coastal_supply(row, canonical_key, hexes),
+                FORT_STATUS: lambda row: validate_fortification_status(row, canonical_key, hexes),
                 "coastal_emplacement": lambda row: validate_coastal_emplacement(row, canonical_key, hexes),
+                TERMINAL_EMPLACEMENT: lambda row: validate_terminal_emplacement(row, canonical_key, hexes),
+                TERMINAL_TRANSIT: lambda row: validate_terminal_transit(row, canonical_key, hexes),
                 "naval_reorganize": lambda row: validate_naval_reorganize(row, canonical_key, hexes),
                 "naval_ras": lambda row: validate_naval_ras(row, canonical_key, hexes),
                 **{event: lambda row, event=event: validate_air_replacement(event, row, canonical_key, hexes)
@@ -6551,6 +10696,8 @@ def restore_history(saved, units, canonical_key, hexes):
                 "air_supply": lambda row: validate_air_supply(row, canonical_key, hexes),
                 "infantry_air_stock": lambda row: validate_infantry_air_stock(row, canonical_key, hexes),
                 "air_aa_review": lambda row: validate_air_defense_review(row, canonical_key, hexes),
+                HEAVY_AA_MODE: lambda row: validate_heavy_aa_mode(row, canonical_key, hexes),
+                ORGANIC_AA_DESTROYED: lambda row: validate_organic_aa_destruction(row, canonical_key, hexes),
                 "air_atac_review": lambda row: validate_air_defense_review(row, canonical_key, hexes, air_to_air=True),
                 "ownership_ruling": lambda row: validate_ownership_ruling(row, canonical_key, hexes),
                 "opening_ur": validate_fortified_region_event,
@@ -6563,6 +10710,8 @@ def restore_history(saved, units, canonical_key, hexes):
                 **{event: lambda value, event=event: validate_water_event(event, value, canonical_key, hexes)
                    for event in WATER_EVENTS},
                 FIELD_EVENT: lambda value: validate_field_event(value, canonical_key, hexes),
+                FORMATION_EVENT: lambda value: validate_formation_change(value, canonical_key, hexes),
+                ENGINEERING_EVENT: lambda value: validate_engineering_work(value, canonical_key, hexes),
             }[entry["kind"]]
             payload = entry.get("payload")
             entry["payload"] = validate_event_chart(entry["kind"], payload, validator(payload))
@@ -6599,11 +10748,16 @@ def restore_history(saved, units, canonical_key, hexes):
                 raise ValueError("Invalid detraining snapshots.")
 
     supply_balances(history["entries"])
+    SupplyProfileLedger(history["entries"])
     swedish_concession_state(history["entries"])
     infantry_air_stock(history["entries"])
     replacement_history(history["entries"])
     FactoryReconstructionLedger(history["entries"])
     validate_facility_history(history["entries"])
+    validate_strategic_map_history(history["entries"])
+    validate_airborne_batches(history["entries"], history["cursor"])
+    validate_joint_sailings(history["entries"], history["cursor"])
+    validate_formation_history(history["entries"])
     norway_ssf_pending(history["entries"])
     validate_national_operation_history(history["entries"])
     validate_soviet_order_history(history["entries"])
@@ -6622,7 +10776,20 @@ def restore_history(saved, units, canonical_key, hexes):
     validate_victory_history(history["entries"])
     validate_government_history(history["entries"])
     romanian_campaign_state(history["entries"])
+    validate_finnish_decision_history(history["entries"])
     validate_strategic_history(history["entries"])
+    validate_movement_history(history["entries"])
+    validate_combat_history(history["entries"])
+    from game.target_aa import validate_mode_history
+
+    validate_mode_history(history["entries"])
+    validate_handoff_history(history["entries"])
+    for index, entry in enumerate(history["entries"]):
+        if entry["kind"] == "turn_advance" and "phase_cleanup" in entry["payload"]:
+            cleanup = phase_cleanup_entries(history["entries"], index)
+            if index - len(cleanup) < history["cursor"] <= index:
+                raise ValueError("The saved history cursor splits a phase advance from its cleanup.")
+    carpet_incidents(history["entries"])
     validate_stack_marker_history(history["entries"])
     hq_supply_lanes(history["entries"])
     northern_supply_history(history["entries"])
@@ -6651,16 +10818,30 @@ def restore_history(saved, units, canonical_key, hexes):
             if state.get(uid) != change["after"]:
                 raise ValueError("History does not match saved counter state.")
             if change["before"] is None:
-                state.pop(uid)
+                state.pop(uid, None)
             else:
                 state[uid] = deepcopy(change["before"])
     for index, entry in enumerate(history["entries"]):
+        if entry["kind"] == "naval_gunfire":
+            for attack in recorded_bombardments(entry["payload"]):
+                if attack["target"] == "coastal_battery":
+                    battery = state.get(attack["battery_id"], {})
+                    if tuple(battery.get("hex_key") or ()) != tuple(attack["site"]):
+                        raise ValueError("The bombarded battery must be at its recorded target hex.")
+                if attack["target"] == "ship_in_port" and state.get(attack["ship_id"]) != attack["ship_before"]:
+                    raise ValueError("The ship bombarded in port must match its recorded counter state.")
+        if entry["kind"] == "coastal_fire" and (type_id := entry["payload"].get("ob_battery")):
+            row = entry["payload"]
+            battery = state.get(row["battery_id"], {})
+            if (battery.get("type_id") != type_id or battery.get("active_face", "front") == "back"
+                    or tuple(battery.get("hex_key") or ()) != tuple(row["site"])):
+                raise ValueError("The coastal range exception must match the recorded battery and face.")
         for change in counter_changes(entry):
             uid = change["unit_id"]
             if state.get(uid) != change["before"]:
                 raise ValueError("Inconsistent history action sequence.")
             if change["after"] is None:
-                state.pop(uid)
+                state.pop(uid, None)
             else:
                 state[uid] = deepcopy(change["after"])
         if index + 1 == history["cursor"] and state != units:

@@ -8,7 +8,7 @@ from counters.counter_faces import face_pixmap
 from counters.counter_state import stack_ids
 from game.action_history import append_event, ownership_changes
 from game.soviet_politics import stavka_constraint
-from maps.mapping_fields import terrain_component_verified
+from maps.mapping_fields import reconcile_hexsides, terrain_component_verified
 from rules.foundations import to_fraction
 from rules.infrastructure_strike import port_damage_history, port_repair_rate
 from rules.movement import MOVEMENT_MODE_MULTIPLIERS, classify_ground_unit_movement
@@ -23,7 +23,28 @@ from rules.sides import nationality_key
 from rules.soviet_northern_supply import ONEGA_CROSSINGS, ONEGA_RAIL, ONEGA_ROUTE, onega_project
 from rules.soviet_rail import factory_engineer_assignment_issue
 from rules.supply import ground_supply_effects
+from rules.terminal_supply import TERMINAL_TRANSIT, terminal_faces, terminal_origin_lost
 from rules.turn_sequence import phasing_side, unit_stacking_points
+
+
+def resolve_terminal_transit_losses(view, phase):
+    window, phasing = view.movement_window(), phasing_side(view.turn_state)
+    history = view.action_history
+    entries = history["entries"][:history["cursor"]]
+    for uid, unit in list(view.units.items()):
+        state = unit.get("terminal_transit")
+        if not state:
+            continue
+        lost_origin = terminal_origin_lost(entries, uid, state)
+        deadline = (phase == "movement_ground_and_air" and phasing == state["side"] and window[0] >= state["start_turn"] + 1)
+        if not (lost_origin or deadline):
+            continue
+        reason = "Starting hex captured" if lost_origin else "Did not arrive or return by the second Ground Movement phase"
+        changes = [{"unit_id": uid, "before": unit, "after": None}]
+        append_event(history, TERMINAL_TRANSIT, {"operation": "lost", "side": state["side"], "window": window,
+                     "ruling": f"{reason} under 15.K.1.a.ii.", "counter_changes": changes}, f"Lost ST · {unit['name']}")
+        view.apply_combat_counter_snapshots(changes, "after", {})
+        view.stack_changed.emit()
 
 
 def rail_influence_issue(view, key, side, definitions, occupants, *, moving_id=None):
@@ -55,6 +76,7 @@ class RailNetwork:
         history = view.action_history
         self.entries = history["entries"][:history["cursor"]]
         self.state = RailState(self.entries, view.turn_state)
+        self._engineered_loc = None
         self.links, self.geometry = {}, {}
         project_map = getattr(view, "map_definitions", {})
         self.onega_ready = all(site in project_map for site in ONEGA_ROUTE) and onega_project(view.turn_state)["ready"]
@@ -95,24 +117,51 @@ class RailNetwork:
             props = self.view.map_definitions.get(start, {})
             side = self.neighbors(start).get(end)
             sides.append(props.get("hexsides", {}).get(str(side), {}))
-        absent = ("None", "Absent")
-        if any(side.get("high_mountain") == "Present" for side in sides):
-            return "prohibited"
-        if any(side.get("escarpment") == "Present" for side in sides):
+        edge, conflicts = reconcile_hexsides(*sides, ("waterway", "high_mountain", "escarpment"))
+        if conflicts:
             return "pending"
-        water = {side["waterway"] for side in sides if side.get("waterway") not in (None, "Unknown")}
-        if water and water <= set(absent):
-            if any(all(side.get(field) in absent for field in ("waterway", "escarpment", "high_mountain")) for side in sides):
-                return "clear"
-        elif len(water) == 1 and any(all(side.get(field) in absent for field in ("escarpment", "high_mountain"))
-                                      and side.get("waterway") in water for side in sides):
+        if edge.get("high_mountain") == "Present":
+            return "prohibited"
+        if edge.get("escarpment") != "None" or edge.get("high_mountain") != "None":
+            return "pending"
+        if edge.get("waterway") == "None":
+            return "clear"
+        if edge.get("waterway") in ("Minor River", "Major River", "Canal", "Wadi", "Narrow Strait"):
             return "river"
         return "pending"
 
-    def use(self, a, b, kind):
+    def use(self, a, b, kind, *, support_side=None):
         if (crossing := self.onega_crossing(a, b)) is not None and kind == ONEGA_RAIL:
             return self.state.use(a, b, kind, crossing=crossing, printed_bridge="intact")
-        return self.state.use(a, b, kind, crossing=self.crossing(a, b))
+        use = self.state.use(a, b, kind, crossing=self.crossing(a, b))
+        if (support_side and use.supply == "Destroyed Soviet major bridge blocks the rail LOC."
+                and self.engineered_loc(a, b, support_side)):
+            from dataclasses import replace
+            return replace(use, supply="")
+        return use
+
+    def engineered_loc(self, a, b, side):
+        if self._engineered_loc is None:
+            from game.engineer_support import live_engineer_support
+            self._engineered_loc = {(row["side"], frozenset((tuple(row["site"]), tuple(row["end"])))): row
+                                    for row in live_engineer_support(self.view, entries=self.entries,
+                                                                     windows=self.state.turn_starts).values()
+                                    if row["operation"] == "support_bridge_loc"}
+        edge = frozenset((a, b))
+        if self.state.bridge_condition(self.state.bridge_works.get(edge)) != "soviet_major":
+            return None
+        return self._engineered_loc.get((side, edge))
+
+    def bridge_msr_loss(self, path, side):
+        from rules.engineer_support import BRIDGE_MSR_LOSS
+        loss = Fraction(0)
+        for a, b in zip(path, path[1:]):
+            if row := self.engineered_loc(a, b, side):
+                weather = (self.view.evaluate_hex_weather(tuple(row["site"])).get("value") or {}).get("weather")
+                if weather not in BRIDGE_MSR_LOSS:
+                    return None
+                loss += BRIDGE_MSR_LOSS[weather]
+        return loss
 
     def start_owners(self):
         """Rewind recorded ownership changes since the current Player Turn began."""
@@ -154,8 +203,7 @@ class RailWork:
         if (side == "axis" and gauge == "broad" and nation == "ussr"
                 and self.view.hexes.get(site, {}).get("owner_side") == "axis" and ledger.soviet_captures):
             return CAPTURED_SOVIET_RAIL
-        if nation is None or not any(row["nation_id"] == nation and row["allegiance"] == side
-                                     for row in self.view.player_setup["nations"]):
+        if nation is None or self.view.campaign_identity().side(nation) != side:
             return None
         network = "ussr_on_map" if nation == "ussr" else nation
         if network in CHART_NETWORKS and CHART_NETWORKS[network][2] == gauge:
@@ -196,8 +244,7 @@ class RailWork:
             raise ValueError("Choose a chart network or enter a distinct name for a reviewed network.")
         chart = CHART_NETWORKS.get(network)
         if chart:
-            owner = next((row["allegiance"] for row in view.player_setup["nations"]
-                          if row["nation_id"] == chart[1]), None)
+            owner = view.campaign_identity().side(chart[1])
             if owner != side or chart[2] != gauge:
                 raise ValueError("The chart network belongs to a different side or gauge. Review captured rail separately.")
         rail = RailNetwork(view)
@@ -212,8 +259,7 @@ class RailWork:
                     and (network, native) not in (("ussr_poland", "poland"), (CAPTURED_SOVIET_RAIL, "ussr"))):
                 raise ValueError("The starting nation differs from this chart network. Record invaded rail as a reviewed network.")
         access = self.roster_id(self.selected_nation()) if grant_access else None
-        if grant_access and not any(row["nation_id"] == access and row["allegiance"] == side
-                                    for row in view.player_setup["nations"]):
+        if grant_access and view.campaign_identity().side(access) != side:
             raise ValueError("Select a counter of the controlling side to confirm its nation's access.")
         if not (sites or access or limit is not None or carry_in is not None):
             raise ValueError("Choose rail hexes, enter a balance ruling, or confirm access for the selected nation.")
@@ -297,11 +343,21 @@ class RailWork:
             "legacy_networks": legacy, "sites": resolved,
         }
 
-    def counter(self, *, work=False):
+    def counter(self, *, work=False, demolition=False):
+        from game.movement_sequence import pursuit_ground_issue
+
         view = self.view
-        if not view.board_records or view.history_blocked() or view.movement_window()[2] != "movement_ground_and_air":
+        phase = view.movement_window()[2]
+        pursuit = demolition and phase == "pursuit_movement"
+        if pursuit and (reason := pursuit_ground_issue(view)):
+            raise ValueError(reason)
+        if not view.board_records or view.history_blocked() or phase != "movement_ground_and_air" and not pursuit:
             raise ValueError("Select and operate a ground counter during its owning Movement Phase.")
         unit = self.selected()
+        from game.resource_logistics import qm_freight_issue
+
+        if reason := qm_freight_issue(view, unit, "Rail"):
+            raise ValueError(reason)
         if unit and (reason := factory_engineer_assignment_issue(view, unit["unit_id"])):
             raise ValueError(reason)
         definitions = view.load_unit_definitions_lookup()
@@ -314,12 +370,28 @@ class RailWork:
             raise ValueError(reason)
         if view.overrun_movement_ended(unit):
             raise ValueError("This unit must stop after its overrun.")
-        result = classify_ground_unit_movement(definition, active_face=view.effective_unit_face(unit))
+        face = view.effective_unit_face(unit)
+        ratings = definition.get("ground", {}).get(face, {})
+        kind = ratings.get("unit_type_override") or definition.get("unit_type")
+        if kind == "Supply Terminal":
+            if work or pursuit or unit.get("terminal_emplacement") or (ratings.get("printed_rating") or "").strip().upper() != "ST":
+                raise ValueError("Rail relocation requires the terminal's transport face during Ground Movement (15.K.1).")
+            # 7.F.2.a uses the R row for cargo with no printed movement rating.
+            return unit, definition, {"is_rail_only": True, "printed_ma": "0"}, kind, side, "Tactical", (
+                6 - view.movement_points_spent(unit))
+        result = classify_ground_unit_movement(definition, active_face=face)
         if result["status"] != "allowed":
             raise ValueError(result["explanation"])
         info = result["value"]
         kind = result["inputs"].get("unit_type") or definition.get("unit_type") or ""
         allowance, mode = view.counter_movement_allowance(unit)
+        if pursuit:
+            if info.get("is_rail_only"):
+                raise ValueError("A rail-only engineer has no ground Pursuit MP to spend.")
+            if not view.committed_movement(unit):
+                allowance = view.pursuit_allowance_for_unit(unit, definition)
+                allowance = allowance["value"]["movement_points"] if allowance["status"] == "allowed" else 0
+                mode = "Pursuit"
         if info.get("is_rail_only"):
             # A Railway Engineer with R has six work MPs. Rail travel uses
             # the same allowance proportionally (14.B.6 and C16 p9).
@@ -329,11 +401,15 @@ class RailWork:
                 raise ValueError("This rail-only unit has no reviewed railway work capability.")
         elif work and unit.get("entrained"):
             raise ValueError("Detrain before spending ground MPs on railway work.")
-        if work and mode != "Tactical":
+        if work and mode not in (("Tactical", "Pursuit", "Road Pursuit") if pursuit else ("Tactical",)):
             raise ValueError("Railway work needs Tactical Movement (R16a 7.D.2.b.iii, 7.D.2.c).")
         # Rail uses tactical MPs even when combined with a higher ground mode.
         # R16a 7.D.2.b.iv–v and c.ii, iv, printed p39 / PDF p41.
-        available = (allowance - view.movement_points_spent(unit)) / MOVEMENT_MODE_MULTIPLIERS[mode]
+        available = (allowance - view.movement_points_spent(unit)) / MOVEMENT_MODE_MULTIPLIERS.get(mode, 1)
+        if pursuit and mode == "Road Pursuit":
+            ordinary = view.pursuit_allowance_for_unit(unit, definition)
+            limit = ordinary["value"]["movement_points"] if ordinary["status"] == "allowed" else 0
+            available = min(available, limit - view.movement_points_spent(unit))
         return unit, definition, info, kind, side, mode, available
 
     def preview(self, gauge, *, confirm_start=False):
@@ -345,13 +421,17 @@ class RailWork:
         travel = unit.get("rail_travel", {})
         if unit.get("entrained") and travel.get("gauge", gauge) != gauge:
             raise ValueError("This counter is entrained on a different gauge. Detrain before changing trains.")
-        if info.get("is_rail_only") and national_gauge and gauge != national_gauge:
+        if info.get("is_rail_only") and kind != "Supply Terminal" and national_gauge and gauge != national_gauge:
             raise ValueError("This rail-only counter needs its country's correctly gauged railway.")
         prior_bank = travel["bank"] if unit.get("entrained") and travel.get("window") == view.movement_window() else 0
         rail_only = bool(info.get("is_rail_only"))
         rate = rail_points_per_mp(info["printed_ma"], rail_only)
         budget = available * rate / 6 if rail_only else (available // 1) * rate + prior_bank
         network = RailNetwork(view)
+        from game.interdiction import zone_levels
+        from rules.interdiction import BAI_RAIL_COST
+
+        bai = zone_levels(view)
         start_owners, verified_start = network.start_owners()
         if not verified_start and not confirm_start:
             raise ValueError("Turn-start ownership is missing from history. Record a player ruling before previewing.")
@@ -363,8 +443,14 @@ class RailWork:
         origin = unit["hex_key"]
         issues, checked = set(), {}
         admin_context = {"definitions": definitions, "administrative_units": occupants}
+        identity = view.campaign_identity()
+        nation = identity.nation_id(definition.get("nationality"))
+        if issue := identity.control_issue(nation):
+            raise ValueError(issue)
 
         def permission(key):
+            if view.territorial_access(nation, key, "ground", identity=identity) == "blocked":
+                return "Neutral territory requires reviewed transit permission (R16a 2.F.3)."
             props = view.map_definitions.get(key, {})
             owner = view.hexes.get(key, {}).get("owner_side")
             if owner is None or start_owners.get(key, owner) is None:
@@ -374,11 +460,8 @@ class RailWork:
             if key in enemies:
                 return "Enemy ground counter occupies the hex."
             if mode == "Administrative":
-                proximity = view.administrative_enemy_proximity(key, side, admin_context)
-                if proximity == "enemy":
-                    return "Administrative Movement cannot pass adjacent to enemy forces."
-                if proximity == "unknown":
-                    return "Verify nearby counter allegiance for Administrative Movement."
+                if issue := view.administrative_site_issue(key, side, admin_context):
+                    return issue
             if (props.get("surface") not in ("Land", "Mixed land/water")
                     or not (terrain_component_verified(props) or network.onega_land(key))):
                 return "Rail hex needs verified land-bearing terrain."
@@ -398,7 +481,7 @@ class RailWork:
                 if reason:
                     issues.add((end, reason))
                 else:
-                    yield end, line, use.movement_cost
+                    yield end, line, use.movement_cost + BAI_RAIL_COST[bai.get(end, 0)]
 
         if initial := permission(origin):
             raise ValueError(initial)
@@ -408,9 +491,11 @@ class RailWork:
                 if reason := stavka(path):
                     issues.add((destination, reason))
                     del routes[destination]
-        stacking = unit_stacking_points(definition, active_face=view.effective_unit_face(unit))
+        stacking = unit_stacking_points(definition, active_face=view.effective_unit_face(unit), for_transport=True)
         capacity = None
-        if kind == "Railway Engineer" or rail_only:
+        if kind == "Supply Terminal":
+            capacity = Fraction(10)  # R16a 15.K.1.b. Ground stacking is a separate calculation.
+        elif kind == "Railway Engineer" or rail_only:
             capacity = capacity_load(0, exempt=True)
         elif stacking["status"] == "allowed":
             value = stacking["value"]
@@ -421,6 +506,8 @@ class RailWork:
 
     def move(self, destination, gauge, ruling, *, confirm_start=False):
         view = self.view
+        if (self.selected() or {}).get("terminal_transit"):
+            raise ValueError("Finish the two-turn terminal relocation through the dedicated rail action.")
         routes, _, rate, prior_bank, rail_only, mode, capacity = self.preview(gauge, confirm_start=confirm_start)
         if destination not in routes:
             raise ValueError("The destination is outside the supported rail route. Refresh the preview.")
@@ -428,6 +515,10 @@ class RailWork:
             raise ValueError("Review the unit's stacking points before charging rail capacity.")
         unit = self.selected()
         path, lines, points = routes[destination]
+        from game.interdiction import zone_levels
+
+        bai = zone_levels(view)
+        bai_levels = [bai.get(site, 0) for site in path[1:]]
         quote = self.assess_capacity(path, gauge, capacity)
         if quote["problems"]:
             raise ValueError("\n".join(quote["problems"]))
@@ -443,63 +534,133 @@ class RailWork:
                    "gauge": gauge, "capacity_sp": str(capacity), "start_ruling": confirm_start,
                    "mode_mp": str(mode_mp)}
         payload.update({field: quote[field] for field in ("capacity_nation", "capacity_networks", "capacity_charges")})
+        if any(bai_levels):
+            payload["bai_levels"] = bai_levels
         if quote["legacy_networks"]:
             payload["legacy_networks"] = quote["legacy_networks"]
         self.commit("rail_move", payload, f"{unit['name']} by rail to {view.mapped_hex_reference(destination)}",
                     mp, ruling, unit, after)
 
+    def terminal_quote(self, destination, gauge, *, confirm_start=False):
+        view, unit = self.view, self.selected()
+        window, side = view.movement_window(), phasing_side(view.turn_state)
+        definition = view.load_unit_definitions_lookup().get((unit or {}).get("type_id"), {})
+        if (not unit or view.history_blocked() or window[2] != "movement_ground_and_air"
+                or view.campaign_unit_side(definition) != side
+                or not (transport_face := terminal_faces(definition).get("ST"))
+                or transport_face != view.effective_unit_face(unit)
+                or unit.get("entrained") or unit.get("terminal_emplacement") or gauge not in GAUGES):
+            raise ValueError("Select a packed, friendly Supply Terminal in the owning Ground Movement phase.")
+        state, origin = unit.get("terminal_transit"), unit["hex_key"]
+        history = RailNetwork(view).entries
+        if state:
+            if terminal_origin_lost(history, unit["unit_id"], state):
+                raise ValueError("The starting hex was captured. The terminal is lost under 15.K.1.a.ii.")
+            if window[0] != state["start_turn"] + 1 or gauge != state["gauge"]:
+                raise ValueError("Finish the relocation next Game Turn on its recorded gauge.")
+            if destination not in (origin, tuple(state["destination"])):
+                raise ValueError("Choose the recorded destination or return to the starting hex.")
+        if state and destination == origin:
+            path = (origin,)
+        else:
+            routes, *_ = self.preview(gauge, confirm_start=confirm_start)
+            if destination not in routes:
+                raise ValueError("The terminal needs a verified route to its chosen destination.")
+            path = routes[destination][0]
+        if view.hexes.get(origin, {}).get("owner_side") != side:
+            raise ValueError("The starting hex must still be friendly owned.")
+        quote = self.assess_capacity(path, gauge, Fraction(5))
+        if quote["problems"]:
+            raise ValueError("\n".join(quote["problems"]))
+        if not state and not any(limit is not None and 5 <= limit < 10 and debit for _, limit, _, debit in quote["rows"]):
+            raise ValueError("Use an ordinary 10-SP move unless the route's rated capacity is at least 5 and below 10 SP.")
+        return path, quote, "start" if state is None else "return" if destination == origin else "arrive"
+
+    def relocate_terminal(self, destination, gauge, ruling, *, confirm_start=False):
+        view, unit = self.view, self.selected()
+        path, quote, operation = self.terminal_quote(destination, gauge, confirm_start=confirm_start)
+        window, side = view.movement_window(), phasing_side(view.turn_state)
+        after = dict(unit)
+        if operation == "start":
+            after["terminal_transit"] = {"origin": list(unit["hex_key"]), "destination": list(destination),
+                                         "start_turn": window[0], "side": side, "gauge": gauge}
+        else:
+            after.pop("terminal_transit")
+            if operation == "arrive":
+                after["hex_key"] = destination
+                after["stack_order"] = 1 + max((other["stack_order"] for other in view.units.values()
+                                                 if other["hex_key"] == destination), default=-1)
+        change = {"unit_id": unit["unit_id"], "before": unit, "after": after}
+        row = {"operation": operation, "window": window, "side": side, "path": [list(site) for site in path],
+               "gauge": gauge, "capacity_sp": "5", "ruling": ruling.strip(), "counter_changes": [change]}
+        row.update({key: quote[key] for key in ("capacity_nation", "capacity_networks", "capacity_charges")})
+        label = {"start": "Started two-turn ST relocation", "arrive": "Completed ST relocation", "return": "Returned ST to starting hex"}[operation]
+        pixmap = face_pixmap(after, view.counter_project_dir)
+        append_event(view.action_history, TERMINAL_TRANSIT, row, label)
+        view.apply_combat_counter_snapshots([change], "after", {unit["unit_id"]: pixmap})
+        view.stack_changed.emit()
+        view.history_changed.emit()
+        return label
+
     def spend(self, unit, mode, mp):
         return {**unit, "ground_movement": {"window": self.view.movement_window(), "mode": mode,
                                            "spent": str(self.view.movement_points_spent(unit) + mp)}}
 
-    def repair_yard(self, ruling):
+    def repair_yard(self, ruling, *, reviewed_weather=None, bai_level=0):
+        from game.interdiction import local_level
+        from rules.engineering import engineering_bai_cost
         view, window = self.view, self.view.movement_window()
         unit, _, info, kind, side, mode, available = self.counter(work=True)
         site = view.selected_hex_key
+        bai_level = local_level(view, site, bai_level)
         rail = RailNetwork(view)
         if (not ruling.strip() or unit["hex_key"] != site or view.hexes.get(site, {}).get("owner_side") != side
                 or not yard_hits_remaining([entry["payload"] for entry in rail.entries if is_yard_work(entry)], site, window)):
             raise ValueError("Select a damaged friendly rail marshalling yard occupied by an eligible engineer.")
         rail_only = bool(info.get("is_rail_only"))
         allowance = available + view.movement_points_spent(unit)
-        cost = yard_repair_cost(kind, rail_only, allowance)
+        weather = (view.evaluate_hex_weather(site).get("value") or {}).get("weather") or reviewed_weather
+        cost = yard_repair_cost(kind, rail_only, allowance) * (2 if weather == "S" else 1) + engineering_bai_cost(bai_level)
         if available < cost:
             raise ValueError(f"The selected engineer needs {cost} Tactical MP to repair a yard hit.")
         after = self.spend(unit, mode, cost)
         change = {"unit_id": unit["unit_id"], "before": unit, "after": after}
         row = {"site": list(site), "window": window, "side": side, "repair_yard": True,
                "engineer": kind, "rail_only": rail_only, "allowance": str(allowance), "mp": str(cost),
-               "ruling": ruling.strip(), "counter_changes": [change]}
+               "ruling": ruling.strip(), "counter_changes": [change], "weather": weather, "bai_level": bai_level}
         pixmap = face_pixmap(after, view.counter_project_dir)
         append_event(view.action_history, "yard_repair", row, f"Marshalling-yard hit repaired at {view.mapped_hex_reference(site)}")
         view.apply_combat_counter_snapshots([change], "after", {unit["unit_id"]: pixmap})
         view.stack_changed.emit()
         view.history_changed.emit()
 
-    def repair_port(self, ruling, *, mp=None, reviewed_weather=None):
+    def repair_port(self, ruling, *, mp=None, reviewed_weather=None, bai_level=0):
+        from game.interdiction import local_level
+        from rules.engineering import engineering_bai_cost
         view, window = self.view, self.view.movement_window()
         unit, _, info, kind, side, mode, available = self.counter(work=True)
         site = view.selected_hex_key
+        bai_level = local_level(view, site, bai_level)
         from game.naval_task_groups import NavalTaskGroups
         if (not ruling.strip() or unit["hex_key"] != site or not NavalTaskGroups(view).verified_port(site, side)):
             raise ValueError("Select a verified friendly port occupied by the engineer and record repair evidence.")
         size = info.get("unit_size_symbol")
         weather = (view.evaluate_hex_weather(site).get("value") or {}).get("weather") or reviewed_weather
-        rate = port_repair_rate(kind, size, weather)
+        rate = port_repair_rate(kind, size, weather) + engineering_bai_cost(bai_level)
         history = view.action_history
         ledger = port_damage_history(history["entries"][:history["cursor"]])
         outstanding, progress = ledger.repair_quote(site, window)
         if not outstanding:
             raise ValueError("This port has no hits awaiting repair.")
         required = (1 - progress) * rate
-        amount = to_fraction(mp) if mp and str(mp).strip() else min(available // 1, required)
-        if amount.denominator != 1 or not 1 <= amount <= min(available, required):
-            raise ValueError(f"Contribute whole Tactical MPs. {required} MP at this engineer's rate completes the hit.")
-        amount = int(amount)
+        amount = to_fraction(mp) if mp and str(mp).strip() else min(available, required)
+        if not 1 <= amount <= min(available, required):
+            raise ValueError(f"Contribute at least one Tactical MP. {required} MP at this engineer's rate completes the hit.")
         after = self.spend(unit, mode, amount)
         change = {"unit_id": unit["unit_id"], "before": unit, "after": after}
         row = {"site": list(site), "window": window, "side": side, "engineer": kind, "size": size,
-               "allowance": str(available + view.movement_points_spent(unit)), "mp": amount, "rate": rate, "weather": weather,
+               "allowance": str(available + view.movement_points_spent(unit)), "mp": str(amount), "rate": str(rate),
+               "weather": weather, "bai_level": bai_level,
                "ruling": ruling.strip(), "counter_changes": [change]}
         picture = face_pixmap(after, view.counter_project_dir)
         description = ("Port hit repaired for next Game Turn" if amount == required else "Port repair work contributed")
@@ -508,11 +669,15 @@ class RailWork:
         view.stack_changed.emit()
         view.history_changed.emit()
 
-    def work(self, operation, ruling, *, segment=None, gauge=None, bridge=None, cost=None, reviewed_weather=None):
+    def work(self, operation, ruling, *, segment=None, gauge=None, bridge=None, cost=None, reviewed_weather=None, bai_level=0):
+        from game.interdiction import local_level
+        from rules.engineering import engineering_bai_cost
+        bai_level = local_level(self.view, self.view.selected_hex_key, bai_level)
+        bai = engineering_bai_cost(bai_level)
         if operation == "yard_repair":
-            return self.repair_yard(ruling)
+            return self.repair_yard(ruling, reviewed_weather=reviewed_weather, bai_level=bai_level)
         if operation == "port_repair":
-            return self.repair_port(ruling, mp=cost, reviewed_weather=reviewed_weather)
+            return self.repair_port(ruling, mp=cost, reviewed_weather=reviewed_weather, bai_level=bai_level)
         view = self.view
         if not view.board_records or view.history_blocked() or view.turn_state["at_game_turn_start"]:
             raise ValueError("Open a campaign and finish any map action before reviewing rail work.")
@@ -556,18 +721,26 @@ class RailWork:
                     raise ValueError("Regauge the line to the engineer's national network gauge.")
                 payload["gauge"] = gauge
         if operation in ("break", "repair", "regauge"):
-            unit, _, info, kind, side, mode, available = self.counter(work=True)
+            unit, _, info, kind, side, mode, available = self.counter(work=True, demolition=operation == "break")
             if unit["hex_key"] != key or view.hexes[key].get("owner_side") != side:
                 raise ValueError("The working counter must occupy the selected friendly hex.")
             if operation == "break":
                 if any(word in kind.casefold() for word in ("artillery", "mortar", "anti tank", "antiaircraft", "hq")):
                     raise ValueError("A non-artillery ground counter must spend the MP to break the line.")
                 mp = Fraction(1)
-            elif kind != "Railway Engineer":
-                raise ValueError("Select a verified Railway Engineer for this operation.")
             elif operation == "repair":
-                mp = Fraction(1, 2)
+                rates = {"Railway Engineer": Fraction(1, 4), "Construction Engineer": Fraction(1, 2),
+                         "Combat Engineer": Fraction(1, 2)}
+                if kind not in rates:
+                    raise ValueError("Select a verified railway or construction-capable engineer.")
+                findings = view.evaluate_hex_weather(key).get("value") or {}
+                weather = findings.get("weather") or reviewed_weather
+                mud = findings.get("mud") is True
+                mp = rates[kind] * (2 if weather == "S" else 1) * (2 if mud else 1) + bai
+                payload.update(repair_engineer=kind, repair_weather=weather, repair_mud=mud, bai_level=bai_level)
             else:
+                if kind != "Railway Engineer":
+                    raise ValueError("Select a verified Railway Engineer for regauging.")
                 if view.ground_supply_status(unit) not in ("General", "Offensive"):
                     raise ValueError("Confirm the railway engineer is in General Supply before regauging.")
                 if any(view.get_hex_ezoi_level(end, side) != "None" for end in payload["segment"][:2]):
@@ -576,6 +749,7 @@ class RailWork:
                 mp = to_fraction(known or cost)
                 if mp <= 0:
                     raise ValueError("Record the applicable positive P&E MP cost per hex.")
+                mp += bai
             if mp > available:
                 raise ValueError("The selected counter has insufficient remaining MPs.")
             after = self.spend(unit, mode, mp)

@@ -1,0 +1,772 @@
+{
+  "source": "native_ob_dniester_approaches_20261203",
+  "scope": "June II 1941 guided placement hexes and first connected approaches. No opening scenario rows or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29234,
+    "terrain_verified": 29626,
+    "details_verified": 29267,
+    "transport_verified": 30566
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29237,
+    "terrain_verified": 29631,
+    "details_verified": 29271,
+    "transport_verified": 30569
+  },
+  "remaining_playable": 5065,
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        25,
+        52
+      ],
+      "reference": "FB-PF:0125",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            25,
+            53
+          ],
+          "reference": "FB-PF:0225",
+          "kind": "Low Capacity Railway"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_dniester\\read-301.png",
+      "native_panel_sha256": "44ffd337ad20f78e101b11ec4bf1cf4c7518f1ef1902eeed385aa57977a28993",
+      "native_context": "tmp\\map_opening_dniester\\context-301.png",
+      "native_context_sha256": "4cdcc29715727d65978a371a310c89ce32a85a1027758d4cb5e1d538d3f6162e",
+      "native_observation": "The Werchrata diamond is inside the plain land hex. The boxed rail crossing is covered by neither terrain nor a new route class. Three single black barred rails cross northeast, east and west. Solid international borders match three saved faces east and south.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            24,
+            53
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            25,
+            53
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            26,
+            53
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            26,
+            52
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            25,
+            51
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            24,
+            52
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC13",
+        "hexsides": {
+          "2": {
+            "border": "International Border"
+          },
+          "3": {
+            "border": "International Border"
+          },
+          "1": {
+            "border": "International Border"
+          }
+        },
+        "starting_nation": "Poland"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Werchrata"
+        },
+        "settlement_component_verification_source": "native_ob_dniester_approaches_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_dniester_approaches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_dniester_approaches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_dniester_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        43,
+        64
+      ],
+      "reference": "FB-PF:1307",
+      "before": {
+        "weather_zone": "CC",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River",
+            "border": "International Border"
+          }
+        },
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_fixed_multi_nation_20261128",
+        "starting_nation": "Romania",
+        "settlement": {
+          "name": "Iasi",
+          "type": "Major City"
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River",
+            "border": "International Border"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 303,
+      "native_observation": "The same printed river continues between both vertices of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        44,
+        64
+      ],
+      "reference": "FB-PF:1306",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            43,
+            64
+          ],
+          "reference": "FB-PF:1307",
+          "kind": "High Capacity Railway"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_dniester\\read-303.png",
+      "native_panel_sha256": "804729c7f7938c850452d662003377ee093006e01ce92f58e03dd0100f7bf84f",
+      "native_context": "tmp\\map_opening_dniester\\context-303.png",
+      "native_context_sha256": "726d07a9dd78a5c501cf47dc6a53ca0de01cd0a872bae0e1bff19d0cbdbfde7e",
+      "native_observation": "Grajduri’s diamond lies amid woods over hill fill. Twin barred black rails cross northeast and southeast. The northeast minor river is legible on both sides and turns away at the adjacent vertex.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            43,
+            64
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            44,
+            65
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            45,
+            64
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            45,
+            63
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            44,
+            63
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            43,
+            63
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          }
+        },
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Grajduri"
+        },
+        "settlement_component_verification_source": "native_ob_dniester_approaches_20261203",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_dniester_approaches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_dniester_approaches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_dniester_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        49,
+        65
+      ],
+      "reference": "FB-PF:1401",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            48,
+            66
+          ],
+          "reference": "FB-PF:1502",
+          "kind": "Low Capacity Railway"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_dniester\\read-304.png",
+      "native_panel_sha256": "f25324f361930e9745d37a3859bcdc82951f89b9bc82cf1baff4bb97014dcab4",
+      "native_context": "tmp\\map_opening_dniester\\context-304.png",
+      "native_context_sha256": "f8f1aba1c361f29a58c15d81563cd3c1689efb34bafcbec9cb5a3f7b33e5542e",
+      "native_observation": "Beresti diamond lies on plain terrain. The southern and eastern shared Prut sides and the apparent saved northern and southeastern rail misattachments need their own reconciliation.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            48,
+            66
+          ],
+          "existing_positive": {
+            "waterway": "Minor River",
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            49,
+            66
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            50,
+            66
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            50,
+            65
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            49,
+            64
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            48,
+            65
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Romania",
+        "hexsides": {
+          "0": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Beresti"
+        },
+        "settlement_component_verification_source": "native_ob_dniester_approaches_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_dniester_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        39,
+        66
+      ],
+      "reference": "FB-PF:1511",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            39,
+            65
+          ],
+          "reference": "FB-PF:1411",
+          "kind": "Tarmac Road"
+        },
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            39,
+            67
+          ],
+          "reference": "FB-PF:1611",
+          "kind": "Broad Gauge Low Cap RR"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_dniester\\read-305.png",
+      "native_panel_sha256": "4f8e08660c64c9ec013300d1c365d4186fd9c78a1c035c4a38cd9ca2978cc159",
+      "native_context": "tmp\\map_opening_dniester\\context-305.png",
+      "native_context_sha256": "5e15f63b23374b8ce2284779394a52dde6b71084f8bd08ba1750eecbcea96c04",
+      "native_observation": "The Floresti diamond is on plain land under a translucent weather stripe. No positive printed mark follows the six sides. The west route shows gray rail crossbars and its older Tarmac Road type remains pending.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            38,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            39,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            40,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            40,
+            66
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            39,
+            65
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            38,
+            66
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Floresti"
+        },
+        "settlement_component_verification_source": "native_ob_dniester_approaches_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_dniester_approaches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_dniester_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        40,
+        67
+      ],
+      "reference": "FB-PF:1610",
+      "priority": "linked approach",
+      "ob_sources": [],
+      "linked_approach_of": [
+        {
+          "key": [
+            "Map 8",
+            "FB-PF",
+            39,
+            67
+          ],
+          "reference": "FB-PF:1611",
+          "kind": "Gravel Road"
+        }
+      ],
+      "native_panel": "tmp\\map_opening_dniester\\read-306.png",
+      "native_panel_sha256": "5899c1066471526695ce8d91cfb2e5df1ebca6daa3eccde254447fb8092c154a",
+      "native_context": "tmp\\map_opening_dniester\\context-306.png",
+      "native_context_sha256": "3d11e1cbe640af14ae62008aed99574685cb144305fd92ee8a8299d46562f8c3",
+      "native_observation": "Steppe tufts are visible beside the blue weather annotation. A rough black double gravel line crosses northeast and southeast, with no settlement or other side detail inside the centered hex.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            39,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            40,
+            68
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            41,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            41,
+            66
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            40,
+            66
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            39,
+            66
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_dniester_approaches_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_dniester_approaches_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_dniester_approaches_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    }
+  ],
+  "connections_added": [],
+  "backup": "mapping_backups\\before-opening-dniester-approaches-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 08.HFB.png": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+  },
+  "input_sha256": {
+    "map_terrain.json": "5505170395cd9d0d91a6bf9f08a4fb6a12762518774f3b9db16b16bca8590f3c",
+    "map_transport.json": "ee5242f3d306c68fce548002d4c91e900bbee8e24d2b6ce3536c9c0ee49ac81e",
+    "AI\\verification-queue.json": "d36274205b36086b2832466ada4fdd967e2d18cadaead245f86e24029a89f985",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "cd7f68c864af48c4a9d954e43596b613be45745a449809175de689113a1f3f6f",
+    "map_transport.json": "ee5242f3d306c68fce548002d4c91e900bbee8e24d2b6ce3536c9c0ee49ac81e",
+    "AI\\verification-queue.json": "84563adaa32a2e7f2e3cd82ac3abbab34e90bbf62942ec0a6cc1504aa4352afa"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-PF:0119": "This site has a saved map editor flag and was preserved. The printed railway also appears to remain in the southeast neighbor.",
+    "FB-PF:1401": "The Prut and border span several faces and the north and southeast saved approaches need correction review.",
+    "FB-PF:1511": "The visible west crossing has railway bars and conflicts with the saved Tarmac Road."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 137
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 10
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 147
+    },
+    "first_linked_neighbor": {
+      "total": 545,
+      "verified": 440
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

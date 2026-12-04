@@ -7,6 +7,12 @@ from rules.replacements import BRANCHES, chart_cost, combat_credit, rebuild_cost
 
 
 class ReplacementRulesTests(unittest.TestCase):
+    def test_s02_special_ground_rebuild_prices(self):
+        self.assertEqual(chart_cost({"unit_type": "Art HQ"}, "front", 0),
+                         dict(zip(BRANCHES, map(Fraction, ("0", "1/2", "1/2", "0")))))
+        self.assertEqual(chart_cost({"unit_type": "Transport"}, "front", 2),
+                         dict(zip(BRANCHES, map(Fraction, ("0", "2", "0", "0")))))
+
     def test_standard_fraction_optional_and_excluded_credit(self):
         basis = dict(zip(BRANCHES, ("5/2", "1/2", "1", "0")))
         self.assertEqual(combat_credit(basis, "standard", "4", "1/2", "review_required"),

@@ -1,0 +1,3054 @@
+{
+  "source": "native_ob_broad_dnieper_1_20261203",
+  "scope": "Map 8 Dnieper and southern Ukraine native cluster, independently read candidate records with multiple unfinished components. No opening setup or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320,
+    321,
+    322,
+    323,
+    324
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29316,
+    "terrain_verified": 29775,
+    "details_verified": 29382,
+    "transport_verified": 30698
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29320,
+    "terrain_verified": 29799,
+    "details_verified": 29389,
+    "transport_verified": 30710
+  },
+  "remaining_playable": 4982,
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        42,
+        86
+      ],
+      "reference": "FB-QF:0409",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-8-0\\read-301.png",
+      "native_panel_sha256": "e18e3877e88b3bd7c6d568d40561fa658e1ab16802a401130233400317dd5e09",
+      "native_context": "tmp\\map_broad_native\\group-8-0\\context-301.png",
+      "native_context_sha256": "d30d7d9d571dd2b8e5582512dd9ed2a14f07055b471d7ae00d6ea7c726972cce",
+      "native_observation": "The narrow steppe bank carries the paired east and west broad-gauge rail. The separate brown line is a bank escarpment.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            41,
+            86
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            42,
+            87
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            43,
+            86
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            43,
+            85
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            42,
+            85
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            41,
+            85
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST3",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_dnieper_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        42,
+        85
+      ],
+      "reference": "FB-QF:0309",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-8-0\\read-302.png",
+      "native_panel_sha256": "96873a4ffc32d1836713e317fbed59aca7bc898001949912fca8ac6be4b05d41",
+      "native_context": "tmp\\map_broad_native\\group-8-0\\context-302.png",
+      "native_context_sha256": "9c57b29d98fd4b69831dad43a3b45741da22379ecdca4e86565099bb9198afda",
+      "native_observation": "The Apostolove diamond sits between the river and the two paired east-west arms, with single gray rail branches north and south.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            41,
+            85
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            42,
+            86
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            43,
+            85
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            43,
+            84
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            42,
+            84
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            41,
+            84
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST3",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Apostolove"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_dnieper_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        41,
+        86
+      ],
+      "reference": "FB-QF:0510",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-8-0\\read-303.png",
+      "native_panel_sha256": "00047a8336879ff72da99122106adca29169daf831abe0186921a74a65d9b919",
+      "native_context": "tmp\\map_broad_native\\group-8-0\\context-303.png",
+      "native_context_sha256": "209df0be27157b86e0aae68ea568f955b4f6ba176b3bb068577c7bba25ecd8be",
+      "native_observation": "The unboxed anchor and filled-ring city mark Nikopol. Two paired gray rail arms run east and west above the offshore bank.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            40,
+            87
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            41,
+            87
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            42,
+            87
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            42,
+            86
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            41,
+            85
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            40,
+            86
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST3",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Small City",
+          "name": "Nikopol"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "port": {
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "shipbuilding_capacity": null,
+          "type": "Small Port",
+          "name": "Nikopol",
+          "naval_base_type": null
+        },
+        "port_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_dnieper_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        41,
+        87
+      ],
+      "reference": "FB-QF:0610",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-8-0\\read-304.png",
+      "native_panel_sha256": "7e8b2939e85fa9395ea364a55cf779ed3ae54cadb46baa6c57d1576d6a23a99c",
+      "native_context": "tmp\\map_broad_native\\group-8-0\\context-304.png",
+      "native_context_sha256": "abb1116d6b9fcd6b255bd30c1e2c5b8c1ad8d1be827d928d042ca343fb19fcc3",
+      "native_observation": "The Marhanets diamond lies on the paired railway rising northeast and entering from Nikopol in the west. The lower tip meets the water beside a separate escarpment.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            40,
+            88
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            41,
+            88
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            42,
+            88
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            42,
+            87
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            41,
+            86
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            40,
+            87
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST3",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Marhanets"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_dnieper_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        41,
+        88
+      ],
+      "reference": "FB-QF:0710",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-8-0\\read-305.png",
+      "native_panel_sha256": "868cca2ede8173afc20e842294f8c1f250a8ceaa57a756b4ec4b8b0aada7ef54",
+      "native_context": "tmp\\map_broad_native\\group-8-0\\context-305.png",
+      "native_context_sha256": "51c07fc8ee0f660b1d4b01514d949ae1973e7f68c96177e1444f293e5e18b2dc",
+      "native_observation": "The brown bank escarpment lies above the broad Dnieper channel. No native rail, road, track or ferry crosses the six faces.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            40,
+            89
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            41,
+            89
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            42,
+            89
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            42,
+            88
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            41,
+            87
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            40,
+            88
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST3",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_dnieper_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        42,
+        89
+      ],
+      "reference": "FB-QF:0709",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-8-0\\read-306.png",
+      "native_panel_sha256": "c5543cd1f96bc9fb67bf11d968dbc9890f1968ca2c11c7c351f0e5bd06291619",
+      "native_context": "tmp\\map_broad_native\\group-8-0\\context-306.png",
+      "native_context_sha256": "2e4f5ad525ea60b122fdcaa8a12172d4fbb6ac08d63e301facf4e1d03167dbb3",
+      "native_observation": "The Vasylivka diamond lies on the steppe bank. The paired north and southeast rail arms are distinct from the single southwest line and the east dashed land track.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            41,
+            89
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            42,
+            90
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            43,
+            89
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            43,
+            88
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            42,
+            88
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            41,
+            88
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST3",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Vasylivka"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_dnieper_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        38,
+        86
+      ],
+      "reference": "FB-QF:0413",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-8-0\\read-307.png",
+      "native_panel_sha256": "5f1e0a93f502adb0887f456e1675b071114264dc411cb15e98e246fbf620a3b6",
+      "native_context": "tmp\\map_broad_native\\group-8-0\\context-307.png",
+      "native_context_sha256": "00623be37ae4bd6ff84950e915b1714d5ad213b37536405f38b58b125c8e9625",
+      "native_observation": "The Verkhivtseve diamond occupies steppe where two gray paired rails meet a single gray southwestern spur. There are no printed side features.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            37,
+            86
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            38,
+            87
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            39,
+            86
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            39,
+            85
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            38,
+            85
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            37,
+            85
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST3",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Verkhivtseve"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_dnieper_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        41,
+        89
+      ],
+      "reference": "FB-QF:0810",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-8-0\\read-308.png",
+      "native_panel_sha256": "00fdfc9df899cf46e5572a68f192c2ea78cb4f774ce406ec266541998a48eacb",
+      "native_context": "tmp\\map_broad_native\\group-8-0\\context-308.png",
+      "native_context_sha256": "859076fa02e761d3ffa402f4ff724fb3c2bf840952527c37792e27a286ca94e9",
+      "native_observation": "Malokaterynivka is the east-bank diamond at the curved rail and the southeast track. The blue river and brown bank are independently visible.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            40,
+            90
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            41,
+            90
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            42,
+            90
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            42,
+            89
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            41,
+            88
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            40,
+            89
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST3",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Malokaterynivka"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_dnieper_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        42,
+        90
+      ],
+      "reference": "FB-QF:0809",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-8-0\\read-309.png",
+      "native_panel_sha256": "da02850179e67b16018f5503d3bf0f3200768d2caf03d5fa1829cee1472f43a4",
+      "native_context": "tmp\\map_broad_native\\group-8-0\\context-309.png",
+      "native_context_sha256": "d78ff5b612b3c6a45c97c5c4f2baea577223fcea59e5eaa926008057d863e7d8",
+      "native_observation": "Nesteryanka is the diamond where four dashed land tracks meet in steppe. The six boundaries have no other native side markings.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            41,
+            90
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            42,
+            91
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            43,
+            90
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            43,
+            89
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            42,
+            89
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            41,
+            89
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST3",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Nesteryanka"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_dnieper_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        40,
+        90
+      ],
+      "reference": "FB-QF:0811",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-8-0\\read-310.png",
+      "native_panel_sha256": "8ed8aeb6996d5bd6786bc31498382a5c3c223e4de7dd4a0034a638e59ea48db4",
+      "native_context": "tmp\\map_broad_native\\group-8-0\\context-310.png",
+      "native_context_sha256": "12a29f7933be61e88277e3deaf6fa2435b45152603f177eb52640e3604b85c1f",
+      "native_observation": "The Komyshuvakha diamond is in steppe, east of the separate Zhaporizhzhia city footprint. The southeast paired gray route is distinct from the east track and the west rail beneath the printed city label.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            39,
+            90
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            40,
+            91
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            41,
+            90
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            41,
+            89
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            40,
+            89
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            39,
+            89
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST3",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Komyshuvakha"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_dnieper_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        36,
+        87
+      ],
+      "reference": "FB-QF:0515",
+      "before": {
+        "weather_zone": "ST3",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "2": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Major River"
+          },
+          "3": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 311,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        36,
+        86
+      ],
+      "reference": "FB-QF:0415",
+      "before": {
+        "weather_zone": "ST3",
+        "hexsides": {
+          "3": {
+            "waterway": "Major River"
+          },
+          "4": {
+            "waterway": "Major River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "waterway": "Major River"
+          },
+          "4": {
+            "waterway": "Major River"
+          },
+          "2": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 311,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        37,
+        86
+      ],
+      "reference": "FB-QF:0514",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-8-0\\read-311.png",
+      "native_panel_sha256": "13d6508d31e2d69158e7a20aeb76177e1be9eb9cb9010a69d95134405c215ec0",
+      "native_context": "tmp\\map_broad_native\\group-8-0\\context-311.png",
+      "native_context_sha256": "9ca41cbbfb053b8a57c2e17d637c0b95c10f3e5e0d34313cf5297de1fdca55f1",
+      "native_observation": "The Voskobiinia diamond and its three rail arms lie south of the Dnieper; both northern boundaries carry the same broad river. The printed city name extends from the next hex.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            36,
+            87
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            37,
+            87
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            38,
+            87
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            38,
+            86
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            37,
+            85
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            36,
+            86
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "ST3",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "Major River"
+          },
+          "5": {
+            "waterway": "Major River"
+          }
+        },
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Voskobiinia"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_dnieper_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        41,
+        90
+      ],
+      "reference": "FB-QF:0910",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-8-0\\read-312.png",
+      "native_panel_sha256": "0db8df848c26f9085efd74170d9fd6b1a3b0da40dd8215af3d5d608871df4c83",
+      "native_context": "tmp\\map_broad_native\\group-8-0\\context-312.png",
+      "native_context_sha256": "e57c8e24388a53d3aeb82d6b80bcc6224194e17465fc5b48d3e4f350d328f404",
+      "native_observation": "The Kirove diamond lies on the paired northwest-southeast rail and one dashed southwest branch, all in steppe with no printed edge markings.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            40,
+            91
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            41,
+            91
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            42,
+            91
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            42,
+            90
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            41,
+            89
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            40,
+            90
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST3",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Kirove"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_dnieper_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        41,
+        79
+      ],
+      "reference": "FB-PF:2809",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-8-0\\read-313.png",
+      "native_panel_sha256": "eda151795654cbb121c3de64c024b6e53512edd2a49e3e5ef79041736e1fb613",
+      "native_context": "tmp\\map_broad_native\\group-8-0\\context-313.png",
+      "native_context_sha256": "0c8476ac769fcc193f81b889bd245f773ed50ecea6e22a80139abe01c1af42d6",
+      "native_observation": "Novopoltavka is the diamond on a single gray rail beneath the ST1 weather band, which does not mark any of the six hexsides.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            40,
+            80
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            41,
+            80
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            42,
+            80
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            42,
+            79
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            41,
+            78
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            40,
+            79
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST1",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Novopoltavka"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_dnieper_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        48,
+        89
+      ],
+      "reference": "FB-QF:0703",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-8-0\\read-314.png",
+      "native_panel_sha256": "4aeb4f45fe05322b991ce39300e094a02b05c0cd8e72c9dd16b785d03f74296d",
+      "native_context": "tmp\\map_broad_native\\group-8-0\\context-314.png",
+      "native_context_sha256": "6609e9386423672359dbfbbbb8856eb9246cc8b05cf7828d0f817dedde61bfd0",
+      "native_observation": "A single northwest dashed track serves the steppe and riverbank diamond. The remainder of the shoreline and blocked river faces merit separate paired review.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            47,
+            89
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            48,
+            90
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            49,
+            89
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            49,
+            88
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            48,
+            88
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            47,
+            88
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_dnieper_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        38,
+        91
+      ],
+      "reference": "FB-QF:0913",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-8-0\\read-315.png",
+      "native_panel_sha256": "216d808720bc25cf527ec004897e72e8046c93bdb2bb30f0b73e4f6d7f4c5534",
+      "native_context": "tmp\\map_broad_native\\group-8-0\\context-315.png",
+      "native_context_sha256": "766b817fab45a87c4c74054d1c7934399761687cfc8c2db0d499dfa10da490e6",
+      "native_observation": "The broad main rail crosses west and east through this steppe patch, below an administrative line following the northern river.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            37,
+            91
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            38,
+            92
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            39,
+            91
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            39,
+            90
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            38,
+            90
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            37,
+            90
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST3",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dnieper_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        49,
+        86
+      ],
+      "reference": "FB-QF:0502",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-8-0\\read-316.png",
+      "native_panel_sha256": "70fa9bdcf5d359ebf5139b747b53557a94186ad113b16a9a0dc4959af0e7aeee",
+      "native_context": "tmp\\map_broad_native\\group-8-0\\context-316.png",
+      "native_context_sha256": "690a6a025285b7cc3893d9018412889be2c89842b2bfde92b4565e193fa4e6cd",
+      "native_observation": "The Novooleksiivka diamond lies inland above the coast of the differently colored Syvash water. The eastern route still needs subtype review.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            48,
+            87
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            49,
+            87
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            50,
+            87
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            50,
+            86
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            49,
+            85
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            48,
+            86
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Novooleksiivka"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dnieper_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        37,
+        90
+      ],
+      "reference": "FB-QF:0914",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-8-0\\read-317.png",
+      "native_panel_sha256": "9f8f07f484a64a2d8c61139cda84d4bc4dbc0207d3c87d6ebd4a2287c1f83b35",
+      "native_context": "tmp\\map_broad_native\\group-8-0\\context-317.png",
+      "native_context_sha256": "d0875c6c902b3511ad8873312e2004a204cd5a13c1de0432e5db24ac73ba4045",
+      "native_observation": "The hollow Pavlograd circle lies in steppe at the railway junction. Earlier verified transport misses an evident northwestern rail, and the northern river and administrative edge remain pending.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            36,
+            91
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            37,
+            91
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            38,
+            91
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            38,
+            90
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            37,
+            89
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            36,
+            90
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST3",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Large Town",
+          "name": "Pavlograd"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dnieper_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        49,
+        87
+      ],
+      "reference": "FB-QF:0602",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-8-0\\read-318.png",
+      "native_panel_sha256": "18361b72d300af2062911122245ebb3333af2ea02091badb65222942cf249ea5",
+      "native_context": "tmp\\map_broad_native\\group-8-0\\context-318.png",
+      "native_context_sha256": "b29e87b40a7710f1602db2f693ba2fe27f807e765e8ffc91b26e639b1cf43910",
+      "native_observation": "The Henichesk diamond and unboxed anchor lie on the strip of steppe between Syvash and deeper water. The west approach and coastal limit need further paired checking.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            48,
+            88
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            49,
+            88
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            50,
+            88
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            50,
+            87
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            49,
+            86
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            48,
+            87
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Henichesk"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "port": {
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "shipbuilding_capacity": null,
+          "type": "Small Port",
+          "name": "Henichesk",
+          "naval_base_type": null
+        },
+        "port_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dnieper_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        46,
+        92
+      ],
+      "reference": "FB-QF:1005",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-8-0\\read-319.png",
+      "native_panel_sha256": "6d8f22f7b1897dcbffcb1d81b94c3218d00053f01bc0daa214d21abfff12f2bd",
+      "native_context": "tmp\\map_broad_native\\group-8-0\\context-319.png",
+      "native_context_sha256": "915493f7660ffbba55847b216db7e8fb7f887f48d06fae9cfe376af77f4317c6",
+      "native_observation": "The Prymorsk filled dot sits among reeds and short horizontal marsh strokes beneath the weather stripe. Its northern road and coastal details remain pending.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            45,
+            92
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            46,
+            93
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            47,
+            92
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            47,
+            91
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            46,
+            91
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            45,
+            91
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST3",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Town",
+          "name": "Prymorsk"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "terrain": [
+          "Swamp"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dnieper_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        37,
+        91
+      ],
+      "reference": "FB-QF:1014",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-8-0\\read-320.png",
+      "native_panel_sha256": "289da12201acc51c1404f6ad9d5ea45a3fba6bfa932f01c65ceb855d48ac861a",
+      "native_context": "tmp\\map_broad_native\\group-8-0\\context-320.png",
+      "native_context_sha256": "347cb7e92bb74ab8410a3cb2793aad29d7b1c132c68aebcec7745d282bd85851",
+      "native_observation": "The Ternovka diamond lies on the single east-west gray rail. The opposing river and south administrative boundaries remain pending.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            36,
+            92
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            37,
+            92
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            38,
+            92
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            38,
+            91
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            37,
+            90
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            36,
+            91
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST3",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Ternovka"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dnieper_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        36,
+        91
+      ],
+      "reference": "FB-QF:0915",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-8-0\\read-321.png",
+      "native_panel_sha256": "9c50c218b803c6d183c2b95338b929f3fc226be63244dd9d9b4b1497f63efaa6",
+      "native_context": "tmp\\map_broad_native\\group-8-0\\context-321.png",
+      "native_context_sha256": "9778942d3f48626ccec5f6a29ed00ed7ce235fcdbdbc1f66d91bebf4e7b6ebc3",
+      "native_observation": "The paired gray railway traverses open steppe; the district boundary reaches the southwest geometry around Pavlograd.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            35,
+            91
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            36,
+            92
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            37,
+            91
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            37,
+            90
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            36,
+            90
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            35,
+            90
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST3",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dnieper_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        50,
+        83
+      ],
+      "reference": "FB-QF:0101",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-8-0\\read-322.png",
+      "native_panel_sha256": "b6c8581cd0204e1b5ecaaf998677ad7bfccfb436e474ed82d85e84fd54daaa01",
+      "native_context": "tmp\\map_broad_native\\group-8-0\\context-322.png",
+      "native_context_sha256": "82171814798d5031810acecbfd7d8b8bda81820e662b512c3906d3c43d1d9c69",
+      "native_observation": "The Kalanchak diamond lies on the irregular coastal peninsula. Printed restricted waters in the nearby watercourse and the northwest coast need separate review.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            49,
+            83
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            50,
+            84
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            51,
+            83
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            51,
+            82
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            50,
+            82
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            49,
+            82
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Kalanchak"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dnieper_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        45,
+        78
+      ],
+      "reference": "FB-PF:2705",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-8-0\\read-323.png",
+      "native_panel_sha256": "881e70870fcb70476e27c544d9e32e441b90ad3cc9fae67dfb09119249c38884",
+      "native_context": "tmp\\map_broad_native\\group-8-0\\context-323.png",
+      "native_context_sha256": "d76625ad6b699e6fe3815ee52250bf96889a1a9f9d00fc23484b754918cc42f2",
+      "native_observation": "The Lymany steppe headland has a diamond and an unboxed small-port anchor by the western water edge. The upstream and west edges remain pending.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            44,
+            79
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            45,
+            79
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            46,
+            79
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            46,
+            78
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            45,
+            77
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            44,
+            78
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST1",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Lymany"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "port": {
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "shipbuilding_capacity": null,
+          "type": "Small Port",
+          "name": "Lymany",
+          "naval_base_type": null
+        },
+        "port_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dnieper_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        39,
+        77
+      ],
+      "reference": "FB-PF:2611",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-8-0\\read-324.png",
+      "native_panel_sha256": "e73e858066aa9f2f43a39ae30612553fd6e6fc3a5baa055d4720894c04c35711",
+      "native_context": "tmp\\map_broad_native\\group-8-0\\context-324.png",
+      "native_context_sha256": "14802ec7bb4cef2831a204c96bc6ccd0f55b4b3ee8c5bd57b2bf503e53883db3",
+      "native_observation": "The Kropyvnytske diamond lies at a rail-road junction in steppe. Its blue oblique stripe is a weather boundary and all six sides are unmarked.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            38,
+            78
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            39,
+            78
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            40,
+            78
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            40,
+            77
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            39,
+            76
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            38,
+            77
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST1",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Kropyvnytske"
+        },
+        "settlement_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_dnieper_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_dnieper_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    }
+  ],
+  "connections_added": [
+    {
+      "source_key": [
+        "Map 8",
+        "FB-QF",
+        42,
+        86
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 8",
+        "FB-QF",
+        41,
+        86
+      ],
+      "target_side": 3,
+      "type": "Broad Gauge High Cap RR",
+      "source_reference": "FB-QF:0409",
+      "target_reference": "FB-QF:0510",
+      "review_case": 301
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-QF",
+        42,
+        86
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 8",
+        "FB-QF",
+        42,
+        85
+      ],
+      "target_side": 1,
+      "type": "Broad Gauge High Cap RR",
+      "source_reference": "FB-QF:0409",
+      "target_reference": "FB-QF:0309",
+      "review_case": 301
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-QF",
+        41,
+        86
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 8",
+        "FB-QF",
+        41,
+        87
+      ],
+      "target_side": 4,
+      "type": "Broad Gauge High Cap RR",
+      "source_reference": "FB-QF:0510",
+      "target_reference": "FB-QF:0610",
+      "review_case": 303
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-QF",
+        41,
+        87
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 8",
+        "FB-QF",
+        40,
+        88
+      ],
+      "target_side": 3,
+      "type": "Broad Gauge High Cap RR",
+      "source_reference": "FB-QF:0610",
+      "target_reference": "FB-QF:0611",
+      "review_case": 304
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-QF",
+        42,
+        89
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 8",
+        "FB-QF",
+        41,
+        89
+      ],
+      "target_side": 3,
+      "type": "Broad Gauge High Cap RR",
+      "source_reference": "FB-QF:0709",
+      "target_reference": "FB-QF:0810",
+      "review_case": 306
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-QF",
+        42,
+        89
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 8",
+        "FB-QF",
+        42,
+        90
+      ],
+      "target_side": 4,
+      "type": "Track",
+      "source_reference": "FB-QF:0709",
+      "target_reference": "FB-QF:0809",
+      "review_case": 306
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-QF",
+        38,
+        86
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 8",
+        "FB-QF",
+        37,
+        86
+      ],
+      "target_side": 3,
+      "type": "Broad Gauge High Cap RR",
+      "source_reference": "FB-QF:0413",
+      "target_reference": "FB-QF:0514",
+      "review_case": 307
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-QF",
+        41,
+        89
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 8",
+        "FB-QF",
+        42,
+        90
+      ],
+      "target_side": 5,
+      "type": "Track",
+      "source_reference": "FB-QF:0810",
+      "target_reference": "FB-QF:0809",
+      "review_case": 308
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-QF",
+        42,
+        90
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 8",
+        "FB-QF",
+        41,
+        90
+      ],
+      "target_side": 3,
+      "type": "Track",
+      "source_reference": "FB-QF:0809",
+      "target_reference": "FB-QF:0910",
+      "review_case": 309
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-QF",
+        40,
+        90
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 8",
+        "FB-QF",
+        41,
+        90
+      ],
+      "target_side": 5,
+      "type": "Broad Gauge High Cap RR",
+      "source_reference": "FB-QF:0811",
+      "target_reference": "FB-QF:0910",
+      "review_case": 310
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-QF",
+        37,
+        86
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 8",
+        "FB-QF",
+        36,
+        87
+      ],
+      "target_side": 3,
+      "type": "Broad Gauge Low Cap RR",
+      "source_reference": "FB-QF:0514",
+      "target_reference": "FB-QF:0515",
+      "review_case": 311
+    },
+    {
+      "source_key": [
+        "Map 8",
+        "FB-QF",
+        38,
+        91
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 8",
+        "FB-QF",
+        38,
+        92
+      ],
+      "target_side": 4,
+      "type": "Broad Gauge High Cap RR",
+      "source_reference": "FB-QF:0913",
+      "target_reference": "FB-QF:1013",
+      "review_case": 315
+    }
+  ],
+  "backup": "mapping_backups\\before-broad-dnieper-1-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 08.HFB.png": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+  },
+  "input_sha256": {
+    "map_terrain.json": "8468ef50628c32a3f78506d80f96ce699319828e6cfb22183b89ea65b6f8eabc",
+    "map_transport.json": "8274c2130a1444fbdacdd7b6c0184bcf849fccd16b28399ecdf09f2c3b2f86a9",
+    "AI\\verification-queue.json": "9f0cbe40254c93a051396be3ed3c102a58abe89f8d00760ec0dab32ee108eb35",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "a9e3c46032d54f5570163a7642f03dcc2fd742e6d645ec6acc3e2cf50ecb4b82",
+    "map_transport.json": "ab9ee185385d8e9d2ea4d9d5c09c396b3b5df0cf38403d1f334fc1e6f8436034",
+    "AI\\verification-queue.json": "c23d14d3c6cbf1a8f1f762fe5f8dea2c01d5b9420708a80d327a19b975d69fec"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-QF:0409": "The brown escarpment follows only part of the reservoir bank and adjoining faces merit separate classification.",
+    "FB-QF:0309": "Separate the estuary shore and the printed bank escarpment in the opposing records.",
+    "FB-QF:0510": "The precise bank escarpment sides remain open.",
+    "FB-QF:0610": "Precise escarpment and shore sides remain open.",
+    "FB-QF:0710": "The bank escarpment crosses the hex interior and needs paired side classification.",
+    "FB-QF:0709": "The Dnieper bank escarpment remains open.",
+    "FB-QF:0810": "The western escarpment and shore faces remain open.",
+    "FB-QF:0811": "The west rail is missing on an earlier transport-verified Zhaporizhzhia endpoint.",
+    "FB-PF:2809": "The west end of the single gray railway is currently saved as Broad Gauge High Cap RR.",
+    "FB-QF:0703": "The shore and narrow north waterway require paired review.",
+    "FB-QF:0913": "Administrative line and river share several edges and need paired widths.",
+    "FB-QF:0502": "The east route to Henichesk needs subtype review and the lake boundary is separately pending.",
+    "FB-QF:0914": "Earlier transport verification omitted the northwestern gray single rail.",
+    "FB-QF:0602": "Verify the western route and the shores of the two differently colored water bodies.",
+    "FB-QF:1005": "Distinguish the weather overlay, the northern route and the beach sides.",
+    "FB-QF:1014": "Check the eastern continuation and the several S-shaped river and border sides.",
+    "FB-QF:0915": "The southwest administrative border meets an earlier reviewed neighboring record.",
+    "FB-QF:0101": "The restricted shoreline and lower water edges require paired review.",
+    "FB-PF:2705": "The northwestern headland details and bank edge remain unresolved.",
+    "FB-PF:2611": "The previously reviewed west rail has a standard-gauge subtype despite the gray paired rails in the art."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 154
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 25
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 179
+    },
+    "first_linked_neighbor": {
+      "total": 612,
+      "verified": 484
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

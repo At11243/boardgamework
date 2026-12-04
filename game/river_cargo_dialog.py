@@ -1,6 +1,6 @@
 """Review ground cargo handling and planned river amphibious landings."""
 
-from PySide6.QtWidgets import QComboBox, QDialog, QFormLayout, QLabel, QLineEdit, QPushButton, QSpinBox
+from PySide6.QtWidgets import QCheckBox, QComboBox, QDialog, QFormLayout, QLabel, QLineEdit, QPushButton, QSpinBox
 
 from game.river_cargo import RiverCargo
 from maps.mapping_fields import terrain_component_verified
@@ -28,13 +28,13 @@ class RiverCargoDialog(QDialog):
         self.operation, self.unit, self.target, self.follow = QComboBox(), QComboBox(), QComboBox(), QComboBox()
         self.nation, self.lp, self.gsp = QComboBox(), QSpinBox(), QLineEdit("0")
         self.lp.setRange(0, 3)
-        for nation in view.player_setup["nations"]:
-            if nation["allegiance"] == self.cargo.side:
-                self.nation.addItem(nation["name"])
+        for nation in view.campaign_identity().nations_on(self.cargo.side):
+            self.nation.addItem(nation["name"])
         self.planned_turn = QSpinBox()
         self.planned_turn.setRange(1, self.cargo.window[0])
         self.planned_turn.setValue(max(1, self.cargo.window[0] - 6))
         self.ruling = QLineEdit()
+        self.convert = QCheckBox("Convert arriving LP to GSP at a port without a terminal")
         if self.cargo.window[2] == "combat_resolution":
             self.operation.addItem("Withdraw tactical landing to its flotilla", ("withdraw", None))
         else:
@@ -71,6 +71,7 @@ class RiverCargoDialog(QDialog):
         form.addRow("LP thirds", self.lp)
         form.addRow("GSP", self.gsp)
         form.addRow("River, cargo, or assault evidence", self.ruling)
+        form.addRow(self.convert)
         form.addRow(self.status)
         form.addRow(submit)
         self.refresh()
@@ -86,6 +87,7 @@ class RiverCargoDialog(QDialog):
             for uid, unit in self.cargo.candidates(operation).items():
                 self.unit.addItem(unit["name"], uid)
         stock_loading = kind == "stock" and operation == "load"
+        self.convert.setVisible(kind == "stock" and operation == "unload")
         self.unit.setEnabled(not stock_loading)
         for control in (self.nation, self.lp, self.gsp):
             control.setEnabled(stock_loading)
@@ -118,7 +120,8 @@ class RiverCargoDialog(QDialog):
             operation, kind = self.operation.currentData()
             if kind == "stock":
                 cargo.record_stock(operation, stock_id=self.unit.currentData(), nation=self.nation.currentText(),
-                                   lp_thirds=self.lp.value(), gsp=self.gsp.text(), ruling=self.ruling.text())
+                                   lp_thirds=self.lp.value(), gsp=self.gsp.text(), ruling=self.ruling.text(),
+                                   convert=operation == "unload" and self.convert.isChecked())
             else:
                 assault = kind in ("assault", "tactical")
                 target = self.target.currentData() if assault else None

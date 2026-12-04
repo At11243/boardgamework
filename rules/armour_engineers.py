@@ -10,7 +10,51 @@ ARMOUR = {
 }
 ENGINEERS = {"Combat Engineer", "Assault Engineer", "Engineer Tanks", "Flamethrower Tanks"}
 INFANTRY = {"Infantry", "Light Infantry", "Bicycle Infantry", "Naval Infantry"}
+INFANTRY_AT = INFANTRY | {"Mountain Infantry", "Motorized Infantry", "Airborne", "Air Landing"}
 SUPPLIED = {"Offensive", "General", "E1", "U1", "E2", "U2", "U3"}
+HEAVY_AA = {"Heavy Antiaircraft", "Heavy Anti-Aircraft", "Heavy AA"}
+ASE_FACTORS = {"full": Fraction(1), "half": Fraction(1, 2), "quarter": Fraction(1, 4), "none": Fraction(0)}
+# C16 pp7–9. The ASE column is separate from the attack-strength multiplier.
+FULL_ASE = {"Clear", "Steppe", "Hills/Desert Hills", "Woods", "Frozen Lake", "Waterways*", "Desert", "Sea Ice"}
+HALF_ASE = {"Intensive Lakes*", "Wooded Hills", "Wooded Lakes#", "Hilly Wooded Lakes#", "Lakes & Steppe#",
+            "Lakes & Hills#", "Sandy Desert", "Intensive Farm/Irrigation"}
+NO_ASE = {"Mountains/Desert Mtn", "Swamp*", "Wooded Swamp#", "Lakes & Swamp*", "Wood Swamp & Lakes#",
+          "Wooded Mountain", "Lakes & Mountain#", "Salt Marsh"}
+
+
+def target_ase_factor(terrain, settlement):
+    if settlement is None and terrain != "Sea Ice":
+        return None
+    terrain_scale = 1 if terrain in FULL_ASE else Fraction(1, 2) if terrain in HALF_ASE else 0 if terrain in NO_ASE else None
+    town_scale = {"Great City": 0, "Major City": 0, "Small City": Fraction(1, 2),
+                  "Large Town": Fraction(3, 4)}.get(settlement, 1)
+    return terrain_scale * town_scale if terrain_scale is not None else None
+
+
+def crossing_ase_factor(edge, weather, *, frozen=False):
+    """C16 p8. None as a return value means missing or conflicting evidence."""
+    absent = ("None", "Absent")
+    fort = edge.get("fortification")
+    relief, water = edge.get("relief"), edge.get("waterway")
+    cliff, escarpment = edge.get("coastal_cliff"), edge.get("escarpment")
+    higher = edge.get("higher_ground")
+    if (fort not in (*absent, "Fortifications", "Major Fortifications")
+            or edge.get("high_mountain") not in absent
+            or relief not in (None, *absent, "Hill", "Wooded Hill", "Mountain", "Wooded Mountain")
+            or water not in (*absent, "Minor River", "Canal", "Wadi", "Major River", "Full Lake")
+            or water == "Full Lake" and not frozen
+            or cliff not in (*absent, "Present") or escarpment not in (*absent, "Present")
+            or escarpment == "Present" and cliff != "Present" and higher not in ("This hex", "Neighbor hex", "Level")):
+        return None
+    scale = {"Wooded Hill": Fraction(1, 2), "Mountain": Fraction(1, 2), "Wooded Mountain": 0}.get(relief, 1)
+    if cliff == "Present" or escarpment == "Present" and higher == "This hex":
+        scale *= Fraction(3, 4)
+    if not frozen:
+        if water == "Major River":
+            scale = 0
+        elif water not in absent:
+            scale *= Fraction(3, 4) if water == "Wadi" and weather == "G" else Fraction(1, 2)
+    return scale if fort in absent else 0
 
 
 def combat_points(kind, heavy, sp, calendar):
@@ -19,9 +63,43 @@ def combat_points(kind, heavy, sp, calendar):
         armour, at = 2, 2
     if kind in ("Anti Tank", "Anti-Tank"):
         at = Fraction(1, 2) if calendar < (1942, 6, 1) else 1 if calendar < (1943, 6, 1) else Fraction(3, 2)
-    if kind in INFANTRY:
+    if kind in INFANTRY_AT:
         at = 0 if calendar < (1942, 6, 1) else Fraction(1, 2) if calendar < (1943, 6, 1) else 1
     return sp * armour, sp * at
+
+
+def soviet_combat_points(kind, size, descriptors, designation, sp, calendar, armour, at):
+    """Apply R16a 17.C.10.l.ii, printed pp161–162 / PDF pp163–164."""
+    tokens = set(designation.upper().split())
+    if kind == "Light Armour":
+        return armour / 2, at / 4
+    if kind in {"Cavalry", "Cavalry/Mechanised", "Armoured Cavalry"} and (
+            "GC" in tokens or "CC" in tokens or "Heavy" in descriptors):
+        return sp * Fraction(3, 8), sp * Fraction(1, 4)
+    if kind in {"Armour", "Mechanised"} and size == "Division" and not tokens & {"TC", "MC"}:
+        return armour * Fraction(3, 4), at / 2
+    if kind in {"Armour", "Mechanised"} and (tokens & {"TC", "MC"} or size in ("Brigade", "Regiment")):
+        return armour, at
+    if "Guards" in descriptors and calendar >= (1942, 11, 1):
+        return armour, {"Division": 2, "Brigade": 1, "Regiment": Fraction(1, 2)}.get(size, at)
+    return armour, at
+
+
+def armour_defence_eligibility(nation, kind, designation, calendar):
+    """R16a 10.L.1.e and 17.C.10.l.ii.7. Review prerequisites tied to campaign history."""
+    if kind not in {"Armour", "Light Armour", "Armoured Cavalry"}:
+        return "unavailable"
+    if (nation == "germany" and calendar >= (1940, 10, 1)
+            or nation == "france" and calendar >= (1939, 9, 1)):
+        return "ready"
+    if nation in {"soviet union", "ussr", "soviet"} and calendar >= (1943, 6, 2):
+        return "review"
+    if nation in {"united kingdom", "british commonwealth", "canada", "australia", "new zealand",
+                  "south africa", "india", "united states", "usa", "japan"}:
+        return "review"
+    if nation == "italy" and set(designation.casefold().split()) & {"ariete", "arriete", "centauro"}:
+        return "review"
+    return "unavailable"
 
 
 def armour_shock(points):

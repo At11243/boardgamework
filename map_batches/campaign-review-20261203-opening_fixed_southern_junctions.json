@@ -1,0 +1,1111 @@
+{
+  "source": "native_ob_fixed_southern_junctions_20261203",
+  "scope": "June II 1941 guided placement hexes and first connected approaches. No opening scenario rows or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    22,
+    26,
+    27,
+    104,
+    107,
+    116,
+    118
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29296,
+    "terrain_verified": 29706,
+    "details_verified": 29351,
+    "transport_verified": 30662
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29296,
+    "terrain_verified": 29706,
+    "details_verified": 29351,
+    "transport_verified": 30666
+  },
+  "remaining_playable": 5006,
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "FB-QE",
+        3,
+        84
+      ],
+      "reference": "FB-QE:0319",
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 22,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-QE",
+        2,
+        83
+      ],
+      "reference": "FB-QE:0220",
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 22,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-QE",
+        3,
+        83
+      ],
+      "reference": "FB-QE:0219",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-7-vmf-rifle",
+          "unit": "7 VMF Rifle Brigade",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-black-marine",
+          "unit": "Black VMF Marine Rifle Brigade",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-molotov",
+          "unit": "Molotov",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-voroshilov",
+          "unit": "Voroshilov",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-chervona-ukraina",
+          "unit": "Chervona Ukraina",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-krazny-kavkaz",
+          "unit": "Krazny Kavkaz (Krasny Kavkaz on counter)",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219. The OB spells the unit Krazny Kavkaz; the counter prints Krasny Kavkaz.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-krazny-krym",
+          "unit": "Krazny Krym (Kasnyi Krim on counter)",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219. The OB spells the unit Krazny Krym; the counter prints Kasnyi Krim.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-komintern",
+          "unit": "Komintern",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-soobrazitelny",
+          "unit": "Soobrazitelny",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-smyshlenyy",
+          "unit": "Smyshlenyy",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-moskva",
+          "unit": "Moskva",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-kharkov",
+          "unit": "Kharkov",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-tashkent",
+          "unit": "Tashkent",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-bystryy",
+          "unit": "Bystryy",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-boykiy",
+          "unit": "Boykiy",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-bezposhchadny",
+          "unit": "Bezposhchadny",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-bezuprechnyy",
+          "unit": "Bezuprechnyy",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-nezamozhnik",
+          "unit": "Nezamozhnik (Nyesamozhnik on counter)",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219. The OB spells the unit Nezamozhnik; the counter prints Nyesamozhnik.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-shaumyan",
+          "unit": "Shaumyan",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-uragan-3",
+          "unit": "Uragan-3 (Uragan Class-3 on counter)",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219. The OB spells the unit Uragan-3; the counter prints Uragan Class-3.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-mtb-7",
+          "unit": "MTB-7",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-mtb-8",
+          "unit": "MTB-8",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-t-class-1",
+          "unit": "T Class-1",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-t-class-2",
+          "unit": "T Class-2",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-mo-4-3",
+          "unit": "MO-4/3",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-m-class-6",
+          "unit": "M Class-6",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-sch-class-4",
+          "unit": "Sch Class-4 (Shch Class-4 on counter)",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219. The OB spells the unit Sch Class-4; the counter prints Shch Class-4.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fleet-l-s-class-1",
+          "unit": "L/S Class-1",
+          "source": "soviet",
+          "printed_page": 21,
+          "pdf_page": 22,
+          "reference": "QE:0219",
+          "label": "Sevastopol",
+          "map_evidence": "Map 11's Barbarossa artwork labels the Sevastopol large port in QE:0219.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_fixed_south\\read-22.png",
+      "native_panel_sha256": "403728b0ee8ca2ee6bcee935b09ab648fac5ce44ec4cf50987087190fbb017fe",
+      "native_context": "tmp\\map_opening_fixed_south\\context-22.png",
+      "native_context_sha256": "50394b3bf58f8ac0b52c702afed0915cbc16ded7057330844aad3d7e84ddba3e",
+      "native_observation": "The prior broad gray rail northeast and rough paired road southeast match Sevastopol’s visible route network. The two narrow blue courses join the Chornaya around the hex. The fortress and escarpment cross or curve by the sides separately.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            2,
+            84
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            3,
+            84
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            4,
+            84
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            4,
+            83
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            3,
+            82
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            2,
+            83
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_black_sea_ports_20261128",
+        "port": {
+          "name": "Sevastopol",
+          "type": "Large Port",
+          "facilities": "Present",
+          "anchorage": "Unknown",
+          "naval_base_type": "1",
+          "shipbuilding_capacity": "B"
+        },
+        "port_component_verification_source": "opening_setup_visual_black_sea_ports_20261128",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          }
+        },
+        "settlement": {
+          "type": "Major City",
+          "name": "Sevastopol"
+        },
+        "settlement_component_verification_source": "native_ob_black_sea_ports_20261203"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_fixed_southern_junctions_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        20,
+        21
+      ],
+      "reference": "FB-RE:0926",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-fixed-re-0926-20-241029",
+          "unit": "20 Infantry Division",
+          "source": "soviet",
+          "printed_page": 23,
+          "pdf_page": 24,
+          "reference": "RE:0926",
+          "label": "Leninakin",
+          "map_evidence": "Map 12 shows Leninakin in the printed RE:0926 hex.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-re-0926-138-241041",
+          "unit": "138 Infantry Division",
+          "source": "soviet",
+          "printed_page": 23,
+          "pdf_page": 24,
+          "reference": "RE:0926",
+          "label": "Leninakin",
+          "map_evidence": "Map 12 shows Leninakin in the printed RE:0926 hex.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_fixed_south\\read-26.png",
+      "native_panel_sha256": "ed112783930e54ac589a65de3131b9d4125bf784f07419213617c86dad9077b3",
+      "native_context": "tmp\\map_opening_fixed_south\\context-26.png",
+      "native_context_sha256": "85f9b714f63712f356f1b73e598f59808d8f5d8d927983cd09c6055aebda62d9",
+      "native_observation": "The ringed city glyph is distinct from two paired gray rails, a western thin black barred branch and a northwest dashed Track. The dark border already saved west may be accompanied by an unrecorded narrow stream, so details stay pending.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            19,
+            21
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            20,
+            22
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            21,
+            21
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            21,
+            20
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            20,
+            20
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            19,
+            20
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "border": "International Border"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Small City",
+          "name": "Leninakin"
+        },
+        "settlement_component_verification_source": "native_ob_fixed_southern_junctions_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_fixed_southern_junctions_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 12",
+        "FB-RE",
+        22,
+        23
+      ],
+      "reference": "FB-RE:1124",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-fixed-re-1124-136-240803",
+          "unit": "136 Infantry Division",
+          "source": "soviet",
+          "printed_page": 23,
+          "pdf_page": 24,
+          "reference": "RE:1124",
+          "label": "Yerevan",
+          "map_evidence": "Map 12 shows Yerevan in the printed RE:1124 hex.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-re-1124-459-239244",
+          "unit": "459 Artillery Regiment",
+          "source": "soviet",
+          "printed_page": 23,
+          "pdf_page": 24,
+          "reference": "RE:1124",
+          "label": "Yerevan",
+          "map_evidence": "Map 12 shows Yerevan in the printed RE:1124 hex.",
+          "condition": null
+        },
+        {
+          "id": "soviet-fixed-re-1124-647-239263",
+          "unit": "647 Artillery Regiment",
+          "source": "soviet",
+          "printed_page": 23,
+          "pdf_page": 24,
+          "reference": "RE:1124",
+          "label": "Yerevan",
+          "map_evidence": "Map 12 shows Yerevan in the printed RE:1124 hex.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_fixed_south\\read-27.png",
+      "native_panel_sha256": "e1642fde49895b34d2788afb2b6896b039be230d9dd7fe9cf1533c26ded3f379",
+      "native_context": "tmp\\map_opening_fixed_south\\context-27.png",
+      "native_context_sha256": "95e6f54a4cc483f52180370c9e71afa2227468bf4c4a73fa2ca5eaf6dd18d032",
+      "native_observation": "The central major-city stipple has two paired gray rail arms. The saved southeastern Internal Border appears to be a thin line underneath a river stroke and remains a paired correction proposal.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            21,
+            23
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            22,
+            24
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            23,
+            23
+          ],
+          "existing_positive": {
+            "waterway": "Minor River",
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            23,
+            22
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            22,
+            22
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 12",
+            "FB-RE",
+            21,
+            22
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CD",
+        "surface": "Land",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Major City",
+          "name": "Yerevan"
+        },
+        "settlement_component_verification_source": "native_ob_fixed_southern_junctions_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_fixed_southern_junctions_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        34,
+        82
+      ],
+      "reference": "FB-QF:0017",
+      "before": {
+        "weather_zone": "ST3",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "5": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "0": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "0": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Major River",
+            "border": "Internal Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 116,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        34,
+        83
+      ],
+      "reference": "FB-QF:0117",
+      "priority": "fixed",
+      "ob_sources": [
+        {
+          "id": "soviet-fixed-qf-0117-109m-240183",
+          "unit": "109m Mechanised Division",
+          "source": "soviet",
+          "printed_page": 20,
+          "pdf_page": 21,
+          "reference": "QF:0117",
+          "label": "Kremenchug",
+          "map_evidence": "Map 8 shows Kremenchug in the printed QF:0117 hex.",
+          "condition": null
+        }
+      ],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_opening_fixed_south\\read-116.png",
+      "native_panel_sha256": "8eec15f5cd3c0ce095903720a629c67ddfdb38187269e771a378e198895a3e7b",
+      "native_context": "tmp\\map_opening_fixed_south\\context-116.png",
+      "native_context_sha256": "37430612d9bb2ac64f4319bbb8079e32432e9badcac6721d77a707ac5c0633b0",
+      "native_observation": "Kremenchug has a ringed city and separate unboxed anchor. The broad channel and internal line continue over the west side. Two paired gray rail arms and the thin gray northwest branch match the saved network.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            33,
+            83
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            34,
+            84
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            35,
+            83
+          ],
+          "existing_positive": {
+            "waterway": "Minor River",
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            35,
+            82
+          ],
+          "existing_positive": {
+            "waterway": "Major River",
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            34,
+            82
+          ],
+          "existing_positive": {
+            "waterway": "Major River",
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            33,
+            82
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST3",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "opening_setup_visual_soviet_20261128",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "2": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Major River",
+            "border": "Internal Border"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Major River",
+            "border": "Internal Border"
+          },
+          "4": {
+            "waterway": "Major River",
+            "border": "Internal Border"
+          }
+        },
+        "settlement": {
+          "type": "Small City",
+          "name": "Kremenchug"
+        },
+        "settlement_component_verification_source": "native_ob_fixed_southern_junctions_20261203",
+        "port": {
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "shipbuilding_capacity": null,
+          "type": "Small Port",
+          "name": "Kremenchug",
+          "naval_base_type": null
+        },
+        "port_component_verification_source": "native_ob_fixed_southern_junctions_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_fixed_southern_junctions_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    }
+  ],
+  "connections_added": [],
+  "backup": "mapping_backups\\before-opening-fixed-southern-junctions-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 11.FBMNMKx.png": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a",
+    "assets\\maps\\Map 12.FBMN.png": "e20f55e6ed53d858b8d15a7438ed9c25c03e93c2a2dd748ba958995b39b492b7",
+    "assets\\maps\\Map 08.HFB.png": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+  },
+  "input_sha256": {
+    "map_terrain.json": "5643b8a81ad45060b7c3ac54a5a4dfed9ed63019483355855fac3583b9c54a3f",
+    "map_transport.json": "01964f8499ca9514d98534b60263d0cc716319254359c0037ba955394b91a39c",
+    "AI\\verification-queue.json": "3bc8383b08c4e2609fd40669a7bde9312a0900eca8a0f0778b956bc3ee910086",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "83b4e2e92ead291c76821d6d98254df89d974e3426dcf9590e448cc98848351b",
+    "map_transport.json": "01964f8499ca9514d98534b60263d0cc716319254359c0037ba955394b91a39c",
+    "AI\\verification-queue.json": "0d5c1ad0572a1261fe1caab2c73ef92bcee1bfec787ee1ec2cc16b1955c2622d"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-QE:0219": "Check fortress band and relief attribution in a dedicated pass before marking all details verified.",
+    "FB-RE:0926": "West river appears beneath the border partly. Compare the matching earlier reviewed endpoint before adding a waterway.",
+    "FB-RE:1124": "The southeast protected Internal Border is inconsistent with the visible conventional boundary line under the river.",
+    "FB-PF:2303": "Odessa Port has two clearly drawn crossings to earlier verified endpoints that lack those lines. Record the issue without upgrading transport or port details.",
+    "FB-QE:1223": "The dotted open water and dark gray historical boundary near the strait still need classification. Preserve the prior navigable strait and transport.",
+    "FB-QF:0117": "Compare the southeast Dniepr width with the southwest and west faces before preserving or correcting the saved Minor River.",
+    "FB-QF:0210": "The southeast Internal Border, southwest rail geometry and eastern road versus rail classification still need paired corrections."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 154
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 25
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 179
+    },
+    "first_linked_neighbor": {
+      "total": 612,
+      "verified": 472
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

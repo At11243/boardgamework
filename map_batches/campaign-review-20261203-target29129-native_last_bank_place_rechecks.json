@@ -1,0 +1,1040 @@
+{
+  "source": "native_visual_20261203_target29129",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Original calibrated campaign art, reviewed against UICFB PDF page 4. Matching v2 terrain predictions are supporting evidence. Local paired native strips preserve the distinction between shared river ribbons and nearby water or weather ink. Transport approaches were confirmed where pending.",
+  "manifest": "tmp\\target29129\\native_last_bank_place_rechecks-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 28741,
+    "terrain_verified": 29179,
+    "details_verified": 28768,
+    "transport_verified": 30219
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 28743,
+    "terrain_verified": 29181,
+    "details_verified": 28770,
+    "transport_verified": 30219
+  },
+  "backup": "mapping_backups\\before-native-20261203-target29129-native_last_bank_place_rechecks-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        65,
+        25
+      ],
+      "before": {
+        "weather_zone": "A54",
+        "starting_nation": "Soviet Union",
+        "surface": "Mixed land/water",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261203_target28129"
+      },
+      "after": {
+        "weather_zone": "A54",
+        "starting_nation": "Soviet Union",
+        "surface": "Mixed land/water",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261203_target28129",
+        "terrain": [
+          "Clear"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261203_target29129",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261203_target29129"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        51,
+        59
+      ],
+      "before": {
+        "weather_zone": "SA",
+        "starting_nation": "Romania",
+        "hexsides": {
+          "4": {
+            "high_mountain": "Present"
+          },
+          "5": {
+            "border": "International Border"
+          },
+          "0": {
+            "border": "International Border"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "after": {
+        "weather_zone": "SA",
+        "starting_nation": "Romania",
+        "hexsides": {
+          "4": {
+            "high_mountain": "Present"
+          },
+          "5": {
+            "border": "International Border"
+          },
+          "0": {
+            "border": "International Border"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "surface": "Land",
+        "terrain": [
+          "Mountain"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261203_target29129",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261203_target29129",
+        "settlement": {
+          "name": "Nehoiu",
+          "type": "Point of Interest"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        65,
+        25
+      ],
+      "panel": 1,
+      "sheet": "shorecontext-sweep-native_last_bank_place_rechecks-native_last_bank_place_rechecks-barebank-3-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "9bd8c35418df360f37339c7f71d7169fe97da4d989633b36588e4ac3a7b43db6",
+      "terrain": [
+        "Clear"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        3,
+        2,
+        0,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        51,
+        59
+      ],
+      "panel": 8,
+      "sheet": "borderfresh-sweep-native_last_bank_place_rechecks-nehoiu-8-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "sheet_sha256": "9e66a118e8910d993dcd6a92e283df5abcffd6cc9af30845db2d3d9938577be1",
+      "terrain": [
+        "Mountain"
+      ],
+      "surface": "Land",
+      "borders": {
+        "0": "International Border",
+        "5": "International Border"
+      },
+      "widths": [
+        13,
+        1,
+        2,
+        1,
+        2,
+        12
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [
+        4
+      ],
+      "high_band_check": [
+        4
+      ],
+      "settlement": [
+        "Nehoiu",
+        "Point of Interest"
+      ],
+      "paired": [
+        {
+          "side": 0,
+          "neighbor_key": [
+            "Map 8",
+            "FB-PF",
+            50,
+            60
+          ],
+          "neighbor_side": 3,
+          "label": "International Border"
+        },
+        {
+          "side": 5,
+          "neighbor_key": [
+            "Map 8",
+            "FB-PF",
+            50,
+            59
+          ],
+          "neighbor_side": 2,
+          "label": "International Border"
+        }
+      ],
+      "observations": [
+        {
+          "side": 4,
+          "neighbor_key": [
+            "Map 8",
+            "FB-PE",
+            51,
+            58
+          ],
+          "neighbor_side": 1,
+          "field": "high_mountain",
+          "value": "Present"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "747973e1a8a7b66df242258460abe0c918c923084664e9604c058ad66354b7c0",
+  "transport_sha256": "f80c86d09659746d3a4d7baa55ced55dc1c9a704a15321c3c506b3873a8e1ce5",
+  "direct_native_evidence": [
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        65,
+        25
+      ],
+      "terrain": [
+        "Clear"
+      ],
+      "surface": "Mixed land/water",
+      "borders": {},
+      "waterways": {},
+      "high_mountains": [],
+      "settlement": null,
+      "inspect_for_unrecorded_site": true,
+      "compact_lake_spans": false,
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "exact_source": {
+        "fresh_calibrated_source": {
+          "file": "assets\\maps\\Map 03.FB.png",
+          "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+        },
+        "needs_direct_visual_signoff": true
+      },
+      "preflight_width": {},
+      "preflight_water": {
+        "0": [
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 3",
+              "FB-RH",
+              65,
+              25
+            ],
+            "side": 0,
+            "bank": {
+              "side": 0,
+              "depth": 37,
+              "endpoint_margin": 3,
+              "banks": [
+                {
+                  "flank": 0,
+                  "near_pixels": 1254,
+                  "far_pixels": 552,
+                  "max_depth": 37,
+                  "far_span": 68
+                },
+                {
+                  "flank": 1,
+                  "near_pixels": 1184,
+                  "far_pixels": 503,
+                  "max_depth": 37,
+                  "far_span": 67
+                }
+              ],
+              "source_strip_sha256": "66c2b6995a37961b1de62767ef642c3d17616e5acc29c9686f55581c16f44e84"
+            },
+            "source_sha256": "6f3a3e86324c4993631e2314499ef4252009fc6b579c724ac71f50d2156b9d68"
+          },
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 3",
+              "FB-RH",
+              64,
+              26
+            ],
+            "side": 3,
+            "bank": {
+              "side": 3,
+              "depth": 37,
+              "endpoint_margin": 3,
+              "banks": [
+                {
+                  "flank": 0,
+                  "near_pixels": 1184,
+                  "far_pixels": 503,
+                  "max_depth": 37,
+                  "far_span": 67
+                },
+                {
+                  "flank": 1,
+                  "near_pixels": 1254,
+                  "far_pixels": 552,
+                  "max_depth": 37,
+                  "far_span": 68
+                }
+              ],
+              "source_strip_sha256": "6ef0d4f395331aedcf40b6747f8be7d3e530c70275db837b6a1db8015c8f14d8"
+            },
+            "source_sha256": "b7a0be3dbee37479b31312e10fd536a0140ccf9adb74fa8f203a0f36aeff1ec7"
+          }
+        ],
+        "1": [
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 3",
+              "FB-RH",
+              65,
+              25
+            ],
+            "side": 1,
+            "bank": {
+              "side": 1,
+              "depth": 37,
+              "endpoint_margin": 3,
+              "banks": [
+                {
+                  "flank": 0,
+                  "near_pixels": 807,
+                  "far_pixels": 138,
+                  "max_depth": 37,
+                  "far_span": 24
+                },
+                {
+                  "flank": 1,
+                  "near_pixels": 1078,
+                  "far_pixels": 552,
+                  "max_depth": 37,
+                  "far_span": 68
+                }
+              ],
+              "source_strip_sha256": "b5066ec84d099480ce1e02291b241ddd1ebc2a7799f82a723e3f5a2a25043ff4"
+            },
+            "source_sha256": "96370ff8077bb061aa12d57cbfbdf96f72892c969cc7467774eafafb0a616dc0"
+          },
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 3",
+              "FB-RH",
+              65,
+              26
+            ],
+            "side": 4,
+            "bank": {
+              "side": 4,
+              "depth": 37,
+              "endpoint_margin": 3,
+              "banks": [
+                {
+                  "flank": 0,
+                  "near_pixels": 1078,
+                  "far_pixels": 552,
+                  "max_depth": 37,
+                  "far_span": 68
+                },
+                {
+                  "flank": 1,
+                  "near_pixels": 807,
+                  "far_pixels": 138,
+                  "max_depth": 37,
+                  "far_span": 24
+                }
+              ],
+              "source_strip_sha256": "76da8e33ad1f18046e6e65d34a7bd375eb5760e8759c25c802b80ccd75c29e53"
+            },
+            "source_sha256": "24d32c8d139cf98e22889a6a61aea531a527838b8e22f3b848fda27bf15a4414"
+          }
+        ],
+        "2": [
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 3",
+              "FB-RH",
+              65,
+              25
+            ],
+            "side": 2,
+            "bank": {
+              "side": 2,
+              "depth": 37,
+              "endpoint_margin": 3,
+              "banks": [
+                {
+                  "flank": 1,
+                  "near_pixels": 308,
+                  "far_pixels": 551,
+                  "max_depth": 37,
+                  "far_span": 68
+                }
+              ],
+              "source_strip_sha256": "753f02365620739f81048902df96fcea273f34bae52706b62e61dc4f9338bbde"
+            },
+            "source_sha256": "d27a2f9405e5d1d506d8ca798c2d440ee62f8c8438b5b3c77d7542c0c972c3e8"
+          },
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 3",
+              "FB-RH",
+              66,
+              26
+            ],
+            "side": 5,
+            "bank": {
+              "side": 5,
+              "depth": 37,
+              "endpoint_margin": 3,
+              "banks": [
+                {
+                  "flank": 0,
+                  "near_pixels": 308,
+                  "far_pixels": 551,
+                  "max_depth": 37,
+                  "far_span": 68
+                }
+              ],
+              "source_strip_sha256": "c3fb98793e526a66115143737e1686f26e5b4e6fb5b2ed3d262704c6a1f15987"
+            },
+            "source_sha256": "a9c935d7f611ebecf3334535ce4c7d22e298f42521e2f7e6a85c9299d3bb1a7c"
+          }
+        ],
+        "3": [
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 3",
+              "FB-RH",
+              65,
+              25
+            ],
+            "side": 3,
+            "bank": {
+              "side": 3,
+              "depth": 37,
+              "endpoint_margin": 3,
+              "banks": [
+                {
+                  "flank": 0,
+                  "near_pixels": 589,
+                  "far_pixels": 270,
+                  "max_depth": 37,
+                  "far_span": 44
+                },
+                {
+                  "flank": 1,
+                  "near_pixels": 661,
+                  "far_pixels": 552,
+                  "max_depth": 37,
+                  "far_span": 68
+                }
+              ],
+              "source_strip_sha256": "27726497fb69b4421b02d2b4207e738b13929cded493a5c47b4fc725e7b8b65e"
+            },
+            "source_sha256": "a72549fdc3286d4ab2cebd7442284f437ea89d88d43298e7e5eef8884762e4d3"
+          },
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 3",
+              "FB-RH",
+              66,
+              25
+            ],
+            "side": 0,
+            "bank": {
+              "side": 0,
+              "depth": 37,
+              "endpoint_margin": 3,
+              "banks": [
+                {
+                  "flank": 0,
+                  "near_pixels": 661,
+                  "far_pixels": 552,
+                  "max_depth": 37,
+                  "far_span": 68
+                },
+                {
+                  "flank": 1,
+                  "near_pixels": 589,
+                  "far_pixels": 270,
+                  "max_depth": 37,
+                  "far_span": 44
+                }
+              ],
+              "source_strip_sha256": "b30004f2e44a9c5cc0858eb174744dd4deece9bd2465757b5f8125913760dd7b"
+            },
+            "source_sha256": "b65ae66a8a05d7435028ef15e43988e33bfe99b7a82c947991a0dfa8256bd85d"
+          }
+        ],
+        "4": [
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 3",
+              "FB-RH",
+              65,
+              25
+            ],
+            "side": 4,
+            "bank": {
+              "side": 4,
+              "depth": 37,
+              "endpoint_margin": 3,
+              "banks": [
+                {
+                  "flank": 0,
+                  "near_pixels": 1173,
+                  "far_pixels": 552,
+                  "max_depth": 37,
+                  "far_span": 68
+                },
+                {
+                  "flank": 1,
+                  "near_pixels": 1242,
+                  "far_pixels": 552,
+                  "max_depth": 37,
+                  "far_span": 68
+                }
+              ],
+              "source_strip_sha256": "6167695878fa363bb8b20ee881ce5dc8ff30a5fc43d054cb7f19b8e11f827bfe"
+            },
+            "source_sha256": "cc818b3002f070031b9883c047562ea5d2090d35efc32c018c1b2d44a931af7d"
+          },
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 3",
+              "FB-RH",
+              65,
+              24
+            ],
+            "side": 1,
+            "bank": {
+              "side": 1,
+              "depth": 37,
+              "endpoint_margin": 3,
+              "banks": [
+                {
+                  "flank": 0,
+                  "near_pixels": 1242,
+                  "far_pixels": 552,
+                  "max_depth": 37,
+                  "far_span": 68
+                },
+                {
+                  "flank": 1,
+                  "near_pixels": 1173,
+                  "far_pixels": 552,
+                  "max_depth": 37,
+                  "far_span": 68
+                }
+              ],
+              "source_strip_sha256": "7eeeee03822d5cc1ba4c6609545243b66446fcd5946de4eec74b743e89857525"
+            },
+            "source_sha256": "9cd9dfc2cc018b978ceaf56936987c24dba7ad4125a4fef0be5fcdb53ba9649c"
+          }
+        ],
+        "5": [
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 3",
+              "FB-RH",
+              65,
+              25
+            ],
+            "side": 5,
+            "bank": {
+              "side": 5,
+              "depth": 37,
+              "endpoint_margin": 3,
+              "banks": [
+                {
+                  "flank": 0,
+                  "near_pixels": 1250,
+                  "far_pixels": 549,
+                  "max_depth": 37,
+                  "far_span": 68
+                },
+                {
+                  "flank": 1,
+                  "near_pixels": 1208,
+                  "far_pixels": 473,
+                  "max_depth": 37,
+                  "far_span": 62
+                }
+              ],
+              "source_strip_sha256": "2160f9a76d29693d66b1af511a3eb6f0ae82c22ca0274d413790f85bbe424bc9"
+            },
+            "source_sha256": "dee7a3953d11fa9524bea6304e639497ed9227f2d48be49927400d0bf90799b5"
+          },
+          {
+            "kind": "shoreline",
+            "key": [
+              "Map 3",
+              "FB-RH",
+              64,
+              25
+            ],
+            "side": 2,
+            "bank": {
+              "side": 2,
+              "depth": 37,
+              "endpoint_margin": 3,
+              "banks": [
+                {
+                  "flank": 0,
+                  "near_pixels": 1208,
+                  "far_pixels": 473,
+                  "max_depth": 37,
+                  "far_span": 62
+                },
+                {
+                  "flank": 1,
+                  "near_pixels": 1250,
+                  "far_pixels": 549,
+                  "max_depth": 37,
+                  "far_span": 68
+                }
+              ],
+              "source_strip_sha256": "de23c8dfa7a24eeb4545bfc849767c4498ef21e2fb00c8e2bd33422aecf18a09"
+            },
+            "source_sha256": "b80737298019a443fc449d8f6074f0cc67a41cb54e9a14aae71eeac811b17c5f"
+          }
+        ]
+      },
+      "positive_river": {},
+      "positive_border": {},
+      "positive_high": {},
+      "verified_lake_spans": null,
+      "surface_resolution": null,
+      "river_corrections": {},
+      "coast_corrections": {},
+      "weather_corrections": {},
+      "expected_terrain": [
+        "Swamp"
+      ],
+      "number": "1332",
+      "clipped": false,
+      "small_shore_proof": {
+        "native_sha256": "5389a9dd40d8b024325c43eb4c75e90e7037d6d3bf02165e373214792370f500",
+        "land_pixels": 1302,
+        "interface_pixels": 108,
+        "largest_ground_region": 1302
+      },
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "v2": {
+        "key": [
+          "Map 3",
+          "FB-RH",
+          65,
+          25
+        ],
+        "labels": [
+          "Lake/Sea"
+        ],
+        "confidence": 0.6773817539215088,
+        "margin": 0.3547635078430176,
+        "status": "deferred",
+        "review_priority_reasons": [
+          "terrain_review_pending",
+          "details_review_pending",
+          "transport_review_pending",
+          "missing_or_unknown_terrain"
+        ]
+      },
+      "known_site": null,
+      "source_saved": {
+        "weather_zone": "A54",
+        "starting_nation": "Soviet Union",
+        "surface": "Mixed land/water",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261203_target28129"
+      },
+      "question_water": {},
+      "question_transport": [],
+      "saved_transport_sides": {},
+      "paired_native_transport": null,
+      "ground_context_number": 26,
+      "panel": 1,
+      "direct_signoff": {
+        "transport": {},
+        "water": {}
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PE",
+        51,
+        59
+      ],
+      "terrain": [
+        "Mountain"
+      ],
+      "surface": "Land",
+      "borders": {
+        "0": "International Border",
+        "5": "International Border"
+      },
+      "waterways": {},
+      "high_mountains": [
+        4
+      ],
+      "settlement": null,
+      "inspect_for_unrecorded_site": true,
+      "compact_lake_spans": false,
+      "artwork": {
+        "file": "assets\\maps\\Map 08.HFB.png",
+        "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+      },
+      "exact_source": {
+        "fresh_calibrated_source": {
+          "file": "assets\\maps\\Map 08.HFB.png",
+          "sha256": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003"
+        },
+        "needs_direct_visual_signoff": true
+      },
+      "preflight_width": {},
+      "preflight_water": {
+        "0": [
+          {
+            "kind": "weather lettering and isolated tinted vegetation",
+            "key": [
+              "Map 8",
+              "FB-PE",
+              51,
+              59
+            ],
+            "side": 0,
+            "native_weather": {
+              "side": 0,
+              "original_strip_sha256": "10b06cd3e45a51c79e563ea412b90ca38d3dae1d6212f592ce3ca8c136fc1986",
+              "visible_weather_span": [
+                22,
+                50
+              ],
+              "native_blue_components": [],
+              "weather_text_pixels": 0,
+              "tinted_foliage_pixels": 142
+            },
+            "source_sha256": "f5944c985c7bd82df2135bd5fb2a86f7714d77642d2ec1749d72814abbbf1c57"
+          },
+          {
+            "kind": "weather lettering and isolated tinted vegetation",
+            "key": [
+              "Map 8",
+              "FB-PF",
+              50,
+              60
+            ],
+            "side": 3,
+            "native_weather": {
+              "side": 3,
+              "original_strip_sha256": "07db2751b5f4fd49f2a1452b005ac1f8715818277430f2402b4f565511e4a81e",
+              "visible_weather_span": [
+                25,
+                54
+              ],
+              "native_blue_components": [],
+              "weather_text_pixels": 0,
+              "tinted_foliage_pixels": 142
+            },
+            "source_sha256": "ee6829968f35eb860ee08fde2ed142cd8ed5f5945d8785b4e1076d6e7352d4d1"
+          }
+        ]
+      },
+      "positive_river": {},
+      "positive_border": {
+        "0": [
+          {
+            "accepted": true,
+            "coverage": 0.64,
+            "native_span_pixels": [
+              24,
+              24
+            ],
+            "source_strip_sha256": "39919787ee869be191084c136663c2648b9a3ceb0223a6b9c8b5315fecf5b1e4",
+            "direct_native_boundary_width": 13.0,
+            "full_width_support": 48
+          },
+          {
+            "accepted": true,
+            "coverage": 0.6266666666666667,
+            "native_span_pixels": [
+              24,
+              23
+            ],
+            "source_strip_sha256": "7e6f67ed35b0099297db5c32ab36209698feb5cd917ed757d04e005c0867050b",
+            "direct_native_boundary_width": 13.0,
+            "full_width_support": 47
+          }
+        ],
+        "5": [
+          {
+            "accepted": true,
+            "coverage": 1.0,
+            "native_span_pixels": [
+              75
+            ],
+            "source_strip_sha256": "ed65673fef7cc98b9e2db875268e5db7d0d7b62b136e4349b214e1cebda74bb2",
+            "direct_native_boundary_width": 12.0,
+            "full_width_support": 75
+          },
+          {
+            "accepted": true,
+            "coverage": 1.0,
+            "native_span_pixels": [
+              75
+            ],
+            "source_strip_sha256": "b950878cf87a00aef6770a2fc0848289dae4467a279d1e443c2691f8c28d2eea",
+            "direct_native_boundary_width": 13.0,
+            "full_width_support": 75
+          }
+        ]
+      },
+      "positive_high": {
+        "4": [
+          {
+            "key": [
+              "Map 8",
+              "FB-PE",
+              51,
+              59
+            ],
+            "side": 4,
+            "coverage": 0.8767123287671232,
+            "width": 15.0,
+            "source_sha256": "e4440410523c22cde0b157cbe9e5bd2413484cf434a18f1eb1a310945c2fbab4"
+          },
+          {
+            "key": [
+              "Map 8",
+              "FB-PE",
+              51,
+              58
+            ],
+            "side": 1,
+            "coverage": 0.8767123287671232,
+            "width": 15.0,
+            "source_sha256": "4ab76bb6cae68dae03de8e27779742c4028fafbe698d87b05e8339f6f1d3293c"
+          }
+        ]
+      },
+      "verified_lake_spans": null,
+      "surface_resolution": null,
+      "river_corrections": {},
+      "coast_corrections": {},
+      "weather_corrections": {},
+      "expected_terrain": [
+        "Mountain"
+      ],
+      "number": "0825",
+      "clipped": false,
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "v2": {
+        "key": [
+          "Map 8",
+          "FB-PE",
+          51,
+          59
+        ],
+        "labels": [
+          "Mountain"
+        ],
+        "confidence": 0.8012096881866455,
+        "margin": 0.602419376373291,
+        "status": "deferred",
+        "review_priority_reasons": [
+          "queued:rail_leaf_metadata",
+          "terrain_review_pending",
+          "details_review_pending",
+          "missing_or_unknown_terrain"
+        ]
+      },
+      "known_site": null,
+      "source_saved": {
+        "weather_zone": "SA",
+        "starting_nation": "Romania",
+        "hexsides": {
+          "4": {
+            "high_mountain": "Present"
+          },
+          "5": {
+            "border": "International Border"
+          },
+          "0": {
+            "border": "International Border"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "question_water": {},
+      "question_transport": [],
+      "saved_transport_sides": {},
+      "paired_native_transport": null,
+      "border_context_number": 197,
+      "direct_native_border_widths": {
+        "0": 13,
+        "5": 12
+      },
+      "panel": 8,
+      "direct_signoff": {
+        "transport": {},
+        "water": {},
+        "site": [
+          "Nehoiu",
+          "Point of Interest"
+        ]
+      }
+    }
+  ],
+  "paired_atlas_sha256": {
+    "native_last_bank_place_rechecks-paired-01.png": "7dd51a08fd0d067a923801b0d6a38a2dc0d60a7621d9ba67507c31fe62b0c74c"
+  },
+  "priority_atlas_sha256": {}
+}

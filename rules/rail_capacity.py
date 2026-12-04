@@ -5,11 +5,15 @@ from fractions import Fraction
 
 from rules.foundations import to_fraction
 from rules.rail_marshalling import is_yard_work, yard_capacity_loss
+from rules.resources import RESOURCE_EVENT
+from rules.supply_profiles import SUPPLY_RAIL
 
 
 CAPACITY_EVENT = "rail_capacity_ruling"
+TERMINAL_TRANSIT = "terminal_relocation"
 SOVIET_RAIL_CAPTURE = "soviet_rail_capture"
 SOVIET_RAIL_TRANSFER = "soviet_rail_transfer"
+STRATEGIC_RAIL_MOVE = "strategic_rail_move"
 SOVIET_FACTORY_EVACUATION = "soviet_factory_evacuation"
 SOVIET_FACTORY_CAPTURE = "soviet_factory_capture"
 SOVIET_FACTORY_CAPACITY = 20
@@ -89,8 +93,17 @@ class CapacityLedger:
         self.soviet_capture_calendar = None
         self.factory_reservations = {}
         self.soviet_handoffs = set()
+        self.supply_reservations = set()
         for entry in entries:
-            if entry["kind"] == CAPACITY_EVENT:
+            if entry["kind"] == SUPPLY_RAIL:
+                row = entry["payload"]
+                turn, network = row["window"][0], row["network"]
+                stamp = turn, network
+                if (stamp in self.supply_reservations or self.spent(turn, network) or not self.limit(turn, network, window=row["window"])
+                        or (turn, row["side"]) in self.legacy and stamp not in self.carry_in):
+                    raise ValueError("An RSR needs a reviewed rail network with capacity and no other use this Game Turn.")
+                self.supply_reservations.add(stamp)
+            elif entry["kind"] == CAPACITY_EVENT:
                 self.record_ruling(entry["payload"])
             elif entry["kind"] == SOVIET_RAIL_CAPTURE:
                 row = entry["payload"]
@@ -111,7 +124,9 @@ class CapacityLedger:
                 change = row["counter_changes"][0]
                 if (change["before"].get("soviet_factory_evacuation") or {}).get("stage") == "in_transit":
                     self.record_factory_work({**row, "counter_change": change, "operation": "cancel"})
-            elif entry["kind"] in ("rail_move", "water_move", "water_cargo", SOVIET_RAIL_TRANSFER):
+            elif entry["kind"] in ("rail_move", "water_move", "water_cargo", SOVIET_RAIL_TRANSFER, STRATEGIC_RAIL_MOVE) or (
+                    entry["kind"] == RESOURCE_EVENT and entry["payload"]["operation"] == "rail") or (
+                    entry["kind"] == TERMINAL_TRANSIT and entry["payload"]["operation"] != "lost"):
                 payload = entry["payload"]
                 if entry["kind"] == SOVIET_RAIL_TRANSFER:
                     stamp = tuple(payload["window"]), payload["counter_change"]["unit_id"]
@@ -134,6 +149,15 @@ class CapacityLedger:
         if window is not None and limit is not None and self.yard_strikes:
             return max(0, limit - yard_capacity_loss(self.yard_strikes, network, window))
         return limit
+
+    def supply_cev_factor(self, networks, window):
+        """R16a 8.G.2.b.iv, printed p50. Half capacity itself is sufficient."""
+        for network in networks:
+            nominal = self.limit(window[0], network)
+            effective = self.limit(window[0], network, window=window)
+            if nominal and effective < nominal / 2:
+                return Fraction(9, 10)
+        return Fraction(1)
 
     def capture_adjustment(self, turn, network):
         captures = defaultdict(Fraction)
@@ -202,6 +226,8 @@ class CapacityLedger:
             self.assignments[(tuple(site), row["gauge"])] = network, row["side"]
 
     def reason(self, turn, side, network, spend, *, window=None):
+        if (turn, network) in self.supply_reservations:
+            return f"{network_label(network)} is committed exclusively to supply this Game Turn."
         limit = self.limit(turn, network, window=window)
         if limit is None:
             return f"{network_label(network)} needs a capacity ruling for this Game Turn."

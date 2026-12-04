@@ -4,8 +4,9 @@ from dataclasses import dataclass
 from fractions import Fraction
 from itertools import combinations
 
+from .positional_aa import is_positional_aa, positional_aa_points
 from .dice import dice_value
-from .foundations import floor_whole, to_fraction
+from .foundations import floor_whole, parse_printed_combat_rating, to_fraction
 
 LOWEST_ODDS = Fraction(1, 4)
 DEFENDER_FAVORED_COLUMNS = (LOWEST_ODDS, Fraction(1, 3), Fraction(1, 2), Fraction(1))
@@ -124,25 +125,40 @@ def supply_adjusted_attack_strength(definition, face, status):
     return supply_adjusted_ground_strength(definition, face, status, attacking=True)
 
 
-def printed_ground_strength(definition, face, *, attacking):
+def printed_ground_strength(definition, face, *, attacking, irregular_opponent=None):
     if definition.get("review_status") != "Verified" or definition.get("counter_category") != "Ground unit":
         return None
+    if is_positional_aa(definition, face):
+        if attacking:
+            return Fraction()
+        points = positional_aa_points(definition, face)
+        return None if points is None else Fraction(points, 4)
     ratings = definition.get("ground", {}).get(face, {})
-    rating_field = GROUND_ATTACK_RATING_FIELDS.get(ratings.get("format"))
+    kind = ratings.get("unit_type_override") or definition.get("unit_type")
+    if ratings.get("format") == "Fortification level" and kind == "Fortified Region (UR)":
+        rating_field = "fortification_level"  # R16a 4.A.5.b
+    else:
+        rating_field = GROUND_ATTACK_RATING_FIELDS.get(ratings.get("format"))
     if rating_field is None:
         return None
     if rating_field == "attack" and not attacking:
         rating_field = "defense"
+    raw = ratings.get(rating_field)
     try:
-        rating = to_fraction(ratings.get(rating_field))
+        if isinstance(raw, str) and raw.strip() in ("(0)", "(1)"):
+            if irregular_opponent is None:
+                return None
+            rating = parse_printed_combat_rating(raw, vs_partisan_or_special_forces=irregular_opponent)
+        else:
+            rating = to_fraction(raw)
     except (ValueError, ZeroDivisionError):
         return None
     return rating if rating >= 0 else None
 
 
-def supply_adjusted_ground_strength(definition, face, status, *, attacking):
+def supply_adjusted_ground_strength(definition, face, status, *, attacking, irregular_opponent=None):
     factor = (SUPPLY_ATTACK_FACTORS if attacking else SUPPLY_DEFENCE_FACTORS).get(status)
-    rating = printed_ground_strength(definition, face, attacking=attacking)
+    rating = printed_ground_strength(definition, face, attacking=attacking, irregular_opponent=irregular_opponent)
     return rating * factor if rating is not None and factor is not None else None
 
 
@@ -153,7 +169,7 @@ def concentric_attack_modifier(hexsides):
     return int(any(2 <= (a - b) % 6 <= 4 for a, b in combinations(set(hexsides), 2)))
 
 
-def ground_combat_losses(result, defending_points, retreated_points=0, *, hold=False):
+def ground_combat_losses(result, defending_points, retreated_points=0, *, hold=False, political_police=False):
     """Return minimum attacker/defender SP losses and whether the defender retreats.
 
     Under 10.G.2.a.iv (p75 / PDF p77), units previously retreated here are
@@ -170,7 +186,10 @@ def ground_combat_losses(result, defending_points, retreated_points=0, *, hold=F
     if result == "HQ" and hold:
         defender_quarters, retreat = 2, False
     attacker_loss = Fraction(floor_whole((total - retreated) * Fraction(attacker_quarters, 2)), 2)
-    defender_loss = Fraction(floor_whole(total * Fraction(defender_quarters, 2)), 2)
+    # R16a 10.L.6 and user ruling. The increase applies to proportional
+    # losses in a forced retreat. Decisive losses use their own procedure.
+    defender_scale = Fraction(3, 2) if retreat and political_police else Fraction(1)
+    defender_loss = Fraction(floor_whole(total * Fraction(defender_quarters, 2) * defender_scale), 2)
     return attacker_loss, defender_loss, retreat
 
 

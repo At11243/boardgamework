@@ -2,7 +2,7 @@
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (QAbstractItemView, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QLabel,
-                              QLineEdit, QListWidget, QListWidgetItem, QPlainTextEdit, QPushButton, QTabWidget,
+                              QLineEdit, QListWidget, QListWidgetItem, QPlainTextEdit, QPushButton, QSpinBox, QTabWidget,
                               QVBoxLayout, QWidget)
 
 from game.rail_work import RailNetwork, RailWork
@@ -10,6 +10,7 @@ from rules.movement import MOVEMENT_MODE_MULTIPLIERS
 from rules.rail import BRIDGE_RULINGS, GAUGES, NATIONAL_GAUGES, rail_segment, rail_trip_cost
 from rules.rail_capacity import CAPTURED_SOVIET_RAIL, CHART_NETWORKS, CapacityLedger, network_label
 from rules.sides import nationality_key
+from rules.terminal_supply import terminal_faces
 from rules.turn_sequence import phasing_side
 
 
@@ -35,6 +36,19 @@ class RailOperationsDialog(QDialog):
         national = NATIONAL_GAUGES.get(self.rail.selected_nation())
         self.gauge = self.gauge_choice(national)
         self.confirm_start = QCheckBox("Use my turn-start ownership ruling where the campaign has no start record")
+        self.terminal_move = QCheckBox("Use two-Game-Turn Supply Terminal relocation (15.K.1.a)")
+        transit = (selected or {}).get("terminal_transit")
+        if selected:
+            definition = view.load_unit_definitions_lookup().get(selected["type_id"], {})
+            transport_face = terminal_faces(definition).get("ST")
+            packed = transport_face is not None and transport_face == view.effective_unit_face(selected)
+        else:
+            packed = False
+        self.terminal_move.setVisible(packed or bool(transit))
+        self.terminal_move.setChecked(bool(transit))
+        self.terminal_move.setEnabled(not transit)
+        if transit:
+            self.gauge.setCurrentIndex(self.gauge.findData(transit["gauge"]))
         self.preview_button = QPushButton("Preview Rail Routes")
         self.destination = QComboBox()
         self.route_review = QPlainTextEdit()
@@ -49,6 +63,7 @@ class RailOperationsDialog(QDialog):
         self.travel_inputs = None
         travel_form.addRow("Network gauge", self.gauge)
         travel_form.addRow(self.confirm_start)
+        travel_form.addRow(self.terminal_move)
         travel_form.addRow(self.preview_button)
         travel_form.addRow("Destination", self.destination)
         travel_form.addRow(self.route_review)
@@ -58,6 +73,7 @@ class RailOperationsDialog(QDialog):
         self.preview_button.clicked.connect(self.preview)
         self.gauge.currentIndexChanged.connect(self.invalidate)
         self.confirm_start.toggled.connect(self.invalidate)
+        self.terminal_move.toggled.connect(self.invalidate)
         self.destination.currentIndexChanged.connect(self.show_route)
         self.move_button.clicked.connect(self.move)
 
@@ -79,6 +95,8 @@ class RailOperationsDialog(QDialog):
             self.bridge.addItem(description, condition)
         self.cost = QLineEdit()
         self.port_weather = QComboBox()
+        self.bai = QSpinBox()
+        self.bai.setRange(0, 4)
         for label, code in (("Use recorded weather", None), ("Good", "G"), ("Poor", "P"), ("Severe", "S")):
             self.port_weather.addItem(label, code)
         self.work_note = QLineEdit()
@@ -91,7 +109,8 @@ class RailOperationsDialog(QDialog):
         work_form.addRow("New gauge", self.work_gauge)
         work_form.addRow("Bridge status", self.bridge)
         work_form.addRow("MP contribution or reviewed cost", self.cost)
-        work_form.addRow("Port weather if unresolved", self.port_weather)
+        work_form.addRow("Repair weather if unresolved", self.port_weather)
+        work_form.addRow("Reviewed BAI level", self.bai)
         work_form.addRow("Player ruling / evidence", self.work_note)
         work_form.addRow(self.work_status)
         work_form.addRow(self.work_button)
@@ -160,9 +179,16 @@ class RailOperationsDialog(QDialog):
             self.route_review.setPlainText(str(error))
             return
         self.routes, self.findings, *self.travel_inputs = result
+        unit = self.rail.selected()
+        transit = unit.get("terminal_transit")
+        if transit:
+            destination = tuple(transit["destination"])
+            self.routes = {destination: self.routes[destination]} if destination in self.routes else {}
+            self.routes[unit["hex_key"]] = ((unit["hex_key"],), (), ())
         self.destination.addItem("Choose a reachable destination", None)
         for key, (_, _, points) in sorted(self.routes.items(), key=lambda item: (sum(item[1][2]), item[0])):
-            self.destination.addItem(f"{self.view.mapped_hex_reference(key)} · {sum(points)} rail points", key)
+            detail = "return to origin" if key == unit["hex_key"] else f"{sum(points)} rail points"
+            self.destination.addItem(f"{self.view.mapped_hex_reference(key)} · {detail}", key)
         self.show_route()
 
     def show_route(self, *_):
@@ -170,6 +196,20 @@ class RailOperationsDialog(QDialog):
             return
         destination = self.destination.currentData()
         self.move_button.setEnabled(False)
+        if destination and self.terminal_move.isChecked():
+            try:
+                path, _, operation = self.rail.terminal_quote(tuple(destination), self.gauge.currentData(),
+                                                              confirm_start=self.confirm_start.isChecked())
+            except ValueError as error:
+                self.route_review.setPlainText(str(error))
+                return
+            description = {"start": "Begin relocation. The terminal will be unavailable until next Game Turn.",
+                           "arrive": "Complete the relocation at the destination.",
+                           "return": "End the relocation at the starting hex."}[operation]
+            route = " → ".join(self.view.mapped_hex_reference(key) for key in path)
+            self.route_review.setPlainText(f"{route}\n{description}\n5 SP this Game Turn")
+            self.move_button.setEnabled(True)
+            return
         lines = []
         if destination:
             path, _, points = self.routes[tuple(destination)]
@@ -203,7 +243,7 @@ class RailOperationsDialog(QDialog):
         view = self.view
         ledger = CapacityLedger(RailNetwork(view).entries)
         side = phasing_side(view.turn_state)
-        friendly = {row["nation_id"] for row in view.player_setup["nations"] if row["allegiance"] == side}
+        friendly = {row["nation_id"] for row in view.campaign_identity().nations_on(side)}
         self.network_selection.blockSignals(True)
         self.network_selection.clear()
         self.network_selection.addItem("Choose a network", None)
@@ -280,8 +320,9 @@ class RailOperationsDialog(QDialog):
         if destination is None:
             return
         try:
-            self.rail.move(tuple(destination), self.gauge.currentData(), self.move_note.text(),
-                           confirm_start=self.confirm_start.isChecked())
+            operation = self.rail.relocate_terminal if self.terminal_move.isChecked() else self.rail.move
+            operation(tuple(destination), self.gauge.currentData(), self.move_note.text(),
+                      confirm_start=self.confirm_start.isChecked())
         except ValueError as error:
             self.route_review.appendPlainText(str(error))
             return
@@ -306,7 +347,8 @@ class RailOperationsDialog(QDialog):
         self.bridge.setEnabled(operation == "bridge")
         self.cost.setEnabled(operation == "port_repair" or
                              operation == "regauge" and self.rail.selected_nation() not in ("germany", "german", "italy", "italian"))
-        self.port_weather.setEnabled(operation == "port_repair")
+        self.port_weather.setEnabled(operation in ("port_repair", "yard_repair", "repair"))
+        self.bai.setEnabled(operation in ("port_repair", "yard_repair", "repair", "regauge"))
         network = RailNetwork(self.view)
         notes = [network.state.hex_break(self.view.selected_hex_key)]
         if operation in ("regauge", "repair"):
@@ -327,7 +369,7 @@ class RailOperationsDialog(QDialog):
             self.rail.work(self.operation.currentData(), self.work_note.text(),
                            segment=(tuple(segment[0]), tuple(segment[1]), segment[2]) if segment else None,
                            gauge=self.work_gauge.currentData(), bridge=self.bridge.currentData(), cost=self.cost.text(),
-                           reviewed_weather=self.port_weather.currentData())
+                           reviewed_weather=self.port_weather.currentData(), bai_level=self.bai.value() if self.bai.isEnabled() else 0)
         except ValueError as error:
             self.work_status.setText(str(error))
             return

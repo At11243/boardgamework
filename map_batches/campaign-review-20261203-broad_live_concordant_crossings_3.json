@@ -1,0 +1,3446 @@
+{
+  "source": "native_ob_broad_live_concordant_crossings_3_20261203",
+  "scope": "Native railway and waterway review of paired faces on Maps 8 and 9. No opening setup or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320,
+    321,
+    322,
+    323,
+    324
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29682,
+    "terrain_verified": 31059,
+    "details_verified": 30034,
+    "transport_verified": 31105
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29683,
+    "terrain_verified": 31083,
+    "details_verified": 30035,
+    "transport_verified": 31105
+  },
+  "remaining_playable": 4619,
+  "edits": [
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        30,
+        99
+      ],
+      "reference": "FB-QF:1721",
+      "before": {
+        "weather_zone": "ST6",
+        "hexsides": {
+          "4": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 301,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        31,
+        98
+      ],
+      "reference": "FB-QF:1720",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\read-301.png",
+      "native_panel_sha256": "c891db0c16b6d34bcbad66cf802ec798ffc64ee9f0d427634a1854974f7e5df9",
+      "native_context": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\context-301.png",
+      "native_context_sha256": "5d59b6708b75068714258831960856243d03d51e3064d792575990afdef0b902",
+      "native_observation": "Pale Steppe tufts sit south of Bilolutsk. The blue Aidar traces the northeast, east and southeast shared faces.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            30,
+            99
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            31,
+            99
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            32,
+            99
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            32,
+            98
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            31,
+            97
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            30,
+            98
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST6",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          }
+        },
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        4,
+        35
+      ],
+      "reference": "FB-OF:0046",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\read-302.png",
+      "native_panel_sha256": "74795ad862d05b241dc05a6bdbd53a03b6171b2c1f0e2123bc591d2605aa42cc",
+      "native_context": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\context-302.png",
+      "native_context_sha256": "67ad69f406ff49dec9a82002d5a7b55d667e2f5bee05bb3514f194d15100178a",
+      "native_observation": "Isolated blue lake dots lie in the polygon. The railway is black and double-barred, and the west face has dry gaps between the lake dots.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            3,
+            35
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            4,
+            36
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            5,
+            35
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "HP-C",
+            5,
+            34
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "HP-C",
+            4,
+            34
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "HP-C",
+            3,
+            34
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "GP5",
+        "starting_nation": "Germany",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "hexsides": {
+          "4": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "terrain": [
+          "Lakes"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        12,
+        94
+      ],
+      "reference": "FB-QF:1239",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\read-303.png",
+      "native_panel_sha256": "b7a3d8059476746b808117c6e03159242ba5f6506d3b76387c179dcf532b3a9d",
+      "native_context": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\context-303.png",
+      "native_context_sha256": "45ecc4cc44388f547c6c2a98f02ee5829653e9f14bc017cbce251bb08694fb86",
+      "native_observation": "The paired gray railway crosses east and northwest over pale Steppe. The light broad blue overlay bears a weather-zone code.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            11,
+            94
+          ],
+          "existing_positive": {
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            12,
+            95
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            13,
+            94
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            13,
+            93
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            12,
+            93
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            11,
+            93
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC25",
+        "hexsides": {
+          "0": {
+            "border": "Internal Border"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        48,
+        46
+      ],
+      "reference": "FB-OF:1102",
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Romania",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Făget"
+        },
+        "settlement_component_verification_source": "native_ob_broad_danube_1_20261203",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_danube_1_20261203"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 304,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        49,
+        45
+      ],
+      "reference": "FB-OF:1001",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\read-304.png",
+      "native_panel_sha256": "c829e2005e79823db5252912787f76c8a09825860acdec517df50e0976168903",
+      "native_context": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\context-304.png",
+      "native_context_sha256": "c30f3144b458b758dc6a3512d6b7bf616f090a6bb7aba67150ddd24de866a2d4",
+      "native_observation": "Lugoj is the Large Town open ring in pale clear terrain. The same narrow river bends around the northeast and east faces.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            48,
+            46
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            49,
+            46
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            50,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            50,
+            45
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            49,
+            44
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            48,
+            45
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Romania"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          }
+        },
+        "settlement": {
+          "type": "Large Town",
+          "name": "Lugoj"
+        },
+        "settlement_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        22,
+        61
+      ],
+      "reference": "FB-PF:1028",
+      "before": {
+        "weather_zone": "CC17",
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 305,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        23,
+        60
+      ],
+      "reference": "FB-PF:0927",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\read-305.png",
+      "native_panel_sha256": "611804e58439bb19ee7738ee10141e117b93d51d017b4127fb01c778ef37e29e",
+      "native_context": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\context-305.png",
+      "native_context_sha256": "57d421d6e64d5804783d0fd2c1752c44d85f3fe50dc1e4691f658d66b3c8e9c9",
+      "native_observation": "The Kievan diamond sits amid broadleaf Woods and bold Swamp reeds. A blue waterway follows the northeastern face.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            22,
+            61
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            23,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            24,
+            61
+          ],
+          "existing_positive": {
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            24,
+            60
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            23,
+            59
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            22,
+            60
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC17",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "hexsides": {
+          "2": {
+            "border": "Internal Border"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "border": "Internal Border"
+          },
+          "0": {
+            "waterway": "Minor River"
+          }
+        },
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Kievan"
+        },
+        "settlement_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203",
+        "terrain": [
+          "Woods",
+          "Swamp"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        48,
+        48
+      ],
+      "reference": "FB-OF:1302",
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Romania",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "fortification": "Fortifications"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 306,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        48,
+        47
+      ],
+      "reference": "FB-OF:1202",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\read-306.png",
+      "native_panel_sha256": "3449add44fbed2b2be4e6d261108e149bc6ea74eb50dc39869c8ad0e410088ac",
+      "native_context": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\context-306.png",
+      "native_context_sha256": "bda7c5dbd8af4582a184dd980b5f59c4902cbcc5377f88a4c72d0a5c0ed18e10",
+      "native_observation": "The Belotint diamond and railway junction sit on olive Hills. The black triangular fortification teeth run parallel to the east shared face into Dobra.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            47,
+            47
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            48,
+            48
+          ],
+          "existing_positive": {
+            "fortification": "Fortifications"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            49,
+            47
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            49,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            48,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            47,
+            46
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Romania",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "fortification": "Fortifications"
+          }
+        },
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Belotint"
+        },
+        "settlement_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        25,
+        36
+      ],
+      "reference": "FB-OF:0125",
+      "before": {
+        "weather_zone": "CC5",
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Bohemia and Moravia"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 307,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        26,
+        36
+      ],
+      "reference": "FB-OF:0124",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\read-307.png",
+      "native_panel_sha256": "a0776872660109da62afabfb4816aaca0a5cb51bb7067b7b84793d1557c5404f",
+      "native_context": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\context-307.png",
+      "native_context_sha256": "b154c0ebc8002d24db0d007047fa8e8a9921dec346730e42d3075c80cc4183c9",
+      "native_observation": "The Mährisch Weisskirchen filled Town dot is on bare terrain. The slender river curves along the two northern faces.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            25,
+            36
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            26,
+            37
+          ],
+          "existing_positive": {
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            27,
+            36
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            27,
+            35
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            26,
+            35
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            25,
+            35
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC5",
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Bohemia and Moravia",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          },
+          "5": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          }
+        },
+        "settlement": {
+          "type": "Town",
+          "name": "Mährisch Weisskirchen"
+        },
+        "settlement_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        33,
+        86
+      ],
+      "reference": "FB-QF:0518",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\read-308.png",
+      "native_panel_sha256": "25f2de8aab268442cdfb9ab0a1600aae15ffeea4fb288c2bfac671bad10f4cbf",
+      "native_context": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\context-308.png",
+      "native_context_sha256": "6b9f06f7c1b2e1e63a0f247aeedf8ad608679b07066a2f8c66d4ae4acec93a98",
+      "native_observation": "Shapky is the Town dot on pale Steppe with a gray double railway and dashed Track.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            32,
+            87
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            33,
+            87
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            34,
+            87
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            34,
+            86
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            33,
+            85
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            32,
+            86
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST3",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "border": "International Border"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Town",
+          "name": "Shapky"
+        },
+        "settlement_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        43,
+        44
+      ],
+      "reference": "FB-OF:0907",
+      "before": {
+        "weather_zone": "SA",
+        "starting_nation": "Hungary",
+        "hexsides": {
+          "1": {
+            "border": "Future Border"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "Future Border"
+          },
+          "4": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 309,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        43,
+        43
+      ],
+      "reference": "FB-OF:0807",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\read-309.png",
+      "native_panel_sha256": "a1e159a8a109425dfb77aaf9a3142c5cf187f93dfaf2a1dc404d9ffa98065f90",
+      "native_context": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\context-309.png",
+      "native_context_sha256": "cad8d6ca67d9d5b7d743cde38f40e777a2d5097a26e6a54a0cdc88f3daa6d2d8",
+      "native_observation": "Békéscsaba's double city ring is amid angular blue channel markings. A separate blue river curves along its east face and underneath the railroad bridge.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            42,
+            44
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            43,
+            44
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            44,
+            44
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            44,
+            43
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            43,
+            42
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            42,
+            43
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "SA",
+        "starting_nation": "Hungary",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          }
+        },
+        "settlement": {
+          "type": "Small City",
+          "name": "Békéscsaba"
+        },
+        "settlement_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203",
+        "terrain": [
+          "Waterways"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        48,
+        48
+      ],
+      "reference": "FB-OF:1302",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\read-310.png",
+      "native_panel_sha256": "3e191778d4f823fac20922e9b102fa3742c8f9d0d1c4b768748ae3523603558a",
+      "native_context": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\context-310.png",
+      "native_context_sha256": "ecf0edcd609aa8cdc8738da6a8f6886664a3899c75e11fb5ddbf91ed7f520dab",
+      "native_observation": "The Dobra diamond sits on olive Hills between the paired rails. The black teeth on the west face form part of the Belotint fortifications.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            47,
+            48
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            48,
+            49
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            49,
+            48
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            49,
+            47
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            48,
+            47
+          ],
+          "existing_positive": {
+            "fortification": "Fortifications"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            47,
+            47
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Romania",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "fortification": "Fortifications"
+          }
+        }
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Dobra"
+        },
+        "settlement_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        19,
+        35
+      ],
+      "reference": "FB-OF:0031",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\read-311.png",
+      "native_panel_sha256": "75fe9e3ebcb1b482896019e766be42a170c5a275bd5fe194314c98b81ad07b60",
+      "native_context": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\context-311.png",
+      "native_context_sha256": "48a9b26c6fbe4c83713ce7b9909d190c246d4e8b530a06daf47eefcecec7d7bf",
+      "native_observation": "Olawa is the filled Town dot on bare terrain. The blue Oder follows the northeast and east edges; the nearby port symbol belongs to the city grid beyond the boundary.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            18,
+            36
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            19,
+            36
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            20,
+            36
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            20,
+            35
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            19,
+            34
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            18,
+            35
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC5",
+        "starting_nation": "Germany",
+        "hexsides": {
+          "1": {
+            "waterway": "Major River"
+          },
+          "0": {
+            "waterway": "Major River"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Town",
+          "name": "Olawa"
+        },
+        "settlement_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-OF",
+        21,
+        47
+      ],
+      "reference": "FB-OF:1229",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\read-312.png",
+      "native_panel_sha256": "05f02ab3c6026adaec19360715bdb014f7c47f797126d5f7e085e76e764fea7f",
+      "native_context": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\context-312.png",
+      "native_context_sha256": "5dc240908075c7c572ad03e1729b4440f93cad4324d1da4f3b020bcd28df8dc5",
+      "native_observation": "The open Large Town ring lies on bare clear terrain. The Vistula follows the east face near the brown escarpment.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            20,
+            48
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            21,
+            48
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            22,
+            48
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            22,
+            47
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            21,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-OF",
+            20,
+            47
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC13",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Poland",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Large Town",
+          "name": "Ostrowiec Swietokrzyski"
+        },
+        "settlement_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        25,
+        18
+      ],
+      "reference": "FB-RF:0625",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\read-313.png",
+      "native_panel_sha256": "574c83eca2a1f18dea9e58128e938a23298c9f0ef1bf06bf760995d9c336064e",
+      "native_context": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\context-313.png",
+      "native_context_sha256": "9df7032a7a3c2b353c9baaac786fdaedaa3615a8665b464b386b83e423b3e92c",
+      "native_observation": "Suvodskaya's diamond is among sparse Steppe tufts where three dashed Tracks meet. The Volga follows the three eastern faces.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            24,
+            19
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            25,
+            19
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            26,
+            19
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            26,
+            18
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            25,
+            17
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            24,
+            18
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST9",
+        "hexsides": {
+          "0": {
+            "waterway": "Major River"
+          },
+          "2": {
+            "waterway": "Major River"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Suvodskaya"
+        },
+        "settlement_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        34,
+        24
+      ],
+      "reference": "FB-RF:1216",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\read-314.png",
+      "native_panel_sha256": "ca091c80bd145132ffbe5321763bf9b50aa20a20df109fd7b15dafdd318490e4",
+      "native_context": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\context-314.png",
+      "native_context_sha256": "2d3f7af0e7105fee02948174662c45eadc2033b80c92f56ace338700ac8000a6",
+      "native_observation": "The Sokrutovka diamond sits north of the Akhtuba irrigation. Pale Steppe tufts fill most of its polygon; the green irrigation field lies across the waterway.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            33,
+            24
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            34,
+            25
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            35,
+            24
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            35,
+            23
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            34,
+            23
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            33,
+            23
+          ],
+          "existing_positive": {
+            "border": "Internal Border"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "ST8",
+        "hexsides": {
+          "4": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "border": "Internal Border"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Sokrutovka"
+        },
+        "settlement_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        10,
+        7
+      ],
+      "reference": "FB-QF:2441",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\read-315.png",
+      "native_panel_sha256": "69db1a1a05a3ce4fa57220b96a89971c14b9e022cf1699bea73f3fdc09095f0e",
+      "native_context": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\context-315.png",
+      "native_context_sha256": "b0fd1ed1f47036ba9cdbfd0d545a5cbed01a0e3983226c79f3bcf07dc1266ee2",
+      "native_observation": "Dashkovo's diamond is amid Steppe tufts on the gray double barred rail. The narrow river follows the west and northwest edges.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            9,
+            7
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            10,
+            8
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            11,
+            7
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            11,
+            6
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            10,
+            6
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            9,
+            6
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC29",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "4": {
+            "waterway": "Minor River"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Dashkovo"
+        },
+        "settlement_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        44,
+        16
+      ],
+      "reference": "FB-RF:0406",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\read-316.png",
+      "native_panel_sha256": "3e255ba9032fe7fb16b4e8221542e08a293429fe75b1e45baf21466ec4a81b11",
+      "native_context": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\context-316.png",
+      "native_context_sha256": "cab973cb53e57dfe6a4486848f2994d2d8ef0f0fd5bcba61a7daa3b4040335ab",
+      "native_observation": "Levyy Ostrov's diamond lies in the tan Desert swatch. The railway runs east and southwest and Tracks reach from north and west.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            43,
+            16
+          ],
+          "existing_positive": {
+            "waterway": "Wadi"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            44,
+            17
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            45,
+            16
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            45,
+            15
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            44,
+            15
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            43,
+            15
+          ],
+          "existing_positive": {
+            "waterway": "Wadi"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "ST7",
+        "hexsides": {
+          "5": {
+            "waterway": "Wadi"
+          },
+          "0": {
+            "waterway": "Wadi"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Levyy Ostrov"
+        },
+        "settlement_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203",
+        "terrain": [
+          "Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        48,
+        19
+      ],
+      "reference": "FB-RF:0702",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\read-317.png",
+      "native_panel_sha256": "66b001dadb7966332d1672358fca97a3d6ab5b19a602d1e1db5075d9725908be",
+      "native_context": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\context-317.png",
+      "native_context_sha256": "896a558dc144eef4f53ab57c689881340e63c835e506725a8656de48f9c38030",
+      "native_observation": "The olive hill swatch occupies the cell. The brown escarpment is inside the boundary; narrow river and Wadi markings lie along the paired faces.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            47,
+            19
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            48,
+            20
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            49,
+            19
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            49,
+            18
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            48,
+            18
+          ],
+          "existing_positive": {
+            "waterway": "Wadi"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            47,
+            18
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST7",
+        "hexsides": {
+          "4": {
+            "waterway": "Wadi"
+          },
+          "0": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QE",
+        51,
+        11
+      ],
+      "reference": "FB-QE:2925",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\read-318.png",
+      "native_panel_sha256": "704002ed6beca3aed1c3cb2fa0799f88c16e76faa438c9590bb6db099a3df65f",
+      "native_context": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\context-318.png",
+      "native_context_sha256": "b66f48aa30616d7afbd1ea639170335815a9aeebbd530d12fad81ec971d04d64",
+      "native_observation": "Voroshilovsk is a filled double Small City ring on pale Steppe. The relief changes outside the polygon. The east railway and paired northwest rail match the saved record; two rough roads head south.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            50,
+            12
+          ],
+          "existing_positive": {
+            "waterway": "Wadi"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-RE",
+            51,
+            12
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-RE",
+            52,
+            12
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-QE",
+            52,
+            11
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-QE",
+            51,
+            10
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            51,
+            11
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST7",
+        "hexsides": {
+          "0": {
+            "waterway": "Wadi"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Small City",
+          "name": "Voroshilovsk"
+        },
+        "settlement_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        47,
+        18
+      ],
+      "reference": "FB-RF:0603",
+      "before": {
+        "weather_zone": "ST7",
+        "hexsides": {
+          "3": {
+            "waterway": "Wadi"
+          },
+          "1": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "waterway": "Wadi"
+          },
+          "1": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Wadi"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 319,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        47,
+        17
+      ],
+      "reference": "FB-RF:0503",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\read-319.png",
+      "native_panel_sha256": "3f0a1f4a91dff09e7c8a392f41aba2bc515a2b6604614e969607dc3dcb45edbf",
+      "native_context": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\context-319.png",
+      "native_context_sha256": "de254c324d0ca3ddcca3e909d6b9036dbd944a7858a3295a13fddb9283c9ef68",
+      "native_observation": "The olive hills south of the Manych contain a brown escarpment arc. The green Wadi connects the Manych to the Wadi south of the west/east neighboring faces.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            46,
+            18
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            47,
+            18
+          ],
+          "existing_positive": {
+            "waterway": "Wadi"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            48,
+            18
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            48,
+            17
+          ],
+          "existing_positive": {
+            "waterway": "Wadi"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            47,
+            16
+          ],
+          "existing_positive": {
+            "waterway": "Wadi"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            46,
+            17
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "ST7",
+        "hexsides": {
+          "4": {
+            "waterway": "Wadi"
+          },
+          "3": {
+            "waterway": "Wadi"
+          },
+          "0": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "waterway": "Wadi"
+          },
+          "3": {
+            "waterway": "Wadi"
+          },
+          "0": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Wadi"
+          }
+        },
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        42,
+        4
+      ],
+      "reference": "FB-QF:2109",
+      "before": {
+        "weather_zone": "ST5",
+        "hexsides": {
+          "2": {
+            "waterway": "Major River"
+          },
+          "3": {
+            "waterway": "Major River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "waterway": "Major River"
+          },
+          "3": {
+            "waterway": "Major River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 320,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        42,
+        5
+      ],
+      "reference": "FB-QF:2209",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\read-320.png",
+      "native_panel_sha256": "abea81adee63ef427254ea43b129a2d8a43e387f3973726671e1598beb89dfc6",
+      "native_context": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\context-320.png",
+      "native_context_sha256": "15e99ab20d6572d8b1d4673dcfff265acac918274f46b5d2221d0517658aa242",
+      "native_observation": "Aksay name and plain anchor are on pale Steppe. The narrow Aksay waterway follows the western boundary and the wider Don bends around the south and east.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            41,
+            5
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            42,
+            6
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            43,
+            5
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            43,
+            4
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            42,
+            4
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            41,
+            4
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST5",
+        "hexsides": {
+          "3": {
+            "waterway": "Major River"
+          },
+          "1": {
+            "waterway": "Major River"
+          },
+          "2": {
+            "waterway": "Major River"
+          }
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "waterway": "Major River"
+          },
+          "1": {
+            "waterway": "Major River"
+          },
+          "2": {
+            "waterway": "Major River"
+          },
+          "4": {
+            "waterway": "Minor River"
+          }
+        },
+        "port": {
+          "facilities": "Unknown",
+          "anchorage": "Unknown",
+          "shipbuilding_capacity": null,
+          "type": "Small Port",
+          "name": "Aksay",
+          "naval_base_type": null
+        },
+        "port_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        50,
+        27
+      ],
+      "reference": "FB-RF:1500",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\read-321.png",
+      "native_panel_sha256": "3a94e0c3c026ee2578426c57845fb247c9226f6fc394f04a6edf556cc7e6b987",
+      "native_context": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\context-321.png",
+      "native_context_sha256": "4b21cfd90a99b3e6b5d57a940f74f49b10df6a55d32b7f8066d961a2047a1a26",
+      "native_observation": "Pale Steppe tufts lie south of Artezián. The green Wadi follows the northeast face and the brown escarpment curves inward around the western face.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            49,
+            27
+          ],
+          "existing_positive": {
+            "waterway": "Wadi"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            50,
+            28
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-RE",
+            51,
+            27
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-RE",
+            51,
+            26
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            50,
+            26
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            49,
+            26
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CD1",
+        "hexsides": {
+          "0": {
+            "waterway": "Wadi"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        42,
+        4
+      ],
+      "reference": "FB-QF:2109",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\read-322.png",
+      "native_panel_sha256": "b1b27d0761a9056991a0693c0c075034a2c0218339db50ef5239907987a396b8",
+      "native_context": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\context-322.png",
+      "native_context_sha256": "cccf9a1c2f0b200e4566889a20433ab6481b7b4f0986d51f987db32f47a06922",
+      "native_observation": "The Rostov na Donau city grid fills much of the target cell, between the narrow Aksay branch and the larger Don channel.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            41,
+            4
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            42,
+            5
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            43,
+            4
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            43,
+            3
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            42,
+            3
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            41,
+            3
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST5",
+        "hexsides": {
+          "2": {
+            "waterway": "Major River"
+          },
+          "3": {
+            "waterway": "Major River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Major City",
+          "name": "Rostov na Donau"
+        },
+        "settlement_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        47,
+        18
+      ],
+      "reference": "FB-RF:0603",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\read-323.png",
+      "native_panel_sha256": "c55fb1cb410373f258ad42a7221ad283ca40c441fc278874fef1cd1b422300ab",
+      "native_context": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\context-323.png",
+      "native_context_sha256": "ddb35bc564aefed807459ce228033192b04af0bc65950e16f8002efcb9b45a27",
+      "native_observation": "Olive Hills sit between the Manych and the southern Wadi. The brown escarpment curves through the interior around the east.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            46,
+            19
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            47,
+            19
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            48,
+            19
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            48,
+            18
+          ],
+          "existing_positive": {
+            "waterway": "Wadi"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            47,
+            17
+          ],
+          "existing_positive": {
+            "waterway": "Wadi"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            46,
+            18
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "ST7",
+        "hexsides": {
+          "3": {
+            "waterway": "Wadi"
+          },
+          "1": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          },
+          "4": {
+            "waterway": "Wadi"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-QF",
+        11,
+        10
+      ],
+      "reference": "FB-QF:2840",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\read-324.png",
+      "native_panel_sha256": "5acd704851291b14f345847278b6055a60ec23c85b06b4985ca4d65b6452d56c",
+      "native_context": "tmp\\map_broad_native\\group-live-concordant-crossings-3\\context-324.png",
+      "native_context_sha256": "ba7b91a35f2b77b7ea8845fc9c21dd49e1635cf1fac984b92421ff3a11d64c4d",
+      "native_observation": "The Poim diamond is on pale Steppe beside three dashed Tracks. Thick gray internal border follows both the west and southwest faces.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            10,
+            11
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            11,
+            11
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            12,
+            11
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            12,
+            10
+          ],
+          "existing_positive": {
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            11,
+            9
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-QF",
+            10,
+            10
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC29",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "hexsides": {
+          "3": {
+            "border": "Internal Border"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Poim"
+        },
+        "settlement_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_live_concordant_crossings_3_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    }
+  ],
+  "connections_added": [],
+  "backup": "mapping_backups\\before-broad-live-concordant-crossings-3-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 08.HFB.png": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003",
+    "assets\\maps\\Map 09.FB.png": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+  },
+  "input_sha256": {
+    "map_terrain.json": "f15380840544014830d33d90b1da3877cabcd46d96b75d59e5d23353bf87cb29",
+    "map_transport.json": "b345523070017166798f71ea0b9e8b40c4f767bad6cd325806b5c924c167b46c",
+    "AI\\verification-queue.json": "ee447b0ff007221b52eb5d05714afc1f9f391c36814ced1a7dede9d158b66fef",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "6e67d4493a15bfb0c4ef3788b402e8e03b57a1bea076c3e7d7b2daea0580d647",
+    "map_transport.json": "b345523070017166798f71ea0b9e8b40c4f767bad6cd325806b5c924c167b46c",
+    "AI\\verification-queue.json": "353718b72de222f20158692507d5827f9a2f8656c784c2d318d035c4d5f160f3"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-QF:1720": "The protected east face lacks the clearly printed Aidar continuation.",
+    "FB-OF:0046": "The protected western minor-river entries conflict with isolated lake dots.",
+    "FB-QF:1239": "The northwestern transparent weather-zone band does not support the stored northeastern Internal Border.",
+    "FB-OF:1001": "The Timiș curves near and across the northwestern face by the rail crossing. Exact attribution needs wider tracing.",
+    "FB-PF:0927": "The protected southeastern Internal Border and the northeastern river continuation need independent reconciliation.",
+    "FB-OF:1202": "The fortified river bends across other protected northern faces. The river and fortification ownership remain pending there.",
+    "FB-OF:0124": "The protected southeast rail is filed as Low Capacity although the artwork shows black paired bars. The protected Internal Border also needs confirmation.",
+    "FB-QF:0518": "The protected western International Border appears as a railroad crossing with no separate continuous thick gray border.",
+    "FB-OF:0807": "The protected eastern Tarmac entry appears as a single black railway. The angular channels are independent.",
+    "FB-OF:1302": "The fortification accompanies the river on the northwestern face. The northeastern river continuation meets an earlier approval.",
+    "FB-OF:0031": "The northeast fortification teeth lie beside an already approved Oder face.",
+    "FB-OF:1229": "The Vistula grade and whether the near-parallel interior escarpment applies to the east face need explicit adjudication.",
+    "FB-RF:0625": "The protected east face lacks the prominent Volga continuation.",
+    "FB-RF:1216": "The protected northwest Internal Border is unsupported by the paired artwork.",
+    "FB-QF:2441": "A distinct narrow river is missing from the protected northwest face.",
+    "FB-RF:0406": "The western Track is visibly absent from protected transport. Keep the brown escarpment boundary interpretation open.",
+    "FB-RF:0702": "The brown escarpment approaches two faces before curving inward. Its hexside applicability is open.",
+    "FB-RF:0503": "The brown escarpment follows a broad arc and spans several faces. Do not assign hexside penalties without adjudication.",
+    "FB-QF:2209": "The Aksay anchor symbol matches the Small Port key. Its chart facilities and the navigability of the narrow western river reach need independent evidence.",
+    "FB-RF:1500": "The brown escarpment runs a short distance inside the west face. Exact edge applicability remains pending.",
+    "FB-QF:2109": "The eastern river navigation and the division of Rostov's port data between adjacent city hexes remain open.",
+    "FB-RF:0603": "The brown escarpment follows the east side of the Manych for part of its arc. Exact ownership remains pending.",
+    "FB-QF:2840": "The protected western face lacks a visually corresponding Internal Border entry."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 154
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 25
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 179
+    },
+    "first_linked_neighbor": {
+      "total": 616,
+      "verified": 487
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

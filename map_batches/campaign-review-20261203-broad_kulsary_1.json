@@ -1,0 +1,1057 @@
+{
+  "source": "native_ob_broad_kulsary_1_20261203",
+  "scope": "Map 5 northeastern Caspian native rail and sea-ice cluster, independently read candidate records with multiple unfinished components. No opening setup or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29363,
+    "terrain_verified": 30021,
+    "details_verified": 29462,
+    "transport_verified": 30795
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29364,
+    "terrain_verified": 30030,
+    "details_verified": 29471,
+    "transport_verified": 30796
+  },
+  "remaining_playable": 4938,
+  "edits": [
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        34,
+        47
+      ],
+      "reference": "FB-SF:0516",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-sf-0\\read-301.png",
+      "native_panel_sha256": "74dd05efd4ab1eb6c14855433a492f23c5efd4f1fcb255bb63f82136dd697dc7",
+      "native_context": "tmp\\map_broad_native\\group-sf-0\\context-301.png",
+      "native_context_sha256": "560efdb52adc3fe1db8f9f433e269831c672584e3e1485d8add494c6d28974f6",
+      "native_observation": "Koschagyl is the central diamond among fine tufts on steppe. There is a dash-marked west track and a continuous single gray rail with crossbars to Kulsary and to the southeast.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            33,
+            47
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            34,
+            48
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            35,
+            47
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            35,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            34,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            33,
+            46
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CD1",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Koschagyl"
+        },
+        "settlement_component_verification_source": "native_ob_broad_kulsary_1_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_kulsary_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_kulsary_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        33,
+        47
+      ],
+      "reference": "FB-SF:0517",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-sf-0\\read-302.png",
+      "native_panel_sha256": "55e453503ebf5f52d2142a7461fedc824299f6dfc5a1286f9be3e4739ca6ba15",
+      "native_context": "tmp\\map_broad_native\\group-sf-0\\context-302.png",
+      "native_context_sha256": "234b1f53c3f8bbfb05888bf3e14ad80dfb25d596f7cecfe471344727d352352e",
+      "native_observation": "Kulsary is a diamond in steppe. Its northwestern, southeastern and southwestern rails share the same gray single line with crossbars. The northeast route is dashed.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            32,
+            48
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            33,
+            48
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            34,
+            48
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            34,
+            47
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            33,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            32,
+            47
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CD1",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Kulsary"
+        },
+        "settlement_component_verification_source": "native_ob_broad_kulsary_1_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_kulsary_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_kulsary_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        36,
+        47
+      ],
+      "reference": "FB-SF:0514",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-sf-0\\read-303.png",
+      "native_panel_sha256": "6c9c7205e43ed8fd9b43cf0df044f7b5637dde877f5baffd41ffd2c46717dd4c",
+      "native_context": "tmp\\map_broad_native\\group-sf-0\\context-303.png",
+      "native_context_sha256": "0e1b7b67c98bd8a4b7111e2c9ffccf8a1168ce71d5edf939e00f5c457aaf5d7d",
+      "native_observation": "Tengiz is the diamond on the yellow desert fill, at the end of a single gray rail with crossbars.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            35,
+            47
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            36,
+            48
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            37,
+            47
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            37,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            36,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            35,
+            46
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CD1",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Tengiz"
+        },
+        "settlement_component_verification_source": "native_ob_broad_kulsary_1_20261203",
+        "terrain": [
+          "Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_kulsary_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_kulsary_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        34,
+        49
+      ],
+      "reference": "FB-SF:0716",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-sf-0\\read-304.png",
+      "native_panel_sha256": "3102363d76dd3fe1097c53ce4af62768af1b6fd6c274eb458c09c460af08939c",
+      "native_context": "tmp\\map_broad_native\\group-sf-0\\context-304.png",
+      "native_context_sha256": "54255f15a1c32388f19895fadebd71925ac8507bb1ee4e5719985ea949ae655c",
+      "native_observation": "Fine wet-green grass tufts on the pale steppe ground distinguish the center from the small yellow desert fringe. The same single gray rail with crossbars enters west and leaves southeast.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            33,
+            49
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            34,
+            50
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            35,
+            49
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            35,
+            48
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            34,
+            48
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            33,
+            48
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CD1",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_kulsary_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_kulsary_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        30,
+        46
+      ],
+      "reference": "FB-SF:0420",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-sf-0\\read-305.png",
+      "native_panel_sha256": "de8b589ebcccd443daef42100f3217152577567e01000d3edf0b0c845ae828a5",
+      "native_context": "tmp\\map_broad_native\\group-sf-0\\context-305.png",
+      "native_context_sha256": "df8db583a630f9971625013d030eff6924eb26d73dcb02c2847662b6f9bfc887",
+      "native_observation": "Fine grass and pale steppe fill cover this hex. One single gray line with crossbars crosses northwest to southeast.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            29,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            30,
+            47
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            31,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            31,
+            45
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            30,
+            45
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            29,
+            45
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CD1",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_kulsary_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_kulsary_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        37,
+        50
+      ],
+      "reference": "FB-SF:0813",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-sf-0\\read-306.png",
+      "native_panel_sha256": "8ed6c27ce1c114e568bfeb7e30cdd2781c42844701a3c732edf4123f2076ea76",
+      "native_context": "tmp\\map_broad_native\\group-sf-0\\context-306.png",
+      "native_context_sha256": "d6603af982dfd4dae8da92958c2537e5b27f6d57094877e00ad641d271a299b1",
+      "native_observation": "Fine grass and pale steppe fill cover the center. The broad stripe along the north is the adjacent desert. The single gray rail with crossbars crosses northwest to southeast.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            36,
+            51
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            37,
+            51
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            38,
+            51
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            38,
+            50
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            37,
+            49
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            36,
+            50
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CD1",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_kulsary_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_kulsary_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        28,
+        44
+      ],
+      "reference": "FB-SF:0222",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-sf-0\\read-307.png",
+      "native_panel_sha256": "0c55ecdb0d172f1baee9baadd11aade8d6ea1595c464054a5aba994a9bdd6216",
+      "native_context": "tmp\\map_broad_native\\group-sf-0\\context-307.png",
+      "native_context_sha256": "140fe9bc8863cdaa9a64f475ca840812d9fa0f7eec43c535d0ccd2e7fa00954f",
+      "native_observation": "Fine grass appears on steppe. A continuous single gray line with crossbars leaves east and northwest.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            27,
+            44
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            28,
+            45
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            29,
+            44
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            29,
+            43
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            28,
+            43
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            27,
+            43
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CD1",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_kulsary_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_kulsary_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        40,
+        52
+      ],
+      "reference": "FB-SF:1010",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-sf-0\\read-308.png",
+      "native_panel_sha256": "43d654883ab80c8315d978dbde3179e5e7b0c2c327d98235cc89379c41cc0364",
+      "native_context": "tmp\\map_broad_native\\group-sf-0\\context-308.png",
+      "native_context_sha256": "038bd4b70f43e1eca61ce5605a9e11a4aa6772dfdfa8e5b89311493ebf938104",
+      "native_observation": "Yellow desert fill without steppe tufts dominates. A continuous single gray line with crossbars crosses northwest to southeast toward the diamond in the adjacent hex.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            39,
+            52
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            40,
+            53
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            41,
+            52
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            41,
+            51
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            40,
+            51
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            39,
+            51
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CD1",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "terrain": [
+          "Desert"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_kulsary_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_kulsary_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        41,
+        41
+      ],
+      "reference": "FB-RF:2909",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-sf-0\\read-309.png",
+      "native_panel_sha256": "17c5b2af118782d3f17610e987be30d359bbeae953330c006caed5b79b613550",
+      "native_context": "tmp\\map_broad_native\\group-sf-0\\context-309.png",
+      "native_context_sha256": "1c740340acf0c8ced69af852c325cfd50a1276e2ff46ac4045dab3f709d2c92b",
+      "native_observation": "The hex is entirely open water. The pale sea-ice label and dark southeast sea-zone stripe are separate from political borders and transport. There are no printed crossings or site symbols.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            40,
+            42
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            41,
+            42
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            42,
+            42
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            42,
+            41
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            41,
+            40
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            40,
+            41
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CD1"
+      },
+      "patch": {
+        "terrain": [
+          "Lake/Sea"
+        ],
+        "surface": "Water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_kulsary_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_kulsary_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_kulsary_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    }
+  ],
+  "connections_added": [
+    {
+      "source_key": [
+        "Map 9",
+        "FB-SF",
+        34,
+        47
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 9",
+        "FB-SF",
+        33,
+        47
+      ],
+      "target_side": 3,
+      "type": "Broad Gauge Low Cap RR",
+      "source_reference": "FB-SF:0516",
+      "target_reference": "FB-SF:0517",
+      "review_case": 301
+    }
+  ],
+  "backup": "mapping_backups\\before-broad-kulsary-1-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 09.FB.png": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd"
+  },
+  "input_sha256": {
+    "map_terrain.json": "005d1540025cffa2482fc68aa29223ac6f747714031b603aacd97c0962137f36",
+    "map_transport.json": "baaf4d22898ddb95de125e3ee192cf1a48f17dde4855b86414ac8213bb35bda2",
+    "AI\\verification-queue.json": "120a50fe461c1229f1be8ba1cc74e187d1060d0d348490b1a1c7101c94bd425d",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "56411a2e37cde4109bab3d700f55ad10eacfea00122d917dd8643bb065225a37",
+    "map_transport.json": "f1efe043f77669ce43c13348363eb049478c7e5961ce04d2ab3b98f0586cd60c",
+    "AI\\verification-queue.json": "2bde90e3614b4c25fbc35a3466175dcc32292a9efddc9b2a68c9210f6bee2305"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-SF:0516": "Earlier approved southeast transport gives standard gauge for the continuous gray rail.",
+    "FB-SF:0517": "Earlier approved southeast transport gives standard gauge for the continuous gray rail.",
+    "FB-SF:0514": "The earlier approved north arm gives standard gauge where the artwork shows single gray rail.",
+    "FB-SF:0716": "Earlier approved west arm gives standard gauge on the same continuous gray rail.",
+    "FB-SF:0420": "Earlier approved northwestern arm gives standard gauge on the same continuous gray rail.",
+    "FB-SF:0813": "Earlier approved southeast arm gives standard gauge on the same continuous gray rail.",
+    "FB-SF:0222": "Both earlier approved rail legs give standard gauge on the continuous gray rail.",
+    "FB-SF:1010": "Earlier approved northwest arm gives standard gauge on the same continuous gray rail."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 154
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 25
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 179
+    },
+    "first_linked_neighbor": {
+      "total": 612,
+      "verified": 484
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

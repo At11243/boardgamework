@@ -4,6 +4,7 @@ from fractions import Fraction
 import re
 
 from rules.air_operations import printed_air_range
+from rules.airborne import air_landing_face
 from rules.foundations import floor_whole, to_fraction
 from rules.movement import classify_ground_unit_movement
 from rules.sides import nationality_key
@@ -24,12 +25,14 @@ def extended_airlift_available(definition):
     return nationality_key(definition.get("nationality") or "") in EXTENDED_RANGE_NATIONS
 
 
-def transport_ratings(definition, face):
+def transport_ratings(definition, face, *, allow_floatplane=False):
     aircraft = definition.get("aircraft", {}).get(face, {})
     kind = (aircraft.get("aircraft_type_code") or "").strip().upper()
     code = (aircraft.get("capacity_code") or "").strip().upper()
-    if kind != "T" or "F" in code:
+    if kind != "T" or "F" in code and not allow_floatplane:
         raise ValueError("Basic ground airlift requires an ordinary Type T transport.")
+    if allow_floatplane:
+        code = code.replace("F", "").strip()
     capacity = re.fullmatch(r"(\d+)\*?", code)
     if capacity:
         points = Fraction(capacity[1])
@@ -42,7 +45,7 @@ def transport_ratings(definition, face):
     return printed_air_range(aircraft), points
 
 
-def ground_airlift_load(definition, face):
+def ground_airlift_load(definition, face, *, additional_types=(), airborne_assault=False):
     movement = classify_ground_unit_movement(definition, active_face=face)
     info = movement.get("value") or {}
     kind = movement.get("inputs", {}).get("unit_type")
@@ -51,7 +54,8 @@ def ground_airlift_load(definition, face):
             or info.get("is_rail_only") or info.get("is_motorised") or info.get("is_semi_motorised")
             or info.get("is_cavalry") or info.get("unit_size_symbol") in ("XXX", "XX", "None")
             or "Heavy" in movement["inputs"].get("descriptors", ())
-            or (kind not in LIGHT_AIRLIFT_TYPES and not engineers)):
+            or (kind not in LIGHT_AIRLIFT_TYPES and kind not in additional_types
+                and not (airborne_assault or air_landing_face(definition, face) or engineers))):
         raise ValueError("This ground face is outside basic light-unit airlift eligibility (R16a 5.A.4 and 8.M.1).")
     stacking = unit_stacking_points(definition, active_face=face)
     points = to_fraction(stacking["value"]["sp"]) if isinstance(stacking.get("value"), dict) else Fraction(0)

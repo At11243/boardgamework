@@ -5,12 +5,13 @@ from rules.foundations import floor_whole, to_fraction
 AIRBASE_ATTACK_PHASE = "movement_pre_airbase_attacks"
 
 
-def strike_factors(loads):
-    return sum((to_fraction(row["delivered"]) * (Fraction(3, 2) if row["dive"] else 1) for row in loads), Fraction())
+def strike_factors(loads, *, weather_scale=1):
+    return weather_scale * sum((to_fraction(row["delivered"]) * (Fraction(3, 2) if row["dive"] else 1)
+                                for row in loads), Fraction())
 
 
-def strike_hits(loads, percentile=None):
-    total = strike_factors(loads) / 3
+def strike_hits(loads, percentile=None, *, weather_scale=1):
+    total = strike_factors(loads, weather_scale=weather_scale) / 3
     whole = floor_whole(total)
     # Rule 8.G.1 calls for a chance roll if factors are insufficient to register a hit.
     if whole or not total:

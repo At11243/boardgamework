@@ -1,0 +1,5634 @@
+{
+  "source": "native_visual_20261203_target27129",
+  "references": [
+    "UICFB PDF page 4"
+  ],
+  "review_notes": "Independently reviewed original calibrated map artwork against UICFB PDF page 4. Localized ink exceptions are supported at both original endpoints, and every signed positive river and border is supported on both approaches, including matched approaches to river sides. Original turnout paths and route styles were checked at each approach before retaining existing route entries and appending only paired observed omissions.",
+  "manifest": "tmp\\target27129\\fresh-omissions-for-save-manifest.json",
+  "before": {
+    "total": 34302,
+    "fully_verified": 26755,
+    "terrain_verified": 27244,
+    "details_verified": 26771,
+    "transport_verified": 29260
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 26764,
+    "terrain_verified": 27252,
+    "details_verified": 26780,
+    "transport_verified": 29269
+  },
+  "backup": "mapping_backups\\before-native-20261203-target27129-native_matched_omitted_crossings-20261128.zip",
+  "deferred": [],
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        19,
+        58
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "hexsides": {
+          "2": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "4": {
+            "border": "Future Border"
+          }
+        },
+        "starting_nation": "Greece"
+      },
+      "after": {
+        "weather_zone": "MW",
+        "hexsides": {
+          "2": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "4": {
+            "border": "Future Border"
+          }
+        },
+        "starting_nation": "Greece",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261203_target27129",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261203_target27129",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261203_target27129"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QD",
+        46,
+        84
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "4": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Turkey"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "4": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Turkey"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QD",
+        47,
+        83
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Turkey"
+      },
+      "after": {
+        "weather_zone": "NW",
+        "starting_nation": "Turkey",
+        "surface": "Land",
+        "terrain": [
+          "Hills"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261203_target27129",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261203_target27129",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261203_target27129",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        67,
+        35
+      ],
+      "before": {
+        "weather_zone": "SA33",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "after": {
+        "weather_zone": "SA33",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "surface": "Land",
+        "terrain": [
+          "Woods",
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261203_target27129",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261203_target27129",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261203_target27129"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        73,
+        34
+      ],
+      "before": {
+        "weather_zone": "SA28",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "after": {
+        "weather_zone": "SA28",
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "1": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "surface": "Land",
+        "terrain": [
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261203_target27129",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261203_target27129",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261203_target27129",
+        "settlement": {
+          "name": "Meskashor",
+          "type": "Point of Interest"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        74,
+        27
+      ],
+      "before": {
+        "weather_zone": "SA28",
+        "surface": "Land",
+        "terrain": [
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "bulk_land_woods_visual_20261126",
+        "starting_nation": "Soviet Union"
+      },
+      "after": {
+        "weather_zone": "SA28",
+        "surface": "Land",
+        "terrain": [
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "bulk_land_woods_visual_20261126",
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261203_target27129",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261203_target27129"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        74,
+        34
+      ],
+      "before": {
+        "weather_zone": "SA28",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "after": {
+        "weather_zone": "SA28",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "surface": "Land",
+        "terrain": [
+          "Swamp"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261203_target27129",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261203_target27129",
+        "review_status": "Verified",
+        "details_verification_source": "native_visual_20261203_target27129",
+        "settlement": {
+          "name": "Abez",
+          "type": "Point of Interest"
+        }
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        75,
+        33
+      ],
+      "before": {
+        "weather_zone": "SA28",
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "after": {
+        "weather_zone": "SA28",
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          },
+          "0": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        75,
+        34
+      ],
+      "before": {
+        "weather_zone": "SA28",
+        "starting_nation": "Soviet Union"
+      },
+      "after": {
+        "weather_zone": "SA28",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-QG",
+        26,
+        8
+      ],
+      "before": {
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "0": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "surface": "Land",
+        "terrain": [
+          "Swamp"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "review_status": "Suggested",
+        "weather_zone": "SA27",
+        "starting_nation": "Soviet Union"
+      },
+      "after": {
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "0": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "surface": "Land",
+        "terrain": [
+          "Swamp"
+        ],
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Siya"
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "review_status": "Verified",
+        "weather_zone": "SA27",
+        "starting_nation": "Soviet Union",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261203_target27129",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261203_target27129",
+        "details_verification_source": "native_visual_20261203_target27129"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-QG",
+        26,
+        9
+      ],
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "transport_review_status": "In progress",
+        "weather_zone": "SA27",
+        "starting_nation": "Soviet Union"
+      },
+      "after": {
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "transport_review_status": "In progress",
+        "weather_zone": "SA27",
+        "starting_nation": "Soviet Union"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        32,
+        35
+      ],
+      "before": {
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "review_status": "Suggested",
+        "weather_zone": "SA30",
+        "starting_nation": "Soviet Union"
+      },
+      "after": {
+        "hexsides": {
+          "0": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Cherdyn"
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "review_status": "Verified",
+        "weather_zone": "SA30",
+        "starting_nation": "Soviet Union",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261203_target27129",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261203_target27129",
+        "details_verification_source": "native_visual_20261203_target27129"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        32,
+        36
+      ],
+      "before": {
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Mountain",
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "transport_review_status": "Verified",
+        "weather_zone": "SA",
+        "starting_nation": "Soviet Union"
+      },
+      "after": {
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Mountain",
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "transport_review_status": "Verified",
+        "weather_zone": "SA",
+        "starting_nation": "Soviet Union"
+      },
+      "new_record": false,
+      "scope": "Paired border endpoint only"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SH",
+        14,
+        53
+      ],
+      "before": {
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Suggested",
+        "weather_zone": "SA34",
+        "starting_nation": "Soviet Union"
+      },
+      "after": {
+        "surface": "Land",
+        "terrain": [
+          "Woods"
+        ],
+        "settlement": {
+          "type": "None",
+          "name": ""
+        },
+        "port": {
+          "type": "None",
+          "name": "",
+          "facilities": "Absent",
+          "anchorage": "Absent",
+          "naval_base_type": null,
+          "shipbuilding_capacity": null
+        },
+        "hexsides": {
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "1": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "2": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "3": {
+            "waterway": "Major River",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "None",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent",
+            "relief": "None",
+            "higher_ground": "Unknown",
+            "navigable_straight": "Unknown"
+          }
+        },
+        "review_status": "Verified",
+        "weather_zone": "SA34",
+        "starting_nation": "Soviet Union",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_visual_20261203_target27129",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_visual_20261203_target27129",
+        "details_verification_source": "native_visual_20261203_target27129"
+      },
+      "new_record": false,
+      "scope": "Reviewed target"
+    }
+  ],
+  "approvals": [
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        19,
+        58
+      ],
+      "panel": 1,
+      "sheet": "fresh-paired-route-omissions-11-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "dd5a66996710a3b035923c35e5d8c8ae34af21e31ade336e62348d460736f3a8",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {
+        "2": "International Border",
+        "4": "Future Border"
+      },
+      "widths": [
+        2,
+        2,
+        16,
+        2,
+        3,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "waterways": {
+        "2": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [
+        {
+          "side": 2,
+          "neighbor_key": [
+            "Map 11",
+            "FB-PE",
+            20,
+            59
+          ],
+          "neighbor_side": 5,
+          "label": "International Border"
+        },
+        {
+          "side": 4,
+          "neighbor_key": [
+            "Map 11",
+            "FB-PE",
+            19,
+            57
+          ],
+          "neighbor_side": 1,
+          "label": "Future Border"
+        }
+      ],
+      "observations": [
+        {
+          "side": 2,
+          "neighbor_key": [
+            "Map 11",
+            "FB-PE",
+            20,
+            59
+          ],
+          "neighbor_side": 5,
+          "field": "waterway",
+          "value": "Minor River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QD",
+        47,
+        83
+      ],
+      "panel": 2,
+      "sheet": "fresh-paired-route-omissions-11-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 11.FBMNMKx.png",
+        "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+      },
+      "sheet_sha256": "dd5a66996710a3b035923c35e5d8c8ae34af21e31ade336e62348d460736f3a8",
+      "terrain": [
+        "Hills"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "0": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [
+        {
+          "side": 0,
+          "neighbor_key": [
+            "Map 11",
+            "MN-QD",
+            46,
+            84
+          ],
+          "neighbor_side": 3,
+          "field": "waterway",
+          "value": "Minor River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        67,
+        35
+      ],
+      "panel": 1,
+      "sheet": "fresh-paired-route-omissions-3-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "c0acb82292856548ad4cfa3c6aca7cd4cfe22fd64512fe3f4ba3deee43406cd3",
+      "terrain": [
+        "Woods",
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        3,
+        0,
+        1,
+        2,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "1": "Minor River",
+        "2": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [
+        {
+          "side": 1,
+          "neighbor_key": [
+            "Map 3",
+            "FB-RH",
+            67,
+            36
+          ],
+          "neighbor_side": 4,
+          "field": "waterway",
+          "value": "Minor River"
+        },
+        {
+          "side": 2,
+          "neighbor_key": [
+            "Map 3",
+            "FB-RH",
+            68,
+            36
+          ],
+          "neighbor_side": 5,
+          "field": "waterway",
+          "value": "Minor River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        73,
+        34
+      ],
+      "panel": 2,
+      "sheet": "fresh-paired-route-omissions-3-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "c0acb82292856548ad4cfa3c6aca7cd4cfe22fd64512fe3f4ba3deee43406cd3",
+      "terrain": [
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        1,
+        2,
+        1,
+        2,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "0": "Minor River",
+        "1": "Minor River",
+        "2": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Meskashor",
+        "Point of Interest"
+      ],
+      "paired": [],
+      "observations": [
+        {
+          "side": 0,
+          "neighbor_key": [
+            "Map 3",
+            "FB-RH",
+            72,
+            35
+          ],
+          "neighbor_side": 3,
+          "field": "waterway",
+          "value": "Minor River"
+        },
+        {
+          "side": 1,
+          "neighbor_key": [
+            "Map 3",
+            "FB-RH",
+            73,
+            35
+          ],
+          "neighbor_side": 4,
+          "field": "waterway",
+          "value": "Minor River"
+        },
+        {
+          "side": 2,
+          "neighbor_key": [
+            "Map 3",
+            "FB-RH",
+            74,
+            35
+          ],
+          "neighbor_side": 5,
+          "field": "waterway",
+          "value": "Minor River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        74,
+        27
+      ],
+      "panel": 3,
+      "sheet": "fresh-paired-route-omissions-3-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "c0acb82292856548ad4cfa3c6aca7cd4cfe22fd64512fe3f4ba3deee43406cd3",
+      "terrain": [
+        "Woods"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        1,
+        2,
+        1,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {},
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [],
+      "pending": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        74,
+        34
+      ],
+      "panel": 4,
+      "sheet": "fresh-paired-route-omissions-3-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 03.FB.png",
+        "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+      },
+      "sheet_sha256": "c0acb82292856548ad4cfa3c6aca7cd4cfe22fd64512fe3f4ba3deee43406cd3",
+      "terrain": [
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        3,
+        1,
+        2,
+        2
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "1": "Minor River",
+        "2": "Minor River",
+        "3": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Abez",
+        "Point of Interest"
+      ],
+      "paired": [],
+      "observations": [
+        {
+          "side": 1,
+          "neighbor_key": [
+            "Map 3",
+            "FB-RH",
+            74,
+            35
+          ],
+          "neighbor_side": 4,
+          "field": "waterway",
+          "value": "Minor River"
+        },
+        {
+          "side": 2,
+          "neighbor_key": [
+            "Map 3",
+            "FB-RH",
+            75,
+            34
+          ],
+          "neighbor_side": 5,
+          "field": "waterway",
+          "value": "Minor River"
+        },
+        {
+          "side": 3,
+          "neighbor_key": [
+            "Map 3",
+            "FB-RH",
+            75,
+            33
+          ],
+          "neighbor_side": 0,
+          "field": "waterway",
+          "value": "Minor River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-QG",
+        26,
+        8
+      ],
+      "panel": 1,
+      "sheet": "fresh-paired-route-omissions-6-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 06.FB.png",
+        "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+      },
+      "sheet_sha256": "e8b9c02d1b845a296f65b8e7040dfbcd090b6546f33ddd74b7ffc434ed9d5c42",
+      "terrain": [
+        "Swamp"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        1,
+        2,
+        2,
+        2,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "0": "Minor River",
+        "1": "Minor River",
+        "5": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Siya",
+        "Point of Interest"
+      ],
+      "paired": [],
+      "observations": [
+        {
+          "side": 0,
+          "neighbor_key": [
+            "Map 6",
+            "FB-QG",
+            25,
+            8
+          ],
+          "neighbor_side": 3,
+          "field": "waterway",
+          "value": "Minor River"
+        },
+        {
+          "side": 1,
+          "neighbor_key": [
+            "Map 6",
+            "FB-QG",
+            26,
+            9
+          ],
+          "neighbor_side": 4,
+          "field": "waterway",
+          "value": "Minor River"
+        },
+        {
+          "side": 5,
+          "neighbor_key": [
+            "Map 6",
+            "FB-QG",
+            25,
+            7
+          ],
+          "neighbor_side": 2,
+          "field": "waterway",
+          "value": "Minor River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        32,
+        35
+      ],
+      "panel": 2,
+      "sheet": "fresh-paired-route-omissions-6-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 06.FB.png",
+        "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+      },
+      "sheet_sha256": "e8b9c02d1b845a296f65b8e7040dfbcd090b6546f33ddd74b7ffc434ed9d5c42",
+      "terrain": [
+        "Steppe"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        3
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "0": "Minor River",
+        "1": "Minor River"
+      },
+      "water_widths": [
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": [
+        "Cherdyn",
+        "Point of Interest"
+      ],
+      "paired": [],
+      "observations": [
+        {
+          "side": 0,
+          "neighbor_key": [
+            "Map 6",
+            "FB-RG",
+            31,
+            35
+          ],
+          "neighbor_side": 3,
+          "field": "waterway",
+          "value": "Minor River"
+        },
+        {
+          "side": 1,
+          "neighbor_key": [
+            "Map 6",
+            "FB-RG",
+            32,
+            36
+          ],
+          "neighbor_side": 4,
+          "field": "waterway",
+          "value": "Minor River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SH",
+        14,
+        53
+      ],
+      "panel": 4,
+      "sheet": "fresh-paired-route-omissions-6-01.png",
+      "artwork": {
+        "file": "assets\\maps\\Map 06.FB.png",
+        "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+      },
+      "sheet_sha256": "e8b9c02d1b845a296f65b8e7040dfbcd090b6546f33ddd74b7ffc434ed9d5c42",
+      "terrain": [
+        "Woods"
+      ],
+      "surface": "Land",
+      "borders": {},
+      "widths": [
+        2,
+        2,
+        2,
+        1,
+        2,
+        1
+      ],
+      "visible_campaign_rim": false,
+      "segmented": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "waterways": {
+        "3": "Major River"
+      },
+      "water_widths": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "compact_lake_spans": [],
+      "high_mountains": [],
+      "high_band_check": [],
+      "settlement": null,
+      "paired": [],
+      "observations": [
+        {
+          "side": 3,
+          "neighbor_key": [
+            "Map 6",
+            "FB-SH",
+            15,
+            52
+          ],
+          "neighbor_side": 0,
+          "field": "waterway",
+          "value": "Major River"
+        }
+      ],
+      "pending": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "resolved_border_deferral": false
+    }
+  ],
+  "terrain_sha256": "017e781a95458caeb8b16734daa7275eb225626759b3515e233801a266f2d993",
+  "transport_sha256": "a8afc43b825beb1f77d37d0f4e11d848b6ad25f6651f20264bc55f96e3d59ed8",
+  "added_connections": [
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        19,
+        58
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        20,
+        58
+      ],
+      "target_side": 0,
+      "type": "Low Capacity Railway"
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-QD",
+        47,
+        83
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 11",
+        "MN-QD",
+        48,
+        83
+      ],
+      "target_side": 0,
+      "type": "Tarmac Road"
+    },
+    {
+      "source_key": [
+        "Map 3",
+        "FB-RH",
+        67,
+        35
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 3",
+        "FB-RH",
+        68,
+        35
+      ],
+      "target_side": 0,
+      "type": "Broad Gauge Low Cap RR"
+    },
+    {
+      "source_key": [
+        "Map 3",
+        "FB-RH",
+        73,
+        34
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 3",
+        "FB-RH",
+        74,
+        34
+      ],
+      "target_side": 0,
+      "type": "Broad Gauge Low Cap RR"
+    },
+    {
+      "source_key": [
+        "Map 3",
+        "FB-RH",
+        74,
+        27
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 3",
+        "FB-RH",
+        74,
+        28
+      ],
+      "target_side": 4,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 3",
+        "FB-RH",
+        74,
+        34
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 3",
+        "FB-RH",
+        75,
+        34
+      ],
+      "target_side": 5,
+      "type": "Tarmac Road"
+    },
+    {
+      "source_key": [
+        "Map 6",
+        "FB-QG",
+        26,
+        8
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 6",
+        "FB-QG",
+        27,
+        8
+      ],
+      "target_side": 5,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 6",
+        "FB-RG",
+        32,
+        35
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 6",
+        "FB-RG",
+        33,
+        35
+      ],
+      "target_side": 5,
+      "type": "Track"
+    },
+    {
+      "source_key": [
+        "Map 6",
+        "FB-SH",
+        14,
+        53
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 6",
+        "FB-SH",
+        14,
+        52
+      ],
+      "target_side": 1,
+      "type": "Track"
+    }
+  ],
+  "transport_after_sha256": "112bbab98fe6f8e5ad270c24fef2cd6de55ec52563a22c7a082fab66a4d37d25",
+  "archive_artwork_rechecks": [
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        19,
+        58
+      ],
+      "exact_source": {
+        "fresh_calibrated_source": {
+          "file": "assets\\maps\\Map 11.FBMNMKx.png",
+          "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+        },
+        "needs_direct_visual_signoff": true
+      },
+      "paired_width": {
+        "1": [
+          {
+            "key": [
+              "Map 11",
+              "FB-PE",
+              19,
+              58
+            ],
+            "side": 1,
+            "border_pigment_cols": 8,
+            "thick_runs": [
+              2,
+              1,
+              1,
+              4,
+              5
+            ],
+            "thin_fraction": 0.9041,
+            "source_sha256": "ba89f15811819d72e9f25fbcdbd5a7b3e99056058c8efb829100a0bee72f63d9"
+          },
+          {
+            "key": [
+              "Map 11",
+              "FB-PE",
+              19,
+              59
+            ],
+            "side": 4,
+            "border_pigment_cols": 8,
+            "thick_runs": [
+              5,
+              4,
+              1,
+              1,
+              2
+            ],
+            "thin_fraction": 0.9041,
+            "source_sha256": "d6317e88253427c39fcdcce0f0c8ff743e0a8db05a4189b0ed0917e8268d2b77"
+          }
+        ]
+      },
+      "paired_water": {},
+      "positive_river": {
+        "2": [
+          {
+            "key": [
+              "Map 11",
+              "FB-PE",
+              19,
+              58
+            ],
+            "side": 2,
+            "native_strip_sha256": "2718843ec676d123ea3fb1926393533f0250bda9d1bf46178d69c89ef7d99b82",
+            "sample_depth": 28,
+            "endpoint_margin": 2,
+            "measured_widths": [
+              0,
+              7
+            ],
+            "exact_blue_band_width": 7.0,
+            "exact_blue_coverage": 1.0,
+            "method": "connected original ribbon"
+          },
+          {
+            "key": [
+              "Map 11",
+              "FB-PE",
+              20,
+              59
+            ],
+            "side": 5,
+            "native_strip_sha256": "f55c1a094d59b27911fba4e6a0b6549a19338abbe0ff028c4b7fe56080b34453",
+            "sample_depth": 28,
+            "endpoint_margin": 2,
+            "measured_widths": [
+              0,
+              8
+            ],
+            "exact_blue_band_width": 7.0,
+            "exact_blue_coverage": 1.0,
+            "method": "connected original ribbon"
+          }
+        ]
+      },
+      "positive_border": {
+        "2": [
+          {
+            "accepted": true,
+            "coverage": 1.0,
+            "native_span_pixels": [
+              75
+            ],
+            "source_strip_sha256": "4e99a8598091c9d47d6b963d24b7c3a15907d0a14225299bdb6ee513e58bb40b"
+          },
+          {
+            "accepted": true,
+            "coverage": 1.0,
+            "native_span_pixels": [
+              75
+            ],
+            "source_strip_sha256": "d3141b1fc0d5508cb3fa2a8cc2407de24bb18e1e26dd65bbb859a901dbe215a1"
+          }
+        ],
+        "4": [
+          {
+            "accepted": true,
+            "coverage": 0.5066666666666667,
+            "native_span_pixels": [
+              5,
+              13,
+              12,
+              8
+            ],
+            "source_strip_sha256": "030a9211129798ab2dac694eddf0fac26b7f093f103c20b519bf3103e57ab91b"
+          },
+          {
+            "accepted": true,
+            "coverage": 0.5066666666666667,
+            "native_span_pixels": [
+              8,
+              12,
+              13,
+              5
+            ],
+            "source_strip_sha256": "ac90679fd09b89bd31f962c6d5c0865dff986239459d912537bab97b2804573c"
+          }
+        ]
+      },
+      "weather_overprint": {},
+      "paired_high_mountains": {},
+      "river_corrections": {},
+      "surface_resolution": null,
+      "paired_retained_transport": {
+        "0": {
+          "approaches": [
+            {
+              "key": [
+                "Map 11",
+                "FB-PE",
+                19,
+                58
+              ],
+              "side": 0,
+              "vertex_score": 0.0,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "fe63cf5e2f072a64391093f6799e207ca266c3e31cbe2a4fe30b584fdd762ea3"
+            },
+            {
+              "key": [
+                "Map 11",
+                "FB-PE",
+                18,
+                59
+              ],
+              "side": 3,
+              "vertex_score": 0.0,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "d592517c321b7efc2939985f5225ce42ae14bf1054665224a57d5afff5159c04"
+            }
+          ]
+        },
+        "1": {
+          "retained": {
+            "source_key": [
+              "Map 11",
+              "FB-PE",
+              19,
+              59
+            ],
+            "source_side": 4,
+            "target_key": [
+              "Map 11",
+              "FB-PE",
+              19,
+              58
+            ],
+            "target_side": 1,
+            "type": "Low Capacity Railway"
+          },
+          "proof": [
+            "rail",
+            {
+              "kind": "Low Capacity Railway",
+              "gauge": 0,
+              "parallel_ink": 0.14285714285714285,
+              "tie_count": 1,
+              "route_support": 0.9285714285714286,
+              "sha256": "1d0dc4856f43b356a112118915afe72b79caf04cca637e88a8b91d90c4398ac0"
+            },
+            {
+              "kind": "Low Capacity Railway",
+              "gauge": 0,
+              "parallel_ink": 0.14285714285714285,
+              "tie_count": 1,
+              "route_support": 0.9285714285714286,
+              "sha256": "b94aa124208ffee8d45ec051b6e0a4a72062f9bcadd32f50724fd1f4787da6ac"
+            }
+          ]
+        },
+        "2": {
+          "approaches": [
+            {
+              "key": [
+                "Map 11",
+                "FB-PE",
+                19,
+                58
+              ],
+              "side": 2,
+              "vertex_score": 0.307692,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "b826444ddb45bd81dd6a2b24c704234606f0f56b25343f9894d18e2fd8621728"
+            },
+            {
+              "key": [
+                "Map 11",
+                "FB-PE",
+                20,
+                59
+              ],
+              "side": 5,
+              "vertex_score": 0.307692,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "4ff71a5ca86335caefa6680ac9db32639318c7d566e736a0d715be1b4531e296"
+            }
+          ]
+        },
+        "3": {
+          "new": {
+            "source_key": [
+              "Map 11",
+              "FB-PE",
+              19,
+              58
+            ],
+            "source_side": 3,
+            "target_key": [
+              "Map 11",
+              "FB-PE",
+              20,
+              58
+            ],
+            "target_side": 0,
+            "type": "Low Capacity Railway"
+          },
+          "proof": [
+            "rail",
+            {
+              "kind": "Low Capacity Railway",
+              "gauge": 0,
+              "parallel_ink": 0.0,
+              "tie_count": 1,
+              "route_support": 0.8571428571428571,
+              "sha256": "09b975ff925fad90a24ffe345065d42d4e6003d308550bf1ddd84927ebac30c5"
+            },
+            {
+              "kind": "Low Capacity Railway",
+              "gauge": 0,
+              "parallel_ink": 0.0,
+              "tie_count": 1,
+              "route_support": 0.8571428571428571,
+              "sha256": "2a37bcc0a087d98f420641e1fc576e19b4cf8f3fd9d6d7da41f8997a03d81ab8"
+            }
+          ]
+        },
+        "4": {
+          "approaches": [
+            {
+              "key": [
+                "Map 11",
+                "FB-PE",
+                19,
+                58
+              ],
+              "side": 4,
+              "vertex_score": 0.076923,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "219da1ec6b1d7845a97a7db246947db9ab0333e60a37acb32c7d661ed03fd82c"
+            },
+            {
+              "key": [
+                "Map 11",
+                "FB-PE",
+                19,
+                57
+              ],
+              "side": 1,
+              "vertex_score": 0.076923,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "4106acf85e7e54c4f52a00477241f87b9667d196d8f82334352ade67f4f04342"
+            }
+          ]
+        },
+        "5": {
+          "approaches": [
+            {
+              "key": [
+                "Map 11",
+                "FB-PE",
+                19,
+                58
+              ],
+              "side": 5,
+              "vertex_score": 0.076923,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "b0b53347618c656a1e0449eb7ea424802d6f0e0b09bdaecb62ef937da25dd96b"
+            },
+            {
+              "key": [
+                "Map 11",
+                "FB-PE",
+                18,
+                58
+              ],
+              "side": 2,
+              "vertex_score": 0.076923,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "3498423a47f5a45141124b744c249e9aca8047dff94f01622b3c26d105fff288"
+            }
+          ]
+        }
+      },
+      "settlement_artwork_sha256": "a597dddb333591389ad9add72b5509d34e0950c44db42398d4bbdd58550498f0"
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QD",
+        47,
+        83
+      ],
+      "exact_source": {
+        "fresh_calibrated_source": {
+          "file": "assets\\maps\\Map 11.FBMNMKx.png",
+          "sha256": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+        },
+        "needs_direct_visual_signoff": true
+      },
+      "paired_width": {
+        "3": [
+          {
+            "key": [
+              "Map 11",
+              "MN-QD",
+              47,
+              83
+            ],
+            "side": 3,
+            "border_pigment_cols": 0,
+            "thick_runs": [
+              1
+            ],
+            "thin_fraction": 0.9863,
+            "source_sha256": "49690e2b7f7b14a3e95065310707fbbfcc7a87f41a507a0114fd2dea2b4d7ac8"
+          },
+          {
+            "key": [
+              "Map 11",
+              "MN-QD",
+              48,
+              83
+            ],
+            "side": 0,
+            "border_pigment_cols": 0,
+            "thick_runs": [
+              1
+            ],
+            "thin_fraction": 0.9863,
+            "source_sha256": "173b45002923cecc1995643302b1df98292a9d21f2e2791d79dd6d39822e6899"
+          }
+        ]
+      },
+      "paired_water": {},
+      "positive_river": {
+        "0": [
+          {
+            "key": [
+              "Map 11",
+              "MN-QD",
+              47,
+              83
+            ],
+            "side": 0,
+            "native_strip_sha256": "9de75c743a8633e436f0afb4c017e924a1122c57b7b5f4a202d4f8650f18a96c",
+            "sample_depth": 28,
+            "endpoint_margin": 2,
+            "measured_widths": [
+              0,
+              9
+            ],
+            "exact_blue_band_width": 8.0,
+            "exact_blue_coverage": 1.0,
+            "method": "connected original ribbon"
+          },
+          {
+            "key": [
+              "Map 11",
+              "MN-QD",
+              46,
+              84
+            ],
+            "side": 3,
+            "native_strip_sha256": "a8caab3de19268f1b05bf3d6f4a386deb392579ab8482011f9f775a4cc78ca53",
+            "sample_depth": 28,
+            "endpoint_margin": 2,
+            "measured_widths": [
+              0,
+              9
+            ],
+            "exact_blue_band_width": 8.0,
+            "exact_blue_coverage": 1.0,
+            "method": "connected original ribbon"
+          }
+        ]
+      },
+      "positive_border": {},
+      "weather_overprint": {},
+      "paired_high_mountains": {},
+      "river_corrections": {},
+      "surface_resolution": null,
+      "paired_retained_transport": {
+        "0": {
+          "approaches": [
+            {
+              "key": [
+                "Map 11",
+                "MN-QD",
+                47,
+                83
+              ],
+              "side": 0,
+              "vertex_score": 0.153846,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "b28f3882ece922d70c3c8949ae737db7ebb1f6a882bbfa7b533166b01290ce78"
+            },
+            {
+              "key": [
+                "Map 11",
+                "MN-QD",
+                46,
+                84
+              ],
+              "side": 3,
+              "vertex_score": 0.153846,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "4acfe48d4578ac0f88336d14c5eda2be02de0dd77a73329b304f95f5bde8e42d"
+            }
+          ]
+        },
+        "1": {
+          "retained": {
+            "source_key": [
+              "Map 11",
+              "MN-QD",
+              47,
+              84
+            ],
+            "source_side": 4,
+            "target_key": [
+              "Map 11",
+              "MN-QD",
+              47,
+              83
+            ],
+            "target_side": 1,
+            "type": "Tarmac Road"
+          },
+          "proof": [
+            "road",
+            {
+              "support": 0.929,
+              "slope": 0.19999999999999996,
+              "offset": 60,
+              "ticks": 0,
+              "paired": 0.0,
+              "sha256": "ee05eb196e37400ef2a9c93a9989c8c1be81f8cffd9603a770e9486ab3ecf2c9"
+            },
+            {
+              "support": 0.929,
+              "slope": 0.19999999999999996,
+              "offset": 12,
+              "ticks": 0,
+              "paired": 0.0,
+              "sha256": "99d27226270b98f37cdef13f3ffa0af538d653b54bb3e0d825a053096d98f114"
+            }
+          ]
+        },
+        "2": {
+          "approaches": [
+            {
+              "key": [
+                "Map 11",
+                "MN-QD",
+                47,
+                83
+              ],
+              "side": 2,
+              "vertex_score": 0.384615,
+              "visible_stroke": true,
+              "possible_ferry": false,
+              "native_approach_sha256": "79ce8da17f4b3fb7a638629b356aca117a5824d3322638dc011b8f7a464e5252"
+            },
+            {
+              "key": [
+                "Map 11",
+                "MN-QD",
+                48,
+                84
+              ],
+              "side": 5,
+              "vertex_score": 0.384615,
+              "visible_stroke": true,
+              "possible_ferry": false,
+              "native_approach_sha256": "b3925f0a26d3f7f7e1ee3b14921f7958dbdc3dcba6dd74c873c2cfcf684d2311"
+            }
+          ]
+        },
+        "3": {
+          "new": {
+            "source_key": [
+              "Map 11",
+              "MN-QD",
+              47,
+              83
+            ],
+            "source_side": 3,
+            "target_key": [
+              "Map 11",
+              "MN-QD",
+              48,
+              83
+            ],
+            "target_side": 0,
+            "type": "Tarmac Road"
+          },
+          "proof": [
+            "road",
+            {
+              "support": 1.0,
+              "slope": -1.0,
+              "offset": 45,
+              "ticks": 0,
+              "paired": 0.0,
+              "sha256": "0c4eb8afd6469b3e4d4a87455d7b93f7f0897fcab8b5397add1ca315048d1fa1"
+            },
+            {
+              "support": 1.0,
+              "slope": -1.0,
+              "offset": 27,
+              "ticks": 0,
+              "paired": 0.0,
+              "sha256": "90393c334da21100decff65e597a8ff2067faa39a4a5c6e63e2e39b5464014bd"
+            }
+          ]
+        },
+        "4": {
+          "approaches": [
+            {
+              "key": [
+                "Map 11",
+                "MN-QD",
+                47,
+                83
+              ],
+              "side": 4,
+              "vertex_score": 0.0,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "0964b6a6f0707d9804c27f46e28776691ca3d8e3d1993c3200688630a6b1d73f"
+            },
+            {
+              "key": [
+                "Map 11",
+                "MN-QD",
+                47,
+                82
+              ],
+              "side": 1,
+              "vertex_score": 0.0,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "bc2df211baa22dc51ac50572cb71f899639a184173e3b5c4250f5be56eb43644"
+            }
+          ]
+        },
+        "5": {
+          "approaches": [
+            {
+              "key": [
+                "Map 11",
+                "MN-QD",
+                47,
+                83
+              ],
+              "side": 5,
+              "vertex_score": 0.0,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "1c54ecc557ca0dea6adbcc92fa8264dd385a28607c247090df74f6c1c68c4d43"
+            },
+            {
+              "key": [
+                "Map 11",
+                "MN-QD",
+                46,
+                83
+              ],
+              "side": 2,
+              "vertex_score": 0.0,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "746de3795f1336c94b1c6f4dd40a431c4e200f9fe75c713b27ac2aeb49252a97"
+            }
+          ]
+        }
+      },
+      "settlement_artwork_sha256": "a597dddb333591389ad9add72b5509d34e0950c44db42398d4bbdd58550498f0"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        67,
+        35
+      ],
+      "exact_source": {
+        "fresh_calibrated_source": {
+          "file": "assets\\maps\\Map 03.FB.png",
+          "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+        },
+        "needs_direct_visual_signoff": true
+      },
+      "paired_width": {},
+      "paired_water": {},
+      "positive_river": {
+        "1": [
+          {
+            "key": [
+              "Map 3",
+              "FB-RH",
+              67,
+              35
+            ],
+            "side": 1,
+            "method": "paired printed water width with vertex branches",
+            "effective_width": 4.0,
+            "coverage": 1.0,
+            "max_gap": 1,
+            "source_sha256": "d8682576ae9d45102faf975ee3de10d831e09f8f8db16969c1155300d4d11015",
+            "shared_native_color_overlap": 1.0
+          },
+          {
+            "key": [
+              "Map 3",
+              "FB-RH",
+              67,
+              36
+            ],
+            "side": 4,
+            "method": "paired printed water width with vertex branches",
+            "effective_width": 4.0,
+            "coverage": 1.0,
+            "max_gap": 1,
+            "source_sha256": "c36d20d641d6ea5ead7396cd8be26e1ed59a155c4b21062d3136fdb2db6403d2",
+            "shared_native_color_overlap": 1.0
+          }
+        ],
+        "2": [
+          {
+            "key": [
+              "Map 3",
+              "FB-RH",
+              67,
+              35
+            ],
+            "side": 2,
+            "method": "paired visible aligned blue ribbon",
+            "exact_paired_color_agreement": 1.0,
+            "effective_width": 4.0,
+            "coverage": 0.9452,
+            "center_endpoints": [
+              -3.5,
+              3.5
+            ],
+            "sha256": "2ca9f7d067e4ad275d96f76641e4fe29875e40c3004384a826c04cd208aa4eb0"
+          },
+          {
+            "key": [
+              "Map 3",
+              "FB-RH",
+              68,
+              36
+            ],
+            "side": 5,
+            "method": "paired visible aligned blue ribbon",
+            "exact_paired_color_agreement": 1.0,
+            "effective_width": 4.0,
+            "coverage": 0.9452,
+            "center_endpoints": [
+              -3.5,
+              3.5
+            ],
+            "sha256": "80ebb6c338c7d10ecba1b3b21d9ba2a569afe577ad60b0c962ebe283d068ba7b"
+          }
+        ]
+      },
+      "positive_border": {},
+      "weather_overprint": {},
+      "paired_high_mountains": {},
+      "river_corrections": {},
+      "surface_resolution": null,
+      "paired_retained_transport": {
+        "0": {
+          "retained": {
+            "source_key": [
+              "Map 3",
+              "FB-RH",
+              66,
+              36
+            ],
+            "source_side": 3,
+            "target_key": [
+              "Map 3",
+              "FB-RH",
+              67,
+              35
+            ],
+            "target_side": 0,
+            "type": "Broad Gauge Low Cap RR"
+          },
+          "proof": [
+            "rail",
+            {
+              "kind": "Broad Gauge Low Cap RR",
+              "gauge": 1,
+              "parallel_ink": 0.07142857142857142,
+              "tie_count": 2,
+              "route_support": 1.0,
+              "sha256": "d55b3fb6a028a203c8bfcf71759d41c9e0e0aaa801341eeef5a86e11d050d827"
+            },
+            {
+              "kind": "Broad Gauge Low Cap RR",
+              "gauge": 1,
+              "parallel_ink": 0.07142857142857142,
+              "tie_count": 2,
+              "route_support": 1.0,
+              "sha256": "66efc4b728e320fae8f134a76193b061f8de6015f480d7f4184a7fbd4c047ffc"
+            }
+          ]
+        },
+        "1": {
+          "approaches": [
+            {
+              "key": [
+                "Map 3",
+                "FB-RH",
+                67,
+                35
+              ],
+              "side": 1,
+              "vertex_score": 0.0,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "e6c916f5a4559ad0bacac23dca2495ba777edd67ed47403003182b3984df7531"
+            },
+            {
+              "key": [
+                "Map 3",
+                "FB-RH",
+                67,
+                36
+              ],
+              "side": 4,
+              "vertex_score": 0.0,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "22aedd8f38c65281d986299b5acab5281fe70c2c1cdb351c11d001de96983a9f"
+            }
+          ]
+        },
+        "2": {
+          "approaches": [
+            {
+              "key": [
+                "Map 3",
+                "FB-RH",
+                67,
+                35
+              ],
+              "side": 2,
+              "vertex_score": 0.307692,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "93f4dd84ec54f1360f42d98c9829aa5e16526515aa4bc70b6ed0b7526a7696fe"
+            },
+            {
+              "key": [
+                "Map 3",
+                "FB-RH",
+                68,
+                36
+              ],
+              "side": 5,
+              "vertex_score": 0.307692,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "c61f043e9c3e56cab14fcc7f3e7e85eb18ac5ec431624764b5f2db8dbf3c05d2"
+            }
+          ]
+        },
+        "3": {
+          "new": {
+            "source_key": [
+              "Map 3",
+              "FB-RH",
+              67,
+              35
+            ],
+            "source_side": 3,
+            "target_key": [
+              "Map 3",
+              "FB-RH",
+              68,
+              35
+            ],
+            "target_side": 0,
+            "type": "Broad Gauge Low Cap RR"
+          },
+          "proof": [
+            "rail",
+            {
+              "kind": "Broad Gauge Low Cap RR",
+              "gauge": 1,
+              "parallel_ink": 0.07142857142857142,
+              "tie_count": 2,
+              "route_support": 1.0,
+              "sha256": "cec68939b250dcde7814adbd8813665b7e428caf1449b32ea67bd140bea5325a"
+            },
+            {
+              "kind": "Broad Gauge Low Cap RR",
+              "gauge": 1,
+              "parallel_ink": 0.07142857142857142,
+              "tie_count": 2,
+              "route_support": 1.0,
+              "sha256": "febe03a62a5ce422925b79d4d376c85477db916e472815ff25d2bd48bfa31d41"
+            }
+          ]
+        },
+        "4": {
+          "approaches": [
+            {
+              "key": [
+                "Map 3",
+                "FB-RH",
+                67,
+                35
+              ],
+              "side": 4,
+              "vertex_score": 0.307692,
+              "visible_stroke": true,
+              "possible_ferry": false,
+              "native_approach_sha256": "2660333591f105afd5e071a0a3a0b263f32c0038b96f1cc8185ff83b185d7040"
+            },
+            {
+              "key": [
+                "Map 3",
+                "FB-RH",
+                67,
+                34
+              ],
+              "side": 1,
+              "vertex_score": 0.307692,
+              "visible_stroke": true,
+              "possible_ferry": false,
+              "native_approach_sha256": "e94ab62f7d5b865c3fc386c864dc7b2977638232983c2e31806e49f87af22cbe"
+            }
+          ]
+        },
+        "5": {
+          "approaches": [
+            {
+              "key": [
+                "Map 3",
+                "FB-RH",
+                67,
+                35
+              ],
+              "side": 5,
+              "vertex_score": 0.307692,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "e9f54a79688e59e0f5ae6d1fd8794497dc910cd750a6f0798916d3280958180b"
+            },
+            {
+              "key": [
+                "Map 3",
+                "FB-RH",
+                66,
+                35
+              ],
+              "side": 2,
+              "vertex_score": 0.307692,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "f641a4105bbf4d86b5b72f434adca365db2d317b06e92f037a107e7a1e5a8bb6"
+            }
+          ]
+        }
+      },
+      "settlement_artwork_sha256": "a597dddb333591389ad9add72b5509d34e0950c44db42398d4bbdd58550498f0"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        73,
+        34
+      ],
+      "exact_source": {
+        "fresh_calibrated_source": {
+          "file": "assets\\maps\\Map 03.FB.png",
+          "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+        },
+        "needs_direct_visual_signoff": true
+      },
+      "paired_width": {},
+      "paired_water": {},
+      "positive_river": {
+        "0": [
+          {
+            "key": [
+              "Map 3",
+              "FB-RH",
+              73,
+              34
+            ],
+            "side": 0,
+            "method": "paired printed water width with vertex branches",
+            "effective_width": 4.0,
+            "coverage": 1.0,
+            "max_gap": 1,
+            "source_sha256": "8ea96f118effc13d5899c40bc8570206b029aec03bbc4b2d39d558d554a6bea6",
+            "shared_native_color_overlap": 1.0
+          },
+          {
+            "key": [
+              "Map 3",
+              "FB-RH",
+              72,
+              35
+            ],
+            "side": 3,
+            "method": "paired printed water width with vertex branches",
+            "effective_width": 4.0,
+            "coverage": 1.0,
+            "max_gap": 1,
+            "source_sha256": "32edc64fe1c4aafad55253d06bd9adae186b8581c0d01a5e4238baadfc4ee63d",
+            "shared_native_color_overlap": 1.0
+          }
+        ],
+        "1": [
+          {
+            "key": [
+              "Map 3",
+              "FB-RH",
+              73,
+              34
+            ],
+            "side": 1,
+            "native_strip_sha256": "b21287bf6be09acefa2af8a6285ddc6571f715e75c301437b796483fbba1a882",
+            "sample_depth": 28,
+            "endpoint_margin": 2,
+            "measured_widths": [
+              0,
+              9
+            ],
+            "exact_blue_band_width": 8.0,
+            "exact_blue_coverage": 1.0,
+            "method": "connected original ribbon"
+          },
+          {
+            "key": [
+              "Map 3",
+              "FB-RH",
+              73,
+              35
+            ],
+            "side": 4,
+            "native_strip_sha256": "417de4b1b3c33179e813adedb010e32772fde2aecd190b22a6efedaf140bd3b4",
+            "sample_depth": 28,
+            "endpoint_margin": 2,
+            "measured_widths": [
+              0,
+              9
+            ],
+            "exact_blue_band_width": 8.0,
+            "exact_blue_coverage": 1.0,
+            "method": "connected original ribbon"
+          }
+        ],
+        "2": [
+          {
+            "key": [
+              "Map 3",
+              "FB-RH",
+              73,
+              34
+            ],
+            "side": 2,
+            "method": "paired printed water width with vertex branches",
+            "effective_width": 4.0,
+            "coverage": 1.0,
+            "max_gap": 1,
+            "source_sha256": "3ac1fc251b8f5ad0671b9c676266e92f1fd85349e53c7369e99b193170b1f260",
+            "shared_native_color_overlap": 1.0
+          },
+          {
+            "key": [
+              "Map 3",
+              "FB-RH",
+              74,
+              35
+            ],
+            "side": 5,
+            "method": "paired printed water width with vertex branches",
+            "effective_width": 4.0,
+            "coverage": 1.0,
+            "max_gap": 1,
+            "source_sha256": "325a0daf5c5821690cc73e7dd9163f1168f426b9c0d99cfe9996446cd7eec5dc",
+            "shared_native_color_overlap": 1.0
+          }
+        ]
+      },
+      "positive_border": {},
+      "weather_overprint": {},
+      "paired_high_mountains": {},
+      "river_corrections": {},
+      "surface_resolution": null,
+      "paired_retained_transport": {
+        "0": {
+          "approaches": [
+            {
+              "key": [
+                "Map 3",
+                "FB-RH",
+                73,
+                34
+              ],
+              "side": 0,
+              "vertex_score": 0.153846,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "4badb27c68e55ade400154ceaf3acf05def87920ce80d7c0708504efea0cd88b"
+            },
+            {
+              "key": [
+                "Map 3",
+                "FB-RH",
+                72,
+                35
+              ],
+              "side": 3,
+              "vertex_score": 0.153846,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "d3898f0ded8e1935ec000f7af1f5c532b9c54712949505d167c7c423ffe09a62"
+            }
+          ]
+        },
+        "1": {
+          "approaches": [
+            {
+              "key": [
+                "Map 3",
+                "FB-RH",
+                73,
+                34
+              ],
+              "side": 1,
+              "vertex_score": 0.230769,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "7edee8a8b714b49bfd2b8edfafd20b2866d5d72360cc0c4a4de7426017c746d3"
+            },
+            {
+              "key": [
+                "Map 3",
+                "FB-RH",
+                73,
+                35
+              ],
+              "side": 4,
+              "vertex_score": 0.230769,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "a2cff5d49423e60d09d48880b120af74ba2a237fb9c860212a63946b83293d07"
+            }
+          ]
+        },
+        "2": {
+          "approaches": [
+            {
+              "key": [
+                "Map 3",
+                "FB-RH",
+                73,
+                34
+              ],
+              "side": 2,
+              "vertex_score": 0.461538,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "f281800d1fd626b3c1cb6765e56097b278b964845cadd89ee7eee157cbab1b96"
+            },
+            {
+              "key": [
+                "Map 3",
+                "FB-RH",
+                74,
+                35
+              ],
+              "side": 5,
+              "vertex_score": 0.461538,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "e67a953139648bb1ff79ae9ba4c20873e50dd5bb035923ab25888c72bd400c80"
+            }
+          ]
+        },
+        "3": {
+          "new": {
+            "source_key": [
+              "Map 3",
+              "FB-RH",
+              73,
+              34
+            ],
+            "source_side": 3,
+            "target_key": [
+              "Map 3",
+              "FB-RH",
+              74,
+              34
+            ],
+            "target_side": 0,
+            "type": "Broad Gauge Low Cap RR"
+          },
+          "proof": [
+            "rail",
+            {
+              "kind": "Broad Gauge Low Cap RR",
+              "gauge": 1,
+              "parallel_ink": 0.07142857142857142,
+              "tie_count": 1,
+              "route_support": 1.0,
+              "sha256": "81e0b41ede47a5a3b3c9abaa37c3389f2684052dcc213f334f9f7b90027e59a7"
+            },
+            {
+              "kind": "Broad Gauge Low Cap RR",
+              "gauge": 1,
+              "parallel_ink": 0.07142857142857142,
+              "tie_count": 1,
+              "route_support": 1.0,
+              "sha256": "584ddb40028d434d9265b4ec59688739afb66063ab51d0f4687efe0c9d6f2d83"
+            }
+          ]
+        },
+        "4": {
+          "approaches": [
+            {
+              "key": [
+                "Map 3",
+                "FB-RH",
+                73,
+                34
+              ],
+              "side": 4,
+              "vertex_score": 0.153846,
+              "visible_stroke": true,
+              "possible_ferry": false,
+              "native_approach_sha256": "c1d46f42eaec82e0a92f28c980c6a9d19817b155c6ec20ecd5e5805f67302125"
+            },
+            {
+              "key": [
+                "Map 3",
+                "FB-RH",
+                73,
+                33
+              ],
+              "side": 1,
+              "vertex_score": 0.153846,
+              "visible_stroke": true,
+              "possible_ferry": false,
+              "native_approach_sha256": "68af901ef2c92c7d402ecb89d4e87c0824da317e4f8d6a68c260d1956e762c08"
+            }
+          ]
+        },
+        "5": {
+          "retained": {
+            "source_key": [
+              "Map 3",
+              "FB-RH",
+              72,
+              34
+            ],
+            "source_side": 2,
+            "target_key": [
+              "Map 3",
+              "FB-RH",
+              73,
+              34
+            ],
+            "target_side": 5,
+            "type": "Broad Gauge Low Cap RR"
+          },
+          "proof": [
+            "rail",
+            {
+              "kind": "Broad Gauge Low Cap RR",
+              "gauge": 1,
+              "parallel_ink": 0.0,
+              "tie_count": 1,
+              "route_support": 0.8571428571428571,
+              "sha256": "5b6c3cb26b7a5ca98b5e3e3f57c0cf1787bc905b954c19d38ec04947712afdf5"
+            },
+            {
+              "kind": "Broad Gauge Low Cap RR",
+              "gauge": 1,
+              "parallel_ink": 0.0,
+              "tie_count": 1,
+              "route_support": 0.8571428571428571,
+              "sha256": "2771a67b9efdac7ef9d9e3a79ba110a11f655faed18794d41b0510346036337d"
+            }
+          ]
+        }
+      },
+      "settlement_artwork_sha256": "a597dddb333591389ad9add72b5509d34e0950c44db42398d4bbdd58550498f0"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        74,
+        27
+      ],
+      "exact_source": {
+        "fresh_calibrated_source": {
+          "file": "assets\\maps\\Map 03.FB.png",
+          "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+        },
+        "needs_direct_visual_signoff": true
+      },
+      "paired_width": {},
+      "paired_water": {},
+      "positive_river": {},
+      "positive_border": {},
+      "weather_overprint": {},
+      "paired_high_mountains": {},
+      "river_corrections": {},
+      "surface_resolution": null,
+      "paired_retained_transport": {
+        "0": {
+          "approaches": [
+            {
+              "key": [
+                "Map 3",
+                "FB-RH",
+                74,
+                27
+              ],
+              "side": 0,
+              "vertex_score": 0.384615,
+              "visible_stroke": true,
+              "possible_ferry": false,
+              "native_approach_sha256": "1df1a0334abb4cda8a00863f946ec7233133d75e295c376d942d464fce12fd4b"
+            },
+            {
+              "key": [
+                "Map 3",
+                "FB-RH",
+                73,
+                27
+              ],
+              "side": 3,
+              "vertex_score": 0.384615,
+              "visible_stroke": true,
+              "possible_ferry": false,
+              "native_approach_sha256": "fe8c2a5dd826d7fbeaeeb7245ba3daa6d3ce7e95badbb8c8a22f38ee9cb3eae7"
+            }
+          ]
+        },
+        "1": {
+          "new": {
+            "source_key": [
+              "Map 3",
+              "FB-RH",
+              74,
+              27
+            ],
+            "source_side": 1,
+            "target_key": [
+              "Map 3",
+              "FB-RH",
+              74,
+              28
+            ],
+            "target_side": 4,
+            "type": "Track"
+          },
+          "proof": [
+            "curved",
+            {
+              "first": {
+                "x": 28,
+                "slope": -0.30000000000000004,
+                "dash_lengths": [
+                  6,
+                  1,
+                  2,
+                  5
+                ],
+                "gaps": [
+                  6,
+                  2,
+                  6,
+                  2
+                ],
+                "score": 34
+              },
+              "opposite": {
+                "x": 30,
+                "slope": -0.10000000000000009,
+                "dash_lengths": [
+                  4,
+                  4,
+                  3
+                ],
+                "gaps": [
+                  8,
+                  6,
+                  5
+                ],
+                "score": 23
+              },
+              "sha256": "21cea30d404434c3a51c2fadc2c0a3bcb73b37f0114ab6e3774f32f0eb1efce5"
+            },
+            {
+              "first": {
+                "x": 44,
+                "slope": 0.10000000000000009,
+                "dash_lengths": [
+                  4,
+                  4,
+                  3
+                ],
+                "gaps": [
+                  8,
+                  6,
+                  5
+                ],
+                "score": 23
+              },
+              "opposite": {
+                "x": 46,
+                "slope": 0.2999999999999998,
+                "dash_lengths": [
+                  6,
+                  1,
+                  2,
+                  5
+                ],
+                "gaps": [
+                  6,
+                  2,
+                  6,
+                  2
+                ],
+                "score": 34
+              },
+              "sha256": "f0b1409cf2836c35a8e583f8f4c34cddf1b7de0f12ba9353b2b4d03c14baa82d"
+            }
+          ]
+        },
+        "2": {
+          "approaches": [
+            {
+              "key": [
+                "Map 3",
+                "FB-RH",
+                74,
+                27
+              ],
+              "side": 2,
+              "vertex_score": 0.307692,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "cdf0deebc1ba012cbd3407c5edd451465abed80902a34d2712251e4336239e57"
+            },
+            {
+              "key": [
+                "Map 3",
+                "FB-RH",
+                75,
+                27
+              ],
+              "side": 5,
+              "vertex_score": 0.307692,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "44929a30443cb369d08d8839583461b5a5af60f6bf9f50b3683e87a51d35d8b3"
+            }
+          ]
+        },
+        "3": {
+          "approaches": [
+            {
+              "key": [
+                "Map 3",
+                "FB-RH",
+                74,
+                27
+              ],
+              "side": 3,
+              "vertex_score": 0.307692,
+              "visible_stroke": true,
+              "possible_ferry": false,
+              "native_approach_sha256": "6b5db1af2e3e808f5507ba97647268a37db690d1863d0f6b954722d1b0500193"
+            },
+            {
+              "key": [
+                "Map 3",
+                "FB-RH",
+                75,
+                26
+              ],
+              "side": 0,
+              "vertex_score": 0.307692,
+              "visible_stroke": true,
+              "possible_ferry": false,
+              "native_approach_sha256": "bfdf2fcebca755f42f530588549033f82bb4e8debdf41fa4bee01ca8b2dd198d"
+            }
+          ]
+        },
+        "4": {
+          "approaches": [
+            {
+              "key": [
+                "Map 3",
+                "FB-RH",
+                74,
+                27
+              ],
+              "side": 4,
+              "vertex_score": 0.384615,
+              "visible_stroke": true,
+              "possible_ferry": false,
+              "native_approach_sha256": "248aee0b267d111b626a98a68ae65a4bfb6062fc0831ec2fb162152fc9801def"
+            },
+            {
+              "key": [
+                "Map 3",
+                "FB-RH",
+                74,
+                26
+              ],
+              "side": 1,
+              "vertex_score": 0.384615,
+              "visible_stroke": true,
+              "possible_ferry": false,
+              "native_approach_sha256": "dae8a5efcd21b004d3398b5e5f30f024e53830a875c90fb50b4a702114810718"
+            }
+          ]
+        },
+        "5": {
+          "retained": {
+            "source_key": [
+              "Map 3",
+              "FB-RH",
+              73,
+              26
+            ],
+            "source_side": 2,
+            "target_key": [
+              "Map 3",
+              "FB-RH",
+              74,
+              27
+            ],
+            "target_side": 5,
+            "type": "Track"
+          },
+          "proof": [
+            "track",
+            {
+              "intercept": 52,
+              "slope": 0.24473684210526314,
+              "ink": 23,
+              "dash_lengths": [
+                [
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  3,
+                  8,
+                  6
+                ]
+              ],
+              "gap_lengths": [
+                [
+                  6,
+                  6,
+                  1
+                ],
+                [
+                  6,
+                  3,
+                  2
+                ]
+              ],
+              "sha256": "ed4035c41cc127cad811ad8dbc90368bf729ec8a49b1f068232be59541effbca"
+            },
+            {
+              "intercept": 22,
+              "slope": 0.24473684210526314,
+              "ink": 23,
+              "dash_lengths": [
+                [
+                  6,
+                  8,
+                  3
+                ],
+                [
+                  6,
+                  5,
+                  4
+                ]
+              ],
+              "gap_lengths": [
+                [
+                  2,
+                  3,
+                  6
+                ],
+                [
+                  1,
+                  6,
+                  6
+                ]
+              ],
+              "sha256": "994a034208e2752e01c7f4ad727898c29c0030b1aa30ca4e96e27bc8595fad26"
+            }
+          ]
+        }
+      },
+      "settlement_artwork_sha256": "a597dddb333591389ad9add72b5509d34e0950c44db42398d4bbdd58550498f0"
+    },
+    {
+      "key": [
+        "Map 3",
+        "FB-RH",
+        74,
+        34
+      ],
+      "exact_source": {
+        "fresh_calibrated_source": {
+          "file": "assets\\maps\\Map 03.FB.png",
+          "sha256": "d1f0cd406bf0023f9a051fd4e16f060a840b6447109899acd41725f1a950577a"
+        },
+        "needs_direct_visual_signoff": true
+      },
+      "paired_width": {},
+      "paired_water": {},
+      "positive_river": {
+        "1": [
+          {
+            "key": [
+              "Map 3",
+              "FB-RH",
+              74,
+              34
+            ],
+            "side": 1,
+            "method": "paired printed ribbon with localized occlusion",
+            "coverage": 0.808,
+            "effective_width": 4.975,
+            "center_endpoints": [
+              1.0,
+              0.0
+            ],
+            "sha256": "20218885bf95b239fd2e8bb3b91296483417813e7053733a154c3686fa4e5d6a"
+          },
+          {
+            "key": [
+              "Map 3",
+              "FB-RH",
+              74,
+              35
+            ],
+            "side": 4,
+            "method": "paired printed ribbon with localized occlusion",
+            "coverage": 0.808,
+            "effective_width": 4.975,
+            "center_endpoints": [
+              0.0,
+              -1.0
+            ],
+            "sha256": "dfe097e148ec9718881afe23c615a87e96220536597c29af91a34f360f36bfb9"
+          }
+        ],
+        "2": [
+          {
+            "key": [
+              "Map 3",
+              "FB-RH",
+              74,
+              34
+            ],
+            "side": 2,
+            "method": "paired printed ribbon with localized occlusion",
+            "coverage": 0.822,
+            "effective_width": 6.828,
+            "center_endpoints": [
+              -0.5,
+              -0.5
+            ],
+            "sha256": "2bc6762d0a66a11b6aec02c97e774acc18a7feea068a489d372d8aad15bc8c43"
+          },
+          {
+            "key": [
+              "Map 3",
+              "FB-RH",
+              75,
+              34
+            ],
+            "side": 5,
+            "method": "paired printed ribbon with localized occlusion",
+            "coverage": 0.822,
+            "effective_width": 6.828,
+            "center_endpoints": [
+              0.5,
+              0.5
+            ],
+            "sha256": "227922d0d92eb067e59fb137357429537653b68846891dd7820538468ca70917"
+          }
+        ],
+        "3": [
+          {
+            "label": "Minor River",
+            "sha256": "591ba0e34dbb6d37c4f5757603b640ee7ad6092ffbe70e5933dd46fdc9233549",
+            "effective_width": 4.789131426105755,
+            "coverage": 1.0,
+            "center_endpoints": [
+              -1.0,
+              1.5
+            ]
+          },
+          {
+            "label": "Minor River",
+            "sha256": "49eaaac5ec1ce397d096c1bae78d22672096b18cb941ff0376bc6e49955f5d2c",
+            "effective_width": 4.789131426105755,
+            "coverage": 1.0,
+            "center_endpoints": [
+              -1.5,
+              1.0
+            ]
+          }
+        ]
+      },
+      "positive_border": {},
+      "weather_overprint": {},
+      "paired_high_mountains": {},
+      "river_corrections": {},
+      "surface_resolution": null,
+      "paired_retained_transport": {
+        "0": {
+          "new": {
+            "source_key": [
+              "Map 3",
+              "FB-RH",
+              74,
+              34
+            ],
+            "source_side": 0,
+            "target_key": [
+              "Map 3",
+              "FB-RH",
+              73,
+              34
+            ],
+            "target_side": 3,
+            "type": "Broad Gauge Low Cap RR"
+          },
+          "proof": [
+            "rail",
+            {
+              "kind": "Broad Gauge Low Cap RR",
+              "gauge": 1,
+              "parallel_ink": 0.07142857142857142,
+              "tie_count": 1,
+              "route_support": 1.0,
+              "sha256": "584ddb40028d434d9265b4ec59688739afb66063ab51d0f4687efe0c9d6f2d83"
+            },
+            {
+              "kind": "Broad Gauge Low Cap RR",
+              "gauge": 1,
+              "parallel_ink": 0.07142857142857142,
+              "tie_count": 1,
+              "route_support": 1.0,
+              "sha256": "81e0b41ede47a5a3b3c9abaa37c3389f2684052dcc213f334f9f7b90027e59a7"
+            }
+          ]
+        },
+        "1": {
+          "approaches": [
+            {
+              "key": [
+                "Map 3",
+                "FB-RH",
+                74,
+                34
+              ],
+              "side": 1,
+              "vertex_score": 0.461538,
+              "visible_stroke": true,
+              "possible_ferry": false,
+              "native_approach_sha256": "4eb60e9e8437ba9554ec5cd178ec3f65747b8838b05fab05aa26903a63c3cbdf"
+            },
+            {
+              "key": [
+                "Map 3",
+                "FB-RH",
+                74,
+                35
+              ],
+              "side": 4,
+              "vertex_score": 0.461538,
+              "visible_stroke": true,
+              "possible_ferry": false,
+              "native_approach_sha256": "e6b03b471ffc970ef9351584a9f7a3b1fbdb17fe1924803b2d7128b7c8954b66"
+            }
+          ]
+        },
+        "2": {
+          "new": {
+            "source_key": [
+              "Map 3",
+              "FB-RH",
+              74,
+              34
+            ],
+            "source_side": 2,
+            "target_key": [
+              "Map 3",
+              "FB-RH",
+              75,
+              34
+            ],
+            "target_side": 5,
+            "type": "Tarmac Road"
+          },
+          "proof": [
+            "road",
+            {
+              "support": 1.0,
+              "slope": -0.19999999999999996,
+              "offset": 40,
+              "ticks": 0,
+              "paired": 0.143,
+              "sha256": "9badf0d7d526f3651e477d7ff16c341a8b7bb05a6c7822e1791f8a08dbe00603"
+            },
+            {
+              "support": 1.0,
+              "slope": -0.19999999999999996,
+              "offset": 32,
+              "ticks": 0,
+              "paired": 0.143,
+              "sha256": "d25be6c5a5ba47aadb6150fcd6e6edd941cb458895809b6f847b60635b305e04"
+            }
+          ]
+        },
+        "3": {
+          "approaches": [
+            {
+              "key": [
+                "Map 3",
+                "FB-RH",
+                74,
+                34
+              ],
+              "side": 3,
+              "vertex_score": 0.384615,
+              "visible_stroke": true,
+              "possible_ferry": false,
+              "native_approach_sha256": "44126b7010b6113c34bf4b5ff2811bb7d8a3908b44ec7dc3d71f457d62930e7e"
+            },
+            {
+              "key": [
+                "Map 3",
+                "FB-RH",
+                75,
+                33
+              ],
+              "side": 0,
+              "vertex_score": 0.384615,
+              "visible_stroke": true,
+              "possible_ferry": false,
+              "native_approach_sha256": "fa406f9671456ce5254eebb16a034697fbd40e890e87e7b700f37394fa4cdc95"
+            }
+          ]
+        },
+        "4": {
+          "approaches": [
+            {
+              "key": [
+                "Map 3",
+                "FB-RH",
+                74,
+                34
+              ],
+              "side": 4,
+              "vertex_score": 0.384615,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "2c95a3151ff1d89fc0aa9f596d01e85465078e6f145f47561af46b4a7f02aa8a"
+            },
+            {
+              "key": [
+                "Map 3",
+                "FB-RH",
+                74,
+                33
+              ],
+              "side": 1,
+              "vertex_score": 0.384615,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "ae0044776aee14aef64366b624591c722d5016720c2669749fbe99e8907967af"
+            }
+          ]
+        },
+        "5": {
+          "retained": {
+            "source_key": [
+              "Map 3",
+              "FB-RH",
+              73,
+              33
+            ],
+            "source_side": 2,
+            "target_key": [
+              "Map 3",
+              "FB-RH",
+              74,
+              34
+            ],
+            "target_side": 5,
+            "type": "Track"
+          },
+          "proof": [
+            "track",
+            {
+              "intercept": 35,
+              "slope": 0.16315789473684217,
+              "ink": 18,
+              "dash_lengths": [
+                [
+                  1,
+                  6,
+                  7
+                ],
+                [
+                  1,
+                  7,
+                  6
+                ]
+              ],
+              "gap_lengths": [
+                [
+                  5,
+                  6,
+                  3
+                ],
+                [
+                  6,
+                  6,
+                  2
+                ]
+              ],
+              "sha256": "4a4461488f656e8f528f859848f0b4b47146767d0f3b6b29e76229e5e4166ead"
+            },
+            {
+              "intercept": 39,
+              "slope": 0.16315789473684217,
+              "ink": 18,
+              "dash_lengths": [
+                [
+                  6,
+                  7,
+                  1
+                ],
+                [
+                  7,
+                  6,
+                  1
+                ]
+              ],
+              "gap_lengths": [
+                [
+                  2,
+                  6,
+                  6
+                ],
+                [
+                  3,
+                  6,
+                  5
+                ]
+              ],
+              "sha256": "93efb4caabe570f324c3c49f656699bc69979a536795c27de793852e9e551ca1"
+            }
+          ]
+        }
+      },
+      "settlement_artwork_sha256": "a597dddb333591389ad9add72b5509d34e0950c44db42398d4bbdd58550498f0"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-QG",
+        26,
+        8
+      ],
+      "exact_source": {
+        "fresh_calibrated_source": {
+          "file": "assets\\maps\\Map 06.FB.png",
+          "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+        },
+        "needs_direct_visual_signoff": true
+      },
+      "paired_width": {},
+      "paired_water": {},
+      "positive_river": {
+        "0": [
+          {
+            "key": [
+              "Map 6",
+              "FB-QG",
+              26,
+              8
+            ],
+            "side": 0,
+            "native_strip_sha256": "ea9c136cbda1ac8beaa382382658c58193287d0f3cc955d86f091941932b02ad",
+            "sample_depth": 28,
+            "endpoint_margin": 2,
+            "measured_widths": [
+              0,
+              9
+            ],
+            "exact_blue_band_width": 7.0,
+            "exact_blue_coverage": 1.0,
+            "method": "connected original ribbon"
+          },
+          {
+            "key": [
+              "Map 6",
+              "FB-QG",
+              25,
+              8
+            ],
+            "side": 3,
+            "native_strip_sha256": "dbb34f995afcd3b3b20b8c523c27f9d38093e4da6ee515af15ff49ae87ec2c2e",
+            "sample_depth": 28,
+            "endpoint_margin": 2,
+            "measured_widths": [
+              0,
+              8
+            ],
+            "exact_blue_band_width": 7.0,
+            "exact_blue_coverage": 1.0,
+            "method": "connected original ribbon"
+          }
+        ],
+        "1": [
+          {
+            "key": [
+              "Map 6",
+              "FB-QG",
+              26,
+              8
+            ],
+            "side": 1,
+            "native_strip_sha256": "58c00777d47f45c01ec2288c3b090e321737fba311645b5fbd0f15621e2a0a81",
+            "sample_depth": 28,
+            "endpoint_margin": 2,
+            "measured_widths": [
+              0,
+              6
+            ],
+            "exact_blue_band_width": 5.0,
+            "exact_blue_coverage": 1.0,
+            "method": "aligned original ribbon across gaps in ink"
+          },
+          {
+            "key": [
+              "Map 6",
+              "FB-QG",
+              26,
+              9
+            ],
+            "side": 4,
+            "native_strip_sha256": "1808cf24d9a529a946b45fcd575bfebb788372ba45a3a05d56ce92d2a0cefbb5",
+            "sample_depth": 28,
+            "endpoint_margin": 2,
+            "measured_widths": [
+              0,
+              6
+            ],
+            "exact_blue_band_width": 5.0,
+            "exact_blue_coverage": 1.0,
+            "method": "aligned original ribbon across gaps in ink"
+          }
+        ],
+        "5": [
+          {
+            "key": [
+              "Map 6",
+              "FB-QG",
+              26,
+              8
+            ],
+            "side": 5,
+            "method": "paired printed water width with vertex branches",
+            "effective_width": 5.0,
+            "coverage": 1.0,
+            "max_gap": 1,
+            "source_sha256": "24d892f08b5ddfaac84d735558eb5cd272db5894f878bfd6a6fffadcca4b661a",
+            "shared_native_color_overlap": 1.0
+          },
+          {
+            "key": [
+              "Map 6",
+              "FB-QG",
+              25,
+              7
+            ],
+            "side": 2,
+            "method": "paired printed water width with vertex branches",
+            "effective_width": 5.0,
+            "coverage": 1.0,
+            "max_gap": 1,
+            "source_sha256": "198834034a968177ef09abda4cbd585e5ef9eb3a3f26ee1ed363d2fc0ccac077",
+            "shared_native_color_overlap": 1.0
+          }
+        ]
+      },
+      "positive_border": {},
+      "weather_overprint": {},
+      "paired_high_mountains": {},
+      "river_corrections": {},
+      "surface_resolution": null,
+      "paired_retained_transport": {
+        "0": {
+          "approaches": [
+            {
+              "key": [
+                "Map 6",
+                "FB-QG",
+                26,
+                8
+              ],
+              "side": 0,
+              "vertex_score": 0.230769,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "6651f1a17df9ff1c567ef5b5a5080dc001bebcc058ecd2fb92b61968775729e9"
+            },
+            {
+              "key": [
+                "Map 6",
+                "FB-QG",
+                25,
+                8
+              ],
+              "side": 3,
+              "vertex_score": 0.230769,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "7c02ded923554cfa9b6375af752abdd782f6bf554f0509193ed0047fcbca68bb"
+            }
+          ]
+        },
+        "1": {
+          "approaches": [
+            {
+              "key": [
+                "Map 6",
+                "FB-QG",
+                26,
+                8
+              ],
+              "side": 1,
+              "vertex_score": 0.230769,
+              "visible_stroke": true,
+              "possible_ferry": false,
+              "native_approach_sha256": "d1a5b81cb1eb4c02d1b3322e767dacc8732d7d1ae4fb17386cad9720738bdfdc"
+            },
+            {
+              "key": [
+                "Map 6",
+                "FB-QG",
+                26,
+                9
+              ],
+              "side": 4,
+              "vertex_score": 0.230769,
+              "visible_stroke": true,
+              "possible_ferry": false,
+              "native_approach_sha256": "c84746f32e2e8ef79f59f104d6ccc15154cd43a4cf21fc75ef0aa75630aa0fef"
+            }
+          ]
+        },
+        "2": {
+          "new": {
+            "source_key": [
+              "Map 6",
+              "FB-QG",
+              26,
+              8
+            ],
+            "source_side": 2,
+            "target_key": [
+              "Map 6",
+              "FB-QG",
+              27,
+              8
+            ],
+            "target_side": 5,
+            "type": "Track"
+          },
+          "proof": [
+            "track",
+            {
+              "intercept": 29,
+              "slope": 0.0815789473684212,
+              "ink": 19,
+              "dash_lengths": [
+                [
+                  4,
+                  4,
+                  6
+                ],
+                [
+                  5,
+                  7,
+                  1
+                ]
+              ],
+              "gap_lengths": [
+                [
+                  8,
+                  6
+                ],
+                [
+                  6,
+                  5,
+                  4
+                ]
+              ],
+              "sha256": "5a78165828665e10e4cfcaa8ce394055d9cf17165a51569a2261e56640ab09a9"
+            },
+            {
+              "intercept": 45,
+              "slope": 0.0815789473684212,
+              "ink": 19,
+              "dash_lengths": [
+                [
+                  1,
+                  7,
+                  5
+                ],
+                [
+                  6,
+                  4,
+                  4
+                ]
+              ],
+              "gap_lengths": [
+                [
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  6,
+                  8
+                ]
+              ],
+              "sha256": "b7801b6324b06de33fb2fe5c8f183d8e1b82947eea562790d774402946fe6c74"
+            }
+          ]
+        },
+        "3": {
+          "approaches": [
+            {
+              "key": [
+                "Map 6",
+                "FB-QG",
+                26,
+                8
+              ],
+              "side": 3,
+              "vertex_score": 0.307692,
+              "visible_stroke": true,
+              "possible_ferry": false,
+              "native_approach_sha256": "e2c155e3a88b08ae3a58034b8d85c439b899939047c2afdf7268ac3a208d307a"
+            },
+            {
+              "key": [
+                "Map 6",
+                "FB-QG",
+                27,
+                7
+              ],
+              "side": 0,
+              "vertex_score": 0.307692,
+              "visible_stroke": true,
+              "possible_ferry": false,
+              "native_approach_sha256": "32dea5883eb8254feaa3de8222032fb4a416a71d1639ad406b82686ff416351f"
+            }
+          ]
+        },
+        "4": {
+          "retained": {
+            "source_key": [
+              "Map 6",
+              "FB-QG",
+              26,
+              7
+            ],
+            "source_side": 1,
+            "target_key": [
+              "Map 6",
+              "FB-QG",
+              26,
+              8
+            ],
+            "target_side": 4,
+            "type": "Track"
+          },
+          "proof": [
+            "curved",
+            {
+              "first": {
+                "x": 48,
+                "slope": 0.10000000000000009,
+                "dash_lengths": [
+                  7,
+                  7,
+                  2
+                ],
+                "gaps": [
+                  4,
+                  5,
+                  5
+                ],
+                "score": 46
+              },
+              "opposite": {
+                "x": 49,
+                "slope": -0.20000000000000018,
+                "dash_lengths": [
+                  1,
+                  6,
+                  6
+                ],
+                "gaps": [
+                  5,
+                  6,
+                  6
+                ],
+                "score": 39
+              },
+              "sha256": "eff7cec3dddcb0ca906cb0d1e0ea2d91fcd6ef06dd617afc8b3ab6586ef7ed10"
+            },
+            {
+              "first": {
+                "x": 25,
+                "slope": 0.20000000000000018,
+                "dash_lengths": [
+                  1,
+                  6,
+                  6
+                ],
+                "gaps": [
+                  5,
+                  6,
+                  6
+                ],
+                "score": 39
+              },
+              "opposite": {
+                "x": 26,
+                "slope": -0.10000000000000009,
+                "dash_lengths": [
+                  7,
+                  7,
+                  2
+                ],
+                "gaps": [
+                  4,
+                  5,
+                  5
+                ],
+                "score": 46
+              },
+              "sha256": "a3d65d1d6c57c397cc6e843a63d86875b2138e33f2c562241bc12789a8c1a059"
+            }
+          ]
+        },
+        "5": {
+          "approaches": [
+            {
+              "key": [
+                "Map 6",
+                "FB-QG",
+                26,
+                8
+              ],
+              "side": 5,
+              "vertex_score": 0.230769,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "88d5a6e72e2ab3992f4256103cdf500be6e3b17190b49b636e21c194865eb756"
+            },
+            {
+              "key": [
+                "Map 6",
+                "FB-QG",
+                25,
+                7
+              ],
+              "side": 2,
+              "vertex_score": 0.230769,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "3730be54f476e44745dd673c44b07069061f1d3656b1964a1226f70aed44a82c"
+            }
+          ]
+        }
+      },
+      "settlement_artwork_sha256": "a597dddb333591389ad9add72b5509d34e0950c44db42398d4bbdd58550498f0"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-RG",
+        32,
+        35
+      ],
+      "exact_source": {
+        "fresh_calibrated_source": {
+          "file": "assets\\maps\\Map 06.FB.png",
+          "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+        },
+        "needs_direct_visual_signoff": true
+      },
+      "paired_width": {},
+      "paired_water": {},
+      "positive_river": {
+        "0": [
+          {
+            "key": [
+              "Map 6",
+              "FB-RG",
+              32,
+              35
+            ],
+            "side": 0,
+            "method": "paired printed water width with vertex branches",
+            "effective_width": 4.0,
+            "coverage": 0.9863,
+            "max_gap": 2,
+            "source_sha256": "5d9bacfefed68a59423377267a33999bcea8ed26fbd8de4c0f7f89d601b224b3",
+            "shared_native_color_overlap": 1.0
+          },
+          {
+            "key": [
+              "Map 6",
+              "FB-RG",
+              31,
+              35
+            ],
+            "side": 3,
+            "method": "paired printed water width with vertex branches",
+            "effective_width": 4.0,
+            "coverage": 0.9863,
+            "max_gap": 2,
+            "source_sha256": "441597ed5319ffd5150d2dd96ca85db56d6f75b76926f74c877fb05ff51e5495",
+            "shared_native_color_overlap": 1.0
+          }
+        ],
+        "1": [
+          {
+            "key": [
+              "Map 6",
+              "FB-RG",
+              32,
+              35
+            ],
+            "side": 1,
+            "method": "paired river with source-proven occlusion",
+            "effective_width": 4.789,
+            "coverage": 0.8133,
+            "masked_intervals": [
+              [
+                37,
+                51
+              ]
+            ],
+            "tinted_columns": 0,
+            "endpoints": [
+              0.5,
+              1.0
+            ],
+            "source_sha256": "f9af7b1c9bd591c56a11bb40fcf1bd51c8b65dbf927c8b948e38efe17220faf0",
+            "paired_color_overlap": 1.0
+          },
+          {
+            "key": [
+              "Map 6",
+              "FB-RG",
+              32,
+              36
+            ],
+            "side": 4,
+            "method": "paired river with source-proven occlusion",
+            "effective_width": 4.789,
+            "coverage": 0.8133,
+            "masked_intervals": [
+              [
+                23,
+                37
+              ]
+            ],
+            "tinted_columns": 0,
+            "endpoints": [
+              -1.0,
+              -0.5
+            ],
+            "source_sha256": "2276b4c23e39c0fbe298bd9b7109407c16268180f0d9b8cf3c3d9d95693c8f83",
+            "paired_color_overlap": 1.0
+          }
+        ]
+      },
+      "positive_border": {},
+      "weather_overprint": {},
+      "paired_high_mountains": {},
+      "river_corrections": {},
+      "surface_resolution": null,
+      "paired_retained_transport": {
+        "0": {
+          "approaches": [
+            {
+              "key": [
+                "Map 6",
+                "FB-RG",
+                32,
+                35
+              ],
+              "side": 0,
+              "vertex_score": 0.153846,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "2539d872ff3b4356ba658be36839253dd8a2f6439b83bdcba5ccfa8f1fdf9928"
+            },
+            {
+              "key": [
+                "Map 6",
+                "FB-RG",
+                31,
+                35
+              ],
+              "side": 3,
+              "vertex_score": 0.153846,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "9746214a728d09528a78a74e3e39a155d6d26ca7bcff01ac4147968fdb9e483f"
+            }
+          ]
+        },
+        "1": {
+          "approaches": [
+            {
+              "key": [
+                "Map 6",
+                "FB-RG",
+                32,
+                35
+              ],
+              "side": 1,
+              "vertex_score": 0.153846,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "91a148122e7b544016f7bde832f9cca21e1a386c719c433922508f0fde8746b3"
+            },
+            {
+              "key": [
+                "Map 6",
+                "FB-RG",
+                32,
+                36
+              ],
+              "side": 4,
+              "vertex_score": 0.153846,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "0a9e94803d23c6b525c06506f99a07944df209c050ed2075ccb34956718570ca"
+            }
+          ]
+        },
+        "2": {
+          "new": {
+            "source_key": [
+              "Map 6",
+              "FB-RG",
+              32,
+              35
+            ],
+            "source_side": 2,
+            "target_key": [
+              "Map 6",
+              "FB-RG",
+              33,
+              35
+            ],
+            "target_side": 5,
+            "type": "Track"
+          },
+          "proof": [
+            "curved",
+            {
+              "first": {
+                "x": 44,
+                "slope": 0.2999999999999998,
+                "dash_lengths": [
+                  6,
+                  6,
+                  2
+                ],
+                "gaps": [
+                  4,
+                  6,
+                  6
+                ],
+                "score": 40
+              },
+              "opposite": {
+                "x": 46,
+                "slope": -0.10000000000000009,
+                "dash_lengths": [
+                  1,
+                  7,
+                  6
+                ],
+                "gaps": [
+                  5,
+                  6,
+                  5
+                ],
+                "score": 40
+              },
+              "sha256": "49934f29e8585522ff37c9935413deabbbdac9eee76d0b89d6522829c346d443"
+            },
+            {
+              "first": {
+                "x": 28,
+                "slope": 0.10000000000000009,
+                "dash_lengths": [
+                  1,
+                  7,
+                  6
+                ],
+                "gaps": [
+                  5,
+                  6,
+                  5
+                ],
+                "score": 40
+              },
+              "opposite": {
+                "x": 30,
+                "slope": -0.30000000000000004,
+                "dash_lengths": [
+                  6,
+                  6,
+                  2
+                ],
+                "gaps": [
+                  4,
+                  6,
+                  6
+                ],
+                "score": 38
+              },
+              "sha256": "a96208979b31a0933e170e04057542b4e731abef71b623776cd42734b98129b9"
+            }
+          ]
+        },
+        "3": {
+          "approaches": [
+            {
+              "key": [
+                "Map 6",
+                "FB-RG",
+                32,
+                35
+              ],
+              "side": 3,
+              "vertex_score": 0.307692,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "d8857a582c03ab3f90bd2a6f65e9cb16481d66780648e78a2e780cb5ce2aaf76"
+            },
+            {
+              "key": [
+                "Map 6",
+                "FB-RG",
+                33,
+                34
+              ],
+              "side": 0,
+              "vertex_score": 0.307692,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "da3da50df29ca2ead0a1294dcd29a9102fc897b195ae7f88321af52bdb8db9d4"
+            }
+          ]
+        },
+        "4": {
+          "approaches": [
+            {
+              "key": [
+                "Map 6",
+                "FB-RG",
+                32,
+                35
+              ],
+              "side": 4,
+              "vertex_score": 0.0,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "a67b70ca4e5a02f84e41169b78c90b009c51d4d93c2804b991b30c41a9f1eac3"
+            },
+            {
+              "key": [
+                "Map 6",
+                "FB-RG",
+                32,
+                34
+              ],
+              "side": 1,
+              "vertex_score": 0.0,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "fcfce149836ab2f28fad9c1de66a0c203be4867074cc19ec27a7eef85db39ca1"
+            }
+          ]
+        },
+        "5": {
+          "retained": {
+            "source_key": [
+              "Map 6",
+              "FB-RG",
+              31,
+              34
+            ],
+            "source_side": 2,
+            "target_key": [
+              "Map 6",
+              "FB-RG",
+              32,
+              35
+            ],
+            "target_side": 5,
+            "type": "Track"
+          },
+          "proof": [
+            "track",
+            {
+              "intercept": 40,
+              "slope": -0.08157894736842097,
+              "ink": 21,
+              "dash_lengths": [
+                [
+                  5,
+                  2,
+                  1,
+                  4
+                ],
+                [
+                  7,
+                  6,
+                  3
+                ]
+              ],
+              "gap_lengths": [
+                [
+                  5,
+                  2,
+                  9
+                ],
+                [
+                  1,
+                  6,
+                  5
+                ]
+              ],
+              "sha256": "06ebaf9ae78e2047f4654539037e0396c9788fa4f244bb762e89aab2c99ce33f"
+            },
+            {
+              "intercept": 34,
+              "slope": -0.08157894736842097,
+              "ink": 21,
+              "dash_lengths": [
+                [
+                  3,
+                  6,
+                  7
+                ],
+                [
+                  4,
+                  1,
+                  2,
+                  5
+                ]
+              ],
+              "gap_lengths": [
+                [
+                  5,
+                  6,
+                  1
+                ],
+                [
+                  9,
+                  2,
+                  5
+                ]
+              ],
+              "sha256": "f808242f6ab72004b2b215ac985839766419a358698c32be6aa90e2c9ba8d5e7"
+            }
+          ]
+        }
+      },
+      "settlement_artwork_sha256": "a597dddb333591389ad9add72b5509d34e0950c44db42398d4bbdd58550498f0"
+    },
+    {
+      "key": [
+        "Map 6",
+        "FB-SH",
+        14,
+        53
+      ],
+      "exact_source": {
+        "fresh_calibrated_source": {
+          "file": "assets\\maps\\Map 06.FB.png",
+          "sha256": "5c64d3c840c168989e3ec77f9726c1c3a3c4e86cbc936c17f15cec4a6141ad3f"
+        },
+        "needs_direct_visual_signoff": true
+      },
+      "paired_width": {},
+      "paired_water": {},
+      "positive_river": {
+        "3": [
+          {
+            "key": [
+              "Map 6",
+              "FB-SH",
+              14,
+              53
+            ],
+            "side": 3,
+            "method": "paired printed ribbon with localized occlusion",
+            "coverage": 1.0,
+            "effective_width": 12.9355,
+            "center_endpoints": [
+              5.5,
+              5.0
+            ],
+            "sha256": "0badaf6ed354f3a43471582e52026591aa829e17a9fb5034fca87598ab5e4519"
+          },
+          {
+            "key": [
+              "Map 6",
+              "FB-SH",
+              15,
+              52
+            ],
+            "side": 0,
+            "method": "paired printed ribbon with localized occlusion",
+            "coverage": 1.0,
+            "effective_width": 12.9355,
+            "center_endpoints": [
+              -5.0,
+              -5.5
+            ],
+            "sha256": "52511b3eb9a4ac6d5934c2dc1a62189cfc61959e21c768c8866b24c66d5a9896"
+          }
+        ]
+      },
+      "positive_border": {},
+      "weather_overprint": {},
+      "paired_high_mountains": {},
+      "river_corrections": {},
+      "surface_resolution": null,
+      "paired_retained_transport": {
+        "0": {
+          "approaches": [
+            {
+              "key": [
+                "Map 6",
+                "FB-SH",
+                14,
+                53
+              ],
+              "side": 0,
+              "vertex_score": 0.153846,
+              "visible_stroke": true,
+              "possible_ferry": false,
+              "native_approach_sha256": "9ccef380139f144b51390cad1a4d51ded840b68d44e7dd247b2041d66f1ce3be"
+            },
+            {
+              "key": [
+                "Map 6",
+                "FB-SH",
+                13,
+                53
+              ],
+              "side": 3,
+              "vertex_score": 0.153846,
+              "visible_stroke": true,
+              "possible_ferry": false,
+              "native_approach_sha256": "0f435db27bd537ce17af4938e45aa2d5b66752f0e502d32d4d407af9d1f900ae"
+            }
+          ]
+        },
+        "1": {
+          "approaches": [
+            {
+              "key": [
+                "Map 6",
+                "FB-SH",
+                14,
+                53
+              ],
+              "side": 1,
+              "vertex_score": 0.230769,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "e722c5dd1f3212beed43fbbed68cea132e283bc05a686b6bfa0c5eb68fdbe55b"
+            },
+            {
+              "key": [
+                "Map 6",
+                "FB-SH",
+                14,
+                54
+              ],
+              "side": 4,
+              "vertex_score": 0.230769,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "7be1252d5afdaa9a6464f010fbf33d065711c52fd77a41670426a2c3afac33ea"
+            }
+          ]
+        },
+        "2": {
+          "retained": {
+            "source_key": [
+              "Map 6",
+              "FB-SH",
+              15,
+              53
+            ],
+            "source_side": 5,
+            "target_key": [
+              "Map 6",
+              "FB-SH",
+              14,
+              53
+            ],
+            "target_side": 2,
+            "type": "Track"
+          },
+          "proof": [
+            "curved",
+            {
+              "first": {
+                "x": 47,
+                "slope": 0.6000000000000001,
+                "dash_lengths": [
+                  6,
+                  5,
+                  5
+                ],
+                "gaps": [
+                  4,
+                  5,
+                  5
+                ],
+                "score": 44
+              },
+              "opposite": {
+                "x": 48,
+                "slope": -0.30000000000000004,
+                "dash_lengths": [
+                  7,
+                  6,
+                  1
+                ],
+                "gaps": [
+                  5,
+                  5,
+                  6
+                ],
+                "score": 34
+              },
+              "sha256": "e1a3cc7a8e1b06665356c176014cfdce9a7ee65ec271234cdc03c96d5100296b"
+            },
+            {
+              "first": {
+                "x": 28,
+                "slope": 0.20000000000000018,
+                "dash_lengths": [
+                  7,
+                  6,
+                  1
+                ],
+                "gaps": [
+                  5,
+                  5,
+                  6
+                ],
+                "score": 34
+              },
+              "opposite": {
+                "x": 27,
+                "slope": -0.6000000000000001,
+                "dash_lengths": [
+                  6,
+                  5,
+                  5
+                ],
+                "gaps": [
+                  4,
+                  5,
+                  5
+                ],
+                "score": 44
+              },
+              "sha256": "09913f857717309ef016b53c04c49644fc0a0eeeb34c27f7dc4d10510fc7adcd"
+            }
+          ]
+        },
+        "3": {
+          "approaches": [
+            {
+              "key": [
+                "Map 6",
+                "FB-SH",
+                14,
+                53
+              ],
+              "side": 3,
+              "vertex_score": 0.153846,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "8f5be9042511f484305650d271182bbd869a7151dae9c99844abd11a978d0e6b"
+            },
+            {
+              "key": [
+                "Map 6",
+                "FB-SH",
+                15,
+                52
+              ],
+              "side": 0,
+              "vertex_score": 0.153846,
+              "visible_stroke": false,
+              "possible_ferry": false,
+              "native_approach_sha256": "d972fb31c70c9788372337bf9fde3996c1ce24253a6ba49133c6842d7079988d"
+            }
+          ]
+        },
+        "4": {
+          "new": {
+            "source_key": [
+              "Map 6",
+              "FB-SH",
+              14,
+              53
+            ],
+            "source_side": 4,
+            "target_key": [
+              "Map 6",
+              "FB-SH",
+              14,
+              52
+            ],
+            "target_side": 1,
+            "type": "Track"
+          },
+          "proof": [
+            "track",
+            {
+              "intercept": 25,
+              "slope": -0.08157894736842097,
+              "ink": 19,
+              "dash_lengths": [
+                [
+                  6,
+                  6,
+                  4
+                ],
+                [
+                  7,
+                  7,
+                  3
+                ]
+              ],
+              "gap_lengths": [
+                [
+                  6,
+                  6
+                ],
+                [
+                  1,
+                  5,
+                  5
+                ]
+              ],
+              "sha256": "b90c22a4d51643ed40790a1cd43724cecc2ab4cf4eb12988bdf11731d60da569"
+            },
+            {
+              "intercept": 49,
+              "slope": -0.08157894736842097,
+              "ink": 19,
+              "dash_lengths": [
+                [
+                  3,
+                  7,
+                  7
+                ],
+                [
+                  4,
+                  6,
+                  6
+                ]
+              ],
+              "gap_lengths": [
+                [
+                  5,
+                  5,
+                  1
+                ],
+                [
+                  6,
+                  6
+                ]
+              ],
+              "sha256": "2a4dab9b248b663ae285ebeb962c6a85ecb4e2424277d674d2e68755f8d6743c"
+            }
+          ]
+        },
+        "5": {
+          "approaches": [
+            {
+              "key": [
+                "Map 6",
+                "FB-SH",
+                14,
+                53
+              ],
+              "side": 5,
+              "vertex_score": 0.230769,
+              "visible_stroke": true,
+              "possible_ferry": false,
+              "native_approach_sha256": "39abd16b73dd42559857e0b01744d36769dc9fd5c64c3d0e9860212089b28e51"
+            },
+            {
+              "key": [
+                "Map 6",
+                "FB-SH",
+                13,
+                52
+              ],
+              "side": 2,
+              "vertex_score": 0.230769,
+              "visible_stroke": true,
+              "possible_ferry": false,
+              "native_approach_sha256": "a799fb997bc69025d8c6551614a0f5d6c119572e8098dbe45e99d0fae140e8c4"
+            }
+          ]
+        }
+      },
+      "settlement_artwork_sha256": "a597dddb333591389ad9add72b5509d34e0950c44db42398d4bbdd58550498f0"
+    }
+  ]
+}

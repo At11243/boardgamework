@@ -7,6 +7,27 @@ MULTI_SHIP_CODES = {"DEF", "FAS", "GBF", "MLF", "MSF", "NSP", "RF", "RSP", "SSF"
 WATCHER_YEAR_DRMS = (0, 1, 1, 1, 2, 2, 1)
 
 
+def floatplane_leg(ships, entered, previous_entries):
+    if (not isinstance(ships, list) or not ships or any(not isinstance(uid, str) or not uid for uid in ships)
+            or len(set(ships)) != len(ships) or type(entered) is not int or entered < 1
+            or type(previous_entries) is not int or previous_entries < 0):
+        raise ValueError("Floatplane scouting requires reviewed Code F ships and a leg entering a sea zone.")
+    total = entered + previous_entries
+    fuel = 2 * ((total + 3) // 4 - (previous_entries + 3) // 4)
+    return {"ships": ships, "previous_entries": previous_entries, "fuel": fuel}
+
+
+def floatplane_coverage(rows, group, window, zone, members):
+    return sorted({uid for row in rows if row["group_id"] == group and row["window"] == window
+                   and row.get("floatplane_search")
+                   and zone in [name.strip().upper() for name in row["zones"][int(not row["before_group"]["port"]):]]
+                   for uid in row["floatplane_search"]["ships"] if uid in members})
+
+
+def floatplane_drm(ships):
+    return 2 if len(ships) >= 3 else int(bool(ships))
+
+
 def coastal_watcher_result(year, month, zone, sea, german, modifier, value):
     """R16a 9.I.9 and C16 pp19–20."""
     if (type(year) is not int or not 1939 <= year <= 1945 or type(month) is not int or not 1 <= month <= 12
@@ -54,12 +75,12 @@ class CoastalWatchContacts:
                                  if key[1] != group or all(visited == zone for visited in zones)}
                 if row["cost"] > 0:
                     self.legs[group] = entry
-        elif kind in ("naval_reorganize", "naval_ras"):
+        elif kind in ("naval_reorganize", "naval_division_split", "naval_ras"):
             row = entry["payload"]
             prior = row["before_groups"]
             for group in prior:
                 self.legs.pop(group, None)
-            if kind == "naval_reorganize":
+            if kind in ("naval_reorganize", "naval_division_split"):
                 inherited = {side: zone for (side, group), zone in self.contacts.items() if group in prior}
                 self.contacts = {key: zone for key, zone in self.contacts.items() if key[1] not in prior}
                 for group in row["after_groups"]:

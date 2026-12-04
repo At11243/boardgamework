@@ -7,7 +7,9 @@ from heapq import heappop, heappush
 from math import ceil
 
 from rules.foundations import to_fraction
+from rules.engineering import BRIDGE_OPERATIONS, BRIDGE_SABOTAGE, ENGINEERING_EVENT, IMMEDIATE_BRIDGE_OPERATIONS
 from rules.infrastructure_strike import is_yard_strike
+from rules.naval_gunfire import recorded_bombardments
 from rules.rail_capacity import CAPACITY_EVENT, SOVIET_FACTORY_EVACUATION, SOVIET_RAIL_CAPTURE, SOVIET_RAIL_TRANSFER
 
 
@@ -99,6 +101,7 @@ class RailState:
 
     def __init__(self, entries, turn):
         self.breaks, self.gauges, self.bridges, self.turn_starts = {}, {}, {}, {}
+        self.bridge_works = {}
         self.yard_breaks = set()
         for entry in entries:
             kind, payload = entry["kind"], entry.get("payload", {})
@@ -106,12 +109,22 @@ class RailState:
                 self.note_turn(payload["after_turn"])
             if kind == "infrastructure_strike" and payload["target_kind"] == "rail" and payload["hits"]:
                 self.breaks[tuple(payload["site"])] = {"operation": "break"}
+            if kind == "naval_gunfire":
+                for attack in recorded_bombardments(payload):
+                    if attack["target"] == "rail" and attack["hits"]:
+                        self.breaks[tuple(attack["site"])] = {"operation": "break"}
             if kind == PARTISAN_ACTION and payload.get("outcome") == "rail_hit":
                 self.breaks[tuple(payload["site"])] = {"operation": "break"}
             if is_yard_strike(entry) and payload["yard_break"] and tuple(payload["window"][:2]) == player_window(turn):
                 self.yard_breaks.add(tuple(payload["site"]))
             if kind == "yard_repair" and tuple(payload["window"][:2]) == player_window(turn):
                 self.yard_breaks.discard(tuple(payload["site"]))
+            if (kind == ENGINEERING_EVENT and payload["operation"] in BRIDGE_OPERATIONS
+                    and (payload["operation"] != BRIDGE_SABOTAGE or payload["success"])):
+                edge = frozenset((tuple(payload["site"]), tuple(payload["end"])))
+                self.bridge_works[edge] = payload
+                for line in payload["rail_lines"]:
+                    self.bridges[rail_segment(tuple(payload["site"]), tuple(payload["end"]), line)] = payload
             if kind != "rail_work":
                 continue
             operation = payload["operation"]
@@ -129,6 +142,20 @@ class RailState:
 
     def ready(self, record):
         return self.turn_starts.get(record["side"], (0, 0)) > tuple(record["window"][:2])
+
+    def bridge_condition(self, row, *, railway=False):
+        if row is None:
+            return None
+        if "bridge_class" not in row:
+            return row.get("bridge")
+        pending = row["operation"] not in IMMEDIATE_BRIDGE_OPERATIONS and not self.ready(row)
+        hits = row.get("available_hits", row["prior_hits"]) if pending else row["hits"]
+        connected = row.get("available_connected", row["prior_connected"]) if pending else row["connected"]
+        if row["bridge_class"] == "minor" and hits or hits == 3:
+            return "soviet_major" if row["bridge_class"] == "soviet_major" else "destroyed"
+        if railway and not connected:
+            return "disconnected"
+        return "partial" if hits else "intact"
 
     def hex_break(self, key):
         if key in self.yard_breaks:
@@ -156,7 +183,10 @@ class RailState:
         reason = self.hex_break(a) or self.hex_break(b)
         if reason:
             return RailUse(stage, gauge, reason, reason, movement_cost=price)
-        bridge = self.bridges.get(key, {}).get("bridge", printed_bridge)
+        bridge = self.bridge_condition(self.bridges.get(key), railway=True) or printed_bridge
+        if bridge == "disconnected":
+            reason = "The railway has not been reconnected to the bridge."
+            return RailUse(stage, gauge, reason, reason, movement_cost=price)
         if crossing == "prohibited":
             reason = "High Mountain hexside blocks the supported rail crossing."
             return RailUse(stage, gauge, reason, reason, movement_cost=price)

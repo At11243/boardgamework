@@ -1,0 +1,2749 @@
+{
+  "source": "native_ob_broad_mediterranean_routes_1_20261203",
+  "scope": "Mediterranean ferry, coastal road, and Balkan and Anatolian railway native cases, independently read candidate records with multiple unfinished components. No opening setup or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29626,
+    "terrain_verified": 30769,
+    "details_verified": 29877,
+    "transport_verified": 31046
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29627,
+    "terrain_verified": 30787,
+    "details_verified": 29886,
+    "transport_verified": 31050
+  },
+  "remaining_playable": 4675,
+  "edits": [
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        45,
+        44
+      ],
+      "reference": "MN-OE:2301",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\read-301.png",
+      "native_panel_sha256": "5e6e80d8f04c13a873e970c14e7fc3ac211213b084bcd674212104448d47eee1",
+      "native_context": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\context-301.png",
+      "native_context_sha256": "ad76f402d43d2e6e6bb9a9a3773838b4e65f17c0cff1cc2f979aa5866d14e53a",
+      "native_observation": "Diakofti is the diamond and plain Small Port anchor on the olive island of Kythira. Ferries cross northeast and east.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            44,
+            45
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            45,
+            45
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OD",
+            46,
+            45
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OD",
+            46,
+            44
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            45,
+            43
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            44,
+            44
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Greece"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Diakofti"
+        },
+        "settlement_component_verification_source": "native_ob_broad_mediterranean_routes_1_20261203",
+        "port": {
+          "facilities": "Unknown",
+          "anchorage": "Unknown",
+          "shipbuilding_capacity": null,
+          "type": "Small Port",
+          "name": "Diakofti",
+          "naval_base_type": null
+        },
+        "port_component_verification_source": "native_ob_broad_mediterranean_routes_1_20261203",
+        "water_body": "Sea",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_mediterranean_routes_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_mediterranean_routes_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        29,
+        45
+      ],
+      "reference": "MN-OE:2417",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\read-302.png",
+      "native_panel_sha256": "9e87ae68583c1bac267ad0e17bf0318659729b03737f303346687c2fc4a4a8d6",
+      "native_context": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\context-302.png",
+      "native_context_sha256": "eb13a52516fe6482fe8a4553ebd98d99382231a40a7cfac7db8aeed543219df4",
+      "native_observation": "Volos is the open Large Town ring with a dashed General Port enclosure. North and southwest roads are smooth divided gray, a black barred railway enters northwest, and a ferry crosses southeast.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            28,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            29,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            30,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            30,
+            45
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            29,
+            44
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            28,
+            45
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Greece"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Large Town",
+          "name": "Volos"
+        },
+        "settlement_component_verification_source": "native_ob_broad_mediterranean_routes_1_20261203",
+        "port": {
+          "facilities": "Unknown",
+          "anchorage": "Unknown",
+          "shipbuilding_capacity": null,
+          "type": "General Port",
+          "name": "Volos",
+          "naval_base_type": null
+        },
+        "port_component_verification_source": "native_ob_broad_mediterranean_routes_1_20261203",
+        "water_body": "Sea",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_mediterranean_routes_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_mediterranean_routes_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        23,
+        46
+      ],
+      "reference": "MN-OE:2523",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\read-303.png",
+      "native_panel_sha256": "7b6d584f2a09eb969076e9e61188c8a269ec75b1725c14298e78c8b4dba62859",
+      "native_context": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\context-303.png",
+      "native_context_sha256": "d1e0c1dbedd1da01737f99fa810f71b2a9186f23541cc2b91e1bcf4dfdb2439c",
+      "native_observation": "The Kalamaria diamond lies on the pale shore, separate from the city and port to the north. The smooth road crosses northeast and southeast; the ferry is a separate coastal trace.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            22,
+            47
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            23,
+            47
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            24,
+            47
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            24,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            23,
+            45
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            22,
+            46
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Greece"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Kalamaria"
+        },
+        "settlement_component_verification_source": "native_ob_broad_mediterranean_routes_1_20261203",
+        "water_body": "Sea",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_mediterranean_routes_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_mediterranean_routes_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        45,
+        72
+      ],
+      "reference": "MN-PE:2101",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\read-304.png",
+      "native_panel_sha256": "3504955daba8b177bb57338b079899c4407fcb27af741029aa6fc4853148adf1",
+      "native_context": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\context-304.png",
+      "native_context_sha256": "cab53b2d333106ce5674e2db7e645674c4b21f39fb23d0369393c27216f870af",
+      "native_observation": "The slope above Kemer is olive Hill terrain with internal brown coastal-cliff strokes. The road runs northeast–southeast. Kemer lies in the next southeastern cell.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            44,
+            73
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            45,
+            73
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-PD",
+            46,
+            73
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-PD",
+            46,
+            72
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            45,
+            71
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            44,
+            72
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Turkey"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_mediterranean_routes_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_mediterranean_routes_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        14,
+        53
+      ],
+      "reference": "FB-PE:0208",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\read-305.png",
+      "native_panel_sha256": "68684ef433a1f3d3e5fc285c9ad21bf2aff89215e5c4e3154112452d873fbb56",
+      "native_context": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\context-305.png",
+      "native_context_sha256": "c84654a3a83a49da352081081a2cb983410ccb39687b51bb763fcddff3044b1f",
+      "native_observation": "Sâedinenie is the diamond amid the angular blue Waterways texture. The black single barred rail crosses northeast and southeast, apart from the blue channels on the eastern half.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            13,
+            53
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            14,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            15,
+            53
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            15,
+            52
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            14,
+            52
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            13,
+            52
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "SA",
+        "starting_nation": "Bulgaria"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Sâedinenie"
+        },
+        "settlement_component_verification_source": "native_ob_broad_mediterranean_routes_1_20261203",
+        "terrain": [
+          "Waterways"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_mediterranean_routes_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_mediterranean_routes_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        20,
+        35
+      ],
+      "reference": "MN-OE:1426",
+      "before": {
+        "weather_zone": "NW",
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          }
+        },
+        "starting_nation": "Albania",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          },
+          "0": {
+            "border": "International Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 306,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        19,
+        34
+      ],
+      "reference": "MN-OE:1327",
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Albania"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "International Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 306,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        19,
+        35
+      ],
+      "reference": "MN-OE:1427",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\read-306.png",
+      "native_panel_sha256": "14bb42ab2e23f84a4fe7dce891cdb22a95a754f4e7c84e8402f2c8ef9fa1ef7c",
+      "native_context": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\context-306.png",
+      "native_context_sha256": "931ba8b30780ea7a4c9ca935815de70c6667dd71e7f595b5033de2da5a40d344",
+      "native_observation": "Lushnja is the diamond amid the angular blue Waterways texture. The thick mapped international boundary follows west and southwest. A black single barred railway crosses northwest, a separate rail continues southwest and the paved road leaves east.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            18,
+            36
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            19,
+            36
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            20,
+            36
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            20,
+            35
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            19,
+            34
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            18,
+            35
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Albania"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "border": "International Border"
+          },
+          "4": {
+            "border": "International Border"
+          }
+        },
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Lushnja"
+        },
+        "settlement_component_verification_source": "native_ob_broad_mediterranean_routes_1_20261203",
+        "terrain": [
+          "Waterways"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_mediterranean_routes_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_mediterranean_routes_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PD",
+        47,
+        62
+      ],
+      "reference": "MN-PD:1149",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\read-307.png",
+      "native_panel_sha256": "16684c8c39eeb213a5c3e062a635bd97edd95de92fb1d8ae539a9511441aca4d",
+      "native_context": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\context-307.png",
+      "native_context_sha256": "580e4ccd86345edffd5b96d58084c69abbcb19d76fd34a03b38a3f20a5cc0e4f",
+      "native_observation": "This part of Rhodes is an olive wooded slope with brown cliff strokes on the inland side of the shoreline. The smooth tarmac runs between the northeast and west faces. The Mondithos diamond lies outside the west face.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-PD",
+            46,
+            63
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-PD",
+            47,
+            63
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-PD",
+            48,
+            63
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-PD",
+            48,
+            62
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-PD",
+            47,
+            61
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-PD",
+            46,
+            62
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Italy"
+      },
+      "patch": {
+        "water_body": "Sea",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_mediterranean_routes_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_mediterranean_routes_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        3,
+        36
+      ],
+      "reference": "MN-OE:1543",
+      "before": {
+        "weather_zone": "MW",
+        "hexsides": {
+          "3": {
+            "border": "International Border"
+          }
+        },
+        "starting_nation": "Serbia"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "border": "International Border"
+          },
+          "5": {
+            "border": "International Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 308,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        2,
+        36
+      ],
+      "reference": "MN-OE:1544",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\read-308.png",
+      "native_panel_sha256": "3e6f0be09ddb8850af71930d508c8a01cfc6e95b1744c2c6149c69d6a4cdc4d1",
+      "native_context": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\context-308.png",
+      "native_context_sha256": "dffc21c3a7d4e74f19d2d9cd9d2c7f8e98bdcefc80ccb8c06f322ea27c5a3afb",
+      "native_observation": "The wooded hills west of the Srebrenica ring carry a smooth paved road east and northwest. A thick international border matches the southeastern face beside the river.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            1,
+            36
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            2,
+            37
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            3,
+            36
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            3,
+            35
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            2,
+            35
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            1,
+            35
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Croatia"
+      },
+      "patch": {
+        "hexsides": {
+          "2": {
+            "border": "International Border"
+          }
+        },
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_mediterranean_routes_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        2,
+        47
+      ],
+      "reference": "MN-OE:2644",
+      "before": {
+        "weather_zone": "CC",
+        "hexsides": {
+          "5": {
+            "border": "Future Border"
+          },
+          "2": {
+            "border": "International Border"
+          }
+        },
+        "starting_nation": "Serbia"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "Future Border"
+          },
+          "2": {
+            "border": "International Border"
+          },
+          "4": {
+            "border": "Future Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 309,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        2,
+        46
+      ],
+      "reference": "MN-OE:2544",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\read-309.png",
+      "native_panel_sha256": "e3bc3da0b22710c3cad3a8809c4ca3e971679aa380119efc4930d6ae70efa459",
+      "native_context": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\context-309.png",
+      "native_context_sha256": "33953bb7749983c45fcf570a793650b1c6a87f3b0cbfc25043535de5b073a7e5",
+      "native_observation": "The woodland hills west of the Negotin diamond carry a square-dashed future border on the east face. The southeastern side is close to the future markings and the railway is farther east.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            1,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            2,
+            47
+          ],
+          "existing_positive": {
+            "border": "Future Border"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            3,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            3,
+            45
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            2,
+            45
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            1,
+            45
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Serbia"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "Future Border"
+          }
+        },
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_mediterranean_routes_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        7,
+        45
+      ],
+      "reference": "MN-OE:2439",
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Serbia",
+        "hexsides": {
+          "1": {
+            "border": "Future Border"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "Future Border"
+          },
+          "2": {
+            "border": "Future Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 310,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        8,
+        46
+      ],
+      "reference": "MN-OE:2538",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\read-310.png",
+      "native_panel_sha256": "1b78f5978e3924df6c0c500eafcee4a373b8d66b32dbcaebd0e4ebbee724c1e4",
+      "native_context": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\context-310.png",
+      "native_context_sha256": "37a3953e8c666f7e7b46c1f854d1b39298c3c08a846a03e7a797201e47d7f856",
+      "native_observation": "The olive woodland hills north of Pirot carry a single black barred railway between the northwest and east faces. Square future-border marks track the west and northwest edges.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            7,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            8,
+            47
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            9,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            9,
+            45
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            8,
+            45
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            7,
+            45
+          ],
+          "existing_positive": {
+            "border": "Future Border"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Yugoslavia"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "Future Border"
+          }
+        },
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_mediterranean_routes_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-PE",
+        14,
+        54
+      ],
+      "reference": "FB-PE:0308",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\read-311.png",
+      "native_panel_sha256": "85cfdfdc2cf368349ac0a49e30ebf88b20380b98ce9d9a2585e77f088dbb1510",
+      "native_context": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\context-311.png",
+      "native_context_sha256": "91e81b7f9011e238247de8cd2a18ad8ee4825e1546d3e9c6e3db142f797f776c",
+      "native_observation": "The Skutare diamond sits on pale plain, with a black double barred railway east and southwest and a dashed Track northeast. The river pattern around the southern faces is independent.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            13,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            14,
+            55
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            15,
+            54
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            15,
+            53
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            14,
+            53
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "FB-PE",
+            13,
+            53
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "SA",
+        "starting_nation": "Bulgaria"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Skutare"
+        },
+        "settlement_component_verification_source": "native_ob_broad_mediterranean_routes_1_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_mediterranean_routes_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_mediterranean_routes_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        20,
+        46
+      ],
+      "reference": "MN-OE:2526",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\read-312.png",
+      "native_panel_sha256": "27e17d84f172d4f465e6ca6ceebb84320ec6552ada0d2d26473326d37ff96fee",
+      "native_context": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\context-312.png",
+      "native_context_sha256": "c4e05cc086e5e73f8c573d49332676ac96ef389024510fdb6c4afbaaf744c2c3",
+      "native_observation": "Idomeni is the diamond on pale clear ground. The double barred railway through its northwest and southwest faces matches the saved paired route. The Axios and the fortified international boundary need paired waterway and detail review.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            19,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            20,
+            47
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            21,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            21,
+            45
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            20,
+            45
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            19,
+            45
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Greece",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Idomeni"
+        },
+        "settlement_component_verification_source": "native_ob_broad_mediterranean_routes_1_20261203",
+        "terrain": [
+          "Clear"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_mediterranean_routes_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PD",
+        47,
+        69
+      ],
+      "reference": "MN-PD:1849",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\read-313.png",
+      "native_panel_sha256": "e5cb80a48adb50b49e0f35fa375eabd0ae819bb34117a0c0cda65e1f30dc20e2",
+      "native_context": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\context-313.png",
+      "native_context_sha256": "60aa712832b978f88c2c953bcd0579883bf2ede7db5d7023c5afa16afa8880f3",
+      "native_observation": "Demre is the diamond on a pale coastal strip under olive slopes. A brown cliff band runs transverse to the side boundaries with coastal roads crossing west and east, and the north road runs by the north vertex.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-PD",
+            46,
+            70
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-PD",
+            47,
+            70
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-PD",
+            48,
+            70
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-PD",
+            48,
+            69
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-PD",
+            47,
+            68
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-PD",
+            46,
+            69
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Turkey"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Demre"
+        },
+        "settlement_component_verification_source": "native_ob_broad_mediterranean_routes_1_20261203",
+        "water_body": "Sea",
+        "terrain": [
+          "Hills"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_mediterranean_routes_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_mediterranean_routes_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-PE",
+        35,
+        68
+      ],
+      "reference": "MN-PE:1711",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\read-314.png",
+      "native_panel_sha256": "ee5024b1d39f2fc0a41ae19ef2fa47ec9d2c56f271a56ecfbb5b9f638fa2b9de",
+      "native_context": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\context-314.png",
+      "native_context_sha256": "c4fc5955c428a06dede9abca6be74e73ccc526a7c51a633244bed30137c8f7b9",
+      "native_observation": "Usak is the open Large Town ring in pale terrain with scattered Steppe tufts. A single barred black railway crosses southwest and east. Smooth gray roads head northwest and east.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            34,
+            69
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            35,
+            69
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            36,
+            69
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            36,
+            68
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            35,
+            67
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-PE",
+            34,
+            68
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Turkey"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Large Town",
+          "name": "Usak"
+        },
+        "settlement_component_verification_source": "native_ob_broad_mediterranean_routes_1_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_mediterranean_routes_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_mediterranean_routes_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": true
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-QD",
+        47,
+        97
+      ],
+      "reference": "MN-QD:1649",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\read-315.png",
+      "native_panel_sha256": "ebd3e908f16e37342e36599c6ab3b4efd8bb53a1abbc37fb0c30f53f2a885a71",
+      "native_context": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\context-315.png",
+      "native_context_sha256": "eb0582b956dd8f6c0869f4f4267e55f8d2533e6a1c3168b9347f64aeecbeaf1c",
+      "native_observation": "Aleppo's crosshatched Major City footprint overlays pale grass tufts. Black single barred railway crosses northwest, east and southwest, and a dashed Track crosses west.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-QD",
+            46,
+            98
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-QD",
+            47,
+            98
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-QD",
+            48,
+            98
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-QD",
+            48,
+            97
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-QD",
+            47,
+            96
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-QD",
+            46,
+            97
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "starting_nation": "Syria"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Major City",
+          "name": "Aleppo"
+        },
+        "settlement_component_verification_source": "native_ob_broad_mediterranean_routes_1_20261203",
+        "terrain": [
+          "Steppe"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_mediterranean_routes_1_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_broad_mediterranean_routes_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_mediterranean_routes_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        14,
+        41
+      ],
+      "reference": "MN-OE:2032",
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Yugoslavia",
+        "hexsides": {
+          "5": {
+            "border": "Future Border",
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "Future Border",
+            "waterway": "Minor River"
+          },
+          "4": {
+            "border": "Future Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 316,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        15,
+        40
+      ],
+      "reference": "MN-OE:1931",
+      "before": {
+        "weather_zone": "MW",
+        "hexsides": {
+          "3": {
+            "border": "Future Border"
+          },
+          "4": {
+            "border": "Future Border"
+          }
+        },
+        "starting_nation": "Yugoslavia"
+      },
+      "patch": {
+        "hexsides": {
+          "3": {
+            "border": "Future Border"
+          },
+          "4": {
+            "border": "Future Border"
+          },
+          "5": {
+            "border": "Future Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 316,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        13,
+        39
+      ],
+      "reference": "MN-OE:1833",
+      "before": {
+        "weather_zone": "MW",
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "border": "Internal Border"
+          },
+          "4": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "1": {
+            "border": "Internal Border"
+          }
+        },
+        "starting_nation": "Yugoslavia"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "border": "Internal Border"
+          },
+          "4": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "1": {
+            "border": "Internal Border"
+          },
+          "2": {
+            "border": "International Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 316,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        14,
+        40
+      ],
+      "reference": "MN-OE:1932",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\read-316.png",
+      "native_panel_sha256": "196f8479a26e51b1615b90b24ce506ce83a09c3c629f719d5a079f27cc4964f2",
+      "native_context": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\context-316.png",
+      "native_context_sha256": "251fb57be50871f0835420dd6d74b65de74d244d638b328584fe686ab46daedd",
+      "native_observation": "Dark olive Sar Mountains terrain surrounds this route-free cell. An international border lies across the northwest face and square future-border marks follow the east and southeast faces. The associated waterway remains open.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            13,
+            40
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            14,
+            41
+          ],
+          "existing_positive": {
+            "border": "Future Border"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            15,
+            40
+          ],
+          "existing_positive": {
+            "border": "Future Border"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            15,
+            39
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            14,
+            39
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            13,
+            39
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "MW",
+        "starting_nation": "Yugoslavia"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "Future Border"
+          },
+          "2": {
+            "border": "Future Border"
+          },
+          "5": {
+            "border": "International Border"
+          }
+        },
+        "terrain": [
+          "Mountain"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_mediterranean_routes_1_20261203",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_ob_broad_mediterranean_routes_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        24,
+        45
+      ],
+      "reference": "MN-OE:2422",
+      "before": {
+        "weather_zone": "MW",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Greece",
+        "hexsides": {
+          "4": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          }
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "border": "Internal Border",
+            "waterway": "Minor River"
+          },
+          "3": {
+            "border": "International Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 317,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        25,
+        44
+      ],
+      "reference": "MN-OE:2321",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\read-317.png",
+      "native_panel_sha256": "349488011454118d48bb7820d2eb0c2c18b73d71de593475ab1496b622ce83b0",
+      "native_context": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\context-317.png",
+      "native_context_sha256": "e282141e93d91e9728d73cedc275e935a5566e32de7dcece8e73d782155ae590",
+      "native_observation": "The Leptokarya diamond is on the shore below the dark olive body of Mount Olympus. The black double-barred railway crosses northeast and southeast. The thick international line coincides with the northeast face.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            24,
+            45
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            25,
+            45
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            26,
+            45
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            26,
+            44
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            25,
+            43
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            24,
+            44
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "NW",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Greece"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "border": "International Border"
+          }
+        },
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Leptokarya"
+        },
+        "settlement_component_verification_source": "native_ob_broad_mediterranean_routes_1_20261203",
+        "water_body": "Sea",
+        "terrain": [
+          "Mountain"
+        ],
+        "surface": "Mixed land/water",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_mediterranean_routes_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        19,
+        45
+      ],
+      "reference": "MN-OE:2427",
+      "before": {
+        "weather_zone": "CC",
+        "hexsides": {
+          "4": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Yugoslavia"
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "border": "International Border",
+            "waterway": "Minor River"
+          },
+          "5": {
+            "waterway": "Minor River"
+          },
+          "3": {
+            "border": "International Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 318,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 11",
+        "MN-OE",
+        20,
+        45
+      ],
+      "reference": "MN-OE:2426",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\read-318.png",
+      "native_panel_sha256": "d4918104e5c0b5979045d08a1d28486f84c5acecf6c402031d4d408bc6402a52",
+      "native_context": "tmp\\map_broad_native\\group-water-candidates-mediterranean\\context-318.png",
+      "native_context_sha256": "a8089c3a2787b7587831853f3112ed4f28ec33a79502a939cde3bb8b81e41427",
+      "native_observation": "Dark olive mountain terrain contains part of an offset future-border trace. A thick international line follows the northeast boundary. The empty transport cell is independent of the river and railway beyond its east face.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            19,
+            45
+          ],
+          "existing_positive": {
+            "border": "International Border"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            20,
+            46
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            21,
+            45
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            21,
+            44
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            20,
+            44
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 11",
+            "MN-OE",
+            19,
+            44
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "starting_nation": "Greece",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "border": "International Border"
+          }
+        },
+        "terrain": [
+          "Mountain"
+        ],
+        "surface": "Land",
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_ob_broad_mediterranean_routes_1_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    }
+  ],
+  "connections_added": [
+    {
+      "source_key": [
+        "Map 11",
+        "MN-OE",
+        23,
+        46
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 11",
+        "MN-OE",
+        22,
+        47
+      ],
+      "target_side": 3,
+      "type": "Tarmac Road",
+      "source_reference": "MN-OE:2523",
+      "target_reference": "MN-OE:2624",
+      "review_case": 303
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        14,
+        53
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        13,
+        53
+      ],
+      "target_side": 3,
+      "type": "Low Capacity Railway",
+      "source_reference": "FB-PE:0208",
+      "target_reference": "FB-PE:0209",
+      "review_case": 305
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        14,
+        53
+      ],
+      "source_side": 2,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        15,
+        53
+      ],
+      "target_side": 5,
+      "type": "Low Capacity Railway",
+      "source_reference": "FB-PE:0208",
+      "target_reference": "FB-PE:0207",
+      "review_case": 305
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-OE",
+        19,
+        35
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 11",
+        "MN-OE",
+        18,
+        35
+      ],
+      "target_side": 2,
+      "type": "Low Capacity Railway",
+      "source_reference": "MN-OE:1427",
+      "target_reference": "MN-OE:1428",
+      "review_case": 306
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PD",
+        47,
+        62
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 11",
+        "MN-PD",
+        46,
+        63
+      ],
+      "target_side": 3,
+      "type": "Tarmac Road",
+      "source_reference": "MN-PD:1149",
+      "target_reference": "MN-PD:1250",
+      "review_case": 307
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PD",
+        47,
+        62
+      ],
+      "source_side": 4,
+      "target_key": [
+        "Map 11",
+        "MN-PD",
+        47,
+        61
+      ],
+      "target_side": 1,
+      "type": "Tarmac Road",
+      "source_reference": "MN-PD:1149",
+      "target_reference": "MN-PD:1049",
+      "review_case": 307
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-OE",
+        2,
+        36
+      ],
+      "source_side": 1,
+      "target_key": [
+        "Map 11",
+        "MN-OE",
+        2,
+        37
+      ],
+      "target_side": 4,
+      "type": "Tarmac Road",
+      "source_reference": "MN-OE:1544",
+      "target_reference": "MN-OE:1644",
+      "review_case": 308
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-OE",
+        8,
+        46
+      ],
+      "source_side": 5,
+      "target_key": [
+        "Map 11",
+        "MN-OE",
+        7,
+        45
+      ],
+      "target_side": 2,
+      "type": "Low Capacity Railway",
+      "source_reference": "MN-OE:2538",
+      "target_reference": "MN-OE:2439",
+      "review_case": 310
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        14,
+        54
+      ],
+      "source_side": 0,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        13,
+        54
+      ],
+      "target_side": 3,
+      "type": "Track",
+      "source_reference": "FB-PE:0308",
+      "target_reference": "FB-PE:0309",
+      "review_case": 311
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "FB-PE",
+        14,
+        54
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 11",
+        "FB-PE",
+        15,
+        53
+      ],
+      "target_side": 0,
+      "type": "High Capacity Railway",
+      "source_reference": "FB-PE:0308",
+      "target_reference": "FB-PE:0207",
+      "review_case": 311
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-PE",
+        35,
+        68
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 11",
+        "MN-PE",
+        36,
+        68
+      ],
+      "target_side": 0,
+      "type": "Low Capacity Railway",
+      "source_reference": "MN-PE:1711",
+      "target_reference": "MN-PE:1710",
+      "review_case": 314
+    },
+    {
+      "source_key": [
+        "Map 11",
+        "MN-QD",
+        47,
+        97
+      ],
+      "source_side": 3,
+      "target_key": [
+        "Map 11",
+        "MN-QD",
+        48,
+        97
+      ],
+      "target_side": 0,
+      "type": "Low Capacity Railway",
+      "source_reference": "MN-QD:1649",
+      "target_reference": "MN-QD:1648",
+      "review_case": 315
+    }
+  ],
+  "backup": "mapping_backups\\before-broad-mediterranean-routes-1-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 11.FBMNMKx.png": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+  },
+  "input_sha256": {
+    "map_terrain.json": "4243d184cb4ee8f8fd9f953827d067147b2863229985c647facc2782bd7a27f5",
+    "map_transport.json": "72ef982155a954473434d92053528a21bb47ad37d7ef4c1f3917892f98b9044c",
+    "AI\\verification-queue.json": "8c479ba328eb627c341a515da1b0284750efddcaf080bc39395affec97f637e8",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "6a4ec548b20b9fea36317d55947d31a29a2c7172fc7d8b26acff81181ceabac9",
+    "map_transport.json": "3fe0df03d015368534d1cf7f542c53a2bb5caf508528a3cefdcd269b108d2570",
+    "AI\\verification-queue.json": "fc551d9f37f959b13731f6492a6343b3e404096774135ad82a9221b5654550bb"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "MN-OE:2301": "The northeast ferry meets a prior approved omission.",
+    "MN-OE:2417": "The smooth southwest road meets an earlier approved gravel classification.",
+    "MN-OE:2523": "The ferry and smooth southeasterly road share a side with earlier approvals. Additional western ferry handling remains open.",
+    "MN-PE:2101": "The mapped road crosses southeast. The earlier saved southwest road does not have a separate corresponding printed route.",
+    "FB-PE:0208": "The Stryama channel alignment around the east and south faces remains open.",
+    "MN-OE:1427": "The southwest railway heading toward Fieri meets an approved omission.",
+    "MN-PD:1149": "The offshore ferry runs near the northwest boundary and approaches the west vertex. Its crossing ownership requires independent review.",
+    "MN-OE:1544": "The verified northwest connection is classified as railway. This panel shows smooth tarmac; the southeastern blue river needs its separate paired ruling.",
+    "MN-OE:2544": "The saved railway lies outside this target. The southeastern future frontier is offset from the line into a protected opposite review.",
+    "MN-OE:2538": "The protected eastern route is filed as Tarmac but the printed symbol is single barred railway. Other future-border faces meet earlier approvals.",
+    "FB-PE:0308": "Evros and Stryama detail ownership and mapped navigability remain open.",
+    "MN-OE:2526": "The northeast fortification drawing and the river/trench junctions need paired source reconciliation.",
+    "MN-PD:1849": "The paved west approach meets an older approved omission and the north road crosses by the vertex.",
+    "MN-PE:1711": "The eastern tarmac shares the face of a protected railway record.",
+    "MN-OE:1932": "The river curves along the eastern future-boundary overlay; the waterway grade and reach remain pending.",
+    "MN-OE:2321": "The southeastern gorge is an additional paired waterway question at a protected opposite record.",
+    "MN-OE:2426": "The east river and internal future-frontier trace must be reconciled separately."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 154
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 25
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 179
+    },
+    "first_linked_neighbor": {
+      "total": 615,
+      "verified": 486
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

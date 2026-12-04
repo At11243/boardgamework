@@ -42,7 +42,7 @@ def yard_hits_remaining(entries, site, window):
 
 
 def yard_repair_cost(kind, rail_only, allowance):
-    if kind not in ("Railway Engineer", "Construction Engineer") or type(rail_only) is not bool:
+    if kind not in ("Railway Engineer", "Construction Engineer", "Combat Engineer") or type(rail_only) is not bool:
         raise ValueError("Select a reviewed railway or construction engineer.")
     if rail_only:
         if kind != "Railway Engineer":

@@ -2,9 +2,11 @@
 from fractions import Fraction
 from rules.coastal_artillery import validate_emplacement_state
 from rules.foundations import to_fraction
+from rules.naval_combat import valid_hull_hits
 from rules.naval_ras import fuel_stock_limit
 from rules.naval_service import DOCKYARD_INITIAL, EMERGENCY_SUPPORT, GAME_TURN_SERVICE, MAGAZINE_CHARGES, SERVICE_KINDS
 from rules.naval_task_groups import naval_segment
+from rules.carrier_air import CARRIER_AIR
 from rules.opening_setup import AIRFIELD_MARKER_ID, on_map_location_id
 from rules.rail_capacity import compact_networks, valid_network
 from rules.soviet_hq import hq_supply_record
@@ -38,10 +40,28 @@ def restore_units(records, canonical_key, hexes):
         if unit["unit_id"] in units:
             raise ValueError("Duplicate counter instance ID.")
         key = unit.get("hex_key")
+        home = unit.get("naval_air_home")
+        if home is not None and (not isinstance(home, str) or not home.strip()):
+            raise ValueError("Embarked aircraft need a carrier counter identifier.")
+        if "deck_transport" in unit and (type(unit["deck_transport"]) is not bool or not home or key is not None):
+            raise ValueError("A deck assignment belongs to an embarked aircraft.")
+        if "deck_partner" in unit and (not isinstance(unit["deck_partner"], str) or not unit["deck_partner"]
+                                        or not home or unit["deck_partner"] == home or key is not None
+                                        or unit.get("deck_transport")):
+            raise ValueError("A shared deck needs two distinct carrier counters.")
+        if "deck_ready" in unit:
+            readiness = unit["deck_ready"]
+            if (not isinstance(readiness, dict) or key is not None or not home or readiness.get("ship") != home
+                    or to_fraction(readiness.get("wings")) not in (Fraction(1, 2), Fraction(1))):
+                raise ValueError("Deck readiness belongs to a carrier and a reviewed aircraft face.")
+            validate_collapse_check({"player_turn": readiness.get("player_turn"), "u3_rolls": 0})
         if key is None and "hex_key" in unit:
             location = unit.get("off_map_location")
             shipment = unit.get("naval_cargo")
-            if shipment is not None:
+            if home is not None:
+                if location is not None or shipment is not None or unit.get("air_base"):
+                    raise ValueError("Deck aircraft occupy only their assigned ship.")
+            elif shipment is not None:
                 if not isinstance(shipment, str) or not shipment.strip() or location is not None:
                     raise ValueError("Embarked cargo needs a convoy identifier.")
             elif not valid_setup_location(location) or location.get("hex_key") is not None:
@@ -57,6 +77,26 @@ def restore_units(records, canonical_key, hexes):
             if key not in hexes:
                 raise ValueError("Counter hex is missing from the campaign save.")
         unit["hex_key"] = key
+        if "strategic_display" in unit and (not isinstance(unit["strategic_display"], str)
+                                             or not unit["strategic_display"].strip() or key is None):
+            raise ValueError("A strategic display needs a named corresponding tactical base.")
+        if "terminal_transit" in unit:
+            from rules.rail import GAUGES
+
+            state = unit["terminal_transit"]
+            if (not isinstance(state, dict) or type(state.get("start_turn")) is not int or state["start_turn"] < 1
+                    or state.get("side") not in ("axis", "allied") or state.get("gauge") not in GAUGES or key is None):
+                raise ValueError("Invalid two-turn terminal relocation.")
+            state = dict(state)
+            for field in ("origin", "destination"):
+                site = state.get(field)
+                if (not isinstance(site, (tuple, list)) or len(site) != 4 or not all(isinstance(p, str) for p in site[:2])
+                        or not all(type(p) is int for p in site[2:]) or (mapped := canonical_key(site)) not in hexes):
+                    raise ValueError("Invalid terminal relocation destination or origin.")
+                state[field] = list(mapped)
+            if tuple(state["origin"]) != key or state["destination"] == state["origin"]:
+                raise ValueError("The terminal remains staged at the starting hex until arrival.")
+            unit["terminal_transit"] = state
         if "airfield" in unit:
             field = unit["airfield"]
             saved_key = field.get("hex_key") if isinstance(field, dict) else None
@@ -133,6 +173,12 @@ def restore_units(records, canonical_key, hexes):
                     or type(check.get("value")) is not int or not 1 <= check["value"] <= 10):
                 raise ValueError("Invalid saved motor breakdown check.")
             unit["motor_breakdown_check"] = {**check, "hex": list(canonical_key(key))}
+        if "semi_mot_symbol_window" in unit:
+            window = unit["semi_mot_symbol_window"]
+            if (not isinstance(window, list) or len(window) != 3 or type(window[0]) is not int or window[0] < 1
+                    or type(window[1]) is not int or window[1] not in (0, 1)
+                    or window[2] not in ("movement_ground_and_air", "reaction_movement")):
+                raise ValueError("Invalid semi-motorised movement profile window.")
         if "ground_movement" in unit:
             movement = unit["ground_movement"]
             if not isinstance(movement, dict):
@@ -174,12 +220,37 @@ def restore_units(records, canonical_key, hexes):
             if (not isinstance(window, list) or len(window) != 2
                     or type(window[0]) is not int or window[0] < 1
                     or type(window[1]) is not int or window[1] not in (0, 1)
-                    or supply.get("status") not in GROUND_SUPPLY_STATES):
+                    or supply.get("status") not in GROUND_SUPPLY_STATES
+                    or type(supply.get("aircraft", False)) is not bool):
                 raise ValueError("Invalid counter ground supply record.")
             if "soviet_hq" in supply:
                 if supply["status"] != "Offensive":
                     raise ValueError("A Soviet HQ assignment belongs to Offensive Supply.")
                 supply["soviet_hq"] = hq_supply_record(supply["soviet_hq"], canonical_key, hexes)
+            if "rail_networks" in supply:
+
+                networks = supply["rail_networks"]
+                if (not isinstance(networks, list) or not networks or any(not valid_network(item) for item in networks)
+                        or len(networks) != len(set(networks))):
+                    raise ValueError("Invalid rail networks in the counter's supply trace.")
+            if "bai_route" in supply:
+                route = supply["bai_route"]
+                if (not isinstance(route, list) or not route or any(
+                        not isinstance(site, (list, tuple)) or len(site) != 4
+                        or not all(isinstance(part, str) for part in site[:2])
+                        or any(type(part) is not int for part in site[2:]) for site in route)):
+                    raise ValueError("Invalid mapped hexes in the counter's supply trace.")
+                supply["bai_route"] = [list(canonical_key(site)) for site in route]
+            route = supply.get("distribution_source")
+            if route is not None and (not isinstance(route, dict)
+                    or not isinstance(route.get("terminal_id"), str) or not route["terminal_id"]
+                    or route.get("army_group_id") is not None and not isinstance(route["army_group_id"], str)):
+                raise ValueError("Invalid terminal distribution source.")
+        if "terminal_emplacement" in unit:
+            state = unit["terminal_emplacement"]
+            if (not isinstance(state, dict) or type(state.get("started")) is not int or state["started"] < 1
+                    or key is None or unit.get("entrained")):
+                raise ValueError("Invalid terminal emplacement in progress.")
         if "soviet_factory_capture" in unit:
             capture = unit["soviet_factory_capture"]
             if (not isinstance(capture, dict) or capture.get("owner") not in ("axis", "allied")
@@ -200,6 +271,9 @@ def restore_units(records, canonical_key, hexes):
                         or landing["result"] == "cannot_attack"):
                     raise ValueError("Invalid occupied-hex parachute assault marker.")
                 unit["airborne_landing"] = {**landing, "assault_hex": list(canonical_key(site))}
+        if "glider_recovery_turn" in unit and (
+                type(unit["glider_recovery_turn"]) is not int or unit["glider_recovery_turn"] < 1):
+            raise ValueError("Invalid recorded glider recovery turn.")
         if "river_landing" in unit:
             landing = unit["river_landing"]
             site = landing.get("target") if isinstance(landing, dict) else None
@@ -213,12 +287,14 @@ def restore_units(records, canonical_key, hexes):
             unit["river_landing"] = {**landing, "target": list(canonical_key(site))}
         if "last_air_mission" in unit:
             mission = unit["last_air_mission"]
-            if not isinstance(mission, dict) or mission.get("kind") not in ("transfer", "airlift", "airdrop", "interception", "escort", "cas", "airbase_attack", "infrastructure_bombing", "airborne_drop", "strategic_bombing"):
+            if not isinstance(mission, dict) or mission.get("kind") not in ("transfer", "airlift", "airdrop", "interception", "escort", "cas", "airbase_attack", "infrastructure_bombing", "airborne_drop", "strategic_bombing", "naval_unit_bombing", "air_asw", CARRIER_AIR):
                 raise ValueError("Invalid saved air mission record.")
             validate_collapse_check({"player_turn": mission.get("player_turn"), "u3_rolls": 0})
         if "naval_task_group" in unit and (not isinstance(unit["naval_task_group"], str) or not unit["naval_task_group"].strip()):
             raise ValueError("Invalid saved naval task-group identifier.")
-        if "naval_hits" in unit and (type(unit["naval_hits"]) is not int or unit["naval_hits"] < 1):
+        if "naval_owner" in unit and unit["naval_owner"] not in ("axis", "allied"):
+            raise ValueError("Invalid saved captured-ship allegiance.")
+        if "naval_hits" in unit and (not valid_hull_hits(unit["naval_hits"]) or unit["naval_hits"] == 0):
             raise ValueError("Invalid saved naval damage.")
         if "partisan_half_hit" in unit and unit["partisan_half_hit"] != "1/2":
             raise ValueError("Invalid saved fractional partisan shipping damage.")
@@ -232,20 +308,32 @@ def restore_units(records, canonical_key, hexes):
         if "naval_torpedo_spent" in unit and (
                 type(unit["naval_torpedo_spent"]) is not int or unit["naval_torpedo_spent"] < 1):
             raise ValueError("Invalid saved torpedo expenditure.")
+        if "naval_asw_spent" in unit and (type(unit["naval_asw_spent"]) is not int or not 1 <= unit["naval_asw_spent"] <= 4):
+            raise ValueError("Invalid saved ASW ammunition expenditure.")
+        if "naval_aa_spent" in unit and (type(unit["naval_aa_spent"]) is not int or not 1 <= unit["naval_aa_spent"] <= MAGAZINE_CHARGES):
+            raise ValueError("Invalid saved naval AA ammunition expenditure.")
         if "naval_emergency_required" in unit and unit["naval_emergency_required"] is not True:
             raise ValueError("Invalid saved seaworthiness requirement.")
         if "naval_fuel_repair_turns" in unit and (
                 type(unit["naval_fuel_repair_turns"]) is not int or unit["naval_fuel_repair_turns"] < 1):
             raise ValueError("Invalid saved repair duration for fuel-depleted sailing.")
+        if "tanker_fuel" in unit:
+            shipment = unit["tanker_fuel"]
+            cargo = shipment.get("cargo") if isinstance(shipment, dict) else None
+            if (not isinstance(cargo, dict) or cargo.get("kind") != "fuel" or cargo.get("tender") != unit["unit_id"]
+                    or not isinstance(shipment.get("cargo_id"), str) or not shipment["cargo_id"]
+                    or not isinstance(cargo.get("nation"), str) or not cargo["nation"].strip()
+                    or not 0 < to_fraction(cargo.get("fuel_points")) <= 15):
+                raise ValueError("Invalid type ST tanker consignment.")
         if "naval_seaworthy_hits" in unit and (
-                type(unit["naval_seaworthy_hits"]) is not int or unit["naval_seaworthy_hits"] != unit.get("naval_hits")):
+                not valid_hull_hits(unit["naval_seaworthy_hits"]) or unit["naval_seaworthy_hits"] != unit.get("naval_hits")):
             raise ValueError("Emergency work must match the ship's recorded hull damage.")
         if "coastal_emplacement" in unit:
             validate_emplacement_state(unit["coastal_emplacement"])
         if "naval_emergency_repair" in unit:
             repair = unit["naval_emergency_repair"]
-            if (not isinstance(repair, dict) or any(type(repair.get(key)) is not int or repair[key] < 1
-                                                    for key in ("original_hits", "return_by"))):
+            if (not isinstance(repair, dict) or not valid_hull_hits(repair.get("original_hits"))
+                    or repair["original_hits"] == 0 or type(repair.get("return_by")) is not int or repair["return_by"] < 1):
                 raise ValueError("Invalid saved emergency dockyard repair.")
         if "naval_port_work" in unit:
             work = unit["naval_port_work"]

@@ -19,6 +19,22 @@ def active_kind(definition, face):
     return definition.get("ground", {}).get(face, {}).get("unit_type_override") or definition.get("unit_type")
 
 
+def defending_political_police(view, attack, defenders, definitions):
+    """R16a 10.L.6 applies once to a defending stack in combat involving the USSR."""
+    from game.soviet_politics import soviet_ground
+
+    participants = [view.units[uid] for uid in (*attack["attacker_ids"], *defenders) if uid in view.units]
+    if not any(soviet_ground(view, definitions.get(unit["type_id"], {})) for unit in participants):
+        return False
+    for uid in defenders:
+        unit = view.units[uid]
+        definition = definitions.get(unit["type_id"], {})
+        if (definition.get("review_status") == "Verified"
+                and active_kind(definition, view.effective_unit_face(unit)) == "Political Police"):
+            return True
+    return False
+
+
 def active_points(definition, face):
     finding = unit_stacking_points(definition, active_face=face)
     if finding["status"] != "allowed":

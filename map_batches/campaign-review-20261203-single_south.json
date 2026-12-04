@@ -1,0 +1,984 @@
+{
+  "source": "native_ob_single_south_20261203",
+  "scope": "Single-component campaign verification queue on Maps 8 and 9. No opening setup or campaign units changed.",
+  "visual_reference": "reference\\charts\\UICFB.pdf PDF p4",
+  "key_sha256": "9dd5d18ce430eec5400f9d32abc329dc57d32a835dfb68585718abdb87f9daa4",
+  "enlarged_candidates": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308
+  ],
+  "before": {
+    "total": 34302,
+    "fully_verified": 29309,
+    "terrain_verified": 29751,
+    "details_verified": 29372,
+    "transport_verified": 30693
+  },
+  "after": {
+    "total": 34302,
+    "fully_verified": 29311,
+    "terrain_verified": 29751,
+    "details_verified": 29374,
+    "transport_verified": 30693
+  },
+  "remaining_playable": 4991,
+  "edits": [
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        16,
+        29
+      ],
+      "reference": "FB-RF:1734",
+      "before": {
+        "weather_zone": "CC",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Soviet Union",
+        "hexsides": {
+          "0": {}
+        }
+      },
+      "patch": {
+        "hexsides": {
+          "0": {},
+          "2": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": false
+      },
+      "review_case": 301,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        17,
+        29
+      ],
+      "reference": "FB-RF:1733",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_single_south\\read-301.png",
+      "native_panel_sha256": "9718517c389d91ee3152f3e630fe3c1c7c946b7d498072d3be7d5c5bbad58414",
+      "native_context": "tmp\\map_single_south\\context-301.png",
+      "native_context_sha256": "85382385801038d89d74cc0da0f6b5b3b4d8d443a1c038d9fc5ba55e0805716a",
+      "native_observation": "The western administrative boundary in the Semiglavyy Mar approach follows a consistent heavy gray and black style. The southwest bend was entered on both pending records; the farther west counterpart was already approved without the boundary.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            16,
+            30
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            17,
+            30
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            18,
+            30
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            18,
+            29
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            17,
+            28
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            16,
+            29
+          ],
+          "existing_positive": {
+            "border": "Internal Border"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "ST10",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_steppe_v2",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-RF",
+        18,
+        29
+      ],
+      "reference": "FB-RF:1732",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_single_south\\read-302.png",
+      "native_panel_sha256": "4061a95e18c568e86b0c8e1d88485a6b53c74666eba417d399fd45ee538c09eb",
+      "native_context": "tmp\\map_single_south\\context-302.png",
+      "native_context_sha256": "228aa52b5c78b3b7b62d43dbf35e8ab3a6c15a9c9b6a6cd366ed27c20513635e",
+      "native_observation": "The Mereke diamond is on the dashed track junction in this hex. Two visible district lines have verified opposing detail records that omit them.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            17,
+            29
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            18,
+            30
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            19,
+            29
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            19,
+            28
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            18,
+            28
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-RF",
+            17,
+            28
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "ST10",
+        "surface": "Land",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "water_signature_visual_20261126",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128",
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Mereke"
+        },
+        "settlement_component_verification_source": "native_ob_single_south_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        5,
+        50
+      ],
+      "reference": "FB-SF:0845",
+      "before": {
+        "weather_zone": "CC37",
+        "surface": "Land",
+        "terrain": [
+          "Hills",
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "bulk_land_woods_visual_20261126",
+        "hexsides": {
+          "5": {
+            "border": "Internal Border"
+          },
+          "4": {
+            "border": "Internal Border"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "border": "Internal Border"
+          },
+          "4": {
+            "border": "Internal Border"
+          },
+          "3": {
+            "border": "Internal Border"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 303,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 9",
+        "FB-SF",
+        6,
+        50
+      ],
+      "reference": "FB-SF:0844",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_single_south\\read-303.png",
+      "native_panel_sha256": "e81a374237fd51021e73bb4c6331f74c9aeb607f86583e0e3eb2740a8b19a87b",
+      "native_context": "tmp\\map_single_south\\context-303.png",
+      "native_context_sha256": "e8faff0037eec29f55596954402ddd5b57030fee82f0e0bd35a16d94ff5cbebd",
+      "native_observation": "The South Ural district boundary follows four consecutive sides, including the northeastern pair below Vasilyevka. Neither the Vasilyevka nor the Idel diamond lies in the mountain hex.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            5,
+            50
+          ],
+          "existing_positive": {
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            6,
+            51
+          ],
+          "existing_positive": {
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            7,
+            50
+          ],
+          "existing_positive": {
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            7,
+            49
+          ],
+          "existing_positive": {
+            "border": "Internal Border"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            6,
+            49
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 9",
+            "FB-SF",
+            5,
+            49
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC37",
+        "surface": "Land",
+        "terrain": [
+          "Mountain"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "native_printed_paint_20261126",
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          },
+          "2": {
+            "border": "Internal Border"
+          },
+          "3": {
+            "border": "Internal Border"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "border": "Internal Border"
+          },
+          "2": {
+            "border": "Internal Border"
+          },
+          "3": {
+            "border": "Internal Border"
+          },
+          "0": {
+            "border": "Internal Border"
+          }
+        },
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_single_south_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 11",
+        "FB-QE",
+        0,
+        92
+      ],
+      "reference": "FB-QE:1122",
+      "before": {
+        "weather_zone": "MW",
+        "hexsides": {
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent"
+          },
+          "0": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent"
+          },
+          "0": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 306,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QE",
+        54,
+        93
+      ],
+      "reference": "FB-QE:1123",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_single_south\\read-306.png",
+      "native_panel_sha256": "9dc6883ec2cf8aa5c0bc711a93f99d4ecd97bd768122f881b7e91ba363af92d7",
+      "native_context": "tmp\\map_single_south\\context-306.png",
+      "native_context_sha256": "0cad1eec1a92f3937611410f77d4d642f9b6017ac6e707b24d0539133cb3b602",
+      "native_observation": "The narrow southwestern river is on both land-side panels and is now entered reciprocally. Its southeast continuation meets the coast and remains pending. The grey demarcation in the strait and the small port details still need separate comparison.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QE",
+            53,
+            93
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QE",
+            54,
+            94
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            0,
+            93
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 11",
+            "FB-QE",
+            0,
+            92
+          ],
+          "existing_positive": {
+            "waterway": "Minor River"
+          }
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-QE",
+            54,
+            92
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-QE",
+            53,
+            92
+          ],
+          "existing_positive": {}
+        }
+      ],
+      "before": {
+        "weather_zone": "CC",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Steppe"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "kerch_artwork_20261126",
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Proyozerne"
+        },
+        "port": {
+          "type": "Small Port",
+          "name": "Proyozerne",
+          "facilities": "Unknown",
+          "anchorage": "Unknown"
+        },
+        "transport_review_status": "Verified",
+        "transport_verification_source": "kerch_context_visual_20261126",
+        "hexsides": {
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent"
+          },
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent"
+          },
+          "1": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent"
+          },
+          "2": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent"
+          },
+          "3": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "4": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent"
+          },
+          "0": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent"
+          },
+          "1": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent"
+          },
+          "2": {
+            "waterway": "Unknown",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent"
+          },
+          "3": {
+            "waterway": "Minor River",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent"
+          },
+          "5": {
+            "waterway": "None",
+            "navigation": "Unknown",
+            "border": "Unknown",
+            "escarpment": "Absent",
+            "coastal_cliff": "Absent",
+            "fortification": "None",
+            "high_mountain": "Absent"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": true,
+        "transport": false
+      }
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-PF",
+        45,
+        80
+      ],
+      "reference": "FB-PF:2905",
+      "before": {
+        "weather_zone": "ST1",
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          }
+        },
+        "starting_nation": "Soviet Union"
+      },
+      "patch": {
+        "hexsides": {
+          "1": {
+            "waterway": "Minor River"
+          },
+          "2": {
+            "waterway": "Major River"
+          }
+        }
+      },
+      "pending_after": {
+        "terrain": true,
+        "details": true,
+        "transport": true
+      },
+      "review_case": 308,
+      "native_observation": "The paired native panel shows the same printed marking on both ends of the shared boundary."
+    },
+    {
+      "key": [
+        "Map 8",
+        "FB-QF",
+        47,
+        81
+      ],
+      "reference": "FB-QF:0004",
+      "priority": "single-component queue",
+      "ob_sources": [],
+      "linked_approach_of": [],
+      "native_panel": "tmp\\map_single_south\\read-308.png",
+      "native_panel_sha256": "de26e48ea79a7a805137dcf7679d5fa30cd85b0dc0a7d2c3f6ed478d97e47ea0",
+      "native_context": "tmp\\map_single_south\\context-308.png",
+      "native_context_sha256": "d2dc41ce409bd778b76bb146c3668e46dd2d3c81cc4eb8a460b6b36950c356a6",
+      "native_observation": "Radensk is the diamond south of the Dnieper. The wide river occupies northeast, west and northwest shared sides; the north-bank escarpment is set back outside the hex. No port or fortification is printed in the hex.",
+      "neighbors": [
+        {
+          "side": 0,
+          "opposite_side": 3,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            46,
+            82
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 1,
+          "opposite_side": 4,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            47,
+            82
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 2,
+          "opposite_side": 5,
+          "opposite_key": [
+            "Map 8",
+            "FB-QF",
+            48,
+            82
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 3,
+          "opposite_side": 0,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            47,
+            80
+          ],
+          "existing_positive": {}
+        },
+        {
+          "side": 4,
+          "opposite_side": 1,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            46,
+            80
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        },
+        {
+          "side": 5,
+          "opposite_side": 2,
+          "opposite_key": [
+            "Map 8",
+            "FB-PF",
+            45,
+            80
+          ],
+          "existing_positive": {
+            "waterway": "Major River"
+          }
+        }
+      ],
+      "before": {
+        "weather_zone": "ST1",
+        "surface": "Mixed land/water",
+        "terrain": [
+          "Woods"
+        ],
+        "terrain_review_status": "Verified",
+        "terrain_component_verification_source": "radensk_artwork_supply_example",
+        "hexsides": {
+          "0": {
+            "waterway": "Major River"
+          },
+          "4": {
+            "waterway": "Major River"
+          }
+        },
+        "starting_nation": "Soviet Union",
+        "transport_review_status": "Verified",
+        "transport_verification_source": "native_named_land_routes_20261128"
+      },
+      "patch": {
+        "hexsides": {
+          "0": {
+            "waterway": "Major River"
+          },
+          "4": {
+            "waterway": "Major River"
+          },
+          "5": {
+            "waterway": "Major River"
+          }
+        },
+        "settlement": {
+          "type": "Point of Interest",
+          "name": "Radensk"
+        },
+        "settlement_component_verification_source": "native_ob_single_south_20261203",
+        "review_status": "Verified",
+        "details_verification_source": "native_ob_single_south_20261203"
+      },
+      "pending_after": {
+        "terrain": false,
+        "details": false,
+        "transport": false
+      }
+    }
+  ],
+  "connections_added": [],
+  "backup": "mapping_backups\\before-single-south-20261203.zip",
+  "native_artwork": {
+    "assets\\maps\\Map 09.FB.png": "eff0b4361d739a44efa65d05abd326ee0c8ae3638ea983537d0f9c01de245ddd",
+    "assets\\maps\\Map 08.HFB.png": "7a822be54f5741659d48ce15e88dde7176f748fbbad797e937935c43194f5003",
+    "assets\\maps\\Map 11.FBMNMKx.png": "b4c738e628aeccb350c4d94a8a1f24281587dd9e995e1af566b8ab3267eccf7a"
+  },
+  "input_sha256": {
+    "map_terrain.json": "90d904fd82a354d92a1cb4de6ba75ccaa171ae29faa41b9a117dd8464a55d05c",
+    "map_transport.json": "96b5e7fb39952b2b43e44a78f59101a17d687527c6fd33a78008f3289b6961c8",
+    "AI\\verification-queue.json": "6e3e2724c321c05d7a21a5cc26b33def330262f6d6944e20dc12ed3ec41a6fa0",
+    "map_review_flags.json": "e690c78151c9db20b4178cd12738a31e54356b7e05fc179370d64ed35df553d4",
+    "audits\\opening_setup\\june_ii_1941.json": "3c39e46f227327e02c86ed987f399fa191baac83dcf206b76f9dcd50389db5bb"
+  },
+  "output_sha256": {
+    "map_terrain.json": "e9c4cd93d35cef99d5808c62a3a35f89971d5ccef303a1c03883dbbb6cbd09fe",
+    "map_transport.json": "96b5e7fb39952b2b43e44a78f59101a17d687527c6fd33a78008f3289b6961c8",
+    "AI\\verification-queue.json": "884b65667e83d586f21fb1760d11f33eb63d2883b1142f2eb6573870b5c399c9"
+  },
+  "unchanged_source_and_flags": true,
+  "deferred": {
+    "FB-RF:1733": "The known district line is absent on reviewed FB-RF:1633.",
+    "FB-RF:1732": "The two western district sides are missing on reviewed FB-RF:1632 and FB-RF:1633.",
+    "FB-SF:0237": "The confirmed west district boundary is missing on already reviewed FB-SF:0137.",
+    "FB-SF:0136": "The confirmed northeast district boundary is missing on already reviewed FB-SF:0137.",
+    "FB-QE:1123": "Review the Kerch Strait partition and recorded unknown port facility and anchorage fields against separate source details.",
+    "FB-QF:1324": "The northwestern district boundary is missing on reviewed FB-QF:1325."
+  },
+  "opening_coverage_after": {
+    "fixed": {
+      "total": 219,
+      "verified": 154
+    },
+    "option_only": {
+      "total": 56,
+      "verified": 25
+    },
+    "all_placement": {
+      "total": 275,
+      "verified": 179
+    },
+    "first_linked_neighbor": {
+      "total": 612,
+      "verified": 484
+    }
+  },
+  "qa": {
+    "exact_replay_and_protected_files": "passed",
+    "focused_tests": 19
+  }
+}

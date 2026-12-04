@@ -2,7 +2,9 @@
 
 ## Current campaign checkpoint
 
-The live save has **26,129 of 34,302** canonical playable hexes Verified for terrain, map details and transport. The pass added **29** from **26,100** and has **971** remaining toward **27,100**. The saved component totals are **26,632** terrain, **26,145** map details and **29,244** transport. [Verification plan](AI/verification-plan.md) · [Integrity recount](audits/map_vision_pilot/target27100/integrity-recount.json)
+The live save has **29,685 of 34,302** canonical playable hexes verified for terrain, map details and transport. The Danish and Norwegian shoreline pass completed two hexes and added four reciprocal transport crossings. **4,617** remain for the campaign and **58** toward the current target of **29,743**. The saved component totals are **31,091** terrain, **30,037** map details and **31,107** transport. [Verification plan](AI/verification-plan.md) [Latest batch](map_batches/campaign-review-20261203-broad_water_baltic_and_balkan_tail_1.json)
+
+The June II 1941 inventory has **179 of 275** fully verified placement hexes and **487 of 616** fully verified first road or rail neighbors outside those placements. The placement total includes **154 of 219** fixed sites and **25 of 56** option-only sites. The approach count follows saved transport crossings and includes the newly reviewed Tobolovo–Ishim railway. [Opening setup evidence](audits/opening_setup/june_ii_1941.json)
 
 All eight native board PNGs and the matching UICFB chart are present on this desktop. Use the terrain key on PDF page 4 for visual checks. [Source artwork guide](docs/source-artwork.md)
 
@@ -25,7 +27,7 @@ Executed a comprehensive rule-aligned overhaul of **Map 2** (Continental Strip i
 3. **Complete Settlement Cataloging Across Maps 2 & 3**:
    - Extracted and cataloged all 34 printed settlements, naval bases, and ports across Map 2 and Map 3 with verified names, symbols, and facilities:
      - **Map 2 (Northern Norway & Finland)**: Hammerfest (`FB-PH:1132`: Point of Interest, Small Port), VardÃ¸ (`FB-PH:2230`: Point of Interest, Small Port), VadsÃ¸ (`FB-PH:2029`: Point of Interest, General Port, Naval Base Type 3), Kirkenes (`FB-PH:2525`: Town, General Port), Liinakhamari (`FB-PH:2623`: Town, General Port), Petsamo (`FB-PH:2523`: Town), SalmijÃ¤rvi (`FB-PH:2423`: Town), JÃ¤niskoski (`FB-PH:2124`: Point of Interest), BÃ¸rselv (`FB-PH:0830`: Point of Interest), Bossekop / Alta (`FB-PH:0429`: Town), Karasjok (`FB-PH:1426`: Town), Kautokeino (`FB-PH:0225`: Town), Inari (`FB-PH:1823`: Point of Interest), Ivalo (`FB-PH:2022`: Town).
-     - **Map 3 (Kola, White Sea, Karelia, Arkhangelsk)**: Murmansk (`FB-RH:1043` & `1143`: Major City, Great Port, Naval Base Type 1, Kirov Railway terminus), Polyarny (`FB-RH:1044`: Town, Large Port, Naval Base Type 1), Severomorsk (`FB-RH:1243`: Town, Large Port, Naval Base Type 2), Kola (`FB-RH:1042`: Town), Monchegorsk (`FB-RH:1936`: Town), Kirovsk (`FB-RH:2038`: Town), Kandalaksha (`FB-RH:2633`: Town, General Port), Alakurtti (`FB-RH:2425`: Town), Kovda (`FB-RH:2831`: Town, Small Port), Chupa (`FB-RH:3026`: Town, Small Port), Loukhi (`FB-RH:3124`: Town), Solovki (`FB-RH:3828`: Point of Interest, Small Port, Rule 2.8.a Limited Land Mass), Kem (`FB-RH:4322`: Town, General Port), Belomorsk (`FB-RH:4621`: Town, General Port, White Sea Canal), Arkhangelsk (`FB-SH:1439` & `1339`: Major City, Great Port), Molotovsk / Severodvinsk (`FB-SH:0330`: Small City, Large Port, Naval Base Type 2), Onega (`FB-SH:0128`: Town, General Port), Mezen (`FB-SH:2028`: Town, General Port).
+     - **Map 3 (Kola, White Sea, Karelia, Arkhangelsk)**: Murmansk (`FB-RH:1043` & `1143`: Major City, Great Port, Naval Base Type 1, Kirov Railway terminus), Polyarny (`FB-RH:1044`: Town, Large Port, Naval Base Type 1), Severomorsk (`FB-RH:1243`: Town, Large Port, Naval Base Type 2), Kola (`FB-RH:1042`: Town), Monchegorsk (`FB-RH:1936`: Town), Kirovsk (`FB-RH:2038`: Town), Kandalaksha (`FB-RH:2633`: Town, General Port), Alakurtti (`FB-RH:2425`: Town), Kovda (`FB-RH:2831`: Town, Small Port), Chupa (`FB-RH:3026`: Town, Small Port), Loukhi (`FB-RH:3124`: Town), Solovki (`FB-RH:3828`: Point of Interest, Small Port, Rule 2.8.a Limited Land Mass), Kem (`FB-RH:4312`: Town, General Port), Belomorsk (`FB-RH:4621`: Town, General Port, White Sea Canal), Arkhangelsk (`FB-SH:1439` & `1339`: Major City, Great Port), Molotovsk / Severodvinsk (`FB-SH:0330`: Small City, Large Port, Naval Base Type 2), Onega (`FB-SH:0128`: Town, General Port), Mezen (`FB-SH:2028`: Town, General Port).
 
 4. **TSWW Rule 2.8.a Limited Land Mass**:
    - Enforced the 4 SP + 2 SP Artillery stacking limit constraint on all small islands and peninsulas occupying < 25% of their hex (e.g. North Cape `FB-PH:1435`, RolvsÃ¸ya `FB-PH:1134`, Solovetsky Islands `FB-RH:3828`, and coastal islets).
@@ -146,7 +148,7 @@ x7670/y2120/950x750 and eight hex-outline views, against UICFB PDF p4 Terrain Ke
 | 2333 | Unknown: tiny western Clear tip | In progress |
 | 2433 | Hills | Verified |
 | 2533 | Unknown: small northern Hills/Clear tip | In progress |
-| 2432 | Clear | Verified |
+| 2431 | Clear | Verified |
 | 2532 | Clear | Verified |
 | 2632 | Unknown: narrow eastern Hills/Clear coast | In progress |
 | 2431 | Hills | Verified |
@@ -186,7 +188,7 @@ All 5,496 proposed records round-tripped through the application loader/writer i
 a temporary file; all eight island entries round-tripped through the editor with
 review statuses, Unknown values and extra metadata preserved. All 73 tests pass,
 including the existing actual overlay-color tests. Interactive navigation remains
-untested. Restart the app before saving: on Map 2 north of Edgeoya, 2433/2432/2532/
+untested. Restart the app before saving: on Map 2 north of Edgeoya, 2433/2431/2532/
 2431/2531 should be green in the terrain overlay and 2333/2533/2632 amber. Switching
 to transport review should show all eight green, with no transport lines drawn.
 
