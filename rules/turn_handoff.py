@@ -87,6 +87,12 @@ def validate_recovery(row, changes, site_key=tuple):
                         raise ValueError("The recorded rail LOC must connect the national source to the alternate landing hex.")
                     for route_site in route:
                         site_key(route_site)
+            if "overseas_msr" in row:
+                route = row["overseas_msr"]
+                if (row["supply"] != "overseas" or not isinstance(route, list) or not route
+                        or site_key(route[0]) != source or site_key(route[-1]) != site):
+                    raise ValueError("The recorded Overseas MSR must connect the air supply terminal to the alternate landing hex.")
+                row = {**row, "overseas_msr": [list(site_key(key)) for key in route]}
         elif new.get("naval_air_home") != row.get("carrier") or new.get("air_base") is not None:
             raise ValueError("Recover the aircraft onto its recorded ship.")
         permitted = {"hex_key", "stack_order", "mission", "air_base", "naval_air_home"}

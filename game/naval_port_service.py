@@ -73,8 +73,11 @@ class NavalPortService:
                 raise ValueError(issue)
         from game.resource_logistics import ResourceLogistics
 
-        ledger = ResourceLogistics(view).stock()
+        logistics = ResourceLogistics(view)
+        ledger = logistics.stock()
         review = ledger.naval_reviews.get((side, site))
+        if operation != "complete" and kind != "seaworthy":
+            logistics.check_naval_route_supply(site, review)
         stores = {}
         if review and not review["supplied"] and kind == "rearm":
             segment = naval_segment(view.movement_window())
@@ -110,7 +113,7 @@ class NavalPortService:
             raise ValueError("This port or naval facility cannot perform the selected work.")
         if kind != "seaworthy" and supplied is not True:
             raise ValueError("Confirm the port's replenishment or repair supply.")
-        if kind != "seaworthy" and facility != "None" and operation != "complete" and not stores:
+        if kind not in ("seaworthy", "rearm_aa") and facility != "None" and operation != "complete" and not stores:
             from game.supply_profiles import profile_at, require_profile_funding
             from rules.sides import nationality_key
 

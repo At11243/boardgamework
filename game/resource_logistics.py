@@ -1,5 +1,6 @@
 """Resource transactions at their ordinary campaign entry points."""
 
+from collections import deque
 from fractions import Fraction
 
 from game.action_history import append_event
@@ -119,8 +120,92 @@ class ResourceLogistics:
     def stock(self):
         return supply_balances(self.entries(), resource_ledger=True)
 
+    def naval_rail_route(self, profile, site):
+        from game.supply_profiles import supply_terms
+
+        source = tuple(profile["payload"]["site"])
+        nation = profile["payload"]["nation"]
+        trace = self.view.trace_counter_supply(None, source, site_nation=nation, target_override=site,
+                                               route_kind="rsr", allowance=40, profile_leg=True)
+        if not trace.found:
+            raise ValueError(f"The port needs a verified RSR from its supplying terminal.\n{trace.report}")
+        _, network = supply_terms(self.view, profile, "rsr_st", trace.path, "General", {}, 0)
+        return {"rail_path": [list(key) for key in trace.path], "rail_network": network}
+
+    def naval_qm_route(self, profile, site):
+        from game.supply_graph import SupplyGraph
+        from game.supply_profiles import port_class
+
+        view = self.view
+        policy = profile["payload"]
+        source, nation = tuple(policy["site"]), policy["nation"]
+        motor_port = port_class(view, source) in ("Large Port", "Great Port")
+        graph = SupplyGraph(view, None, site_nation=nation)
+        motor_qms = {}
+        for uid in view.units:
+            qm = graph.element(uid)
+            if not qm or not graph.operational(qm):
+                continue
+            if qm[0] == "rqm" and qm[1] == source:
+                try:
+                    river = graph.river_supply_link(source, site, qm, policy, "", navigation_review=False)
+                except ValueError:
+                    continue
+                return {"rvsr_edges": [[list(a), list(b)] for a, b in river], "qm_id": uid}
+            if qm[0] != "qm" or not motor_port:
+                continue
+            try:
+                allowance = graph.printed_movement(qm[3])
+            except ValueError:
+                continue
+            if qm[1] not in motor_qms or allowance > motor_qms[qm[1]][1]:
+                motor_qms[qm[1]] = uid, allowance
+        if source not in motor_qms:
+            return {}
+        pending = deque([(source, (source,), (motor_qms[source][0],))])
+        unvisited = motor_qms.keys() - {source, site}
+        while pending:
+            start, path, chain = pending.popleft()
+            allowance = motor_qms[start][1]
+            nearby = view.hex_distances({start}, int(allowance)) if unvisited else {}
+            for destination in (site, *sorted(unvisited.intersection(nearby))):
+                trace = view.trace_counter_supply(None, start, site_nation=nation, target_override=destination,
+                                                  route_kind="qmsr", allowance=allowance, profile_leg=True)
+                if not trace.found:
+                    continue
+                connected = (*path, *trace.path[1:])
+                if destination == site:
+                    return {"qmsr_path": [list(key) for key in connected], "qm_id": chain[0], "qm_chain": list(chain)}
+                unvisited.remove(destination)
+                pending.append((destination, connected, (*chain, motor_qms[destination][0])))
+        return {}
+
+    def check_naval_route_supply(self, site, review):
+        from game.supply_profiles import active_profile, profile_at, require_profile_funding
+
+        if not review or not review.get("source") or not review["supplied"]:
+            return
+        source, nation = tuple(review["source"]), review["nation"]
+        if source == site:
+            return
+        profile = profile_at(self.view, nation, source)
+        system = profile["payload"]["system"] if profile else None
+        if review.get("qmsr_path") or review.get("rvsr_edges"):
+            require_profile_funding(self.view, nation, source, "general")
+            if system != "qm" or not self.naval_qm_route(profile, site):
+                raise ValueError("The port needs a live Quartermaster supply route from its supplying terminal.")
+            return
+        uses_rail = system == "no_qm"
+        if not uses_rail:
+            if review.get("rail_path"):
+                raise ValueError("The reviewed Overseas rail supply profile changed. Record a new port supply review.")
+            return
+        profile = active_profile(self.view, nation, source)
+        require_profile_funding(self.view, nation, source, "general")
+        self.naval_rail_route(profile, site)
+
     def naval_supply(self, nation, site, ruling, *, supplied, system=None, source=None):
-        from game.supply_profiles import port_class, require_profile_funding, active_profile
+        from game.supply_profiles import active_profile, port_class, require_profile_funding
 
         row = self.row(nation, site, "naval_supply_review", ruling, phases=(*INITIAL, *NAVAL_WINDOWS))
         port = self.view.map_definitions.get(site, {}).get("port") or {}
@@ -131,8 +216,12 @@ class ResourceLogistics:
         if system is not None:
             row["system"] = system
         if source is not None:
-            active_profile(self.view, nation, source)
+            profile = active_profile(self.view, nation, source)
             require_profile_funding(self.view, nation, source, "general")
+            if profile["payload"]["system"] == "no_qm" and source != site:
+                row.update(self.naval_rail_route(profile, site))
+            elif profile["payload"]["system"] == "qm" and source != site:
+                row.update(self.naval_qm_route(profile, site))
             row["source"] = list(source)
         return self.record(row, f"Reviewed naval supply at {self.view.mapped_hex_reference(site)}")
 

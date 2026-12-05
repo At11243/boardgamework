@@ -332,6 +332,64 @@ class AirRecovery:
                 return path
         raise ValueError("No reviewed friendly rail LOC connects this airbase to the selected national source.")
 
+    def alternate_supply_proof(self, definition, side, source, site, supply, *, verified=False):
+        """Return the evidence for a Continental or Overseas diversion under 8.B.5."""
+        from game.national_supply import national_supply_status
+        from game.supply_profiles import profile_at, require_profile_funding
+        from rules.sides import nationality_key
+
+        view = self.view
+        source = view.canonical_hex_key(source) if source is not None else None
+        if source is None or not self.air.friendly_owned(source, side):
+            raise ValueError("Choose the reviewed friendly national source or supplied overseas terminal for the alternate base.")
+        nation = nationality_key(definition.get("nationality") or "")
+        require_profile_funding(view, nation, source, "air", overseas=supply == "overseas")
+        evidence = {"supply_source": list(source)}
+        if supply == "continental":
+            if verified and (national_supply_status(view, nation, source, side) or (None,))[0] != "eligible":
+                raise ValueError("The alternate needs a verified eligible national supply source.")
+            evidence["rail_loc"] = [list(key) for key in self.rail_loc(definition, side, source, site)]
+        elif profile_at(view, nation, source):
+            trace = view.trace_counter_supply(None, source, site_nation=nation, target_override=site,
+                                              route_kind="msr", profile_leg=True)
+            if trace.found:
+                evidence["overseas_msr"] = [list(key) for key in trace.path]
+        if verified and supply == "overseas" and "overseas_msr" not in evidence:
+            raise ValueError("The alternate needs a verified MSR from an air-funded overseas terminal.")
+        return evidence
+
+    def verified_diversions(self, uid, *, reachable=None):
+        """Yield in-range alternates with live rail LOC or Overseas MSR evidence."""
+        from game.national_supply import source_candidates
+        from rules.sides import nationality_key
+        from rules.supply_profiles import SUPPLY_PROFILE
+
+        view = self.view
+        flight = self.pending().get(uid, {})
+        unit = view.units.get(uid)
+        side = self.flight_side(flight, unit)
+        if side is None or effective_option(view.turn_state["rules_profile"]["options"], "tactical_rebasing"):
+            return
+        home = tuple(flight.get("base") or ())
+        reachable = self.bases(uid) if reachable is None else reachable
+        alternates = sorted((data[1], site) for site, data in reachable.items() if site != home)
+        if not alternates:
+            return
+        definition = view.load_unit_definitions_lookup().get(unit["type_id"], {})
+        nation = nationality_key(definition.get("nationality") or "")
+        profiles = {tuple(entry["payload"]["site"]): entry["payload"]["system"]
+                    for entry in entries(view) if entry["kind"] == SUPPLY_PROFILE and entry["payload"]["nation"] == nation}
+        sources = [("continental", site) for site in source_candidates(view, nation)]
+        sources.extend(("overseas", site) for site, system in profiles.items() if system != "continental")
+        for distance, site in alternates:
+            for supply, source in sources:
+                try:
+                    proof = self.alternate_supply_proof(definition, side, source, site, supply, verified=True)
+                except ValueError:
+                    continue
+                yield {"site": site, "distance": distance, "supply": supply, **proof}
+                break
+
     def record(self, uid, *, mode, ruling, site=None, supply="home", position=None, manual_distance=None, source_site=None,
                loss_reason=None, disposition="EFT", reduced=False, contact=None, return_waypoints=None, return_aa_faces=None):
         from counters.counter_faces import face_pixmap, flipped_instance
@@ -372,9 +430,13 @@ class AirRecovery:
             payload["contact"] = contact
         after = None
         if mode == "lost":
-            legal_home = any(key == tuple(flight["base"] or ()) for key in self.bases(uid))
-            if loss_reason == "no_landing" and (legal_home or self.carrier_site(flight, uid=uid)):
-                raise ValueError("A legal home landing is still available for this aircraft.")
+            if loss_reason == "no_landing":
+                reachable = self.bases(uid)
+                if tuple(flight["base"] or ()) in reachable or self.carrier_site(flight, uid=uid):
+                    raise ValueError("A legal home landing is still available for this aircraft.")
+                if diversion := next(self.verified_diversions(uid, reachable=reachable), None):
+                    label = view.mapped_hex_reference(diversion["site"])
+                    raise ValueError(f"A verified supplied alternate landing is available at {label}.")
             payload.update(reason=loss_reason, disposition=disposition)
         elif mode in ("land", "carrier"):
             after = dict(unit)
@@ -413,17 +475,7 @@ class AirRecovery:
                 if home and supply != "home" or not home and supply not in ("continental", "overseas"):
                     raise ValueError("Confirm a rail LOC to the national source or the required supplied overseas MSR for the alternate base.")
                 if not home:
-                    source = view.canonical_hex_key(source_site) if source_site is not None else None
-                    if source is None or not self.air.friendly_owned(source, side):
-                        raise ValueError("Choose the reviewed friendly national source or supplied overseas terminal for the alternate base.")
-                    payload["supply_source"] = list(source)
-                    from game.supply_profiles import require_profile_funding
-                    from rules.sides import nationality_key
-
-                    require_profile_funding(view, nationality_key(definition.get("nationality") or ""), source, "air",
-                                            overseas=supply == "overseas")
-                    if supply == "continental":
-                        payload["rail_loc"] = [list(key) for key in self.rail_loc(definition, side, source, site)]
+                    payload.update(self.alternate_supply_proof(definition, side, source_site, site, supply))
                 limit = to_fraction(flight["range"]) if flight.get("range") is not None else None
                 matched = self.bases(uid).get(site)
                 if matched and position is None and manual_distance is None:
@@ -461,7 +513,7 @@ class AirRecovery:
             payload["return_aa"] = route
             if survivor is None:
                 payload.update(mode="lost", reason="overflight_aa", disposition=loss_area)
-                for field in ("site", "reduced", "supply", "distance", "range", "supply_source", "rail_loc"):
+                for field in ("site", "reduced", "supply", "distance", "range", "supply_source", "rail_loc", "overseas_msr"):
                     payload.pop(field, None)
                 after = None
             else:

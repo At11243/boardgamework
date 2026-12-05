@@ -38,7 +38,49 @@ class AirReadiness:
                     return row
         return None
 
-    def record(self, side, selected, capacity, hits, *, ruling, supply_status=None):
+    def rail_supply(self, nation, source):
+        from game.supply_profiles import active_profile, require_profile_funding, supply_terms
+
+        view = self.view
+        profile = active_profile(view, nation, source)
+        if profile["payload"]["system"] != "no_qm":
+            raise ValueError("Choose a terminal using optional Overseas supply without Quartermasters (15.E).")
+        require_profile_funding(view, nation, source, "air")
+        trace = view.trace_counter_supply(None, source, site_nation=nation, target_override=self.key,
+                                          route_kind="rsr", allowance=40, profile_leg=True)
+        if not trace.found:
+            raise ValueError(f"The airbase needs to be on the terminal's verified RSR.\n{trace.report}")
+        _, network = supply_terms(view, profile, "rsr_st", trace.path, "General", {}, 0, general_purpose="air")
+        return {"source": list(source), "nation": nation, "network": network, "path": [list(site) for site in trace.path]}
+
+    def launch_supply(self, ready):
+        from game.supply_profiles import emplaced_terminal
+        from rules.sides import nationality_key
+
+        supply = ready.get("rail_supply")
+        if not supply:
+            return ready
+        view, source = self.view, tuple(supply["source"])
+        nation = supply.get("nation")
+        if not nation:
+            definitions = view.load_unit_definitions_lookup()
+            nations = {nationality_key(definitions.get(view.units[uid]["type_id"], {}).get("nationality") or "")
+                       for row in ready["aircraft"] if (uid := row["unit_id"]) in view.units}
+            if len(nations) != 1 or not all(nations):
+                raise ValueError("Review the supplying nation for this airbase's recorded Overseas railway.")
+            nation = nations.pop()
+        try:
+            self.rail_supply(nation, source)
+        except ValueError as error:
+            if emplaced_terminal(view, nation, source):
+                los = view.trace_counter_supply(None, source, site_nation=nation, target_override=self.key,
+                                                route_kind="los", profile_leg=True)
+                if los.los_path:
+                    return {**ready, "supply_status": "overseas_overextended"}
+            raise ValueError(f"Review the airbase's supply and isolation before launching. {error}") from error
+        return ready
+
+    def record(self, side, selected, capacity, hits, *, ruling, supply_status=None, rail_source=None):
         if not self.available():
             raise ValueError("Record air availability during Initial Phase Air Pool Balancing.")
         view = self.view
@@ -60,6 +102,15 @@ class AirReadiness:
         launch_capacity = (available_engineered_air_capacity(view, self.key, state, supply_status) if state
                            else operational_air_capacity(capacity, hits, supply_status))
         definitions = view.load_unit_definitions_lookup()
+        rail_supply = {}
+        if rail_source is not None:
+            from rules.sides import nationality_key
+
+            nations = {nationality_key(definitions[view.units[uid]["type_id"]].get("nationality") or "")
+                       for uid in (selected or units)}
+            if supply_status != "in_supply" or len(nations) != 1 or not all(nations):
+                raise ValueError("An Overseas railway review needs an in-supply finding for aircraft of one nation.")
+            rail_supply = self.rail_supply(nations.pop(), rail_source)
         towed, floatplanes = set(), set()
         for uid in selected:
             unit = view.units[uid]
@@ -82,6 +133,7 @@ class AirReadiness:
             **({"water_only": True} if state and state.get("water_only") else {}),
             **({"water_capacity": str(water_capacity)} if water_capacity is not None else {}),
             **({"supply_status": supply_status} if supply_status is not None else {}),
+            **({"rail_supply": rail_supply} if rail_supply else {}),
             "aircraft": [{"unit_id": uid, "wings": str(units[uid]), **({"towed": True} if uid in towed else {}),
                           **({"port_floatplane": True} if uid in floatplanes else {})}
                          for uid in selected],

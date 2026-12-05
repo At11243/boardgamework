@@ -50,6 +50,7 @@ from maps.hex_model import (
     nearest_hexside,
     hex_vertices,
     is_playable_hex,
+    shared_campaign_seam_key,
 )
 from maps.mapping_support import (
     merge_records,
@@ -136,7 +137,7 @@ from rules.field_fortifications import FIELD_ASE, FIELD_DRM, FIELD_EVENT, FIELD_
 from rules.coastal_defence import CoastalSupplyLedger, coastal_fortification_level, coastal_land_defence, coastal_strength
 from game.water_transport import WaterRoutes
 from rules.water_transport import RAIL_FERRIES, WATER_EVENTS, WATER_MOVE, ferry_hex_path
-from rules.replacements import REPLACEMENT_ACTIONS
+from rules.replacements import REPLACEMENT_ACTIONS, retired_ob_types
 from rules.combat_odds import (
     DECISIVE_GROUND_RESULTS, SUPPLY_DEFENCE_FACTORS, decisive_loss_side, exchange_loss, ground_combat_losses,
     ice_adjusted_loss_requirement, printed_ground_strength, supply_adjusted_ground_strength, validate_combat_loss_selection,
@@ -854,6 +855,22 @@ class MapView(QGraphicsView):
     
         key = None if off_map else self.canonical_hex_key(self.selected_hex_key)
         history = self.action_history
+        from rules.grand_campaign_arrivals import (JULY_II_CAVALRY_DISBAND, JULY_II_MECH_SOURCES, NOVEMBER_I_ENGINEERS,
+                                                  NOVEMBER_I_WITHDRAWALS, REVERSIBLE_ENGINEERS)
+
+        retirement_rosters = (JULY_II_CAVALRY_DISBAND.keys() | JULY_II_MECH_SOURCES.keys()
+                              | NOVEMBER_I_WITHDRAWALS.keys() | NOVEMBER_I_ENGINEERS.keys() | REVERSIBLE_ENGINEERS.keys())
+        type_id = counter["type_id"]
+        if type_id in retirement_rosters:
+            retired = retired_ob_types(history["entries"][:history["cursor"]])
+            battalion = REVERSIBLE_ENGINEERS.get(type_id)
+            if battalion in retired:
+                definition = self.load_unit_definitions_lookup().get(type_id, {})
+                if (counter.get("active_face") == "back"
+                        or counter["image_path"] == definition.get("back_image")):
+                    type_id = battalion
+            if type_id in retired:
+                raise ValueError("The Soviet order of battle permanently disbanded or converted this counter, or withdrew it from play.")
         if (opening_entry_id is not None or reinforcement) and (
                 decision := validate_finnish_decision_history(history["entries"][:history["cursor"]])):
             definition = self.load_unit_definitions_lookup().get(counter["type_id"], {})
@@ -960,7 +977,9 @@ class MapView(QGraphicsView):
                 or category not in ("Ground unit", "Air unit", "Naval unit")
                 or self.campaign_unit_side(definition) != side or not air.friendly_owned(site, side)):
             raise ValueError("Place a verified friendly reinforcement at its friendly on-map destination in the owning Initial Phase.")
-        if category == "Ground unit" and reviewed_surface(self, site) not in ("Land", "Mixed land/water"):
+        from maps.mapping_fields import verified_arrival_land
+
+        if category == "Ground unit" and not verified_arrival_land(self.map_definitions.get(site, {})):
             raise ValueError("A ground reinforcement requires verified land at its arrival hex.")
         if category == "Air unit":
             base = air.airbases().get(site)
@@ -1256,9 +1275,15 @@ class MapView(QGraphicsView):
             return "This airfield has a single playable face."
         unit = self.units[self.selected_unit_id]
         from game.resource_logistics import qm_freight_issue
+        from game.grand_campaign_arrivals import grand_campaign_play
+        from rules.grand_campaign_arrivals import NOVEMBER_I_ENGINEERS, REVERSIBLE_ENGINEERS
 
         if qm_freight_issue(self, unit, "Emplacement"):
             return "Unload the Quartermaster's consignment before changing its face."
+        if grand_campaign_play(self) and (
+                unit["type_id"] in REVERSIBLE_ENGINEERS
+                or NOVEMBER_I_ENGINEERS.get(unit["type_id"], (None, None))[1] in REVERSIBLE_ENGINEERS):
+            return "Use Grand Campaign Arrivals to convert this engineer formation."
         if (terminal_faces(self.load_unit_definitions_lookup().get(unit["type_id"], {}))
                 and not self.turn_state.get("opening_deployment")
                 and not self.turn_state.get("at_game_turn_start")):
@@ -1763,7 +1788,7 @@ class MapView(QGraphicsView):
             traces[uid] = by_recipient[recipient]
         return traces
 
-    def trace_registered_supply(self, uid, *, rail_gauge=None):
+    def trace_registered_supply(self, uid, *, rail_gauge=None, route_kind="msr"):
         unit = self.units.get(uid, {})
         target = unit.get("hex_key")
         if target is None:
@@ -1794,8 +1819,8 @@ class MapView(QGraphicsView):
             if not eligible or eligible[0] != "eligible":
                 failures.append(f"{candidates[site]}: {eligible[1] if eligible else 'Source eligibility needs review.'}")
                 continue
-            trace = self.trace_counter_supply(uid, site, national_source=True, rail_gauge=rail_gauge)
-            if trace.found:
+            trace = self.trace_counter_supply(uid, site, national_source=True, rail_gauge=rail_gauge, route_kind=route_kind)
+            if trace.found or (route_kind == "los" and trace.los_path):
                 return trace
             connected.append(trace)
         if connected:
@@ -2394,9 +2419,9 @@ class MapView(QGraphicsView):
             return face
         return None
 
-    def assess_hex_occupation(self, key, moving_unit=None, *, units_by_id=None):
+    def assess_hex_occupation(self, key, moving_unit=None, *, units_by_id=None, owner_override=None, window=None):
         """Evaluate only the verified occupation cases of R16a 7.H.2.a–b."""
-        owner = self.hexes.get(key, {}).get("owner_side")
+        owner = owner_override if owner_override is not None else self.hexes.get(key, {}).get("owner_side")
         terrain = self.map_definitions.get(key, {})
         identity = self.campaign_identity()
         territory = identity.ceded_territory.get(key, terrain.get("starting_nation"))
@@ -2431,7 +2456,7 @@ class MapView(QGraphicsView):
         points_by_side = {}
         occupying_sides = set()
         for unit in units:
-            if landing_disrupted(unit, self.movement_window()):
+            if landing_disrupted(unit, window or self.movement_window()):
                 continue
             definition = definitions.get(unit["type_id"], {})
             if definition.get("review_status") != "Verified":
@@ -4497,6 +4522,8 @@ class MapView(QGraphicsView):
             description += f", {len(advances)} advanced"
         payload = {"attack_id": plan.attack_id, "before_turn": self.turn_state, "after_turn": after_turn,
                    "result": plan.result, "counter_changes": changes, "advances": advances, "ownership_changes": owners}
+        if plan.escorts:
+            payload["escorts"] = plan.escorts
         if organic := self.combat_organic_defence(plan.target, definitions=plan.definitions):
             payload.update(organic_defence=organic, organic_destroyed=plan.clears_organic_defence())
         if chart is not None:
@@ -4532,6 +4559,8 @@ class MapView(QGraphicsView):
 
     def decisive_replacement_losses(self, plan, changes, advanced):
         """Retain actual SP and known exclusions for the later Rule 16.A.3 calculation."""
+        from rules.commando_retreat import escort_disposition
+
         attackers = set(plan.decisive["attacker_ids"])
         evidence = []
         for change in changes:
@@ -4554,6 +4583,7 @@ class MapView(QGraphicsView):
                 disposition = "attacker_advanced"
             else:
                 disposition = "review_required"
+            disposition = escort_disposition(change.get("effects", ())) or disposition
             evidence.append({"unit_id": change["unit_id"], "name": old["name"], "side": side,
                              "sp": str(loss), "disposition": disposition})
         return evidence
@@ -4926,14 +4956,14 @@ class MapView(QGraphicsView):
                              rail_gauge=None, swedish_access=False, route_kind="msr", allowance=None,
                              los_origin=False, special_los=(), target_override=None, profile_leg=False, rail_stage=None,
                              unlimited_rail=False, rail_msr=False, allowance_bonus=0, bridge_msr_loss=0,
-                             factory_nation=None):
+                             site_nation=None):
         from game.supply_profiles import profile_at
         from rules.supply import rsr_step_cost, rsr_zoi_permission
         unit = self.units.get(unit_id)
-        if source is None or unit is None and factory_nation is None or self.history_blocked():
+        if source is None or unit is None and site_nation is None or self.history_blocked():
             return ContinentalSupplyTrace("Choose a confirmed friendly LOC hex or national source and a ground counter.")
         definitions = self.load_unit_definitions_lookup()
-        if factory_nation is None:
+        if site_nation is None:
             definition = definitions.get(unit["type_id"], {})
             side = self.campaign_unit_side(definition)
             if (definition.get("review_status") != "Verified" or definition.get("counter_category") != "Ground unit"
@@ -4942,10 +4972,10 @@ class MapView(QGraphicsView):
             target = target_override if target_override is not None else unit["hex_key"]
             nation = nationality_key(definition.get("nationality") or "")
         else:
-            nation, target = factory_nation, target_override
+            nation, target = site_nation, target_override
             side = self.campaign_unit_side({"nationality": nation})
-            if side not in ("axis", "allied") or route_kind != "los" or national_source:
-                return ContinentalSupplyTrace("Factory spending needs a direct friendly overland Line of Supply.")
+            if side not in ("axis", "allied") or route_kind not in ("los", "rsr", "msr", "qmsr") or national_source:
+                return ContinentalSupplyTrace("A site trace needs a friendly nation and a supported supply route.")
         if target is None:
             return ContinentalSupplyTrace("An off-map holding location requires separate supply review.")
         if not profile_leg and route_kind == "msr" and (profile := profile_at(self, nation, source)) and (
@@ -7688,6 +7718,9 @@ class MapView(QGraphicsView):
 
         grid, campaign_x, campaign_y = self.hex_key_geometry(key)
         key = tuple(key)
+        shared = shared_campaign_seam_key(key)
+        if shared is not None:
+            return shared
 
 
         candidates = [key]
@@ -8252,110 +8285,88 @@ class MapView(QGraphicsView):
             if fragment.contains(area):
                 return area
             size *= 0.75
+        shared = shared_campaign_seam_key(tuple(key))
+        if shared is not None:
+            # At a grid corner the visible fragment can taper away from its bounding-box center.
+            centers = []
+            for fx in (0.2, 0.5, 0.8):
+                for fy in (0.2, 0.5, 0.8):
+                    point = QPointF(bounds.left() + bounds.width() * fx, bounds.top() + bounds.height() * fy)
+                    hit = self.find_hex_at(point)
+                    if hit is not None and self.canonical_hex_key(hit["key"]) == shared:
+                        centers.append(point)
+            size = min(bounds.width(), bounds.height(), 79)
+            while size >= 2:
+                for point in centers:
+                    area = QRectF(point.x() - size / 2, point.y() - size / 2, size, size)
+                    if fragment.contains(area):
+                        return area
+                size *= 0.75
         return None
 
     def select_campaign_point(self, point, *, center=True):
         """Select the hex at a campaign position."""
 
-        for board_id, record in self.board_records.items():
-            origin_x, origin_y = record["origin"]
-            width, height = record["size"]
-
-            image_x = point.x() - origin_x
-            image_y = point.y() - origin_y
-
-            if not (0 <= image_x < width and 0 <= image_y < height):
-                continue
-
-            for region in barbarossa_grids[board_id]["regions"]:
-                boundary = QPolygonF([
-                    QPointF(x,y)
-                    for x,y in region["boundary"]
-                ])
-
-                if not boundary.containsPoint(
-                    QPointF(image_x, image_y),
-                    Qt.FillRule.OddEvenFill,
-                ):
-                    continue 
-
-                column, row, center_x, center_y = nearest_hex(
-                    region["grid"], image_x, image_y
-                )
-
-                if not is_playable_hex(
-                    board_id, region["name"], column, row
-                ): 
-                    self.window().statusBar().showMessage(
-                        "That position is outside the playable map."
-                    )
-                    return False
-
-                key = self.canonical_hex_key(
-                    (board_id, region["name"], column, row)
-                )
-
-                board_id, region_name, column, row = key
-
-                region = next(
-                    entry 
-                    for entry in barbarossa_grids[board_id]["regions"]
-                    if entry["name"] == region_name
-                )
-
-                number= printed_hex_number(region, column, row)
-
-                grid, campaign_x, campaign_y = ( 
-                    self.hex_key_geometry(key)
-                )
-
-                if key not in self.hexes:
-                    self.hexes[key] = {
-                        "board_id" : board_id,
-                        "region" : region["name"],
-                        "column" : column,
-                        "row" : row,
-                        "printed_number" : number,
-                        "game_reference" : f"{region['name']}:{number}",
-                        "center" : (campaign_x, campaign_y),
-                        "terrain" : None,
-                        "units" : [],
-                    }
-
-                self.selected_hex_key = key
-                self.refresh_transport_summary()
-
-                if self.edge_highlight is not None:
-                    self.map_scene.removeItem(self.edge_highlight)
-                    self.edge_highlight = None
-
-                properties = self.map_definitions.get(key, {}).copy()
-                properties["_grid_sideways"] = region["grid"]["sideways"]
-
-                self.hex_selected.emit(
-                    self.hexes[key]["game_reference"],
-                    properties,
-                )
-
-                display = self.campaign_hex_display_area(key)
-                marker = display.center() if display is not None else QPointF(campaign_x, campaign_y)
-                if self.debug_marker is not None:
-                    self.debug_marker.setPos(marker)
-                if center:
-                    self.centerOn(marker)
-
-                self.window().statusBar().showMessage(
-                    f"{board_id} | {region['name']}:{number}"
-                    f" | Grid ({column}, {row})"
-                )
-                return True
-
-            self.window().statusBar().showMessage(
-                f"{board_id} | No grid region at this position"
-            )
+        hit = self.find_hex_at(point)
+        if hit is None:
+            self.window().statusBar().showMessage("That position is outside the playable map.")
             return False
+        key = self.canonical_hex_key(hit["key"])
 
-        return False 
+        board_id, region_name, column, row = key
+
+        region = next(
+            entry
+            for entry in barbarossa_grids[board_id]["regions"]
+            if entry["name"] == region_name
+        )
+
+        number = printed_hex_number(region, column, row)
+
+        _, campaign_x, campaign_y = (
+            self.hex_key_geometry(key)
+        )
+
+        if key not in self.hexes:
+            self.hexes[key] = {
+                "board_id" : board_id,
+                "region" : region["name"],
+                "column" : column,
+                "row" : row,
+                "printed_number" : number,
+                "game_reference" : f"{region['name']}:{number}",
+                "center" : (campaign_x, campaign_y),
+                "terrain" : None,
+                "units" : [],
+            }
+
+        self.selected_hex_key = key
+        self.refresh_transport_summary()
+
+        if self.edge_highlight is not None:
+            self.map_scene.removeItem(self.edge_highlight)
+            self.edge_highlight = None
+
+        properties = self.map_definitions.get(key, {}).copy()
+        properties["_grid_sideways"] = region["grid"]["sideways"]
+
+        self.hex_selected.emit(
+            self.hexes[key]["game_reference"],
+            properties,
+        )
+
+        display = self.campaign_hex_display_area(key)
+        marker = display.center() if display is not None else QPointF(campaign_x, campaign_y)
+        if self.debug_marker is not None:
+            self.debug_marker.setPos(marker)
+        if center:
+            self.centerOn(marker)
+
+        self.window().statusBar().showMessage(
+            f"{board_id} | {region['name']}:{number}"
+            f" | Grid ({column}, {row})"
+        )
+        return True
 
     def keyPressEvent(self, event):
         if self.attack_target_items and event.key() == Qt.Key.Key_Escape:

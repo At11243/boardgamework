@@ -40,6 +40,15 @@ def terrain_component_verified(properties):
             or properties.get("terrain_review_status") == "Verified")
 
 
+def verified_arrival_land(properties):
+    surface = properties.get("surface")
+    if terrain_component_verified(properties):
+        return surface in ("Land", "Mixed land/water")
+    evidence = properties.get("arrival_land_verification_source")
+    return (surface in (None, "Unknown", "Land", "Mixed land/water")
+            and isinstance(evidence, str) and bool(evidence.strip()))
+
+
 def inland_water(properties):
     return (properties.get("water_body") == "Inland Lake"
             or properties.get("water_body", "Unknown") == "Unknown" and set(properties.get("terrain") or ()) == {"Lakes"})
@@ -47,6 +56,8 @@ def inland_water(properties):
 
 def invalidate_terrain_component(previous, updated):
     """Discard terrain-only evidence when the surface or terrain is edited."""
+    if previous.get("surface") != updated.get("surface"):
+        updated.pop("arrival_land_verification_source", None)
     if (previous.get("surface") != updated.get("surface") or previous.get("water_body", "Unknown") != updated.get("water_body", "Unknown")
             or set(previous.get("terrain") or ()) != set(updated.get("terrain") or ())):
         updated.pop("terrain_review_status", None)

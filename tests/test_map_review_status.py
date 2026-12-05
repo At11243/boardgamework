@@ -13,7 +13,8 @@ from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QInputDialog, QMainWindow, QMessageBox
 from main import MainWindow
 from maps.campaign_grid_definitions import barbarossa_grids
-from maps.hex_model import hex_center
+from maps.campaign_layout import barbarossa_boards
+from maps.hex_model import hex_center, is_playable_hex
 from maps.map_view import MapView
 from maps.map_layers import TransportStroke
 from maps.terrain_editor import TerrainEditor
@@ -214,6 +215,128 @@ class MapReviewStatusTests(unittest.TestCase):
         self.assertGreater(display.width(), 2)
         self.assertLess(display.width(), 20)
         self.assertEqual(view.campaign_hex_display_area(('Map 8', 'FB-OF', 4, 49)).width(), 80)
+
+    def test_map_6_9_join_selects_the_same_printed_hex_on_both_boards(self):
+        window = QMainWindow()
+        self.addCleanup(window.close)
+        view = MapView(window)
+        window.setCentralWidget(view)
+        view.board_records = {board: {"origin": (x, y), "size": (w, h)}
+                              for board, _, x, y, w, h in barbarossa_boards}
+        view.map_item = view.debug_marker = view.map_scene.addRect(0, 0, 1, 1)
+        for north, south, reference in (
+            (("Map 6", "FB-QG", 72, 2), ("Map 9", "FB-QG", 0, 2), "FB-QG:2000"),
+            (("Map 6", "FB-RG", 71, 16), ("Map 9", "FB-RG", 0, 16), "FB-RG:0400"),
+            (("Map 6", "FB-SG", 71, 49), ("Map 9", "FB-SG", 0, 49), "FB-SG:0700"),
+        ):
+            self.assertEqual(view.canonical_hex_key(north), south)
+            self.assertEqual(view.canonical_hex_key(south), south)
+            for fragment in (north, south):
+                self.assertTrue(view.select_campaign_point(view.campaign_hex_display_area(fragment).center()))
+                self.assertEqual(view.selected_hex_key, south)
+                self.assertEqual(view.hex_reference(south), reference)
+        for ghost in (("Map 6", "FB-QF", 72, 2), ("Map 6", "FB-RF", 71, 16), ("Map 6", "FB-SF", 71, 72)):
+            self.assertFalse(is_playable_hex(*ghost))
+
+    def test_corner_hex_shares_map_8_key_across_all_four_boards(self):
+        view = MapView()
+        self.addCleanup(view.close)
+        target = ("Map 8", "FB-QG", 0, 100)
+        for key in (("Map 5", "FB-QG", 72, 99), ("Map 6", "FB-QG", 72, 0), target, ("Map 9", "FB-QG", 0, 0)):
+            self.assertEqual(view.mapped_hex_reference(key), "FB-QG:1800")
+            self.assertEqual(view.canonical_hex_key(key), target)
+
+    def test_map_3_printed_rh_boundary_and_legacy_keys(self):
+        window = QMainWindow()
+        self.addCleanup(window.close)
+        view = MapView(window)
+        window.setCentralWidget(view)
+        view.board_records = {board: {"origin": (x, y), "size": (w, h)}
+                              for board, _, x, y, w, h in barbarossa_boards}
+        for legacy, target, number in (
+            (("Map 3", "FB-QH", 56, 12), ("Map 3", "FB-RH", 56, 13), "FB-RH:0041"),
+            (("Map 3", "FB-QH", 57, 11), ("Map 3", "FB-RH", 57, 12), "FB-RH:0040"),
+            (("Map 3", "FB-QH", 57, 12), ("Map 3", "FB-RH", 57, 13), "FB-RH:0140"),
+            (("Map 3", "FB-QH", 76, 12), ("Map 6", "FB-RH", 0, 13), "FB-RH:0021"),
+            (("Map 3", "FB-RH", 56, 12), ("Map 3", "FB-QH", 56, 11), "FB-QH:2941"),
+        ):
+            with self.subTest(number=number):
+                self.assertEqual(view.canonical_hex_key(legacy), target)
+                self.assertEqual(view.canonical_hex_key(target), target)
+                _, x, y = view.hex_key_geometry(legacy)
+                if number == "FB-RH:0021":
+                    # Select the visible fragment on each side of the board join.
+                    self.assertEqual(view.canonical_hex_key(("Map 3", "FB-RH", 76, 13)), target)
+                    y = 8465
+                for point in (QPointF(x, y), view.campaign_hex_display_area(target).center()):
+                    self.assertTrue(view.select_campaign_point(point, center=False))
+                    self.assertEqual(view.selected_hex_key, target)
+                    self.assertEqual(view.hex_reference(target), number)
+
+    def test_northern_joins_share_keys_even_when_the_local_row_is_shifted(self):
+        window = QMainWindow()
+        self.addCleanup(window.close)
+        view = MapView(window)
+        window.setCentralWidget(view)
+        view.board_records = {board: {"origin": (x, y), "size": (w, h)}
+                              for board, _, x, y, w, h in barbarossa_boards}
+        view.map_item = view.debug_marker = view.map_scene.addRect(0, 0, 1, 1)
+        for north, south, reference in (
+            (("Map 2", "FB-PH", 76, 66), ("Map 5", "FB-PH", 1, 65), "FB-PH:1421"),
+            (("Map 2", "BK-TJ", 76, 17), ("Map 5", "BK-TJ", 0, 17), "BK-TJ:1007"),
+            (("Map 3", "FB-QH", 76, 6), ("Map 6", "FB-QH", 1, 6), "FB-QH:2421"),
+            (("Map 5", "FB-PG", 72, 70), ("Map 8", "FB-PG", 0, 71), "FB-PG:1900"),
+            (("Map 5", "FB-PG", 72, 51), ("Map 8", "FB-PG", 0, 52), "FB-PG:0000"),
+            (("Map 2", "FB-QH", 62, 100), ("Map 3", "FB-QH", 62, 0), "FB-QH:1835"),
+            (("Map 5", "FB-QG", 23, 99), ("Map 6", "FB-QG", 23, 0), "FB-QG:1849"),
+            (("Map 8", "FB-QF", 26, 100), ("Map 9", "FB-QF", 26, 1), "FB-QF:1825"),
+            (("Map 11", "MN-QD", 47, 99), ("Map 12", "MN-QD", 47, 0), "MN-QD:1849"),
+            (("Map 5", "FB-QH", 22, 100), ("Map 6", "FB-QH", 23, 0), "FB-QH:18-1"),
+            (("Map 8", "FB-QF", 52, 100), ("Map 9", "FB-QF", 52, 1), "FB-QF:18-1"),
+        ):
+            with self.subTest(reference=reference):
+                self.assertEqual(view.mapped_hex_reference(north), reference)
+                for fragment in (north, south):
+                    self.assertEqual(view.canonical_hex_key(fragment), south)
+                    self.assertTrue(view.select_campaign_point(view.campaign_hex_display_area(fragment).center()))
+                    self.assertEqual(view.selected_hex_key, south)
+                    self.assertEqual(view.hex_reference(south), reference)
+        for overlay in (("Map 5", "FB-OG", 71, 51), ("Map 8", "FB-OG", 0, 52)):
+            self.assertEqual(view.canonical_hex_key(overlay), ("Map 8", "FB-PG", 0, 52))
+
+    def test_legacy_save_keeps_counters_from_both_halves_of_a_join(self):
+        window = QMainWindow()
+        self.addCleanup(window.close)
+        view = MapView(window)
+        window.setCentralWidget(view)
+        view.board_records = {board: {"origin": (x, y), "size": (w, h)}
+                              for board, _, x, y, w, h in barbarossa_boards}
+        view.map_item = view.debug_marker = view.map_scene.addRect(0, 0, 1, 1)
+        north = ("Map 3", "FB-QH", 76, 6)
+        south = ("Map 6", "FB-QH", 1, 6)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            pixmap = QPixmap(24, 24)
+            pixmap.fill(Qt.GlobalColor.blue)
+            self.assertTrue(pixmap.save(str(root / "counter.png")))
+            view.counter_project_dir = root
+            save = root / "legacy-join.json"
+            with patch.object(view, "canonical_hex_key", side_effect=tuple):
+                ids = []
+                for key in (north, south):
+                    view.hexes[key] = view.movement_hex_record(key)
+                    view.selected_hex_key = key
+                    ids.append(view.place_counter({"type_id": "fixture", "name": "Fixture", "image_path": "counter.png"}))
+                view.save_campaign(save)
+            with patch.object(view, "load_campaign"):
+                view.load_campaign_save(save, root)
+            self.assertNotIn(north, view.hexes)
+            self.assertEqual({uid: view.units[uid]["hex_key"] for uid in ids}, dict.fromkeys(ids, south))
+            self.assertTrue(view.undo_counter_action())
+            self.assertEqual(view.units[ids[0]]["hex_key"], south)
+            self.assertNotIn(ids[1], view.units)
+            self.assertTrue(view.redo_counter_action())
+            self.assertEqual(view.units[ids[1]]["hex_key"], south)
 
     def test_konigsberg_stack_uses_normal_counter_width_and_spacing(self):
         view = MapView()

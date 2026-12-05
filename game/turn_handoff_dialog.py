@@ -1,6 +1,6 @@
 """Turn Sequence controls for Air Return and close-of-turn review."""
 from PySide6.QtWidgets import (
-    QComboBox, QDialog, QFormLayout, QLabel, QLineEdit, QListWidget, QPushButton, QSpinBox,
+    QComboBox, QDialog, QFormLayout, QInputDialog, QLabel, QLineEdit, QListWidget, QPushButton, QSpinBox,
 )
 
 from game.air_supply import AirSupply
@@ -49,12 +49,14 @@ class AirRecoveryDialog(QDialog):
         self.form.setRowVisible(self.damage, self.damage.count() > 1)
         self.form.addRow(self.status)
         self.land = QPushButton("Record Landing")
+        self.find_diversion = QPushButton("Find Verified Diversion…")
         self.carrier = QPushButton("Recover to Assigned Ship")
         self.eliminate = QPushButton("Record Aircraft Loss")
         self.land.clicked.connect(lambda: self.record("land"))
+        self.find_diversion.clicked.connect(self.select_verified_diversion)
         self.carrier.clicked.connect(lambda: self.record("carrier"))
         self.eliminate.clicked.connect(lambda: self.record("lost"))
-        for button in (self.land, self.carrier, self.eliminate):
+        for button in (self.find_diversion, self.land, self.carrier, self.eliminate):
             self.form.addRow(button)
         self.aircraft.currentIndexChanged.connect(self.refresh_airbases)
         self.base.currentIndexChanged.connect(self.refresh_supply)
@@ -107,6 +109,9 @@ class AirRecoveryDialog(QDialog):
                 self.supply.addItem("Continental rail LOC to the national supply source", "continental")
                 self.supply.addItem("Overseas MSR to a supplied ST with the air LP paid", "overseas")
         self.land.setEnabled(bool(flight and site))
+        self.find_diversion.setEnabled(bool(flight and any(
+            self.base.itemData(i) != tuple(flight["base"] or ()) for i in range(self.base.count())
+        )))
         side = self.model.flight_side(flight, self.view.units.get(self.aircraft.currentData())) if flight else None
         self.carrier.setEnabled(bool(side and self.model.carrier_site({**flight, "side": side}, uid=self.aircraft.currentData())))
         self.eliminate.setEnabled(bool(flight))
@@ -114,6 +119,33 @@ class AirRecoveryDialog(QDialog):
         self.form.setRowVisible(self.center, bool(flight and not flight["position"]))
         self.form.setRowVisible(self.supply_source, bool(flight and site and site != tuple(flight["base"] or ())))
         self.form.setRowVisible(self.return_route, bool(flight and site and return_mission(self.view, flight)))
+
+    def select_verified_diversion(self):
+        choices = {}
+        for result in self.model.verified_diversions(self.aircraft.currentData()):
+            base = self.view.mapped_hex_reference(result["site"])
+            source = self.view.mapped_hex_reference(tuple(result["supply_source"]))
+            label = f"{base} · {result['distance']} hexes · {result['supply'].title()} via {source}"
+            choices[label] = result, source
+        if not choices:
+            self.status.setText("No verified diversion found. Review other routes or supply evidence before declaring a loss.")
+            return
+        label, accepted = QInputDialog.getItem(self, "Verified Diversion", "Choose supplied alternate airbase",
+                                               list(choices), editable=False)
+        if not accepted:
+            return
+        result, source = choices[label]
+        index = next((i for i in range(self.base.count()) if self.base.itemData(i) == result["site"]), -1)
+        if index < 0:
+            self.refresh_airbases()
+            self.status.setText("The airbase list changed. Check the diversion again.")
+            return
+        self.base.setCurrentIndex(index)
+        self.supply.setCurrentIndex(self.supply.findData(result["supply"]))
+        self.supply_source.setText(source)
+        if not self.ruling.text().strip():
+            self.ruling.setText("Verified alternate supplied under R16a 8.B.5.")
+        self.status.setText(label)
 
     def record(self, mode):
         try:

@@ -249,8 +249,99 @@ playable_exclusions = {
     }
 }
 
+# Northern board, southern board, printed region, their two edge columns,
+# the northern row range, and the shift to the matching southern row.
+CAMPAIGN_SEAM_ROWS = (
+    ("Map 2", "Map 5", "BK-TJ", 76, 0, range(6, 29), 0),
+    ("Map 2", "Map 5", "BK-UJ", 76, 0, range(28, 38), 0),
+    ("Map 2", "Map 5", "HP-A", 76, 0, range(37, 52), 0),
+    ("Map 2", "Map 5", "FB-PH", 76, 1, range(51, 82), -1),
+    ("Map 2", "Map 5", "FB-QH", 76, 0, range(81, 101), 0),
+    ("Map 3", "Map 6", "FB-QH", 76, 1, range(0, 12), 0),
+    ("Map 3", "Map 6", "FB-RH", 76, 0, range(13, 43), 0),
+    ("Map 3", "Map 6", "FB-SH", 76, 0, range(42, 73), 0),
+    ("Map 5", "Map 8", "BK-SH", 71, 0, range(0, 8), 0),
+    ("Map 5", "Map 8", "BK-TH", 71, 0, range(7, 24), 0),
+    ("Map 5", "Map 8", "HP-C", 71, 0, range(23, 36), 0),
+    ("Map 5", "Map 8", "FB-OG", 71, 0, range(35, 51), 1),
+    ("Map 5", "Map 8", "FB-PG", 72, 0, range(51, 82), 1),
+    ("Map 5", "Map 8", "FB-QG", 72, 0, range(81, 100), 1),
+    ("Map 6", "Map 9", "FB-QG", 72, 0, range(0, 13), 0),
+    ("Map 6", "Map 9", "FB-RG", 71, 0, range(12, 43), 0),
+    ("Map 6", "Map 9", "FB-SG", 71, 0, range(42, 73), 0),
+    ("Map 8", "Map 11", "FB-PE", 54, 0, (81,), 0),
+    ("Map 9", "Map 12", "FB-QE", 54, 0, (12,), 0),
+    ("Map 9", "Map 12", "FB-RE", 54, 0, (42,), 0),
+)
+
+# Western board, eastern board, printed region, their two edge rows,
+# the western columns, and the shift to the matching eastern column.
+CAMPAIGN_SEAM_COLUMNS = (
+    ("Map 2", "Map 3", "FB-QH", 100, 0, range(48, 78, 2), 0),
+    ("Map 5", "Map 6", "FB-QG", 99, 0, (*range(23, 73, 2), 72), 0),
+    ("Map 5", "Map 6", "FB-QH", 100, 0, range(0, 24, 2), 1),
+    ("Map 8", "Map 9", "FB-QE", 100, 0, (52, 54), -1),
+    ("Map 8", "Map 9", "FB-QF", 100, 1, range(2, 54, 2), 0),
+    ("Map 8", "Map 9", "FB-QG", 100, 0, (1,), 0),
+    ("Map 11", "Map 12", "FB-QE", 99, 0, range(1, 25, 2), 0),
+    ("Map 11", "Map 12", "MN-QD", 99, 0, range(45, 51, 2), 0),
+    ("Map 11", "Map 12", "MN-QE", 99, 0, range(23, 47, 2), 0),
+)
+
+
+def _campaign_seam_aliases():
+    aliases = {}
+    for north, south, region, north_column, south_column, rows, shift in CAMPAIGN_SEAM_ROWS:
+        for row in rows:
+            southern_key = (south, region, south_column, row + shift)
+            aliases[(north, region, north_column, row)] = southern_key
+            aliases.setdefault(southern_key, southern_key)
+    for west, east, region, west_row, east_row, columns, shift in CAMPAIGN_SEAM_COLUMNS:
+        for column in columns:
+            eastern_key = (east, region, column + shift, east_row)
+            aliases[(west, region, column, west_row)] = eastern_key
+            aliases.setdefault(eastern_key, eastern_key)
+    # The OG overlay also labels the printed PG:0000 cell as OG:1600.
+    aliases[("Map 5", "FB-OG", 71, 51)] = ("Map 8", "FB-PG", 0, 52)
+    aliases[("Map 8", "FB-OG", 0, 52)] = ("Map 8", "FB-PG", 0, 52)
+    # QG:1800 lies mostly on the western boards at the four-board corner.
+    aliases[("Map 9", "FB-QG", 0, 0)] = ("Map 8", "FB-QG", 0, 100)
+    # The Map 3 QH/RH boundary previously ran through the RH:00 and RH:01
+    # columns. Preserve saves addressed through that older QH overlay.
+    for column in range(47, 77):
+        rows = (11, 12) if column % 2 else (12,)
+        for row in rows:
+            corrected = ("Map 3", "FB-RH", column, row + 1)
+            aliases[("Map 3", "FB-QH", column, row)] = corrected
+            aliases.setdefault(corrected, corrected)
+        if column % 2 == 0:
+            # The straight region boundary intersects the side of QH:29.
+            western = ("Map 3", "FB-QH", column, 11)
+            aliases[("Map 3", "FB-RH", column, 12)] = western
+            aliases.setdefault(western, western)
+    for source, target in aliases.items():
+        # A cell at a four-board corner can be listed in both seam directions.
+        while aliases[target] != target:
+            target = aliases[target]
+        aliases[source] = target
+    return aliases
+
+
+_CAMPAIGN_SEAM_ALIASES = _campaign_seam_aliases()
+
+
+def shared_campaign_seam_key(key):
+    """Use one established key for all fragments of a reviewed seam hex."""
+    return _CAMPAIGN_SEAM_ALIASES.get(key)
+
+
 def is_playable_hex(board_id, region_name, column, row):
     """Check the calibrated playable limits for this grid."""
+
+    # The narrow F polygons on Map 6 overlay the printed G:xx00 cells.
+    # The first printed F row is on Map 9.
+    if board_id == "Map 6" and region_name in ("FB-QF", "FB-RF", "FB-SF"):
+        return False
 
     if (
         board_id == "Map 12"

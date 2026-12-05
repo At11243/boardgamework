@@ -5,6 +5,7 @@ from fractions import Fraction
 
 from rules.artillery_effects import ARTILLERY_HQ_TYPES, ground_face_type
 from rules.combat_sequence import CARPET
+from rules.commando_retreat import escort_disposition
 from rules.foundations import to_fraction
 from rules.ground_reconnaissance import GROUND_RECCE
 from rules.partisans import PARTISAN_ALLOCATION
@@ -16,13 +17,47 @@ BRANCHES = ("infantry", "armour", "artillery", "heavy_armour")
 LOSS_ACTIONS = ("combat_losses", "combat_retreat", "combat_decisive", "combat_stavka", "ground_overrun", GROUND_RECCE, CARPET)
 FACTORY_SRP_PRODUCTION = "soviet_factory_srp"
 SCHEDULED_SRP_RECEIPT = "scheduled_srp_receipt"
+OB_CAVALRY_DISBAND = "ob_cavalry_disband"
+OB_NOVEMBER_WITHDRAWAL = "ob_november_withdrawal"
+OB_MECH_CONVERSION = "ob_mech_conversion"
+OB_ENGINEER_CONVERSION = "ob_engineer_conversion"
 SRP_SHIPMENT = "srp_shipment"
 DEAD_PILE_TRANSFER = "dead_pile_transfer"
+REPLACEMENT_GROUP = "replacement_group"
 NATIONAL_SRP_POOL = "national pool"
 REPLACEMENT_ACTIONS = ("replacement_post", "replacement_rebuild", "replacement_donation", "motor_restore",
-                       FACTORY_SRP_PRODUCTION, SCHEDULED_SRP_RECEIPT, SRP_SHIPMENT, DEAD_PILE_TRANSFER)
+                       FACTORY_SRP_PRODUCTION, SCHEDULED_SRP_RECEIPT, OB_CAVALRY_DISBAND, OB_MECH_CONVERSION,
+                       OB_NOVEMBER_WITHDRAWAL, OB_ENGINEER_CONVERSION, SRP_SHIPMENT, DEAD_PILE_TRANSFER, REPLACEMENT_GROUP)
 CARRIED_REDUCED = "carried-reduced"
 SOVIET_SRP_FACTORIES = {"Armour Factory": "armour", "Artillery Arsenal": "artillery"}
+
+
+def combat_loss_posts(entry):
+    if entry["kind"] == REPLACEMENT_GROUP:
+        return entry["payload"]["posts"]
+    if entry["kind"] == "replacement_post":
+        return (entry["payload"],)
+    return ()
+
+
+def ob_retirement_type(row):
+    return row.get("type_id") or row["counter_change"]["before"]["type_id"]
+
+
+def ob_counter_type(unit):
+    from rules.grand_campaign_arrivals import REVERSIBLE_ENGINEERS
+
+    type_id = unit["type_id"]
+    return REVERSIBLE_ENGINEERS.get(type_id, type_id) if unit.get("active_face") == "back" else type_id
+
+
+def retired_ob_types(entries):
+    return {ob_retirement_type(entry["payload"]) for entry in entries
+            if entry["kind"] in (OB_CAVALRY_DISBAND, OB_NOVEMBER_WITHDRAWAL)} | {
+        entry["payload"]["counter_change"]["before"]["type_id"] for entry in entries if entry["kind"] == OB_MECH_CONVERSION
+    } | {
+        entry["payload"]["battalion_type"] for entry in entries if entry["kind"] == OB_ENGINEER_CONVERSION
+    }
 
 
 def cargo_replacement_losses(entry):
@@ -100,6 +135,12 @@ def reinforcement_date(mode, current, due):
 
 def loss_disposition(entry, unit_id):
     payload = entry["payload"]
+    escort = None
+    if entry["kind"] in ("combat_decisive", "combat_retreat"):
+        change = next((row for row in payload["counter_changes"] if row["unit_id"] == unit_id), None)
+        escort = escort_disposition(change.get("effects", ())) if change else None
+        if escort == "annihilated":
+            return escort
     if payload.get("replacement_isolation", {}).get(unit_id) == "Isolated":
         loss = next((row for row in payload.get("counter_changes", ()) if row["unit_id"] == unit_id), {})
         supply = (loss.get("before") or {}).get("ground_supply", {})
@@ -107,6 +148,8 @@ def loss_disposition(entry, unit_id):
                 and supply.get("player_turn") == casualty_window(entry)):
             return "air_supply_isolated"
         return "isolated"
+    if escort:
+        return escort
     if entry["kind"] in ("combat_decisive", "combat_retreat"):
         if entry["kind"] == "combat_decisive" and payload["result"] == "DA":
             return "annihilated"
@@ -150,6 +193,7 @@ def combat_credit(values, mode, divisor, share, disposition):
         "attacker_advanced": {"excluded", "quarter"},
         "retreat_stacking": {"direct"},
         "mixed_retreat": {"reviewed_split"},
+        "escort_partial": {"standard"},
         "review_required": {"standard", "excluded"},
     }
     if mode not in permitted.get(disposition, ()):

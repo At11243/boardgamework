@@ -42,6 +42,19 @@ def isolation_subjects(view, attack, side, phasing):
             **{f"hex:{view.mapped_hex_reference(site)}": view.mapped_hex_reference(site) for site in sorted(sites)}}
 
 
+def verified_replacement_routes(view, attack, side, phasing, subjects):
+    """Find positive Continental LOS evidence without assigning supply or isolation."""
+    routes = {}
+    for uid in participants(view, attack, side, phasing):
+        key = f"unit:{uid}"
+        if key not in subjects:
+            continue
+        trace = view.trace_registered_supply(uid, route_kind="los")
+        if trace.los_path:
+            routes[key] = [list(site) for site in trace.los_path]
+    return routes
+
+
 def prepared_ngs(view, attack):
     target = tuple(attack["target_hex"])
     state = orders(view)
@@ -68,8 +81,9 @@ def record_order(view, operation, side, **fields):
     if operation == "supply":
         fields["findings"] = {uid: view.ground_supply_status(view.units[uid]) or "Unknown"
                               for uid in participants(view, attack, side, state.phasing)}
-    elif operation == "isolation" and set(fields.get("findings", {})) != set(isolation_subjects(view, attack, side, state.phasing)):
-        raise ValueError("Review every participating unit and battle hex for this side.")
+    elif operation == "isolation":
+        if set(fields.get("findings", {})) != set(isolation_subjects(view, attack, side, state.phasing)):
+            raise ValueError("Review every participating unit and battle hex for this side.")
     elif operation == "ngs" and set(fields.get("findings", {})) != set(prepared_ngs(view, attack)):
         raise ValueError("Review every eligible naval gunnery mission for this attack.")
     elif operation == "grounded":
@@ -87,6 +101,10 @@ def record_order(view, operation, side, **fields):
     elif operation == "coin":
         fields.setdefault("face", choice(("heads", "tails")))
     row = validate_combat_order({"operation": operation, "side": side, "window": view.movement_window(), **fields})
+    for key, route in row.get("los_paths", {}).items():
+        counter = view.units.get(key[5:], {})
+        if tuple(route[-1]) != counter.get("hex_key"):
+            raise ValueError("The verified replacement route must end at the participating counter.")
     state.apply(row)
     detail = view.mapped_hex_reference(tuple(attack["target_hex"])) if row.get("attack_id") else side.title()
     append_event(view.action_history, COMBAT_ORDER, row, f"Combat {operation} · {detail}")

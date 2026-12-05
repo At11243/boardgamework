@@ -30,6 +30,12 @@ class SupplyModifierTests(unittest.TestCase):
         ledger.apply(review)
         window = [3, 0, "movement_naval_segments"]
         self.assertEqual(ledger.fuel_restriction("axis", port, 3, window=window, phasing="axis"), {"grace_port": None})
+        service = {"side": "axis", "site": list(port), "window": window, "phasing_side": "axis",
+                   "counter_changes": [{"before": {"naval_port_work": {"kind": "rearm_aa"}}}]}
+        ledger.port_service({**service, "operation": "rearm_aa"})
+        ledger.port_service({**service, "operation": "complete"})
+        with self.assertRaisesRegex(ValueError, "munitioning is AA only"):
+            ledger.port_service({**service, "operation": "rearm"})
         ledger.observe({"kind": SUPPLY_PROFILE, "action_id": "terminal", "payload": {
             "side": "axis", "nation": "germany", "site": list(source),
         }})
@@ -38,6 +44,7 @@ class SupplyModifierTests(unittest.TestCase):
             "window": [3, 0, "initial_supply_and_events"], "purpose": "naval",
         }})
         self.assertIsNone(ledger.fuel_restriction("axis", port, 3, window=window, phasing="axis"))
+        ledger.port_service({**service, "operation": "rearm"})
         self.assertIsNone(ledger.fuel_restriction("axis", port, 3, window=[3, 1, window[2]], phasing="allied"))
         self.assertEqual(ledger.fuel_restriction("axis", port, 4, window=[4, 0, window[2]], phasing="axis"), {"grace_port": None})
 

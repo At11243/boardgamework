@@ -2,7 +2,7 @@
 
 from PySide6.QtWidgets import QComboBox, QDialog, QDialogButtonBox, QFormLayout, QLabel, QLineEdit
 
-from game.arrival_supply import ARRIVAL_STATES, local_arrival_supply
+from game.arrival_supply import ARRIVAL_STATES, DOVATOR_ARRIVAL_SUPPLY, dovator_arrival, local_arrival_supply
 from game.supply_review import CollapseDialog
 from rules.airborne_plans import reinforcement_options
 
@@ -15,12 +15,13 @@ def review_arrival(view, site, side, category, parent, *, ruling="", type_id=Non
     form = QFormLayout(dialog)
     grade = QComboBox()
     grade.addItem("Review the supply trace to the arrival hex", None)
-    for status in ARRIVAL_STATES:
+    dovator = category == "Ground unit" and dovator_arrival(view, type_id)
+    for status in (("Offensive",) if dovator else ARRIVAL_STATES):
         grade.addItem(status, status)
-    known = local_arrival_supply(view, site, side, category)
+    known = "Offensive" if dovator else local_arrival_supply(view, site, side, category)
     grade.setCurrentIndex(grade.findData(known))
     grade.setEnabled(known is None)
-    evidence = QLineEdit(ruling)
+    evidence = QLineEdit(ruling or (DOVATOR_ARRIVAL_SUPPLY if dovator else ""))
     form.addRow("Supply at " + view.mapped_hex_reference(site), grade)
     form.addRow("Supply evidence" if published_ground else "Order of battle and supply evidence", evidence)
     planned = QComboBox()

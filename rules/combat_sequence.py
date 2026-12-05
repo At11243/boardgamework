@@ -99,6 +99,21 @@ def validate_combat_order(row, canonical_key=tuple, hexes=None):
         if (not isinstance(findings, dict) or any(not isinstance(key, str) or not key or value not in allowed[op]
                                                  for key, value in findings.items())):
             raise ValueError("Enter the applicable reviewed findings.")
+    if "los_paths" in row:
+        paths = row["los_paths"]
+        if (op != "isolation" or not isinstance(paths, dict) or any(
+                not isinstance(key, str) or not key.startswith("unit:") or findings.get(key) != "LOS"
+                or not isinstance(path, list) or not path
+                or any(not isinstance(site, (list, tuple)) or len(site) != 4
+                       or not all(isinstance(part, str) for part in site[:2])
+                       or not all(type(part) is int for part in site[2:]) for site in path)
+                for key, path in paths.items())):
+            raise ValueError("A verified replacement route must support a participating counter's LOS finding.")
+        canonical = {key: [canonical_key(site) for site in path] for key, path in paths.items()}
+        if any(len(set(path)) != len(path) or (hexes is not None and any(site not in hexes for site in path))
+               for path in canonical.values()):
+            raise ValueError("A verified replacement route contains a repeated or missing hex.")
+        row = {**row, "los_paths": {key: [list(site) for site in path] for key, path in canonical.items()}}
     return row
 
 

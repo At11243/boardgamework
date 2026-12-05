@@ -1270,6 +1270,9 @@ class GroundCombatRetreatDialog(QDialog):
         layout.addLayout(form)
         self.stage = QPushButton("Stage Retreat Step")
         layout.addWidget(self.stage)
+        self.escort = QPushButton("Stage Commando Escort…")
+        self.escort.setVisible(plan.allows_escorts)
+        layout.addWidget(self.escort)
         self.summary = QLabel()
         self.summary.setWordWrap(True)
         self.summary.setTextFormat(Qt.TextFormat.PlainText)
@@ -1291,6 +1294,7 @@ class GroundCombatRetreatDialog(QDialog):
         self.allow_ezoi.toggled.connect(self.refresh_destinations)
         self.confirmed.toggled.connect(self.refresh_destinations)
         self.stage.clicked.connect(self.stage_choice)
+        self.escort.clicked.connect(self.stage_escort)
         self.advance.choices.itemChanged.connect(self.refresh_apply)
         if plan.result in DECISIVE_GROUND_RESULTS:
             self.confirmed.setText("I checked required losses and any applicable retreat exceptions."
@@ -1316,6 +1320,7 @@ class GroundCombatRetreatDialog(QDialog):
         remaining = len(self.plan.pending)
         self.destination.clear()
         self.stage.setEnabled(False)
+        self.escort.setEnabled(self.confirmed.isChecked() and bool(self.plan.escort_members(uid)))
         self.refresh_apply()
         if not remaining:
             summary = f"All counters accounted for. Apply {self.plan.result} to commit the result."
@@ -1359,6 +1364,45 @@ class GroundCombatRetreatDialog(QDialog):
             self.summary.setText(str(error))
             return
         self.refresh_defenders(keep_permission=choice.continues)
+
+    def stage_escort(self):
+        leader = self.defender.currentData()
+        candidates = self.plan.escort_members(leader)
+        if not self.confirmed.isChecked() or not candidates:
+            return
+        dialog = QDialog(self)
+        dialog.setWindowTitle("Commando Escort")
+        layout = rule_dialog_layout(dialog, "Choose the counters the commando will escort")
+        companions = QListWidget(dialog)
+        for uid in candidates:
+            item = QListWidgetItem(self.plan.units[uid]["name"])
+            item.setData(Qt.ItemDataRole.UserRole, uid)
+            item.setCheckState(Qt.CheckState.Checked)
+            companions.addItem(item)
+        layout.addWidget(companions)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel)
+        buttons.accepted.connect(dialog.accept)
+        buttons.rejected.connect(dialog.reject)
+        layout.addWidget(buttons)
+        if dialog.exec() != QDialog.DialogCode.Accepted:
+            return
+        members = [companions.item(i).data(Qt.ItemDataRole.UserRole) for i in range(companions.count())
+                   if companions.item(i).checkState() == Qt.CheckState.Checked]
+        try:
+            sites = {self.plan.view.mapped_hex_reference(key): key for key in self.plan.escort_destinations(leader, members)}
+            if not sites:
+                raise ValueError("No eligible enemy-ZOI destination fits the selected group.")
+            label, accepted = QInputDialog.getItem(self, "Commando Escort", "Retreat destination", list(sites), editable=False)
+            if not accepted:
+                return
+            names = {uid: self.plan.units[uid]["name"] for uid in members}
+            rolls = self.plan.stage_escort(leader, members, sites[label])
+        except ValueError as error:
+            self.summary.setText(str(error))
+            return
+        self.refresh_defenders()
+        results = "\n".join(f"{names[uid]} rolled {row['roll']['value']} · {row['effect']}" for uid, row in rolls.items())
+        self.summary.setText(self.summary.text() + "\n" + results)
 
 
 class TurnPanel(QWidget):
@@ -1935,7 +1979,7 @@ class TurnPanel(QWidget):
             if plan.retreat_first:
                 retreat = CombatRetreatPlan(
                     self.view, plan.attack_id, plan.target, non_phasing_side(plan.turn),
-                    plan.definitions, plan.defenders, losses={"counter_changes": []},
+                    plan.definitions, plan.defenders, losses={"counter_changes": []}, allows_escorts=False,
                 )
                 retreat.advance_allowed = False
                 movement = GroundCombatRetreatDialog(retreat, self)

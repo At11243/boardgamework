@@ -2,11 +2,11 @@
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
-    QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QLabel, QLineEdit,
+    QAbstractItemView, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QLabel, QLineEdit,
     QListWidget, QListWidgetItem, QPushButton, QTabWidget, QVBoxLayout, QWidget,
 )
 
-from game.ground_replacements import GroundReplacements, suggested_loss_basis
+from game.ground_replacements import GroundReplacements, group_loss_basis, suggested_loss_basis, validate_loss_group
 from rules.national_operations import ACTIVE_OPERATIONS_SRP
 from rules.replacements import BRANCHES, CARRIED_REDUCED, NATIONAL_SRP_POOL, combat_credit, rebuild_cost, serialized
 from rules.sides import nationality_key
@@ -47,6 +47,10 @@ class GroundReplacementsDialog(QDialog):
         pools_layout.addWidget(self.donate_button)
         tabs.addTab(pool_tab, "Replacement pools")
         self.review_button = QPushButton("Review Selected Loss…")
+        self.review_group_button = QPushButton("Review Selected Losses Together…")
+        self.pending.setSelectionMode(QAbstractItemView.SelectionMode.ExtendedSelection)
+        self.review_error = QLabel()
+        self.review_error.setWordWrap(True)
         self.rebuild_button = QPushButton("Rebuild Selected Unit…")
         self.transfer_button = QPushButton("Transfer Selected Dead Pile Entry…")
         self.priority_note = QLabel()
@@ -67,7 +71,13 @@ class GroundReplacementsDialog(QDialog):
             column.addWidget(button)
             if tab is rebuild_tab:
                 column.addWidget(self.transfer_button)
+            else:
+                column.addWidget(self.review_group_button)
+                column.addWidget(self.review_error)
         self.review_button.clicked.connect(self.review)
+        self.review_group_button.clicked.connect(self.review_group)
+        self.pending.itemSelectionChanged.connect(
+            lambda: self.review_group_button.setEnabled(len(self.pending.selectedItems()) > 1))
         self.rebuild_button.clicked.connect(self.rebuild)
         self.pending.currentRowChanged.connect(lambda row: self.review_button.setEnabled(row >= 0))
         self.candidates.currentItemChanged.connect(self.select_rebuild)
@@ -95,6 +105,7 @@ class GroundReplacementsDialog(QDialog):
         self.pending.clear()
         self.candidates.clear()
         self.review_button.setEnabled(False)
+        self.review_group_button.setEnabled(False)
         self.rebuild_button.setEnabled(False)
         self.transfer_button.setEnabled(False)
         balances, posts, rebuilt = self.campaign.ledger()
@@ -135,6 +146,21 @@ class GroundReplacementsDialog(QDialog):
             if dialog.exec() == QDialog.DialogCode.Accepted:
                 self.theatre = dialog.theatre.text().strip()
                 self.refresh()
+
+    def review_group(self):
+        self.review_error.clear()
+        group = {tuple(item.data(Qt.ItemDataRole.UserRole)): self.losses[tuple(item.data(Qt.ItemDataRole.UserRole))]
+                 for item in self.pending.selectedItems()}
+        try:
+            validate_loss_group(group)
+        except ValueError as error:
+            self.review_error.setText(str(error))
+            return
+        key, first = next(iter(group.items()))
+        dialog = ReviewGroundLossDialog(self.campaign, key, first, self.theatre, self, group=group)
+        if dialog.exec() == QDialog.DialogCode.Accepted:
+            self.theatre = dialog.theatre.text().strip()
+            self.refresh()
 
     def rebuild(self):
         item = self.candidates.currentItem()
@@ -389,8 +415,11 @@ class ReplacementForm(QDialog):
 
 
 class ReviewGroundLossDialog(ReplacementForm):
-    def __init__(self, campaign, key, loss, theatre="", parent=None):
+    def __init__(self, campaign, key, loss, theatre="", parent=None, *, group=None):
         super().__init__(campaign, key, loss, parent)
+        self.group = group
+        if group:
+            self.setWindowTitle("Review Ground Losses Together")
         self.disposition = loss["disposition"]
         labels = {
             "interned": "German internment under the Finnish armistice. No combat SRPs or political cost.",
@@ -401,9 +430,16 @@ class ReviewGroundLossDialog(ReplacementForm):
             "attacker_advanced": "Defender vacated and the attacker advanced. The default is no credit.",
             "retreat_stacking": "Forced overstack loss in retreat. Credit the branch loss directly (10.G.2.a.iii).",
             "mixed_retreat": "Mixed retreat losses. Enter the final branch credit after ruling on each cause.",
+            "escort_partial": "Partial success on a commando-assisted retreat. The loss qualifies for combat replacements (10.L.11.d).",
         }
-        self.add_note(f"Actual loss in the combat record: {loss['actual'] if loss['actual'] is not None else 'requires review'} SP. "
-                      + labels[self.disposition])
+        detail = labels[self.disposition]
+        if self.disposition == "review_required" and loss.get("combat_isolation") == "LOS":
+            detail = "Combat Orders recorded an open replacement LOS. Review regular status and the applicable replacement rate."
+        if group:
+            self.add_note(detail)
+        else:
+            self.add_note(f"Actual loss in the combat record: {loss['actual'] if loss['actual'] is not None else 'requires review'} SP. "
+                          + detail)
         self.service, self.theatre = QLineEdit(loss["service"]), QLineEdit(theatre)
         self.form.addRow("Service pool", self.service)
         self.form.addRow("Theatre", self.theatre)
@@ -421,6 +457,7 @@ class ReviewGroundLossDialog(ReplacementForm):
                                   ("Optional 25% of standard credit in Infantry", "quarter")),
             "retreat_stacking": (("Direct retreat stacking credit", "direct"),),
             "mixed_retreat": (("Reviewed split · enter the final branch credit", "reviewed_split"),),
+            "escort_partial": (("Ordinary combat replacement credit", "standard"),),
         }
         for label, value in choices[self.disposition]:
             self.mode.addItem(label, value)
@@ -438,16 +475,34 @@ class ReviewGroundLossDialog(ReplacementForm):
         self.penal = QCheckBox("Penal unit under 10.E.4 (eliminated unit returns in one month)")
         self.penal.setChecked(penal_default)
         self.form.addRow(self.penal)
-        suggested = suggested_loss_basis(loss) if self.disposition != "mixed_retreat" else {}
-        basis_label = ("Enter the final SRPs for each branch after resolving each retreat cause."
-                       if self.disposition == "mixed_retreat" else "Review the branch SP actually lost under C16.")
-        self.add_basis(basis_label + " Enter exact fractions and explicit zeros.", suggested)
-        self.finish_form("Post Loss Review")
+        if group:
+            self.add_note("Review the suggested C16 branch quantities for each casualty. Post individually if a quantity or rule differs.")
+            listing = QListWidget()
+            for item in group.values():
+                basis = suggested_loss_basis(item)
+                values = summarize(basis) if basis else "Branch quantities need individual review if credit applies"
+                listing.addItem(f"{item['change']['before']['name']} · {values}")
+            self.form.addRow(listing)
+        else:
+            suggested = suggested_loss_basis(loss) if self.disposition != "mixed_retreat" else {}
+            basis_label = ("Enter the final SRPs for each branch after resolving each retreat cause."
+                           if self.disposition == "mixed_retreat" else "Review the branch SP actually lost under C16.")
+            self.add_basis(basis_label + " Enter exact fractions and explicit zeros.", suggested)
+        self.finish_form("Post Group" if group else "Post Loss Review")
         self.mode.currentIndexChanged.connect(self.update_total)
         self.divisor.textChanged.connect(self.update_total)
         self.share.textChanged.connect(self.update_total)
 
     def calculate(self):
+        if self.group:
+            total = dict.fromkeys(BRANCHES, 0)
+            mode = self.mode.currentData()
+            for loss in self.group.values():
+                credit = combat_credit(group_loss_basis(loss, mode), mode, self.divisor.text(),
+                                       self.share.text(), self.disposition)
+                for branch, amount in credit.items():
+                    total[branch] += amount
+            return total
         return combat_credit(self.credit_basis(), self.mode.currentData(), self.divisor.text(),
                              self.share.text(), self.disposition)
 
@@ -455,6 +510,12 @@ class ReviewGroundLossDialog(ReplacementForm):
         return dict.fromkeys(BRANCHES, "0") if self.mode.currentData() == "excluded" else self.basis_values()
 
     def apply(self):
+        if self.group:
+            self.campaign.post_group(self.group, service=self.service.text(), theatre=self.theatre.text(),
+                                     divisor=self.divisor.text(), share=self.share.text(), mode=self.mode.currentData(),
+                                     replaceable=self.replaceable.currentData(), penal=self.penal.isChecked(),
+                                     ruling=self.ruling.text())
+            return
         self.campaign.post(self.key, service=self.service.text(), theatre=self.theatre.text(), basis=self.credit_basis(),
                            divisor=self.divisor.text(), share=self.share.text(), mode=self.mode.currentData(),
                            replaceable=self.replaceable.currentData(), penal=self.penal.isChecked(), ruling=self.ruling.text())

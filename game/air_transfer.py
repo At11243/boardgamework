@@ -131,7 +131,8 @@ class AirMission:
         view = self.view
         if side == "allied":
             check_fuel_launches(view, ids)
-        ready = AirReadiness(view, origin).saved(side) or {}
+        readiness = AirReadiness(view, origin)
+        ready = readiness.launch_supply(readiness.saved(side) or {})
         if ids:
             definitions = view.load_unit_definitions_lookup()
             for row in ready.get("aircraft", ()):

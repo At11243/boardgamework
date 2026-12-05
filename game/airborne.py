@@ -17,6 +17,7 @@ from rules.air_supply import air_supply_ratings, drop_groups
 from rules.airborne_plans import (active_breakdown, active_plans, arrived_counter, assigned_drop_sites,
                                  formation_identity, validate_airborne_batches)
 from rules.engineering import FORMATION_EVENT
+from rules.grand_campaign_arrivals import SEPARATE_PARA_RIFLE_BRIGADES
 from rules.logistics import air_supply_available
 from rules.foundations import floor_whole, to_fraction
 from rules.movement import classify_ground_unit_movement
@@ -102,7 +103,7 @@ def reviewed_parachute_unit(view, uid, *, glider=False):
         raise ValueError("Select a reviewed ground counter on the map.")
     definition = view.load_unit_definitions_lookup().get(unit["type_id"], {})
     face = view.effective_unit_face(unit)
-    reviewed_airborne_face(definition, face, glider=glider)
+    reviewed_airborne_face(definition, face, glider=glider, type_id=unit["type_id"])
     return unit, definition
 
 
@@ -115,6 +116,8 @@ def airborne_target(view, site):
 
 
 def crash_cargo_eligible(view, unit, definition):
+    if unit["type_id"] in SEPARATE_PARA_RIFLE_BRIGADES:
+        return False
     face = view.effective_unit_face(unit)
     kind = definition.get("ground", {}).get(face, {}).get("unit_type_override") or definition.get("unit_type")
     descriptors = definition.get("faces", {}).get(face, {}).get("descriptors") or ()
@@ -200,7 +203,8 @@ class Airborne(AirTransport):
             raise ValueError("Assign a drop hex to every breakdown component.")
         definitions = view.load_unit_definitions_lookup()
         definition = definitions.get(parent_counter["type_id"], {})
-        if (reviewed_airborne_face(definition, view.effective_unit_face(parent_counter), glider=True) != "XX"
+        if (reviewed_airborne_face(definition, view.effective_unit_face(parent_counter), glider=True,
+                                    type_id=parent_counter["type_id"]) != "XX"
                 or view.campaign_unit_side(definition) != side):
             raise ValueError("Use an air-droppable division's breakdown box.")
         for uid in roster.values():
@@ -219,7 +223,7 @@ class Airborne(AirTransport):
         definition = view.load_unit_definitions_lookup().get(type_id, {})
         if not reference.strip() or face not in ("front", "back") or view.campaign_unit_side(definition) != side:
             raise ValueError("Identify a friendly scheduled counter by its unique Order of Appearance entry and face.")
-        size = reviewed_airborne_face(definition, face, glider=True)
+        size = reviewed_airborne_face(definition, face, glider=True, type_id=type_id)
         arrival = {"type_id": type_id, "face": face, "reference": reference.strip()}
         if size == "XX":
             self.review_division_roster(targets, definition, side)
@@ -237,7 +241,7 @@ class Airborne(AirTransport):
         definitions = view.load_unit_definitions_lookup()
         for component in targets:
             record = definitions.get(component, {})
-            if (reviewed_airborne_face(record, "front", glider=True) not in ("III", "X")
+            if (reviewed_airborne_face(record, "front", glider=True, type_id=component) not in ("III", "X")
                     or view.campaign_unit_side(record) != side
                     or nationality_key(record.get("nationality") or "") != nationality_key(definition.get("nationality") or "")):
                 raise ValueError("The division needs eligible reviewed regiments or brigades of the same nationality.")

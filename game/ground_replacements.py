@@ -14,8 +14,9 @@ from rules.artillery_effects import ground_face_type
 from rules.foundations import to_fraction
 from rules.national_operations import active_operations_srp, political_rebuild_priority
 from rules.combat_sequence import CARPET
-from rules.replacements import (CARRIED_REDUCED, DEAD_PILE_TRANSFER, LOSS_ACTIONS, NATIONAL_SRP_POOL, SCHEDULED_SRP_RECEIPT,
-                                SRP_SHIPMENT, amounts, cargo_replacement_losses, chart_cost, rebuild_cost,
+from rules.replacements import (BRANCHES, CARRIED_REDUCED, DEAD_PILE_TRANSFER, LOSS_ACTIONS, NATIONAL_SRP_POOL,
+                                REPLACEMENT_GROUP, SCHEDULED_SRP_RECEIPT,
+                                SRP_SHIPMENT, amounts, cargo_replacement_losses, chart_cost, ob_counter_type, rebuild_cost, retired_ob_types,
                                 serialized, special_ground_rebuild_basis)
 from rules.ground_reconnaissance import GROUND_RECCE
 from rules.sides import nationality_key
@@ -234,6 +235,7 @@ class GroundReplacements:
                     "service": definition.get("service") or "", "price": price,
                     "actual": actual, "status": status,
                     "disposition": replacement_disposition(entry, casualty),
+                    "combat_isolation": payload.get("replacement_isolation", {}).get(casualty),
                     "needs_definition": not nation or category != "Ground unit" or definition.get("review_status") != "Verified",
                 }
         return losses
@@ -270,11 +272,12 @@ class GroundReplacements:
 
     def ready_to_rebuild(self, losses, posts, rebuilt):
         latest = {loss_id[1]: loss_id for loss_id in losses}
+        retired = retired_ob_types(self.entries())
         ready = {}
         window = self.view.movement_window()[:2]
         for loss_id, (post, change) in posts.items():
             uid = loss_id[1]
-            if latest.get(uid) != loss_id or not post["replaceable"]:
+            if latest.get(uid) != loss_id or not post["replaceable"] or ob_counter_type(change["before"]) in retired:
                 continue
             previous = rebuilt.get(loss_id)
             if previous and (previous["step"] != "dead_to_reduced" or window <= previous["player_turn"]):
@@ -341,13 +344,21 @@ class GroundReplacements:
         loss = self.losses().get(loss_id)
         if loss is None:
             raise ValueError("Select an earlier combat loss of the phasing side.")
+        payload = self.loss_post(loss_id, loss, service=service, theatre=theatre, basis=basis, divisor=divisor,
+                                 share=share, mode=mode, replaceable=replaceable, penal=penal, ruling=ruling)
+        name = loss["change"]["before"]["name"]
+        append_event(self.view.action_history, "replacement_post", payload,
+                     f"Ground replacement loss reviewed: {name}")
+        self.view.history_changed.emit()
+
+    def loss_post(self, loss_id, loss, *, service, theatre, basis, divisor, share, mode, replaceable, penal, ruling):
         if loss["needs_definition"]:
             raise ValueError("Review the ground counter definition and its nation in Unit Editor before posting.")
         if service.strip().casefold() in ("", "unknown") or theatre.strip().casefold() in ("", "unknown"):
             raise ValueError("Confirm the service pool and theatre before posting.")
-        name = loss["change"]["before"]["name"]
-        payload = {
+        return {
             "source_id": loss_id[0], "unit_id": loss_id[1],
+            "name": loss["change"]["before"]["name"],
             "nation": loss["nation"], "side": phasing_side(self.view.turn_state),
             "service": nationality_key(service), "theatre": nationality_key(theatre),
             "player_turn": self.view.movement_window()[:2],
@@ -355,8 +366,22 @@ class GroundReplacements:
             "disposition": loss["disposition"], "recorded_sp": loss["actual"],
             "replaceable": replaceable, "penal": penal, "ruling": ruling.strip(),
         }
-        append_event(self.view.action_history, "replacement_post", payload,
-                     f"Ground replacement loss reviewed: {name}")
+    def post_group(self, loss_ids, *, service, theatre, divisor, share, mode, replaceable, penal, ruling):
+        if not self.available():
+            raise ValueError("Review combat replacements in the owning Initial Phase administration substep.")
+        losses = self.losses()
+        ids = tuple(loss_ids)
+        if len(ids) < 2 or len(set(ids)) != len(ids) or any(key not in losses for key in ids):
+            raise ValueError("Select at least two distinct earlier ground combat losses.")
+        selected = {key: losses[key] for key in ids}
+        validate_loss_group(selected)
+        posts = [
+            self.loss_post(key, loss, service=service, theatre=theatre, basis=group_loss_basis(loss, mode),
+                           divisor=divisor, share=share, mode=mode, replaceable=replaceable, penal=penal, ruling=ruling)
+            for key, loss in selected.items()
+        ]
+        append_event(self.view.action_history, REPLACEMENT_GROUP, {"posts": posts},
+                     f"Ground replacements · {len(posts)} losses reviewed")
         self.view.history_changed.emit()
 
     def rebuild(self, loss_id, *, target_status, basis, heavy, heavy_class, ruling, carried_scope=None, arrival=None,
@@ -490,3 +515,22 @@ def suggested_loss_basis(loss):
     change = loss["change"]
     fraction = Fraction(1, 2) if change["after"] is not None or loss["status"] == "Reduced" else 1
     return serialized({branch: value * fraction for branch, value in price.items()})
+
+
+def validate_loss_group(losses):
+    def policy(loss):
+        return (loss["nation"], nationality_key(loss["service"]), loss["disposition"],
+                loss["definition"].get("unit_type") in ("Penal", "Penal Security"))
+
+    if (not losses or any(loss["needs_definition"] or loss["disposition"] == "mixed_retreat" for loss in losses.values())
+            or len({policy(loss) for loss in losses.values()}) != 1):
+        raise ValueError("Choose losses with the same verified nation, service, casualty disposition and Penal status.")
+
+
+def group_loss_basis(loss, mode):
+    if mode == "excluded":
+        return dict.fromkeys(BRANCHES, "0")
+    basis = suggested_loss_basis(loss)
+    if not basis:
+        raise ValueError(f"Review the branch quantities for {loss['change']['before']['name']} individually.")
+    return basis

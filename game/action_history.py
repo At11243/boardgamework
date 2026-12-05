@@ -9,7 +9,7 @@ from counters.counter_state import restore_units, valid_setup_location
 from rules import to_fraction, validate_roll, validate_attack_result, validate_turn_state
 from rules.grand_campaign_arrivals import (LENINGRAD_PORT, LENIN_BATTALION, LENIN_LINK, LENIN_REFERENCE, LENIN_SITE,
                                           OB_NAVAL_READINESS, READINESS_ORDERS, SOVIET_JUNE_II, STRASHNY_COMMISSION, STRASHNY_TYPE,
-                                          complete_opening_naval_readiness, require_lenin_at_liepaja)
+                                          apply_naval_readiness_order, require_lenin_at_liepaja)
 from rules.naval_air_spotting import AIR_SPOTTING, validate_air_spotting
 from rules.air_engagement import formation_loss_disposition, night_formation, replay_engagement
 from rules.carrier_air import cap_orders
@@ -194,7 +194,10 @@ from rules.rail_capacity import (CAPACITY_EVENT, CHART_NETWORKS, SOVIET_FACTORY_
                                  extend_journey, valid_network)
 from rules.foreign_aid import AID_PHASES, AID_RATES, FOREIGN_AID, aid_air_scope, aid_quantity, aid_scope, apply_aid
 from rules.replacements import (BRANCHES, CARRIED_REDUCED, DEAD_PILE_TRANSFER, FACTORY_SRP_PRODUCTION, LOSS_ACTIONS, NATIONAL_SRP_POOL,
-                                REPLACEMENT_ACTIONS, SCHEDULED_SRP_RECEIPT, SRP_SHIPMENT, receipt_date, reinforcement_date,
+                                OB_CAVALRY_DISBAND, OB_ENGINEER_CONVERSION, OB_MECH_CONVERSION, OB_NOVEMBER_WITHDRAWAL,
+                                ob_counter_type, ob_retirement_type,
+                                REPLACEMENT_ACTIONS, REPLACEMENT_GROUP, SCHEDULED_SRP_RECEIPT, SRP_SHIPMENT,
+                                combat_loss_posts, receipt_date, reinforcement_date,
                                 SOVIET_SRP_FACTORIES, cargo_replacement_losses, casualty_window, combat_credit, donation_amounts, loss_disposition, rebuild_cost,
                                 soviet_factory_credit)
 from rules.replacements import amounts as replacement_amounts
@@ -448,7 +451,20 @@ def validate_air_readiness(row, canonical_key=tuple, hexes=None):
         supported = to_fraction(row["water_capacity"])
         if not water_only or supported < 0 or (2 * supported).denominator != 1 or water_total > supported:
             raise ValueError("Record at most one ready squadron per reviewed DAV.")
-    return {**row, "site": list(field_site(row.get("site"), canonical_key, hexes))}
+    site = list(field_site(row.get("site"), canonical_key, hexes))
+    if "rail_supply" in row:
+        supply = row["rail_supply"]
+        if (row.get("supply_status") != "in_supply" or not isinstance(supply, dict)
+                or not isinstance(supply.get("network"), str) or not supply["network"]
+                or "nation" in supply and (not isinstance(supply["nation"], str) or not supply["nation"].strip())
+                or not isinstance(supply.get("path"), list) or not supply["path"]):
+            raise ValueError("Record an in-supply airbase and its committed Overseas railway.")
+        source = list(field_site(supply.get("source"), canonical_key, hexes))
+        path = [list(field_site(key, canonical_key, hexes)) for key in supply["path"]]
+        if path[0] != source or path[-1] != site:
+            raise ValueError("The Overseas railway must connect the supplying terminal to the reviewed airbase.")
+        row = {**row, "rail_supply": {**supply, "source": source, "path": path}}
+    return {**row, "site": site}
 
 
 def validate_air_transfer(row, canonical_key=tuple, hexes=None):
@@ -4043,14 +4059,15 @@ def validate_ob_naval_readiness(row, canonical_key=tuple, hexes=None):
 
     window, changes = validate_facility_review(row, canonical_key, hexes)
     site = field_site(row.get("site"), canonical_key, hexes)
-    order = next((order for order in READINESS_ORDERS if order.opening_id == row.get("opening_id")), None)
-    if (order is None or row["ruling"] != order.reference or row.get("due") != list(order.due)
+    order = next((order for order in READINESS_ORDERS
+                  if order.opening_id == row.get("opening_id") and row.get("due") == list(order.due)), None)
+    if (order is None or row["ruling"] != order.reference
             or site != order.site or row.get("side") != "allied" or window[2] not in ARRIVAL_WINDOWS
             or len(changes) != 1):
         raise ValueError("Record a published readiness order at its specified port in the scheduled Soviet Initial Phase.")
     change = changes[0]
-    if change["after"] != complete_opening_naval_readiness(change["before"], order):
-        raise ValueError("The OB order changes only the destroyer's opening readiness.")
+    if change["after"] != apply_naval_readiness_order(change["before"], order):
+        raise ValueError("The OB order changes only the destroyer's readiness.")
     return {**row, "site": list(site), "counter_changes": changes}
 
 
@@ -6997,7 +7014,10 @@ def counter_changes(entry):
     if entry["kind"] == "air_transfer":
         payload = entry["payload"]
         return [payload["counter_change"], payload["tow"]["glider"]] if payload.get("tow") else [payload["counter_change"]]
-    if entry["kind"] in ("replacement_rebuild", "motor_restore"):
+    if entry["kind"] in (OB_CAVALRY_DISBAND, OB_NOVEMBER_WITHDRAWAL):
+        change = entry["payload"].get("counter_change")
+        return [change] if change else []
+    if entry["kind"] in ("replacement_rebuild", "motor_restore", OB_MECH_CONVERSION, OB_ENGINEER_CONVERSION):
         return [entry["payload"]["counter_change"]]
     if entry["kind"] in RAIL_EVENTS + WATER_EVENTS:
         change = entry["payload"].get("counter_change")
@@ -7539,10 +7559,23 @@ def validate_strategic_map_action(kind, row, canonical_key=tuple, hexes=None):
 def validate_replacement_event(kind, payload, canonical_key=tuple, hexes=None):
     if not isinstance(payload, dict):
         raise ValueError("Invalid ground replacement record.")
-    fields = ("nation", "service", "theatre", "ruling")
+    if kind == REPLACEMENT_GROUP:
+        posts = payload.get("posts")
+        if not isinstance(posts, list) or len(posts) < 2:
+            raise ValueError("A replacement group needs at least two reviewed casualties.")
+        posts = [validate_replacement_event("replacement_post", row, canonical_key, hexes) for row in posts]
+        if (len({(row["source_id"], row["unit_id"]) for row in posts}) != len(posts)
+                or any((row["side"], row["player_turn"]) != (posts[0]["side"], posts[0]["player_turn"]) for row in posts)):
+            raise ValueError("Post distinct casualties from the same side and Initial Phase in one group.")
+        return {**payload, "side": posts[0]["side"], "player_turn": posts[0]["player_turn"], "posts": posts}
+    fields = ("nation", "service", "ruling")
+    if (kind != OB_NOVEMBER_WITHDRAWAL
+            and (kind != OB_CAVALRY_DISBAND or payload.get("counter_change") is not None)):
+        fields += ("theatre",)
     if kind == "replacement_donation":
         fields += ("recipient_nation", "recipient_service")
-    elif kind in (SCHEDULED_SRP_RECEIPT, SRP_SHIPMENT):
+    elif kind in (SCHEDULED_SRP_RECEIPT, SRP_SHIPMENT, OB_CAVALRY_DISBAND, OB_MECH_CONVERSION,
+                  OB_NOVEMBER_WITHDRAWAL, OB_ENGINEER_CONVERSION):
         fields += ("reference",)
     elif kind in ("motor_restore", FACTORY_SRP_PRODUCTION):
         fields += ("unit_id",)
@@ -7554,6 +7587,100 @@ def validate_replacement_event(kind, payload, canonical_key=tuple, hexes=None):
     validate_collapse_check({"player_turn": payload.get("player_turn"), "u3_rolls": 0})
     if payload.get("side") not in ("axis", "allied"):
         raise ValueError("Invalid replacement pool side.")
+    if kind == OB_CAVALRY_DISBAND:
+        from rules.grand_campaign_arrivals import JULY_II_CAVALRY_DISBAND, JULY_II_DISBAND_REFERENCE, SOVIET_JULY_II
+
+        change = payload.get("counter_change")
+        before = change.get("before") if isinstance(change, dict) else None
+        type_id = payload.get("type_id") or (before.get("type_id") if isinstance(before, dict) else None)
+        if (tuple(receipt_date(payload.get("date"))) != SOVIET_JULY_II
+                or (payload["side"], payload["nation"], payload["service"]) != ("allied", "soviet union", "red army")
+                or not isinstance(type_id, str) or type_id not in JULY_II_CAVALRY_DISBAND
+                or payload.get("theatre") == NATIONAL_SRP_POOL or payload["reference"] != JULY_II_DISBAND_REFERENCE):
+            raise ValueError("Record the permanent July II disbanding of 6K or 36K.")
+        if change is None and payload.get("theatre") is None:
+            return payload
+        if (not isinstance(before, dict) or before.get("type_id") != type_id
+                or change.get("unit_id") != before.get("unit_id") or not change.get("unit_id")
+                or "after" not in change or change["after"] is not None):
+            raise ValueError("Credit theatre SRPs only when the disbanding removes a recorded on-map cavalry counter.")
+        field_site(before.get("hex_key"), canonical_key, hexes)
+        if hexes is not None:
+            before = restore_units([before], canonical_key, hexes)[change["unit_id"]]
+        return {**payload, "counter_change": {**change, "before": before}}
+    if kind == OB_NOVEMBER_WITHDRAWAL:
+        from rules.grand_campaign_arrivals import NOVEMBER_I_POLICE, SOVIET_NOVEMBER_I, november_withdrawal_source
+        from rules.sides import nationality_key
+
+        type_id = payload.get("type_id")
+        if not isinstance(type_id, str):
+            raise ValueError("Record the Soviet counter being withdrawn.")
+        service, reference = november_withdrawal_source(type_id)
+        change = payload.get("counter_change")
+        theatre = payload.get("theatre")
+        paid = change is not None and type_id in NOVEMBER_I_POLICE
+        valid_pool = (isinstance(theatre, str) and nationality_key(theatre) == theatre
+                      and theatre not in ("", NATIONAL_SRP_POOL, "unknown"))
+        if (tuple(receipt_date(payload.get("date"))) != SOVIET_NOVEMBER_I
+                or (payload["side"], payload["nation"], payload["service"]) != ("allied", "soviet union", service)
+                or payload["reference"] != reference or (not valid_pool if paid else theatre is not None)):
+            raise ValueError("Record the November I withdrawal and a theatre pool for any police disbanding credit.")
+        if change is None:
+            return payload
+        before = change.get("before") if isinstance(change, dict) else None
+        if (not isinstance(before, dict) or before.get("type_id") != type_id
+                or change.get("unit_id") != before.get("unit_id") or not change.get("unit_id")
+                or "after" not in change or change["after"] is not None):
+            raise ValueError("A November I withdrawal must remove the recorded counter.")
+        field_site(before.get("hex_key"), canonical_key, hexes)
+        if hexes is not None:
+            before = restore_units([before], canonical_key, hexes)[change["unit_id"]]
+        return {**payload, "counter_change": {**change, "before": before}}
+    if kind in (OB_MECH_CONVERSION, OB_ENGINEER_CONVERSION):
+        from rules.grand_campaign_arrivals import (JULY_II_MECH_REFERENCE, JULY_II_MECH_SOURCES, JULY_II_MECH_TARGETS,
+                                                  NOVEMBER_I_ENGINEER_REFERENCE, NOVEMBER_I_ENGINEERS,
+                                                  REVERSIBLE_ENGINEERS, SOVIET_JULY_II, SOVIET_NOVEMBER_I)
+
+        change = payload.get("counter_change")
+        before, after = (change.get("before"), change.get("after")) if isinstance(change, dict) else (None, None)
+        if ((payload["side"], payload["nation"], payload["service"]) != ("allied", "soviet union", "red army")
+                or payload["theatre"] == NATIONAL_SRP_POOL or not isinstance(before, dict) or not isinstance(after, dict)
+                or after.get("active_face") != "front" or not change.get("unit_id") or change["unit_id"] != before.get("unit_id")):
+            raise ValueError("Record the published Soviet conversion and its counter change.")
+        date = receipt_date(payload.get("date"))
+        if kind == OB_MECH_CONVERSION:
+            if (date < SOVIET_JULY_II or payload["reference"] != JULY_II_MECH_REFERENCE
+                    or before.get("type_id") not in JULY_II_MECH_SOURCES or after.get("type_id") not in JULY_II_MECH_TARGETS):
+                raise ValueError("Record a published July II conversion to a remaining semi-motorised rifle regiment.")
+        else:
+            battalion = payload.get("battalion_type")
+            target = NOVEMBER_I_ENGINEERS.get(battalion) if isinstance(battalion, str) else None
+            source_type = before.get("type_id")
+            source_face = "front" if source_type == battalion else "back"
+            if (date < SOVIET_NOVEMBER_I or payload["reference"] != NOVEMBER_I_ENGINEER_REFERENCE
+                    or target is None or after.get("type_id") != target[1]
+                    or (source_type != battalion and REVERSIBLE_ENGINEERS.get(source_type) != battalion)
+                    or before.get("active_face", "unassigned") not in ("unassigned", source_face)
+                    or payload["theatre"] == "unknown"):
+                raise ValueError("Record the listed November engineer battalion and its matching regiment.")
+        field_site(before.get("hex_key"), canonical_key, hexes)
+        permitted = {"type_id", "name", "image_path", "active_face", "face_assignment"}
+        if any(before.get(key) != after.get(key) for key in before.keys() | after.keys() if key not in permitted):
+            raise ValueError("An on-map conversion must preserve the counter's other campaign state.")
+        if "zoi" in payload:
+            zoi = payload["zoi"]
+            other_units = zoi.get("other_units") if isinstance(zoi, dict) else None
+            if (not isinstance(other_units, list) or zoi.get("level") not in ("Full", "Reduced")
+                    or any(not isinstance(row, dict) or not isinstance(row.get("unit_id"), str) or not row["unit_id"]
+                           or row["unit_id"] == change["unit_id"] or to_fraction(row.get("srp")) <= 0 for row in other_units)
+                    or len({row["unit_id"] for row in other_units}) != len(other_units)
+                    or sum(to_fraction(row["srp"]) for row in other_units) < 2):
+                raise ValueError("An enemy-ZOI conversion needs 2 SRP of other friendly non-support units.")
+        if hexes is not None:
+            uid = change["unit_id"]
+            before = restore_units([before], canonical_key, hexes)[uid]
+            after = restore_units([after], canonical_key, hexes)[uid]
+        return {**payload, "counter_change": {**change, "before": before, "after": after}}
     if kind in (SCHEDULED_SRP_RECEIPT, SRP_SHIPMENT):
         quantities = replacement_amounts(payload.get("basis"))
         if not any(quantities.values()):
@@ -7660,8 +7787,7 @@ def validate_replacement_event(kind, payload, canonical_key=tuple, hexes=None):
 def arko_replacement_losses(entries):
     """Project an eliminated Arko into its held battalions for Rule 14.A.3.c."""
     active, result = {}, {}
-    legacy_posts = {(entry["payload"]["source_id"], entry["payload"]["unit_id"]) for entry in entries
-                    if entry["kind"] == "replacement_post"}
+    legacy_posts = {(row["source_id"], row["unit_id"]) for entry in entries for row in combat_loss_posts(entry)}
     for entry in entries:
         kind = entry["kind"]
         if kind == FORMATION_EVENT:
@@ -7721,11 +7847,21 @@ def replacement_disposition(entry, uid):
 
 def replacement_history(entries):
     """Reconstruct exact theatre balances and the reviewed dead/reduced records."""
+    if any(entry["kind"] == REPLACEMENT_GROUP for entry in entries):
+        expanded = []
+        for entry in entries:
+            if entry["kind"] == REPLACEMENT_GROUP:
+                expanded.extend({**entry, "kind": "replacement_post", "payload": row}
+                                for row in combat_loss_posts(entry))
+            else:
+                expanded.append(entry)
+        entries = expanded
     balances, posts, rebuilt = {}, {}, {}
     sources = {}
     arko = arko_replacement_losses(entries)
     factory_turns = set()
-    scheduled_receipts, shipments = set(), set()
+    scheduled_receipts, shipments, ob_disbands, ob_targets = set(), set(), set(), set()
+    pending_conversion_credit = []
     aid_deliveries, aid_references = {}, set()
     baku_capture = None
     soviet_ledger = SovietCampaignLedger()
@@ -7752,6 +7888,15 @@ def replacement_history(entries):
 
     for index, entry in enumerate(entries):
         kind = entry["kind"]
+        if kind == "turn_advance" and pending_conversion_credit:
+            state = entry["payload"]["after_turn"]
+            if (phasing_side(state) == "allied" and not state["at_game_turn_start"]
+                    and current_substep(state)["substep_id"] == "initial_administration"):
+                for available_turn, scope in pending_conversion_credit:
+                    if available_turn <= state["game_turn"]:
+                        pool = balances.setdefault(scope, dict.fromkeys(BRANCHES, Fraction(0)))
+                        pool["armour"] += Fraction(1, 2)
+                pending_conversion_credit = [item for item in pending_conversion_credit if item[0] > state["game_turn"]]
         if kind == "turn_advance" and captured_equipment:
             current_turn = entry["payload"]["after_turn"]["game_turn"]
             matured = [row for row in captured_equipment if row["available_turn"] <= current_turn]
@@ -7876,6 +8021,28 @@ def replacement_history(entries):
         if kind not in (*REPLACEMENT_ACTIONS, "infantry_air_stock"):
             continue
         row = entry["payload"]
+        if kind == OB_MECH_CONVERSION:
+            change = row["counter_change"]
+            source, target = change["before"]["type_id"], change["after"]["type_id"]
+            if source in ob_disbands or target in ob_targets:
+                raise ValueError("Each mechanised division and rifle regiment can be used by the conversion orders only once.")
+            ob_disbands.add(source)
+            ob_targets.add(target)
+            scope = tuple(row[field] for field in ("side", "nation", "service", "theatre"))
+            pending_conversion_credit.append((row["player_turn"][0] + 1, scope))
+            continue
+        if kind in (OB_CAVALRY_DISBAND, OB_NOVEMBER_WITHDRAWAL):
+            type_id = ob_retirement_type(row)
+            if type_id in ob_disbands:
+                raise ValueError("This counter's permanent disbanding or withdrawal was already recorded.")
+            ob_disbands.add(type_id)
+            if row.get("counter_change") and row.get("theatre"):
+                scope = tuple(row[field] for field in ("side", "nation", "service", "theatre"))
+                pool = balances.setdefault(scope, dict.fromkeys(BRANCHES, Fraction(0)))
+                pool["infantry"] += Fraction(3, 2)
+                if kind == OB_CAVALRY_DISBAND:
+                    pool["armour"] += Fraction(1, 2)
+            continue
         scope = tuple(row[field] for field in ("side", "nation", "service", "theatre"))
         if any(replacement_barred(defections, nation, scope[0], row["player_turn"][0])
                for nation in (scope[1], row.get("recipient_nation"))):
@@ -7883,6 +8050,18 @@ def replacement_history(entries):
         if scope[1] in closed_nations or row.get("recipient_nation") in closed_nations:
             raise ValueError("Finnish ground replacements cease after the mutual armistice.")
         pool = balances.setdefault(scope, dict.fromkeys(BRANCHES, to_fraction(0)))
+        if kind == OB_ENGINEER_CONVERSION:
+            source = row["battalion_type"]
+            target = row["counter_change"]["after"]["type_id"]
+            if source in ob_disbands or target in ob_targets:
+                raise ValueError("This engineer battalion has already converted.")
+            cost = Fraction(1, 2)
+            if pool["infantry"] < cost:
+                raise ValueError("This theatre pool needs ½ Infantry SRP for the engineer conversion.")
+            pool["infantry"] -= cost
+            ob_disbands.add(source)
+            ob_targets.add(target)
+            continue
         if kind == SCHEDULED_SRP_RECEIPT:
             stamp = scope[1], tuple(row["due"][:2]), " ".join(row["reference"].casefold().split())
             if stamp in scheduled_receipts:
@@ -7991,6 +8170,7 @@ def replacement_history(entries):
         topping_up = (previous and previous["step"] == "dead_to_reduced" and step == "reduced_to_full"
                       and row["player_turn"] > previous["player_turn"])
         if (not posted or (previous and not topping_up) or not posted[0]["replaceable"]
+                or ob_counter_type(change["before"]) in ob_disbands
                 or any(row[field] != posted[0][field] for field in ("side", "nation", "service", "theatre"))
                 or row["player_turn"] < posted[0]["player_turn"]
                 or (step == "reduced_to_full") != (change["after"] is not None or bool(topping_up))
@@ -8226,6 +8406,8 @@ def arrival_counter(row, change):
 
 
 def validate_arrival_change(row, change, window, category, canonical_key, hexes):
+    from rules.soviet_special_units import DOVATOR_COUNTER_ID
+
     final = change.get("after")
     uid = change["unit_id"]
     if "arrival_supply" not in row:
@@ -8237,14 +8419,16 @@ def validate_arrival_change(row, change, window, category, canonical_key, hexes)
     if (change.get("before") is not None or not isinstance(review, dict) or review.get("category") != category
             or not isinstance(review.get("ruling"), str) or not review["ruling"].strip()
             or not isinstance(prepared := review.get("prepared"), dict) or prepared.get("unit_id") != uid
-            or review.get("grade") not in ("General", "E1", "E2", "U1", "U2", "U3")
+            or (review.get("grade") not in ("General", "E1", "E2", "U1", "U2", "U3")
+                and not (review.get("grade") == "Offensive" and category == "Ground unit"
+                         and prepared.get("type_id") == DOVATOR_COUNTER_ID and row.get("side") == "allied"))
             or category == "Naval unit" and review["grade"] != "General"):
         raise ValueError("Record the new counter, its reviewed arrival supply and evidence.")
     status = prepared.get("ground_supply")
     marker = prepared.get("supply_marker")
     if (not isinstance(status, dict) or status.get("player_turn") != window or status.get("status") != review["grade"]
             or bool(status.get("aircraft")) != (category == "Air unit") or "collapse_check" in prepared
-            or (marker is None if review["grade"] != "General" else marker is not None)
+            or (marker is None if review["grade"] not in ("General", "Offensive") else marker is not None)
             or marker is not None and supply_marker_status(validate_supply_marker(marker)) != review["grade"]):
         raise ValueError("Arrival supply must match the recorded grade before any collapse roll.")
     field_site(prepared.get("hex_key"), canonical_key, hexes)
@@ -8496,7 +8680,40 @@ def validate_combat_advance_event(payload, canonical_key=tuple, hexes=None):
     return {**payload, **transition, **checked}
 
 
+def validate_retreat_escorts(records, changes, canonical_key):
+    from rules.commando_retreat import ESCORT_EFFECTS, escort_effect
+
+    checked = {row["unit_id"]: row for row in changes}
+    expected = {uid: effect for uid, change in checked.items() for effect in change["effects"]
+                if effect in (*ESCORT_EFFECTS, "commando escort")}
+    if not isinstance(records, list):
+        raise ValueError("Invalid commando escort records.")
+    recorded, roll_ids = set(), set()
+    for row in records:
+        if not isinstance(row, dict) or not isinstance(row.get("leader"), str):
+            raise ValueError("Record an escorting commando and its retreating counters.")
+        leader = row["leader"]
+        members = row.get("members")
+        if not isinstance(members, dict) or not members or leader in members or expected.get(leader) != "commando escort":
+            raise ValueError("Recorded escort must link one commando and its companions.")
+        path = [field_site(row.get(field), canonical_key) for field in ("origin", "destination")]
+        for uid in (leader, *members):
+            if uid in recorded or uid not in expected or checked[uid]["path"][:2] != path:
+                raise ValueError("Escort records must match the staged retreat route.")
+            recorded.add(uid)
+        for uid, result in members.items():
+            if (not isinstance(result, dict)
+                    or result.get("effect") != escort_effect(result.get("roll"), row.get("commando_sp"), result.get("can_reduce"))
+                    or expected[uid] != result["effect"] or result["roll"]["roll_id"] in roll_ids):
+                raise ValueError("The recorded escort result must match the Success Table roll.")
+            roll_ids.add(result["roll"]["roll_id"])
+    if recorded != expected.keys():
+        raise ValueError("Every escorted retreat must have its recorded Success Table checks.")
+
+
 def validate_combat_retreat_event(payload, canonical_key=tuple, hexes=None):
+    from rules.commando_retreat import ESCORT_EFFECTS, ESCORT_ELIMINATIONS
+
     transition = validate_turn_transition(payload)
     before = transition["before_turn"]
     attack_id = payload.get("attack_id")
@@ -8526,7 +8743,7 @@ def validate_combat_retreat_event(payload, canonical_key=tuple, hexes=None):
         seen.add(uid)
         path, effects = change["path"], change["effects"]
         known = ("retreat", "commando retreat", "stacking reduction", "enemy ZOI reduction", "enemy ZOI elimination",
-                 "no legal retreat")
+                 "no legal retreat", "commando escort", *ESCORT_EFFECTS)
         if not isinstance(effects, list) or not effects:
             raise ValueError("Invalid recorded retreat effects.")
         casualty = effects[0] if result in ("QH", "HQ", "DQ", "DH") and effects[0] in (
@@ -8556,7 +8773,7 @@ def validate_combat_retreat_event(payload, canonical_key=tuple, hexes=None):
                 new = restore_units([new], canonical_key, hexes).get(uid)
                 if new is None:
                     raise ValueError("Recorded retreat counter changes instance ID.")
-        eliminated = effects[-1] in ("enemy ZOI elimination", "no legal retreat", "combat loss elimination")
+        eliminated = effects[-1] in ("enemy ZOI elimination", "no legal retreat", "combat loss elimination", *ESCORT_ELIMINATIONS)
         allowed_changes = {"hex_key", "stack_order"}
         if any(effect.endswith("reduction") for effect in effects):
             allowed_changes.update(("active_face", "face_assignment", "image_path"))
@@ -8568,6 +8785,7 @@ def validate_combat_retreat_event(payload, canonical_key=tuple, hexes=None):
         ):
             raise ValueError("Recorded retreat snapshots do not match the retreat path.")
         checked.append({**change, "before": old, "after": new, "path": path})
+    validate_retreat_escorts(payload.get("escorts", []), checked, canonical_key)
     advance = validate_advance_changes(payload, attack, canonical_key, hexes)
     extra = {}
     if result in ("QR", "HR", "QH", "HQ", "DQ", "DH"):
@@ -8604,6 +8822,8 @@ def validate_combat_retreat_event(payload, canonical_key=tuple, hexes=None):
 
 
 def validate_combat_decisive_event(payload, canonical_key=tuple, hexes=None, *, stand_firm=False):
+    from rules.commando_retreat import ESCORT_EFFECTS, ESCORT_ELIMINATIONS, escort_disposition
+
     transition = validate_turn_transition(payload)
     before = transition["before_turn"]
     attack_id = payload.get("attack_id")
@@ -8689,10 +8909,10 @@ def validate_combat_decisive_event(payload, canonical_key=tuple, hexes=None, *, 
         casualty = uid in initial or uid in reciprocal
         retreat = effects[1:] if casualty else effects
         valid_retreat_effects = ("retreat", "commando retreat", "stacking reduction", "enemy ZOI reduction",
-                                 "enemy ZOI elimination", "no legal retreat")
-        eliminated = effects[-1] in ("combat loss elimination", "enemy ZOI elimination", "no legal retreat")
+                                 "enemy ZOI elimination", "no legal retreat", "commando escort", *ESCORT_EFFECTS)
+        eliminated = effects[-1] in ("combat loss elimination", "enemy ZOI elimination", "no legal retreat", *ESCORT_ELIMINATIONS)
         allowed_fields = {"hex_key", "stack_order"}
-        reduced = any(effect in ("combat loss reduction", "stacking reduction", "enemy ZOI reduction") for effect in effects)
+        reduced = any(effect.endswith("reduction") for effect in effects)
         if reduced:
             allowed_fields.update(("active_face", "face_assignment", "image_path"))
         if (path[0] != tuple(old["hex_key"]) or len(set(path)) != len(path)
@@ -8724,6 +8944,7 @@ def validate_combat_decisive_event(payload, canonical_key=tuple, hexes=None, *, 
             or retires and (result != "HX" or loser != "attacker"
                             or any(checked[uid]["after"] is not None for uid in attackers))):
         raise ValueError("The decisive combat casualties or defender election are incomplete.")
+    validate_retreat_escorts(payload.get("escorts", []), checked.values(), canonical_key)
     advance = validate_advance_changes(payload, attack, canonical_key, hexes)
     if advance["advances"] and (loser != "defender" or any(
         uid not in checked or (checked[uid]["after"] is not None and checked[uid]["after"]["hex_key"] == target)
@@ -8745,6 +8966,8 @@ def validate_combat_decisive_event(payload, canonical_key=tuple, hexes=None, *, 
         side = "attacker" if uid in attackers else "defender"
         disposition = ("annihilated" if result == "DA" else "attacker_advanced" if advance["advances"]
                        else "review_required") if side == "defender" else "review_required"
+        if uid in checked:
+            disposition = escort_disposition(checked[uid]["effects"]) or disposition
         if (uid not in checked or uid in seen or row.get("side") != side or row.get("disposition") != disposition
                 or row.get("name") != checked[uid]["before"]["name"] or to_fraction(row.get("sp")) < 0):
             raise ValueError("Decisive combat replacement evidence does not match the result.")
@@ -9359,10 +9582,10 @@ def validate_facility_history(entries):
         kind = entry["kind"]
         payload = entry.get("payload")
         if kind == OB_NAVAL_READINESS:
-            opening_id = payload["opening_id"]
-            if opening_id in readiness_orders:
-                raise ValueError("Each published opening readiness order may be recorded only once.")
-            readiness_orders.add(opening_id)
+            order_key = (payload["opening_id"], tuple(payload["due"]))
+            if order_key in readiness_orders:
+                raise ValueError("Each published readiness order may be recorded only once.")
+            readiness_orders.add(order_key)
         if kind in ("combat_losses", "combat_retreat", "combat_decisive", "ground_overrun") and (organic := payload.get("organic_defence")):
             limit = organic_recovery_limit(entries[:index], tuple(organic["site"]), organic["side"],
                                            payload["before_turn"]["game_turn"])
@@ -10585,7 +10808,7 @@ def restore_history(saved, units, canonical_key, hexes):
                 OPTIONAL_RULES_CHANGE: validate_optional_rules_change,
                 NAVAL_AIR_ASSIGNMENT: validate_naval_air_assignment,
                 ORDER: lambda row: validate_order(row, canonical_key, hexes),
-                COMBAT_ORDER: validate_combat_order,
+                COMBAT_ORDER: lambda row: validate_combat_order(row, canonical_key),
                 CARPET: lambda row: validate_carpet(row, canonical_key, hexes),
                 CARPET_REVIEW: validate_carpet_review,
                 AIR_SPOTTING: lambda row: validate_air_spotting(row, canonical_key, hexes),

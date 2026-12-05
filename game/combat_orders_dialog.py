@@ -1,12 +1,13 @@
 """Guide the current Combat substep without changing the existing result dialogs."""
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
-    QComboBox, QDialog, QDialogButtonBox, QFormLayout, QInputDialog, QLabel, QLineEdit, QPushButton, QTableWidget,
+    QApplication, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QInputDialog, QLabel, QLineEdit, QPushButton, QTableWidget,
 )
 
 from game.carpet_bombing import CarpetBombing, carpet_status, record_carpet_review
 from game.close_air_support import CloseAirSupport
 from game.close_air_support_dialog import CloseAirSupportDialog
-from game.combat_sequence import attack_for, isolation_subjects, orders, prepared_ngs, record_order
+from game.combat_sequence import attack_for, isolation_subjects, orders, prepared_ngs, record_order, verified_replacement_routes
 from rules.combat_sequence import DECLARE, ISOLATION, RESOLVE, SUPPORT
 from rules.turn_sequence import pending_ground_attacks
 
@@ -51,6 +52,9 @@ class CombatOrdersDialog(QDialog):
         self.buttons["los"] = QPushButton("Trace Line of Supply…")
         self.buttons["los"].clicked.connect(self.open_los)
         self.form.addRow(self.buttons["los"])
+        self.buttons["verified_los"] = QPushButton("Find Verified Replacement LOS")
+        self.buttons["verified_los"].clicked.connect(self.fill_verified_los)
+        self.form.addRow(self.buttons["verified_los"])
         self.buttons["profile_supply"] = QPushButton("Profiled Offensive Supply…")
         self.buttons["profile_supply"].clicked.connect(self.open_profile_supply)
         self.form.addRow(self.buttons["profile_supply"])
@@ -113,12 +117,15 @@ class CombatOrdersDialog(QDialog):
         attack_id = self.attack.currentData()
         side = self.side.currentData()
         self.choices = {}
+        self.los_paths = {}
         self.findings.setRowCount(0)
         if attack_id and self.phase in (ISOLATION, RESOLVE):
             attack = attack_for(self.view, attack_id)
             if self.phase == ISOLATION:
                 subjects = isolation_subjects(self.view, attack, side, self.state.phasing)
-                prior = self.state.isolation.get((attack_id, side), {}).get("findings", {})
+                review = self.state.isolation.get((attack_id, side), {})
+                prior = review.get("findings", {})
+                self.los_paths = dict(review.get("los_paths", {}))
                 values = ("LOS", "Isolated", "Air LOS", "Unknown")
             else:
                 subjects = {mid: f"{row['side'].title()} · {row['strength']} factors" for mid, row in prepared_ngs(self.view, attack).items()}
@@ -134,6 +141,10 @@ class CombatOrdersDialog(QDialog):
                 field.setCurrentIndex(max(0, field.findData(prior.get(key))))
                 self.findings.setCellWidget(index, 0, field)
                 self.choices[key] = field
+                if key in self.los_paths:
+                    field.setToolTip(self.los_path_label(self.los_paths[key]))
+                if self.phase == ISOLATION:
+                    field.currentIndexChanged.connect(lambda _, key=key: self.clear_los_evidence(key))
         self.refresh_buttons()
 
     def refresh_buttons(self, *_):
@@ -146,6 +157,7 @@ class CombatOrdersDialog(QDialog):
         for key, visible in {
             "confirm": not active and self.attack.currentData() is not None,
             "los": self.phase == ISOLATION and self.attack.currentData() is not None,
+            "verified_los": self.phase == ISOLATION and self.attack.currentData() is not None,
             "profile_supply": self.phase == DECLARE and self.attack.currentData() is not None,
             "cas": declared and self.attack.currentData() is not None,
             "carpet": declared and state.declaring == state.phasing == "allied" and self.attack.currentData() is not None,
@@ -159,8 +171,34 @@ class CombatOrdersDialog(QDialog):
     def confirm(self):
         op = {DECLARE: "supply", ISOLATION: "isolation", RESOLVE: "ngs"}[self.phase]
         side = self.side.currentData() if op == "isolation" else self.state.phasing
+        evidence = {"los_paths": self.los_paths} if self.phase == ISOLATION and self.los_paths else {}
         record_order(self.view, op, side, attack_id=self.attack.currentData(), ruling=self.ruling.text(),
-                     findings={key: box.currentData() for key, box in self.choices.items()})
+                     findings={key: box.currentData() for key, box in self.choices.items()}, **evidence)
+
+    def clear_los_evidence(self, key):
+        self.los_paths.pop(key, None)
+        self.choices[key].setToolTip("")
+
+    def los_path_label(self, route):
+        return " → ".join(self.view.mapped_hex_reference(tuple(site)) for site in route)
+
+    def fill_verified_los(self):
+        attack = attack_for(self.view, self.attack.currentData())
+        unresolved = {key for key, box in self.choices.items() if box.currentData() in (None, "Unknown")}
+        QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+        try:
+            routes = verified_replacement_routes(self.view, attack, self.side.currentData(), self.state.phasing, unresolved)
+        finally:
+            QApplication.restoreOverrideCursor()
+        for key, path in routes.items():
+            field = self.choices[key]
+            field.setCurrentIndex(field.findData("LOS"))
+            self.los_paths[key] = path
+            field.setToolTip(self.los_path_label(path))
+        if routes and not self.ruling.text().strip():
+            self.ruling.setText("Verified replacement LOS under R16a 15.A.30 and 15.H.1.b. Other findings reviewed separately.")
+        remaining = sum(key.startswith("unit:") and key not in routes for key in unresolved)
+        self.status.setText(f"{len(routes)} counter(s) traced. {remaining} unresolved counter(s). Review the battle hexes separately.")
 
     def open_los(self):
         from game.supply_review import SupplyReviewDialog

@@ -55,6 +55,7 @@ from maps.hex_model import (
     nearest_hex,
     nearest_hexside,
     printed_hex_number,
+    shared_campaign_seam_key,
 )
 from maps.terrain_editor import port_types, presence_types, settlement_types, terrain_types
 
@@ -90,6 +91,9 @@ def find_hex_at_campaign(cx, cy):
 def canonical_hex_key(key):
     grid, cx, cy = hex_campaign_geometry(key)
     key = tuple(key)
+    shared = shared_campaign_seam_key(key)
+    if shared is not None:
+        return shared
     candidates = [key]
     for bid, _, ox, oy, w, h in barbarossa_boards:
         ix, iy = cx - ox, cy - oy

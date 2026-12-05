@@ -43,6 +43,8 @@ class AirReadinessDialog(QDialog):
         ):
             self.supply.addItem(label, status)
         form.addRow("Supply condition (15.I.2)", self.supply)
+        self.rail_source = QLineEdit()
+        form.addRow("Overseas no-QM rail terminal (optional)", self.rail_source)
         self.ruling = QLineEdit()
         form.addRow("Control, Wing Allowance and operating conditions", self.ruling)
         layout.addLayout(form)
@@ -77,6 +79,8 @@ class AirReadinessDialog(QDialog):
         self.capacity.setEnabled(state is None)
         self.hits.setEnabled(state is None)
         self.supply.setCurrentIndex(self.supply.findData(recorded.get("supply_status")))
+        source = (recorded.get("rail_supply") or {}).get("source")
+        self.rail_source.setText(self.review.view.mapped_hex_reference(tuple(source)) if source else "")
         self.ruling.setText(recorded.get("ruling", ""))
         for uid, name, allegiance, size in self.aircraft:
             if allegiance == side or allegiance is None:
@@ -129,9 +133,13 @@ class AirReadinessDialog(QDialog):
             self.summary.setText(f"Selected {format_fraction(used)} of {capacity} wing launch capacity")
 
     def record(self):
+        from game.supply_graph_dialog import supply_hex
+
         try:
+            reference = self.rail_source.text().strip()
+            source = supply_hex(self.review.view, reference) if reference else None
             self.review.record(self.side.currentData(), self.checked_ids(), self.capacity.value(), self.hits.value(),
-                               ruling=self.ruling.text(), supply_status=self.supply.currentData())
+                               ruling=self.ruling.text(), supply_status=self.supply.currentData(), rail_source=source)
         except ValueError as error:
             self.feedback.setText(str(error))
             return

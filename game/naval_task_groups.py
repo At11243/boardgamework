@@ -640,7 +640,10 @@ class NavalTaskGroups:
         if issue := captured_port_service_issue(view, site, side):
             raise ValueError(issue)
 
-        ledger = ResourceLogistics(view).stock()
+        logistics = ResourceLogistics(view)
+        ledger = logistics.stock()
+        if not work:
+            logistics.check_naval_route_supply(site, ledger.naval_reviews.get((side, site)))
         segment = naval_segment(window)
         service_segment = segment + (state["segment"] == segment)
         phasing = phasing_side(view.turn_state)

@@ -31,13 +31,13 @@ def logistics_role(kind):
 
 
 class SupplyGraph:
-    def __init__(self, view, uid):
+    def __init__(self, view, uid, *, site_nation=None):
         self.view, self.uid = view, uid
         self.definitions = view.load_unit_definitions_lookup()
         target = view.units.get(uid, {})
         definition = self.definitions.get(target.get("type_id"), {})
-        self.nation = nationality_key(definition.get("nationality") or "")
-        self.side = view.campaign_unit_side(definition)
+        self.nation = nationality_key(site_nation or definition.get("nationality") or "")
+        self.side = view.campaign_unit_side({"nationality": self.nation} if site_nation else definition)
 
     def element(self, uid, army_as_corps=None):
         from game.supply_profiles import logistics_nations
@@ -366,7 +366,7 @@ class SupplyGraph:
             raise ValueError("The first HQ must be co-located with the local GSP source.")
         if not chain:
             return view.trace_counter_supply(self.uid, origin, allowance=3, profile_leg=True)
-        return self.hq_msr(origin, relays, chain, first_limit=6, gauge=gauge,
+        return self.hq_msr(origin, relays, chain, first_limit=6 if terminal else None, gauge=gauge,
                            corps_projects=not terminal and roles == ("corps",))
 
     def hq_msr(self, origin, relays, chain, *, first_limit, gauge=None, corps_projects=False):
@@ -374,8 +374,9 @@ class SupplyGraph:
         start = origin
         for index, uid in enumerate((*relays, self.uid)):
             adjacent = index == len(relays) and chain[-1][0] == "corps" and not corps_projects
+            variable_msr = not adjacent and (index > 0 or first_limit is None)
             leg = self.view.trace_counter_supply(uid, start, rail_gauge=gauge, adjacent_only=adjacent, profile_leg=True,
-                                                 hq_nation=self.nation if index and not adjacent else None,
+                                                 hq_nation=self.nation if variable_msr else None,
                                                  allowance=first_limit if not index else None)
             notes.append(leg.report)
             if not leg.found:
@@ -458,7 +459,8 @@ class SupplyGraph:
         refs = " → ".join(self.view.mapped_hex_reference(site) for site in water_link)
         return f"Reviewed non-river stretch (15.L.3) · {refs}\n"
 
-    def river_supply_link(self, origin, destination, qm, policy, evidence, *, water_link=(), with_split=False):
+    def river_supply_link(self, origin, destination, qm, policy, evidence, *, water_link=(), with_split=False,
+                          navigation_review=True):
         from game.supply_profiles import port_class
 
         view = self.view
@@ -497,7 +499,7 @@ class SupplyGraph:
             river_before = len(first)
             river = (*first, *river_leg(water_link[-1], destination))
         else:
-            river = routes.route(origin, destination, "river_general", navigation_review=True)
+            river = routes.route(origin, destination, "river_general", navigation_review=navigation_review)
         if len(river) > 120:
             raise ValueError("The RvSR exceeds 120 river hexsides (15.D.3.a).")
         enemy = view.enemy_ground_hexes(self.side, self.definitions)

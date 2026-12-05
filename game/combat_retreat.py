@@ -8,6 +8,7 @@ from counters.counter_state import stack_ids
 from game.sea_ice import reviewed_surface, sea_ice_conditions
 from game.soviet_opening import campaign_stacking
 from rules.airborne import ground_airborne_markings
+from rules.commando_retreat import ESCORT_ELIMINATIONS, escort_effect
 from rules.movement import ground_unit_is_commando
 from rules.sea_ice import FULL_ICE
 from rules.national_operations import german_ground
@@ -25,7 +26,7 @@ class CombatRetreatPlan:
     """Stage choices without moving any live counter until the entire DR is settled."""
 
     def __init__(self, view, attack_id, target, defender_side, definitions, defenders, *, result="DR", losses=None,
-                 hold=False, ignore_zoi=()):
+                 hold=False, ignore_zoi=(), allows_escorts=True):
         self.view = view
         self.attack_id = attack_id
         self.target = target
@@ -50,6 +51,8 @@ class CombatRetreatPlan:
         self.paths = {uid: [self.original[uid]["hex_key"]] for uid in defenders}
         self.effects = {uid: [] for uid in defenders}
         self.ignore_zoi = set(ignore_zoi)
+        self.allows_escorts = allows_escorts
+        self.escorts = []
 
     def clears_organic_defence(self):
         decisive = getattr(self, "decisive", None)
@@ -196,3 +199,127 @@ class CombatRetreatPlan:
         self.current = uid if choice.continues else None
         if not choice.continues:
             self.pending.remove(uid)
+
+    def escort_members(self, leader):
+        if not self.allows_escorts or leader not in self.pending or self.current is not None:
+            return ()
+        unit = self.units[leader]
+        if not self._is_commando(unit):
+            return ()
+        return tuple(uid for uid in self.pending if uid != leader and self.units[uid]["hex_key"] == unit["hex_key"]
+                     and not self._is_commando(self.units[uid]))
+
+    def _is_commando(self, unit):
+        definition = self.definitions.get(unit["type_id"], {})
+        try:
+            face = identified_face(unit, unit.get("face_assignment") or definition, self.view.counter_project_dir)
+        except ValueError:
+            return False
+        return ground_unit_is_commando(*ground_airborne_markings(definition, face))
+
+    def escort_destinations(self, leader, members):
+        available = self.escort_members(leader)
+        if not members or len(set(members)) != len(members) or not set(members).issubset(available):
+            raise ValueError("Choose counters still retreating with this commando in the same hex.")
+        moving = [leader, *members]
+        origin = self.units[leader]["hex_key"]
+        faces = {}
+        for uid in moving:
+            unit = self.units[uid]
+            definition = self.definitions[unit["type_id"]]
+            face = identified_face(unit, unit.get("face_assignment") or definition, self.view.counter_project_dir)
+            kind, _ = ground_airborne_markings(definition, face)
+            if (not kind or kind == "Fortified Region (UR)"
+                    or definition.get("ground", {}).get(face, {}).get("format") == "Coastal defense"):
+                raise ValueError("All escorted counters need verified, mobile ground faces.")
+            faces[uid] = face
+
+        ice = sea_ice_conditions(self.view, self.turn["game_turn"])
+        zoi_units = {uid: unit for uid, unit in self.units.items() if uid not in self.ignore_zoi}
+        context = {"definitions": self.definitions, "mode": "Tactical", "ezoi": {}, "unit_side": self.side,
+                   "retreat_check": True, "ignore_zoi_cost": True,
+                   "enemy_ground_hexes": self.view.enemy_ground_hexes(self.side, self.definitions, units=self.units)}
+        # 10.G.2.a gives retreats outside EZOI priority, even if stacking forces a second step.
+        for uid in moving:
+            if any(choice.destination is not None
+                   and self.view.get_hex_ezoi_level(choice.destination, self.side, units=zoi_units) == "None"
+                   for choice in self.choices(uid)):
+                return ()
+        destinations = []
+        for site, side in self.view.movement_neighbors(origin, {}):
+            if any(site in self.paths[uid] for uid in moving):
+                continue
+            if self.view.get_hex_ezoi_level(site, self.side, units=zoi_units) not in ("Reduced", "Full"):
+                continue
+            edge = self.view.map_definitions.get(origin, {}).get("hexsides", {}).get(str(side), {})
+            if edge.get("navigable_straight") == "Present":
+                if not any((segment["type"].endswith("RR") or segment["type"].endswith("Road"))
+                           and {segment["source_key"], segment["target_key"]} == {origin, site}
+                           for segment in self.view.transport_segments.values()):
+                    continue
+            step = context.copy()
+            if ice.get(origin) in FULL_ICE:
+                if reviewed_surface(self.view, site) not in ("Land", "Mixed land/water"):
+                    continue
+                step.update(sea_ice_crossing=True, landing_from_sea_ice=ice.get(site) == "coastal")
+            if any(self.view.movement_edge_cost({**self.units[uid], "active_face": faces[uid]}, origin, site, side, step)[0]
+                   is None for uid in moving):
+                continue
+            entries = []
+            for uid in (*stack_ids(self.units, site), *moving):
+                unit = self.units[uid]
+                definition = self.definitions.get(unit["type_id"], {})
+                category = definition.get("counter_category")
+                if category == "Marker":
+                    continue
+                if self.view.campaign_unit_side(definition, unit) != self.side:
+                    break
+                if category in ("Air unit", "Naval unit"):
+                    continue
+                face = faces.get(uid) or identified_face(unit, unit.get("face_assignment") or definition,
+                                                         self.view.counter_project_dir)
+                entries.append({"definition": definition, "active_face": face})
+            else:
+                if campaign_stacking(self.view, self.view.map_definitions.get(site), entries)["status"] == "allowed":
+                    destinations.append(site)
+        return tuple(destinations)
+
+    def stage_escort(self, leader, members, destination, *, manual_faces=None):
+        if destination not in self.escort_destinations(leader, members):
+            raise ValueError("Choose a legal escorted retreat within stacking and clear of enemy occupants.")
+        origin = self.units[leader]["hex_key"]
+        lead = self.units[leader]
+        definition = self.definitions[lead["type_id"]]
+        face = identified_face(lead, lead.get("face_assignment") or definition, self.view.counter_project_dir)
+        points = self.view.combat_stacking_points(definition, face, lead["name"])
+        staged = {leader: ("commando escort", lead)}
+        rolls = {}
+        for uid in members:
+            unit = self.units[uid]
+            definition = self.definitions[unit["type_id"]]
+            assignment = unit.get("face_assignment") or definition
+            face = identified_face(unit, assignment, self.view.counter_project_dir)
+            other = "back" if face == "front" else "front"
+            faces = definition.get("faces", {})
+            can_reduce = (assignment.get("back_appearance") == "Printed image"
+                          and faces.get(face, {}).get("status") == "Full strength"
+                          and faces.get(other, {}).get("status") == "Reduced")
+            roll = self.view.dice_service.roll("1D10", manual_faces=(manual_faces or {}).get(uid),
+                                              purpose="Commando-assisted retreat")
+            effect = escort_effect(roll, points, can_reduce)
+            after = flipped_instance(unit, self.view.counter_project_dir)[0] if effect == "escort reduction" else unit
+            staged[uid] = (effect, after)
+            rolls[uid] = {"roll": roll, "can_reduce": can_reduce, "effect": effect}
+        order = max((self.units[uid]["stack_order"] for uid in stack_ids(self.units, destination)), default=-1)
+        for uid, (effect, after) in staged.items():
+            self.paths[uid].append(destination)
+            self.effects[uid].append(effect)
+            if effect in ESCORT_ELIMINATIONS:
+                del self.units[uid]
+            else:
+                order += 1
+                self.units[uid] = {**after, "hex_key": destination, "stack_order": order}
+            self.pending.remove(uid)
+        self.escorts.append({"leader": leader, "origin": origin, "destination": destination,
+                             "commando_sp": str(points), "members": rolls})
+        return rolls

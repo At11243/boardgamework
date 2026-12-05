@@ -43,8 +43,9 @@ from rules.soviet_naval_maintenance import SOVIET_NAVAL_MAINTENANCE
 from rules.water_transport import WATER_SERVICE, WATER_DAMAGE, WATER_MOVE, WATER_CARGO, WATER_KINDS
 from rules.foreign_aid import FOREIGN_AID, aid_quantity
 from rules.strategic_map import STRATEGIC_RAIL_MOVE, STRATEGIC_REVIEW, STRATEGIC_SWITCH
-from rules.replacements import (BRANCHES, CARRIED_REDUCED, DEAD_PILE_TRANSFER, FACTORY_SRP_PRODUCTION,
-                                SCHEDULED_SRP_RECEIPT, SRP_SHIPMENT, combat_credit, donation_amounts, rebuild_cost)
+from rules.replacements import (BRANCHES, CARRIED_REDUCED, DEAD_PILE_TRANSFER, FACTORY_SRP_PRODUCTION, OB_CAVALRY_DISBAND,
+                                OB_ENGINEER_CONVERSION, OB_MECH_CONVERSION, OB_NOVEMBER_WITHDRAWAL,
+                                REPLACEMENT_GROUP, SCHEDULED_SRP_RECEIPT, SRP_SHIPMENT, combat_credit, donation_amounts, rebuild_cost)
 from rules.foundations import OPTIONAL_RULES_CHANGE, OPTIONAL_RULES_REGISTRY, to_fraction
 from rules.initial_phase import INITIAL_TASKS, NAVAL_AIR_ASSIGNMENT
 from rules.turn_progress import TURN_REMINDER
@@ -178,9 +179,14 @@ ACTION_LABELS = {
     "combat_decisive": "Decisive combat result",
     "ground_overrun": "Ground overrun",
     "replacement_post": "Combat SRP review",
+    REPLACEMENT_GROUP: "Grouped combat SRP review",
     "replacement_rebuild": "Ground rebuild",
     "replacement_donation": "Ground SRP donation",
     SCHEDULED_SRP_RECEIPT: "Scheduled ground SRP receipt",
+    OB_CAVALRY_DISBAND: "Soviet cavalry disbanding",
+    OB_NOVEMBER_WITHDRAWAL: "Soviet November withdrawal",
+    OB_MECH_CONVERSION: "Soviet mechanised conversion",
+    OB_ENGINEER_CONVERSION: "Soviet engineer conversion",
     SRP_SHIPMENT: "Ground SRP delivery",
     DEAD_PILE_TRANSFER: "Dead pile transfer",
     "stack_move": "Stack movement",
@@ -197,6 +203,16 @@ ACTION_LABELS = {
     WATER_MOVE: "Ferry movement",
     WATER_CARGO: "Ferry cargo",
 }
+
+
+def escort_history_lines(payload):
+    escorts = payload.get("escorts", ())
+    if not escorts:
+        return []
+    names = {row["unit_id"]: row["before"]["name"] for row in payload["counter_changes"]}
+    return [f"{names[uid]} with {names[escort['leader']]} · {result['roll']['value']} on 1D10 · {result['effect']}"
+            for escort in escorts for uid, result in escort["members"].items()] + [
+                "R16a 10.L.11.d, printed p78 / PDF p80, and C16 p11"]
 
 
 class HistoryPanel(QWidget):
@@ -444,6 +460,10 @@ class HistoryPanel(QWidget):
             return "\n".join(details)
         if entry["kind"] in ("combat_order", "combat_carpet_bombing"):
             details = [entry["description"], payload.get("ruling"), "R16a 6.3.c, printed p35 / PDF p37"]
+            if paths := payload.get("los_paths"):
+                details.append("Replacement LOS · R16a 15.A.30 and 15.H.1.b, printed pp114, 119 / PDF pp116, 121")
+                for path in paths.values():
+                    details.append(" → ".join(view.mapped_hex_reference(tuple(key)) if view else str(tuple(key)) for key in path))
             if entry["kind"] == "combat_carpet_bombing":
                 details.append("R16a 8.H.7.e, printed p55 / PDF p57")
             return "\n".join(filter(None, details))
@@ -1113,7 +1133,9 @@ class HistoryPanel(QWidget):
                 lines.append("The fixed organic AA was destroyed and yields no SRPs (R16a 5.A.3.h).")
             for change in payload["counter_changes"]:
                 lines.append(f"{change['before']['name']}: {', '.join(change['effects'])}")
-            labels = {"annihilated": "no replacements (DA)",
+            lines.extend(escort_history_lines(payload))
+            labels = {"annihilated": "no combat replacements",
+                      "escort_partial": "ordinary combat replacement credit",
                       "attacker_advanced": "standard defender credit excluded (attacker advanced)",
                       "review_required": "replacement eligibility to review"}
             for loss in payload["replacement_losses"]:
@@ -1217,6 +1239,20 @@ class HistoryPanel(QWidget):
                               f"{amount} {payload['branch']} · {infantry} Infantry SRP for activation" if infantry
                               else f"{amount} Fuel Points · No Infantry SRP charge for activation"))
             return "\n".join(lines)
+        if entry["kind"] == OB_CAVALRY_DISBAND:
+            scope = (f"Red Army theatre pool · {payload['theatre']}" if payload.get("theatre") else "Already absent")
+            return "\n".join((entry["description"], scope, payload["reference"],
+                              "R16a 16.A.9, printed p133 / PDF p135"))
+        if entry["kind"] == OB_NOVEMBER_WITHDRAWAL:
+            pool = payload.get("theatre")
+            outcome = f"NKVD theatre pool · {pool}" if pool else "No SRP award"
+            return "\n".join((entry["description"], outcome, payload["reference"]))
+        if entry["kind"] == OB_MECH_CONVERSION:
+            return "\n".join((entry["description"], f"Red Army theatre pool · {payload['theatre']}",
+                              payload["reference"], payload["ruling"], "R16a 16.A.5, printed p132 / PDF p134"))
+        if entry["kind"] == OB_ENGINEER_CONVERSION:
+            return "\n".join((entry["description"], f"Red Army theatre pool · {payload['theatre']}",
+                              payload["reference"], payload["ruling"], "R16a 16.A.5, printed p132 / PDF p134"))
         if entry["kind"] in (SCHEDULED_SRP_RECEIPT, SRP_SHIPMENT):
             quantities = " · ".join(f"{branch.replace('_', ' ').title()} {amount}"
                                     for branch, amount in payload["basis"].items() if to_fraction(amount))
@@ -1227,6 +1263,10 @@ class HistoryPanel(QWidget):
         if entry["kind"] == DEAD_PILE_TRANSFER:
             return "\n".join((entry["description"], f"{payload['from_theatre']} → {payload['theatre']}",
                               payload["ruling"], "R16a 16.A.4.c, printed p132 / PDF p134"))
+        if entry["kind"] == REPLACEMENT_GROUP:
+            return "\n".join([entry["description"], *(f"{row.get('name') or row['unit_id']} · {row['theatre']} · {row['ruling']}"
+                                                      for row in payload["posts"]),
+                              "R16a 16.A.3.d, printed p132 / PDF p134"])
         if entry["kind"] in ("replacement_post", "replacement_rebuild"):
             if entry["kind"] == "replacement_post":
                 quantities = combat_credit(payload["basis"], payload["mode"], payload["divisor"],
@@ -1296,6 +1336,7 @@ class HistoryPanel(QWidget):
             for change in payload.get("counter_changes", []):
                 name = change["before"]["name"]
                 details.append(f"{name}: {', '.join(change['effects'])}")
+            details.extend(escort_history_lines(payload))
             for change in payload.get("advances", []):
                 details.append(f"{change['after']['name']}: advanced after combat")
             details.append("R16a 10.D.7 and 10.G.2, printed pp74–75 / PDF pp76–77")

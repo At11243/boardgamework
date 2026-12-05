@@ -2,6 +2,7 @@
 from fractions import Fraction
 
 from rules.foundations import floor_whole, to_fraction
+from rules.grand_campaign_arrivals import SEPARATE_PARA_RIFLE_BRIGADES
 from rules.movement import classify_ground_unit_movement, ground_unit_is_commando
 
 AIRBORNE_PLANNING = ("initial_administration", "initial_air_and_naval_coop")
@@ -29,7 +30,9 @@ def glider_airstrip_face(definition, face):
     return icon == "Combat Engineer" and bool(markings & {"Glider", "Air Landing"})
 
 
-def reviewed_airborne_face(definition, face, *, glider=False):
+def reviewed_airborne_face(definition, face, *, glider=False, type_id=None):
+    if type_id in SEPARATE_PARA_RIFLE_BRIGADES:
+        raise ValueError("The separate Para-Rifle brigade must complete the optional Soviet OB conversion before airborne operations.")
     classification = classify_ground_unit_movement(definition, active_face=face)
     kind, descriptors = ground_airborne_markings(definition, face)
     combined = (kind == "Infantry" and "Airborne" in descriptors

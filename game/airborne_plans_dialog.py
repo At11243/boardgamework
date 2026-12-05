@@ -39,7 +39,7 @@ class AirbornePlansDialog(QDialog):
                     if not definition.get(f"{face}_image"):
                         continue
                     try:
-                        size = reviewed_airborne_face(definition, face, glider=True)
+                        size = reviewed_airborne_face(definition, face, glider=True, type_id=key)
                     except ValueError:
                         continue
                     self.eligible[key, face] = size

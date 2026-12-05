@@ -197,6 +197,39 @@ def validate_resource_event(row, site_key):
             if row.get("system") != "overseas" or not row["supplied"]:
                 raise ValueError("An active supplying terminal belongs to an in-supply Overseas port.")
             row["source"] = list(site_key(row["source"]))
+        if "rail_path" in row or "rail_network" in row:
+            path, network = row.get("rail_path"), row.get("rail_network")
+            if (op != "naval_supply_review" or "source" not in row or not isinstance(path, list)
+                    or len(path) < 2 or not isinstance(network, str) or not network):
+                raise ValueError("A naval RSR review needs its terminal, rail path and committed network.")
+            row["rail_path"] = [list(site_key(key)) for key in path]
+            if row["rail_path"][0] != row["source"] or row["rail_path"][-1] != row["site"]:
+                raise ValueError("The naval RSR must connect its supplying terminal to the reviewed port.")
+        if "rvsr_edges" in row:
+            edges, qm = row["rvsr_edges"], row.get("qm_id")
+            if (op != "naval_supply_review" or "source" not in row or "rail_path" in row or "qmsr_path" in row
+                    or "qm_chain" in row or not isinstance(qm, str) or not qm
+                    or not isinstance(edges, list) or not 1 <= len(edges) <= 120
+                    or any(not isinstance(edge, list) or len(edge) != 2 for edge in edges)):
+                raise ValueError("A naval RvSR review needs its terminal, River Quartermaster and river hexsides.")
+            edges = [[list(site_key(a)), list(site_key(b))] for a, b in edges]
+            if (row["source"] not in edges[0] or row["site"] not in edges[-1]
+                    or any(not any(bank in end for bank in start) for start, end in zip(edges, edges[1:]))):
+                raise ValueError("The naval RvSR must connect its supplying terminal to the reviewed port.")
+            row["rvsr_edges"] = edges
+        elif "qmsr_path" in row or "qm_id" in row or "qm_chain" in row:
+            path, qm = row.get("qmsr_path"), row.get("qm_id")
+            if (op != "naval_supply_review" or "source" not in row or "rail_path" in row
+                    or not isinstance(path, list) or len(path) < 2 or not isinstance(qm, str) or not qm):
+                raise ValueError("A naval QMSR review needs its terminal, Quartermaster and route.")
+            row["qmsr_path"] = [list(site_key(key)) for key in path]
+            if row["qmsr_path"][0] != row["source"] or row["qmsr_path"][-1] != row["site"]:
+                raise ValueError("The naval QMSR must connect its supplying terminal to the reviewed port.")
+            if "qm_chain" in row:
+                chain = row["qm_chain"]
+                if (not isinstance(chain, list) or not chain or chain[0] != qm
+                        or any(not isinstance(uid, str) or not uid for uid in chain) or len(set(chain)) != len(chain)):
+                    raise ValueError("Record the distinct Quartermasters in order from the supplying terminal.")
     elif op == "rail":
         from .rail import GAUGES
         from .rail_capacity import CHART_NETWORKS, charged_networks, compact_networks, valid_network
@@ -662,7 +695,8 @@ class ResourceLedger:
             if row["window"][0] < work["ready"] + len(outage):
                 raise ValueError("Full repairs are still short of supplied Game Turns after the port outage.")
         if (review and review["supplied"] and review["facility"] and review.get("system") == "overseas"
-                and kind != "seaworthy" and not self.overseas_naval_funded(review, row["window"], row.get("phasing_side"))):
+                and kind not in ("seaworthy", "rearm_aa")
+                and not self.overseas_naval_funded(review, row["window"], row.get("phasing_side"))):
             raise ValueError("Fund the supplying Overseas terminal's naval allocation. Without it, munitioning is AA only.")
         if ("base_stores_month" in row or row.get("continental_reserve")) and (not review or review["supplied"]):
             raise ValueError("Dedicated monthly stores require a recorded out-of-supply naval facility.")

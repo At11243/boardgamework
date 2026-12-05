@@ -236,7 +236,8 @@ def reserve_rail(view, nation, site, ruling, *, gauge=None, network_site=None):
     view.history_changed.emit()
 
 
-def supply_terms(view, profile, mode, path, status, qm_limits, sp, *, local_stock=False, qm_pools=()):
+def supply_terms(view, profile, mode, path, status, qm_limits, sp, *, local_stock=False, qm_pools=(),
+                 general_purpose="general"):
     row = profile["payload"]
     system, nation, site = row["system"], row["nation"], tuple(row["site"])
     if not route_allowed(system, mode, optional=no_qm_enabled(view)):
@@ -244,7 +245,7 @@ def supply_terms(view, profile, mode, path, status, qm_limits, sp, *, local_stoc
     ledger = SupplyProfileLedger(entries(view))
     window = view.movement_window()
     phasing = phasing_side(view.turn_state)
-    general = ledger.paid(profile, window, phasing, "general")
+    general = ledger.paid(profile, window, phasing, general_purpose)
     offensive = ledger.paid(profile, window, phasing, "offensive")
     network = None
     if mode.startswith("rsr") or path:
@@ -285,6 +286,8 @@ def supply_terms(view, profile, mode, path, status, qm_limits, sp, *, local_stoc
             raise ValueError("Use local GSP spending or a funded terminal for Offensive Supply on this exceptional rail net.")
         return 0, network
     if system != "continental" and (not general or status == "Offensive" and not offensive):
+        if general_purpose == "air":
+            raise ValueError("Record ⅓ LP for air supply before using the Overseas railway.")
         raise ValueError("Record ⅓ LP for General Supply and an additional ⅓ LP for Offensive Supply before use.")
     return 0, network
 

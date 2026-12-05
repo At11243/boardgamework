@@ -16,7 +16,7 @@ def stage_factory_draws(view, entries, row, cost, *, air=False):
             paths.append((site,))
         else:
             trace = view.trace_counter_supply(None, source, route_kind="los", target_override=site,
-                                              factory_nation=row["nation"])
+                                              site_nation=row["nation"])
             if trace.los_path:
                 paths.append(trace.los_path)
     remaining, draws = factory_spending_plan(stocks, site, cost, sorted(paths, key=lambda path: (len(path), path)))
