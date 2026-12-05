@@ -1,1 +1,1 @@
-"""TSWW counters package."""
+"""campaign counters package."""

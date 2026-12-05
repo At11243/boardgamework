@@ -9,10 +9,9 @@ from rules.naval_combat import (
     maneuver_efficiency_drm, naval_success, sea_gunnery_factors, surface_salvo,
     surface_gunnery_drms, torpedo_allocation, torpedo_damage, torpedo_ship_orders, transit_weather_effects,
 )
-from rules.naval_dispersal import speed
 from rules.naval_night import contingent_day_torpedoes, night_effects
 from rules.naval_service import MAGAZINE_CHARGES, transit_counter_result
-from rules.naval_task_groups import ship_fuel, with_ship_fuel
+from rules.naval_task_groups import ship_fuel, surface_ship_depleted, surface_tactical_speed, with_ship_fuel
 
 
 DIVISION_ROUND = "naval_division_round"
@@ -183,7 +182,7 @@ def run_division_round(row, roll):
             bands[uid] = move_band(bands[uid], 1)
             closed.add(uid)
     retreats, gone, parting = [], set(), set()
-    speeds = {uid: speed(group, ratings[uid], group["members"]) for uid, group in before.items()}
+    speeds = {uid: surface_tactical_speed(group, ratings[uid]) for uid, group in before.items()}
     for uid, modifier in withdrawals.items():
         index = owner[uid]
         opposing = lineup[1 - index]
@@ -321,7 +320,7 @@ def division_gunnery(row, roll, ratings, owner, ships, bands, gone, parting, scr
                                      soviet_famine=row["soviet_famine"])
         floatplane_drm = fall_of_shot_drm(sources, spotting)
         final_drm = (modifier + floatplane_drm + sum(chart.values()) + effects["gunnery"] + 2 * covering
-                     + 4 * (row["before_groups"][victim]["fuel"] == 0)
+                     + 4 * surface_ship_depleted(row["before_groups"][victim], target, enemy)
                      - interference - (split if split > 1 else 0))
         effective = sea_gunnery_factors(sum(to_fraction(calculation["effective"]) for _, _, calculation in entries),
                                        row.get("gunnery_sea"))
@@ -394,8 +393,7 @@ def division_range_orders(row, roll, owner, active, bands, closed, after, damage
             continue
         def adjusted_speed(gid):
             group = after[gid]
-            return min(max(0, to_fraction(row["ratings"][gid][ship]["speed"]) - damage.get(ship, 0))
-                       for ship in group["members"]) / (4 if group["fuel"] == 0 else 1)
+            return surface_tactical_speed(group, row["ratings"][gid], damage=damage)
 
         difference = adjusted_speed(uid) - min(adjusted_speed(peer) for peer in active if owner[peer] != index)
         drm = (difference + row["orders"][uid].get("range_drm", 0) + night[index]["range"]

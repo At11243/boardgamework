@@ -29,6 +29,9 @@ class ContinentalSupplyTrace:
     rail_path: tuple = ()
     distribution: dict | None = None
     rail_networks: tuple = ()
+    ferry_service: str | None = None
+    loc_path: tuple = ()
+    air_qm_legs: dict | None = None
 
 
 # C16 p14, MSR Chart. The Severe + Freezing reduction follows the worked
@@ -178,7 +181,7 @@ def ground_supply_effects(status):
 
 
 def msr_step_cost(terrain, weather, temperature, hexside, links, *, passing_zoi="None", bridged=None, frozen_tier=0,
-                  hex_properties=None):
+                  hex_properties=None, flooding=False, flooded_river=False, arctic=False):
     """Return (exact cost, reason). A missing cost requires a player ruling."""
     if weather not in COSTS or temperature not in ("F", "C", "W", "H"):
         return None, "Weather or temperature is unavailable."
@@ -228,9 +231,18 @@ def msr_step_cost(terrain, weather, temperature, hexside, links, *, passing_zoi=
         cost = 2 if column == 2 and (weather == "P" or "Gravel Road" not in links) else 1
     else:
         cost = COSTS[weather][column]
+        # R16a 3.B.4, printed p16 / PDF p18, doubles the terrain cost of an Arctic MSR.
+        if arctic and not (tile in ("Clear", "Steppe") and weather == "G" and temperature == "F"):
+            cost *= 2
     if not bridged:
         crossing = 3 if major else 2 if minor else 0
         cost += crossing * {"G": 1, "P": Fraction(3, 2), "S": 2}[weather]
+    # R16a 3.A.8.c.iv.4, printed p15 / PDF p17. Flood costs precede the EZOI multiplier.
+    if "Tarmac Road" not in links:
+        if flooding and tile and "Swamp" in tile:
+            cost += 1
+        if flooded_river and waterway in ("Minor River", "Major River"):
+            cost += 1
     if passing_zoi not in ("None", "Full", "Reduced"):
         return None, "Enemy ZOI is unknown."
     multiplier = {"None": 1, "Full": 2, "Reduced": Fraction(3, 2)}[passing_zoi]

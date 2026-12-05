@@ -23,11 +23,12 @@ def rsp_after_hits(unit, printed, hits):
     return after
 
 
-def remaining_river_craft(unit, code, printed, hits):
+def remaining_river_craft(unit, code, printed, hits, *, from_air=False):
     if code == "RSP":
         return rsp_after_hits(unit, printed, hits)
     if code == "RF":
-        return flotilla_after_hits(unit, unit.get("naval_hits", 0) + hits)
+        total = unit.get("naval_hits", 0) + hits
+        return None if from_air and total >= 3 else flotilla_after_hits(unit, total)
     raise ValueError("Choose a River Flotilla or River Shipping Points.")
 
 

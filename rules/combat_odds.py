@@ -7,6 +7,8 @@ from itertools import combinations
 from .positional_aa import is_positional_aa, positional_aa_points
 from .dice import dice_value
 from .foundations import floor_whole, parse_printed_combat_rating, to_fraction
+from .movement import GROUND_TRANSPORT_TYPES
+from .terminal_supply import terminal_faces
 
 LOWEST_ODDS = Fraction(1, 4)
 DEFENDER_FAVORED_COLUMNS = (LOWEST_ODDS, Fraction(1, 3), Fraction(1, 2), Fraction(1))
@@ -125,16 +127,21 @@ def supply_adjusted_attack_strength(definition, face, status):
     return supply_adjusted_ground_strength(definition, face, status, attacking=True)
 
 
-def printed_ground_strength(definition, face, *, attacking, irregular_opponent=None):
+def printed_ground_strength(definition, face, *, attacking, irregular_opponent=None, unit=None):
     if definition.get("review_status") != "Verified" or definition.get("counter_category") != "Ground unit":
         return None
+    if face in terminal_faces(definition).values():
+        # R16a 7.E.3.a and 15.K.1. The ST and OP faces have no combat strength.
+        return Fraction()
     if is_positional_aa(definition, face):
         if attacking:
             return Fraction()
-        points = positional_aa_points(definition, face)
+        points = positional_aa_points(definition, face, unit)
         return None if points is None else Fraction(points, 4)
     ratings = definition.get("ground", {}).get(face, {})
     kind = ratings.get("unit_type_override") or definition.get("unit_type")
+    if kind in GROUND_TRANSPORT_TYPES:
+        return Fraction()  # R16a 14.E.1 specifies a zero-strength ground transport.
     if ratings.get("format") == "Fortification level" and kind == "Fortified Region (UR)":
         rating_field = "fortification_level"  # R16a 4.A.5.b
     else:
@@ -156,9 +163,9 @@ def printed_ground_strength(definition, face, *, attacking, irregular_opponent=N
     return rating if rating >= 0 else None
 
 
-def supply_adjusted_ground_strength(definition, face, status, *, attacking, irregular_opponent=None):
+def supply_adjusted_ground_strength(definition, face, status, *, attacking, irregular_opponent=None, unit=None):
     factor = (SUPPLY_ATTACK_FACTORS if attacking else SUPPLY_DEFENCE_FACTORS).get(status)
-    rating = printed_ground_strength(definition, face, attacking=attacking, irregular_opponent=irregular_opponent)
+    rating = printed_ground_strength(definition, face, attacking=attacking, irregular_opponent=irregular_opponent, unit=unit)
     return rating * factor if rating is not None and factor is not None else None
 
 

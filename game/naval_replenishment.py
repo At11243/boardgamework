@@ -3,7 +3,9 @@ from game.naval_task_groups import NavalTaskGroups
 from game.naval_routes import naval_weather
 from rules.foundations import to_fraction
 from rules.antiaircraft import replenish_naval_aa
-from rules.naval_ras import capital_ras_navy, capital_ras_transfer, oiler_stock, ras_navy, replenish_receiver, replenish_torpedoes
+from rules.naval_ras import ROYAL_NAVY, capital_ras_navy, capital_ras_transfer, oiler_stock, ras_navy, replenish_receiver, replenish_torpedoes
+from rules.naval_task_groups import fuel_available
+from rules.sides import nationality_key
 
 
 class NavalReplenishment:
@@ -19,10 +21,16 @@ class NavalReplenishment:
         definition = view.load_unit_definitions_lookup().get(unit["type_id"], {})
         face = definition.get("naval", {}).get(view.effective_unit_face(unit), {})
         kind = (face.get("ship_type") or "").strip().upper()
+        nation = nationality_key(definition.get("nationality") or "")
+        name = nationality_key(face.get("ship_name") or definition.get("designation") or "")
+        if nation in ROYAL_NAVY and name.removeprefix("hms ") == "vindictive":
+            kind = "ASR"
+        if nation == "germany" and kind == "AMC":
+            kind = "ASR"
         if (kind not in ("AO", "ASR") or definition.get("review_status") != "Verified"
                 or unit.get("naval_port_work")):
             raise ValueError("Choose a verified Type AO or ASR available for service.")
-        return unit, ras_navy(definition.get("nationality") or ""), kind
+        return unit, ras_navy(nation), kind
 
     def ship_profile(self, group):
         view = self.view
@@ -78,7 +86,8 @@ class NavalReplenishment:
         return amounts
 
     def record(self, source_id, uid, *, ruling, target_id=None, sea=None, points=None, target_fuel=None,
-               named=False, capacity=1, supplied=False, rearm_torpedoes=False, restock_provisions=False, rearm_aa=False):
+               named=False, capacity=1, supplied=False, rearm_torpedoes=False, restock_provisions=False, rearm_aa=False,
+               ship_fuel_after=None, reviewed_smp=None, german_surface_review=False):
         view, window = self.view, self.groups.require_window()
         states = self.groups.states()
         source = states.get(source_id)
@@ -100,7 +109,9 @@ class NavalReplenishment:
         before, after = {source_id: source}, {source_id: source}
         torpedo_changes = []
         if target_id is None:
-            if not source["port"] or source.get("refueling") or supplied is not True or not self.groups.verified_port(view.selected_hex_key, side):
+            if (ship_fuel_after is not None or reviewed_smp is not None or german_surface_review is not False or not source["port"]
+                    or source.get("refueling") or supplied is not True
+                    or not self.groups.verified_port(view.selected_hex_key, side)):
                 raise ValueError("Load reviewed oiler stock at a supplied friendly port.")
             updated = {**unit, "naval_oiler": oiler_stock(named, capacity, points, kind=kind)}
             evidence = {"operation": "load", "supplied": True}
@@ -125,11 +136,19 @@ class NavalReplenishment:
             if not stock or stock.get("kind", "AO") != kind or not 0 < amount <= to_fraction(stock["fuel"]):
                 raise ValueError("The transfer exceeds the oiler's remaining Fuel Points.")
             changed, smp, idle = replenish_receiver(target, window, navy, stock["named"], target_fuel,
-                                                    provisions=restock_provisions)
+                                                    provisions=restock_provisions, ship_fuel_after=ship_fuel_after,
+                                                    reviewed_smp=reviewed_smp, german_surface_review=german_surface_review)
             updated = {**unit, "naval_oiler": {**stock, "fuel": str(to_fraction(stock["fuel"]) - amount)}}
             before[target_id], after[target_id] = target, changed
             evidence = {"operation": "transfer", "target": target_id, "sea": sea, "points": str(amount),
                         "target_fuel": target_fuel, "smp": smp, "idle": idle}
+            if reviewed_smp is not None:
+                evidence["reviewed_smp"] = reviewed_smp
+                evidence["german_surface_review"] = True
+            if ship_fuel_after is not None:
+                evidence["ship_fuel_after"] = {key: str(to_fraction(amount)) for key, amount in ship_fuel_after.items()}
+                evidence["target_fuel"] = str(fuel_available(changed))
+                ships = [ship for ship in ships if ship["unit_id"] in ship_fuel_after]
             if restock_provisions:
                 evidence["restock_provisions"] = True
             if rearm_torpedoes:

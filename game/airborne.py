@@ -24,6 +24,7 @@ from rules.movement import classify_ground_unit_movement
 from rules.sides import nationality_key
 from rules.turn_sequence import pending_ground_attacks, phasing_side
 from rules.river_cargo import river_landing
+from rules.weather import require_amphibious_landing_conditions
 
 
 def airborne_surprise_options(view, attack):
@@ -60,7 +61,7 @@ def recorded_airborne_surprise(view, attack):
                  if entry["kind"] == "airborne_surprise" and entry["payload"]["attack_id"] == attack["attack_id"]), None)
 
 
-def resolve_airborne_surprise(view, attack_id, *, manual_faces=None, reviewed_landing=None):
+def resolve_airborne_surprise(view, attack_id, *, manual_faces=None, reviewed_landing=None, landing_conditions=None):
     window = view.movement_window()
     attack = next((item for item in pending_ground_attacks(view.turn_state) if item["attack_id"] == attack_id), None)
     if window[2] != "combat_resolution" or not attack or view.history_blocked():
@@ -76,6 +77,7 @@ def resolve_airborne_surprise(view, attack_id, *, manual_faces=None, reviewed_la
         uid, kind, source = reviewed_landing
         if uid not in attack["attacker_ids"] or kind not in AMPHIBIOUS_SURPRISE or not source.strip():
             raise ValueError("Identify the participating counter and evidence for the same-turn amphibious operation.")
+        require_amphibious_landing_conditions(landing_conditions)
         options = {uid: AMPHIBIOUS_SURPRISE[kind]}
     if not options:
         raise ValueError("This attack contains no eligible recent airborne landing.")
@@ -87,7 +89,7 @@ def resolve_airborne_surprise(view, attack_id, *, manual_faces=None, reviewed_la
            "side": phasing_side(view.turn_state), "modifier": modifier, "roll": roll, "combat_drm": drm,
            "ruling": "R16a 10.M and 10.N.4.d.v, C16 p11", "counter_changes": []}
     if reviewed_landing:
-        row.update(basis="reviewed_amphibious", landing_kind=kind, ruling=source.strip())
+        row.update(basis="reviewed_amphibious", landing_kind=kind, landing_conditions=landing_conditions, ruling=source.strip())
     elif uid not in airborne:
         row.update(basis="amphibious", ruling="R16a 9.K.4 and 10.M, C16 p11")
     label = view.mapped_hex_reference(tuple(row["site"]))

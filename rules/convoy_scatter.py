@@ -4,8 +4,9 @@ from math import ceil, lcm
 
 from rules.foundations import to_fraction
 from rules.naval_cargo import convoy_load
-from rules.naval_combat import damage_adjusted_gunnery, naval_success, transit_weather_effects
+from rules.naval_combat import damage_adjusted_gunnery, fall_of_shot_fuel, naval_success, transit_weather_effects
 from rules.naval_night import night_check
+from rules.naval_task_groups import surface_tactical_speed
 
 
 def scatter_losses(gunnery, rounds, evaded, night, radar):
@@ -38,7 +39,7 @@ def scattering_light(order, month, zone, roll):
             "exempt": order["radar"] or order["nnct"]}
 
 
-def escort_evasion(speeds, source, convoy, lift, sea, modifier, die):
+def escort_evasion(speeds, source, convoy, lift, sea, modifier, die, *, individual_fuel=False):
     """R16a 13.C and 13.D.1.d use the slowest escort, ignoring the transported NSPs."""
     if type(modifier) is not int or not isinstance(speeds, list) or len(speeds) != 2:
         raise ValueError("Record reviewed evasion modifiers and the escort and attacker speeds.")
@@ -47,13 +48,25 @@ def escort_evasion(speeds, source, convoy, lift, sea, modifier, die):
     for manifest, members, group in zip(speeds, expected, (source, convoy)):
         if not members or not isinstance(manifest, dict) or set(manifest) != members:
             raise ValueError("Escort evasion needs the attacker's ships and at least one reviewed escort.")
-        speed = list(map(to_fraction, manifest.values()))
-        if min(speed) < 0:
+        ratings = {uid: {"speed": to_fraction(value), "fuel_speed_by_ship": individual_fuel}
+                   for uid, value in manifest.items()}
+        if any(rating["speed"] < 0 for rating in ratings.values()):
             raise ValueError("Record nonnegative damage-adjusted naval speeds.")
-        limits.append(min(speed) / (4 if group["fuel"] == 0 else 1))
+        limits.append(surface_tactical_speed(group, ratings, members))
     difference = limits[1] - limits[0]
     _, weather_bonus = transit_weather_effects(None, sea)
     return {"speed_drm": str(difference), "result": naval_success(die, modifier + difference + weather_bonus)}
+
+
+def scattered_group_fuel(source, target, remaining, cargo, combat_cost, *, individual_fuel=False):
+    after_source = {**source, "fuel": source["fuel"] - combat_cost}
+    after_convoy = {**target, "cargo": cargo, "members": [uid for uid in target["members"] if remaining.get(uid, 1)]}
+    if individual_fuel:
+        if combat_cost:
+            after_source = fall_of_shot_fuel(source, after_source, combat_cost, ())
+        if after_convoy["members"] != target["members"]:
+            after_convoy = fall_of_shot_fuel(target, after_convoy, 0, ())
+    return [after_source, after_convoy]
 
 
 def weighted_draw(weights, digit):

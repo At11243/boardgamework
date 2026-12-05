@@ -163,25 +163,32 @@ class NavalRasDialog(QDialog):
         form = QFormLayout(self)
         self.oiler, self.receiver, self.conditions = QComboBox(), QComboBox(), QComboBox()
         self.supply_kinds = {}
+        self.supply_navies = {}
         for uid in source["members"]:
             try:
-                unit, _, kind = self.model.oiler(source, uid)
+                unit, navy, kind = self.model.oiler(source, uid)
             except ValueError:
                 continue
             stock = unit.get("naval_oiler")
             self.supply_kinds[uid] = kind
+            self.supply_navies[uid] = navy
             label = f"{unit['name']} · {kind}"
             if stock:
                 label += f" · {stock['fuel']} FP"
             self.oiler.addItem(label, uid)
         form.addRow("Supply ship", self.oiler)
         self.points, self.capacity, self.ruling, self.status = QLineEdit(), QLineEdit("1"), QLineEdit(), QLabel()
+        self.reviewed_smp = QLineEdit()
+        self.german_surface_review = QCheckBox("Confirm the table ruling allows this German surface transfer")
         self.named, self.supplied = QCheckBox("Named oiler"), QCheckBox("Confirm friendly port supply")
         self.torpedoes = QCheckBox("Replenish torpedoes on the receiving ships")
         self.aa = QCheckBox("Replenish AA ammunition on the receiving ships")
         self.provisions = QCheckBox("Restock provisions for the receiving group")
         self.fuel = QSpinBox()
         self.fuel.setRange(1, 9999)
+        self.ship_fields = {}
+        self.ship_fuel_list = QListWidget()
+        self.ship_fuel_list.setMaximumHeight(145)
         if self.port:
             form.addRow(self.named)
             form.addRow("Reviewed oiler cargo capacity (CP)", self.capacity)
@@ -195,6 +202,11 @@ class NavalRasDialog(QDialog):
             form.addRow("Receiving group", self.receiver)
             form.addRow("Rendezvous sea conditions", self.conditions)
             form.addRow("Reviewed limiting SMA after transfer", self.fuel)
+            form.addRow("Individual receiving SMA (optional)", self.ship_fuel_list)
+            form.addRow("Reviewed German receiving SMP", self.reviewed_smp)
+            form.addRow(self.german_surface_review)
+            self.receiver.currentIndexChanged.connect(self.update_receiving_ships)
+            self.update_receiving_ships()
             form.addRow(self.torpedoes)
             form.addRow(self.aa)
             form.addRow(self.provisions)
@@ -210,7 +222,13 @@ class NavalRasDialog(QDialog):
         self.update_supply_ship()
 
     def update_supply_ship(self, *_):
-        asr = self.supply_kinds.get(self.oiler.currentData()) == "ASR"
+        uid = self.oiler.currentData()
+        asr = self.supply_kinds.get(uid) == "ASR"
+        if not self.port:
+            german = self.supply_navies.get(uid) == "germany"
+            self.layout().setRowVisible(self.reviewed_smp, german)
+            self.layout().setRowVisible(self.german_surface_review, german)
+            self.german_surface_review.setChecked(False)
         self.named.setEnabled(not asr)
         self.capacity.setEnabled(not asr)
         self.points.setPlaceholderText("Maximum 20 FP" if self.port and asr else "")
@@ -221,16 +239,46 @@ class NavalRasDialog(QDialog):
         self.provisions.setChecked(False)
         self.provisions.setEnabled(asr and not self.port)
 
+    def update_receiving_ships(self):
+        self.ship_fields.clear()
+        self.ship_fuel_list.clear()
+        group = self.model.groups.states().get(self.receiver.currentData())
+        if group:
+            for uid in group["members"]:
+                unit = self.model.view.units[uid]
+                item = QListWidgetItem()
+                field = QLineEdit()
+                field.setAccessibleName(f"{unit['name']} receiving SMA")
+                field.setPlaceholderText(f"{unit['name']} · {ship_fuel(group, uid)} SMA currently")
+                item.setSizeHint(field.sizeHint())
+                self.ship_fuel_list.addItem(item)
+                self.ship_fuel_list.setItemWidget(item, field)
+                self.ship_fields[uid] = field
+                field.textChanged.connect(self.update_fuel_entry)
+        self.update_fuel_entry()
+
+    def update_fuel_entry(self):
+        self.fuel.setEnabled(not any(field.text().strip() for field in self.ship_fields.values()))
+
     def apply(self):
-        asr = self.supply_kinds.get(self.oiler.currentData()) == "ASR"
+        uid = self.oiler.currentData()
+        asr = self.supply_kinds.get(uid) == "ASR"
+        balances = {uid: field.text().strip() for uid, field in self.ship_fields.items() if field.text().strip()}
         try:
-            self.model.record(self.group, self.oiler.currentData(), ruling=self.ruling.text(),
+            charge = self.reviewed_smp.text().strip() if not self.port and self.supply_navies.get(uid) == "germany" else ""
+            if charge and not charge.isdecimal():
+                raise ValueError("Enter a nonnegative whole SMP charge for German replenishment.")
+            self.model.record(self.group, uid, ruling=self.ruling.text(),
                               target_id=self.receiver.currentData() if not self.port else None,
-                              sea=self.conditions.currentText(), points=self.points.text(), target_fuel=self.fuel.value(),
+                              sea=self.conditions.currentText(), points=self.points.text(),
+                              target_fuel=None if balances else self.fuel.value(), ship_fuel_after=balances or None,
                               named=not asr and self.named.isChecked(), capacity=1 if asr else self.capacity.text(),
                               supplied=self.supplied.isChecked(), rearm_torpedoes=asr and self.torpedoes.isChecked(),
                               rearm_aa=asr and self.aa.isChecked(),
-                              restock_provisions=asr and self.provisions.isChecked())
+                              restock_provisions=asr and self.provisions.isChecked(),
+                              reviewed_smp=int(charge) if charge else None,
+                              german_surface_review=not self.port and self.supply_navies.get(uid) == "germany"
+                              and self.german_surface_review.isChecked())
         except ValueError as error:
             self.status.setText(str(error))
             return

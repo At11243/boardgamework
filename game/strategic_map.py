@@ -68,6 +68,16 @@ class StrategicMap:
         self.commit(STRATEGIC_REVIEW, {**context, "operation": "base", "base": base, "counter_changes": []},
                     f"Reviewed strategic base · {name.strip()}")
 
+    def register_port_approach(self, base_id, *, ruling):
+        context = self.context(ruling)
+        base = self.reviewed()[0].get(base_id)
+        if not base or "naval" not in base["services"] or base["location"]["hex_key"] is None:
+            raise ValueError("Select a registered tactical naval port.")
+        if base.get("navigation_hazard"):
+            raise ValueError("This port already has a reviewed approach hazard.")
+        self.commit(STRATEGIC_REVIEW, {**context, "operation": "approach", "base_id": base_id, "counter_changes": []},
+                    f"Reviewed strategic approach hazard · {base['location']['name']}")
+
     def register_rail(self, origin, destination, gauge, network, high, low, *, ruling):
         self.commit(STRATEGIC_REVIEW, {**self.context(ruling), "operation": "rail", "origin": origin,
                                       "destination": destination, "gauge": gauge, "network": network.strip(),
@@ -156,7 +166,7 @@ class StrategicMap:
 
         face = view.effective_unit_face(before)
         movement = classify_campaign_movement(definition, before, active_face=face)
-        stacking = unit_stacking_points(definition, active_face=face, for_transport=True)
+        stacking = unit_stacking_points(definition, active_face=face, for_transport=True, unit=before)
         if movement["status"] != "allowed" or stacking["status"] != "allowed":
             raise ValueError("Verify the counter's rail movement and transport size.")
         info = movement["value"]

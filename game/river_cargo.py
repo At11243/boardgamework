@@ -61,7 +61,7 @@ class RiverCargo:
             raise ValueError("Choose an available friendly ground counter with a reviewed movement face.")
         definition = self.plan.definitions[unit["type_id"]]
         face = self.view.effective_unit_face(unit)
-        stacking = unit_stacking_points(definition, active_face=face, for_transport=True)
+        stacking = unit_stacking_points(definition, active_face=face, for_transport=True, unit=unit)
         if stacking["status"] != "allowed":
             raise ValueError("Review the ground counter's stacking size.")
         value = stacking["value"]

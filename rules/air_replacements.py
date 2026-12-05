@@ -7,6 +7,31 @@ from rules.foundations import to_fraction
 
 SOVIET_AIR_PRODUCTION = "soviet_factory_arp"
 SOVIET_ENGINE_FACTORIES = ("engine", "multi-engine")
+ARP_INFANTRY_CONVERSION = "air_arp_to_infantry"
+AIR_DEAD_TRANSFER = "air_dead_pool_transfer"
+
+
+def wing_steps(wings):
+    steps = to_fraction(wings) * 2
+    if steps.denominator != 1 or steps < 0:
+        raise ValueError("Enter the Wing Allowance in nonnegative whole or half wings.")
+    return int(steps)
+
+
+def transfer_wing_steps(origin, destination, amount, active_at_origin):
+    if amount <= 0 or origin - amount < active_at_origin:
+        raise ValueError("The originating theatre must retain enough Wing Allowance for its active aircraft.")
+    return origin - amount, destination + amount
+
+
+def valid_arp_payment(payment, total):
+    if not isinstance(payment, dict):
+        return False
+    models = payment.get("models")
+    return (isinstance(models, dict) and bool(models) and isinstance(payment.get("origin"), str)
+            and bool(payment["origin"].strip()) and type(payment.get("specialist")) is bool
+            and all(isinstance(model, str) and model.strip() and to_fraction(amount) > 0
+                    for model, amount in models.items()) and sum(map(to_fraction, models.values())) == total)
 
 
 def soviet_air_factory_credit(player_turn, date, *, engines, half_capacity, don_shortfall=False):

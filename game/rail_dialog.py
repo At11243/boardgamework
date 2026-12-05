@@ -137,6 +137,14 @@ class RailOperationsDialog(QDialog):
         self.network_status = QLabel()
         self.network_status.setWordWrap(True)
         self.network_button = QPushButton("Record Network Ruling")
+        self.invading_nation = QComboBox()
+        self.invading_nation.addItem("Choose the invading nation", None)
+        for nation in self.view.campaign_identity().nations_on(phasing_side(self.view.turn_state)):
+            self.invading_nation.addItem(nation["name"], nation["nation_id"])
+        self.invading_nation.setCurrentIndex(max(0, self.invading_nation.findData(self.rail.roster_id(self.rail.selected_nation()))))
+        self.yard_button = QPushButton("Record Invaded Rail Yard")
+        self.yard_roster = QCheckBox("Confirmed the full railway city roster from the scenario")
+        self.yard_network_button = QPushButton("Transfer Entire Invaded Network")
         network_form.addRow("Gauge", self.network_gauge)
         network_form.addRow("Rail network", self.network_selection)
         network_form.addRow("Reviewed network name", self.network_name)
@@ -147,6 +155,12 @@ class RailOperationsDialog(QDialog):
         network_form.addRow("Player ruling / evidence", self.network_note)
         network_form.addRow(self.network_status)
         network_form.addRow(self.network_button)
+        network_form.addRow("Invading nation for this yard", self.invading_nation)
+        network_form.addRow(self.yard_button)
+        network_form.addRow(self.yard_roster)
+        network_form.addRow(self.yard_network_button)
+        self.yard_button.clicked.connect(self.record_invaded_yard)
+        self.yard_network_button.clicked.connect(self.record_invaded_network)
         self.network_gauge.currentIndexChanged.connect(self.refresh_networks)
         self.network_selection.currentIndexChanged.connect(self.show_network_balance)
         self.network_button.clicked.connect(self.record_network)
@@ -314,6 +328,31 @@ class RailOperationsDialog(QDialog):
         self.network_selection.setCurrentIndex(self.network_selection.findData(network))
         if self.destination.currentData():
             self.show_route()
+
+    def record_invaded_yard(self):
+        try:
+            row = self.rail.record_invaded_yard(
+                self.invading_nation.currentData(), self.network_gauge.currentData(), self.view.msr_origin,
+                section=self.network_name.text(), ruling=self.network_note.text())
+        except ValueError as error:
+            self.network_status.setText(str(error))
+            return
+        self.refresh_networks()
+        self.network_selection.setCurrentIndex(self.network_selection.findData(row["network"]))
+        self.network_note.clear()
+
+    def record_invaded_network(self):
+        network = self.network_selection.currentData()
+        try:
+            self.rail.record_invaded_network(network, roster_confirmed=self.yard_roster.isChecked(),
+                                            ruling=self.network_note.text())
+        except ValueError as error:
+            self.network_status.setText(str(error))
+            return
+        self.refresh_networks()
+        self.network_selection.setCurrentIndex(self.network_selection.findData(network))
+        self.network_note.clear()
+        self.yard_roster.setChecked(False)
 
     def move(self):
         destination = self.destination.currentData()

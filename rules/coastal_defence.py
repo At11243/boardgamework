@@ -4,6 +4,7 @@ from fractions import Fraction
 
 from rules.naval_combat import SEA_EFFECTS_DRM, critical_hits, gunnery_result, sea_torpedo_factors, torpedo_damage
 from rules.naval_service import transit_counter_result
+from rules.naval_task_groups import ship_fuel
 
 COASTAL_WATERS = ("Other coastal waters", "River", "Fjord")
 COASTAL_TORPEDO_ATTEMPTS = 4
@@ -68,6 +69,12 @@ class CoastalSupplyLedger:
         if kind == "coastal_supply":
             battery = row["battery_id"]
             self.states[battery] = coastal_supply_transition(self.state(battery), row["operation"], row["window"][0])
+        if (kind in ("combat_losses", "combat_retreat", "combat_advance", "combat_completion", "combat_decisive", "combat_stavka")
+                and row.get("chart", {}).get("coastal_ammunition")):
+            for battery, expected in row["chart"]["coastal_ammunition"].items():
+                if self.state(battery)[0] != expected:
+                    raise ValueError("Ground combat expenditure must match the battery's recorded available ammunition.")
+                self.states[battery] = ("Depleted", None)
 
 
 def coastal_supply_transition(state, operation, turn):
@@ -117,6 +124,12 @@ def coastal_gunnery_drms(context, fuel):
             "fjord": 2 if waters == "Fjord" else 0}
 
 
+def coastal_target_drms(context, group):
+    if context is None:
+        return {}
+    return {uid: coastal_gunnery_drms(context, int(ship_fuel(group, uid) > 0)) for uid in group["members"]}
+
+
 def coastal_rounds(level, long, weather, *, transit=False, range_exception=None):
     if (type(level) is not int or level < 0 or type(long) is not int or long < 0 or not level and long
             or weather not in ("G", "P", "S")):
@@ -130,12 +143,12 @@ def coastal_rounds(level, long, weather, *, transit=False, range_exception=None)
 
 
 def coastal_fire_result(level, long, weather, drm, critical_drm, manifest, counters, roll, *, transit=False, chart_drm=None,
-                        supply="Full", range_exception=None, stormy=False):
+                        target_drms=None, supply="Full", range_exception=None, stormy=False):
     if type(drm) is not int or type(critical_drm) is not int:
         raise ValueError("Enter whole-number Naval Gunnery and critical hit DRMs.")
     shots = []
     survivors = counters.copy()
-    modifier = drm + sum(chart_drm.values()) if chart_drm is not None else drm
+    target_drms = target_drms or {}
     half_strength = stormy and level == 1
     if stormy and level > 1:
         level -= 1
@@ -147,6 +160,8 @@ def coastal_fire_result(level, long, weather, drm, critical_drm, manifest, count
             if survivors[uid] is None:
                 continue
             protection = ship["protection"]
+            chart = target_drms.get(uid, chart_drm)
+            modifier = drm + sum(chart.values()) if chart is not None else drm
             remaining = coastal_strength(strength, supply)
             while remaining > 0 and survivors[uid] is not None:
                 allocation = min(remaining, 11 + protection)
@@ -159,8 +174,8 @@ def coastal_fire_result(level, long, weather, drm, critical_drm, manifest, count
                     hits += critical_hits(critical["value"], critical_drm, protection)
                 shots.append({"target": uid, "range": band, "net": net, "roll": die, "result": result,
                               "hits": hits, "critical": critical})
-                if chart_drm is not None:
-                    shots[-1]["chart_drm"] = chart_drm
+                if chart is not None:
+                    shots[-1]["chart_drm"] = chart
                 survivors[uid] = transit_counter_result(survivors[uid], ship, hits)
     return shots, survivors
 

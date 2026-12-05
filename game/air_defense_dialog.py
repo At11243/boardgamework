@@ -5,7 +5,8 @@ from PySide6.QtWidgets import (
 
 from game.air_defense import AirDefense
 from game.soviet_recovery import soviet_food_effects
-from game.target_aa import aa_history, assign_heavy_aa, mode_candidates, mode_states, record_organic_destruction
+from game.target_aa import (aa_history, assign_heavy_aa, mode_candidates, mode_states, positional_aa_candidates,
+                            record_organic_destruction, transfer_positional_aa)
 from rules.turn_sequence import non_phasing_side
 
 
@@ -59,6 +60,14 @@ class AirDefenseDialog(QDialog):
         form.addRow("Heavy AA unit", self.heavy_unit)
         form.addRow("Player Turn mode", self.heavy_mode)
         form.addRow(self.deploy)
+        self.aa_donor, self.aa_recipient, self.aa_points = QComboBox(), QComboBox(), QSpinBox()
+        self.aa_points.setRange(1, 999)
+        self.redistribute = QPushButton("Redistribute positional AA points")
+        self.redistribute.clicked.connect(self.record_redistribution)
+        form.addRow("Positional AA donor", self.aa_donor)
+        form.addRow("Positional AA recipient", self.aa_recipient)
+        form.addRow("Points to transfer", self.aa_points)
+        form.addRow(self.redistribute)
         self.destroyed = QPushButton("Record Organic AA Destruction")
         self.destroyed.clicked.connect(self.record_destruction)
         form.addRow(self.destroyed)
@@ -88,6 +97,26 @@ class AirDefenseDialog(QDialog):
                 self.heavy_unit.addItem(name, uid)
         for widget in (self.heavy_unit, self.heavy_mode, self.deploy):
             self.form.setRowVisible(widget, bool(self.heavy_unit.count()))
+        self.aa_donor.clear()
+        self.aa_recipient.clear()
+        self.aa_recipient.addItem("Split into a new counter", None)
+        batteries = positional_aa_candidates(view, self.review.target)
+        for uid, (unit, _, points) in batteries.items():
+            label = f"{unit['name']} · {points} AA"
+            self.aa_donor.addItem(label, uid)
+            self.aa_recipient.addItem(label, uid)
+        for widget in (self.aa_donor, self.aa_recipient, self.aa_points, self.redistribute):
+            self.form.setRowVisible(widget, bool(batteries))
+
+    def record_redistribution(self):
+        try:
+            transfer_positional_aa(self.review.view, self.review.target, self.aa_donor.currentData(),
+                                   self.aa_recipient.currentData(), self.aa_points.value(), self.ruling.text())
+        except ValueError as error:
+            self.feedback.setText(str(error))
+            return
+        self.refresh_side()
+        self.feedback.setText("Positional AA points redistributed.")
 
     def record_mode(self):
         try:

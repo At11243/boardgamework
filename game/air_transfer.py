@@ -5,7 +5,8 @@ from counters.counter_faces import face_pixmap
 from game.action_history import append_event
 from game.air_readiness import AirReadiness
 from game.initial_phase import naval_air_role
-from game.airbases import airbase_access_issue, airbase_launch_capacity, airbase_launches, airbase_updates, floatplane_base
+from game.airbases import (airbase_access_issue, airbase_launch_capacity, airbase_launches, airbase_updates,
+                           commando_landing_allowed, floatplane_base)
 from game.soviet_fuel import check_fuel_launches
 from game.soviet_opening_air import SovietOpeningAir
 from maps.hex_model import projected_hex_distance
@@ -45,7 +46,7 @@ class AirMission:
             site = unit["hex_key"]
             base = unit.get("airfield") or unit.get("air_base") or {}
             if site is not None and base.get("kind") == "airbase" and tuple(base.get("hex_key") or ()) == site:
-                bases[site] = base
+                bases[site] = {key: value for key, value in base.items() if key != "facility"}
         history = self.view.action_history
         for entry in history["entries"][:history["cursor"]]:
             for site, state in airbase_updates(entry):
@@ -95,7 +96,8 @@ class AirMission:
         SovietOpeningAir(view).check_mission(unit, definition, mission_role)
         face = view.effective_unit_face(unit)
         ratings = definition.get("aircraft", {}).get(face, {})
-        if issue := floatplane_base(view, origin, ratings)[0]:
+        issue, water = floatplane_base(view, origin, ratings)
+        if issue:
             raise ValueError(issue)
         codes = ratings.get("capacity_code") or ""
         if codes not in ("N/A", "UNKNOWN") and "I" in codes and mission_role not in ("interception", "transfer"):
@@ -105,7 +107,7 @@ class AirMission:
         side = view.campaign_unit_side(definition)
         if side not in ("axis", "allied") or not self.friendly_owned(origin, side):
             raise ValueError("The aircraft must take off from a friendly owned, friendly accessible airbase.")
-        if issue := airbase_access_issue(view, origin, side):
+        if issue := airbase_access_issue(view, origin, side, facility=base.get("facility"), water=water):
             raise ValueError(issue)
         role = naval_air_role(view, unit, definition, face)
         if naval and role != "cooperation":
@@ -156,7 +158,28 @@ class AirMission:
             raise ValueError("The selected flight exceeds the airbase's remaining launch capacity after damage and supply.")
 
     def can_land(self, key, side):
-        return self.friendly_owned(key, side) and not airbase_access_issue(self.view, key, side, landing=True)
+        return ((self.friendly_owned(key, side) or commando_landing_allowed(self.view, key, side))
+                and not airbase_access_issue(self.view, key, side, landing=True))
+
+    def landing_issue(self, key, side, ratings, unit):
+        from game.air_quartermaster import AirQuartermasters, runway_reservation
+        from game.airbases import AirbaseOperations, installed_air_qm_capacity
+
+        issue, water = floatplane_base(self.view, key, ratings, incoming=unit)
+        if issue:
+            return issue
+        if not water and (reserved := runway_reservation(self.view, key)) and (state := AirbaseOperations(self.view, key).initial()):
+            capacity = installed_air_qm_capacity(state)
+            definition = self.view.load_unit_definitions_lookup().get(unit["type_id"], {})
+            wings = aircraft_wing_size(definition, self.view.effective_unit_face(unit))
+            try:
+                residents = sum(size for uid, size in AirQuartermasters(self.view).runway_roster(key, side)
+                                if uid != unit["unit_id"])
+            except ValueError as error:
+                return str(error)
+            if wings is None or residents + wings > capacity - reserved:
+                return "The Air Quartermaster leaves too little basing capacity for this aircraft."
+        return airbase_access_issue(self.view, key, side, landing=True, water=water)
 
     def friendly_owned(self, key, side):
         view = self.view
@@ -269,8 +292,9 @@ class AirTransfer(AirMission):
         origin = unit["hex_key"]
         definition = self.view.load_unit_definitions_lookup()[unit["type_id"]]
         ratings = definition["aircraft"][self.view.effective_unit_face(unit)]
-        bases = {key: base for key, base in self.airbases().items() if key != origin and self.can_land(key, side)
-                 and not floatplane_base(self.view, key, ratings, incoming=unit)[0]}
+        bases = {key: base for key, base in self.airbases().items()
+                 if key != origin and (self.friendly_owned(key, side) or commando_landing_allowed(self.view, key, side))
+                 and not self.landing_issue(key, side, ratings, unit)}
         return {key: (bases[key], distance) for key, distance in self.flight_distances(origin, bases, maximum, flight).items()}
 
     def fly(self, uid, destination, *, ruling, glider_id=None):
@@ -286,14 +310,15 @@ class AirTransfer(AirMission):
             maximum = 3 * printed_range / 2
         origin = before["hex_key"]
         base = self.airbases().get(destination)
-        if destination == origin or base is None or not self.can_land(destination, side):
+        if (destination == origin or base is None or not (self.friendly_owned(destination, side)
+                or commando_landing_allowed(view, destination, side))):
             raise ValueError("Select a different known airbase in a friendly owned hex.")
         distance = self.flight_distances(origin, [destination], maximum, flight).get(destination)
         if distance is None:
             raise ValueError(f"That base is outside the {format_fraction(maximum)}-hex legal transfer range or needs neutral overflight review.")
         definition = view.load_unit_definitions_lookup().get(before["type_id"], {})
-        if issue := floatplane_base(view, destination, definition.get("aircraft", {}).get(view.effective_unit_face(before), {}),
-                                   incoming=before)[0]:
+        if issue := self.landing_issue(destination, side,
+                                       definition.get("aircraft", {}).get(view.effective_unit_face(before), {}), before):
             raise ValueError(issue)
         order = sortie(view, side, "air_transfer", [unit["unit_id"] for unit in flight], destination)
         window = view.movement_window()

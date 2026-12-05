@@ -165,6 +165,9 @@ class NavalTaskGroupDialog(QDialog):
         self.scatter_button = QPushButton("Resolve Convoy Scattering…")
         self.scatter_button.clicked.connect(self.scatter)
         form.addRow(self.scatter_button)
+        self.river_qm_button = QPushButton("Interdict River Quartermaster…")
+        self.river_qm_button.clicked.connect(self.river_qm_interdiction)
+        form.addRow(self.river_qm_button)
         self.gunfire_button = QPushButton("Naval Gunfire…")
         self.gunfire_button.clicked.connect(self.gunfire)
         form.addRow(self.gunfire_button)
@@ -275,6 +278,9 @@ class NavalTaskGroupDialog(QDialog):
                                          and (not engagement or "engagement" in engagement))
         self.scatter_button.setVisible(sailing and not state.get("port") and "Task Force" in state.get("kind", ""))
         self.scatter_button.setEnabled(bool(ConvoyScatter(self.view).targets(self.group.currentData())))
+        self.river_qm_button.setVisible(sailing and not state.get("port") and (
+            "Task Force" in state.get("kind", "") or "Battle Group" in state.get("kind", "")
+        ))
         self.gunfire_button.setVisible(sailing and not state.get("port") and self.view.movement_window()[2] == "movement_naval_segments")
         coastal = CoastalDefence(self.view)
         group_id = self.group.currentData()
@@ -296,8 +302,15 @@ class NavalTaskGroupDialog(QDialog):
         self.capital_ras_button.setVisible(sailing and NavalReplenishment(self.view).capital_oiler_candidate(state))
         from game.naval_cargo import NavalCargo
 
-        self.cargo_button.setVisible(bool(sailing and state.get("port") and
-                                          ("Convoy" in state.get("kind", "") or NavalCargo(self.view).tanker_tenders(state))))
+        cargo = NavalCargo(self.view)
+        cargo_available = False
+        if sailing and state:
+            if state["port"]:
+                cargo_available = bool("Convoy" in state["kind"] or cargo.tanker_tenders(state))
+            else:
+                cargo_available = bool((cargo.landing_cargo(state) and cargo.landing_beaches(state, self.model.group_side(group_id)))
+                                       or (cargo.tranship_cargo(state) and cargo.empty_barges(state)))
+        self.cargo_button.setVisible(cargo_available)
 
     def update_extended_supply(self, *_):
         state = self.model.states().get(self.group.currentData(), {})
@@ -384,6 +397,12 @@ class NavalTaskGroupDialog(QDialog):
 
     def scatter(self):
         if ConvoyScatterDialog(self.view, self.group.currentData(), self).exec():
+            self.accept()
+
+    def river_qm_interdiction(self):
+        from game.river_qm_interdiction_dialog import RiverQMInterdictionDialog
+
+        if RiverQMInterdictionDialog(self.view, self.group.currentData(), self).exec():
             self.accept()
 
     def gunfire(self):
@@ -585,6 +604,14 @@ class NavalRefuelDialog(QDialog):
         self.supplied = QCheckBox("Confirm the port is supplied")
         self.fuel_nation = QComboBox()
         self.fuel_nation.addItem("Ordinary supplied port transfer", None)
+        if port.get("type") == "Small Port" and len(state["members"]) == 1:
+            try:
+                codes = model.ship_codes([view.units[uid] for uid in state["members"]])
+            except ValueError:
+                codes = []
+            if codes == ["NSP"]:
+                self.fuel_nation.setItemText(0, "Small Port shipping allowance")
+                self.supplied.setText("Confirm ordinary supply if available")
         form.addRow("Current fuel", QLabel(f"{state['fuel']} SMA"))
         if state.get("depleted_refuel_segments"):
             form.addRow("Fuel-depleted replenishment", QLabel(f"{refuel_duration(state)} full naval segments in port"))
@@ -639,6 +666,10 @@ class NavalRouteDialog(QDialog):
         self.operation = QComboBox()
         self.operation.addItems(("Identify the selected hex's zone", "Record adjacent sea zones", "Close a sea-zone connection"))
         self.zone, self.adjacent, self.ruling = (QLineEdit() for _ in range(3))
+        self.water = QComboBox()
+        self.water.addItem("Unspecified", None)
+        self.water.addItem("Coastal", "Coastal")
+        self.water.addItem("All sea", "All sea")
         from maps.sea_geometry import printed_ice_line, reviewed_sea_zone
 
         site = view.selected_hex_key
@@ -656,6 +687,8 @@ class NavalRouteDialog(QDialog):
         form.addRow("Operation", self.operation)
         form.addRow("Printed sea zone", self.zone)
         form.addRow("Adjacent printed zone", self.adjacent)
+        form.addRow("Geography of the selected zone", self.water)
+        self.operation.currentIndexChanged.connect(lambda index: form.setRowVisible(self.water, index == 0))
         form.addRow("Map evidence", self.ruling)
         self.feedback = QLabel()
         form.addRow(self.feedback)
@@ -667,7 +700,7 @@ class NavalRouteDialog(QDialog):
         operation = self.operation.currentIndex()
         try:
             self.model.record(self.zone.text(), adjacent=self.adjacent.text() if operation else None,
-                              allowed=operation != 2, ruling=self.ruling.text())
+                              allowed=operation != 2, ruling=self.ruling.text(), water=self.water.currentData() if not operation else None)
         except ValueError as error:
             self.feedback.setText(str(error))
             return

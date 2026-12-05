@@ -5,10 +5,12 @@ from fractions import Fraction
 from counters.counter_faces import face_pixmap
 from game.action_history import append_event, counter_changes
 from rules.air_operations import (AIRPORT_CAPACITY, airbase_escape_modifier, aircraft_wing_size, basing_facilities,
-                                  operational_air_capacity, printed_air_range, remove_airbase_capacity)
+                                  MUD_DEVELOPED, MUD_OUTSIDE, muddy_runway_capacity, operational_air_capacity,
+                                  printed_air_range, remove_airbase_capacity)
 from rules.engineering import ENGINEERING_EVENT
 from rules.foundations import to_fraction
 from rules.naval_gunfire import recorded_bombardments
+from rules.sides import nationality_key
 from maps.mapping_fields import details_component_verified, terrain_component_verified
 from rules.opening_setup import on_map_location_id
 from rules.turn_sequence import current_substep, phasing_side, unit_stacking_points
@@ -30,15 +32,106 @@ def recorded_airbase(view, key):
                  for site, state in airbase_updates(entry) if site == key), None)
 
 
+def enemy_airbase_occupants(view, site, side):
+    from game.turn_handoff import airborne_before_return
+
+    definitions = view.load_unit_definitions_lookup()
+    airborne = airborne_before_return(view)
+    for uid, unit in view.units.items():
+        if unit.get("hex_key") != site or uid in airborne:
+            continue
+        definition = definitions.get(unit["type_id"], {})
+        category = definition.get("counter_category")
+        if category in (None, "", "Unknown") or (category in ("Ground unit", "Air unit")
+                and (definition.get("review_status") != "Verified" or view.campaign_unit_side(definition, unit) != side)):
+            yield uid
+
+
+def commando_landing_allowed(view, site, side, state=None):
+    state = recorded_airbase(view, site) if state is None else state
+    seizure = (state or {}).get("commando_seizure", {})
+    return (bool(seizure) and state["side"] == seizure["side"] == side and not state.get("removed")
+            and seizure["window"] == view.movement_window() and not any(enemy_airbase_occupants(view, site, side)))
+
+
 def airbase_launch_capacity(view, key, side, ready=None):
+    from game.air_quartermaster import runway_reservation
+
     if ready is None:
         from game.air_readiness import AirReadiness
 
         ready = AirReadiness(view, key).saved(side) or {}
     conditions = recorded_airbase(view, key) or ready
     if conditions:
-        return available_engineered_air_capacity(view, key, conditions, ready.get("supply_status"))
+        capacity = available_engineered_air_capacity(view, key, conditions, ready.get("supply_status"))
+        return capacity - runway_reservation(view, key, capacity)
     return None
+
+
+def muddy_runway_closure(view, key, state, *, staffed=True):
+    """Find closure by facility from the live weather and the undamaged runway ratings."""
+    if (not state or state.get("removed") or state.get("water_only")
+            or not (view.evaluate_hex_weather(key).get("value") or {}).get("mud")):
+        return {}, ""
+    geography = state.get("mud_geography")
+    if geography is None:
+        nation = nationality_key(view.starting_nationality(key) or "")
+        geography = "developed" if nation in MUD_DEVELOPED else "outside" if nation in MUD_OUTSIDE else None
+    if geography == "developed":
+        return {}, ""
+    strip = bool(state.get("strip"))
+    printed = [unit["airfield"]["capacity"] for unit in view.units.values()
+               if unit.get("hex_key") == key and unit.get("airfield")]
+    field_capacity = state.get("field_capacity", min(sum(printed), state["capacity"] - int(strip)))
+    city = (view.map_definitions.get(key, {}).get("settlement") or {}).get("type")
+    props = view.map_definitions.get(key, {})
+    if not details_component_verified(props):
+        city = None
+    if "mud_field_sizes" in state:
+        fields = state["mud_field_sizes"]
+    else:
+        fields = [3] * min(state.get("constructed_fields", 0), field_capacity // 3)
+        if sum(fields) + sum(printed) <= field_capacity:
+            fields.extend(printed)
+        if remaining := field_capacity - sum(fields):
+            fields.append(remaining)
+    closed = muddy_runway_capacity(state["capacity"], city, fields, strip)
+    if not closed:
+        return {}, ""
+    if geography is None:
+        return {}, "Review whether this airbase is in the developed world before using it in mud."
+    if staffed:
+        from game.engineer_support import live_engineer_support
+        from rules.engineer_support import CONSTRUCTION, MUD_AIRBASE_SUPPORT
+
+        for row in live_engineer_support(view).values():
+            if row["operation"] != MUD_AIRBASE_SUPPORT or tuple(row["site"]) != key or row["side"] != state["side"]:
+                continue
+            unit = view.units[row["engineers"][0]["unit_id"]]
+            definition = view.load_unit_definitions_lookup().get(unit["type_id"], {})
+            face = view.effective_unit_face(unit)
+            kind = definition.get("ground", {}).get(face, {}).get("unit_type_override") or definition.get("unit_type")
+            if (kind in CONSTRUCTION and definition.get("review_status") == "Verified" and not unit.get("entrained")
+                    and view.campaign_unit_side(definition) == state["side"]):
+                return {}, ""
+    return closed, ""
+
+
+def muddy_runway_issue(view, key, state, *, facility=None):
+    closed, issue = muddy_runway_closure(view, key, state)
+    if issue:
+        return issue
+    if not closed:
+        return ""
+    facility_closed = facility in closed and (facility != "airfield" or closed[facility] == state.get("field_capacity"))
+    if facility_closed or state["capacity"] - available_airbase_hits(view, state) <= sum(closed.values()):
+        return "Mud closes the selected runway. Assign a construction-capable engineer or use an open facility."
+    return ""
+
+
+def installed_air_qm_capacity(state):
+    """R16a 4.B.3.b and 15.L.4.a.i, printed pp21, 123 / PDF pp23, 125."""
+    return state["capacity"] if state and not state.get("removed") else 0
 
 
 def available_engineered_air_capacity(view, key, state, supply_status=None):
@@ -47,6 +140,10 @@ def available_engineered_air_capacity(view, key, state, supply_status=None):
     capacity = operational_air_capacity(state["capacity"], available_airbase_hits(view, state),
                                         "airstrip" if state.get("strip") else supply_status,
                                         water_only=state.get("water_only", False))
+    closed, issue = muddy_runway_closure(view, key, state)
+    if issue:
+        return 0
+    capacity = max(0, capacity - sum(closed.values()))
     if not state.get("strip") and not state.get("restricted_capacity"):
         return capacity
     definitions = view.load_unit_definitions_lookup()
@@ -71,10 +168,11 @@ def available_engineered_air_capacity(view, key, state, supply_status=None):
     if state.get("strip") and not any(engineer_at(unit, ("Construction Engineer", "Combat Engineer"))
                                       for unit in strip_boundary_units(view, key)):
         capacity -= 1
-    if state["side"] == "axis" and state.get("restricted_capacity") and not any(
+    restricted = max(0, state.get("restricted_capacity", 0) - closed.get("airfield", 0))
+    if state["side"] == "axis" and restricted and not any(
         engineer_at(unit, ("Airbase Engineer",)) for unit in view.units.values()
     ):
-        capacity -= state.get("restricted_capacity", 0)
+        capacity -= restricted
     return max(0, capacity)
 
 
@@ -108,25 +206,36 @@ def available_airbase_hits(view, state):
     return min(state["capacity"] + 1, state["hits"] + pending)
 
 
-def airbase_access_issue(view, key, side, *, landing=False):
+def airbase_access_issue(view, key, side, *, landing=False, facility=None, water=False):
     state = recorded_airbase(view, key)
+    if state is None and (view.evaluate_hex_weather(key).get("value") or {}).get("mud"):
+        state = AirbaseOperations(view, key).initial()
+        if state is None:
+            props = view.map_definitions.get(key, {})
+            city = (props.get("settlement") or {}).get("type")
+            if details_component_verified(props) and (capacity := AIRPORT_CAPACITY.get(city)):
+                state = {"side": side, "capacity": capacity, "hits": 0}
     window = view.movement_window()
     if state and state.get("removed"):
         return "The airbase was removed."
     # A newly recorded ownership change can predate the player's capture review.
     if state and state["side"] != side:
         return "Review the airbase capture before using the facility."
-    if state and state.get("capture_turn") == window[:2] and (not landing or window[2] != "air_return"):
+    if (state and state.get("capture_turn") == window[:2]
+            and not (landing and (window[2] == "air_return" or commando_landing_allowed(view, key, side, state)))):
         return "A captured airbase first opens to its new owner in Air Return."
-    if state and (state.get("strip") or state.get("restricted_capacity")) and not available_engineered_air_capacity(view, key, state):
+    if not water and (issue := muddy_runway_issue(view, key, state, facility=facility)):
+        return issue
+    if not water and state and (state.get("strip") or state.get("restricted_capacity")) and not available_engineered_air_capacity(view, key, state):
         return "The air works need an eligible engineer in place and usable capacity."
-    if not landing and not (state or {}).get("water_only") and airbase_launch_capacity(view, key, side) == 0:
-        return "Damage or supply has reduced the airbase launch capacity to zero."
+    if not landing and not water and not (state or {}).get("water_only") and airbase_launch_capacity(view, key, side) == 0:
+        return "Damage, supply or an Air Quartermaster reservation has reduced the airbase launch capacity to zero."
     return ""
 
 
 def airbase_launches(view, key, ready, *, including=()):
     from game.movement_sequence import reviewed_launches
+    from rules.air_quartermaster import AIR_QM_FIGHTERS
     from rules.arctic_sorties import ARCTIC_TURNAROUND
 
     history = view.action_history
@@ -137,7 +246,7 @@ def airbase_launches(view, key, ready, *, including=()):
     for entry in history["entries"][:history["cursor"]]:
         if entry["kind"] not in ("air_supply", "air_transport", "air_transfer", "close_air_support", "airbase_strike",
                                   "infrastructure_strike", "airborne_drop", "strategic_strike", "combat_carpet_bombing", "naval_air_strike",
-                                  ARCTIC_TURNAROUND, "air_asw") or entry["payload"]["window"][:2] != windows:
+                                  ARCTIC_TURNAROUND, AIR_QM_FIGHTERS, "air_asw") or entry["payload"]["window"][:2] != windows:
             continue
         for change in counter_changes(entry):
             if change["unit_id"] == (entry["payload"].get("glider") or {}).get("unit_id"):
@@ -251,11 +360,14 @@ class AirbaseOperations:
         return reviewed
 
     def record(self, operation, *, capacity, amount, engineer_id=None, ruling, facility=None, escape_destination=None,
-               escape_faces=None, assignments=None):
+               escape_faces=None, assignments=None, mud_geography=None, mud_field_sizes=None):
+        if operation == "commando_capture":
+            return self.seize_with_commandos(ruling)
         view, site = self.view, self.site
         if view.history_blocked() or site not in view.hexes or not ruling.strip():
             raise ValueError("Select an airbase, finish the active map action and record the evidence.")
-        if type(amount) is not int or amount < (0 if operation in ("register", "capture", "remove_airfields", "expire_strip", "review_basing") else 1):
+        if type(amount) is not int or amount < (0 if operation in ("register", "capture", "remove_airfields", "expire_strip",
+                                                                  "review_basing", "review_mud") else 1):
             raise ValueError("Enter a whole, non-negative airbase condition or positive hit change.")
         window = view.movement_window()
         previous = self.initial()
@@ -291,6 +403,17 @@ class AirbaseOperations:
                 after.update(strip=True, strip_station=list(site))
         elif previous and previous.get("removed"):
             raise ValueError("Construct a new airfield or airstrip before using this removed base.")
+        elif operation == "review_mud" and previous:
+            if previous.get("water_only") or previous["side"] != owner or owner != side:
+                raise ValueError("Review mud conditions at a friendly runway base during its owning turn.")
+            if mud_geography not in ("developed", "outside"):
+                raise ValueError("Review whether the site is in the developed world under R16a 3.A.8.d.iii.3.")
+            after = {**previous, "mud_geography": mud_geography}
+            if mud_field_sizes is not None:
+                after["mud_field_sizes"] = list(mud_field_sizes)
+                if "field_capacity" not in previous:
+                    after["field_capacity"] = sum(mud_field_sizes)
+            amount = 0
         elif operation == "review_basing" and previous:
             grounded = based_aircraft_losses(view, site, previous["side"])
             facilities = basing_facilities(previous)
@@ -332,6 +455,7 @@ class AirbaseOperations:
                      {**previous, "side": owner, "capture_turn": window[:2]})
             if previous.get("strip") and not after.get("removed"):
                 after.update(side=owner, capture_turn=window[:2])
+            from game.air_transfer import winter_air_issue
             from game.turn_handoff import airborne_before_return
 
             airborne = airborne_before_return(view)
@@ -342,7 +466,8 @@ class AirbaseOperations:
                 base = unit.get("air_base") or {}
                 if base.get("kind") != "airbase" or tuple(base.get("hex_key") or ()) != site:
                     continue
-                allegiance = view.campaign_unit_side(definitions.get(unit["type_id"], {}))
+                definition = definitions.get(unit["type_id"], {})
+                allegiance = view.campaign_unit_side(definition)
                 if allegiance not in ("axis", "allied"):
                     raise ValueError("Review all based aircraft allegiances before capture.")
                 if allegiance != owner:
@@ -353,10 +478,12 @@ class AirbaseOperations:
                                          (after.get("removed") or base.get("facility") == "airstrip") else "EFT")
                     escaped = None
                     if escape_destination is not None:
-                        nation = definitions.get(unit["type_id"], {}).get("nationality") or ""
-                        modifier = airbase_escape_modifier(nation, view.turn_state["year"])
-                        if modifier is not None:
-                            escaped, escapes[uid] = self.escape(unit, definitions[unit["type_id"]], allegiance,
+                        modifier = airbase_escape_modifier(definition.get("nationality") or "", view.turn_state["year"])
+                        face = view.effective_unit_face(unit)
+                        ratings = definition.get("aircraft", {}).get(face, {})
+                        if (modifier is not None and not winter_air_issue(view, site, definition, face)
+                                and not floatplane_base(view, site, ratings)[0]):
+                            escaped, escapes[uid] = self.escape(unit, definition, allegiance,
                                                                escape_destination, modifier, (escape_faces or {}).get(uid))
                             if escaped:
                                 escaped["stack_order"] += sum(change["after"] is not None for change in changes)
@@ -364,6 +491,10 @@ class AirbaseOperations:
         elif operation == "repair" and previous:
             if owner != side or previous["side"] != side or window[2] not in ("initial_administration", "movement_ground_and_air"):
                 raise ValueError("Repair needs a phasing-side airbase during Initial administration or Ground Movement.")
+            from rules.soviet_rail import factory_engineer_assignment_issue
+
+            if issue := factory_engineer_assignment_issue(view, engineer_id):
+                raise ValueError(issue)
             engineer = view.units.get(engineer_id, {})
             definition = view.load_unit_definitions_lookup().get(engineer.get("type_id"), {})
             face = view.effective_unit_face(engineer)
@@ -407,6 +538,131 @@ class AirbaseOperations:
             **({"escape_reviews": escapes, "escape_year": view.turn_state["year"]} if escapes else {}),
         }, f"Airbase {operation} · {view.mapped_hex_reference(site)}")
         view.apply_combat_counter_snapshots(changes, "after", pixmaps)
+        view.stack_changed.emit()
+        view.history_changed.emit()
+
+    def commando_arrivals(self):
+        from game.soviet_special_operations import special_forces
+
+        view, site = self.view, self.site
+        window, side = view.movement_window(), phasing_side(view.turn_state)
+        if window[2] not in ("movement_ground_and_air", "pursuit_movement"):
+            return
+        definitions = view.load_unit_definitions_lookup()
+        history = view.action_history
+        entries = history["entries"][:history["cursor"]]
+        stopped_here = {uid for uid, unit in view.units.items() if unit["hex_key"] == site}
+        for entry in reversed(entries):
+            if entry["kind"] not in ("move", "stack_move"):
+                continue
+            for change in counter_changes(entry):
+                uid = change["unit_id"]
+                unit, original = change["after"], change["before"]
+                if (not unit or not original or uid not in stopped_here
+                        or tuple(unit.get("hex_key") or ()) != site or tuple(original.get("hex_key") or ()) == site
+                        or unit.get("ground_movement", {}).get("window") != window):
+                    continue
+                definition = definitions.get(unit["type_id"], {})
+                if (definition.get("review_status") == "Verified" and definition.get("counter_category") == "Ground unit"
+                        and view.campaign_unit_side(definition, unit) == side and special_forces(view, unit, definition)):
+                    stopped_here.remove(uid)
+                    yield {"unit_id": uid, "movement_action": entry["action_id"], "window": window, "side": side}
+
+    def commando_entry(self, state=None):
+        view = self.view
+        side = phasing_side(view.turn_state)
+        if state is None:
+            state = recorded_airbase(view, self.site)
+        if (view.movement_window()[2] != "movement_ground_and_air" or not state or not state.get("base")
+                or state["side"] == side or state.get("strip") or state.get("removed") or state.get("water_only")
+                or not basing_facilities(state) & {"airfield", "permanent"}
+                or any(enemy_airbase_occupants(view, self.site, side))):
+            return None
+        return next(self.commando_arrivals(), None)
+
+    def sabotage_options(self):
+        """R16a 14.C.3.a, printed p102 / PDF p104."""
+        from game.cas_defense import damaged_aircraft
+        from rules.air_replacements import rebuild_step_cost
+
+        view, site = self.view, self.site
+        base = recorded_airbase(view, site)
+        side = phasing_side(view.turn_state)
+        if not base or base["side"] == side or base.get("removed") or base.get("water_only"):
+            return {}, {}
+        occupants = list(enemy_airbase_occupants(view, site, side))
+        definitions = view.load_unit_definitions_lookup()
+        targets = {}
+        for uid in occupants:
+            unit = view.units[uid]
+            definition = definitions.get(unit["type_id"], {})
+            if definition.get("review_status") != "Verified" or definition.get("counter_category") != "Air unit":
+                return {}, {}
+            assignment = unit.get("air_base") or {}
+            face = view.effective_unit_face(unit)
+            if (assignment.get("kind") != "airbase" or tuple(assignment.get("hex_key") or ()) != site
+                    or view.campaign_unit_side(definition, unit) != base["side"] or aircraft_wing_size(definition, face) is None):
+                continue
+            try:
+                if rebuild_step_cost(definition, face) == 1:
+                    targets[uid] = damaged_aircraft(view, definition, unit, 1)
+            except ValueError:
+                continue
+        if not targets:
+            return {}, {}
+        history = view.action_history
+        window = view.movement_window()
+        used = {row["commando"]["unit_id"] for entry in history["entries"][:history["cursor"]]
+                if entry["kind"] == "airbase_operation" and (row := entry["payload"])["operation"] == "commando_sabotage"
+                and row["window"] == window}
+        agents = {}
+        for arrival in self.commando_arrivals():
+            uid = arrival["unit_id"]
+            unit = view.units[uid]
+            allowance, mode = view.counter_movement_allowance(unit)
+            if (uid not in used and not unit.get("entrained") and not view.overrun_movement_ended(unit)
+                    and mode in ("Tactical", "Pursuit", "Road Pursuit") and allowance - view.movement_points_spent(unit) >= 2):
+                agents[uid] = arrival
+        return agents, targets
+
+    def sabotage_aircraft(self, agent_id, target_id, ruling, *, drm, manual_faces=None):
+        view, site = self.view, self.site
+        agents, targets = self.sabotage_options()
+        if (view.history_blocked() or not ruling.strip() or type(drm) is not int
+                or agent_id not in agents or target_id not in targets):
+            raise ValueError("Choose a commando with 2 MPs left and an eligible grounded enemy aircraft without ground defenders.")
+        agent, aircraft = view.units[agent_id], view.units[target_id]
+        arrival = agents[agent_id]
+        movement = {**view.committed_movement(agent), "spent": str(view.movement_points_spent(agent) + 2)}
+        roll = view.dice_service.roll("1D10", purpose="Commando sabotage (R16a 14.C.3.a, C16 p11)", manual_faces=manual_faces)
+        success = roll["value"] + drm >= 7
+        changes = [{"unit_id": agent_id, "before": agent, "after": {**agent, "ground_movement": movement} if success else None}]
+        if success:
+            changes.append({"unit_id": target_id, "before": aircraft, "after": targets[target_id]})
+        pixmaps = {change["unit_id"]: face_pixmap(change["after"], view.counter_project_dir)
+                   for change in changes if change["after"] is not None}
+        base = recorded_airbase(view, site)
+        append_event(view.action_history, "airbase_operation", {
+            "operation": "commando_sabotage", "site": list(site), "window": arrival["window"], "amount": 2,
+            "before_base": base, "after_base": base, "ruling": ruling.strip(), "counter_changes": deepcopy(changes),
+            "commando": arrival, "target_id": target_id, "roll": roll, "drm": drm,
+            "success": success, "loss_disposition": "EFT",
+        }, f"Commando sabotage {'succeeded' if success else 'failed'} · {view.mapped_hex_reference(site)}")
+        view.apply_combat_counter_snapshots(changes, "after", pixmaps)
+        view.stack_changed.emit()
+        view.history_changed.emit()
+
+    def seize_with_commandos(self, ruling):
+        view, site = self.view, self.site
+        base = recorded_airbase(view, site)
+        seizure = self.commando_entry(base)
+        if view.history_blocked() or not ruling.strip() or not seizure:
+            raise ValueError("A friendly commando must enter a reviewed, unoccupied airfield or airport during Movement.")
+        after = {**base, "side": seizure["side"], "capture_turn": seizure["window"][:2], "commando_seizure": seizure}
+        append_event(view.action_history, "airbase_operation", {
+            "operation": "commando_capture", "site": list(site), "window": seizure["window"], "amount": 0,
+            "before_base": base, "after_base": after, "ruling": ruling.strip(), "counter_changes": [],
+        }, f"Commandos seized {view.mapped_hex_reference(site)} airbase")
         view.stack_changed.emit()
         view.history_changed.emit()
 

@@ -20,13 +20,15 @@ from rules.carrier_air import deck_fuel, deck_mission_type
 from rules.air_transport import extended_airlift_available
 from rules.movement_sequence import NAVAL_ORDER_WINDOWS
 from rules.naval_air_strike import (NAVAL_AIR_STRIKE, aerial_torpedo_points, located_group, naval_attack_factors,
-                                   naval_bombing_points, naval_contact_order, require_attempt_slot, require_torpedo_band,
+                                   naval_bombing_points, naval_contact_order, require_attempt_slot,
+                                   require_automatic_naval_weapon, require_torpedo_band,
                                    rolled_aerial_torpedoes, rolled_naval_bombing, validate_supply_bombing)
 from rules.naval_air_spotting import BANDS
 from rules.naval_task_groups import ship_fuel
 from rules.naval_ice import air_strike_ice_modifiers
 from rules.naval_combat import HIT_POINTS, SURFACE_SHIPS, surface_gunnery_drms
 from rules.naval_service import CAPITAL_SHIPS, MAJOR_COMBATANTS, transit_counter_result
+from rules.sides import nationality_key
 from rules.foundations import to_fraction
 from game.soviet_recovery import soviet_food_effects
 
@@ -88,7 +90,12 @@ class NavalAirStrike(AirMission):
         protection = to_fraction(rating.get("protection"))
         if protection.denominator != 1 or not 1 <= protection <= len(HIT_POINTS):
             raise ValueError("Review the ship's printed hull protection before applying hits.")
-        return {"code": kind, "protection": int(protection)}
+        profile = {"code": kind, "protection": int(protection)}
+        nation = nationality_key(definition.get("nationality") or "")
+        if (nation in ("japan", "japanese") and kind in ("CA", "CL", "DD")
+                and "L" in (rating.get("capacity_code") or "").strip().upper()):
+            profile["ijn_long_lance"] = True
+        return profile
 
     def declare(self, side, group, aircraft, *, centre, ruling, location_faces=None):
         view = self.view
@@ -111,11 +118,11 @@ class NavalAirStrike(AirMission):
             require_attempt_slot(active_entries(view), uid, view.movement_window(), state.current, kind)
             ratings = definition["aircraft"][face]
             code = (ratings.get("capacity_code") or "").strip().upper()
-            if not escort and set(code) & set("MOBP"):
-                raise ValueError("Use the reviewed workflow for specialist naval weapons.")
+            if not escort and method == "Torpedo bombing":
+                require_automatic_naval_weapon(kind, code, torpedo=True)
             if not escort and method == "Bombing":
                 naval_bombing_points(ratings.get("close_air_support"), kind, band, distance, printed_air_range(ratings),
-                                     view.ground_supply_status(unit), at_sea=True, friendly=False)
+                                     view.ground_supply_status(unit), at_sea=True, friendly=False, code=code)
             flights[uid] = (choice.get("leader") or uid, carrier, {
                 "band": band, "method": method, "distance": distance, "type": kind,
                 "ship": carrier["ship"] if carrier else None,
@@ -437,8 +444,6 @@ class NavalAirStrike(AirMission):
             nation = next(iter(nations))
             navy = naval_nations.get(nation)
             if nation == "western":
-                from rules.sides import nationality_key
-
                 western = {nationality_key(definitions[view.units[source["id"]]["type_id"]].get("nationality") or "")
                            for source in sources if to_fraction(source["points"])}
                 if len(western) != 1:
@@ -468,8 +473,9 @@ class NavalAirStrike(AirMission):
         escorts = [uid for uid, member in wingmen.items() if member["role"] == "escort"]
         bombers = [uid for uid in flights if uid not in escorts]
         lead = flights[bombers[0]][0]
-        if any(set(flights[uid][1]["code"]) & set("MOBP") for uid in bombers):
-            raise ValueError("Use reviewed resolution for missile, suicide and specialist precision bombing.")
+        for uid in bombers:
+            plane = flights[uid][1]
+            require_automatic_naval_weapon(plane["type"], plane["code"], torpedo=torpedo)
         options = dict(request.get("defense") or {}) if located else {}
         cap_ids = options.pop("cap", [])
         if not isinstance(cap_ids, list) or any(not isinstance(uid, str) for uid in cap_ids) or len(set(cap_ids)) != len(cap_ids):
@@ -527,7 +533,8 @@ class NavalAirStrike(AirMission):
             if torpedo:
                 return aerial_torpedo_points(plane, wings, grade, friendly=friendly)
             return naval_bombing_points(value, plane["type"], plane["band"], plane["distance"],
-                                        to_fraction(plane["range"]), grade, at_sea=not target["port"], friendly=friendly)
+                                        to_fraction(plane["range"]), grade, at_sea=not target["port"], friendly=friendly,
+                                        code=plane["code"])
 
         def reduced(after, row):
             definition = view.load_unit_definitions_lookup()[after["type_id"]]
@@ -583,6 +590,8 @@ class NavalAirStrike(AirMission):
                         "critical_drm": request.get("critical_drm", 0), "sea": sea,
                         "fraction_attempt": request.get("fraction_attempt", False), "protection": profile["protection"] if profile else None,
                         "load": load, "target_code": profile["code"] if profile else None, **sea_review}
+            if profile and profile.get("ijn_long_lance"):
+                evidence["ijn_long_lance"] = True
             used = []
 
             def roll(purpose):
@@ -590,7 +599,7 @@ class NavalAirStrike(AirMission):
                 used.append(die)
                 return die
 
-            effect = (rolled_aerial_torpedoes(load["delivered"], evidence, in_port=target["port"], roll=roll) if torpedo
+            effect = (rolled_aerial_torpedoes(load["delivered"], evidence, plane, in_port=target["port"], roll=roll) if torpedo
                       else rolled_naval_bombing(load["delivered"], evidence, plane, target["port"], roll))
             results[uid] = {**evidence, "result": effect, "dice": used}
             if effect["hits"]:

@@ -40,23 +40,39 @@ def naval_attack_factors(base, grade, *, friendly_contact=False):
     return amount / (2 if friendly_contact else 1)
 
 
-def naval_bombing_points(printed, aircraft_type, band, distance, reach, grade, *, at_sea, friendly):
-    """R16a 8.B.6, 8.L.2–3 and 15.I.3. Preserve exact factors through defense."""
+def require_automatic_naval_weapon(aircraft_type, code, *, torpedo=False):
+    if set(code) & set("MOBP" if torpedo else "OBP"):
+        raise ValueError("Use the reviewed workflow for specialist naval weapons.")
+    if not torpedo and "M" in code and (aircraft_type.endswith("D") or "S" in code):
+        raise ValueError("Review which bombing method applies to these combined missile and bombing abilities.")
+
+
+def naval_bombing_points(printed, aircraft_type, band, distance, reach, grade, *, at_sea, friendly, code=""):
+    """R16a 5.B.4.j, 8.B.6, 8.L.2–3 and 15.I.3. Preserve exact factors through defense."""
+    require_automatic_naval_weapon(aircraft_type, code)
     if aircraft_type not in ("A", "B", "D", "HA", "HB", "NA", "NB", "ND", "NHB"):
         raise ValueError("Automatic bombing supports reviewed attack, dive and level bombers.")
     distance += 2 if at_sea else 0
     scale = {"normal": ("3/2" if distance * 4 <= reach else "1"), "extended": "1/2", "long": "1/4"}[band]
     value = naval_attack_factors(printed, grade, friendly_contact=friendly) * to_fraction(scale)
-    return value * to_fraction("3/2") if aircraft_type.endswith("D") else value
+    return value * to_fraction("3/2") if aircraft_type.endswith("D") or "M" in code and not at_sea else value
+
+
+def long_lance_air_critical(plan, plane):
+    """R16a 8.L.3. A hit by Code S, M or T forces a critical on an eligible IJN hull."""
+    reviewed = plan.get("ijn_long_lance", False)
+    if type(reviewed) is not bool or reviewed and plan.get("target_code") not in ("CA", "CL", "DD"):
+        raise ValueError("Review Long Lance eligibility on the contacted Japanese cruiser or destroyer.")
+    return reviewed and bool(set(plane["code"]) & set("SMT"))
 
 
 def rolled_naval_bombing(points, plan, plane, defense_target, roll):
     """One allocated ship, against which each committed bombing attempt is rolled."""
+    require_automatic_naval_weapon(plane["type"], plane["code"])
     points = to_fraction(points)
     if (points < 0 or not isinstance(plan, dict) or type(plan.get("attack_drm")) is not int
             or type(plan.get("critical_drm")) is not int or type(plan.get("fraction_attempt")) is not bool
-            or plan.get("sea") not in SEA_EFFECTS_DRM
-            or "M" in plane["code"] or "O" in plane["code"]):
+            or plan.get("sea") not in SEA_EFFECTS_DRM):
         raise ValueError("Review naval bombing factors, other DRMs and fractional conversion. Specialist weapons use review.")
     if "sea_support" in plan:
         if defense_target:
@@ -69,6 +85,9 @@ def rolled_naval_bombing(points, plan, plane, defense_target, roll):
     method = (3 if defense_target else 2) if dive else (
         0 if defense_target or set(plane["code"]) & set("VSM") else -2)
     modifier = plan["attack_drm"] + SEA_EFFECTS_DRM[plan["sea"]] + method + int("S" in plane["code"])
+    if "M" in plane["code"]:
+        modifier += 2
+    long_lance = long_lance_air_critical(plan, plane)
     shots = []
     protection = plan.get("protection")
     if attempts and (type(protection) is not int or not 1 <= protection <= len(HIT_POINTS)):
@@ -76,8 +95,9 @@ def rolled_naval_bombing(points, plan, plane, defense_target, roll):
     for _ in range(attempts):
         die = roll("Naval bombing strike")
         result = naval_success(die["value"], modifier)
-        critical = roll("Naval bombing critical") if result == "S" and die["value"] == 10 else None
-        damage = int(result == "S") + (critical_hits(critical["value"], plan["critical_drm"], protection) if critical else 0)
+        critical = roll("Naval bombing critical") if result == "S" and (die["value"] == 10 or long_lance) else None
+        extra_hits = critical_hits(critical["value"], plan["critical_drm"] + int(long_lance), protection) if critical else 0
+        damage = int(result == "S") + extra_hits
         shots.append({"roll": die, "result": result, "critical": critical, "hits": damage})
     return {"attempts": attempts, "modifier": modifier, "shots": shots, "hits": sum(shot["hits"] for shot in shots)}
 
@@ -91,7 +111,7 @@ def aerial_torpedo_points(plane, wings, grade, *, friendly):
     return naval_attack_factors(2 * to_fraction(wings) * per_squadron, grade, friendly_contact=friendly)
 
 
-def rolled_aerial_torpedoes(points, plan, *, in_port, roll):
+def rolled_aerial_torpedoes(points, plan, plane, *, in_port, roll):
     if (plan.get("sea") not in SEA_EFFECTS_DRM or type(plan.get("attack_drm")) is not int
             or type(plan.get("critical_drm")) is not int or type(plan.get("fraction_attempt")) is not bool):
         raise ValueError("Review the naval torpedo DRMs and any fractional conversion.")
@@ -107,8 +127,9 @@ def rolled_aerial_torpedoes(points, plan, *, in_port, roll):
     protection, target = plan.get("protection"), plan.get("target_code")
     if type(protection) is not int or not 1 <= protection <= len(HIT_POINTS) or not isinstance(target, str):
         raise ValueError("Choose a torpedo target with reviewed ship type and protection.")
-    result = torpedo_damage({"attacks": attempts, "modifier": modifier, "critical_drm": plan["critical_drm"]},
-                            protection, target, None, roll, force_criticals=in_port, hull_multiplier=2 if in_port else 1)
+    long_lance = long_lance_air_critical(plan, plane)
+    result = torpedo_damage({"attacks": attempts, "modifier": modifier, "critical_drm": plan["critical_drm"] + int(long_lance)},
+                            protection, target, None, roll, force_criticals=in_port or long_lance, hull_multiplier=2 if in_port else 1)
     return {**result, "attempts": attempts, "modifier": modifier}
 
 

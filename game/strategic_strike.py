@@ -7,7 +7,7 @@ from game.movement_sequence import sortie
 from rules.sides import nationality_key
 from rules.foundations import to_fraction
 from rules.strategic_strike import (OIL_THRESHOLDS, SIGNIFICANT_DAMAGE_SUCCESS, STRATEGIC_STRIKE, flight_factors, oil_damage,
-                                    oil_state, oil_strike_hits, targeted_factors)
+                                    oil_repair_commitments, oil_state, oil_strike_hits, targeted_factors)
 from rules.turn_sequence import phasing_side
 
 
@@ -144,16 +144,23 @@ def record_strategic_strike(view, operation, *, reference="", ruling, confirmed,
             raise ValueError("Bomb an opposing oil facility or repair one under friendly control.")
         row.update(facility=facility, name=unit["name"], site=list(site), kind=kind)
         history = view.action_history
-        state = oil_state(history["entries"][:history["cursor"]], facility)
+        entries = history["entries"][:history["cursor"]]
+        state = oil_state(entries, facility)
         if operation == "repair":
             if window[2] != "initial_administration":
                 raise ValueError("Begin or continue oil repair during the owning Initial Phase.")
+            if state["required"] <= state["completed"] or state["last_repair"] == window[0]:
+                raise ValueError("Repair at most one turn of outstanding damage per Game Turn.")
             definitions = view.load_unit_definitions_lookup()
+            from game.engineer_support import live_engineer_support
+
+            committed = oil_repair_commitments(entries, window[0])
+            committed.update(member["unit_id"] for order in live_engineer_support(view).values() for member in order["engineers"])
             engineers = []
             for uid, item in view.units.items():
                 definition = definitions.get(item["type_id"], {})
                 if (item["hex_key"] != site or definition.get("review_status") != "Verified"
-                        or view.campaign_unit_side(definition) != side or item.get("entrained")):
+                        or view.campaign_unit_side(definition) != side or item.get("entrained") or uid in committed):
                     continue
                 face = view.effective_unit_face(item)
                 kind_label = definition.get("faces", {}).get(face, {}).get("unit_type_override") or definition.get("unit_type")

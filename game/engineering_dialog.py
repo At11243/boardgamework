@@ -3,7 +3,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QLabel, QLineEdit,
                                QListWidget, QListWidgetItem, QMessageBox, QSpinBox, QVBoxLayout)
 
-from game.engineering_work import EngineeringWork
+from game.engineering_work import CONSTRUCTION_KINDS, EngineeringWork
 from game.formation_changes import FormationChanges
 from game.soviet_special_operations import special_forces
 from rules.engineering import (BRIDGE_OPERATIONS, BRIDGE_SABOTAGE, FACILITY_WORK, FORMATION_EVENT, INDUSTRIAL_WORK, NAVAL_ENGINEERING_FACILITIES,
@@ -128,7 +128,8 @@ class EngineeringDialog(QDialog):
                              ("Record resolved hits on naval facility", "record_naval_facility_hits"),
                              ("Repair naval facility hit", "repair_naval_facility"),
                              ("Record factory production hits", "record_factory_hits"),
-                             ("Repair factory production damage", "repair_factory")):
+                             ("Repair factory production damage", "repair_factory"),
+                             ("Repair River Quartermaster", "repair_river_qm")):
             self.operation.addItem(label, value)
         self.form = QFormLayout()
         layout = QVBoxLayout(self)
@@ -160,6 +161,7 @@ class EngineeringDialog(QDialog):
         self.facility = QComboBox()
         self.facility.addItems(NAVAL_ENGINEERING_FACILITIES)
         self.form.addRow("Separate facility target", self.facility)
+        self.combo("facility_damage_type", "Facility hit to repair", ("", "Ordinary", "Bombing"))
         self.facility_hits = QSpinBox()
         self.facility_hits.setRange(0, 99)
         self.form.addRow("Existing facility hits", self.facility_hits)
@@ -181,6 +183,10 @@ class EngineeringDialog(QDialog):
         self.form.addRow("Factory", self.factory)
         self.form.addRow("Second co-located factory", self.other_factory)
         self.form.addRow("Adjudicated production hits", self.factory_hits)
+        self.river_qm = QComboBox()
+        for uid, (unit, _) in self.work.damaged_river_quartermasters().items():
+            self.river_qm.addItem(unit["name"], uid)
+        self.form.addRow("Damaged River Quartermaster", self.river_qm)
         self.bai = QSpinBox()
         self.bai.setRange(0, 4)
         self.form.addRow("Reviewed BAI level", self.bai)
@@ -193,7 +199,6 @@ class EngineeringDialog(QDialog):
         self.combo("mud", "Reviewed ground if unknown", ("", "Dry", "Mud"))
         self.combo("axis", "Axis airbase restriction", ("", "Applies", "Exempt"))
         self.combo("labour", "Reviewed local labour", ("", "Civilian Labour", "Slave Labour"))
-        self.checkbox("optional_frozen", "Apply optional freezing construction cost")
         self.checkbox("glider_strip", "Build immediately after a successful glider landing (7.G.9.c)")
         self.funding = QFormLayout()
         layout.addLayout(self.funding)
@@ -253,6 +258,7 @@ class EngineeringDialog(QDialog):
         self.form.setRowVisible(self.factory, industrial)
         self.form.setRowVisible(self.other_factory, operation == "repair_factory")
         self.form.setRowVisible(self.factory_hits, operation == "record_factory_hits")
+        self.form.setRowVisible(self.river_qm, operation == "repair_river_qm")
         review = operation in ("register_road", "review_bridge", "review_naval_facility", "record_factory_hits",
                                "record_naval_facility_hits", "record_port_hits",
                                BRIDGE_SABOTAGE)
@@ -261,12 +267,12 @@ class EngineeringDialog(QDialog):
         for name, field in self.fields.items():
             shown = {"stage": road, "bridge_class": operation in ("review_bridge", "demolish_bridge"), "disconnected": operation == "review_bridge",
                      "axis": operation == "build_airfield" and self.work.side == "axis",
-                     "weather": not industrial and not review and operation not in ("reconnect_bridge", "rebuild_bridge", "demolish_bridge"),
-                     "mud": not industrial and not review and operation not in ("reconnect_bridge", "rebuild_bridge", "demolish_bridge"),
+                     "weather": not industrial and not review and operation not in ("reconnect_bridge", "rebuild_bridge", "demolish_bridge", "repair_river_qm"),
+                     "mud": not industrial and not review and operation not in ("reconnect_bridge", "rebuild_bridge", "demolish_bridge", "repair_river_qm"),
                      "long_rebuild": operation == "rebuild_bridge",
                      "glider_strip": operation == "build_airstrip",
-                     "labour": not industrial and not review and operation not in ("rebuild_bridge", "demolish_bridge", "reconnect_bridge"),
-                     "optional_frozen": operation in ("build_airfield", "build_airstrip", "upgrade_road")}.get(name, operation == "upgrade_road")
+                     "labour": not industrial and not review and operation not in ("rebuild_bridge", "demolish_bridge", "reconnect_bridge", "repair_river_qm"),
+                     "facility_damage_type": operation == "repair_naval_facility"}.get(name, operation == "upgrade_road")
             self.form.setRowVisible(field, shown)
         while self.funding.rowCount():
             self.funding.removeRow(0)
@@ -295,6 +301,8 @@ class EngineeringDialog(QDialog):
                                                                  require_tactical=not timed,
                                                                  glider_engineers=glider_builders or ()).items():
             if glider_builders is not None and uid not in glider_builders:
+                continue
+            if operation == "repair_river_qm" and kind not in CONSTRUCTION_KINDS:
                 continue
             if timed:
                 field = self.contributions[uid] = QCheckBox(f"Assign {unit['name']} · {kind}")
@@ -338,13 +346,15 @@ class EngineeringDialog(QDialog):
                               hits=hits,
                               road_factors=factors, reviewed_weather={"weather": values["weather"],
                                                                      "mud": {"Dry": False, "Mud": True}.get(values["mud"])},
-                              optional_frozen=values["optional_frozen"],
                               glider_strip=values["glider_strip"],
                               axis_restricted={"Applies": True, "Exempt": False}.get(values["axis"]),
                               long_soviet_rebuild=values["long_rebuild"], bai_level=self.bai.value(),
                               repair_hits=self.repair_hits.value(), facility=self.facility.currentText(),
+                              damage_type=values["facility_damage_type"].lower() or None,
                               capacity=self.facility_capacity.currentData(), factory_ids=[uid for uid in factories if uid],
-                              labour={"Civilian Labour": "civilian", "Slave Labour": "slave"}.get(values["labour"]))
+                              river_qm=self.river_qm.currentData(),
+                              labour={"Civilian Labour": "civilian", "Slave Labour": "slave"}.get(values["labour"])
+                              if operation != "repair_river_qm" else None)
         except (ValueError, ZeroDivisionError) as error:
             QMessageBox.warning(self, "Engineering Project", str(error))
             return

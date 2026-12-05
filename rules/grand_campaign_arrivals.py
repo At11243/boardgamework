@@ -13,6 +13,8 @@ SOVIET_JULY_I = (1941, 7, "I")
 SOVIET_JULY_II = (1941, 7, "II")
 SOVIET_AUGUST_I = (1941, 8, "I")
 SOVIET_NOVEMBER_I = (1941, 11, "I")
+SOVIET_NOVEMBER_II = (1941, 11, "II")
+SOVIET_JANUARY_I = (1942, 1, "I")
 # Soviet OB v1.7 printed pp4, 34, 47 / PDF pp5, 35, 48. These are the pre-conversion counters.
 SEPARATE_PARA_RIFLE_BRIGADES = {
     "vassal:133:241157": 1,
@@ -47,6 +49,12 @@ STRASHNY_TYPE = "vassal:133:241901"
 LENINGRAD_PORT = ("Map 5", "FB-PG", 47, 73)
 STRASHNY_LABEL = "Commission DD Strashny · Leningrad"
 STRASHNY_COMMISSION = {"due": list(SOVIET_JUNE_II), "reference": "Soviet OB v1.7, printed p. 24 / PDF p. 25 · DD Strashny"}
+STATNY_TYPE = "vassal:133:241897"
+STATNY_COMMISSION = {"due": list(SOVIET_JULY_I), "reference": "Soviet OB v1.7, printed p. 26 / PDF p. 27 · DD Statny"}
+LENINGRAD_COMMISSIONS = {
+    STRASHNY_TYPE: ("DD Strashny", STRASHNY_COMMISSION),
+    STATNY_TYPE: ("DD Statny", STATNY_COMMISSION),
+}
 LENIN_REFERENCE = f"Soviet OB v1.7, printed p. 24 / PDF p. 25 · Static Battalion Lenin · {LENIN_DESTINATION}"
 SEVASTOPOL = ("Map 11", "FB-QE", 3, 83)
 ARCHANGELSK = ("Map 5", "FB-QH", 20, 95)
@@ -113,7 +121,39 @@ BODRY_LAA_ORDERS = (
     ReadinessOrder("soviet-sevastopol-bodry", "vassal:133:241833", "refit",
                    "Complete DD Bodry's light AA refit", SOVIET_AUGUST_I, 31),
 )
-READINESS_ORDERS = (*SEVASTOPOL_ORDERS, URITSKIY_ORDER, *MOLOTOVSK_ORDERS, *BODRY_LAA_ORDERS)
+GROMKIY_ORDERS = (
+    ReadinessOrder("soviet-polyarny-gromkiy", "vassal:133:241842", None,
+                   "Begin DD Gromkiy's refit", SOVIET_NOVEMBER_I, 39, POLYARNY, POLYARNY_LABEL,
+                   resulting_readiness="refit"),
+    ReadinessOrder("soviet-polyarny-gromkiy", "vassal:133:241842", "refit",
+                   "Complete DD Gromkiy's refit", SOVIET_NOVEMBER_II, 40, POLYARNY, POLYARNY_LABEL),
+)
+GROMKIY_WINTER_ORDERS = (
+    ReadinessOrder("soviet-polyarny-gromkiy", "vassal:133:241842", None,
+                   "Begin DD Gromkiy's winter refit", SOVIET_JANUARY_I, 44, POLYARNY, POLYARNY_LABEL,
+                   resulting_readiness="refit"),
+    ReadinessOrder("soviet-polyarny-gromkiy", "vassal:133:241842", "refit",
+                   "Complete DD Gromkiy's winter refit", (1942, 2, "I"), 46, POLYARNY, POLYARNY_LABEL),
+)
+NORTHERN_WINTER_REFITS = (
+    ReadinessOrder("soviet-polyarny-kuibishev", "vassal:133:241849", None,
+                   "Begin DD Valerian Kuibishev's refit", (1942, 1, "II"), 45, POLYARNY, POLYARNY_LABEL,
+                   resulting_readiness="refit"),
+    ReadinessOrder("soviet-polyarny-kuibishev", "vassal:133:241849", "refit",
+                   "Complete DD Valerian Kuibishev's refit", (1942, 2, "I"), 46, POLYARNY, POLYARNY_LABEL),
+    ReadinessOrder("soviet-polyarny-gremyashchy", "vassal:133:241841", None,
+                   "Begin DD Gremyashchy's refit", (1942, 2, "I"), 46, POLYARNY, POLYARNY_LABEL,
+                   resulting_readiness="refit"),
+    ReadinessOrder("soviet-polyarny-gremyashchy", "vassal:133:241841", "refit",
+                   "Complete DD Gremyashchy's refit", (1942, 2, "II"), 48, POLYARNY, POLYARNY_LABEL),
+    ReadinessOrder("soviet-molotovsk-sokrushitelnyy", "vassal:133:241892", None,
+                   "Begin DD Sokrushitelnyy's Polyarny refit", (1942, 2, "II"), 48, POLYARNY, POLYARNY_LABEL,
+                   resulting_readiness="refit"),
+    ReadinessOrder("soviet-molotovsk-sokrushitelnyy", "vassal:133:241892", "refit",
+                   "Complete DD Sokrushitelnyy's Polyarny refit", (1942, 3, "I"), 49, POLYARNY, POLYARNY_LABEL),
+)
+READINESS_ORDERS = (*SEVASTOPOL_ORDERS, URITSKIY_ORDER, *MOLOTOVSK_ORDERS, *BODRY_LAA_ORDERS,
+                    *GROMKIY_ORDERS, *GROMKIY_WINTER_ORDERS, *NORTHERN_WINTER_REFITS)
 
 
 def apply_naval_readiness_order(ship, order):

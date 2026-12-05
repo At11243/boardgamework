@@ -1,9 +1,14 @@
 """Source-reviewed strategic bases and ground rail movement (R16a 18.A/F)."""
 from fractions import Fraction
 
+from rules.dice import validate_roll
 from rules.foundations import to_fraction
+from rules.naval_combat import HIT_POINTS, SURFACE_SHIPS, critical_hits
+from rules.naval_service import transit_counter_result
+from rules.naval_task_groups import sailing_loss_survivors
 from rules.rail import rail_paths, rail_points_per_mp, rail_trip_cost
 from rules.rail_capacity import STRATEGIC_RAIL_MOVE, charged_networks
+from rules.sides import nationality_key
 
 
 STRATEGIC_REVIEW = "strategic_map_review"
@@ -28,6 +33,11 @@ def state(entries):
                     base["location"]["id"] == recorded["location"]["id"] for recorded in bases.values()):
                 raise ValueError("This strategic base or corresponding campaign location was already registered.")
             bases[base["id"]] = base
+        elif row["operation"] == "approach":
+            base = bases.get(row["base_id"])
+            if not base or base.get("navigation_hazard") or not port_anchor({"operation": "base", "base": base}):
+                raise ValueError("Review an approach hazard once at a registered tactical naval port.")
+            bases[base["id"]] = {**base, "navigation_hazard": True}
         else:
             pair = tuple(sorted((row["origin"], row["destination"])))
             if not all(key in bases and "ground" in bases[key]["services"] for key in pair):
@@ -57,6 +67,25 @@ def strategic_rail_quote(corridors, origin, destination, gauge, limit, *, allowe
     if not quote or origin == destination:
         raise ValueError("No reviewed friendly strategic rail corridor reaches that base within the allowance.")
     return quote
+
+
+def omsk_base(base):
+    return (base["location"]["hex_key"] is None and "ground" in base["services"] and base["owner"] == "allied"
+            and nationality_key(base["location"]["name"]) in ("omsk", "omsk engine factory"))
+
+
+def validate_omsk_engine_link(entries, site, evidence):
+    """R16a 4.F.1, printed p23 / PDF p25. The Omsk link uses high-capacity rail throughout."""
+    bases, corridors = state(entries)
+    path = evidence["bases"]
+    if (any(base not in bases or "ground" not in bases[base]["services"] for base in path)
+            or bases[path[0]]["location"]["hex_key"] != site or not omsk_base(bases[path[-1]])
+            or bases[path[-1]]["location"]["id"] != evidence["location"]):
+        raise ValueError("Link the aircraft factory to the previously reviewed Soviet Omsk engine base.")
+    for a, b in zip(path, path[1:]):
+        segment = corridors.get((*sorted((a, b)), evidence["gauge"]))
+        if not segment or segment["low_hexes"]:
+            raise ValueError("Every reviewed leg to Omsk must be high-capacity railway on the recorded gauge.")
 
 
 def rail_spending(points, rate, rail_only, multiplier, bank=0):
@@ -98,6 +127,38 @@ def port_anchor(row):
     return None
 
 
+def port_approach_result(group, arrivals, checks):
+    """Resolve recorded strategic port-entry dice under R16a 18.F.5, printed p171 / PDF p173."""
+    if not isinstance(checks, dict) or set(checks) != set(group["members"]):
+        raise ValueError("Roll for every reviewed ship entering the strategic port approach.")
+    if not group["port"] or group["members"] != [change["unit_id"] for change in arrivals]:
+        raise ValueError("Navigation checks must match the group arriving in port.")
+    damaged, losses = [], set()
+    for change in arrivals:
+        uid = change["unit_id"]
+        check = checks[uid]
+        if not isinstance(check, dict) or check.get("code") not in SURFACE_SHIPS:
+            raise ValueError("Review the entering surface warship's printed type and protection.")
+        protection = check.get("protection")
+        if type(protection) is not int or not 1 <= protection <= len(HIT_POINTS):
+            raise ValueError("Review the entering surface warship's printed protection.")
+        roll = validate_roll(check.get("approach"))
+        effect = check.get("effect")
+        if roll["roll_type"] != "percentile" or (effect is not None) != (roll["value"] >= 98):
+            raise ValueError("Strategic port navigation uses a percentile roll and a D10 on 98–100.")
+        hits = 0
+        if effect is not None:
+            effect = validate_roll(effect)
+            if effect["roll_type"] != "1D10":
+                raise ValueError("Use one D10 for strategic port navigation damage.")
+            hits = critical_hits(effect["value"], 0, protection) if roll["value"] == 100 else effect["value"] // 5
+        ship = transit_counter_result(change["after"], check, hits)
+        damaged.append({**change, "after": ship})
+        if ship is None:
+            losses.add(uid)
+    return (sailing_loss_survivors(group, losses) if losses else group), damaged
+
+
 def validate_history(entries):
     bases, corridors = state(entries)
     reviewed, reviewed_corridors = set(), set()
@@ -106,7 +167,7 @@ def validate_history(entries):
             row = entry["payload"]
             if row["operation"] == "base":
                 reviewed.add(row["base"]["id"])
-            else:
+            elif row["operation"] == "rail":
                 reviewed_corridors.add((*sorted((row["origin"], row["destination"])), row["gauge"]))
             continue
         if entry["kind"] not in (STRATEGIC_SWITCH, STRATEGIC_RAIL_MOVE):

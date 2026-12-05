@@ -2,7 +2,7 @@
 
 ## Grand Campaign · June II 1941
 
-The standalone historical Grand Campaign is the first setup target. **File → Open Barbarossa Campaign** loads the eight tactical boards and starts guided deployment. The draft contains 822 opening rows, with 734 fixed targets, 27 fortified-region roll entries, three defined deployment choices, and 58 explicit unresolved entries. These counts describe the draft. Actual placement also depends on the selected face, geography, stacking, basing, and setup order. [Opening draft](../audits/opening_setup/june_ii_1941.json) · [Guided setup](../audits/opening_setup/README.md)
+The standalone historical Grand Campaign is the first setup target. **File → Open 1941 Eastern Front Campaign** loads the eight tactical boards and starts guided deployment. The draft contains 822 opening rows, with 734 fixed targets, 27 fortified-region roll entries, three defined deployment choices, and 58 explicit unresolved entries. These counts describe the draft. Actual placement also depends on the selected face, geography, stacking, basing, and setup order. [Opening draft](../audits/opening_setup/june_ii_1941.json) · [Guided setup](../audits/opening_setup/README.md)
 
 | Source | Edition | Grand Campaign locator |
 | --- | --- | --- |

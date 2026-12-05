@@ -5,8 +5,8 @@ from counters.counter_faces import flipped_instance
 from game.air_defense import AirDefense
 from game.cas_defense import CASDefense, air_acev
 from rules.air_defense import day_interception_range
-from rules.air_engagement import AirEngagement, CHOICES, surviving_formation, validate_formation
-from rules.airlift_interception import airlift_interrupted, escorts_at, update_escorts
+from rules.air_engagement import AirEngagement, surviving_formation, validate_formation
+from rules.airlift_interception import OUTBOUND_UNSUPPORTED_CHOICES, airlift_interrupted, escorts_at, update_escorts
 from rules.air_operations import aircraft_wing_size, printed_air_range
 from rules.air_transport import extended_airlift_available
 from rules.foundations import effective_option, to_fraction
@@ -46,8 +46,8 @@ class AirliftInterception:
         for index, plan in sorted(plans.items()):
             groups = validate_formation(plan, self.transports)
             if (plan.get("night") or plan.get("cancelled") or plan.get("acev")
-                    or any(groups[key] for key in CHOICES) or plan.get("escorts", []) != list(escort_ids)):
-                raise ValueError("Use daylight formations with the committed escorts and no bypass or reserve orders.")
+                    or any(groups[key] for key in OUTBOUND_UNSUPPORTED_CHOICES) or plan.get("escorts", []) != list(escort_ids)):
+                raise ValueError("Use daylight formations with the committed escorts and the supported outbound orders.")
             fighters = [*plan.get("superiority", ()), *plan.get("destroyers", ())]
             eligible = {row[0]: row for row in eligible_interceptors(view, path[index], side)}
             if not fighters or set(fighters) & used or any(uid not in eligible for uid in fighters):

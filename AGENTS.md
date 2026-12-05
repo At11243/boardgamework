@@ -2,13 +2,13 @@
 
 ## Project orientation
 
-- TSWW Barbarossa is a PySide6 companion. Start the campaign app with `main.py`; the active gameplay rules live in `rules/`. The counter editor and the map review tools are distinct workflows.
+- Campaign Wargame is a PySide6 companion. Start the campaign app with `main.py`; the active gameplay rules live in `rules/`. The counter editor and the map review tools are distinct workflows.
 - Follow [the source artwork guide](docs/source-artwork.md) when restoring private files. Preserve the working v1.7g catalog IDs, and match supplemental artwork to the saved relative paths.
 - Read `PROJECT_CONTEXT.md` for historical decisions and examples, `RULES_IMPLEMENTATION_CHECKLIST.md` for rules scope, and `REFERENCE_SOURCES.md` for governing editions. When reporting progress, verify historical counts against current saved records. Historical counter batch reports are under `docs/archive/counter-reviews/`.
 - Keep campaign and walkthrough changes scoped to the feature requested. The Kerch walkthrough and the Crimean supply example are separate fixtures. Document any rehearsal assumptions and keep them local to the relevant preview or fixture.
 
 - You may edit project code and run relevant local checks. Use `.venv/Scripts/python.exe`.
-- Make focused, incremental changes, explain their purpose, and provide concrete manual tests. Development is collaborative; clear explanations matter while learning TSWW.
+- Make focused, incremental changes, explain their purpose, and provide concrete manual tests. Development is collaborative; clear explanations matter while learning the rules.
 - Preserve manually entered terrain, transport, and unit data, stable `type_id` identifiers, existing entries, and unknown fields.
 - Use atomic saves and retain existing backup behavior.
 - Do not rewrite reference PDFs, original artwork, or imported assets unless explicitly requested.

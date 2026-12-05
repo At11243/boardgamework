@@ -17,7 +17,7 @@ from rules.strategic_map import STRATEGIC_SOURCE
 class StrategicMapDialog(QDialog):
     def __init__(self, view, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("Barbarossa Strategic Map")
+        self.setWindowTitle("Strategic Map")
         self.resize(960, 690)
         self.campaign = StrategicMap(view)
         self.xy = None
@@ -76,6 +76,11 @@ class StrategicMapDialog(QDialog):
         self.existing.currentIndexChanged.connect(self.choose_existing)
         review.addRow(self.existing)
         self.add_button(review, "Record Base", self.record_base)
+        self.approach_port = QComboBox()
+        self.approach_evidence = QLineEdit()
+        review.addRow("Reviewed tactical port", self.approach_port)
+        review.addRow("Printed approach hazard evidence", self.approach_evidence)
+        self.add_button(review, "Record Approach Hazard", self.record_approach)
 
         self.origin, self.end, self.gauge, self.network = (QComboBox() for _ in range(4))
         self.gauge.addItems(GAUGES)
@@ -176,9 +181,11 @@ class StrategicMapDialog(QDialog):
 
     def refresh(self):
         bases, _ = self.campaign.reviewed()
-        for combo in (self.origin, self.end, self.destination, self.units):
+        for combo in (self.origin, self.end, self.destination, self.units, self.approach_port):
             combo.clear()
         for key, base in bases.items():
+            if "naval" in base["services"] and base["location"]["hex_key"] is not None and not base.get("navigation_hazard"):
+                self.approach_port.addItem(base["location"]["name"], key)
             if "ground" in base["services"]:
                 for combo in (self.origin, self.end, self.destination):
                     combo.addItem(base["location"]["name"], key)
@@ -200,6 +207,12 @@ class StrategicMapDialog(QDialog):
         self.xy = None
         self.refresh()
         self.status.setText("Recorded strategic base.")
+
+    def record_approach(self):
+        self.campaign.register_port_approach(self.approach_port.currentData(), ruling=self.approach_evidence.text())
+        self.approach_evidence.clear()
+        self.refresh()
+        self.status.setText("Recorded strategic port approach hazard.")
 
     def record_corridor(self):
         self.campaign.register_rail(self.origin.currentData(), self.end.currentData(), self.gauge.currentText(),

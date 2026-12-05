@@ -4,7 +4,8 @@ from rules.coastal_artillery import validate_emplacement_state
 from rules.foundations import to_fraction
 from rules.naval_combat import valid_hull_hits
 from rules.naval_ras import fuel_stock_limit
-from rules.naval_service import DOCKYARD_INITIAL, EMERGENCY_SUPPORT, GAME_TURN_SERVICE, MAGAZINE_CHARGES, SERVICE_KINDS
+from rules.naval_service import (DOCKYARD_INITIAL, EMERGENCY_SUPPORT, GAME_TURN_SERVICE, MAGAZINE_CHARGES,
+                                 REPAIR_FACILITIES, SERVICE_KINDS, valid_dockyard_date)
 from rules.naval_task_groups import naval_segment
 from rules.carrier_air import CARRIER_AIR
 from rules.opening_setup import AIRFIELD_MARKER_ID, on_map_location_id
@@ -24,6 +25,23 @@ def valid_setup_location(location):
     return (isinstance(source, dict)
             and all(isinstance(source.get(field), str) and source[field].strip() for field in ("file", "edition"))
             and all(type(source.get(field)) is int and source[field] > 0 for field in ("printed_page", "pdf_page")))
+
+
+def validate_barge_passengers(units):
+    from rules.naval_cargo import barge_shipment
+
+    embarked = {}
+    for uid, unit in units.items():
+        cargo = unit.get("landing_barge_cargo", {}).get("cargo", {})
+        if cargo.get("kind") == "unit":
+            passenger = cargo["unit_id"]
+            if passenger in embarked:
+                raise ValueError("A ground counter cannot be aboard two landing barges.")
+            embarked[passenger] = barge_shipment(uid)
+    assignments = {uid: shipment for uid, unit in units.items()
+                   if (shipment := unit.get("naval_cargo") or "").startswith("barge:")}
+    if embarked != assignments:
+        raise ValueError("Embarked ground counters do not match their landing barge manifests.")
 
 
 def restore_units(records, canonical_key, hexes):
@@ -112,6 +130,9 @@ def restore_units(records, canonical_key, hexes):
         unit.setdefault("active_face", "unassigned")
         if unit["active_face"] not in ("front", "back", "unassigned"):
             raise ValueError("Invalid counter active face.")
+        if ("positional_aa_points" in unit
+                and (type(unit["positional_aa_points"]) is not int or unit["positional_aa_points"] < 1)):
+            raise ValueError("Invalid positional AA point total.")
         unit.setdefault("stack_order", len(units))
         if type(unit["stack_order"]) is not int or unit["stack_order"] < 0:
             raise ValueError("Invalid counter stack order.")
@@ -251,6 +272,17 @@ def restore_units(records, canonical_key, hexes):
             if (not isinstance(state, dict) or type(state.get("started")) is not int or state["started"] < 1
                     or key is None or unit.get("entrained")):
                 raise ValueError("Invalid terminal emplacement in progress.")
+        river_terminal = unit.get("terminal_qm_river", False)
+        if type(river_terminal) is not bool or "terminal_qm_river" in unit and (
+                not river_terminal or "terminal_qm_carriage" not in unit):
+            raise ValueError("River Quartermaster carriage belongs to a loaded Supply Terminal.")
+        if "terminal_qm_carriage" in unit:
+            from rules.terminal_supply import terminal_carrier_load
+
+            manifest = unit["terminal_qm_carriage"]
+            if (terminal_carrier_load(manifest, river=river_terminal) < 1 or unit["unit_id"] in manifest or key is None
+                    or unit.get("entrained") or unit.get("terminal_emplacement") or unit.get("terminal_transit")):
+                raise ValueError("A carried Supply Terminal needs a distinct group of Quartermasters at its hex.")
         if "soviet_factory_capture" in unit:
             capture = unit["soviet_factory_capture"]
             if (not isinstance(capture, dict) or capture.get("owner") not in ("axis", "allied")
@@ -317,6 +349,14 @@ def restore_units(records, canonical_key, hexes):
         if "naval_fuel_repair_turns" in unit and (
                 type(unit["naval_fuel_repair_turns"]) is not int or unit["naval_fuel_repair_turns"] < 1):
             raise ValueError("Invalid saved repair duration for fuel-depleted sailing.")
+        if "landing_barge_cargo" in unit:
+            from rules.naval_cargo import barge_load
+
+            shipment = unit["landing_barge_cargo"]
+            if (key is None or not isinstance(shipment, dict) or not isinstance(shipment.get("cargo_id"), str)
+                    or not shipment["cargo_id"]):
+                raise ValueError("Invalid saved landing barge consignment.")
+            barge_load(shipment.get("cargo"), unit["unit_id"])
         if "tanker_fuel" in unit:
             shipment = unit["tanker_fuel"]
             cargo = shipment.get("cargo") if isinstance(shipment, dict) else None
@@ -328,6 +368,8 @@ def restore_units(records, canonical_key, hexes):
         if "naval_seaworthy_hits" in unit and (
                 not valid_hull_hits(unit["naval_seaworthy_hits"]) or unit["naval_seaworthy_hits"] != unit.get("naval_hits")):
             raise ValueError("Emergency work must match the ship's recorded hull damage.")
+        if "river_qm_hits" in unit and (type(unit["river_qm_hits"]) is not int or unit["river_qm_hits"] <= 0):
+            raise ValueError("Invalid saved River Quartermaster damage.")
         if "coastal_emplacement" in unit:
             validate_emplacement_state(unit["coastal_emplacement"])
         if "naval_emergency_repair" in unit:
@@ -350,6 +392,12 @@ def restore_units(records, canonical_key, hexes):
                 segment = naval_segment(start)
             if work["ready"] <= (start[0] if work["kind"] in GAME_TURN_SERVICE else segment):
                 raise ValueError("Ship work must finish after its starting segment.")
+            if "paid_calendar" in work:
+                calendar = work["paid_calendar"]
+                if (work["kind"] != "dockyard" or not isinstance(calendar, dict)
+                        or not isinstance(calendar.get("facility"), str) or calendar["facility"] not in REPAIR_FACILITIES
+                        or not valid_dockyard_date(calendar.get("start_date"))):
+                    raise ValueError("Invalid saved calendar for paid dockyard work.")
             if "support" in work:
                 support = work["support"]
                 if (work["kind"] != "seaworthy" or not isinstance(support, dict)

@@ -8,7 +8,7 @@ from rules.air_operations import aircraft_wing_size
 from rules.carrier_air import cap_orders
 from rules.foundations import to_fraction
 from rules.initial_phase import (INITIAL_AIR, INITIAL_SUPPLY, NAVAL_AIR_ASSIGNMENT,
-                                 naval_air_codes, validate_naval_air_assignment)
+                                 convoy_protection_points, naval_air_codes, validate_naval_air_assignment)
 
 
 def initial_supply_pending(view):
@@ -18,6 +18,7 @@ def initial_supply_pending(view):
             and (definition := definitions.get(unit["type_id"], {})).get("counter_category") == "Ground unit"
             and definition.get("review_status") == "Verified"
             and view.campaign_unit_side(definition) in ("axis", "allied")
+            and not view.quartermaster_supply_exempt(unit, definition)
             and view.ground_supply_status(unit) is None]
 
 
@@ -62,7 +63,8 @@ def naval_air_assignments(view):
         return {}
     history = view.action_history
     return {row["unit_id"]: row for entry in history["entries"][:history["cursor"]]
-            if entry["kind"] == NAVAL_AIR_ASSIGNMENT and (row := entry["payload"])["window"][:2] == window[:2]}
+            if entry["kind"] == NAVAL_AIR_ASSIGNMENT and ((row := entry["payload"])["window"][:2] == window[:2]
+                or row["role"] == "convoy_protection" and row["window"][0] == window[0])}
 
 
 def naval_air_status(view):
@@ -105,13 +107,13 @@ class NavalAirAssignments:
     def __init__(self, view):
         self.view = view
 
-    def ships(self):
+    def ships(self, *, include_port=False):
         view = self.view
         definitions = view.load_unit_definitions_lookup()
         groups = NavalTaskGroups(view)
         available = {}
         for group_id, group in groups.states().items():
-            if group.get("port") or not group.get("zone"):
+            if (group.get("port") or not group.get("zone")) and not include_port:
                 continue
             side = groups.group_side(group_id)
             for uid in group["members"]:
@@ -121,7 +123,7 @@ class NavalAirAssignments:
                     continue
                 ratings = definition.get("naval", {}).get(view.effective_unit_face(ship), {})
                 carrier = ratings.get("ship_type") in ("CV", "CVL", "CVE", "CVLS", "CVES")
-                available[uid] = (side, ship, group["zone"], carrier)
+                available[uid] = (side, ship, group.get("zone") or None, carrier)
         return available
 
     def record(self, uid, role, *, ruling, range_band=None, carrier=None):
@@ -135,7 +137,7 @@ class NavalAirAssignments:
         definitions = view.load_unit_definitions_lookup()
         definition = definitions.get(unit["type_id"], {}) if unit else {}
         side = view.campaign_unit_side(definition)
-        if (not unit or unit["hex_key"] is None and not (unit.get("naval_air_home") and role in ("cap", "ordinary"))
+        if (not unit or unit["hex_key"] is None and not (unit.get("naval_air_home") and role in ("cap", "ordinary", "convoy_protection"))
                 or definition.get("review_status") != "Verified"
                 or definition.get("counter_category") != "Air unit" or side not in ("axis", "allied")
                 or view.campaign_control_issue(definition)):
@@ -146,9 +148,28 @@ class NavalAirAssignments:
         kind = (ratings.get("aircraft_type_code") or "").strip().upper()
         if not kind or kind in ("N/A", "UNKNOWN", "G") or not size:
             raise ValueError("Review the aircraft’s type and active wing strength before assigning it.")
+        prior = naval_air_assignments(view).get(uid, {})
+        if prior.get("role") == "convoy_protection":
+            raise ValueError("The aircraft is committed to convoy protection until the next Game Turn.")
         zone = None
         site = unit["hex_key"]
-        if role in ("cap", "gunnery_spotting"):
+        protection = {}
+        if role == "convoy_protection":
+            ship = self.ships(include_port=True).get(carrier)
+            vessel = ship[1] if ship else {}
+            vessel_face = definitions.get(vessel.get("type_id"), {}).get("naval", {}).get(view.effective_unit_face(vessel), {}) if vessel else {}
+            ready = unit.get("deck_ready") or {}
+            code = (ratings.get("capacity_code") or "").strip().upper()
+            if (not ship or ship[0] != side or vessel_face.get("ship_type") != "CVE" or unit.get("naval_air_home") != carrier
+                    or unit.get("mission") or unit.get("deck_transport") or unit.get("air_base")
+                    or ready.get("ship") != carrier or ready.get("player_turn") != window[:2]
+                    or to_fraction(ready.get("wings")) != size):
+                raise ValueError("Review an available A or B aircraft operating aboard this friendly CVE.")
+            profile = {"type": kind, "codes": code, "wings": str(size)}
+            convoy_protection_points(profile)
+            protection = {"protection": profile}
+            zone = ship[2]
+        elif role in ("cap", "gunnery_spotting"):
             ship = self.ships().get(carrier)
             if not ship or ship[0] != side or role != "cap" and ship[1]["hex_key"] != site:
                 raise ValueError("Confirm the aircraft is aboard a reviewed friendly ship at sea in its current hex.")
@@ -172,7 +193,6 @@ class NavalAirAssignments:
         else:
             base = unit.get("air_base") or {}
             ashore = base.get("kind") == "airbase" and tuple(base.get("hex_key") or ()) == site
-            prior = naval_air_assignments(view).get(uid, {})
             if not ashore and not (role == "ordinary" and prior.get("carrier")):
                 raise ValueError("Select aircraft at their ordinary on-map airbase for a shore assignment.")
             if role == "ordinary" and ashore and naval_air_codes(ratings):
@@ -183,7 +203,7 @@ class NavalAirAssignments:
                 raise ValueError("Record this aircraft as available in Airbase Readiness first.")
         row = validate_naval_air_assignment({"window": window, "unit_id": uid, "side": side, "role": role,
                                              "carrier": carrier, "zone": zone, "range_band": range_band,
-                                             "ruling": ruling.strip()})
+                                             "ruling": ruling.strip(), **protection})
         append_event(view.action_history, NAVAL_AIR_ASSIGNMENT, row,
                      f"{unit['name']} · {role.replace('_', ' ').title()}")
         view.stack_changed.emit()

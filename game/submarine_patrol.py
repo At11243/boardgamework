@@ -10,15 +10,18 @@ from game.naval_transit import NavalTransit
 from game.sea_ice import sea_ice_conditions
 from rules.foundations import floor_whole, to_fraction
 from rules.air_asw import AIR_ASW
+from rules.air_operations import aircraft_wing_size
+from rules.initial_phase import convoy_protection_points
 from rules.naval_combat import SEA_EFFECTS_DRM, sea_torpedo_factors, torpedo_damage
 from rules.naval_intelligence import NavalIntelligenceContacts
 from rules.naval_service import transit_counter_result
 from rules.naval_task_groups import escort_asw, screened_escort_carriers, TASK_GROUP_WINDOWS, fuel_available, naval_segment, require_reviewed_route, with_fuel
+from rules.port_capture import pending_submarine_escape, submarine_escape_side
 from rules.sea_ice import FULL_ICE
 from rules.sides import nationality_key
 from rules.submarine_patrol import (SUBMARINE_PATROL, asw_rating, coverage, range_limit, refit_release, spotting_result,
                                    contact_legs, coordination_candidate, coordination_open, patrol_group_leg, patrol_members, patrol_updates,
-                                   survivor_patrol, torpedo_defect, torpedo_factors, update_pair, zone_distances)
+                                   recovered_escape_patrol, survivor_patrol, torpedo_defect, torpedo_factors, update_pair, zone_distances)
 from rules.turn_sequence import phasing_side
 
 
@@ -84,7 +87,7 @@ def active_encounter(rows, uid, group_id, zone, window, mover, leg, *, members=N
     legs = contact_legs(rows, uid, group_id, window, mover, leg)
     return {row["operation"]: row for row in rows if (members or {uid}) & patrol_members(row) and row.get("group_id") == group_id
             and row["window"] == window and row.get("mover") == mover and row.get("leg") in legs
-            and (row.get("zone") == zone or row["operation"] in ("detect", "spot", "evade"))}
+            and ((row.get("zone") or "").upper() == zone.upper() or row["operation"] in ("detect", "spot", "evade"))}
 
 
 def submarine_intelligence(view):
@@ -105,7 +108,7 @@ def mandatory_convoy_checks(view, group_id):
     intelligence = submarine_intelligence(view)
     return [uid for uid, state in contact_patrols(view).items()
             if group_id in model.targets(uid)
-            and not (group["zone"] == state["zone"] and intelligence.submarine_contact(window, mover, (uid, pairs.get(uid))))
+            and not (group["zone"].upper() == state["zone"] and intelligence.submarine_contact(window, mover, (uid, pairs.get(uid))))
             and all(group_id not in states[member]["initial_groups"]
                     or naval_segment(window) > naval_segment(states[member]["deployed"]) + 1
                     for member in (uid, pairs.get(uid)) if member)
@@ -228,13 +231,15 @@ class SubmarinePatrols:
                   "reduced": bool(reduced), "deployed": window, "attacks": 0, "support": support}
         record["initial_groups"] = sorted(group_id for group_id, group in self.groups.states().items()
                                          if not group["port"] and self.groups.group_side(group_id) != side
-                                         and group["zone"] in coverage(record, edges))
+                                         and group["zone"].upper() in coverage(record, edges))
         return self.commit(uid, "deploy", before, record, ruling, changes=[self.move(unit, destination)])
 
     def return_to_port(self, uid, destination, route, ruling):
         view = self.view
-        unit, _, _, side = self.rating(uid)
+        unit, _, rating, side = self.rating(uid)
         before = patrol_states(view).get(uid)
+        if escape := self.port_escape(uid):
+            return self.recover_escape(unit, rating, side, before, destination, route, ruling, escape)
         if not self.available() or not before or not before["active"] or not ruling.strip():
             raise ValueError("Select a deployed flotilla and record the return during a naval segment.")
         window = view.movement_window()
@@ -258,6 +263,34 @@ class SubmarinePatrols:
         after = {**before, "active": False, "site": list(destination), "zone": zones[-1],
                  "refit_release": refit_release(window, before["mode"])}
         return self.commit(uid, "return", before, after, ruling, changes=[self.move(unit, destination)], return_route=zones)
+
+    def port_escape(self, uid):
+        view = self.view
+        history = view.action_history
+        escape = pending_submarine_escape(history["entries"][:history["cursor"]], uid)
+        unit = view.units.get(uid)
+        return escape if escape and unit and unit["hex_key"] == tuple(escape["payload"]["anchor"]) else None
+
+    def recover_escape(self, unit, rating, side, before, destination, route, ruling, escape):
+        view = self.view
+        row = escape["payload"]
+        if not self.available() or side != submarine_escape_side(escape) or not ruling.strip():
+            raise ValueError("Recover the escaped flotilla during its side's naval segment.")
+        require_naval_side(view, side)
+        self.port(destination, side)
+        if frozen_port(view, destination):
+            raise ValueError("Choose an operating submarine port clear of coastal ice.")
+        zones = route_names(route)
+        anchors, _ = naval_route_state(view)
+        patrol_range = to_fraction(rating.get("patrol_range"))
+        if (not zones or zones[0] != row["zone"].upper() or zones[0] != anchors.get(unit["hex_key"])
+                or zones[-1] != anchors.get(destination) or len(set(zones)) != len(zones)
+                or patrol_range.denominator != 1 or patrol_range < 1 or len(zones) - 1 > patrol_range):
+            raise ValueError("Review the route from the escape sea zone within the flotilla's printed patrol range.")
+        NavalRoutes(view).require(unit["hex_key"], destination, zones, winter_zones=naval_ice_state(view)[0])
+        after = recovered_escape_patrol(before, view.movement_window(), destination, zones[-1])
+        return self.commit(unit["unit_id"], "recover_escape", before, after, ruling, changes=[self.move(unit, destination)],
+                           escape_id=escape["action_id"], escape_range=int(patrol_range), side=side, return_route=zones)
 
     def consolidate(self, uid, site, ruling):
         view = self.view
@@ -292,7 +325,7 @@ class SubmarinePatrols:
         group = self.groups.states().get(group_id, {})
         enemy = "allied" if side == "axis" else "axis"
         self.support_ship(support, tuple(group.get("site", ())), side, {"ST", "ASR"})
-        if (not group or group["port"] or group["zone"] != patrol["zone"] or support not in group["members"]
+        if (not group or group["port"] or group["zone"].upper() != patrol["zone"] or support not in group["members"]
                 or group_id in self.groups.engagements() or group_id in NavalSpotting(view).spotted_groups(enemy)):
             raise ValueError("Use an unspotted tender or replenishment ship at sea in the patrol's station zone.")
         segment = naval_segment(view.movement_window())
@@ -330,11 +363,13 @@ class SubmarinePatrols:
         members = [states[member] for member in (uid, pairs.get(uid)) if member in states]
         if not patrol or not patrol["active"] or any(frozen_port(self.view, tuple(member["home"])) for member in members):
             return {}
+        if self.view.units[uid]["hex_key"] != tuple(patrol["site"]) and self.port_escape(uid):
+            return {}
         _, edges = naval_route_state(self.view)
         zones = coverage(patrol, edges)
         return {group_id: group for group_id, group in self.groups.states().items()
                 if group["members"] and group_id not in self.groups.engagements()
-                and not group["port"] and group["zone"] in zones and self.groups.group_side(group_id) != patrol["side"]}
+                and not group["port"] and group["zone"].upper() in zones and self.groups.group_side(group_id) != patrol["side"]}
 
     def group_leg(self, group_id, patrol):
         history = self.view.action_history
@@ -343,8 +378,10 @@ class SubmarinePatrols:
 
     def group_asw(self, group, date):
         view = self.view
+        from game.initial_phase import naval_air_assignments
+
         definitions = view.load_unit_definitions_lookup()
-        ratings = {}
+        ratings, protection = {}, {}
         for uid in group["members"]:
             unit = view.units[uid]
             definition = definitions.get(unit["type_id"], {})
@@ -354,7 +391,25 @@ class SubmarinePatrols:
                                reduced=view.effective_unit_face(unit) == "back")
             if value:
                 ratings[uid] = (nation, value, unit.get("naval_asw_spent", 0))
-        return ratings
+        if "Convoy" in group["kind"] and not group["port"]:
+            for uid, assignment in naval_air_assignments(view).items():
+                unit, carrier = view.units.get(uid), assignment["carrier"]
+                if (assignment["role"] != "convoy_protection" or carrier not in group["members"]
+                        or not unit or unit.get("naval_air_home") != carrier or unit.get("mission")):
+                    continue
+                definition = definitions[unit["type_id"]]
+                wings = aircraft_wing_size(definition, view.effective_unit_face(unit))
+                if not wings:
+                    continue
+                profile = {**assignment["protection"], "ship": carrier, "wings": str(wings)}
+                previous = ratings.get(carrier)
+                vessel = view.units[carrier]
+                owner = definitions[vessel["type_id"]].get("nationality") or ""
+                navy = ASW_NAVIES.get(nationality_key(owner), "minor")
+                value = (previous[1] if previous else 0) + convoy_protection_points(profile)
+                ratings[carrier] = (navy, value, vessel.get("naval_asw_spent", 0))
+                protection[uid] = profile
+        return ratings, protection
 
     def encounter(self, uid, group_id, operation, ruling, *, sea=None, modifier=0, target=None,
                   attacks=0, critical_drm=0, manual_faces=None, reduced_site=None, loss_uid=None):
@@ -390,10 +445,10 @@ class SubmarinePatrols:
         if sea not in SEA_EFFECTS_DRM:
             raise ValueError("Record the sea condition in the encounter zone.")
         date = tuple(view.turn_state[key] for key in ("year", "month", "half"))
-        naval = self.group_asw(group, date)
+        naval, protection = self.group_asw(group, date)
         winter = zone.upper() in naval_ice_state(view)[0]
         intel = (submarine_intelligence(view).submarine_contact(window, group_side, members)
-                 if zone == before["zone"] else None)
+                 if zone.upper() == before["zone"] else None)
         exposed = (prior.get("detect") or {}).get("result") == "S" or bool(intel)
         shadowed = any(row["operation"] == "shadow" and row.get("result") in ("S", "F*")
                        and members & patrol_members(row) and row.get("group_id") == group_id
@@ -480,7 +535,7 @@ class SubmarinePatrols:
                 raise ValueError("A submarine cannot attack iced-up ships (R16a 3.B.5.b.iv).")
             air_screen = [row for row in rows if row["operation"] == AIR_ASW and members & patrol_members(row)
                           and row["window"] == window and row["mover"] == mover
-                          and (row["group_id"] == group_id or row["group_id"] is None and row["zone"] == zone)]
+                          and (row["group_id"] == group_id or row["group_id"] is None and row["zone"].upper() == zone.upper())]
             torpedo_multiplier = min((to_fraction(row["effect"]["torpedo_multiplier"]) for row in air_screen), default=1)
             if not torpedo_multiplier:
                 raise ValueError("Air ASW drove the flotilla under and prevented its attack.")
@@ -539,8 +594,12 @@ class SubmarinePatrols:
                 changes.append({"unit_id": uid, "before": unit, "after": reduced})
         if intel:
             detail["nim_contact"] = intel
-        if asw_points is not None and group.get("escort_groups"):
-            detail["escort_asw_points"] = asw_points
+        if asw_points is not None:
+            protection = {uid: profile for uid, profile in protection.items() if profile["ship"] in asw_points}
+            if protection:
+                detail["convoy_air_asw"] = protection
+            if group.get("escort_groups") or protection:
+                detail["escort_asw_points"] = asw_points
         if partner:
             detail["partner"] = {"uid": partner, "before": peer, "after": peer_after}
         survivor = survivor_patrol({"uid": uid, "after_patrol": after, "group_id": group_id, "zone": zone, **detail})
@@ -590,7 +649,8 @@ class SubmarinePatrols:
         if ASW_NAVIES.get(nation) == "usa":
             nation = "usa"
         _, edges = naval_route_state(view)
-        distance = zone_distances(patrol["home_zone"], edges, range_limit(patrol["range"], patrol["mode"]) + 8).get(group["zone"])
+        zone = group["zone"].upper()
+        distance = zone_distances(patrol["home_zone"], edges, range_limit(patrol["range"], patrol["mode"]) + 8).get(zone)
         if distance is None:
             raise ValueError("Review the target's sea-zone distance from the submarine's base.")
         defect = torpedo_defect(date, nation, distance, patrol["range"])
@@ -600,7 +660,7 @@ class SubmarinePatrols:
             peer_nation = nationality_key(peer_definition.get("nationality") or "")
             if ASW_NAVIES.get(peer_nation) == "usa":
                 peer_nation = "usa"
-            peer_distance = zone_distances(peer["home_zone"], edges, range_limit(peer["range"], peer["mode"]) + 8).get(group["zone"])
+            peer_distance = zone_distances(peer["home_zone"], edges, range_limit(peer["range"], peer["mode"]) + 8).get(zone)
             if peer_distance is None or torpedo_defect(date, peer_nation, peer_distance, peer["range"]) != defect:
                 raise ValueError("Review how the differing torpedo defects apply to this combined attack.")
             peer_torpedo = {"printed": str(to_fraction(peer_face["torpedo"])), "nation": peer_nation,

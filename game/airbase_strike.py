@@ -9,7 +9,7 @@ from game.movement_sequence import raid_resolution
 from game.soviet_opening_air import SovietOpeningAir
 from rules.airbase_strike import AIRBASE_ATTACK_PHASE, strike_factors, strike_hits
 from rules.air_weather import reviewed_ground_bombing_scale
-from rules.air_operations import aircraft_wing_size, printed_air_range, supplied_bombing_factor
+from rules.air_operations import aircraft_wing_size, printed_air_range, supplied_bombing_factor, unbracketed_code_t
 from rules.air_transport import extended_airlift_available
 from rules.close_air_support import cas_ceiling
 from rules.foundations import to_fraction
@@ -98,8 +98,10 @@ class AirbaseStrike(AirMission):
         extended = extended_airlift_available(definition)
         ceiling = self.bombing_ceiling(printed, distance, reach, extended, unit=unit, definition=definition, face=face)
         kind = (ratings.get("aircraft_type_code") or "").strip().upper()
+        code_t = self.opening_airbase_attack and kind != "D" and unbracketed_code_t(ratings.get("capacity_code"))
         return {"unit_id": unit["unit_id"], "printed": str(printed), "range": str(reach), "distance": distance,
                 "extended": extended, "code_t": False, "dive": kind == "D", "ceiling": str(ceiling),
+                **({"target_code_t": True} if code_t else {}),
                 **({"opening_shock": shock} if shock else {})}
 
     def bombing_rating(self, unit, target, definition, ratings):

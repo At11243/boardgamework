@@ -77,7 +77,7 @@ class SovietNorthernSupply:
             if is_positional_aa(definition, face):
                 # R16a 17.C.10.d.vi includes positional AA in the barge
                 # allowance, so use its transport size under 5.A.3.g.
-                size = unit_stacking_points(definition, active_face=face, for_transport=True)
+                size = unit_stacking_points(definition, active_face=face, for_transport=True, unit=before)
                 if size["status"] != "allowed":
                     raise ValueError(size["explanation"])
                 sp = size["value"]

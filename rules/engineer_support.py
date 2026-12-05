@@ -3,9 +3,13 @@ from fractions import Fraction
 from math import floor
 
 from rules.foundations import to_fraction
+from rules.weather import BEACH_CARGO_SCALE
 
 
-SUPPORT_OPERATIONS = ("support_bridge_loc", "support_beach_supply", "base_beach_craft", "release_engineer_support")
+MUD_AIRBASE_SUPPORT = "support_mud_airbase"
+MUD_AIRBASE_PHASES = ("initial_supply_and_events", "initial_administration", "initial_air_and_naval_coop")
+SUPPORT_OPERATIONS = ("support_bridge_loc", "support_beach_supply", "base_beach_craft", MUD_AIRBASE_SUPPORT,
+                      "release_engineer_support")
 RIVER_HQ_OPERATIONS = ("review_river_hq", "start_river_hq", "complete_river_hq", "pack_river_hq")
 BRIDGE_MSR_LOSS = {"G": Fraction(3), "P": Fraction(9, 2), "S": Fraction(6)}
 CONSTRUCTION = ("Construction Engineer", "Combat Engineer")
@@ -15,6 +19,8 @@ def support_points(operation, engineers):
     totals = {kind: sum(to_fraction(item["sp"]) for item in engineers if item["kind"] == kind)
               for kind in (*CONSTRUCTION, "Port Engineer")}
     construction = sum(totals[kind] for kind in CONSTRUCTION)
+    if operation == MUD_AIRBASE_SUPPORT and len(engineers) == 1 and construction > 0:
+        return 1
     if operation == "support_bridge_loc" and construction >= 1 and not totals["Port Engineer"]:
         return 1
     if operation == "support_beach_supply":
@@ -28,7 +34,7 @@ def support_points(operation, engineers):
 
 def beach_delivery_limit(entries, support_id, capacity, window, craft, *, sea=None):
     from rules.naval_task_groups import naval_segment
-    scale = {None: 1, "Calm": 1, "Rough": Fraction(9, 10), "Stormy": Fraction(1, 2)}
+    scale = {None: 1, **BEACH_CARGO_SCALE}
     if sea not in scale:
         raise ValueError("Review the sea condition at the supply beach.")
     capacity = floor(capacity * scale[sea])
@@ -47,7 +53,7 @@ def beach_delivery_limit(entries, support_id, capacity, window, craft, *, sea=No
     return max(0, min(capacity, floor(sum(remaining.values()) * scale[sea])))
 
 
-def active_engineer_support(entries, windows):
+def active_engineer_support(entries, windows, *, game_turn=None):
     """Select applied and unreleased commitments in their relevant owning turn."""
     active = {}
     for index, entry in enumerate(entries):
@@ -59,7 +65,8 @@ def active_engineer_support(entries, windows):
         elif row["operation"] in SUPPORT_OPERATIONS:
             active[entry["action_id"]] = index, row
     return {key: (index, row) for key, (index, row) in active.items()
-            if row["operation"] != "support_beach_supply" or tuple(row["window"][:2]) == tuple(windows.get(row["side"], ()))}
+            if (row["operation"] != "support_beach_supply" or tuple(row["window"][:2]) == tuple(windows.get(row["side"], ())))
+            and (row["operation"] != MUD_AIRBASE_SUPPORT or row["window"][0] == game_turn)}
 
 
 def validate_engineer_support_history(entries):
@@ -96,7 +103,8 @@ def validate_engineer_support_history(entries):
         elif row["operation"] in SUPPORT_OPERATIONS:
             engineers = {member["unit_id"] for member in row["engineers"]}
             for prior in orders.values():
-                if prior["operation"] == "support_beach_supply" and prior["window"][:2] != row["window"][:2]:
+                if ((prior["operation"] == "support_beach_supply" and prior["window"][:2] != row["window"][:2])
+                        or (prior["operation"] == MUD_AIRBASE_SUPPORT and prior["window"][0] != row["window"][0])):
                     continue
                 if engineers.intersection(member["unit_id"] for member in prior["engineers"]):
                     raise ValueError("An engineer cannot have overlapping assignments.")

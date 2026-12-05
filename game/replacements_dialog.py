@@ -8,7 +8,7 @@ from PySide6.QtWidgets import (
 
 from game.ground_replacements import GroundReplacements, group_loss_basis, suggested_loss_basis, validate_loss_group
 from rules.national_operations import ACTIVE_OPERATIONS_SRP
-from rules.replacements import BRANCHES, CARRIED_REDUCED, NATIONAL_SRP_POOL, combat_credit, rebuild_cost, serialized
+from rules.replacements import BRANCHES, CARRIED_REDUCED, FINNISH_EQUIPMENT, NATIONAL_SRP_POOL, combat_credit, rebuild_cost, serialized
 from rules.sides import nationality_key
 from rules.turn_sequence import phasing_side
 
@@ -39,10 +39,12 @@ class GroundReplacementsDialog(QDialog):
         pools_layout.addWidget(self.pools)
         self.donate_button = QPushButton("Donate From Selected Pool…")
         self.receipt_button = QPushButton("Receive Scheduled SRPs…")
+        self.finnish_capture = QPushButton("Claim Captured Soviet Equipment…")
         self.ship_button = QPushButton("Deliver From National Pool…")
         self.donate_button.setEnabled(False)
         self.ship_button.setEnabled(False)
         pools_layout.addWidget(self.receipt_button)
+        pools_layout.addWidget(self.finnish_capture)
         pools_layout.addWidget(self.ship_button)
         pools_layout.addWidget(self.donate_button)
         tabs.addTab(pool_tab, "Replacement pools")
@@ -87,6 +89,7 @@ class GroundReplacementsDialog(QDialog):
         self.pools.currentItemChanged.connect(self.select_pool)
         self.donate_button.clicked.connect(self.donate)
         self.receipt_button.clicked.connect(lambda: self.production())
+        self.finnish_capture.clicked.connect(self.claim_finnish_equipment)
         self.ship_button.clicked.connect(self.ship)
         buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
         buttons.rejected.connect(self.reject)
@@ -101,6 +104,7 @@ class GroundReplacementsDialog(QDialog):
         listing.addItem(item)
 
     def refresh(self):
+        self.finnish_capture.setVisible(bool(self.campaign.finnish_equipment_choices()))
         self.pools.clear()
         self.pending.clear()
         self.candidates.clear()
@@ -218,6 +222,10 @@ class GroundReplacementsDialog(QDialog):
         if GroundProductionDialog(self.campaign, scope, self).exec() == QDialog.DialogCode.Accepted:
             self.refresh()
 
+    def claim_finnish_equipment(self):
+        if FinnishEquipmentDialog(self.campaign, self).exec() == QDialog.DialogCode.Accepted:
+            self.refresh()
+
     def ship(self):
         item = self.pools.currentItem()
         if item and (scope := item.data(Qt.ItemDataRole.UserRole)):
@@ -229,6 +237,37 @@ class GroundReplacementsDialog(QDialog):
             dialog = DonateGroundSRPsDialog(self.campaign, tuple(scope), self)
             if dialog.exec() == QDialog.DialogCode.Accepted:
                 self.refresh()
+
+
+class FinnishEquipmentDialog(QDialog):
+    def __init__(self, campaign, parent=None):
+        super().__init__(parent)
+        self.campaign = campaign
+        self.setWindowTitle("Claim Captured Soviet Equipment")
+        form = QFormLayout(self)
+        self.casualty = QComboBox()
+        for key, (name, category, _) in campaign.finnish_equipment_choices().items():
+            armour, artillery = FINNISH_EQUIPMENT[category]
+            self.casualty.addItem(f"{name} · {armour} Armour, {artillery} Artillery SRP", key)
+        self.theatre, self.ruling = QLineEdit(), QLineEdit()
+        form.addRow("Isolated Soviet defender", self.casualty)
+        form.addRow("Receiving Finnish theatre", self.theatre)
+        form.addRow("Capture evidence", self.ruling)
+        self.status = QLabel()
+        self.status.setWordWrap(True)
+        form.addRow(self.status)
+        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Save | QDialogButtonBox.StandardButton.Cancel)
+        buttons.accepted.connect(self.record)
+        buttons.rejected.connect(self.reject)
+        form.addRow(buttons)
+
+    def record(self):
+        try:
+            self.campaign.claim_finnish_equipment(self.casualty.currentData(), self.theatre.text(), self.ruling.text())
+        except ValueError as error:
+            self.status.setText(str(error))
+            return
+        self.accept()
 
 
 class GroundProductionDialog(QDialog):

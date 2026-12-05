@@ -328,6 +328,12 @@ def opening_river_basing(properties, entries):
     return ("Ready" if total <= 5 else "Review"), reason
 
 
+def port_basing_entry(definition, active_face, unit):
+    return {"definition": definition, "active_face": active_face,
+            "work_kind": (unit.get("naval_port_work") or {}).get("kind"),
+            "naval_readiness": unit.get("naval_readiness")}
+
+
 def opening_port_basing(properties, entries, *, capacity_override=None):
     """Check normal in-port naval setup under R16a 4.C.8 and C16 printed/PDF p10."""
     port = properties.get("port") or {}
@@ -342,6 +348,9 @@ def opening_port_basing(properties, entries, *, capacity_override=None):
         definition = entry["definition"]
         if (definition.get("counter_category") != "Naval unit"
                 or definition.get("unit_type") in RIVER_UNIT_TYPES):
+            continue
+        if (entry.get("work_kind") in {"dockyard", "fuel_damage", "emergency_dockyard", "seaworthy"}
+                or entry.get("naval_readiness") in {"refit", "refit_and_repair"}):
             continue
         face = definition.get("naval", {}).get(entry["active_face"], {})
         if definition.get("unit_type") == NAVAL_SHIPPING_POINTS:

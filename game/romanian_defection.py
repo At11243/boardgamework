@@ -12,6 +12,7 @@ from game.national_surrender import WESTERN_NAMES, reviewed_country_terms, seat_
 from game.naval_task_groups import NavalTaskGroups
 from maps.mapping_fields import terrain_component_verified
 from rules.combat_odds import printed_ground_strength
+from rules.defection_transport import defection_transport_allocation
 from rules.foundations import ceil_whole, to_fraction
 from rules.movement import classify_campaign_movement
 from rules.national_defection import FINNISH_DECISION, FINNISH_NAMES, FINNISH_RETREAT, finnish_rejection_result, validate_finnish_decision_history
@@ -117,7 +118,8 @@ def task_group_changes(view, force, dispositions, changes, outcome):
     affected = {unit["naval_task_group"] for unit in force.values() if unit.get("naval_task_group")}
     for gid in sorted(affected):
         state = current.get(gid)
-        if not state or gid in engagements or state.get("cargo") or state.get("refueling"):
+        if (not state or gid in engagements or state.get("cargo") or state.get("refueling")
+                or any(view.units.get(uid, {}).get("landing_barge_cargo") for uid in state["members"])):
             raise ValueError("Resolve active naval combat, cargo or refueling before changing national fleets.")
         before[gid] = state
         local = [uid for uid in state["members"] if uid not in force]
@@ -257,7 +259,7 @@ def apply_peace(view, row, kind, names, label, outcome, roll, unit_faces):
         def digit(label):
             return view.dice_service.roll("1D10", manual_faces=None if faces is None else [next(faces, None)], purpose=label)
 
-        shipping = defaultdict(list)
+        shipping = defaultdict(dict)
         for uid, unit in sorted(force.items()):
             definition = definitions[unit["type_id"]]
             if definition.get("review_status") != "Verified" or unit.get("naval_cargo"):
@@ -288,7 +290,13 @@ def apply_peace(view, row, kind, names, label, outcome, roll, unit_faces):
             ratings = (definition.get("naval") or {}).get(view.effective_unit_face(unit), {})
             code = ratings.get("ship_type")
             if code in ("NSP", "LC"):
-                shipping[(site, code)].append(uid)
+                if unit.get("landing_barge_cargo") or unit.get("tanker_fuel"):
+                    raise ValueError("Review loaded landing barges or tankers before resolving the port disposition.")
+                capacity = (to_fraction((ratings.get("capacity_code") or "").removesuffix("D"))
+                            - unit.get("nsp_losses", 0)) if code == "NSP" else Fraction(1)
+                if capacity < 1 or capacity.denominator != 1:
+                    raise ValueError("Review the remaining whole transport points before resolving defection.")
+                shipping[(site, code)][uid] = int(capacity)
                 continue
             die = digit(f"{label} port escape · {unit['name']}")
             value = romanian_roll(die)
@@ -298,20 +306,34 @@ def apply_peace(view, row, kind, names, label, outcome, roll, unit_faces):
                 value = to_fraction(ratings["protection"])
                 if value.denominator == 1 and 0 < value <= len(HIT_POINTS):
                     dispositions[uid]["capture_hits"] = str(ceil_whole(Fraction(HIT_POINTS[int(value) - 1], 2)))
-        for (site, code), units in sorted(shipping.items()):
-            die = digit(f"{label} port capture · {code}")
-            count = len(units) * romanian_roll(die) // 10
-            captured = set(units[:count])
-            port_dice.append({"site": list(site), "code": code, "units": units, "roll": die})
-            for uid in units:
-                dispositions[uid] = {"result": "captured", "mode": "shipping", "available_turn": row["window"][0] + 6} if uid in captured else {
-                    "result": "escape", "mode": "shipping"}
+        for (site, code), capacities in sorted(shipping.items()):
+            port_roll = {"site": list(site), "code": code, "units": list(capacities), "capacities": capacities,
+                         "roll": digit(f"{label} port capture · {code}")}
+            allocation = defection_transport_allocation(port_roll)
+            port_roll["prize_ids"] = {uid: uuid4().hex for uid, count in allocation.items() if count}
+            port_dice.append(port_roll)
+            for uid, count in allocation.items():
+                dispositions[uid] = {"result": "captured" if count == capacities[uid] else "escape", "mode": "shipping",
+                                     "captured_points": count}
+                if count:
+                    dispositions[uid]["available_turn"] = row["window"][0] + 6
         if faces is not None and next(faces, None) is not None:
             raise ValueError(f"Supply one digit per {label} unit or port capture roll.")
         removed = {uid for uid, order in dispositions.items() if order["result"] in ("removed", "captured", "scuttled")}
         changes = {uid: {"unit_id": uid, "before": force[uid], "after": None} for uid in sorted(removed)}
         before, after, sides = task_group_changes(view, force, dispositions, changes, outcome)
         ownership, pending, separation, unvisited = political_ownership(view, force, removed, outcome, names)
+        for port_roll in port_dice:
+            site = tuple(port_roll["site"])
+            if (view.hexes.get(site, {}).get("owner_side") == "axis"
+                    and view.map_definitions.get(site, {}).get("port_component_verification_source")
+                    and not any(tuple(change["key"]) == site for change in ownership)):
+                port_roll["recipient"] = "axis"
+            for uid in port_roll["prize_ids"]:
+                if uid not in removed:
+                    original = force[uid]
+                    change = changes.setdefault(uid, {"unit_id": uid, "before": original, "after": dict(original)})
+                    change["after"]["nsp_losses"] = original.get("nsp_losses", 0) + dispositions[uid]["captured_points"]
         separation.update({uid: "naval_escape" for uid, order in dispositions.items() if order["result"] == "escape"})
     row.update(result=outcome, roll=roll, dispositions=dispositions, port_rolls=port_dice,
                counter_changes=list(changes.values()), ownership_changes=ownership, pending_sites=pending,

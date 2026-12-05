@@ -5,13 +5,16 @@ from fractions import Fraction
 
 from rules.foundations import to_fraction
 from rules.rail_marshalling import is_yard_work, yard_capacity_loss
-from rules.resources import RESOURCE_EVENT
+from rules.resources import RESOURCE_EVENT, ownership_changes
 from rules.supply_profiles import SUPPLY_RAIL
 
 
 CAPACITY_EVENT = "rail_capacity_ruling"
 TERMINAL_TRANSIT = "terminal_relocation"
 SOVIET_RAIL_CAPTURE = "soviet_rail_capture"
+INVADED_RAIL_YARD = "invaded_rail_yard"
+INVADED_RAIL_NETWORK = "invaded_rail_network"
+RAIL_CITIES = ("Small City", "Major City", "Great City")
 SOVIET_RAIL_TRANSFER = "soviet_rail_transfer"
 STRATEGIC_RAIL_MOVE = "strategic_rail_move"
 SOVIET_FACTORY_EVACUATION = "soviet_factory_evacuation"
@@ -34,6 +37,17 @@ CHART_NETWORKS = {
     "ussr_poland": ("USSR in Poland", "ussr", "standard", 10),
     CAPTURED_SOVIET_RAIL: ("German broad gauge in the USSR", "germany", "broad", 0),
 }
+
+
+def invaded_yard_capacity(city, defender):
+    """The rates applicable to reviewed European settlements on the campaign boards."""
+    if city in RAIL_CITIES[1:]:
+        return CAPTURED_YARD_SP
+    if city == "Small City":
+        return Fraction(1)
+    if city == "Large Town" and defender not in ("ussr_on_map", "ussr_off_map"):
+        return Fraction(1, 2)
+    raise ValueError("This settlement does not transfer rail capacity under the general invasion rule.")
 
 
 def half_month_index(year, month, half):
@@ -90,12 +104,29 @@ class CapacityLedger:
         self.identity = {}
         self.yard_strikes = []
         self.soviet_captures = {}
+        self.invaded_yards, self.invaded_networks, self.invaded_takeovers = {}, {}, {}
+        self.yard_ownership = {}
         self.soviet_capture_calendar = None
         self.factory_reservations = {}
         self.soviet_handoffs = set()
         self.supply_reservations = set()
-        for entry in entries:
-            if entry["kind"] == SUPPLY_RAIL:
+        entries = tuple(entries)
+        track_yards = any(entry["kind"] in (INVADED_RAIL_YARD, INVADED_RAIL_NETWORK) for entry in entries)
+        for index, entry in enumerate(entries):
+            if track_yards:
+                for change in ownership_changes(entry):
+                    site = tuple(change["key"])
+                    self.yard_ownership[site] = change["after"]
+                    if (yard := self.invaded_yards.get(site)) and change["after"] != yard["side"]:
+                        del self.invaded_yards[site]
+                        takeover = self.invaded_takeovers.get(yard["defender"])
+                        if takeover and site in takeover["cities"]:
+                            del self.invaded_takeovers[yard["defender"]]
+            if entry["kind"] == INVADED_RAIL_YARD:
+                self.record_invaded_yard(entry["payload"], entries[:index])
+            elif entry["kind"] == INVADED_RAIL_NETWORK:
+                self.record_invaded_network(entry["payload"])
+            elif entry["kind"] == SUPPLY_RAIL:
                 row = entry["payload"]
                 turn, network = row["window"][0], row["network"]
                 stamp = turn, network
@@ -138,6 +169,56 @@ class CapacityLedger:
                 elif entry["kind"] == "rail_move" and to_fraction(payload["capacity_sp"]):
                     self.legacy.add((payload["window"][0], payload["side"]))
 
+    def record_invaded_yard(self, row, prior):
+        from rules.port_capture import port_capture
+
+        site, network = tuple(row["site"]), row["network"]
+        if site in self.invaded_yards:
+            raise ValueError("This yard already transfers capacity under its current occupation.")
+        capture = port_capture(prior, site)
+        if not capture or capture[:2] != (row["capture_id"], row["side"]) or capture[2] >= tuple(row["window"][:2]):
+            raise ValueError("Invaded yard capacity requires the current capture from an earlier Player Turn.")
+        if any(self.yard_ownership.get(tuple(key), row["side"]) != row["side"] for key in row["path"]):
+            raise ValueError("The invaded yard path must remain in friendly territory when recorded.")
+        identity = (row["gauge"], row["side"])
+        role = (row["invader"], row["defender"])
+        if self.identity.setdefault(network, identity) != identity or self.invaded_networks.setdefault(network, role) != role:
+            raise ValueError("Use a distinct network name for this invader, defending network and gauge.")
+        if any(name == network for _, name in self.limits):
+            raise ValueError("Use a separate name from networks with a manual capacity total.")
+        sites = set(map(tuple, row["sites"]))
+        for yard in self.invaded_yards.values():
+            if (yard["side"] == row["side"] and yard["gauge"] == row["gauge"] and yard["network"] != network
+                    and sites.intersection(map(tuple, yard["sites"]))):
+                raise ValueError("Use the existing network name for a yard on the same reviewed section.")
+        self.invaded_yards[site] = row
+
+    def record_invaded_network(self, row):
+        network = row["network"]
+        defender = row["defender"]
+        cities = set(map(tuple, row["cities"]))
+        if defender in self.invaded_takeovers:
+            raise ValueError("This defending railway network has already transferred in full.")
+        if self.invaded_networks.get(network, (None, None))[1] != defender:
+            raise ValueError("Choose the existing invaded network that connects the captured cities.")
+        held_cities = {
+            site for site, yard in self.invaded_yards.items()
+            if yard["network"] == network and yard["side"] == row["side"] and yard["city"] in RAIL_CITIES
+            and tuple(yard["window"][:2]) <= tuple(row["window"][:2])
+        }
+        if cities != held_cities:
+            raise ValueError("Confirm a current connected yard capture for every city on the defending network.")
+        self.invaded_takeovers[defender] = {**row, "cities": cities}
+
+    def invaded_network_at(self, site, gauge, side):
+        if self.yard_ownership.get(site, side) != side:
+            return None
+        matches = {
+            row["network"] for row in self.invaded_yards.values()
+            if row["gauge"] == gauge and row["side"] == side and list(site) in row["sites"]
+        }
+        return next(iter(matches)) if len(matches) == 1 else None
+
     def limit(self, turn, network, *, window=None):
         if network in CHART_NETWORKS:
             limit = Fraction(CHART_NETWORKS[network][3])
@@ -146,6 +227,23 @@ class CapacityLedger:
             limit = self.limits.get((turn, network), limit)
         else:
             limit = self.limits.get((turn, network))
+        if network in self.invaded_networks:
+            limit = Fraction(0)
+        if limit is not None and (turn, network) not in self.limits:
+            for row in self.invaded_yards.values():
+                takeover = self.invaded_takeovers.get(row["defender"])
+                if takeover and takeover["window"][0] <= turn:
+                    continue
+                if row["window"][0] <= turn and network in (row["defender"], row["network"]):
+                    amount = invaded_yard_capacity(row["city"], row["defender"])
+                    limit += amount if network == row["network"] else -amount
+            limit = max(Fraction(0), limit)
+        for defender, takeover in self.invaded_takeovers.items():
+            if takeover["window"][0] <= turn:
+                if network == defender:
+                    limit = Fraction(0)
+                elif network == takeover["network"]:
+                    limit += Fraction(CHART_NETWORKS[defender][3])
         if window is not None and limit is not None and self.yard_strikes:
             return max(0, limit - yard_capacity_loss(self.yard_strikes, network, window))
         return limit
@@ -214,6 +312,8 @@ class CapacityLedger:
             if self.identity.setdefault(network, identity) != identity:
                 raise ValueError("Use a distinct network name for a different gauge or controlling side.")
         if row.get("limit") is not None:
+            if network in self.invaded_networks:
+                raise ValueError("Recorded yards set this invaded network's capacity.")
             self.limits[key] = to_fraction(row["limit"])
         if row.get("carry_in") is not None:
             self.carry_in[key] = to_fraction(row["carry_in"])
@@ -240,7 +340,10 @@ class CapacityLedger:
 
     def permits(self, turn, side, network, nation):
         native = CHART_NETWORKS.get(network)
-        return (native is not None and native[1] == nation) or (turn, network, side, nation) in self.access
+        gained = self.invaded_networks.get(network)
+        return ((native is not None and native[1] == nation)
+                or (gained and gained[0] == nation and self.identity[network][1] == side)
+                or (turn, network, side, nation) in self.access)
 
     def book(self, row):
         turn, side = row["window"][0], row["side"]

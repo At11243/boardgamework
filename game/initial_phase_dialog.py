@@ -35,11 +35,13 @@ class NavalAirAssignmentsDialog(QDialog):
         self._populate_aircraft()
         for label, role in (("Naval Cooperation", "cooperation"), ("Naval Area Spotting", "area_spotting"),
                             ("Carrier Combat Air Patrol", "cap"), ("Ship-borne Gunnery Spotting", "gunnery_spotting"),
+                            ("Escort carrier convoy protection", "convoy_protection"),
                             ("Release voluntary assignment", "ordinary")):
             self.role.addItem(label, role)
         self.range_band.addItems(SPOTTING_BANDS)
-        self.ship.addItem("Select a ship at sea", None)
-        for uid, (side, ship, zone, _) in self.model.ships().items():
+        self.ship.addItem("Select a ship", None)
+        for uid, (side, ship, zone, _) in self.model.ships(include_port=True).items():
+            zone = zone or "In port"
             self.ship.addItem(f"{side.title()} · {ship['name']} · {zone}", uid)
         for label, field in (("Aircraft", self.aircraft), ("Commitment", self.role), ("Spotting range", self.range_band),
                              ("Ship", self.ship), ("Reviewed assignment evidence", self.ruling)):
@@ -73,8 +75,8 @@ class NavalAirAssignmentsDialog(QDialog):
     def show_fields(self):
         role = self.role.currentData()
         self.range_band.setEnabled(role == "area_spotting")
-        self.ship.setEnabled(role in ("cap", "gunnery_spotting"))
-        if role == "cap":
+        self.ship.setEnabled(role in ("cap", "gunnery_spotting", "convoy_protection"))
+        if role in ("cap", "convoy_protection"):
             ship = self.model.view.units.get(self.aircraft.currentData(), {}).get("naval_air_home")
             self.ship.setCurrentIndex(max(0, self.ship.findData(ship)))
         self.record.setEnabled(self.aircraft.count() > 0)
@@ -84,12 +86,15 @@ class NavalAirAssignmentsDialog(QDialog):
         try:
             row = self.model.record(self.aircraft.currentData(), role, ruling=self.ruling.text(),
                                     range_band=self.range_band.currentText() if role == "area_spotting" else None,
-                                    carrier=self.ship.currentData() if role in ("cap", "gunnery_spotting") else None)
+                                    carrier=self.ship.currentData() if role in ("cap", "gunnery_spotting", "convoy_protection") else None)
         except ValueError as error:
             self.status.setText(str(error))
             return
         self._populate_aircraft()
-        self.status.setText(f"Assignment recorded for this Player Turn{(' in sea zone ' + row['zone']) if row['zone'] else ''}.")
+        if role == "convoy_protection":
+            self.status.setText("Convoy protection recorded for this Game Turn.")
+        else:
+            self.status.setText(f"Assignment recorded for this Player Turn{(' in sea zone ' + row['zone']) if row['zone'] else ''}.")
 
 
 class InitialPhaseDialog(QDialog):
@@ -121,11 +126,13 @@ class InitialPhaseDialog(QDialog):
             evidence.textChanged.connect(self.refresh)
         layout.addLayout(form)
         if self.phase == INITIAL_SUPPLY:
-            tools = (("Ground Supply", SupplyReviewDialog), ("LP and GSP Spending", LogisticsDialog))
+            tools = (("Ground Supply", SupplyReviewDialog), ("LP and GSP Spending", LogisticsDialog),
+                     ("Convert ARPs to Infantry SRPs", AirReplacementsDialog))
         elif self.phase == INITIAL_ADMIN:
             tools = (("Ground Replacements", GroundReplacementsDialog), ("Airbase Repairs", AirbaseOperationsDialog),
                      ("Naval Repairs", NavalPortServiceDialog), ("Ground NIM", StackRevealDialog),
-                     ("Naval NIM", NavalIntelligenceDialog), ("Offensive Supply", LogisticsDialog))
+                     ("Naval NIM", NavalIntelligenceDialog), ("Offensive Supply", LogisticsDialog),
+                     ("Convert ARPs to Infantry SRPs", AirReplacementsDialog))
             if phasing_side(view.turn_state) == "allied":
                 tools = (("Soviet Production and Recovery", SovietRecoveryDialog), *tools)
         else:

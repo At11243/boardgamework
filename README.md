@@ -1,4 +1,4 @@
-# TSWW Barbarossa
+# Campaign Wargame
 
 Native Python/PySide6 companion. Run commands from the project root using the project's virtual environment.
 
@@ -21,6 +21,12 @@ Native Python/PySide6 companion. Run commands from the project root using the pr
    ```
 
 Close the app and editor before updating the working files. If your active folder was copied from an archive, confirm it has Git metadata before running `git pull --ff-only`. A pull inside a separate checkout updates that checkout. Use the real clone as the project root on a fresh setup.
+
+## Compatibility and source material
+
+Campaign Wargame keeps the existing save and data format identifiers, scenario and counter IDs, and private asset paths. Open an existing campaign JSON with **File → Open Campaign Save**. The historic names in citations, scenario-specific records, and archived evidence identify the original materials. The existing GitHub repository remains the project repository.
+
+Before any public distribution, review permissions for the original board and counter artwork, rulebooks, charts, orders of battle, and VASSAL files. The tracked source also includes publisher-derived map geometry, transcribed chart and counter values, scenario placements, and extracts or quotations in audit evidence. Review the source and applicable terms for externally sourced geographic data and the derived classifier artifacts in the archived audits. See the [reference inventory](REFERENCE_SOURCES.md) and [source artwork guide](docs/source-artwork.md).
 
 ## Run the app
 
@@ -65,7 +71,7 @@ Assign the starting nation to land-bearing hexes, including a confirmed small is
 
 Choose **Flag for review** and click a suspicious hex to add an optional note. Flags can be applied to any playable hex, including a verified one, and are stored separately in `map_review_flags.json`. The map review list can center a flagged hex or clear its flag once it has been checked. **Show flagged hexes** highlights the outstanding items.
 
-For interactive testing, use **File → Open Barbarossa Campaign** to open the eight boards and start the guided June II setup, or **File → Open Kerch Turn Walkthrough** for a smaller practice turn. In the unit editor, open a Verified counter and check its assigned appearances.
+For interactive testing, use **File → Open 1941 Eastern Front Campaign** to open the eight boards and start the guided June II setup, or **File → Open Kerch Turn Walkthrough** for a smaller practice turn. In the unit editor, open a Verified counter and check its assigned appearances.
 
 See the [project context](PROJECT_CONTEXT.md) for the latest checkpoint, the [rules checklist](RULES_IMPLEMENTATION_CHECKLIST.md) for implemented and manual rules, and the [map review handoff](AI/verification-plan.md#resume-on-another-computer) for resuming verification.
 

@@ -3,9 +3,12 @@
 from fractions import Fraction
 from math import ceil
 
+from rules.dice import validate_roll
 from rules.engineering import facility_remaining_capacity, naval_facility_works
-from rules.naval_combat import HIT_POINTS
-from rules.naval_task_groups import group_station_cost, naval_segment, ship_departure_fuel, ship_fuel, with_ship_fuel
+from rules.foundations import to_fraction
+from rules.naval_combat import HIT_POINTS, SURFACE_SHIPS
+from rules.naval_task_groups import (group_station_cost, naval_segment, sailing_loss_survivors, ship_departure_fuel,
+                                     ship_fuel, with_ship_fuel)
 from rules.opening_setup import NAVAL_BASING_SIZES
 from rules.port_capture import port_capture, port_repair_ceiling
 
@@ -18,6 +21,7 @@ GAME_TURN_SERVICE = {"dockyard", "fuel_damage", "emergency_dockyard"}
 DOCKYARD_INITIAL = "initial_administration"
 MAJOR_DOCKYARD_OWNERS = ("Germany", "Italy", "Japan", "France", "United Kingdom", "Soviet Union", "United States")
 DOCKYARD_CAPACITY_WORK = {"dockyard", "fuel_damage", "emergency_dockyard"}
+FACILITY_REPAIR_WORK = DOCKYARD_CAPACITY_WORK | {"seaworthy"}
 SERVICE_FACILITIES = ("None", "Magazine", "Naval base", "Naval dockyard", "Shipyard", "Shipbuilding centre")
 REPAIR_FACILITIES = {"Naval dockyard", "Shipyard", "Shipbuilding centre"}
 REARM_FACILITIES = {"Magazine", "Naval base", "Naval dockyard"}
@@ -25,6 +29,52 @@ LARGE_PORTS = {"Great Port", "Large Port"}
 EMERGENCY_SUPPORT = {"AD", "ST", "DAV", "ASR", "ASO"}
 FUEL_TRANSFER_LIMITS = {"Great Port": (300, 600), "Large Port": (200, 400), "General Port": (50, 200)}
 EXTENDED_SUPPLY_SHIPS = CAPITAL_SHIPS | MAJOR_COMBATANTS | {"AMM", "MN", "DD", "DE", "DAV", "DMS", "DEF", "APD"}
+NRP_EVENT = "naval_repair_points"
+
+
+def naval_repair_accounts(entries):
+    """R16a 16.C.1 and 16.C.2.c. Credits and paid monthly repair activation."""
+    balances, activated, receipts = {}, {}, set()
+    civilian = {}
+    for entry in entries:
+        kind, row = entry["kind"], entry.get("payload") or {}
+        storms = ()
+        if kind == "naval_task_group":
+            storms = (row.get("storm_barges", {}), *row.get("offshore_storms", {}).values())
+        elif kind == "weather_roll":
+            storms = row.get("storm_barges", {}).values()
+        for storm in storms:
+            civilian.update({(entry["action_id"], uid): loss for uid, loss in storm.get("civilian_barges", {}).items()})
+        if kind != NRP_EVENT:
+            continue
+        pool = row["side"], row["nation"]
+        if row["operation"] == "receipt":
+            reference = pool, row["reference"]
+            if reference in receipts:
+                raise ValueError("This referenced NRP receipt has already been recorded.")
+            receipts.add(reference)
+            balances[pool] = balances.get(pool, Fraction(0)) + to_fraction(row["points"])
+            continue
+        if row["operation"] == "restore_barge":
+            reference = row["loss_action"], row["barge"]
+            loss = civilian.get(reference)
+            if (not loss or (loss["side"], loss["nation"]) != pool
+                    or to_fraction(loss["points"]) != to_fraction(row["points"])):
+                raise ValueError("Choose an unpaid civilian barge loss recorded for the sponsoring nation.")
+            points = to_fraction(loss["points"])
+            if balances.get(pool, 0) < points:
+                raise ValueError("The sponsoring nation needs one NRP for each lost barge capacity point.")
+            balances[pool] -= points
+            del civilian[reference]
+            continue
+        key = row["side"], tuple(row["site"]), row["facility"], tuple(row["month"])
+        if key in activated:
+            raise ValueError("This naval facility is already activated for the month.")
+        if balances.get(pool, 0) < Fraction(1, 2):
+            raise ValueError("The sponsoring nation needs half an NRP to activate this facility.")
+        balances[pool] -= Fraction(1, 2)
+        activated[key] = entry["action_id"]
+    return balances, activated, civilian
 
 
 def fuel_damage_duration(zones, roll):
@@ -93,9 +143,12 @@ def port_fuel_limit(port_type, codes, facility, *, from_stock=False, restriction
     if port_type == "Small Port":
         if naval_base and not restriction:
             return 100
-        if (facility == "Magazine" or from_stock and naval_base) and set(codes) <= {"DD", "DE", "DMS", "DEF", "APD"}:
-            return 20
-        raise ValueError("Use a Small Port with a magazine for escorts or a Naval Base or Dockyard.")
+        if set(codes) <= {"DD", "DE", "DMS", "DEF", "APD"}:
+            if facility == "Magazine" or naval_base:
+                return 20
+            if from_stock and facility == "None":
+                return None
+        raise ValueError("Use delivered fuel for escorts, or confirm the Small Port's magazine, base or dockyard.")
     if port_type == "General Port" and not naval_base and CAPITAL_SHIPS.intersection(codes):
         raise ValueError("A capital ship needs a Great or Large port, or a Naval Base or Dockyard.")
     effective = restriction.get("grace_port") if restriction else None
@@ -149,6 +202,36 @@ def service_ready(kind, start, roll=None, hits=0, arrived_now=False, *, fuel_dam
     return max(naval_segment(start) + 1 + arrived_now, recovery_until)
 
 
+def valid_dockyard_date(date):
+    return (isinstance(date, list) and len(date) == 3 and type(date[0]) is int and 1939 <= date[0] <= 1946
+            and type(date[1]) is int and 1 <= date[1] <= 12 and date[2] in ("I", "II"))
+
+
+def paid_dockyard_turns(entries, work, site, side, turn, date, *, outages=()):
+    """Count elapsed half-months when the booked yard was both activated and supplied."""
+    paid = work["paid_calendar"]
+    first = work["start"][0]
+    start_date = paid["start_date"]
+    if not valid_dockyard_date(date) or side != "axis":
+        raise ValueError("Review the Axis dockyard and the calendar date of this completion.")
+    start_half = 2 * (start_date[0] * 12 + start_date[1] - 1) + (start_date[2] == "II")
+    end_half = 2 * (date[0] * 12 + date[1] - 1) + (date[2] == "II")
+    if not 0 <= end_half - start_half == turn - first:
+        raise ValueError("The repair's calendar must agree with its recorded Game Turns.")
+    activation_turns = {
+        tuple(row["month"]): row["window"][0]
+        for entry in entries if entry["kind"] == NRP_EVENT and (row := entry["payload"])["operation"] == "activate"
+        and row["side"] == side and tuple(row["site"]) == tuple(site) and row["facility"] == paid["facility"]
+    }
+    count = 0
+    for current in range(start_half, end_half):
+        year, month = divmod(current // 2, 12)
+        work_turn = first + current - start_half
+        if work_turn not in outages and activation_turns.get((year, month + 1), turn) <= work_turn:
+            count += 1
+    return count
+
+
 def service_mature(work, window):
     if work["kind"] == "emergency_dockyard" and window[2] != DOCKYARD_INITIAL:
         return False
@@ -159,6 +242,62 @@ def dockyard_repair_hits(unit):
     hits = unit.get("naval_hits", 0)
     temporary = unit.get("naval_emergency_repair")
     return 2 * (temporary["original_hits"] + hits) if temporary else hits
+
+
+def facility_repair_bookings(entries, site, facility):
+    """Find unfinished repair bookings at the exact facility, including surviving bomb damage."""
+    active = {}
+    for entry in entries:
+        row = entry.get("payload")
+        for change in row.get("counter_changes", ()) if isinstance(row, dict) else ():
+            uid = change["unit_id"]
+            after = change["after"]
+            if uid in active and (after is None or not after.get("naval_port_work")):
+                active.pop(uid)
+        if (entry["kind"] == "naval_port_service" and tuple(row["site"]) == site and row["facility"] == facility
+                and row["operation"] in FACILITY_REPAIR_WORK and not row.get("support")):
+            active[row["counter_changes"][0]["unit_id"]] = entry
+    return active
+
+
+def repair_ship_bombing_result(before, code, protection, rolls, pairs):
+    """R16a 8.G.2.k and 16.C.2.c.i. Roll once per pair of applied hits while the ship survives."""
+    if (not isinstance(rolls, list) or not 1 <= len(rolls) <= pairs or code not in SURFACE_SHIPS
+            or type(protection) is not int or not 1 <= protection <= len(HIT_POINTS)
+            or (before.get("naval_port_work") or {}).get("kind") not in FACILITY_REPAIR_WORK):
+        raise ValueError("Review the surface warship and its active repair rolls.")
+    after = before
+    for die in rolls:
+        roll = validate_roll(die)
+        if after is None or roll["roll_type"] != "percentile":
+            raise ValueError("Roll percentile for each pair of hits until the ship is destroyed.")
+        value = roll["value"]
+        after = (None if value <= 5 else
+                 transit_counter_result(after, {"code": code, "protection": protection},
+                                        2 if value <= 15 else int(value <= 25)))
+    if after is not None:
+        if len(rolls) != pairs:
+            raise ValueError("Record one percentile roll per pair of facility hits for every surviving ship.")
+        work = after["naval_port_work"]
+        if work["kind"] == "dockyard" and after.get("naval_hits", 0) != before.get("naval_hits", 0):
+            delay = dockyard_repair_hits(after) - dockyard_repair_hits(before)
+            after["naval_port_work"] = {**work, "ready": work["ready"] + delay}
+    return after
+
+
+def repair_ship_group_losses(groups, changes, site):
+    losses = {}
+    for change in changes:
+        group = change["before"].get("naval_task_group")
+        if group and change["after"] is None:
+            losses.setdefault(group, set()).add(change["unit_id"])
+    if not isinstance(groups, dict) or groups.keys() != losses.keys():
+        raise ValueError("Record the port manifests of the repair ships destroyed by the bombing.")
+    for group, state in groups.items():
+        if (not isinstance(state, dict) or not state.get("port") or tuple(state.get("site", ())) != site
+                or state.get("cargo") or state.get("refueling") or not losses[group] <= set(state.get("members", ()))):
+            raise ValueError("Resolve affected cargo and refueling before applying losses to the docked group.")
+    return {group: sailing_loss_survivors(state, losses[group]) for group, state in groups.items()}
 
 
 def emergency_capability(unit):
@@ -190,20 +329,9 @@ def dockyard_capacity_check(entries, row):
                 raise ValueError("Review the captured shipyard's printed repair capacity before assigning work.")
         if capture and capture[1] == row.get("side"):
             repair = port_repair_ceiling(entries, site, row["side"], turn, repair)
-        active = {}
-        for entry in entries:
-            if entry["kind"] != "naval_port_service":
-                continue
-            previous = entry["payload"]
-            if tuple(previous["site"]) != site or previous.get("facility") != facility:
-                continue
-            snapshot = previous["counter_changes"][0]
-            uid = snapshot["before"]["unit_id"]
-            if previous["operation"] in DOCKYARD_CAPACITY_WORK:
-                active[uid] = NAVAL_BASING_SIZES.get(previous["ship_code"], 0)
-            elif previous["operation"] == "complete":
-                active.pop(uid, None)
-        repair -= sum(active.values())
+        active = facility_repair_bookings(entries, site, facility)
+        repair -= sum(NAVAL_BASING_SIZES.get(entry["payload"]["ship_code"], 0) for entry in active.values()
+                      if entry["payload"]["operation"] in DOCKYARD_CAPACITY_WORK)
         needed = NAVAL_BASING_SIZES.get(row.get("ship_code"))
         if needed is None:
             raise ValueError("Review the vessel's C16 p10 SP size to use this facility's available repair capacity.")

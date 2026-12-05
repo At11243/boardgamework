@@ -5,6 +5,7 @@ from game.naval_task_groups import NavalTaskGroups
 from maps.mapping_fields import terrain_component_verified
 from rules.naval_intelligence import NavalIntelligenceContacts
 from rules.naval_combat import SURFACE_SHIPS
+from rules.river_qm_interdiction import RIVER_QM_INTERDICTION
 from rules.naval_spotting import (CoastalWatchContacts, coastal_watcher_result, floatplane_coverage, floatplane_drm,
                                  spotting_chart_modifiers, surface_spotting)
 from rules.turn_sequence import phasing_side
@@ -196,7 +197,7 @@ class NavalSpotting:
         history = self.view.action_history
         for entry in history["entries"][:history["cursor"]]:
             if entry["kind"] not in ("naval_spotting", "naval_transit", "naval_division_round", "naval_division_split", "naval_reorganize", "naval_gunfire", "convoy_engagement",
-                                    "amphibious_evacuation"):
+                                    "amphibious_evacuation", RIVER_QM_INTERDICTION):
                 continue
             row = entry["payload"]
             if row["window"][:2] != turn:
@@ -212,6 +213,10 @@ class NavalSpotting:
                     spotted.add(row["group_id"])
             elif entry["kind"] == "naval_gunfire":
                 if row["side"] != side:
+                    spotted.add(row["group_id"])
+            elif entry["kind"] == RIVER_QM_INTERDICTION:
+                if (row["side"] != side and row["spotted"]
+                        and (not row["damage_sp"] or row["counter_changes"][-1]["after"] is not None)):
                     spotted.add(row["group_id"])
             elif entry["kind"] == "convoy_engagement":
                 attacker, convoy = row["groups"]

@@ -106,11 +106,31 @@ def naval_zone_cost(zones, underway, current_zone):
     return len(zones) - int(underway)
 
 
-def apply_sea_route_review(anchors, edges, row):
+def apply_sea_route_review(anchors, edges, row, *, water=None):
     if row["operation"] == "anchor":
         anchors[tuple(row["site"])] = row["zone"]
+        if water is not None and row.get("water"):
+            water[row["zone"].casefold()] = row["water"]
     else:
         edges[frozenset(row["zones"])] = row["open"]
+
+
+def require_barge_route(zones, water):
+    """R16a 9.K.2.d, printed p68 / PDF p70."""
+    if all_sea := next((zone for zone in zones if water.get(zone.strip().casefold()) == "All sea"), None):
+        raise ValueError(f"Landing barges cannot enter {all_sea}, a reviewed all-sea zone (R16a 9.K.2.d).")
+
+
+def require_barge_range(zones, port_zones, edges, water):
+    """Check each entered zone against the shortest open coastal route to a friendly port."""
+    reached = {zone for zone in port_zones if water.get(zone.casefold()) != "All sea"}
+    connections = [tuple(edge) for edge, opened in edges.items() if opened and len(edge) == 2
+                   and all(water.get(zone.casefold()) != "All sea" for zone in edge)]
+    # The departure port's sea zone counts as the first, as in the sailing charge.
+    for _ in range(2):
+        reached |= {b for a, b in connections if a in reached} | {a for a, b in connections if b in reached}
+    if far := next((zone.strip().upper() for zone in zones if zone.strip().upper() not in reached), None):
+        raise ValueError(f"Landing barges need a reviewed friendly port within three sea zones of {far} (R16a 9.K.2.d).")
 
 
 def require_reviewed_route(origin, destination, zones, anchors, edges):
@@ -216,6 +236,22 @@ def ship_fuel(group, uid):
     return fuel_available(group) + to_fraction(group.get("ship_fuel_surplus", {}).get(uid, "0"))
 
 
+def surface_ship_depleted(group, uid, rating):
+    fuel = ship_fuel(group, uid) if rating.get("fuel_speed_by_ship") else group["fuel"]
+    return fuel == 0
+
+
+def surface_tactical_speed(group, ratings, members=None, *, damage=None):
+    """R16a 15.X.4.b.ii. Saved rounds without individual fuel speed use their original group calculation."""
+    damage = damage or {}
+    speeds = []
+    for uid in group["members"] if members is None else members:
+        rating = ratings[uid]
+        speed = max(0, to_fraction(rating["speed"]) - damage.get(uid, 0))
+        speeds.append(speed / 4 if surface_ship_depleted(group, uid, rating) else speed)
+    return min(speeds)
+
+
 def with_ship_fuel(group, balances):
     limiting = min(balances.values())
     result = with_fuel(group, limiting)
@@ -224,6 +260,29 @@ def with_ship_fuel(group, balances):
         result["ship_fuel_surplus"] = surplus
     else:
         result.pop("ship_fuel_surplus", None)
+    return result
+
+
+def sailing_loss_survivors(group, lost):
+    """Remove sailing losses and retain each surviving ship's fuel and movement record."""
+    members = [uid for uid in group["members"] if uid not in lost]
+    result = {**group, "members": members}
+    if members:
+        result = with_ship_fuel(result, {uid: ship_fuel(group, uid) for uid in members})
+    else:
+        result = with_fuel(result, 0)
+        result.pop("ship_fuel_surplus", None)
+    for field in ("ship_departure_fuel", "ship_sea_start"):
+        if field in result:
+            result[field] = {uid: value for uid, value in result[field].items() if uid in members}
+    if credit := result.get("ship_movement_credit"):
+        ships = {uid: value for uid, value in credit["ships"].items() if uid in members}
+        if ships:
+            result["ship_movement_credit"] = {**credit, "ships": ships}
+        else:
+            result.pop("ship_movement_credit")
+    if "ship_held" in result:
+        result["ship_held"] = [uid for uid in result["ship_held"] if uid in members]
     return result
 
 
@@ -270,6 +329,15 @@ def group_station_cost(group):
     if group.get("extended_supply"):
         return 8 if group["allowance"] == 21 else 5
     return station_cost(group["kind"])
+
+
+def group_idle_fuel(group, segment):
+    if group["port"]:
+        return 0
+    previous = group["segment"]
+    if previous is None:
+        previous = group["at_sea_since"] - 1  # Forced port escape has no paid movement segment yet.
+    return max(0, segment - previous - 1) * group_station_cost(group)
 
 
 def hold_station(group, segment, cost, idle_fuel, *, beach=False):

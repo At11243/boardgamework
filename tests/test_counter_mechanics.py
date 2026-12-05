@@ -60,8 +60,8 @@ from game.soviet_guards import convert_guards, convert_guards_formation
 from game.partisan_operations import raid_partisan, recruit_partisan
 from game.partisan_allocation import allocate_partisan_losses, pending_partisan_losses
 from game.ground_intelligence import contact_ground_nim, search_ground_nim
-from game.barbarossa_victory import current_score, objective_rows, record_victory
-from rules.barbarossa_victory import victory_level
+from game.campaign_victory import current_score, objective_rows, record_victory
+from rules.campaign_victory import victory_level
 from rules.ground_intelligence import ground_nim_allowance
 from game.stack_reveal import record_stack_reveal, visible_stack_markers
 from rules.rail import RailState
@@ -291,6 +291,49 @@ class CounterMechanicsTests(unittest.TestCase):
             self.assertTrue(view.redo_counter_action())
             self.assertEqual(recorded_airbase(view, site)["capacity"], 3)
 
+    def test_g01_third_freezing_turn_quadruples_construction_without_changing_repairs(self):
+        view, site = self.view, self.key
+        self.prepare_movement_phase()
+        view.hexes[site]["owner_side"] = "axis"
+        view.map_definitions[site].update(surface="Land", terrain=["Clear"], terrain_review_status="Verified", weather_zone="CC")
+        definitions = {"engineer": self.engineering_definition("Engineer", "Construction Engineer", "Regiment", 1, movement="24")}
+        with patch.object(view, "load_unit_definitions_lookup", return_value=definitions):
+            ids = [view.place_counter({"type_id": "engineer", "name": name, "image_path": str(self.image)})
+                   for name in ("Airfield engineer", "Fortification engineer")]
+            for uid in ids:
+                view.set_ground_supply(uid, "General")
+            AirbaseOperations(view, site).record("register", capacity=3, amount=1, ruling="Reviewed damage to an existing field.")
+            for _ in range(2):
+                view.turn_state["weather_state"] = advance_weather_state(view.turn_state["weather_state"], 1, faces=[1, 1])
+            self.assertEqual(view.evaluate_hex_weather(site)["value"]["consecutive_freezing"], 2)
+            options = {"ruling": "Reviewed winter construction.", "axis_restricted": False}
+            EngineeringWork(view).perform("build_airfield", {ids[0]: 3}, **options)
+            self.assertEqual(view.movement_points_spent(view.units[ids[0]]), 3)
+            self.assertTrue(view.undo_counter_action())
+
+            view.turn_state["weather_state"] = advance_weather_state(view.turn_state["weather_state"], 1, faces=[1, 1])
+            self.assertEqual(view.evaluate_hex_weather(site)["value"]["consecutive_freezing"], 3)
+            with self.assertRaisesRegex(ValueError, "exactly|complete"):
+                EngineeringWork(view).perform("build_airfield", {ids[0]: 3}, **options)
+            with self.assertRaisesRegex(ValueError, "Fund exactly"):
+                FieldWorks(view).build(site, 1, {ids[1]: 4}, ruling="Unadjusted rate is insufficient.")
+            EngineeringWork(view).perform("build_airfield", {ids[0]: 12}, **options)
+            FieldWorks(view).build(site, 1, {ids[1]: 16}, ruling="Reviewed fourfold construction.")
+            self.assertEqual(FieldWorks(view).level(site), 1)
+            self.assertEqual(view.movement_points_spent(view.units[ids[1]]), 16)
+            EngineeringWork(view).perform("repair_airbase", {ids[0]: 1}, repair_hits=1, ruling="Ordinary airfield repair.")
+            self.assertEqual(view.movement_points_spent(view.units[ids[0]]), 13)
+            self.assertTrue(view.undo_counter_action())
+            self.assertTrue(view.undo_counter_action())
+            save = self.root / "freezing-construction.json"
+            view.save_campaign(save)
+            with patch.object(view, "load_campaign", side_effect=self.load_maps):
+                view.load_campaign_save(save, None)
+            self.assertTrue(view.redo_counter_action())
+            self.assertTrue(view.redo_counter_action())
+            self.assertEqual(FieldWorks(view).level(site), 1)
+            self.assertEqual(view.movement_points_spent(view.units[ids[0]]), 13)
+
     def test_s01_airbase_repair_waits_for_friendly_turn(self):
         view, site = self.view, self.key
         self.prepare_movement_phase()
@@ -485,6 +528,556 @@ class CounterMechanicsTests(unittest.TestCase):
             state = RailNetwork(view).state
             self.assertEqual(state.bridge_condition(state.bridge_works[key]), "destroyed")
 
+    def test_a02_bridge_bombing_uses_selected_hexside_and_preserves_rail_damage(self):
+        from game.close_air_support_dialog import CloseAirSupportDialog
+        from game.movement_sequence import record_order
+
+        view, site = self.view, self.key
+        end, origin = [key for key, _ in view.movement_neighbors(site, {})][:2]
+        self.review_attack_fixture(site, end, origin)
+        self.review_attack_fixture(end, site)
+        for key, owner in ((site, "axis"), (end, "allied"), (origin, "axis")):
+            view.hexes[key] = {**view.movement_hex_record(key), "owner_side": owner}
+            view.map_definitions[key]["transport_review_status"] = "Verified"
+        for left, right in ((site, end), (end, site)):
+            side = next(edge for key, edge in view.movement_neighbors(left, {}) if key == right)
+            view.map_definitions[left]["hexsides"][str(side)]["waterway"] = "Major River"
+        view.transport_segments["fixture-bridge"] = {"source_key": site, "target_key": end, "type": "High Capacity Railway"}
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        catalog["definitions"]["same-type"].update(
+            nationality="Germany", counter_category="Air unit", unit_size="Wing",
+            aircraft={"front": {"aircraft_type_code": "B", "capacity_code": "T", "range": "8", "close_air_support": "8"}},
+        )
+        catalog["definitions"]["bridge-aa"] = {
+            "review_status": "Verified", "counter_category": "Ground unit", "nationality": "Soviet Union",
+            "unit_type": "Positional Antiaircraft", "unit_size": "Battalion", "ground": {"front": {"antiaircraft": "3"}},
+        }
+        path.write_text(json.dumps(catalog))
+        batteries = set()
+        for bank in (site, end):
+            view.selected_hex_key = bank
+            batteries.add(view.place_counter({"type_id": "bridge-aa", "name": "Bridge defence",
+                                             "image_path": str(self.image), "active_face": "front"}))
+        view.selected_hex_key = origin
+        AirbaseOperations(view, origin).record("register", capacity=2, amount=0, ruling="Reviewed fixture airfield.")
+        aircraft = view.place_counter({"type_id": "same-type", "name": "Code T bomber", "image_path": str(self.image),
+                                        "category": "Air unit", "active_face": "front"},
+                                       opening_entry_id="bridge-strike", setup_location=recorded_airbase(view, origin)["base"])
+        view.roll_turn_weather(manual_faces=[5, 1])
+        while view.movement_window()[2] != "initial_administration":
+            self.advance_reviewed_fixture()
+        view.selected_hex_key = site
+        EngineeringWork(view).perform("review_bridge", {}, end=end, bridge_class="major", hits=0,
+                                      ruling="Reviewed intact rail bridge.")
+        while view.movement_window()[2] != "initial_air_and_naval_coop":
+            self.advance_reviewed_fixture()
+        AirReadiness(view, origin).record("axis", [aircraft], 2, 0, ruling="Reviewed ready wing.")
+        while view.movement_window()[2] != "movement_ground_and_air":
+            self.advance_reviewed_fixture()
+        mission = record_order(view, "declare", "axis", kind="infrastructure_strike:bridge", target=list(site),
+                               aircraft=[aircraft], ruling="Approach the bridge from the reviewed airfield.")
+        record_order(view, "seal", "axis")
+        with self.assertRaisesRegex(ValueError, "specific adjacent hexside"):
+            InfrastructureStrike(view, "bridge").record(site, "axis", {aircraft: "8"}, bridge_end=origin,
+                                                        ruling="An unrelated adjacent hex is not the target bridge.")
+        dialog = CloseAirSupportDialog(view, self.window, infrastructure=True)
+        self.addCleanup(dialog.close)
+        dialog.target.setCurrentIndex(next(i for i in range(dialog.target.count()) if dialog.target.itemData(i)["kind"] == "bridge"))
+        self.assertEqual(dialog.bridge_end.currentData(), end)
+        index = dialog.ids.index(aircraft)
+        dialog.table.item(index, 2).setText("8")
+        dialog.ruling.setText("Reviewed the chosen bridge and its defences.")
+        dialog.auto.setChecked(True)
+        dialog.calculate_aa.setChecked(True)
+        self.assertIn("2 reviewed AA sources", dialog.aa_preview.text())
+        roll = view.dice_service.roll("1D10", manual_faces=[1], purpose="Bridge AA")
+        with patch.object(view.dice_service, "roll", return_value=roll):
+            dialog.resolve_button.click()
+        self.assertEqual(dialog.result(), dialog.DialogCode.Accepted, dialog.status.text())
+        strike = view.action_history["entries"][-1]["payload"]
+        self.assertEqual((strike["movement_mission"], strike["points"], strike["hits"]), (mission["mission"], "12", 3))
+        fire = strike["defense"]["aa_fire"]
+        self.assertEqual((fire["banks"], fire["aircraft"][aircraft]["strength"]), ([list(site), list(end)], 6))
+        self.assertEqual({source["id"] for source in fire["sources"]}, batteries)
+        self.assertTrue(all(source["class"] == "positional" for source in fire["sources"]))
+        key = frozenset((site, end))
+        self.assertEqual(RailNetwork(view).state.bridge_condition(RailNetwork(view).state.bridge_works[key]), "destroyed")
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "bridge-bombing.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertEqual(RailNetwork(view).state.bridge_works[key]["hits"], 0)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(EngineeringWork(view).bridge(end)["hits"], 3)
+        self.assertTrue(view.undo_counter_action())
+        row = InfrastructureStrike(view, "bridge").record(site, "axis", {aircraft: "3"}, bridge_end=end,
+                                                           ruling="Reviewed one damaging hit.")
+        self.assertEqual((row["hits"], row["bridge_strike"]["hits"]), (1, 1))
+        self.assertEqual(RailNetwork(view).use(site, end, "High Capacity Railway").movement_cost, 4)
+
+    def test_a02_inland_river_bombing_sinks_a_flotilla_and_reduces_shipping(self):
+        from game.campaign_victory import current_score
+        from game.close_air_support_dialog import CloseAirSupportDialog
+        from game.engineering_dialog import EngineeringDialog
+        from game.movement_sequence import record_order
+        from game.river_cargo import RiverCargo
+        from game.supply_graph import SupplyGraph
+        from game.turn_handoff import AirRecovery
+        from rules.river_cargo import cargo_manifest
+
+        view, site = self.view, self.key
+        origin = next(key for key, _ in view.movement_neighbors(site, {}))
+        self.review_attack_fixture(site, origin)
+        self.review_attack_fixture(origin, site)
+        view.turn_state["side_order"] = ["allied", "axis"]
+        for key, owner in ((site, "allied"), (origin, "axis")):
+            view.hexes[key] = {**view.movement_hex_record(key), "owner_side": owner}
+        view.map_definitions[site].update(port={"type": "General Port"}, port_component_verification_source="Fixture port.")
+        for a, b in ((site, origin), (origin, site)):
+            edge = dict(view.movement_neighbors(a, {}))[b]
+            view.map_definitions[a]["hexsides"][str(edge)].update(waterway="Minor River", navigation="Navigable")
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        catalog["definitions"]["same-type"].update(
+            nationality="Germany", counter_category="Air unit", unit_size="Wing",
+            aircraft={"front": {"aircraft_type_code": "B", "capacity_code": "N/A", "range": "8", "close_air_support": "15"}},
+        )
+        for code, label, capacity in (("RF", "River Flotilla", "1"), ("RSP", "River Shipping Points", "2")):
+            catalog["definitions"][code] = {"review_status": "Verified", "counter_category": "Naval unit",
+                                            "nationality": "Soviet Union", "unit_type": label,
+                                            "naval": {"front": {"ship_type": code, "capacity_code": capacity}}}
+        catalog["definitions"]["passenger"] = {
+            "counter_category": "Ground unit", "nationality": "Soviet Union", "review_status": "Verified",
+            "unit_type": "Infantry", "unit_size": "Regiment",
+            "ground": {"front": {"format": "Combined combat strength / movement", "combat_strength": "3", "movement": "6"}},
+        }
+        qm_reverse = self.root / "river-qm-reverse.png"
+        qm_reverse.write_bytes(self.image.read_bytes())
+        catalog["definitions"]["rqm"] = {
+            "review_status": "Verified", "nationality": "Soviet Union", "counter_category": "Ground unit",
+            "unit_type": "River Quarter Master", "back_appearance": "Printed image",
+            "front_image": str(self.image), "back_image": str(qm_reverse),
+            "ground": {"front": {"printed_rating": "RQ", "capacity": "5 SP"},
+                       "back": {"printed_rating": "OP", "capacity": "5 SP"}},
+        }
+        catalog["definitions"]["engineer"] = {
+            **self.engineering_definition("Engineer", "Construction Engineer", "Regiment", 1),
+            "nationality": "Soviet Union",
+        }
+        catalog["definitions"]["unlimited-rqm"] = {**catalog["definitions"]["rqm"], "ground": {
+            "front": {"printed_rating": "RQ", "capacity": "Unlimited"},
+            "back": {"printed_rating": "OP", "capacity": "Unlimited"},
+        }}
+        path.write_text(json.dumps(catalog))
+        view.selected_hex_key = site
+        craft = {}
+        for code in ("RF", "RSP"):
+            craft[code] = view.place_counter({"type_id": code, "name": code, "category": "Naval unit",
+                                              "image_path": str(self.image), "active_face": "front"})
+        passenger = view.place_counter({"type_id": "passenger", "name": "Infantry regiment", "category": "Ground unit",
+                                        "image_path": str(self.image), "active_face": "front"})
+        qm = view.place_counter({"type_id": "rqm", "name": "River Quartermaster", "image_path": str(self.image),
+                                 "active_face": "front"})
+        unlimited = view.place_counter({"type_id": "unlimited-rqm", "name": "Unlimited River Quartermaster",
+                                        "image_path": str(self.image), "active_face": "front"})
+        engineer = view.place_counter({"type_id": "engineer", "name": "Engineer", "image_path": str(self.image),
+                                       "active_face": "front"})
+        view.selected_hex_key = origin
+        AirbaseOperations(view, origin).record("register", capacity=2, amount=0, ruling="Reviewed fixture airfield.")
+        aircraft = view.place_counter({"type_id": "same-type", "name": "Bomber", "image_path": str(self.image),
+                                        "category": "Air unit", "active_face": "front"},
+                                       opening_entry_id="river-strike", setup_location=recorded_airbase(view, origin)["base"])
+        view.roll_turn_weather(manual_faces=[5, 1])
+        while view.movement_window()[2] != "initial_administration":
+            self.advance_reviewed_fixture()
+        view.record_supply_logistics("soviet union", site, "receipt", lp_thirds=1)
+        while view.movement_window()[2] != "initial_air_and_naval_coop":
+            self.advance_reviewed_fixture()
+        AirReadiness(view, origin).record("axis", [aircraft], 2, 0, ruling="Reviewed the non-phasing aircraft availability.")
+        while view.movement_window()[2] != "movement_ground_and_air":
+            self.advance_reviewed_fixture()
+        view.select_unit(craft["RF"])
+        RiverCargo(view).record("load", passenger, ruling="Reviewed inland river loading.")
+        self.assertIsNone(view.units[passenger]["hex_key"])
+        view.select_unit(craft["RSP"])
+        RiverCargo(view).record_stock("load", nation="soviet union", lp_thirds=1, ruling="Reviewed inland freight loading.")
+        while view.movement_window()[1:] != [1, "initial_air_and_naval_coop"]:
+            self.advance_reviewed_fixture()
+        AirReadiness(view, origin).record("axis", [aircraft], 2, 0, ruling="Reviewed ready wing.")
+        while view.movement_window()[2] != "movement_ground_and_air":
+            self.advance_reviewed_fixture()
+        view.selected_hex_key = site
+        record_order(view, "declare", "axis", kind="infrastructure_strike:river_craft", target=list(site),
+                     aircraft=[aircraft], ruling="Reviewed the target river hex.")
+        record_order(view, "seal", "axis")
+        model = InfrastructureStrike(view, "river_craft")
+        with self.assertRaisesRegex(ValueError, "reviewed type of water"):
+            model.record(site, "axis", {aircraft: "9"}, unit_target=craft["RF"], river_water="Full Lake", ruling="Fixture.")
+        dialog = CloseAirSupportDialog(view, self.window, infrastructure=True)
+        self.addCleanup(dialog.close)
+        dialog.target.setCurrentIndex(next(i for i in range(dialog.target.count())
+                                           if dialog.target.itemData(i)["kind"] == "river_craft"))
+        dialog.unit_target.setCurrentIndex(dialog.unit_target.findData(craft["RF"]))
+        self.assertEqual(dialog.river_water.currentText(), "Inland river")
+        dialog.table.item(dialog.ids.index(aircraft), 2).setText("9")
+        dialog.ruling.setText("Reviewed inland reach and flotilla.")
+        dialog.resolve_button.click()
+        self.assertEqual(dialog.result(), dialog.DialogCode.Accepted, dialog.status.text())
+        strike = view.action_history["entries"][-1]["payload"]
+        self.assertEqual((strike["points"], strike["hits"]), ("36", 3))
+        self.assertNotIn(craft["RF"], view.units)
+        self.assertNotIn(passenger, view.units)
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "river-strike.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertIn(craft["RF"], view.units)
+        self.assertIn(passenger, view.units)
+        self.assertTrue(view.redo_counter_action())
+        self.assertNotIn(craft["RF"], view.units)
+        self.assertNotIn(passenger, view.units)
+        self.assertEqual(cargo_manifest(view.action_history["entries"][:view.action_history["cursor"]], craft["RF"]), {})
+        self.assertTrue(view.undo_counter_action())
+        with patch.object(view.dice_service, "_rng") as rng:
+            rng.randrange.return_value = 0
+            strike = model.record(site, "axis", {aircraft: "1"}, unit_target=craft["RSP"], river_water="Inland river",
+                                  hit_faces=[3, 3], ruling="One-third chance against the selected shipping counter.")
+        self.assertEqual((strike["points"], strike["hits"], view.units[craft["RSP"]]["nsp_losses"]), ("4", 1, 1))
+        self.assertIn(craft["RF"], view.units)
+
+        def lp_awards():
+            return [(side, points) for label, side, points in current_score(view)["lines"]
+                    if "Enemy LP captured or destroyed" in label]
+
+        self.assertEqual(lp_awards(), [("Axis", Fraction(5, 3))])
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(lp_awards(), [])
+        with patch.object(view.dice_service, "_rng") as rng:
+            rng.randrange.return_value = 0
+            strike = model.record(site, "axis", {aircraft: "6"}, unit_target=craft["RSP"], river_water="Inland river",
+                                  ruling="Eliminate both river shipping points.")
+        self.assertEqual(strike["hits"], 2)
+        self.assertIsNone(view.units[craft["RSP"]]["hex_key"])
+        self.assertTrue(view.undo_counter_action())
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[craft["RSP"]]["off_map_location"]["id"], "river-replacement-pool")
+        self.assertEqual(lp_awards(), [("Axis", Fraction(5, 3))])
+        self.assertTrue(view.undo_counter_action())
+        prior_water = {key: view.map_definitions[site].get(key) for key in ("surface", "water_body")}
+        view.map_definitions[site].update(surface="Mixed land/water", water_body="Sea")
+        coastal = model.record(site, "axis", {aircraft: "9"}, unit_target=craft["RF"], river_water="Coastal sea zone",
+                               hit_faces=[7, 6], ruling="Reviewed coastal sea-zone boundary; no inland multiplier.")
+        self.assertEqual((coastal["points"], coastal["hits"]), ("9", 0))
+        self.assertIn(craft["RF"], view.units)
+        self.assertTrue(view.undo_counter_action())
+        view.map_definitions[site].update(prior_water)
+        graph = SupplyGraph(view, None, site_nation="Soviet Union")
+        self.assertIsNone(graph.qm_limit(graph.element(unlimited), ""))
+        model.record(site, "axis", {aircraft: "9"}, unit_target=unlimited, river_water="Inland river",
+                     ruling="Reviewed the unlimited River Quartermaster on an inland reach.")
+        self.assertEqual(graph.qm_limit(graph.element(unlimited), ""), 7)
+        self.assertTrue(view.undo_counter_action())
+        self.assertIsNone(graph.qm_limit(graph.element(unlimited), ""))
+        sunk = model.record(site, "axis", {aircraft: "15"}, unit_target=qm, river_water="Inland river",
+                            ruling="Reviewed 5 SP River Quartermaster.")
+        self.assertEqual(sunk["hits"], 5)
+        self.assertNotIn(qm, view.units)
+        self.assertTrue(view.undo_counter_action())
+        strike = model.record(site, "axis", {aircraft: "9"}, unit_target=qm, river_water="Inland river",
+                              ruling="Reviewed 5 SP River Quartermaster.")
+        self.assertEqual(strike["hits"], 3)
+        self.assertEqual(graph.qm_limit(graph.element(qm), ""), 2)
+        while view.movement_window()[1:] != [0, "movement_ground_and_air"]:
+            if view.turn_state["at_game_turn_start"]:
+                view.roll_turn_weather(manual_faces=[5, 1])
+            if view.movement_window()[2] == "air_return":
+                AirRecovery(view).record(aircraft, mode="land", site=origin, ruling="Recover at the departure airfield.")
+            if view.movement_window()[2] == "initial_air_and_naval_coop":
+                AirReadiness(view, origin).record("axis", [aircraft], 2, 0, ruling="Reviewed based aircraft availability.")
+            self.advance_reviewed_fixture()
+        view.selected_hex_key = site
+        engineering = EngineeringWork(view)
+        with self.assertRaisesRegex(ValueError, "Fund exactly"):
+            engineering.perform("repair_river_qm", {engineer: 5}, river_qm=qm, ruling="Repair one river QM hit.")
+        repair = EngineeringDialog(view, self.window)
+        self.addCleanup(repair.close)
+        repair.operation.setCurrentIndex(repair.operation.findData("repair_river_qm"))
+        self.assertEqual(repair.river_qm.currentData(), qm)
+        repair.contributions[engineer].setText("6")
+        repair.ruling.setText("Review one point of River Quartermaster damage (15.L.3.e).")
+        with patch("game.engineering_dialog.QMessageBox.warning") as warning:
+            repair.apply()
+        warning.assert_not_called()
+        self.assertEqual(repair.result(), repair.DialogCode.Accepted)
+        self.assertEqual(view.movement_points_spent(view.units[engineer]), 6)
+        self.assertEqual(graph.qm_limit(graph.element(qm), ""), 3)
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(graph.qm_limit(graph.element(qm), ""), 2)
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(graph.qm_limit(graph.element(qm), ""), 3)
+
+    def test_a02_coastal_bombing_combines_hits_against_one_battery_until_turn_end(self):
+        from game.close_air_support_dialog import CloseAirSupportDialog
+        from game.movement_sequence import record_order
+        from rules.fortification_state import FortificationLedger
+
+        view, site = self.view, self.key
+        origin = next(key for key, _ in view.movement_neighbors(site, {}))
+        self.review_attack_fixture(site, origin)
+        for key, owner in ((site, "allied"), (origin, "axis")):
+            view.hexes[key] = {**view.movement_hex_record(key), "owner_side": owner}
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        catalog["definitions"]["same-type"].update(
+            nationality="Germany", counter_category="Air unit", unit_size="Wing",
+            aircraft={"front": {"aircraft_type_code": "B", "capacity_code": "N/A", "range": "8", "close_air_support": "8"}},
+        )
+        catalog["definitions"]["cd"] = {"counter_category": "Ground unit", "nationality": "Soviet Union",
+                                          "review_status": "Verified", "unit_type": "Coastal Defense", "unit_size": "Regiment",
+                                          "ground": {"front": {"format": "Coastal defense", "cd_level": "3", "cd_long": "2"}}}
+        path.write_text(json.dumps(catalog))
+        view.selected_hex_key = site
+        batteries = [view.place_counter({"type_id": "cd", "name": name, "image_path": str(self.image), "active_face": "front"})
+                     for name in ("Target battery", "Other battery")]
+        view.selected_hex_key = origin
+        AirbaseOperations(view, origin).record("register", capacity=2, amount=0, ruling="Reviewed fixture airfield.")
+        base = recorded_airbase(view, origin)["base"]
+        aircraft = [view.place_counter({"type_id": "same-type", "name": name, "image_path": str(self.image),
+                                        "category": "Air unit", "active_face": "front"},
+                                       opening_entry_id=name, setup_location=base) for name in ("Bomber A", "Bomber B")]
+        view.roll_turn_weather(manual_faces=[5, 1])
+        while view.movement_window()[2] != "initial_air_and_naval_coop":
+            self.advance_reviewed_fixture()
+        AirReadiness(view, origin).record("axis", aircraft, 2, 0, ruling="Reviewed both ready wings.")
+        while view.movement_window()[2] != "movement_ground_and_air":
+            self.advance_reviewed_fixture()
+        view.selected_hex_key = site
+        for wing in aircraft:
+            record_order(view, "declare", "axis", kind="infrastructure_strike:coastal_battery", target=list(site),
+                         aircraft=[wing], ruling="Separate sorties against the same battery.")
+        record_order(view, "seal", "axis")
+        model = InfrastructureStrike(view, "coastal_battery")
+        row = model.record(site, "axis", {aircraft[0]: "4"}, hit_faces=[5, 0], unit_target=batteries[0],
+                           ruling="Half of the eight-factor threshold.")
+        self.assertEqual(row["hits"], 1)
+
+        def profile(uid, window=None):
+            history = view.action_history
+            ledger = FortificationLedger(history["entries"][:history["cursor"]])
+            return ledger.naval_profile(uid, window or view.movement_window(), 3, 2, active_starts={})
+
+        self.assertEqual(profile(batteries[0]), (3, 2, True))
+        dialog = CloseAirSupportDialog(view, self.window, infrastructure=True)
+        self.addCleanup(dialog.close)
+        dialog.target.setCurrentIndex(next(i for i in range(dialog.target.count())
+                                           if dialog.target.itemData(i)["kind"] == "coastal_battery"))
+        dialog.unit_target.setCurrentIndex(dialog.unit_target.findData(batteries[0]))
+        dialog.table.item(dialog.ids.index(aircraft[1]), 2).setText("8")
+        dialog.ruling.setText("Second hit on the same battery.")
+        roll = view.dice_service.roll("1D10", manual_faces=[1], purpose="Coastal battery AA")
+        with patch.object(view.dice_service, "roll", return_value=roll):
+            dialog.resolve_button.click()
+        self.assertEqual(dialog.result(), dialog.DialogCode.Accepted, dialog.status.text())
+        self.assertEqual(profile(batteries[0]), (2, 2, True))
+        self.assertEqual(profile(batteries[1]), (3, 2, True))
+        self.assertEqual(profile(batteries[0], [view.movement_window()[0], 1, "movement_naval_segments"]), (3, 2, True))
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "coastal-battery-strike.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertEqual(profile(batteries[0]), (3, 2, True))
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(profile(batteries[0]), (2, 2, True))
+
+    def test_a02_naval_facility_bombing_uses_separate_capacity_and_repair_damage(self):
+        self.exercise_naval_facility_bombing(repairs=False)
+
+    def test_g04_facility_bombing_hits_booked_ships_and_replays_dockyard_damage(self):
+        self.exercise_naval_facility_bombing(repairs=True)
+
+    def exercise_naval_facility_bombing(self, *, repairs):
+        from game.close_air_support_dialog import CloseAirSupportDialog
+        from game.movement_sequence import record_order
+        from game.naval_port_service import NavalPortService
+        from game.turn_handoff import AirRecovery
+        from rules.engineering import facility_bombing_hits, facility_remaining_capacity, naval_facility_works
+        from rules.infrastructure_strike import port_hits
+        from rules.naval_service import facility_repair_bookings
+
+        view, site = self.view, self.key
+        origin = next(key for key, _ in view.movement_neighbors(site, {}))
+        self.review_attack_fixture(site, origin)
+        view.turn_state["side_order"] = ["allied", "axis"]
+        for key, owner in ((site, "allied"), (origin, "axis")):
+            view.hexes[key] = {**view.movement_hex_record(key), "owner_side": owner}
+        view.map_definitions[site].update(surface="Mixed land/water", port={"type": "General Port", "facilities": "Present"},
+                                          port_component_verification_source="Reviewed fixture port")
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        catalog["definitions"]["same-type"].update(
+            nationality="Germany", counter_category="Air unit", unit_size="Wing",
+            aircraft={"front": {"aircraft_type_code": "B", "capacity_code": "N/A", "range": "8", "close_air_support": "8"}},
+        )
+        engineer_definition = self.engineering_definition("Allied engineer", "Construction Engineer", "Regiment", 1)
+        catalog["definitions"]["engineer"] = {**engineer_definition, "nationality": "Soviet Union"}
+        catalog["definitions"]["port-escort"] = {
+            "review_status": "Verified", "counter_category": "Naval unit", "nationality": "Soviet Union",
+            "unit_type": "Destroyer",
+            "naval": {"front": {"ship_type": "DD", "antiaircraft": "4", "capacity_code": "N/A"}},
+        }
+        catalog["definitions"]["repair-cruiser"] = {
+            **catalog["definitions"]["port-escort"], "unit_type": "Cruiser",
+            "naval": {"front": {"ship_type": "CL", "antiaircraft": "0", "protection": "6", "tactical_speed": "6"}},
+        }
+        path.write_text(json.dumps(catalog))
+        view.selected_hex_key = site
+        engineer = view.place_counter({"type_id": "engineer", "name": "Construction regiment",
+                                        "image_path": str(self.image), "active_face": "front"})
+        escort = view.place_counter({"type_id": "port-escort", "name": "Port escort",
+                                     "image_path": str(self.image), "active_face": "front"})
+        cruisers = []
+        if repairs:
+            for name in ("Repair survivor", "Repair loss", "Other facility", "Ship with fuel damage"):
+                uid = view.place_counter({"type_id": "repair-cruiser", "name": name, "image_path": str(self.image)})
+                view.units[uid]["naval_hits"] = 1
+                view.action_history["entries"][-1]["after"]["naval_hits"] = 1
+                if name == "Ship with fuel damage":
+                    view.units[uid]["naval_fuel_repair_turns"] = 3
+                    view.action_history["entries"][-1]["after"]["naval_fuel_repair_turns"] = 3
+                cruisers.append(uid)
+        view.selected_hex_key = origin
+        AirbaseOperations(view, origin).record("register", capacity=2, amount=0, ruling="Reviewed fixture airfield.")
+        aircraft = view.place_counter({"type_id": "same-type", "name": "Bomber", "image_path": str(self.image),
+                                        "category": "Air unit", "active_face": "front"}, opening_entry_id="facility-strike",
+                                       setup_location=recorded_airbase(view, origin)["base"])
+        view.roll_turn_weather(manual_faces=[5, 1])
+        while view.movement_window()[2] != "initial_administration":
+            self.advance_reviewed_fixture()
+        view.selected_hex_key = site
+        EngineeringWork(view).perform("review_naval_facility", {}, facility="Shipyard", capacity=(6, 6), hits=1,
+                                      ruling="The shipyard has one previous ordinary hit.")
+        EngineeringWork(view).perform("review_naval_facility", {}, facility="Naval base", capacity=(12, 0),
+                                      ruling="The separately targeted naval base is intact.")
+        if repairs:
+            EngineeringWork(view).perform("review_naval_facility", {}, facility="Naval dockyard", capacity=(6, 0),
+                                          ruling="The naval dockyard repairs ships separately.")
+        while view.movement_window()[2] != "initial_air_and_naval_coop":
+            self.advance_reviewed_fixture()
+        AirReadiness(view, origin).record("axis", [aircraft], 2, 0, ruling="Reviewed based aircraft availability.")
+        if repairs:
+            while view.movement_window()[2] != "movement_naval_segments":
+                self.advance_reviewed_fixture()
+            view.selected_hex_key = site
+            sunk_group = NavalTaskGroups(view).form([cruisers[1]], "Docked repair group", 10, "Reviewed docked manifest.")
+            service = NavalPortService(view)
+            for uid, facility in zip(cruisers, ("Shipyard", "Shipyard", "Naval dockyard", "Shipyard"), strict=True):
+                operation = "fuel_damage" if uid == cruisers[-1] else "dockyard"
+                service.record(uid, operation, facility=facility, supplied=True,
+                               ruling="Reviewed active repair booking.", manual_faces=[1, 1] if operation == "dockyard" else None)
+            original_ready = view.units[cruisers[0]]["naval_port_work"]["ready"]
+            fuel_ready = view.units[cruisers[-1]]["naval_port_work"]["ready"]
+        while view.movement_window()[1:] != [1, "initial_air_and_naval_coop"]:
+            self.advance_reviewed_fixture()
+        AirReadiness(view, origin).record("axis", [aircraft], 2, 0, ruling="Reviewed ready wing.")
+        while view.movement_window()[2] != "movement_ground_and_air":
+            self.advance_reviewed_fixture()
+        view.selected_hex_key = site
+        record_order(view, "declare", "axis", kind="infrastructure_strike:naval_facility", target=list(site),
+                     aircraft=[aircraft], ruling="Dedicated attack against the shipyard.")
+        record_order(view, "seal", "axis")
+
+        def entries():
+            history = view.action_history
+            return history["entries"][:history["cursor"]]
+
+        def capacities(facility="Shipyard", game_turn=None):
+            return facility_remaining_capacity(naval_facility_works(entries())[(site, facility)],
+                                               game_turn or view.turn_state["game_turn"])
+
+        self.assertEqual(facility_bombing_hits([6, 6], 8, 3), 1)
+        self.assertEqual(capacities(), (5, 5))
+        with self.assertRaisesRegex(ValueError, "no shipping"):
+            InfrastructureStrike(view, "naval_facility").record(site, "axis", {aircraft: "8"}, unit_target="Shipyard",
+                                                               ruling="Shipping occupancy still under review.")
+        dialog = CloseAirSupportDialog(view, self.window, infrastructure=True)
+        self.addCleanup(dialog.close)
+        dialog.target.setCurrentIndex(next(i for i in range(dialog.target.count())
+                                           if dialog.target.itemData(i)["kind"] == "naval_facility"))
+        dialog.unit_target.setCurrentIndex(dialog.unit_target.findData("Shipyard"))
+        dialog.table.item(dialog.ids.index(aircraft), 2).setText("8")
+        dialog.facility_clear.setChecked(True)
+        dialog.ruling.setText("Reviewed shipping at the selected shipyard.")
+        dialog.calculate_aa.setChecked(True)
+        self.assertIn(f"{5 if repairs else 1} reviewed AA sources", dialog.aa_preview.text())
+        roll = view.dice_service.roll
+        faces = iter(([1], [2, 0], [0, 5], [1, 2]) if repairs else ([1],))
+        with patch.object(view.dice_service, "roll", side_effect=lambda kind, **kw: roll(kind, **{**kw, "manual_faces": next(faces)})):
+            dialog.resolve_button.click()
+        self.assertEqual(dialog.result(), dialog.DialogCode.Accepted, dialog.status.text())
+        self.assertEqual(capacities(), (1, 1))
+        self.assertEqual(capacities("Naval base"), (12, 0))
+        self.assertEqual(port_hits(entries(), site, view.turn_state["game_turn"]), 0)
+        fire = entries()[-1]["payload"]["defense"]["aa_fire"]
+        self.assertEqual((fire["aircraft"][aircraft]["strength"], fire["sources"][0]["id"]), (3, escort))
+        self.assertEqual(view.units[escort].get("naval_aa_spent", 0), 0)
+        self.assertIn("4 SP capacity penalty", HistoryPanel.event_details(entries()[-1], view=view))
+        if repairs:
+            damaged, sunk, elsewhere, fuel = cruisers
+            self.assertEqual(set(entries()[-1]["payload"]["facility_strike"]["ship_checks"]), {damaged, sunk, fuel})
+            self.assertEqual(view.units[damaged]["naval_hits"], 2)
+            self.assertEqual(view.units[damaged]["naval_port_work"]["ready"], original_ready + 1)
+            self.assertEqual(view.units[elsewhere]["naval_hits"], 1)
+            self.assertNotIn(sunk, view.units)
+            self.assertEqual(NavalTaskGroups(view).states()[sunk_group]["members"], [])
+            self.assertEqual(set(facility_repair_bookings(entries(), site, "Shipyard")), {damaged, fuel})
+            self.assertEqual(view.units[fuel]["naval_hits"], 3)
+            self.assertEqual(view.units[fuel]["naval_port_work"]["ready"], fuel_ready)
+            self.assertIn("Repair loss · 5 · destroyed", HistoryPanel.event_details(entries()[-1], view=view))
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "shipyard-strike.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertEqual(capacities(), (5, 5))
+        with patch.object(view.dice_service, "roll", side_effect=AssertionError("History must not reroll")):
+            self.assertTrue(view.redo_counter_action())
+        self.assertEqual(capacities(), (1, 1))
+        if repairs:
+            self.assertEqual(view.units[damaged]["naval_hits"], 2)
+            self.assertNotIn(sunk, view.units)
+            self.assertEqual(NavalTaskGroups(view).states()[sunk_group]["members"], [])
+            self.assertEqual(view.units[elsewhere]["naval_hits"], 1)
+            self.assertEqual(view.units[fuel]["naval_hits"], 3)
+        while view.movement_window()[1:] != [0, "movement_ground_and_air"] or view.turn_state["game_turn"] < 2:
+            if view.turn_state["at_game_turn_start"]:
+                view.roll_turn_weather(manual_faces=[5, 1])
+            if view.movement_window()[2] == "air_return":
+                AirRecovery(view).record(aircraft, mode="land", site=origin, ruling="Recover at the departure airfield.")
+            if view.movement_window()[2] == "initial_air_and_naval_coop":
+                AirReadiness(view, origin).record("axis", [aircraft], 2, 0, ruling="Reviewed based aircraft availability.")
+            self.advance_reviewed_fixture()
+        view.selected_hex_key = site
+        work = EngineeringWork(view)
+        with self.assertRaisesRegex(ValueError, "outstanding bombing or ordinary"):
+            work.perform("repair_naval_facility", {engineer: 8}, facility="Shipyard", ruling="Select which hit to repair.")
+        work.perform("repair_naval_facility", {engineer: 8}, facility="Shipyard", damage_type="bombing",
+                     ruling="Repair one bombing hit.")
+        turn = view.turn_state["game_turn"]
+        self.assertEqual(capacities(game_turn=turn), (1, 1))
+        self.assertEqual(capacities(game_turn=turn + 1), (3, 3))
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(capacities(game_turn=turn + 1), (1, 1))
+
     def test_s01_beach_engineers_credit_only_landed_gsp_and_preserve_craft_basing(self):
         from game.engineer_support import EngineerSupport
         from game.engineer_support_dialog import EngineerSupportDialog
@@ -502,9 +1095,9 @@ class CounterMechanicsTests(unittest.TestCase):
             "construction": self.engineering_definition("Construction Regiment", "Construction Engineer", "Regiment", 0),
             "port": self.engineering_definition("Port Engineer Battalion", "Port Engineer", "Battalion", 0),
         }
-        for kind, code in (("nsp", "NSP"), ("lc", "LC")):
+        for kind, code in (("nsp", "NSP"), ("lc", "LC"), ("lb", "LB")):
             definitions[kind] = {"review_status": "Verified", "counter_category": "Naval unit", "nationality": "Germany",
-                                 "unit_type": "Naval Shipping Points" if code == "NSP" else "Landing Craft",
+                                 "unit_type": {"NSP": "Naval Shipping Points", "LC": "Landing Craft", "LB": "Landing Barge"}[code],
                                  "naval": {"front": {"ship_type": code, "capacity_code": "4" if kind == "nsp" else "1",
                                                     "tactical_speed": "2"}}}
 
@@ -521,9 +1114,9 @@ class CounterMechanicsTests(unittest.TestCase):
 
         with patch.object(view, "load_unit_definitions_lookup", return_value=definitions):
             engineer, station = [place(beach, kind) for kind in ("construction", "port")]
-            nsp, craft, independent = [place(port, kind) for kind in ("nsp", "lc", "lc")]
+            nsp, craft, independent, barge = [place(port, kind) for kind in ("nsp", "lc", "lc", "lb")]
             advance(1, "initial_administration")
-            view.record_supply_logistics("germany", port, "receipt", gsp=5, ruling="Fixture port stock.")
+            view.record_supply_logistics("germany", port, "receipt", gsp=8, ruling="Fixture port stock.")
             advance(1, "movement_naval_segments")
             for site in (port, sea):
                 view.selected_hex_key = site
@@ -531,8 +1124,12 @@ class CounterMechanicsTests(unittest.TestCase):
             view.selected_hex_key = port
             groups = NavalTaskGroups(view)
             convoy = groups.form([nsp, craft], "Supply convoy", 25, "Reviewed convoy.")
+            barge_group = groups.form([barge], "Loaded barge", 25, "Reviewed barge.")
             anchored_craft = groups.form([independent], "Independent landing craft", 25, "Reviewed craft.")
             cargo = NavalCargo(view).record(convoy, operation="load", nation="germany", gsp="5", ruling="Five GSP aboard.")
+            NavalCargo(view).record(barge_group, operation="load", nation="germany", gsp="3",
+                                    barge_id=barge, ruling="The barge already carries three GSPs.")
+            groups.reorganize(convoy, join=barge_group, ruling="Combine the convoy and loaded barge.")
             advance(1, "pursuit_movement")
             for group in (convoy, anchored_craft):
                 groups.sail(group, sea, ["Bravo"], arrive=False, ruling="Anchor offshore before the delivery turn.")
@@ -547,9 +1144,36 @@ class CounterMechanicsTests(unittest.TestCase):
             groups.hold(anchored_craft, "Based on the beach, independent of an NSP.", beach_support=base)
             self.assertEqual(groups.states()[anchored_craft]["at_sea_since"], 4)
             cargo_id = cargo["cargo_id"]
-            with self.assertRaisesRegex(ValueError, "allowance"):
-                NavalCargo(view).land_beach_supply(convoy, cargo_id, beach, 5, craft_kind="LC", ruling="Above LC lift.")
+            with patch("game.naval_routes.naval_weather", return_value={"sea_condition": "Calm"}):
+                with self.assertRaisesRegex(ValueError, "allowance"):
+                    NavalCargo(view).land_beach_supply(convoy, cargo_id, beach, 2, craft_kind="LB",
+                                                      ruling="Only one GSP of lift remains on the barge.")
+                delivered = NavalCargo(view).land_beach_supply(convoy, cargo_id, beach, 1, craft_kind="LB",
+                                                              ruling="Landed one GSP using the spare lift.")
+            self.assertEqual(delivered["beach_support"]["craft"], {barge: "1/4"})
+            self.assertEqual(view.units[barge]["landing_barge_cargo"]["cargo"]["gsp"], "3")
+            view.select_unit(None)
+            barge_save = self.root / "barge-beach-supply.json"
+            view.save_campaign(barge_save)
+            with patch.object(view, "load_campaign", side_effect=self.load_maps):
+                view.load_campaign_save(barge_save, self.root)
+            self.assertEqual(view.supply_stock("germany", beach)[1], 1)
+            self.assertTrue(view.undo_counter_action())
+            self.assertEqual(view.supply_stock("germany", beach)[1], 0)
+            self.assertTrue(view.redo_counter_action())
+            self.assertEqual(view.units[barge]["landing_barge_cargo"]["cargo"]["gsp"], "3")
+            self.assertTrue(view.undo_counter_action())
+            with patch("game.naval_routes.naval_weather", return_value={}):
+                with self.assertRaisesRegex(ValueError, "Review the sea condition"):
+                    NavalCargo(view).land_beach_supply(convoy, cargo_id, beach, 1, craft_kind="LB",
+                                                      ruling="No sea condition is yet recorded.")
+                with self.assertRaisesRegex(ValueError, "allowance"):
+                    NavalCargo(view).land_beach_supply(convoy, cargo_id, beach, 5, craft_kind="LC", sea="Calm",
+                                                      ruling="Above LC lift.")
             with patch("game.naval_routes.naval_weather", return_value={"sea_condition": "Stormy"}):
+                with self.assertRaisesRegex(ValueError, "Landing barges at sea are lost"):
+                    NavalCargo(view).land_beach_supply(convoy, cargo_id, beach, 1, craft_kind="LB", sea="Calm",
+                                                      ruling="Rolled conditions prohibit using a barge.")
                 with self.assertRaisesRegex(ValueError, "allowance"):
                     NavalCargo(view).land_beach_supply(convoy, cargo_id, beach, 3, craft_kind="LC", sea="Calm",
                                                       ruling="Rolled Stormy conditions cap the delivery at two GSP.")
@@ -1246,6 +1870,174 @@ class CounterMechanicsTests(unittest.TestCase):
             view.load_campaign_save(save, self.root)
         self.assertEqual(actions.ledger()[3], specialist)
 
+    def test_d01_purchase_wing_allowance_debits_national_arp_pool_and_replays(self):
+        from game.air_replacements_dialog import AirReplacementsDialog
+
+        view = self.view
+        while current_substep(view.turn_state)["substep_id"] != "initial_air_and_naval_coop":
+            view.turn_state = advance_turn_state(view.turn_state)
+        actions = AirReplacements(view)
+        scope = "axis", "germany", "luftwaffe", "east"
+        national = (*scope[:3], "national pool")
+        actions.record_allowance(*scope, "1/2", "Fixture opening allowance.")
+        actions.record_receipt(*national, "Ju 88", "5/2", "Ordinary national production.")
+        actions.record_receipt(*national, "He 111", "3/2", "Reviewed due national production.",
+                               due=view.movement_window()[:2], source_ref="Fixture national production")
+        with self.assertRaisesRegex(ValueError, "exactly four ARPs"):
+            actions.purchase_allowance(*scope, "1", "Insufficient payment total.", origin=national[-1],
+                                       payment={"Ju 88": "2", "He 111": "1"})
+        with self.assertRaisesRegex(ValueError, "insufficient ARPs"):
+            actions.purchase_allowance(*scope, "1", "Pool does not cover this payment split.", origin=national[-1],
+                                       payment={"Ju 88": "2", "He 111": "2"})
+        self.assertEqual(actions.ledger()[4][scope], 1)
+        dialog = AirReplacementsDialog(view)
+        self.addCleanup(dialog.close)
+        dialog.operation.setCurrentIndex(dialog.operation.findData("purchase_allowance"))
+        dialog.nation.setText(scope[1])
+        dialog.service.setText(scope[2])
+        dialog.theatre.setText(scope[3])
+        dialog.origin.setText(national[-1])
+        dialog.amount.setText("1")
+        dialog.allowance_payment.setText("Ju 88=5/2, He 111=3/2")
+        dialog.ruling.setText("Reviewed national purchase and theatre allocation.")
+        dialog.commit()
+        self.assertEqual(dialog.result(), dialog.DialogCode.Accepted, dialog.feedback.text())
+        self.assertEqual(actions.ledger()[4][scope], 3)
+        self.assertEqual(actions.ledger()[0][(*national, "ju 88")], 0)
+        self.assertEqual(actions.ledger()[0][(*national, "he 111")], 0)
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "d01-wing-allowance-purchase.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertEqual(actions.ledger()[0][(*national, "he 111")], Fraction(3, 2))
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(actions.ledger()[4][scope], 3)
+        self.assertEqual(actions.ledger()[0][(*national, "ju 88")], 0)
+
+    def test_d01_wing_allowance_transfer_conserves_allocations_and_replays(self):
+        from game.air_replacements_dialog import AirReplacementsDialog
+        from game.history_panel import HistoryPanel
+
+        view = self.view
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        catalog["definitions"]["wing"] = {
+            **catalog["definitions"]["same-type"], "nationality": "Germany", "counter_category": "Air unit",
+            "service": "Luftwaffe", "unit_type": "Fighter", "unit_size": "Wing",
+            "aircraft": {"front": {"aircraft_type_code": "F", "range": "8", "capacity_code": "N/A"}},
+        }
+        path.write_text(json.dumps(catalog))
+        view.hexes[self.key]["owner_side"] = "axis"
+        view.map_definitions[self.key]["surface"] = "Land"
+        AirbaseOperations(view, self.key).record("register", capacity=2, amount=0, ruling="Reviewed fixture airbase.")
+        view.place_counter({"type_id": "wing", "name": "Active Luftwaffe wing", "image_path": str(self.image),
+                            "category": "Air unit", "active_face": "front"},
+                           opening_entry_id="d01-allowance-wing", setup_location=recorded_airbase(view, self.key)["base"])
+        while current_substep(view.turn_state)["substep_id"] != "initial_air_and_naval_coop":
+            view.turn_state = advance_turn_state(view.turn_state)
+        actions = AirReplacements(view)
+        service = "axis", "germany", "luftwaffe"
+        east, west = (*service, "east"), (*service, "west")
+        actions.record_allowance(*east, "1", "Reviewed on-map starting allowance.")
+        actions.record_allowance(*west, "2", "Reviewed off-map starting allowance.", off_map=True)
+        with self.assertRaisesRegex(ValueError, "recorded on-map and a recorded off-map"):
+            actions.transfer_allowance(*service, "north", "east", "1/2", "Unknown theatre.", reference="01")
+        with self.assertRaisesRegex(ValueError, "Review the active off-map wings"):
+            actions.transfer_allowance(*service, "west", "east", "1/2", "Missing off-map usage.", reference="01")
+        with self.assertRaisesRegex(ValueError, "retain enough"):
+            actions.transfer_allowance(*service, "west", "east", "1", "Insufficient spare allowance.",
+                                       reference="01", active_origin="3/2")
+        with self.assertRaisesRegex(ValueError, "retain enough"):
+            actions.transfer_allowance(*service, "east", "west", "1/2", "An active wing uses the on-map allocation.",
+                                       reference="01", active_origin="0")
+        dialog = AirReplacementsDialog(view)
+        self.addCleanup(dialog.close)
+        dialog.operation.setCurrentIndex(dialog.operation.findData("transfer_allowance"))
+        dialog.nation.setText("Germany")
+        dialog.service.setText("Luftwaffe")
+        dialog.origin.setText("West")
+        dialog.theatre.setText("East")
+        dialog.active_origin.setText("3/2")
+        dialog.amount.setText("1/2")
+        dialog.source_ref.setText("Fixture 01")
+        dialog.ruling.setText("Reviewed order, delivery and active wings in the originating theatre.")
+        dialog.commit()
+        self.assertEqual(dialog.result(), dialog.DialogCode.Accepted, dialog.feedback.text())
+        self.assertEqual(actions.ledger()[4], {east: 3, west: 3})
+        self.assertIn("west → east · 0.5 wings transferred",
+                      HistoryPanel.event_details(actions.entries()[-1], view=view))
+        with self.assertRaisesRegex(ValueError, "already been credited"):
+            actions.transfer_allowance(*service, "west", "east", "1/2", "Duplicate receipt.",
+                                       reference=" fixture   01 ", active_origin="1")
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(actions.ledger()[4], {east: 2, west: 4})
+        save = self.root / "d01-wing-allowance-transfer.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(actions.ledger()[4], {east: 3, west: 3})
+        actions.transfer_allowance(*service, "east", "west", "1/2", "Reviewed return of the spare half wing.",
+                                   reference="Fixture 02")
+        self.assertEqual(actions.ledger()[4], {east: 2, west: 4})
+
+    def test_d01_convert_air_replacements_to_infantry_after_two_game_turns(self):
+        from game.air_replacements_dialog import AirReplacementsDialog
+        from game.action_history import replacement_history
+
+        view = self.view
+        while view.movement_window()[2] != "initial_air_and_naval_coop":
+            view.turn_state = advance_turn_state(view.turn_state)
+        actions = AirReplacements(view)
+        air = "axis", "germany", "luftwaffe", "national pool"
+        ground = "axis", "germany", "german army", "eastern"
+        actions.record_receipt(*air, "Ju 88", "6", "Reviewed national ARP credit.")
+
+        def advance_to_supply(game_turn):
+            while view.movement_window() != [game_turn, 0, "initial_supply_and_events"]:
+                if view.turn_state["at_game_turn_start"] and not view.turn_state["weather_determined"]:
+                    view.roll_turn_weather(manual_faces=[5, 1])
+                else:
+                    self.advance_reviewed_fixture()
+
+        def infantry():
+            entries = view.action_history["entries"][:view.action_history["cursor"]]
+            return replacement_history(entries)[0].get(ground, {}).get("infantry", 0)
+
+        advance_to_supply(2)
+        dialog = AirReplacementsDialog(view)
+        self.addCleanup(dialog.close)
+        self.assertEqual(dialog.operation.currentData(), "convert_arp")
+        dialog.nation.setText(air[1])
+        dialog.service.setText(air[2])
+        dialog.origin.setText(air[3])
+        dialog.theatre.setText(ground[3])
+        dialog.ground_service.setText(ground[2])
+        dialog.amount.setText("1")
+        dialog.allowance_payment.setText("Ju 88=5")
+        dialog.ruling.setText("Reviewed transfer of ground crew to infantry replacements.")
+        dialog.commit()
+        self.assertIn("exactly six ARPs", dialog.feedback.text())
+        dialog.allowance_payment.setText("Ju 88=6")
+        dialog.commit()
+        self.assertEqual(dialog.result(), dialog.DialogCode.Accepted, dialog.feedback.text())
+        self.assertEqual(actions.ledger()[0][(*air, "ju 88")], 0)
+        self.assertEqual(infantry(), 0)
+        advance_to_supply(3)
+        self.assertEqual(infantry(), 0)
+        advance_to_supply(4)
+        self.assertEqual(infantry(), 1)
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(infantry(), 0)
+        saved = self.root / "d01-arp-infantry-conversion.json"
+        view.save_campaign(saved)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(saved, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(infantry(), 1)
+        self.assertEqual(actions.ledger()[0][(*air, "ju 88")], 0)
+
     def test_d01_early_ground_arrival_reduced_face_and_duplicate_after_reload(self):
         view = self.view
         path = self.write_definition()
@@ -1273,6 +2065,74 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertEqual(view.units[uid]["active_face"], "back")
         with self.assertRaisesRegex(ValueError, "already arrived"):
             view.place_counter(counter, reinforcement=review)
+
+    def test_d02_finnish_equipment_claim_uses_recorded_isolation_and_waits_a_game_turn(self):
+        from game.combat_sequence import isolation_subjects, record_order
+        from game.replacements_dialog import FinnishEquipmentDialog
+        from rules.replacements import FINNISH_EQUIPMENT_CAPTURE
+
+        view, origin = self.view, self.key
+        target = next(site for site, _ in view.movement_neighbors(origin, {}))
+        self.review_attack_fixture(target, origin)
+        for site, side in ((origin, "axis"), (target, "allied")):
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": side}
+        path = self.write_definition()
+        catalogue = json.loads(path.read_text())
+        unit = catalogue["definitions"]["same-type"]
+        unit.update(nationality="Finland", unit_type="Infantry", unit_size="Division", service="Finnish Army")
+        catalogue["definitions"]["soviet"] = {**unit, "nationality": "Soviet Union", "unit_size": "Regiment"}
+        path.write_text(json.dumps(catalogue))
+        view.selected_hex_key = origin
+        attacker = self.place()
+        view.selected_hex_key = target
+        defender = view.place_counter({"type_id": "soviet", "name": "Isolated Soviet regiment", "image_path": str(self.image)})
+        view.roll_turn_weather(manual_faces=[5, 1])
+        while view.movement_window()[2] != "combat_declare_all_attacks":
+            self.advance_reviewed_fixture()
+        view.select_unit(attacker)
+        view.declare_selected_ground_attack(target)
+        attack, = pending_ground_attacks(view.turn_state)
+        attack_id = attack["attack_id"]
+        record_order(view, "supply", "axis", attack_id=attack_id, ruling="Reviewed Finnish supply.")
+        view.advance_turn_phase()
+        for side in ("axis", "allied"):
+            record_order(view, "seal", side)
+        view.advance_turn_phase()
+        for side in ("axis", "allied"):
+            findings = dict.fromkeys(isolation_subjects(view, attack, side, "axis"), "Isolated" if side == "allied" else "LOS")
+            record_order(view, "isolation", side, attack_id=attack_id, findings=findings,
+                         ruling="Reviewed combat-time isolation for both forces.")
+        view.advance_turn_phase()
+        plan = view.plan_decisive_combat(attack_id, "DA")
+        required = view.stage_decisive_eliminations(plan, {defender: "eliminate"})
+        view.finish_decisive_plan(plan, required, {})
+        view.apply_combat_retreat(plan)
+        source = view.action_history["entries"][-1]
+        loss_id = source["action_id"], defender
+        self.assertEqual(source["payload"]["replacement_isolation"][defender], "Isolated")
+        replacements = GroundReplacements(view)
+        self.assertFalse(replacements.finnish_equipment_choices())
+        while phasing_side(view.turn_state) != "axis" or view.movement_window()[2] != "initial_administration":
+            view.turn_state = advance_turn_state(view.turn_state)
+        self.assertEqual(list(replacements.finnish_equipment_choices()), [loss_id])
+        dialog = FinnishEquipmentDialog(replacements)
+        self.addCleanup(dialog.close)
+        dialog.theatre.setText("Karelia")
+        dialog.ruling.setText("Finnish force recovered the isolated regiment's equipment.")
+        dialog.record()
+        self.assertEqual(dialog.result(), dialog.DialogCode.Accepted, dialog.status.text())
+        scope = "axis", "finland", "finnish army", "karelia"
+        self.assertEqual(replacements.ledger()[0][scope]["artillery"], Fraction(3, 20))
+        self.assertEqual(view.action_history["entries"][-1]["kind"], FINNISH_EQUIPMENT_CAPTURE)
+        self.assertFalse(replacements.finnish_equipment_choices())
+        self.assertTrue(view.undo_counter_action())
+        view.select_unit(None)
+        save = self.root / "d02-finnish-equipment.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(replacements.ledger()[0][scope]["artillery"], Fraction(3, 20))
 
     def test_ground_replacements_post_and_rebuild_through_turn_panel(self):
         view = self.view
@@ -1854,7 +2714,7 @@ class CounterMechanicsTests(unittest.TestCase):
             view.load_campaign_save(save, self.root)
         self.assertEqual(set(recovery.pending()), pending - {escort, destroyer})
 
-    def test_guided_carpet_bombing_requires_25_wings_and_replays_short_bombing(self):
+    def test_guided_carpet_bombing_checks_wings_weather_and_replays_short_bombing(self):
         from game.carpet_bombing import CarpetBombing
         from game.combat_sequence import orders, record_order, stage_air_mission
 
@@ -1883,7 +2743,8 @@ class CounterMechanicsTests(unittest.TestCase):
                   for n in range(25)]
         view.selected_hex_key = target
         view.place_counter({"type_id": "axis", "name": "Axis defender", "image_path": str(self.image)})
-        view.roll_turn_weather(manual_faces=[5, 1])
+        view.map_definitions[target]["weather_zone"] = "CC"
+        view.roll_turn_weather(manual_faces=[5, 6])
         while view.movement_window()[2] != "initial_air_and_naval_coop":
             self.advance_reviewed_fixture()
         AirReadiness(view, origin).record("allied", planes, 25, 0, ruling="Reviewed HB wings.")
@@ -1906,8 +2767,14 @@ class CounterMechanicsTests(unittest.TestCase):
         model.roll_short(mid, trigger_faces=[9], loss_faces=[4])
         with self.assertRaisesRegex(ValueError, "only once"):
             model.roll_short(mid)
-        row = model.record(mid, {ground: "eliminate"}, axis_cev="1")
-        self.assertEqual(row["factors"], 25)
+        view.map_definitions[target]["weather_zone"] = ""
+        with self.assertRaisesRegex(ValueError, "Determine the target weather"):
+            model.record(mid, {ground: "eliminate"}, axis_cev="1")
+        self.assertIn(ground, view.units)
+        view.map_definitions[target]["weather_zone"] = "CC"
+        row = model.record(mid, {ground: "eliminate"}, axis_cev="1", rounding_faces=[6])
+        self.assertEqual(row["weather"], "Poor")
+        self.assertEqual(row["factors"], 22)
         self.assertEqual(row["friendly_losses"][0]["cf"], "4")
         self.assertNotIn(ground, view.units)
         self.assertTrue(view.undo_counter_action())
@@ -1936,6 +2803,8 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertTrue(carpet_status(view)[1])
 
     def test_decisive_combat_results_stage_losses_retreat_and_advance(self):
+        from game.victory_awards import automatic_awards
+
         view = self.view
         target = view.canonical_hex_key(("Map 8", "FB-QE", 53, 93))
         origin = dict((side, key) for key, side in view.movement_neighbors(target, {}))[0]
@@ -1951,7 +2820,9 @@ class CounterMechanicsTests(unittest.TestCase):
         base = catalog["definitions"]["same-type"]
         base["faces"] = {"front": {"status": "Full strength"}, "back": {"status": "Reduced"}}
         catalog["definitions"] = {
-            "axis": {**base, "nationality": "Germany", "unit_size": "Division"},
+            "axis": {**base, "nationality": "Germany", "unit_size": "Division", "faces": {
+                "front": {"status": "Full strength", "descriptors": ["Motorized"]},
+                "back": {"status": "Reduced", "descriptors": ["Semi Motorized"]}}},
             "regiment": {**base, "nationality": "Germany", "unit_size": "Regiment",
                          "faces": {"front": {"status": "Full strength"}, "back": {"status": "Not applicable"}}},
             "defender": {**base, "nationality": "Soviet Union", "unit_size": "Division"},
@@ -2021,6 +2892,10 @@ class CounterMechanicsTests(unittest.TestCase):
                 entry = view.action_history["entries"][-1]
                 self.assertEqual(entry["kind"], "combat_decisive")
                 self.assertEqual(entry["payload"]["result"], code)
+                if code == "EX":
+                    self.assertEqual([(side, points) for action, category, side, points, _ in automatic_awards(
+                        view, view.action_history["entries"][:view.action_history["cursor"]])
+                        if action == entry["action_id"] and category == "motor_demotion"], [("allied", 5)])
                 if code == "AE":
                     self.assertEqual(view.units[defender]["hex_key"], target)
                     self.assertNotEqual(view.units[division]["hex_key"], origin)
@@ -2312,6 +3187,245 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertTrue(view.redo_counter_action())
         self.assertEqual(set(view.units), {ids[0]})
 
+    def test_voronezh_tank_corps_formation_spends_infantry_and_replays(self):
+        from game.soviet_guards import formation_candidates
+        from rules.soviet_guards import TANK_CORPS_FORMATIONS
+
+        view = self.view
+        recipe = "4tc-formation"
+        site = TANK_CORPS_FORMATIONS[recipe]["site"]
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        base = catalog["definitions"]["same-type"]
+        base.update(nationality="Soviet Union", unit_type="Armour", unit_size="Regiment",
+                    faces={"front": {"status": "Full strength"}, "back": {"status": "Other"}})
+        ratings = {"attack": "5", "defense": "4", "movement": "16"}
+        first, second, corps = ("vassal:133:239665", "vassal:133:239941", "vassal:133:239856")
+        catalog["definitions"][first] = {**base, "designation": "45TB", "ground": {"front": ratings}}
+        catalog["definitions"][second] = {**base, "designation": "47TB", "ground": {"back": ratings}}
+        catalog["definitions"][corps] = {**base, "designation": "4TC", "unit_size": "Division",
+                                         "ground": {"front": {**ratings, "attack": "17", "defense": "15"}}}
+        path.write_text(json.dumps(catalog))
+        view.selected_hex_key = site
+        view.hexes[site] = {**view.movement_hex_record(site), "owner_side": "allied"}
+        a = view.place_counter({"type_id": first, "name": "45TB", "image_path": str(self.image)})
+        b = view.place_counter({"type_id": second, "name": "47TB alternate counter", "image_path": str(self.image)})
+        self.assertEqual(set(formation_candidates(view, recipe)), {a})
+        view.select_unit(b)
+        self.assertTrue(view.flip_selected_counter())
+        self.assertEqual(set(formation_candidates(view, recipe)), {a, b})
+        view.hexes[site]["owner_side"] = "axis"
+        self.assertEqual(formation_candidates(view, recipe), {})
+        view.hexes[site]["owner_side"] = "allied"
+        view.turn_state.update(at_game_turn_start=False, player_turn_index=1, substep_index=1,
+                               game_turn=19, year=1942, month=3, half="II")
+        options = {"theatre": "Barbarossa", "confirmed": True, "ruling": "Reviewed April I assembly."}
+        with self.assertRaisesRegex(ValueError, "dated Guards formation"):
+            convert_guards_formation(view, recipe, [b, a], **options)
+        view.turn_state.update(game_turn=20, month=4, half="I")
+        with self.assertRaisesRegex(ValueError, "needs 1 Infantry SRP"):
+            convert_guards_formation(view, recipe, [b, a], **options)
+        self.assertEqual(set(view.units), {a, b})
+        ground = GroundReplacements(view)
+        basis = {"infantry": "1", "armour": "0", "artillery": "0", "heavy_armour": "0"}
+        ground.receive_production("soviet union", "red army", reference="Fixture Soviet reserve", due=[1942, 4, "I"],
+                                  basis=basis, ruling="Temporary reserve for the April order.")
+        ground.ship_production(("allied", "soviet union", "red army", "national pool"), theatre="Barbarossa", mode="rail",
+                               overseas=False, manifest="Fixture reserve delivery", basis=basis, ruling="Reviewed delivery.")
+        dialog = SovietSpecialDialog(view)
+        dialog.operation.setCurrentIndex(dialog.operation.findData("formation"))
+        dialog.target.setCurrentIndex(dialog.target.findData(recipe))
+        self.assertEqual(dialog.sources.count(), 2)
+        for index in range(dialog.sources.count()):
+            dialog.sources.item(index).setSelected(True)
+        dialog.confirmed.setChecked(True)
+        dialog.ruling.setText(options["ruling"])
+        dialog.record()
+        self.assertEqual(set(view.units), {a})
+        self.assertEqual(view.units[a]["type_id"], corps)
+        scope = ("allied", "soviet union", "red army", "barbarossa")
+        self.assertEqual(ground.ledger()[0][scope]["infantry"], 0)
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(ground.ledger()[0][scope]["infantry"], 1)
+        save = self.root / "voronezh-tank-corps.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertEqual(set(view.units), {a, b})
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual((view.units[a]["type_id"], view.units[a]["hex_key"]), (corps, site))
+        self.assertNotIn(b, view.units)
+        self.assertEqual(ground.ledger()[0][scope]["infantry"], 0)
+
+    def test_southwestern_tank_corps_assemble_within_one_verified_qf_city(self):
+        from game.soviet_guards import formation_candidates
+        from rules.soviet_guards import TANK_CORPS_FORMATIONS, soviet_type_id
+
+        view = self.view
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        base = catalog["definitions"]["same-type"]
+        base.update(nationality="Soviet Union", unit_type="Armour", unit_size="Regiment",
+                    faces={"front": {"status": "Full strength"}})
+        eligible = ("Map 8", "FB-QF", 18, 99)
+        split = ("Map 8", "FB-QF", 20, 99)
+        wrong_sheet = self.key
+        for site in (eligible, split, wrong_sheet):
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": "allied"}
+            view.map_definitions[site] = {"review_status": "Verified", "surface": "Land",
+                                          "terrain": ["Clear"], "settlement": {"type": "Major City"}}
+        order_sites = {
+            "22tc-formation": (eligible, eligible, split),
+            "23tc-formation": (eligible, eligible, wrong_sheet),
+        }
+        for recipe in order_sites:
+            spec = TANK_CORPS_FORMATIONS[recipe]
+            for number in spec["sources"]:
+                catalog["definitions"][soviet_type_id(number)] = {
+                    **base, "designation": number, "ground": {"front": {"attack": "5", "defense": "4", "movement": "16"}},
+                }
+            for number in spec["targets"]:
+                catalog["definitions"][soviet_type_id(number)] = {
+                    **base, "designation": number, "unit_size": "Division",
+                    "ground": {"front": {"attack": "17", "defense": "15", "movement": "16"}},
+                }
+        path.write_text(json.dumps(catalog))
+        view.turn_state.update(at_game_turn_start=False, player_turn_index=1, substep_index=1,
+                               game_turn=20, year=1942, month=4, half="I")
+        ground = GroundReplacements(view)
+        basis = {"infantry": "2", "armour": "0", "artillery": "0", "heavy_armour": "0"}
+        ground.receive_production("soviet union", "red army", reference="Fixture Soviet reserve", due=[1942, 4, "I"],
+                                  basis=basis, ruling="Temporary reserve for the two April orders.")
+        ground.ship_production(("allied", "soviet union", "red army", "national pool"), theatre="Barbarossa", mode="rail",
+                               overseas=False, manifest="Fixture reserve delivery", basis=basis, ruling="Reviewed delivery.")
+        options = {"theatre": "Barbarossa", "confirmed": True, "ruling": "Reviewed assembly in a Soviet city on QF."}
+        scope = ("allied", "soviet union", "red army", "barbarossa")
+        for recipe, sites in order_sites.items():
+            spec = TANK_CORPS_FORMATIONS[recipe]
+            ids = []
+            for number, site in zip(spec["sources"], sites, strict=True):
+                view.selected_hex_key = site
+                ids.append(view.place_counter({"type_id": soviet_type_id(number), "name": number, "image_path": str(self.image)}))
+            if sites[-1] == split:
+                self.assertEqual(set(formation_candidates(view, recipe)), set(ids))
+                expected = "same verified Soviet city"
+            else:
+                self.assertEqual(set(formation_candidates(view, recipe)), set(ids[:2]))
+                expected = "distinct eligible"
+            with self.assertRaisesRegex(ValueError, expected):
+                convert_guards_formation(view, recipe, ids, **options)
+            self.assertTrue(view.undo_counter_action())
+            number = spec["sources"][-1]
+            view.selected_hex_key = eligible
+            ids[-1] = view.place_counter({"type_id": soviet_type_id(number), "name": number, "image_path": str(self.image)})
+            convert_guards_formation(view, recipe, ids, **options)
+            self.assertEqual(view.units[ids[0]]["type_id"], soviet_type_id(spec["targets"][0]))
+            self.assertTrue(all(uid not in view.units for uid in ids[1:]))
+        self.assertEqual(ground.ledger()[0][scope]["infantry"], 0)
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "southwestern-tank-corps.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertEqual(ground.ledger()[0][scope]["infantry"], 1)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(ground.ledger()[0][scope]["infantry"], 0)
+
+    def test_balashikha_tank_corps_enters_reduced_for_half_an_infantry_srp(self):
+        from rules.soviet_guards import TANK_CORPS_FORMATIONS
+
+        view = self.view
+        site = TANK_CORPS_FORMATIONS["2tc-formation"]["site"]
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        base = catalog["definitions"]["same-type"]
+        base.update(nationality="Soviet Union", unit_type="Armour", unit_size="Regiment",
+                    faces={"front": {"status": "Full strength"}, "back": {"status": "Reduced"}})
+        source, target = "vassal:133:239640", "vassal:133:239851"
+        catalog["definitions"][source] = {**base, "designation": "19TB",
+                                         "ground": {"front": {"attack": "5", "defense": "4", "movement": "16"}}}
+        catalog["definitions"][target] = {**base, "designation": "2TC", "unit_size": "Division",
+                                         "ground": {"back": {"attack": "8", "defense": "7", "movement": "16"}}}
+        path.write_text(json.dumps(catalog))
+        view.selected_hex_key = site
+        view.hexes[site] = {**view.movement_hex_record(site), "owner_side": "allied"}
+        uid = view.place_counter({"type_id": source, "name": "19TB", "image_path": str(self.image)})
+        view.turn_state.update(at_game_turn_start=False, player_turn_index=1, substep_index=1,
+                               game_turn=20, year=1942, month=4, half="I")
+        ground = GroundReplacements(view)
+        basis = {"infantry": "1", "armour": "0", "artillery": "0", "heavy_armour": "0"}
+        ground.receive_production("soviet union", "red army", reference="Fixture Soviet reserve", due=[1942, 4, "I"],
+                                  basis=basis, ruling="Temporary reserve for the April order.")
+        ground.ship_production(("allied", "soviet union", "red army", "national pool"), theatre="Barbarossa", mode="rail",
+                               overseas=False, manifest="Fixture reserve delivery", basis=basis, ruling="Reviewed delivery.")
+        convert_guards_formation(view, "2tc-formation", [uid], theatre="Barbarossa", confirmed=True,
+                                 ruling="Reviewed April I assembly at Balashikha.")
+        self.assertEqual((view.units[uid]["type_id"], view.units[uid]["active_face"]), (target, "back"))
+        scope = ("allied", "soviet union", "red army", "barbarossa")
+        self.assertEqual(ground.ledger()[0][scope]["infantry"], Fraction(1, 2))
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(ground.ledger()[0][scope]["infantry"], 1)
+        save = self.root / "reduced-tank-corps.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual((view.units[uid]["type_id"], view.units[uid]["active_face"], view.units[uid]["hex_key"]),
+                         (target, "back", site))
+        self.assertEqual(ground.ledger()[0][scope]["infantry"], Fraction(1, 2))
+
+    def test_dated_guards_rocket_upgrade_uses_both_catalog_orientations_and_replays(self):
+        from game.history_panel import HistoryPanel
+        from game.soviet_guards import formation_candidates
+
+        view = self.view
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        base = catalog["definitions"]["same-type"]
+        base.update(nationality="Soviet Union", unit_type="Rocket Artillery")
+        weak = {"attack": "3", "defense": "1", "movement": "12"}
+        strong = {"attack": "9", "defense": "3", "movement": "12"}
+        direct, reverse = "vassal:133:241327", "vassal:133:241350"
+        catalog["definitions"][direct] = {**base, "designation": "37", "ground": {"front": weak, "back": strong},
+                                          "faces": {"back": {"printed_designation": "37+"}}}
+        catalog["definitions"][reverse] = {**base, "designation": "46+", "ground": {"front": strong, "back": weak}}
+        path.write_text(json.dumps(catalog))
+        battalion = view.place_counter({"type_id": direct, "name": "37", "image_path": str(self.image)})
+        other = view.place_counter({"type_id": reverse, "name": "46", "image_path": str(self.image)})
+        view.select_unit(other)
+        self.assertTrue(view.flip_selected_counter())
+        view.campaign_metadata = {"opening_setup": {"stage": "complete", "fortified_regions": {}}}
+        view.turn_state.update(at_game_turn_start=False, player_turn_index=1, substep_index=1,
+                               game_turn=21, year=1942, month=4, half="II")
+        review = {"theatre": "Barbarossa", "confirmed": True, "ruling": "Reviewed the printed face conversion."}
+        with self.assertRaisesRegex(ValueError, "dated Guards formation"):
+            convert_guards_formation(view, "rocket-37", [battalion], **review)
+        view.turn_state.update(game_turn=22, month=5, half="I")
+        view.select_unit(battalion)
+        self.assertFalse(view.flip_selected_counter())
+        self.assertIn("Special Operations", self.window.statusBar().currentMessage())
+        convert_guards_formation(view, "rocket-37", [battalion], **review)
+        self.assertEqual((view.units[battalion]["type_id"], view.units[battalion]["active_face"],
+                          view.units[battalion]["name"]), (direct, "back", "37+"))
+        self.assertEqual(formation_candidates(view, "rocket-37"), {})
+        with self.assertRaisesRegex(ValueError, "dated Guards formation"):
+            convert_guards_formation(view, "rocket-46", [other], **review)
+        view.turn_state.update(game_turn=23, half="II")
+        convert_guards_formation(view, "rocket-46", [other], **review)
+        self.assertEqual((view.units[other]["type_id"], view.units[other]["active_face"]), (reverse, "front"))
+        self.assertIn("printed p54 / PDF p55", HistoryPanel.event_details(view.action_history["entries"][-1]))
+        self.assertEqual(GroundReplacements(view).ledger()[0], {})
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.units[other]["active_face"], "back")
+        save = self.root / "dated-rocket-upgrade.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual((view.units[other]["type_id"], view.units[other]["active_face"], view.units[other]["hex_key"]),
+                         (reverse, "front", self.key))
+        self.assertEqual(GroundReplacements(view).ledger()[0], {})
+
     def test_partisan_recruitment_allowance_and_rail_raid_replay(self):
         view = self.view
         site = self.key
@@ -2576,7 +3690,7 @@ class CounterMechanicsTests(unittest.TestCase):
 
     def test_barbarossa_victory_scores_dated_events_and_freezes_reviewed_result(self):
         from game.action_history import append_event
-        from rules.barbarossa_victory import VICTORY_EVENT
+        from rules.campaign_victory import VICTORY_EVENT
 
         view = self.view
         view.turn_state.update(year=1942, month=4, half="I", game_turn=20, at_game_turn_start=False)
@@ -2615,11 +3729,370 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertEqual(current_score(view)["totals"], frozen["totals"])
         self.assertEqual(current_score(view)["lines"], [])
 
-    def test_d04_mutual_victory_uses_both_acceptances_and_preserves_terms(self):
-        from game.barbarossa_victory_dialog import BarbarossaVictoryDialog
+    def test_d04_setup_ownership_changes_do_not_award_capture_or_liberation(self):
+        source, target, attacker, _ = self.prepare_ground_overrun("movement_ground_and_air")
+        view = self.view
+        options = {"confirmed": True, "ruling": "Temporary reviewed city and Donbas bonus footprints under C16."}
+        record_victory(view, "objective", name="Fixture city", sites=[target], kind="city_port", **options)
+        record_victory(view, "objective", name="donbas", sites=[target], kind="capture", **options)
+
+        def capture_bonuses():
+            return [(side, points) for name, side, points in current_score(view)["lines"]
+                    if name.startswith("Capture bonus · Donbas")]
+
+        view.selected_hex_key = target
+        view.set_selected_hex_owner("axis")
+        self.assertEqual(capture_bonuses(), [])
+        self.assertIn(("Fixture city", "Axis", 30), current_score(view)["lines"])
+        view.set_selected_hex_owner("allied")
+        self.assertIn(("Fixture city", "Allied", 0), current_score(view)["lines"])
+
+        view.selected_hex_key = source
+        view.select_unit(attacker)
+        self.resolve_overrun_in_app(target=target)
+        self.assertEqual(view.hexes[target]["owner_side"], "axis")
+        self.assertEqual(capture_bonuses(), [("Axis", 40)])
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(capture_bonuses(), [])
+        view.select_unit(None)
+        save = self.root / "d04-named-capture-versus-setup-edit.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertEqual(capture_bonuses(), [])
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(capture_bonuses(), [("Axis", 40)])
+
+        path = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalog = json.loads(path.read_text())
+        armour = catalog["definitions"]["same-type"]
+        catalog["definitions"]["liberator"] = {**armour, "nationality": "Soviet Union", "ground": {
+            **armour["ground"], "front": {**armour["ground"]["front"], "attack": "60"},
+        }}
+        path.write_text(json.dumps(catalog))
+        view.selected_hex_key = source
+        view.set_selected_hex_owner("allied")
+        liberator = view.place_counter({"type_id": "liberator", "name": "Fixture liberator", "image_path": str(self.image)})
+        while (phasing_side(view.turn_state), view.movement_window()[2]) != ("allied", "movement_ground_and_air"):
+            view.turn_state = advance_turn_state(view.turn_state)
+        view.set_ground_supply(liberator, "Offensive")
+        if attacker in view.units:
+            view.set_ground_supply(attacker, "General")
+        view.select_unit(liberator)
+        self.resolve_overrun_in_app(target=target)
+        self.assertIn(("Fixture city", "Allied", 35), current_score(view)["lines"])
+        self.assertCountEqual(capture_bonuses(), [("Axis", 40), ("Allied", 40)])
+
+    def test_d04_great_city_reopened_supply_scores_once_and_replays(self):
+        from game.campaign_victory import current_score, record_victory
+        from game.campaign_victory_dialog import CampaignVictoryDialog
+        from game.national_supply import record_source_roster
 
         view = self.view
-        dialog = BarbarossaVictoryDialog(view, self.window)
+        source, gap, city = [view.canonical_hex_key(("Map 5", "HP-A", 10, row)) for row in range(39, 42)]
+        for key in (source, gap, city):
+            view.map_definitions[key] = {
+                "review_status": "Verified", "terrain": ["Clear"], "weather_zone": "CC", "surface": "Land",
+                "transport_review_status": "Verified", "starting_nation": "Soviet Union",
+                "hexsides": {str(side): {"waterway": "None", "escarpment": "Absent", "high_mountain": "Absent"}
+                            for side in range(6)},
+            }
+            view.hexes[key] = {**view.movement_hex_record(key), "owner_side": "axis" if key == gap else "allied"}
+        view.map_definitions[source]["settlement"] = {"type": "Great City", "name": "National Supply Centre"}
+        view.map_definitions[city]["settlement"] = {"type": "Great City", "name": "Isolated City"}
+        for index, (a, b) in enumerate(((source, gap), (gap, city))):
+            view.transport_segments[f"city rail {index}"] = {"source_key": a, "target_key": b, "type": "Broad Gauge High Cap RR"}
+        self.prepare_movement_phase()
+        view.turn_state.update(game_turn=38, year=1943, month=1, half="I")
+        record_source_roster(view, "Soviet Union", [{"name": "National Supply Centre", "site": source, "size": "Great City",
+                                                     "capital": True, "designated": True}],
+                             gauge="broad", complete=True, required_peers=0, citation="Temporary national source fixture.")
+        view.selected_hex_key = city
+        options = {"confirmed": True, "ruling": "Reviewed the city's ownership, isolation and overland supply route."}
+        with self.assertRaisesRegex(ValueError, "Record the city's isolation"):
+            record_victory(view, "reopen_city", supply_source=source, **options)
+        record_victory(view, "isolate_city", **options)
+        event_id = view.action_history["entries"][-1]["action_id"]
+        with self.assertRaisesRegex(ValueError, "lacks a verified General Supply route"):
+            record_victory(view, "reopen_city", supply_source=source, **options)
+        view.selected_hex_key = gap
+        view.set_selected_hex_owner("allied")
+        view.selected_hex_key = city
+        dialog = CampaignVictoryDialog(view, self.window)
+        self.addCleanup(dialog.close)
+        dialog.operation.setCurrentIndex(dialog.operation.findData("reopen_city"))
+        dialog.supply_source.setText(view.mapped_hex_reference(source))
+        dialog.supply_nation.setCurrentIndex(dialog.supply_nation.findData("Soviet Union"))
+        dialog.ruling.setText(options["ruling"])
+        dialog.confirmed.setChecked(True)
+        dialog.record()
+        self.assertIn("Victory review recorded", dialog.feedback.text())
+        row = view.action_history["entries"][-1]["payload"]
+        self.assertEqual(row["isolation_id"], event_id)
+        credit = [(label, side, vp) for label, side, vp in current_score(view)["lines"] if "Reopened supply to" in label]
+        self.assertEqual([(side, vp) for _, side, vp in credit], [("Allied", 100)])
+        with self.assertRaisesRegex(ValueError, "still reaches"):
+            record_victory(view, "isolate_city", **options)
+        with self.assertRaisesRegex(ValueError, "Record the city's isolation"):
+            record_victory(view, "reopen_city", supply_source=source, **options)
+        self.assertTrue(view.undo_counter_action())
+        self.assertFalse(any("Reopened supply to" in label for label, _, _ in current_score(view)["lines"]))
+        save = self.root / "great-city-relief.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertIn(credit[0], current_score(view)["lines"])
+        reference = view.action_history["entries"][view.action_history["cursor"] - 1]["action_id"]
+        with self.assertRaisesRegex(ValueError, "already scores automatically"):
+            record_victory(view, "award", category="reopen_great_city", side="allied", quantity=1,
+                           reference=reference, **options)
+
+    def test_d04_volga_cut_requires_an_open_corridor_and_durable_occupation(self):
+        from game.campaign_victory import current_score, record_victory
+        from game.campaign_victory_dialog import CampaignVictoryDialog
+        from game.territory import TerritoryReview
+
+        view = self.view
+        self.prepare_movement_phase()
+        a = view.canonical_hex_key(("Map 5", "HP-A", 10, 40))
+        neighbors = dict(view.movement_neighbors(a, {}))
+        b, direction = next(iter(neighbors.items()))
+        c = next(key for key, side in neighbors.items() if (side - direction) % 6 == 1)
+        claimant = next(key for key in neighbors if key not in (b, c))
+        for bank in (a, b, c, claimant):
+            view.map_definitions[bank] = {"review_status": "Verified", "terrain": ["Clear"], "weather_zone": "CC",
+                                          "surface": "Land", "transport_review_status": "Verified", "hexsides": {}}
+            view.hexes[bank] = {**view.movement_hex_record(bank), "owner_side": "axis" if bank == claimant else "allied"}
+        view.map_definitions[b]["settlement"] = {"type": "Major City", "name": "Astrakhan"}
+        view.map_definitions[c]["settlement"] = {"type": "Great City", "name": "Moscow"}
+        options = {"confirmed": True, "ruling": "The fixture connects the two cities by the reviewed navigation corridor."}
+        view.selected_hex_key = a
+        with self.assertRaisesRegex(ValueError, "before recording a cut"):
+            record_victory(view, "cut_volga", side="allied", **options)
+        with self.assertRaisesRegex(ValueError, "continuous verified navigation"):
+            record_victory(view, "review_volga", side="allied", sites=(b, c), **options)
+        for bank in (b, c):
+            view.map_definitions[a]["hexsides"][str(neighbors[bank])] = {"waterway": "Major River", "navigation": "Navigable"}
+        dialog = CampaignVictoryDialog(view, self.window)
+        self.addCleanup(dialog.close)
+        dialog.operation.setCurrentIndex(dialog.operation.findData("review_volga"))
+        dialog.side.setCurrentIndex(dialog.side.findData("allied"))
+        dialog.sites.setText(", ".join(view.mapped_hex_reference(bank) for bank in (b, c)))
+        dialog.ruling.setText(options["ruling"])
+        dialog.confirmed.setChecked(True)
+        dialog.record()
+        self.assertIn("Victory review recorded", dialog.feedback.text())
+        view.set_selected_hex_owner("axis")
+        with self.assertRaisesRegex(ValueError, "newly captured in play"):
+            record_victory(view, "cut_volga", side="allied", **options)
+        self.assertTrue(view.undo_counter_action())
+        TerritoryReview(view).apply_isolation(a, owner_can_trace=False, claimant_endpoint=view.mapped_hex_reference(claimant),
+                                              ruling="Reviewed Allied isolation at the river bend.")
+        b_to_c = dict(view.movement_neighbors(b, {}))[c]
+        alternate = view.map_definitions[b]["hexsides"]
+        alternate[str(b_to_c)] = {"waterway": "Minor River", "navigation": "Navigable"}
+        with self.assertRaisesRegex(ValueError, "alternate river path"):
+            record_victory(view, "cut_volga", side="allied", **options)
+        del alternate[str(b_to_c)]
+        dialog.operation.setCurrentIndex(dialog.operation.findData("cut_volga"))
+        dialog.confirmed.setChecked(True)
+        dialog.record()
+        self.assertIn("Victory review recorded", dialog.feedback.text())
+        credit = [line for line in current_score(view)["lines"] if "Volga corridor severed" in line[0]]
+        self.assertEqual([(side, points) for _, side, points in credit], [("Axis", 20)])
+        with self.assertRaisesRegex(ValueError, "before recording a cut"):
+            record_victory(view, "cut_volga", side="allied", **options)
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "volga-corridor.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertIn(credit[0], current_score(view)["lines"])
+
+    def test_s02_ground_transport_has_no_exchange_strength_but_retains_armour_replacement_cost(self):
+        from rules.combat_odds import printed_ground_strength
+        from rules.movement import classify_campaign_movement
+        from rules.turn_sequence import unit_stacking_points
+
+        view = self.view
+        source, target, attacker, defender = self.prepare_ground_overrun("movement_ground_and_air")
+        path = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalog = json.loads(path.read_text())
+        transport = {**catalog["definitions"]["defender"], "unit_type": "Transport", "unit_size": "Brigade",
+                     "service": "Red Army", "ground": {"front": {"printed_rating": "2", "movement": "8"}}}
+        catalog["definitions"]["transport"] = transport
+        path.write_text(json.dumps(catalog))
+        self.assertEqual(unit_stacking_points(transport)["value"], "0")
+        self.assertEqual(unit_stacking_points(transport, for_transport=True)["value"], "2")
+        self.assertEqual(printed_ground_strength(transport, "front", attacking=False), 0)
+        view.select_unit(None)
+        view.selected_hex_key = target
+        uid = view.place_counter({"type_id": "transport", "name": "Ground transport", "image_path": str(self.image)})
+        traits = classify_campaign_movement(transport, view.units[uid], active_face="front")["value"]
+        self.assertTrue(traits["is_motorised"] and traits["is_support_unit"])
+        view.selected_hex_key = source
+        view.select_unit(attacker)
+        self.resolve_overrun_in_app()
+        self.assertNotIn(defender, view.units)
+        self.assertNotIn(uid, view.units)
+        losses = GroundReplacements(view).losses(side="allied", include_current=True)
+        casualty = next(loss for (_, unit_id), loss in losses.items() if unit_id == uid)
+        self.assertEqual(casualty["actual"], "2")
+        self.assertEqual(casualty["price"]["armour"], 2)
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "ground-transport-overrun.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertNotIn(uid, view.units)
+
+    def test_d04_each_supply_terminal_capture_scores_once_with_replacement_between_captures(self):
+        from game.campaign_victory import capturable_terminals, current_score, record_victory
+        from game.campaign_victory_dialog import CampaignVictoryDialog
+        from game.combat_sequence import isolation_subjects, record_order
+        from game.ground_replacements import GroundReplacements
+        from game.supply_distribution import replace_supply_terminal
+        from game.supply_profiles import record_profile
+        from game.turn_handoff import review_end
+        from rules.turn_sequence import phasing_side
+
+        source, site, attacker, _ = self.prepare_ground_overrun("movement_ground_and_air")
+        view = self.view
+        catalog_path = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalog = json.loads(catalog_path.read_text())
+        catalog["definitions"]["terminal"] = {
+            **catalog["definitions"]["defender"], "unit_type": "Supply Terminal", "unit_size": "Brigade",
+            "service": "Red Army",
+            "ground": {"front": {"printed_rating": "ST"}, "back": {"printed_rating": "OP"}},
+        }
+        catalog_path.write_text(json.dumps(catalog))
+        view.select_unit(None)
+        view.selected_hex_key = site
+        terminal = view.place_counter({"type_id": "terminal", "name": "Soviet terminal", "image_path": str(self.image)})
+        options = {"confirmed": True, "ruling": "Reviewed stationary supply equipment at the overrun hex."}
+        with self.assertRaisesRegex(ValueError, "hex captured in play"):
+            record_victory(view, "capture_terminal", terminal_id=terminal, **options)
+        view.selected_hex_key = source
+        view.select_unit(attacker)
+        self.resolve_overrun_in_app()
+        view.select_unit(None)
+        view.selected_hex_key = site
+        self.assertEqual(set(capturable_terminals(view)), {terminal})
+        present = terminal in view.units
+        dialog = CampaignVictoryDialog(view, self.window)
+        self.addCleanup(dialog.close)
+        dialog.operation.setCurrentIndex(dialog.operation.findData("capture_terminal"))
+        self.assertEqual(dialog.terminal.currentData(), terminal)
+        dialog.ruling.setText(options["ruling"])
+        dialog.confirmed.setChecked(True)
+        dialog.record()
+        self.assertIn("Victory review recorded", dialog.feedback.text())
+        self.assertNotIn(terminal, view.units)
+        credit = [(label, side, vp) for label, side, vp in current_score(view)["lines"] if "Captured Supply Terminal" in label]
+        self.assertEqual([(side, vp) for _, side, vp in credit], [("Axis", 20)])
+        with self.assertRaisesRegex(ValueError, "hex captured in play"):
+            record_victory(view, "capture_terminal", terminal_id=terminal, **options)
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(terminal in view.units, present)
+        self.assertFalse(any("Captured Supply Terminal" in label for label, _, _ in current_score(view)["lines"]))
+        save = self.root / "captured-supply-terminal.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertNotIn(terminal, view.units)
+        self.assertIn(credit[0], current_score(view)["lines"])
+
+        second_site = next(key for key, _ in view.movement_neighbors(site, {}) if key != source)
+        self.review_attack_fixture(second_site, site)
+        view.hexes[second_site] = {**view.movement_hex_record(second_site), "owner_side": "allied"}
+        clear_side = dict.fromkeys(("high_mountain", "relief", "waterway", "escarpment",
+                                    "coastal_cliff", "fortification"), "None")
+        view.map_definitions[second_site].update(
+            surface="Mixed land/water", transport_review_status="Verified", port={"type": "Large Port"},
+            port_component_verification_source="Temporary port fixture.",
+            settlement={"name": "Replacement city", "type": "Small City"},
+            hexsides={str(i): clear_side.copy() for i in range(6)},
+        )
+
+        def advance_to(side, step):
+            for _ in range(200):
+                if (phasing_side(view.turn_state), view.movement_window()[2]) == (side, step):
+                    return
+                if view.turn_state["at_game_turn_start"] and not view.turn_state["weather_determined"]:
+                    view.roll_turn_weather(manual_faces=[5, 1])
+                if view.movement_window()[2] == "end_player_turn":
+                    review_end(view, options["ruling"])
+                self.advance_reviewed_fixture()
+            self.fail(f"Fixture did not reach {side} {step}")
+
+        advance_to("allied", "initial_administration")
+        nation, service, theatre = "soviet union", "red army", "barbarossa"
+        ruling = options["ruling"]
+        record_profile(view, nation, "allied", second_site, "qm", ruling=ruling)
+        ground = GroundReplacements(view)
+        basis = {"infantry": "0", "armour": "1", "artillery": "0", "heavy_armour": "0"}
+        due = [view.turn_state[key] for key in ("year", "month", "half")]
+        ground.receive_production(nation, service, reference="Fixture replacement reserve", due=due,
+                                  basis=basis, ruling=ruling)
+        ground.ship_production(("allied", nation, service, "national pool"), theatre=theatre, mode="rail",
+                               overseas=False, manifest="Fixture shipment", basis=basis, ruling=ruling)
+        view.record_supply_logistics(nation, second_site, "receipt", lp_thirds=3)
+        replace_supply_terminal(view, nation, second_site, terminal, ("allied", nation, service, theatre))
+        self.assertEqual(view.units[terminal]["hex_key"], second_site)
+        view.selected_hex_key = site
+        with self.assertRaisesRegex(ValueError, "hex captured in play"):
+            record_victory(view, "capture_terminal", terminal_id=terminal, **options)
+
+        view.selected_hex_key = second_site
+        second_defender = view.place_counter({"type_id": "defender", "name": "Second defender",
+                                              "image_path": str(self.image)})
+        view.set_ground_supply(second_defender, "General")
+        advance_to("axis", "combat_declare_all_attacks")
+        view.set_ground_supply(attacker, "Offensive")
+        view.selected_hex_key = view.units[attacker]["hex_key"]
+        view.select_unit(attacker)
+        view.declare_selected_ground_attack(second_site)
+        attack, = pending_ground_attacks(view.turn_state)
+        attack_id = attack["attack_id"]
+        record_order(view, "supply", "axis", attack_id=attack_id, ruling=ruling)
+        view.advance_turn_phase()
+        for side in ("axis", "allied"):
+            record_order(view, "seal", side)
+        view.advance_turn_phase()
+        for side in ("axis", "allied"):
+            findings = dict.fromkeys(isolation_subjects(view, attack, side, "axis"), "LOS")
+            record_order(view, "isolation", side, attack_id=attack_id, findings=findings, ruling=ruling)
+        view.advance_turn_phase()
+        plan = view.plan_decisive_combat(attack_id, "DA")
+        eliminations = {uid: "eliminate" for uid in (terminal, second_defender)}
+        required = view.stage_decisive_eliminations(plan, eliminations)
+        view.finish_decisive_plan(plan, required, {})
+        view.apply_combat_retreat(plan, advance_ids=[attacker])
+        view.select_unit(None)
+        view.selected_hex_key = second_site
+        self.assertEqual(set(capturable_terminals(view)), {terminal})
+        record_victory(view, "capture_terminal", terminal_id=terminal, **options)
+        self.assertNotIn(terminal, view.units)
+        self.assertEqual(sum(vp for label, _, vp in current_score(view)["lines"] if "Captured Supply Terminal" in label), 40)
+        with self.assertRaisesRegex(ValueError, "hex captured in play"):
+            record_victory(view, "capture_terminal", terminal_id=terminal, **options)
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual([vp for label, _, vp in current_score(view)["lines"] if "Captured Supply Terminal" in label], [20])
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(sum(vp for label, _, vp in current_score(view)["lines"] if "Captured Supply Terminal" in label), 40)
+
+    def test_d04_mutual_victory_uses_both_acceptances_and_preserves_terms(self):
+        from game.campaign_victory_dialog import CampaignVictoryDialog
+
+        view = self.view
+        dialog = CampaignVictoryDialog(view, self.window)
         dialog.operation.setCurrentIndex(dialog.operation.findData("agreed"))
         dialog.winner.setCurrentIndex(dialog.winner.findData("allied"))
         dialog.terms.setText("Kerch rehearsal · Allied victory for holding the agreed objective.")
@@ -2915,6 +4388,124 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertTrue(view.undo_counter_action())
         self.assertIn(in_port, view.units)
 
+    def test_s02_siilasvuo_supports_finnish_defence_from_an_adjacent_corps_hq(self):
+        view, target = self.view, self.key
+        origin, command_site = [site for site, _ in view.movement_neighbors(target, {})][:2]
+        self.review_attack_fixture(target, origin, command_site)
+        for site, side in ((origin, "allied"), (target, "axis"), (command_site, "axis")):
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": side}
+        path = self.write_definition()
+        catalogue = json.loads(path.read_text())
+        attacker_type = catalogue["definitions"]["same-type"]
+        attacker_type.update(nationality="Soviet Union", unit_type="Infantry", unit_size="Regiment")
+        attacker_type["ground"]["front"].update(format="Combined combat strength / movement", combat_strength="8")
+        catalogue["definitions"]["finn"] = {**attacker_type, "nationality": "Finland"}
+        catalogue["definitions"]["hq"] = {**catalogue["definitions"]["finn"], "unit_type": "Corps HQ"}
+        catalogue["definitions"]["vassal:133:237881"] = {**catalogue["definitions"]["finn"], "counter_category": "Commander",
+            "unit_type": "Commander", "commander": {"front": {"defense_cev": "+0.1"}}}
+        path.write_text(json.dumps(catalogue))
+        view.selected_hex_key = target
+        view.place_counter({"type_id": "finn", "name": "Finnish regiment", "image_path": str(self.image)})
+        view.selected_hex_key = command_site
+        hq = view.place_counter({"type_id": "hq", "name": "Finnish Corps HQ", "image_path": str(self.image)})
+        view.place_counter({"type_id": "vassal:133:237881", "name": "Siilasvuo", "image_path": str(self.image)})
+        view.selected_hex_key = origin
+        attacker = self.place()
+        while phasing_side(view.turn_state) != "allied" or view.movement_window()[2] != "combat_declare_all_attacks":
+            view.turn_state = advance_turn_state(view.turn_state)
+        view.select_unit(attacker)
+        view.declare_selected_ground_attack(target)
+        while view.movement_window()[2] != "combat_resolution":
+            view.turn_state = advance_turn_state(view.turn_state)
+
+        def preview():
+            attack, = pending_ground_attacks(view.turn_state)
+            return view.ground_combat_factors(attack, edges=view.ground_attacker_edges(attack), assume_full_supply=True)
+
+        with patch.object(view, "evaluate_hex_weather", return_value={"value": {
+                "weather": "G", "temperature": "C", "frozen_tier": 0, "combat_drm": 0}}):
+            supported = preview()
+            self.assertTrue(any("defensive CEV from Siilasvuo" in detail for detail in supported.details))
+            with patch.dict(view.units[hq], entrained=True):
+                unsupported = preview()
+            self.assertEqual(supported.defence - unsupported.defence, Fraction(4, 5))
+            with patch.dict(view.units[hq], hex_key=target):
+                self.assertEqual(preview().defence, unsupported.defence)
+            view.select_unit(None)
+            save = self.root / "s02-siilasvuo-defence.json"
+            view.save_campaign(save)
+            with patch.object(view, "load_campaign", side_effect=self.load_maps):
+                view.load_campaign_save(save, self.root)
+            self.assertEqual(preview(), supported)
+
+    def test_s02_mannerheim_defence_bonus_rechecks_the_shared_finnish_loc(self):
+        from game.national_supply import record_source_roster
+
+        view = self.view
+        sites, _ = self.setup_rail_corridor()
+        source, command_site, target = sites[1], sites[9], sites[-3]
+        origin = next(key for key, _ in view.movement_neighbors(target, {}) if key not in sites)
+        self.review_attack_fixture(target, origin)
+        for site in sites:
+            view.map_definitions[site]["starting_nation"] = "Finland"
+        for link in view.transport_segments.values():
+            link["type"] = "Broad Gauge High Cap RR"
+        view.hexes[origin] = {**view.movement_hex_record(origin), "owner_side": "allied"}
+        record_source_roster(view, "Finland", [{"site": source, "name": "Reviewed Finnish national source", "size": "Great City",
+                                               "capital": True, "designated": True}], required_peers=0,
+                             gauge="broad", complete=True, citation="Deterministic Finnish LOC fixture.")
+        path = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalogue = json.loads(path.read_text())
+        unit = catalogue["definitions"]["same-type"]
+        unit["ground"]["front"].update(format="Combined combat strength / movement", combat_strength="8")
+        finn = {**unit, "nationality": "Finland"}
+        catalogue["definitions"]["finn"] = finn
+        catalogue["definitions"]["army-hq"] = {**finn, "unit_type": "Army HQ"}
+        catalogue["definitions"]["enemy"] = {**unit, "nationality": "Soviet Union"}
+        back = self.root / "mannerheim-fixture-back.png"
+        back.write_bytes(self.image.read_bytes())
+        mid = "vassal:133:237880"
+        catalogue["definitions"][mid] = {**finn, "counter_category": "Commander", "unit_type": "Commander",
+            "back_image": str(back), "back_appearance": "Printed image", "commander": {"back": {"defense_cev": "+0.5"}}}
+        path.write_text(json.dumps(catalogue))
+        view.selected_hex_key = command_site
+        view.place_counter({"type_id": "army-hq", "name": "Finnish Army HQ", "image_path": str(self.image)})
+        leader = view.place_counter({"type_id": mid, "name": "Mannerheim", "image_path": str(self.image)})
+        view.select_unit(leader)
+        self.assertTrue(view.flip_selected_counter())
+        self.assertTrue(view.undo_counter_action())
+        self.assertTrue(view.redo_counter_action())
+        view.selected_hex_key = target
+        defender = view.place_counter({"type_id": "finn", "name": "Finnish defenders", "image_path": str(self.image)})
+        view.selected_hex_key = origin
+        attacker = view.place_counter({"type_id": "enemy", "name": "Soviet attack force", "image_path": str(self.image)})
+        while phasing_side(view.turn_state) != "allied" or view.movement_window()[2] != "combat_declare_all_attacks":
+            view.turn_state = advance_turn_state(view.turn_state)
+        view.select_unit(attacker)
+        view.declare_selected_ground_attack(target)
+        while view.movement_window()[2] != "combat_resolution":
+            view.turn_state = advance_turn_state(view.turn_state)
+        trace = view.trace_registered_supply(defender)
+        self.assertIn(command_site, trace.loc_path, trace.report)
+
+        def preview():
+            attack, = pending_ground_attacks(view.turn_state)
+            return view.ground_combat_factors(attack, edges=view.ground_attacker_edges(attack), assume_full_supply=True)
+
+        supported = preview()
+        self.assertTrue(any("defensive CEV from Mannerheim" in detail for detail in supported.details))
+        cut_link = view.transport_segments.pop(6)
+        try:
+            self.assertEqual(supported.defence - preview().defence, 4)
+        finally:
+            view.transport_segments[6] = cut_link
+        view.select_unit(None)
+        save = self.root / "s02-mannerheim-loc.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertEqual(preview(), supported)
+
     def test_d02_finnish_foot_infantry_uses_motorised_pursuit_allowance(self):
         view = self.view
         path = self.write_definition()
@@ -3044,8 +4635,291 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertEqual(groups.states()[fleet]["members"], [romanian, german])
         self.assertNotIn(allied, groups.states())
 
+    def test_d04_romanian_warship_prize_reuses_original_roll_and_damage(self):
+        from game.defection_prizes import pending_defection_prizes, record_defection_prize
+        from game.port_capture_dialog import PortCaptureDialog
+        from game.romanian_defection import record_romanian_instability, record_romanian_peace
+
+        view, objectives = self.view, self.key
+        port = next(iter(view.movement_neighbors(objectives, {})))[0]
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        ship_type = catalog["definitions"]["same-type"]
+        ship_type.update(counter_category="Naval unit", unit_type="Destroyer", nationality="Romania",
+                         naval={"front": {"ship_type": "DD", "tactical_speed": "7", "protection": "5"}})
+        catalog["definitions"]["western"] = {**ship_type, "nationality": "United Kingdom", "counter_category": "Ground unit",
+            "unit_type": "Infantry", "ground": {"front": {"format": "Combined combat strength / movement", "combat_strength": "70", "movement": "4"}}}
+        path.write_text(json.dumps(catalog))
+        view.map_definitions[objectives].update(surface="Land", starting_nation="Romania", transport_review_status="Verified")
+        view.map_definitions[port].update(surface="Mixed land/water", port={"type": "General Port"},
+                                          port_component_verification_source="Temporary port evidence.")
+        for site in (objectives, port):
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": "axis"}
+        view.selected_hex_key = objectives
+        view.place_counter({"type_id": "western", "name": "Western Allied force", "image_path": str(self.image)})
+        view.selected_hex_key = port
+        first, second = None, None
+        for name, hits in (("Recoverable destroyer", 1), ("Damaged destroyer", 2)):
+            uid = view.place_counter({"type_id": "same-type", "name": name, "image_path": str(self.image)})
+            view.units[uid]["naval_hits"] = hits
+            view.action_history["entries"][-1]["after"]["naval_hits"] = hits
+            if first is None:
+                first = uid
+            else:
+                second = uid
+        view.turn_state.update(year=1943, month=1, half="I", game_turn=38, at_game_turn_start=True)
+        record_romanian_instability(view, romanian_cf="46", axis_isolated_sp="0", ruling="Reviewed losses.")
+        peace = record_romanian_peace(view, basis="western", decision="demand", sites=[objectives], decision_faces=[5],
+                                      unit_faces=[6, 6], ruling="Reviewed Western combat factors and Romanian defection.")
+        self.assertEqual(peace["dispositions"][first]["result"], "captured")
+        self.assertEqual(set(pending_defection_prizes(view.action_history["entries"])), {first, second})
+        self.assertNotIn(first, view.units)
+        view.selected_hex_key = objectives
+        with self.assertRaisesRegex(ValueError, "original reviewed port"):
+            record_defection_prize(view, first, ruling="Wrong port.")
+        view.selected_hex_key = port
+        view.set_selected_hex_owner("allied")
+        view.set_selected_hex_owner("axis")
+        with self.assertRaisesRegex(ValueError, "stayed Axis-held"):
+            record_defection_prize(view, first, ruling="The port changed hands twice.")
+        self.assertTrue(view.undo_counter_action())
+        self.assertTrue(view.undo_counter_action())
+        dialog = PortCaptureDialog(view, self.window)
+        self.addCleanup(dialog.close)
+        dialog.operation.setCurrentIndex(dialog.operation.findData("defection_prize"))
+        dialog.defection_prize.setCurrentIndex(dialog.defection_prize.findData(first))
+        dialog.evidence.setText("The reviewed original port stayed Axis-held.")
+        with patch.object(view.dice_service, "roll", side_effect=AssertionError("Prize recovery must use the capture roll.")):
+            dialog.apply()
+            self.assertIn("entered Axis service", dialog.feedback.text())
+            self.assertEqual(view.units[first]["naval_hits"], 2.5)
+            self.assertEqual(view.campaign_unit_side(ship_type, view.units[first]), "axis")
+            record_defection_prize(view, second, ruling="Original Axis-held port. Review cumulative damage.")
+            self.assertNotIn(second, view.units)
+            with self.assertRaisesRegex(ValueError, "unresolved captured warship"):
+                record_defection_prize(view, first, ruling="Already resolved.")
+        for _ in range(2):
+            self.assertTrue(view.undo_counter_action())
+        self.assertNotIn(first, view.units)
+        save = self.root / "defection-prizes.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        for _ in range(2):
+            self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[first]["naval_hits"], 2.5)
+        self.assertNotIn(second, view.units)
+
+    def test_d04_romanian_port_escape_uses_recorded_rolled_orders_and_sea_zone(self):
+        from game.defection_escape import record_defection_escape
+        from game.port_capture_dialog import PortCaptureDialog
+        from game.romanian_defection import record_romanian_instability, record_romanian_peace
+
+        view, objectives = self.view, self.key
+        port, water, wrong = [site for site, _ in list(view.movement_neighbors(objectives, {}))[:3]]
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        ship_type = catalog["definitions"]["same-type"]
+        ship_type.update(counter_category="Naval unit", unit_type="Destroyer", nationality="Romania",
+                         naval={"front": {"ship_type": "DD", "tactical_speed": "7", "protection": "4"}})
+        catalog["definitions"]["western"] = {**ship_type, "nationality": "United Kingdom", "counter_category": "Ground unit",
+            "unit_type": "Infantry", "ground": {"front": {"format": "Combined combat strength / movement", "combat_strength": "70", "movement": "4"}}}
+        path.write_text(json.dumps(catalog))
+        view.map_definitions[objectives].update(surface="Land", starting_nation="Romania", transport_review_status="Verified")
+        view.map_definitions[port].update(surface="Mixed land/water", port={"type": "General Port"},
+                                          port_component_verification_source="Temporary port evidence.")
+        view.selected_hex_key = objectives
+        view.place_counter({"type_id": "western", "name": "Western Allied force", "image_path": str(self.image)})
+        for site in (objectives, port):
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": "axis"}
+        view.selected_hex_key = port
+        ships = [view.place_counter({"type_id": "same-type", "name": name, "image_path": str(self.image)})
+                 for name in ("Group lead", "Group wing", "Independent destroyer")]
+        while view.movement_window()[2] != "movement_naval_segments":
+            view.turn_state = advance_turn_state(view.turn_state)
+        groups, routes = NavalTaskGroups(view), NavalRoutes(view)
+        routes.record("Alpha", ruling="Reviewed port anchor.")
+        fleet = groups.form(ships[:2], "Romanian destroyers", 15, "Reviewed group.")
+        for site, zone in ((water, "Alpha"), (wrong, "Bravo")):
+            view.map_definitions[site].update(surface="Water", terrain=["Lake/Sea"], terrain_review_status="Verified")
+            view.hexes[site] = view.movement_hex_record(site)
+            view.selected_hex_key = site
+            routes.record(zone, ruling="Reviewed open-water anchor.")
+        view.turn_state.update(year=1943, month=1, half="I", game_turn=38, at_game_turn_start=True)
+        record_romanian_instability(view, romanian_cf="46", axis_isolated_sp="0", ruling="Reviewed losses.")
+        peace = record_romanian_peace(view, basis="western", decision="demand", sites=[objectives], decision_faces=[5],
+                                      unit_faces=[5, 5, 5], ruling="Reviewed Western combat factors and Romanian defection.")
+        self.assertEqual(set(peace["pending_separation"]), set(ships))
+        self.assertEqual(groups.group_side(fleet), "allied")
+        view.selected_hex_key = port
+        with self.assertRaisesRegex(ValueError, "same printed sea zone"):
+            record_defection_escape(view, ships[0], wrong, escape_fuel=0, ruling="Wrong sea zone.")
+        dialog = PortCaptureDialog(view, self.window)
+        self.addCleanup(dialog.close)
+        dialog.operation.setCurrentIndex(dialog.operation.findData("defection_escape"))
+        self.assertEqual(dialog.anchor.itemData(1), water)
+        dialog.anchor.setCurrentIndex(1)
+        dialog.defection_escape.setCurrentIndex(dialog.defection_escape.findData(ships[0]))
+        dialog.evidence.setText("Reviewed the existing group's offshore escape.")
+        with patch.object(view.dice_service, "roll", side_effect=AssertionError("Escape must use the original roll.")):
+            dialog.apply()
+            self.assertIn("escaped to their reviewed sea zone", dialog.feedback.text())
+            self.assertEqual(groups.states()[fleet]["fuel"], 15)
+            self.assertFalse(groups.states()[fleet]["port"])
+            row = record_defection_escape(view, ships[-1], water, escape_fuel=8, ruling="Reviewed independent fuel balance.")
+            independent = row["group_id"]
+            self.assertEqual(groups.states()[independent]["fuel"], 8)
+            self.assertEqual(groups.group_side(independent), "allied")
+        self.assertTrue(all(view.units[uid]["hex_key"] == water for uid in ships))
+        for _ in range(2):
+            self.assertTrue(view.undo_counter_action())
+        self.assertTrue(all(view.units[uid]["hex_key"] == port for uid in ships))
+        save = self.root / "defection-port-escape.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        for _ in range(2):
+            self.assertTrue(view.redo_counter_action())
+        self.assertTrue(all(view.units[uid]["hex_key"] == water for uid in ships))
+        self.assertEqual(groups.states()[fleet]["fuel"], 15)
+        self.assertEqual(groups.states()[independent]["site"], list(water))
+        from game.movement_sequence import orders, record_order
+        from rules.naval_task_groups import group_station_cost
+
+        while view.movement_window()[2] != "movement_naval_segments":
+            view.turn_state = advance_turn_state(view.turn_state)
+        if (sequence := orders(view)) and sequence.current == "axis":
+            record_order(view, "finish", "axis")
+        cost = group_station_cost(groups.states()[fleet])
+        groups.hold(fleet, "First normal station order after escaping the port.")
+        self.assertEqual(groups.states()[fleet]["fuel"], 15 - cost)
+
+    def test_d04_defecting_submarine_escapes_and_recovers_without_a_surface_group(self):
+        from game.defection_escape import record_defection_escape
+        from game.romanian_defection import record_romanian_instability, record_romanian_peace
+        from game.submarine_patrol import SubmarinePatrols
+
+        view, objective = self.view, self.key
+        port, water, refuge = [site for site, _ in list(view.movement_neighbors(objective, {}))[:3]]
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        base = catalog["definitions"]["same-type"]
+        catalog["definitions"]["western"] = {**base, "nationality": "United Kingdom", "unit_size": "Regiment",
+            "ground": {"front": {"format": "Combined combat strength / movement", "combat_strength": "70", "movement": "4"}}}
+        catalog["definitions"]["romanian_ssf"] = {**base, "nationality": "Romania", "counter_category": "Naval unit",
+            "naval": {"front": {"ship_type": "SSF", "patrol_range": "2", "protection": "2"}}}
+        path.write_text(json.dumps(catalog))
+        view.map_definitions[objective].update(surface="Land", starting_nation="Romania", transport_review_status="Verified")
+        view.hexes[objective]["owner_side"] = "axis"
+        view.selected_hex_key = objective
+        view.place_counter({"type_id": "western", "name": "Western Allied force", "image_path": str(self.image)})
+        for site, side in ((port, "axis"), (water, None), (refuge, "allied")):
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": side}
+            if site == water:
+                view.map_definitions[site].update(surface="Water", terrain_review_status="Verified")
+            else:
+                view.map_definitions[site].update(surface="Mixed land/water", terrain_review_status="Verified",
+                                                  port={"type": "General Port", "facilities": "Present"},
+                                                  port_component_verification_source="Reviewed fixture port.")
+            view.selected_hex_key = site
+            NavalRoutes(view).record("ALPHA", ruling="Reviewed fixture coast and refuge.")
+        view.selected_hex_key = port
+        ssf = view.place_counter({"type_id": "romanian_ssf", "name": "Romanian flotilla", "image_path": str(self.image)})
+        view.turn_state.update(year=1943, month=1, half="I", game_turn=38, at_game_turn_start=True)
+        record_romanian_instability(view, romanian_cf="46", axis_isolated_sp="0", ruling="Reviewed losses.")
+        peace = record_romanian_peace(view, basis="western", decision="demand", sites=[objective], decision_faces=[5],
+                                      unit_faces=[5], ruling="Reviewed Western combat factors and Romanian defection.")
+        self.assertEqual(peace["dispositions"][ssf]["result"], "escape")
+        with patch.object(view.dice_service, "roll", side_effect=AssertionError("Escape uses the recorded roll.")):
+            row = record_defection_escape(view, ssf, water, escape_fuel=0, ruling="Reviewed submarine escape anchor.")
+        self.assertIsNone(row["group_id"])
+        self.assertIsNone(row["after_group"])
+        self.assertNotIn("naval_task_group", view.units[ssf])
+        self.assertEqual(view.units[ssf]["hex_key"], water)
+        escaped = view.action_history["entries"][-1]["action_id"]
+        while (phasing_side(view.turn_state), view.movement_window()[2]) != ("allied", "movement_naval_segments"):
+            view.turn_state = advance_turn_state(view.turn_state)
+        patrols = SubmarinePatrols(view)
+        recovery = patrols.return_to_port(ssf, refuge, ["ALPHA"], "Reviewed recovery to the Allied submarine port.")
+        self.assertEqual(recovery["escape_id"], escaped)
+        self.assertEqual(view.units[ssf]["naval_owner"], "allied")
+        self.assertEqual(view.units[ssf]["hex_key"], refuge)
+        self.assertTrue(view.undo_counter_action())
+        view.select_unit(None)
+        save = self.root / "defected-submarine-recovery.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertEqual(view.units[ssf]["hex_key"], water)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[ssf]["hex_key"], refuge)
+        self.assertIsNone(patrols.port_escape(ssf))
+
+    def test_d04_defection_transport_counts_points_and_releases_after_six_turns(self):
+        from game.defection_transport import pending_defection_transports, release_defection_transport
+        from game.port_capture_dialog import PortCaptureDialog
+        from game.romanian_defection import record_romanian_instability, record_romanian_peace
+
+        view, objectives = self.view, self.key
+        port = next(iter(view.movement_neighbors(objectives, {})))[0]
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        transport = catalog["definitions"]["same-type"]
+        transport.update(counter_category="Naval unit", unit_type="Naval Shipping Points", nationality="Romania",
+                         naval={"front": {"ship_type": "NSP", "tactical_speed": "4", "capacity_code": "5"}})
+        catalog["definitions"]["western"] = {**transport, "nationality": "United Kingdom", "counter_category": "Ground unit",
+            "unit_type": "Infantry", "ground": {"front": {"format": "Combined combat strength / movement", "combat_strength": "70", "movement": "4"}}}
+        path.write_text(json.dumps(catalog))
+        view.map_definitions[objectives].update(surface="Land", starting_nation="Romania", transport_review_status="Verified")
+        view.map_definitions[port].update(surface="Mixed land/water", port={"type": "General Port"},
+                                          port_component_verification_source="Temporary port evidence.")
+        for site in (objectives, port):
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": "axis"}
+        view.selected_hex_key = objectives
+        view.place_counter({"type_id": "western", "name": "Western Allied force", "image_path": str(self.image)})
+        view.selected_hex_key = port
+        ship = self.place()
+        view.turn_state.update(year=1943, month=1, half="I", game_turn=38, at_game_turn_start=True)
+        options = {"ruling": "Reviewed Romanian defection and the original Axis-held port."}
+        record_romanian_instability(view, romanian_cf="46", axis_isolated_sp="0", **options)
+        peace = record_romanian_peace(view, basis="western", decision="demand", sites=[objectives], decision_faces=[5],
+                                      unit_faces=[5], **options)
+        self.assertEqual(peace["dispositions"][ship]["captured_points"], 2)
+        self.assertEqual(view.units[ship]["nsp_losses"], 2)
+        self.assertEqual(view.campaign_unit_side(transport, view.units[ship]), "allied")
+        prize = peace["port_rolls"][0]["prize_ids"][ship]
+        self.assertIn(prize, pending_defection_transports(view.action_history["entries"]))
+        self.assertNotIn(prize, view.units)
+        while view.movement_window()[2] != "initial_administration":
+            view.turn_state = advance_turn_state(view.turn_state)
+        view.turn_state.update(game_turn=43, month=3, half="II")
+        with self.assertRaisesRegex(ValueError, "until Game Turn 44"):
+            release_defection_transport(view, prize, nearest=True, **options)
+        view.turn_state.update(game_turn=44, month=4, half="I")
+        dialog = PortCaptureDialog(view, self.window)
+        self.addCleanup(dialog.close)
+        dialog.operation.setCurrentIndex(dialog.operation.findData("defection_transport"))
+        self.assertEqual(dialog.defection_transport.currentData(), prize)
+        dialog.nearest.setChecked(True)
+        dialog.evidence.setText(options["ruling"])
+        dialog.apply()
+        self.assertIn(prize, view.units, dialog.feedback.text())
+        self.assertEqual(view.units[prize]["nsp_losses"], 3)
+        self.assertEqual(view.campaign_unit_side(transport, view.units[prize]), "axis")
+        with self.assertRaisesRegex(ValueError, "unused prize"):
+            release_defection_transport(view, prize, nearest=True, **options)
+        self.assertTrue(view.undo_counter_action())
+        self.assertNotIn(prize, view.units)
+        save = self.root / "defection-transport-prize.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[prize]["nsp_losses"], 3)
+        self.assertEqual(view.units[ship]["nsp_losses"], 2)
+
     def test_d04_finnish_armistice_cedes_petsamo_and_settles_neutrality(self):
-        from game.national_surrender import record_national_decision
+        from game.national_surrender import interned_naval_replacements, record_national_decision
         from game.national_surrender_dialog import NationalSurrenderDialog
         from game.turn_handoff import require_complete
 
@@ -3061,9 +4935,15 @@ class CounterMechanicsTests(unittest.TestCase):
         path = self.write_definition()
         catalog = json.loads(path.read_text())
         catalog["definitions"]["same-type"].update(nationality="Germany", service="German Army")
+        catalog["definitions"]["navy"] = {**catalog["definitions"]["same-type"], "counter_category": "Naval unit",
+                                         "unit_type": "Destroyer", "service": "Kriegsmarine",
+                                         "naval": {"front": {"ship_type": "DD", "tactical_speed": "7", "protection": "4"}}}
         path.write_text(json.dumps(catalog))
         view.selected_hex_key = home
         german = self.place()
+        view.map_definitions[home].update(surface="Mixed land/water", port={"type": "General Port"},
+                                          port_component_verification_source="Temporary port evidence.")
+        navy = view.place_counter({"type_id": "navy", "name": "German destroyer", "image_path": str(self.image)})
         view.turn_state.update(year=1943, month=1, half="I", game_turn=38, at_game_turn_start=True)
 
         options = dict(confirmed=True, complete=True, ruling="Reviewed fictional Finnish armistice boundaries.")
@@ -3085,8 +4965,12 @@ class CounterMechanicsTests(unittest.TestCase):
             require_complete(view)
         record_national_decision(view, "finland", "finnish_internment", **options)
         self.assertNotIn(german, view.units)
+        self.assertNotIn(navy, view.units)
+        self.assertEqual(interned_naval_replacements(view)[navy]["name"], "German destroyer")
         self.assertTrue(view.undo_counter_action())
         self.assertIn(german, view.units)
+        self.assertIn(navy, view.units)
+        self.assertFalse(interned_naval_replacements(view))
         self.assertTrue(view.redo_counter_action())
         while (view.turn_state["game_turn"] < 39 or phasing_side(view.turn_state) != "axis"
                or current_substep(view.turn_state)["substep_id"] != "initial_administration"):
@@ -3109,6 +4993,7 @@ class CounterMechanicsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "still in"):
             record_national_decision(view, "finland", "finnish_neutrality", **options)
         self.assertTrue(view.undo_counter_action())
+        path.write_text(json.dumps(catalog))
         record_national_decision(view, "finland", "finnish_neutrality", **options)
         self.assertEqual(view.hexes[home]["owner_side"], "neutral")
         self.assertTrue(view.undo_counter_action())
@@ -3123,6 +5008,8 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertEqual(view.hexes[petsamo]["owner_side"], "allied")
         dialog = NationalSurrenderDialog(view, self.window)
         self.assertNotEqual(dialog.nation.findData("finland"), -1)
+        dialog.nation.setCurrentIndex(dialog.nation.findData("finland"))
+        self.assertIn("German destroyer · interned in naval replacement pool", dialog.status.toPlainText())
         dialog.close()
 
     def test_slovak_surrender_counts_qualifying_combat_factors_and_restores_on_undo(self):
@@ -3312,6 +5199,57 @@ class CounterMechanicsTests(unittest.TestCase):
         convert_guards(view, "13", **review)
         self.assertEqual(view.units[uid]["type_id"], target_id)
         self.assertEqual(view.units[uid]["active_face"], "back")
+
+    def test_april_guards_conversion_replaces_only_the_reduced_111th_and_replays(self):
+        self.exercise_fixed_guards_conversion("24", (4, "I", 20), (3, "II", 19), 51)
+
+    def test_may_guards_conversion_replaces_only_the_reduced_328th_and_replays(self):
+        self.exercise_fixed_guards_conversion("31", (5, "II", 23), (5, "I", 22), 54)
+
+    def exercise_fixed_guards_conversion(self, order, due, before_due, page):
+        from game.history_panel import HistoryPanel
+        from rules.soviet_guards import GUARDS_FIXED_RIFLE
+
+        view = self.view
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        base = catalog["definitions"]["same-type"]
+        base.update(nationality="Soviet Union", unit_type="Infantry", unit_size="Division",
+                    faces={"front": {"status": "Full strength"}, "back": {"status": "Reduced"}})
+        source, target, _, source_name, _ = GUARDS_FIXED_RIFLE[order]
+        catalog["definitions"][source] = {**base, "designation": source_name}
+        catalog["definitions"][target] = {**base, "designation": f"Infantry Division {order}", "service": "Soviet Guards"}
+        path.write_text(json.dumps(catalog))
+        uid = view.place_counter({"type_id": source, "name": source_name, "image_path": str(self.image)})
+        view.select_unit(uid)
+        month, half, game_turn = before_due
+        view.turn_state.update(at_game_turn_start=False, player_turn_index=1, substep_index=1,
+                               game_turn=game_turn, year=1942, month=month, half=half)
+        review = {"historical": True, "confirmed": True, "ruling": "Dated Order of Appearance reviewed."}
+        with self.assertRaisesRegex(ValueError, "verified reduced"):
+            convert_guards(view, order, **review)
+        self.assertTrue(view.flip_selected_counter())
+        with self.assertRaisesRegex(ValueError, "dated Guards"):
+            convert_guards(view, order, **review)
+        month, half, game_turn = due
+        view.turn_state.update(game_turn=game_turn, month=month, half=half)
+        dialog = SovietSpecialDialog(view)
+        self.assertGreaterEqual(dialog.target.findData(order), 0)
+        row = convert_guards(view, order, **review)
+        self.assertEqual(row["debits"], [])
+        self.assertEqual(view.units[uid]["type_id"], target)
+        self.assertEqual(view.units[uid]["active_face"], "back")
+        site = view.units[uid]["hex_key"]
+        self.assertIn(f"printed p{page} / PDF p{page + 1}", HistoryPanel.event_details(view.action_history["entries"][-1]))
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.units[uid]["type_id"], source)
+        save = self.root / "dated-guards-conversion.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual((view.units[uid]["type_id"], view.units[uid]["active_face"], view.units[uid]["hex_key"]),
+                         (target, "back", site))
 
     def test_ski_conversion_limits_normal_flip_to_friendly_city_and_twice_per_year(self):
         view = self.view
@@ -3606,6 +5544,457 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertEqual(view.units[commando]["hex_key"], target)
         self.assertTrue(view.redo_counter_action())
         self.assertEqual(view.units[commando]["hex_key"], empty)
+
+    def test_l04_motor_quartermaster_combat_retreat_packs_and_replays(self):
+        from game.supply_distribution import manage_quartermaster
+        from rules.terminal_supply import QM_EMPLACEMENT, QM_RETREAT_UNEMPLACEMENT
+
+        view = self.view
+        target = view.canonical_hex_key(("Map 5", "HP-A", 10, 44))
+        origin, safe, contested = [key for key, _ in view.movement_neighbors(target, {})][:3]
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        base = catalog["definitions"]["same-type"]
+        base.update(unit_size="Regiment", nationality="Germany")
+        catalog["definitions"]["qm"] = {
+            **base, "nationality": "Soviet Union", "unit_type": "Motorised Quarter Master",
+            "ground": {"front": {"movement": "10", "printed_rating": "10"},
+                       "back": {"printed_rating": "OP"}},
+        }
+        path.write_text(json.dumps(catalog))
+        for site, owner in ((origin, "axis"), (target, "allied"), (safe, "allied"), (contested, "allied")):
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": owner}
+        self.review_attack_fixture(target, origin, safe, contested)
+        view.selected_hex_key = target
+        qm = view.place_counter({"type_id": "qm", "name": "Quartermaster", "image_path": str(self.image)})
+        view.select_unit(qm)
+        self.assertTrue(view.flip_selected_counter())
+        view.selected_hex_key = origin
+        view.select_unit(self.place())
+        while phasing_side(view.turn_state) != "allied" or view.movement_window()[2] != "initial_administration":
+            view.turn_state = advance_turn_state(view.turn_state)
+        manage_quartermaster(view, "soviet union", target, qm, "pack")
+        while phasing_side(view.turn_state) != "axis" or view.movement_window()[2] != "combat_declare_all_attacks":
+            view.turn_state = advance_turn_state(view.turn_state)
+        view.declare_selected_ground_attack(target)
+        while current_substep(view.turn_state)["substep_id"] != "combat_resolution":
+            view.turn_state = advance_turn_state(view.turn_state)
+        attack_id = pending_ground_attacks(view.turn_state)[0]["attack_id"]
+        plan = view.plan_combat_retreat(attack_id)
+        with patch.object(view, "hex_zoi_contest", return_value=("Full", False)):
+            self.assertEqual(plan.choices(qm, allow_ezoi=True)[0].effect, "no legal retreat")
+        with patch.object(view, "hex_zoi_contest", side_effect=lambda site, *args, **kwargs:
+                          ("Reduced", True) if site == contested else ("Full", False)):
+            self.assertEqual([(choice.destination, choice.effect) for choice in plan.choices(qm)],
+                             [(contested, QM_RETREAT_UNEMPLACEMENT)])
+        with patch.object(view, "hex_zoi_contest", side_effect=lambda site, *args, **kwargs:
+                          {safe: ("None", False), contested: ("Reduced", True)}.get(site, ("Full", False))):
+            dialog = GroundCombatRetreatDialog(plan)
+            self.addCleanup(dialog.close)
+            dialog.confirmed.setChecked(True)
+            self.assertEqual(dialog.destination.count(), 1, dialog.summary.text())
+            self.assertEqual(dialog.destination.currentData().destination, safe)
+            self.assertIn(QM_RETREAT_UNEMPLACEMENT, dialog.destination.currentText())
+            dialog.stage.click()
+            self.assertTrue(dialog.apply_button.isEnabled())
+        self.assertEqual(view.effective_unit_face(view.units[qm]), "back")
+        view.apply_combat_retreat(plan)
+        self.assertEqual((view.units[qm]["hex_key"], view.units[qm]["active_face"]), (safe, "front"))
+        self.assertNotIn(QM_EMPLACEMENT, view.units[qm])
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "quartermaster-retreat.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertEqual((view.units[qm]["hex_key"], view.effective_unit_face(view.units[qm])), (target, "back"))
+        self.assertEqual(view.units[qm][QM_EMPLACEMENT]["from"], "OP")
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual((view.units[qm]["hex_key"], view.units[qm]["active_face"]), (safe, "front"))
+        self.assertTrue(view.undo_counter_action())
+        stranded = view.plan_combat_retreat(attack_id)
+        with patch.object(view, "hex_zoi_contest", return_value=("Full", False)):
+            stranded.choose(qm, stranded.choices(qm, allow_ezoi=True)[0], allow_ezoi=True)
+        view.apply_combat_retreat(stranded)
+        self.assertNotIn(qm, view.units)
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.units[qm]["active_face"], "back")
+
+    def test_l04_emplaced_river_quartermaster_retreats_to_connected_friendly_port(self):
+        self.exercise_river_quartermaster_retreat(stranded=False)
+
+    def test_l04_river_quartermaster_eliminated_with_no_viable_reviewed_route(self):
+        self.exercise_river_quartermaster_retreat(stranded=True)
+
+    def exercise_river_quartermaster_retreat(self, *, stranded):
+        from game.combat_sequence import isolation_subjects, record_order
+        from rules.terminal_supply import QM_RETREAT_UNEMPLACEMENT
+
+        view, target = self.view, self.key
+        neighbors = [key for key, _ in view.movement_neighbors(target, {})]
+        origin = neighbors[0]
+        safe = next(key for key in neighbors[1:] if key not in dict(view.movement_neighbors(origin, {})))
+        safe_edges = dict(view.movement_neighbors(safe, {}))
+        far = next(key for key, direction in safe_edges.items() if key not in (origin, target)
+                   and (direction - safe_edges[target]) % 6 in (1, 5)
+                   and key not in dict(view.movement_neighbors(origin, {})))
+        self.review_attack_fixture(target, origin, safe)
+        self.review_attack_fixture(origin, target)
+        self.review_attack_fixture(safe, target, far)
+        self.review_attack_fixture(far, safe)
+        for site, owner in ((origin, "axis"), (target, "allied"), (safe, "allied"), (far, "allied")):
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": owner}
+        for a, b in ((target, safe), (safe, target), (safe, far), (far, safe)):
+            view.map_definitions[a].update(surface="Mixed land/water", port={"type": "Small Port"},
+                                           port_component_verification_source="Reviewed river port.")
+            edge = dict(view.movement_neighbors(a, {}))[b]
+            view.map_definitions[a]["hexsides"][str(edge)].update(waterway="Minor River", navigation="Navigable")
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        base = catalog["definitions"]["same-type"]
+        base.update(unit_size="Regiment", nationality="Germany", unit_type="Infantry")
+        catalog["definitions"]["rqm"] = {
+            **base, "nationality": "Soviet Union", "unit_type": "River Quarter Master",
+            "faces": {"front": {"status": "Full strength"}, "back": {"status": "Full strength"}},
+            "ground": {"front": {"printed_rating": "RQ"}, "back": {"printed_rating": "OP"}}}
+        path.write_text(json.dumps(catalog))
+        view.selected_hex_key = target
+        rqm = view.place_counter({"type_id": "rqm", "name": "River Quartermaster", "image_path": str(self.image)})
+        view.select_unit(rqm)
+        self.assertTrue(view.flip_selected_counter())
+        view.selected_hex_key = origin
+        view.select_unit(self.place())
+        view.roll_turn_weather(manual_faces=[5, 1])
+        while view.movement_window()[2] != "combat_declare_all_attacks":
+            self.advance_reviewed_fixture()
+        view.declare_selected_ground_attack(target)
+        attack, = pending_ground_attacks(view.turn_state)
+        attack_id = attack["attack_id"]
+        record_order(view, "supply", "axis", attack_id=attack_id, ruling="Reviewed the attacking supply.")
+        view.advance_turn_phase()
+        for side in ("axis", "allied"):
+            record_order(view, "seal", side)
+        view.advance_turn_phase()
+        for side in ("axis", "allied"):
+            findings = dict.fromkeys(isolation_subjects(view, attack, side, "axis"), "LOS")
+            record_order(view, "isolation", side, attack_id=attack_id, findings=findings,
+                         ruling="Reviewed replacement isolation.")
+        view.advance_turn_phase()
+        plan = view.plan_combat_retreat(attack_id)
+        edge = str(dict(view.movement_neighbors(safe, {}))[target])
+        with patch.dict(view.map_definitions[safe]["hexsides"][edge], {"navigation": "Not navigable"}):
+            with self.assertRaisesRegex(ValueError, "No friendly port"):
+                plan.choices(rqm)
+        adjacent, onward = plan.choices(rqm)
+        self.assertEqual((adjacent.destination, adjacent.effect), (safe, QM_RETREAT_UNEMPLACEMENT))
+        self.assertEqual((onward.destination, onward.effect, onward.river_banks), (far, QM_RETREAT_UNEMPLACEMENT, (safe,)))
+        with patch.dict(view.hexes[safe], {"owner_side": "axis"}):
+            with self.assertRaisesRegex(ValueError, "No friendly port"):
+                plan.choices(rqm)
+        weather = view.evaluate_hex_weather
+        with patch.object(view, "evaluate_hex_weather", side_effect=lambda site: (
+                {"status": "allowed", "value": {"frozen_tier": 2}} if site == safe else weather(site))):
+            with self.assertRaisesRegex(ValueError, "No friendly port"):
+                plan.choices(rqm)
+        if stranded:
+            for site, direction in view.movement_neighbors(target, {}):
+                fields = view.map_definitions[target]["hexsides"].setdefault(str(direction), {})
+                fields.update({"navigation": "Not navigable"} if site == safe else {"waterway": "None"})
+            view.map_definitions[safe]["hexsides"][edge]["navigation"] = "Not navigable"
+            no_route, = plan.choices(rqm)
+            self.assertIsNone(no_route.destination)
+            self.assertEqual(no_route.effect, "no legal retreat")
+        dialog = GroundCombatRetreatDialog(plan)
+        self.addCleanup(dialog.close)
+        dialog.confirmed.setChecked(True)
+        dialog.destination.setCurrentIndex(next(index for index in range(dialog.destination.count())
+                                               if dialog.destination.itemData(index).destination == (None if stranded else far)))
+        if not stranded:
+            self.assertIn(view.mapped_hex_reference(safe), dialog.destination.currentText())
+        dialog.stage.click()
+        self.assertTrue(dialog.apply_button.isEnabled(), dialog.summary.text())
+        view.apply_combat_retreat(plan)
+        if stranded:
+            self.assertNotIn(rqm, view.units)
+        else:
+            self.assertEqual((view.units[rqm]["hex_key"], view.units[rqm]["active_face"]), (far, "front"))
+        self.assertEqual(view.action_history["entries"][-1]["payload"]["counter_changes"][0]["path"],
+                         [target] if stranded else [target, safe, far])
+        self.assertTrue(view.undo_counter_action())
+        saved = self.root / "river-qm-retreat.json"
+        view.save_campaign(saved)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(saved, self.root)
+        self.assertEqual((view.units[rqm]["hex_key"], view.units[rqm]["active_face"]), (target, "back"))
+        self.assertTrue(view.redo_counter_action())
+        if stranded:
+            self.assertNotIn(rqm, view.units)
+        else:
+            self.assertEqual((view.units[rqm]["hex_key"], view.units[rqm]["active_face"]), (far, "front"))
+
+    def test_l04_enemy_nonsupport_entry_destroys_motor_quartermasters_and_freight(self):
+        from game.ground_movement import StackMovement
+        from game.logistics_dialog import LogisticsDialog
+        from game.movement_sequence import orders, record_order
+        from game.resource_logistics import ResourceLogistics
+        from game.supply_distribution import lost_logistics_counters, replace_motorised_quartermaster
+        from game.turn_handoff import review_end
+        from rules.turn_sequence import phasing_side
+
+        view, origin = self.view, self.key
+        target, guarded = [key for key, _ in view.movement_neighbors(origin, {})][:2]
+        self.review_attack_fixture(origin, target, guarded)
+        self.review_attack_fixture(target, origin, guarded)
+        self.review_attack_fixture(guarded, origin, target)
+        view.turn_state["side_order"] = ["allied", "axis"]
+        for site, owner in ((origin, "axis"), (target, "allied"), (guarded, "allied")):
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": owner}
+        view.map_definitions[target].update(surface="Mixed land/water", port={"type": "Small Port"},
+                                            port_component_verification_source="Reviewed friendly river port.")
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        base = catalog["definitions"]["same-type"]
+        base.update(unit_size="Division", nationality="Germany", unit_type="Infantry")
+        catalog["definitions"]["qm"] = {
+            **base, "nationality": "Soviet Union", "unit_size": "Regiment", "unit_type": "Quarter Master", "service": "Red Army",
+            "faces": {"front": {"status": "Full strength"}, "back": {"status": "Full strength"}},
+            "ground": {"front": {"movement": "10", "capacity": "5 SP"}, "back": {"printed_rating": "OP"}}}
+        for key, capacity in (("medium_qm", "15 SP"), ("unlimited_qm", "Unlimited"), ("unknown_qm", "")):
+            catalog["definitions"][key] = {
+                **catalog["definitions"]["qm"],
+                "ground": {"front": {"movement": "10", "capacity": capacity}, "back": {"printed_rating": "OP"}},
+            }
+        catalog["definitions"]["rqm"] = {
+            **catalog["definitions"]["qm"], "unit_type": "River Quarter Master",
+            "ground": {"front": {"printed_rating": "OP"}}}
+        catalog["definitions"]["support"] = {**base, "unit_size": "Regiment", "unit_type": "Artillery"}
+        catalog["definitions"]["defender"] = {**base, "nationality": "Soviet Union"}
+        catalog["definitions"]["transport"] = {
+            **catalog["definitions"]["defender"], "unit_type": "Transport", "unit_size": "Brigade", "service": "Red Army",
+            "ground": {"front": {"printed_rating": "2", "movement": "8"}}}
+        path.write_text(json.dumps(catalog))
+
+        def place(site, type_id, name):
+            view.selected_hex_key = site
+            return view.place_counter({"type_id": type_id, "name": name, "image_path": str(self.image)})
+
+        qm = place(target, "qm", "Freight Quartermaster")
+        lp_qm = place(target, "medium_qm", "LP Quartermaster")
+        unlimited_qm = place(target, "unlimited_qm", "Unlimited Quartermaster")
+        unknown_qm = place(target, "unknown_qm", "Quartermaster with unreviewed capacity")
+        rqm = place(target, "rqm", "Emplaced River Quartermaster")
+        enemy_transport = place(target, "transport", "Exposed ground transport")
+        guarded_qm = place(guarded, "qm", "Guarded Quartermaster")
+        guarded_transport = place(guarded, "transport", "Guarded ground transport")
+        place(guarded, "defender", "Guard infantry")
+        division = place(origin, "same-type", "Entering division")
+        support = place(origin, "support", "Supporting artillery")
+        view.roll_turn_weather(manual_faces=[5, 1])
+        while view.movement_window()[2] != "initial_administration":
+            self.advance_reviewed_fixture()
+        view.record_supply_logistics("soviet union", target, "receipt", lp_thirds=1, gsp=5)
+        while view.movement_window()[2] != "movement_ground_and_air":
+            self.advance_reviewed_fixture()
+        logistics = ResourceLogistics(view)
+        logistics.qm("soviet union", target, qm, "qm_load", gsp="3/2", ruling="Reviewed freight allocation.")
+        logistics.qm("soviet union", target, lp_qm, "qm_load", lp=1, ruling="Reviewed one-third LP aboard this QM.")
+        while view.movement_window()[1:] != [1, "movement_ground_and_air"]:
+            self.advance_reviewed_fixture()
+        view.selected_hex_key = origin
+        view.movement_mode = "Tactical"
+        view.select_unit(support)
+        self.assertTrue(view.begin_counter_move(), view.move_unavailable_reason())
+        self.assertFalse(view.step_counter_move(target))
+        view.cancel_counter_move()
+        view.select_unit(division)
+        self.assertTrue(view.begin_counter_move(), view.move_unavailable_reason())
+        self.assertFalse(view.step_counter_move(guarded))
+        self.assertTrue(view.step_counter_move(target), view.move_feedback)
+        self.assertIn(qm, view.units)
+        self.assertTrue(view.finish_counter_move())
+        self.assertNotIn(qm, view.units)
+        self.assertNotIn(rqm, view.units)
+        self.assertNotIn(enemy_transport, view.units)
+        self.assertIn(guarded_transport, view.units)
+        losses = GroundReplacements(view).losses(side="allied", include_current=True)
+        self.assertEqual({uid for _, uid in losses}, {enemy_transport})
+        self.assertEqual(next(iter(losses.values()))["price"]["armour"], 2)
+        self.assertNotIn(lp_qm, logistics.stock().qm_cargo)
+        self.assertNotIn(qm, logistics.stock().qm_cargo)
+        points = [line[2] for line in current_score(view)["lines"] if "Enemy LP captured or destroyed" in line[0]]
+        self.assertEqual(points, [Fraction(5, 3)])
+        self.assertEqual(view.hexes[target]["owner_side"], "axis")
+        self.assertEqual(view.units[guarded_qm]["hex_key"], guarded)
+        self.assertTrue(view.undo_counter_action())
+        self.assertIn(qm, logistics.stock().qm_cargo)
+        self.assertIn(enemy_transport, view.units)
+        self.assertFalse(GroundReplacements(view).losses(side="allied", include_current=True))
+        self.assertIn(rqm, view.units)
+        self.assertFalse(any("Enemy LP captured or destroyed" in line[0] for line in current_score(view)["lines"]))
+        path = self.root / "quartermaster-movement-loss.json"
+        view.save_campaign(path)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(path, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertNotIn(qm, view.units)
+        self.assertNotIn(rqm, view.units)
+        self.assertNotIn(enemy_transport, view.units)
+        self.assertNotIn(qm, logistics.stock().qm_cargo)
+        self.assertTrue(view.undo_counter_action())
+        view.selected_hex_key = origin
+        view.select_unit(division)
+        StackMovement(view).step(target, {division, support})
+        self.assertNotIn(qm, view.units)
+        self.assertNotIn(enemy_transport, view.units)
+        self.assertEqual({uid for _, uid in GroundReplacements(view).losses(side="allied", include_current=True)}, {enemy_transport})
+        self.assertEqual(view.units[support]["hex_key"], target)
+        self.assertTrue(view.undo_counter_action())
+        self.assertIn(qm, view.units)
+        self.assertEqual(view.units[support]["hex_key"], origin)
+        self.assertTrue(view.redo_counter_action())
+        self.assertNotIn(qm, logistics.stock().qm_cargo)
+        self.assertTrue(view.undo_counter_action())
+        while view.movement_window()[2] != "pursuit_movement":
+            self.advance_reviewed_fixture()
+        while (movement := orders(view)) and movement.current:
+            record_order(view, "finish", movement.current)
+        view.selected_hex_key = origin
+        view.select_unit(division)
+        view.movement_mode = "Pursuit"
+        self.assertTrue(view.begin_counter_move(), view.move_unavailable_reason())
+        self.assertTrue(view.step_counter_move(target), view.move_feedback)
+        self.assertTrue(view.finish_counter_move())
+        self.assertNotIn(qm, view.units)
+        self.assertNotIn(rqm, view.units)
+        self.assertTrue(view.undo_counter_action())
+        self.assertIn(qm, logistics.stock().qm_cargo)
+
+        self.assertTrue(view.redo_counter_action())
+        nation, service = "soviet union", "red army"
+        ruling = "Reviewed temporary Quartermaster replacement fixture."
+        for _ in range(200):
+            if phasing_side(view.turn_state) == "allied" and view.movement_window()[2] == "initial_administration":
+                break
+            if view.turn_state["at_game_turn_start"] and not view.turn_state["weather_determined"]:
+                view.roll_turn_weather(manual_faces=[5, 1])
+            if view.movement_window()[2] == "end_player_turn":
+                review_end(view, ruling)
+            self.advance_reviewed_fixture()
+        else:
+            self.fail("The fixture did not reach Allied Initial Administration.")
+        ground = GroundReplacements(view)
+        scope = "allied", nation, service, "barbarossa"
+        candidates = lost_logistics_counters(view, nation, quartermaster=True)
+        self.assertEqual(set(candidates), {qm, lp_qm, unlimited_qm})
+        self.assertNotIn(unknown_qm, candidates)
+        with self.assertRaisesRegex(ValueError, "3/2 Armour SRPs"):
+            replace_motorised_quartermaster(view, nation, guarded, lp_qm, scope)
+        with self.assertRaisesRegex(ValueError, "verified friendly land"):
+            replace_motorised_quartermaster(view, nation, target, qm, scope)
+        due = [view.turn_state[key] for key in ("year", "month", "half")]
+        basis = {"infantry": "0", "armour": "9/2", "artillery": "0", "heavy_armour": "0"}
+        ground.receive_production(nation, service, reference="Fixture replacement reserve", due=due,
+                                  basis=basis, ruling=ruling)
+        ground.ship_production((*scope[:3], "national pool"), theatre=scope[3], mode="rail", overseas=False,
+                               manifest="Fixture shipment", basis=basis, ruling=ruling)
+        view.selected_hex_key = guarded
+        dialog = LogisticsDialog(view, self.window)
+        self.addCleanup(dialog.close)
+        dialog.operation.setCurrentIndex(dialog.operation.findData("qm_replace"))
+        dialog.nation.setCurrentIndex(dialog.nation.findData(nation))
+        dialog.target.setCurrentIndex(dialog.target.findData(qm))
+        self.assertTrue(dialog.record.isEnabled())
+        dialog.record.click()
+        self.assertIn(qm, view.units, dialog.report.toPlainText())
+        self.assertEqual(ground.ledger()[0][scope]["armour"], Fraction(7, 2))
+        self.assertNotIn(qm, logistics.stock().qm_cargo)
+        for uid, balance in ((lp_qm, 2), (unlimited_qm, 0)):
+            replace_motorised_quartermaster(view, nation, guarded, uid, scope)
+            self.assertEqual(view.units[uid]["active_face"], "front")
+            self.assertNotIn("ground_supply", view.units[uid])
+            self.assertEqual(ground.ledger()[0][scope]["armour"], balance)
+        self.assertTrue(view.undo_counter_action())
+        self.assertNotIn(unlimited_qm, view.units)
+        self.assertEqual(ground.ledger()[0][scope]["armour"], 2)
+        view.save_campaign(path)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(path, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[unlimited_qm]["hex_key"], guarded)
+        self.assertEqual(ground.ledger()[0][scope]["armour"], 0)
+        self.assertTrue(view.undo_counter_action())
+        isolated = next(site for site, _ in view.movement_neighbors(guarded, {}) if site not in view.hexes)
+        self.review_attack_fixture(isolated, guarded)
+        view.hexes[isolated] = {**view.movement_hex_record(isolated), "owner_side": "allied"}
+        with patch.object(view.dice_service, "roll", side_effect=AssertionError("A Quartermaster needs no arrival roll")):
+            replace_motorised_quartermaster(view, nation, isolated, unlimited_qm, scope)
+        self.assertEqual(view.units[unlimited_qm]["hex_key"], isolated)
+        self.assertNotIn("ground_supply", view.units[unlimited_qm])
+        self.assertEqual(ground.ledger()[0][scope]["armour"], 0)
+        self.assertNotIn(unlimited_qm, lost_logistics_counters(view, nation, quartermaster=True))
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(ground.ledger()[0][scope]["armour"], 2)
+        view.save_campaign(path)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(path, self.root)
+        with patch.object(view.dice_service, "roll", side_effect=AssertionError("Redo must not roll for arrival")):
+            self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[unlimited_qm]["hex_key"], isolated)
+        self.assertEqual(ground.ledger()[0][scope]["armour"], 0)
+
+    def test_d02_german_quartermaster_weather_checks_once_and_replays(self):
+        from rules.terminal_supply import QM_WEATHER_LOSSES
+
+        view, poor = self.view, self.key
+        good = next(site for site, _ in view.movement_neighbors(poor, {}))
+        self.review_attack_fixture(poor, good)
+        for site, zone in ((poor, "A"), (good, "CC")):
+            view.map_definitions[site]["weather_zone"] = zone
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": "axis"}
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        base = catalog["definitions"]["same-type"]
+        for type_id, allowance in (("fragile", "10"), ("other", "20")):
+            catalog["definitions"][type_id] = {
+                **base, "nationality": "Germany", "unit_type": "Quarter Master", "unit_size": "Brigade",
+                "ground": {"front": {"movement": allowance, "printed_rating": allowance},
+                           "back": {"printed_rating": "OP"}},
+            }
+        path.write_text(json.dumps(catalog))
+        counters = {}
+        for name, type_id, site in (("Removed", "fragile", poor), ("Survives", "fragile", poor),
+                                    ("Twenty MA", "other", poor), ("Good weather", "fragile", good)):
+            view.selected_hex_key = site
+            counters[name] = view.place_counter({"type_id": type_id, "name": name, "image_path": str(self.image)})
+        view.select_unit(counters["Removed"])
+        self.assertTrue(view.flip_selected_counter())
+        view.roll_turn_weather(manual_faces=[0, 3])
+        self.assertEqual(view.evaluate_hex_weather(poor)["value"]["weather"], "P")
+        self.assertEqual(view.evaluate_hex_weather(good)["value"]["weather"], "G")
+        view.advance_turn_phase()
+        self.assertEqual(view.movement_window()[2], "initial_supply_and_events")
+        roll = view.dice_service.roll
+        with patch.object(view.dice_service, "roll", side_effect=lambda kind, *, purpose, **kwargs:
+                          roll(kind, purpose=purpose, manual_faces=[4 if purpose.startswith("Removed") else 3])):
+            self.advance_reviewed_fixture()
+        weather, advance = view.action_history["entries"][-2:]
+        self.assertEqual(weather["kind"], QM_WEATHER_LOSSES)
+        self.assertEqual(advance["payload"]["phase_cleanup"], [weather["action_id"]])
+        self.assertEqual({check["unit_id"]: check["roll"]["value"] for check in weather["payload"]["checks"]},
+                         {counters["Removed"]: 4, counters["Survives"]: 3})
+        self.assertNotIn(counters["Removed"], view.units)
+        self.assertTrue(set(counters.values()) - {counters["Removed"]} <= set(view.units))
+        self.assertNotIn((weather["action_id"], counters["Removed"]), GroundReplacements(view).losses(include_current=True))
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.units[counters["Removed"]]["active_face"], "back")
+        self.assertEqual(view.movement_window()[2], "initial_supply_and_events")
+        save = self.root / "quartermaster-weather.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        with patch.object(view.dice_service, "roll", side_effect=AssertionError("Redo cannot reroll weather checks.")):
+            self.assertTrue(view.redo_counter_action())
+        self.assertNotIn(counters["Removed"], view.units)
+        self.assertEqual(view.movement_window()[2], "initial_administration")
 
     def test_commando_escort_applies_all_success_table_results_and_preserves_rolls(self):
         from rules.replacements import loss_disposition
@@ -4002,6 +6391,82 @@ class CounterMechanicsTests(unittest.TestCase):
                 view.load_campaign_save(save, self.root)
             self.assertEqual(check_preview(), before)
 
+    def test_n03_isolated_coastal_battery_expends_ammunition_on_ground_combat(self):
+        from game.coastal_supply import CoastalSupply
+        from game.combat_sequence import isolation_subjects, record_order
+        from game.turn_panel import DeclaredCombatTarget
+
+        view, origin = self.view, self.key
+        target = next(site for site, _ in view.movement_neighbors(origin, {}))
+        self.review_attack_fixture(target, origin)
+        view.map_definitions[target]["surface"] = "Mixed land/water"
+        for site, side in ((origin, "axis"), (target, "allied")):
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": side}
+        path = self.write_definition(appearance="Blank color")
+        catalog = json.loads(path.read_text())
+        base = catalog["definitions"]["same-type"]
+        base.update(nationality="Germany", unit_size="Regiment")
+        base["ground"]["front"].update(format="Combined combat strength / movement", combat_strength="3")
+        catalog["definitions"]["battery"] = {**base, "nationality": "Soviet Union", "unit_type": "Coastal Defense",
+                                             "ground": {"front": {"format": "Coastal defense", "cd_level": "4"}}}
+        path.write_text(json.dumps(catalog))
+        view.selected_hex_key = target
+        battery = view.place_counter({"type_id": "battery", "name": "Coastal battery", "image_path": str(self.image)})
+        view.selected_hex_key = origin
+        attacker = self.place()
+        view.roll_turn_weather(manual_faces=[5, 1])
+        while view.movement_window()[2] != "combat_declare_all_attacks":
+            self.advance_reviewed_fixture()
+        view.select_unit(attacker)
+        view.declare_selected_ground_attack(target)
+        attack, = pending_ground_attacks(view.turn_state)
+        aid = attack["attack_id"]
+        record_order(view, "supply", "axis", attack_id=aid, ruling="Reviewed the attacking supply.")
+        view.advance_turn_phase()
+        for side in ("axis", "allied"):
+            record_order(view, "seal", side)
+        view.advance_turn_phase()
+        for side in ("axis", "allied"):
+            respondents = isolation_subjects(view, attack, side, "axis")
+            record_order(view, "isolation", side, attack_id=aid, ruling="Reviewed combat isolation.",
+                         findings={key: "Isolated" if key == f"unit:{battery}" else "LOS" for key in respondents})
+        view.advance_turn_phase()
+        edges = view.ground_attacker_edges(attack)
+        factors = view.ground_combat_factors(attack, edges=edges)
+        supply = CoastalSupply(view)
+        self.assertEqual(supply.ledger().state(battery), ("Full", None))
+        self.assertEqual(factors.isolated_coastal_fire, ((battery, "Full"),))
+        selection = DeclaredCombatTarget("Coastal battery", set(edges.values()), factors.supply_statuses, factors,
+                                        attack_id=aid, recompute_factors=view.ground_combat_factors)
+        dialog = GroundCombatOddsDialog(self.window, declared_targets=[selection])
+        self.addCleanup(dialog.close)
+        dialog.target_choice.setCurrentIndex(1)
+        dialog.load_factors.click()
+        dialog.die_face.setText("1")
+        if dialog.percentile.isEnabled():
+            dialog.percentile.setText("50")
+        self.assertTrue(dialog.apply_result.isEnabled(), dialog.result.text())
+        chart = dialog.chart_record()
+        self.assertEqual(chart["coastal_ammunition"], {battery: "Full"})
+        self.assertEqual(chart["result"], "AE")
+        dialog.defence.setText("3")
+        self.assertNotIn("coastal_ammunition", dialog.chart_record())
+        self.assertEqual(supply.ledger().state(battery), ("Full", None))
+        plan = view.plan_decisive_combat(aid, "AE")
+        required = view.stage_decisive_eliminations(plan, {attacker: "eliminate"})
+        view.finish_decisive_plan(plan, required, {})
+        view.apply_combat_retreat(plan, chart=chart)
+        self.assertEqual(supply.ledger().state(battery), ("Depleted", None))
+        self.assertIn(battery, view.units)
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(supply.ledger().state(battery), ("Full", None))
+        save = self.root / "ground-coastal-supply.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(supply.ledger().state(battery), ("Depleted", None))
+
     def test_g03_coastal_hits_bombing_repair_and_save_replay(self):
         from game.fortification_dialog import FortificationDialog
         from game.fortification_operations import FortificationOperations
@@ -4230,6 +6695,15 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertEqual(ground_surprise_plan(view, {**attack, "attacker_ids": [commando]}), ({commando: "1/2"}, True, 5))
         while current_substep(view.turn_state)["substep_id"] != "combat_resolution":
             view.turn_state = advance_turn_state(view.turn_state)
+        landing = (infantry, "assault", "Reviewed same-turn amphibious landing.")
+        with self.assertRaisesRegex(ValueError, "Stormy seas prohibit"):
+            resolve_airborne_surprise(view, attack["attack_id"], manual_faces=[3],
+                                      reviewed_landing=landing, landing_conditions="Stormy")
+        for conditions in ("Rough", "Inland water"):
+            row = resolve_airborne_surprise(view, attack["attack_id"], manual_faces=[3],
+                                            reviewed_landing=landing, landing_conditions=conditions)
+            self.assertEqual(row["landing_conditions"], conditions)
+            self.assertTrue(view.undo_counter_action())
         row = resolve_ground_surprise(view, attack["attack_id"], manual_faces=[5])
         self.assertEqual((row["modifier"], row["combat_drm"]), (1, 0))
         self.assertTrue(view.undo_counter_action())
@@ -4931,6 +7405,10 @@ class CounterMechanicsTests(unittest.TestCase):
         infantry.update(nationality="Soviet Union")
         infantry["ground"]["front"]["movement"] = "9"
         catalog["definitions"]["unknown-neighbor"] = {**infantry, "counter_category": "Unknown", "nationality": ""}
+        catalog["definitions"]["axis-transport"] = {
+            **infantry, "nationality": "Germany", "unit_type": "Transport", "unit_size": "Brigade",
+            "ground": {"front": {"printed_rating": "2", "movement": "8"}},
+        }
         path.write_text(json.dumps(catalog))
 
         def key(row):
@@ -4955,6 +7433,8 @@ class CounterMechanicsTests(unittest.TestCase):
         view.select_unit(uid)
         self.assertIn("needs a resolved attack", view.move_unavailable_reason())
         self.assertTrue(view.undo_counter_action())
+        transport = view.place_counter({"type_id": "axis-transport", "name": "Unguarded Axis transport",
+                                        "image_path": str(self.image)})
         view.turn_state["declared_attacks"].append(
             {"attack_id": "closer", "target_hex": list(key(37)), "attacker_ids": ["second-axis"]},
         )
@@ -4990,10 +7470,17 @@ class CounterMechanicsTests(unittest.TestCase):
         with patch("maps.map_view.QInputDialog.getItem") as prompt:
             self.assertTrue(view.begin_counter_move())
             prompt.assert_not_called()
-        self.assertTrue(view.move_counter_to(key(44)))
+        self.assertTrue(view.move_counter_to(key(44)), view.move_feedback)
         self.assertTrue(view.finish_counter_move())
+        self.assertNotIn(transport, view.units)
         self.assertTrue(view.undo_counter_action())
+        self.assertIn(transport, view.units)
         self.assertEqual(view.units[uid]["hex_key"], key(42))
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertNotIn(transport, view.units)
 
     def test_opening_soviet_reaction_requires_a_legal_step_toward_the_nearest_axis_force(self):
         view = self.view
@@ -5094,12 +7581,16 @@ class CounterMechanicsTests(unittest.TestCase):
             view.complete_manual_ground_combat(attack["attack_id"], "Defender holds after adjudicated HQ")
         return source, target, attacker, defender
 
-    def resolve_overrun_in_app(self, *, attack=None, roll="", applied=True, retreat=None, fort=0,
+    def resolve_overrun_in_app(self, *, target=None, attack=None, roll="", applied=True, retreat=None, fort=0,
                                road=False, whole_stack=False, river=False):
         panel = TurnPanel(self.view, self.window)
         self.addCleanup(panel.close)
 
         def review(dialog):
+            if target is not None:
+                index = next((row for row in range(dialog.target.count()) if dialog.target.itemData(row) == target), None)
+                self.assertIsNotNone(index, tuple(dialog.opportunities))
+                dialog.target.setCurrentIndex(index)
             dialog.reviewed.setChecked(True)
             self.assertIsNone(dialog.plan)
             dialog.preview.click()
@@ -5858,6 +8349,54 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertIsNone(self.view.moving_unit_id)
         self.assertEqual(self.view.action_history["entries"][-1]["kind"], "move")
 
+    def test_s02_sapper_army_must_end_movement_near_soviet_city(self):
+        view = self.view
+        view.turn_state["side_order"] = ["allied", "axis"]
+        self.prepare_movement_phase()
+        start = self.key
+        outside = next(site for site, _ in view.movement_neighbors(start, {}) if site in view.map_definitions)
+        boundary = view.hex_distances((outside,), 4)
+        city = next(site for site, distance in view.hex_distances((start,), 3).items()
+                    if distance == 3 and boundary.get(site) == 4 and site in view.map_definitions)
+        for site in (start, outside, city):
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": "allied"}
+            view.map_definitions[site].update(surface="Land", terrain=["Clear"], review_status="Verified",
+                                              terrain_review_status="Verified", starting_nation="Soviet Union")
+        view.map_definitions[city]["settlement"] = {"name": "Reviewed city", "type": "Major City"}
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        sapper_type = "vassal:133:241627"
+        catalog["definitions"][sapper_type] = {**self.engineering_definition("7SA", "Construction Engineer", "Regiment", 0, movement="4"),
+                                               "nationality": "Soviet Union", "service": "Militia"}
+        path.write_text(json.dumps(catalog))
+        view.selected_hex_key = start
+        uid = view.place_counter({"type_id": sapper_type, "name": "7SA", "category": "Ground unit", "image_path": str(self.image)})
+        view.select_unit(uid)
+        self.assertTrue(view.begin_counter_move())
+        self.assertTrue(view.move_counter_to(outside))
+        self.assertTrue(view.finish_counter_move())
+        cursor = view.action_history["cursor"]
+        with self.assertRaisesRegex(ValueError, "within three hexes"):
+            view.advance_turn_phase()
+        self.assertEqual(view.action_history["cursor"], cursor)
+        self.assertTrue(view.begin_counter_move())
+        self.assertTrue(view.move_counter_to(start))
+        self.assertTrue(view.finish_counter_move())
+        with patch.dict(view.map_definitions[city], {"starting_nation": "Germany"}):
+            with self.assertRaisesRegex(ValueError, "Soviet Great or Major City"):
+                view.advance_turn_phase()
+        save = self.root / "sapper-city-proximity.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.undo_counter_action())
+        with self.assertRaisesRegex(ValueError, "within three hexes"):
+            view.advance_turn_phase()
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[uid]["hex_key"], start)
+        view.advance_turn_phase()
+        self.assertNotEqual(view.movement_window()[2], "movement_ground_and_air")
+
     def test_phase_end_stacking_allows_passage_and_reviews_unresolved_stacks(self):
         view = self.view
         self.prepare_movement_phase()
@@ -6060,6 +8599,282 @@ class CounterMechanicsTests(unittest.TestCase):
         view.map_definitions[self.key]["weather_zone"] = ""
         self.assertIn("starting-hex weather", cost("Reduced", "Reduced")[2])
 
+    def test_s02_commandos_seize_empty_airbase_and_allow_immediate_transfer(self):
+        from game.airbase_operations_dialog import AirbaseOperationsDialog
+        from game.movement_sequence import record_order
+
+        view, start = self.view, self.key
+        target = next(site for site, _ in view.movement_neighbors(start, {}))
+        self.review_attack_fixture(target, start)
+        for site, side in ((start, "axis"), (target, "allied")):
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": side}
+            AirbaseOperations(view, site).record("register", capacity=2, amount=0, facility="airfield",
+                                                 ruling="Reviewed permanent airfield.")
+        path = self.write_definition()
+        catalogue = json.loads(path.read_text())
+        commando = catalogue["definitions"]["same-type"]
+        commando.update(nationality="Germany", unit_type="Commando/Special Forces", unit_size="Battalion")
+        fighter = {**commando, "counter_category": "Air unit", "unit_type": "Fighter", "unit_size": "Wing",
+                   "aircraft": {"front": {"aircraft_type_code": "F", "range": "4"}}}
+        catalogue["definitions"]["fighter"] = fighter
+        catalogue["definitions"]["opposing-fighter"] = {**fighter, "nationality": "Soviet Union"}
+        path.write_text(json.dumps(catalogue))
+        view.selected_hex_key = start
+        agent = self.place()
+        aircraft = view.place_counter({"type_id": "fighter", "name": "Fixture fighter", "category": "Air unit",
+                                        "active_face": "front", "image_path": str(self.image)},
+                                       opening_entry_id="friendly-fighter", setup_location=recorded_airbase(view, start)["base"])
+        view.roll_turn_weather(manual_faces=[5, 1])
+        while view.movement_window()[2] != "initial_air_and_naval_coop":
+            self.advance_reviewed_fixture()
+        AirReadiness(view, start).record("axis", [aircraft], 2, 0, ruling="Ready fighter.")
+        while view.movement_window()[2] != "movement_ground_and_air":
+            self.advance_reviewed_fixture()
+        transfer = AirTransfer(view)
+        airbase = AirbaseOperations(view, target)
+        self.assertFalse(transfer.can_land(target, "axis"))
+        with self.assertRaisesRegex(ValueError, "commando must enter"):
+            airbase.seize_with_commandos("The commandos have not entered.")
+        view.select_unit(agent)
+        with (patch("maps.map_view.QInputDialog.getItem", side_effect=lambda *args, **_: (args[3][0], True)),
+              patch("maps.map_view.QMessageBox.question", return_value=QMessageBox.StandardButton.Yes)):
+            self.assertTrue(view.begin_counter_move())
+            self.assertTrue(view.move_counter_to(target), view.move_feedback)
+            self.assertTrue(view.finish_counter_move())
+        view.selected_hex_key = target
+        view.place_counter({"type_id": "opposing-fighter", "name": "Opposing fighter", "category": "Air unit",
+                            "active_face": "front", "image_path": str(self.image)},
+                           opening_entry_id="opposing-fighter", setup_location=recorded_airbase(view, target)["base"])
+        with self.assertRaisesRegex(ValueError, "unoccupied airfield"):
+            airbase.seize_with_commandos("An opposing aircraft occupies the base.")
+        self.assertTrue(view.undo_counter_action())
+        dialog = AirbaseOperationsDialog(view)
+        self.addCleanup(dialog.close)
+        dialog.operation.setCurrentIndex(dialog.operation.findData("commando_capture"))
+        dialog.ruling.setText("Verified Special Forces entry and empty airfield.")
+        dialog.apply()
+        self.assertEqual(dialog.result(), dialog.DialogCode.Accepted, dialog.status.text())
+        self.assertEqual(view.hexes[target]["owner_side"], "allied")
+        self.assertIn(target, transfer.destinations(aircraft))
+        record_order(view, "declare", "axis", aircraft=[aircraft], target=list(target),
+                     kind="air_transfer", ruling="Transfer to the seized airfield.")
+        record_order(view, "seal", "axis")
+        transfer.fly(aircraft, target, ruling="The seized airfield is open this Movement Phase.")
+        self.assertEqual(view.units[aircraft]["hex_key"], target)
+        self.assertTrue(view.undo_counter_action())
+        view.select_unit(None)
+        save = self.root / "s02-seized-airbase.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[aircraft]["hex_key"], target)
+        self.assertEqual(recorded_airbase(view, target)["commando_seizure"]["unit_id"], agent)
+
+    def test_s02_commando_airbase_sabotage_cost_and_losses_survive_save_open(self):
+        from game.airbase_operations_dialog import AirbaseOperationsDialog
+        from game.air_replacements import AirReplacements
+        from game.soviet_special_operations import finish_stranded_special_forces
+        from game.victory_awards import automatic_awards
+
+        view, start = self.view, self.key
+        target = next(site for site, _ in view.movement_neighbors(start, {}))
+        self.review_attack_fixture(target, start)
+        view.hexes[start]["owner_side"] = "axis"
+        view.hexes[target] = {**view.movement_hex_record(target), "owner_side": "allied"}
+        model = AirbaseOperations(view, target)
+        model.record("register", capacity=3, amount=0, facility="airfield", ruling="Reviewed enemy airfield.")
+        base = recorded_airbase(view, target)["base"]
+        path = self.write_definition()
+        catalogue = json.loads(path.read_text())
+        commando = catalogue["definitions"]["same-type"]
+        commando.update(nationality="Germany", unit_type="Commando/Special Forces", unit_size="Battalion")
+        commando["ground"]["front"]["movement"] = "3"
+        fighter = {**commando, "nationality": "Soviet Union", "counter_category": "Air unit", "unit_type": "Fighter",
+                   "aircraft": {"front": {"aircraft_type_code": "F", "capacity_code": "N/A"}}}
+        catalogue["definitions"]["fighter"] = {**fighter, "unit_size": "Squadron"}
+        back = self.root / "s02-fixture-reduced-aircraft.png"
+        back.write_bytes(self.image.read_bytes())
+        catalogue["definitions"]["wing"] = {**fighter, "unit_size": "Wing", "back_appearance": "Printed image",
+            "back_image": str(back), "faces": {"back": {"unit_size_override": "Squadron"}}}
+        catalogue["definitions"]["specialist"] = {**fighter, "unit_size": "Squadron",
+            "aircraft": {"front": {"aircraft_type_code": "F", "capacity_code": "M"}}}
+        catalogue["definitions"]["guard"] = {**commando, "nationality": "Soviet Union", "unit_type": "Infantry"}
+        path.write_text(json.dumps(catalogue))
+        view.selected_hex_key = start
+        agent = self.place()
+        view.selected_hex_key = target
+        grounded = {}
+        for uid in ("fighter", "wing", "specialist"):
+            grounded[uid] = view.place_counter({"type_id": uid, "name": uid, "category": "Air unit", "active_face": "front",
+                                                "image_path": str(self.image)}, opening_entry_id=uid, setup_location=base)
+        self.assertEqual(model.sabotage_options()[0], {})
+        view.roll_turn_weather(manual_faces=[5, 1])
+        while view.movement_window()[2] != "initial_air_and_naval_coop":
+            self.advance_reviewed_fixture()
+        AirReadiness(view, target).record("allied", list(grounded.values()), 3, 0, ruling="Enemy aircraft based at the field.")
+        while view.movement_window()[2] != "movement_ground_and_air":
+            self.advance_reviewed_fixture()
+        view.select_unit(agent)
+        with (patch("maps.map_view.QInputDialog.getItem", side_effect=lambda *args, **_: (args[3][0], True)),
+              patch("maps.map_view.QMessageBox.question", return_value=QMessageBox.StandardButton.Yes)):
+            self.assertTrue(view.begin_counter_move())
+            self.assertTrue(view.move_counter_to(target), view.move_feedback)
+            self.assertTrue(view.finish_counter_move())
+        self.assertEqual(set(model.sabotage_options()[1]), {grounded["fighter"], grounded["wing"]})
+        with self.assertRaisesRegex(ValueError, "Move .* free of enemy units"):
+            finish_stranded_special_forces(view, "movement_ground_and_air")
+        view.selected_hex_key = target
+        view.place_counter({"type_id": "guard", "name": "Ground guard", "category": "Ground unit", "active_face": "front",
+                            "image_path": str(self.image)})
+        self.assertEqual(model.sabotage_options(), ({}, {}))
+        self.assertTrue(view.undo_counter_action())
+        spent = view.movement_points_spent(view.units[agent])
+        fighter_id = grounded["fighter"]
+        model.sabotage_aircraft(agent, fighter_id, "C16 reviewed net +4.", drm=4, manual_faces=[2])
+        self.assertNotIn(agent, view.units)
+        self.assertIn(fighter_id, view.units)
+        self.assertTrue(view.undo_counter_action())
+        wing_id = grounded["wing"]
+        model.sabotage_aircraft(agent, wing_id, "C16 reviewed net +4.", drm=4, manual_faces=[3])
+        self.assertEqual(view.units[wing_id]["active_face"], "back")
+        self.assertEqual(model.sabotage_options()[0], {})
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.units[wing_id]["active_face"], "front")
+        view.selected_hex_key = target
+        dialog = AirbaseOperationsDialog(view)
+        self.addCleanup(dialog.close)
+        dialog.operation.setCurrentIndex(dialog.operation.findData("commando_sabotage"))
+        dialog.commando.setCurrentIndex(dialog.commando.findData(agent))
+        dialog.sabotage_target.setCurrentIndex(dialog.sabotage_target.findData(fighter_id))
+        dialog.sabotage_drm.setValue(4)
+        dialog.ruling.setText("C16 reviewed commando modifier.")
+        original_roll = view.dice_service.roll
+        with patch.object(view.dice_service, "roll", side_effect=lambda *args, **kwargs:
+                          original_roll(*args, **{**kwargs, "manual_faces": [3]})):
+            dialog.apply()
+        self.assertEqual(dialog.result(), dialog.DialogCode.Accepted, dialog.status.text())
+        self.assertEqual(view.movement_points_spent(view.units[agent]), spent + 2)
+        self.assertNotIn(fighter_id, view.units)
+        self.assertIn(grounded["specialist"], view.units)
+        self.assertEqual(recorded_airbase(view, target)["side"], "allied")
+        casualty, = AirReplacements(view).casualties("allied", include_current=True)
+        self.assertEqual((casualty[0][1], casualty[1]["steps"], casualty[1]["disposition"]), (fighter_id, 1, "EFT"))
+        history = view.action_history
+        self.assertEqual([(category, side, points) for action, category, side, points, _ in automatic_awards(
+            view, history["entries"][:history["cursor"]]) if action == casualty[0][0]], [("fighter", "axis", 2)])
+        self.assertTrue(view.undo_counter_action())
+        view.select_unit(None)
+        save = self.root / "s02-commando-sabotage.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.movement_points_spent(view.units[agent]), spent + 2)
+        self.assertNotIn(fighter_id, view.units)
+        self.advance_reviewed_fixture()
+        self.assertNotIn(agent, view.units)
+        self.assertIn(wing_id, view.units)
+        self.assertTrue(view.undo_counter_action())
+        self.assertIn(agent, view.units)
+        stranded_save = self.root / "s02-stranded-commandos.json"
+        view.save_campaign(stranded_save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(stranded_save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertNotIn(agent, view.units)
+        self.assertIn(wing_id, view.units)
+
+    def test_s02_commando_sabotage_and_stranding_use_pursuit_allowance(self):
+        view, origin = self.view, self.key
+        target = next(site for site, _ in view.movement_neighbors(origin, {}))
+        self.review_attack_fixture(target, origin)
+        for site, side in ((origin, "axis"), (target, "allied")):
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": side}
+        model = AirbaseOperations(view, target)
+        model.record("register", capacity=2, amount=0, facility="airfield", ruling="Reviewed enemy field.")
+        path = self.write_definition()
+        catalogue = json.loads(path.read_text())
+        commando = catalogue["definitions"]["same-type"]
+        commando.update(nationality="Germany", unit_type="Commando/Special Forces", unit_size="Battalion")
+        commando["ground"]["front"]["movement"] = "12"
+        catalogue["definitions"]["fighter"] = {**commando, "nationality": "Soviet Union", "counter_category": "Air unit",
+            "unit_type": "Fighter", "unit_size": "Squadron", "aircraft": {"front": {"aircraft_type_code": "F", "capacity_code": "N/A"}}}
+        path.write_text(json.dumps(catalogue))
+        view.selected_hex_key = origin
+        agent = self.place()
+        view.selected_hex_key = target
+        aircraft = [view.place_counter({"type_id": "fighter", "name": name, "category": "Air unit", "active_face": "front",
+                                       "image_path": str(self.image)}, opening_entry_id=name,
+                                       setup_location=recorded_airbase(view, target)["base"]) for name in ("First", "Second")]
+        view.roll_turn_weather(manual_faces=[5, 1])
+        while view.movement_window()[2] != "initial_air_and_naval_coop":
+            self.advance_reviewed_fixture()
+        AirReadiness(view, target).record("allied", aircraft, 2, 0, ruling="Reviewed enemy aircraft.")
+        while view.movement_window()[2] != "pursuit_movement":
+            view.turn_state = advance_turn_state(view.turn_state)
+        view.select_unit(agent)
+        with (patch("maps.map_view.QInputDialog.getItem", side_effect=lambda *args, **_: (args[3][0], True)),
+              patch("maps.map_view.QMessageBox.question", return_value=QMessageBox.StandardButton.Yes)):
+            self.assertTrue(view.begin_counter_move())
+            self.assertTrue(view.move_counter_to(target), view.move_feedback)
+            self.assertTrue(view.finish_counter_move())
+        model.sabotage_aircraft(agent, aircraft[0], "C16 reviewed modifier.", drm=4, manual_faces=[3])
+        movement = view.units[agent]["ground_movement"]
+        self.assertEqual((movement["mode"], movement["spent"]), ("Pursuit", "3"))
+        self.advance_reviewed_fixture()
+        self.assertNotIn(agent, view.units)
+        self.assertNotIn(aircraft[0], view.units)
+        self.assertIn(aircraft[1], view.units)
+        self.assertTrue(view.undo_counter_action())
+        self.assertIn(agent, view.units)
+
+    def test_s02_commandos_accompany_port_capture_and_enable_demolition_adjustment(self):
+        from game.port_capture import port_capture_commandos, port_entries, review_port_restoration
+        from rules.port_capture import port_capture
+
+        view, start = self.view, self.key
+        destination = next(site for site, _ in view.movement_neighbors(start, {}))
+        self.review_attack_fixture(destination, start)
+        view.hexes[start]["owner_side"] = "axis"
+        view.hexes[destination] = {**view.movement_hex_record(destination), "owner_side": "allied"}
+        view.map_definitions[destination].update(surface="Mixed land/water", port={"type": "General Port"},
+                                                 port_component_verification_source="Reviewed fixture port.")
+        path = self.write_definition()
+        catalogue = json.loads(path.read_text())
+        infantry = catalogue["definitions"]["same-type"]
+        infantry.update(nationality="Germany", unit_size="Division")
+        catalogue["definitions"]["commandos"] = {**infantry, "unit_type": "Commando/Special Forces",
+                                                   "unit_size": "Regiment"}
+        path.write_text(json.dumps(catalogue))
+        view.selected_hex_key = start
+        regular = self.place()
+        commando = view.place_counter({"type_id": "commandos", "name": "Commando regiment", "image_path": str(self.image)})
+        view.roll_turn_weather(manual_faces=[5, 1])
+        while view.movement_window()[2] != "movement_ground_and_air":
+            self.advance_reviewed_fixture()
+        view.selected_hex_key = start
+        view.select_unit(regular)
+        StackMovement(view).step(destination)
+        captured = port_capture(port_entries(view), destination)
+        self.assertEqual(captured[1], "axis")
+        self.assertEqual(port_capture_commandos(view, captured, destination, port_entries(view)), [commando])
+        while (view.turn_state["game_turn"] < 2 or phasing_side(view.turn_state) != "axis"
+               or view.movement_window()[2] != "initial_administration"):
+            view.turn_state = advance_turn_state(view.turn_state)
+        view.selected_hex_key = destination
+        result = review_port_restoration(view, operation="demolition", demolition_eligible=True, approach_drm=1,
+                                         ruling="Recorded commandos support the port capture.", manual_faces=[7])
+        self.assertEqual((result["outcome"], result["commando_support"]), ("intact", [commando]))
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "s02-commando-port-restoration.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.action_history["entries"][view.action_history["cursor"] - 1]["payload"]["commando_support"],
+                         [commando])
+
     def test_phase_start_stack_excludes_late_arrival_and_replays_each_cost(self):
         view = self.view
         catalog_path = self.write_definition()
@@ -6098,6 +8913,58 @@ class CounterMechanicsTests(unittest.TestCase):
             view.load_campaign_save(save, self.root)
         self.assertEqual(view.units[armour]["hex_key"], destination)
         self.assertEqual(view.movement_points_spent(view.units[armour]), charges[armour])
+
+    def test_s02_ground_transport_motorises_phase_start_passengers_through_stack_movement(self):
+        view = self.view
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        foot = catalog["definitions"]["same-type"]
+        foot.update(nationality="Germany", unit_type="Infantry", unit_size="Regiment",
+                    ground={"front": {"format": "Combined combat strength / movement", "combat_strength": "1", "movement": "1"}})
+        catalog["definitions"]["transport"] = {**foot, "unit_type": "Transport", "unit_size": "Brigade",
+                                                 "ground": {"front": {"printed_rating": "1", "movement": "8"}}}
+        path.write_text(json.dumps(catalog))
+        start = self.key
+        mid = next(site for site, _ in view.movement_neighbors(start, {}))
+        end = next(site for site, _ in view.movement_neighbors(mid, {}) if site != start)
+        for site in (start, mid, end):
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": "axis"}
+            view.map_definitions[site].update(surface="Land", terrain=["Clear"], review_status="Verified", weather_zone="CC")
+        view.selected_hex_key = start
+        infantry = self.place()
+        spare = self.place()
+        transport = view.place_counter({"type_id": "transport", "name": "Transport", "image_path": str(self.image)})
+        view.turn_state = advance_turn_state(view.turn_state)
+        view.turn_state["weather_state"] = advance_weather_state(view.turn_state["weather_state"], 6, faces=[5, 1])
+        while view.movement_window()[2] != "movement_ground_and_air":
+            self.advance_reviewed_fixture()
+        late = self.place()
+        view.select_unit(transport)
+        group = StackMovement(view)
+        with self.assertRaisesRegex(ValueError, "exceed .*printed lift"):
+            group.quotes({transport, infantry, spare}, transport_id=transport)
+        with self.assertRaisesRegex(ValueError, "eligible counters"):
+            group.quotes({transport, late}, transport_id=transport)
+        members = {transport, infantry}
+        group.step(mid, members, transport_id=transport)
+        manifest = view.action_history["entries"][-1]["payload"]["ground_transport"]
+        self.assertEqual(manifest, {"unit_id": transport, "capacity": 1, "passengers": {infantry: "1"}})
+        self.assertEqual(view.units[spare]["hex_key"], start)
+        save = self.root / "motorised-stack.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        view.selected_hex_key = mid
+        view.select_unit(transport)
+        with self.assertRaisesRegex(ValueError, "at least two eligible"):
+            group.quotes(members)
+        group.step(end, members, transport_id=transport)
+        self.assertEqual(view.movement_points_spent(view.units[infantry]), 2)
+        self.assertEqual(view.units[infantry]["hex_key"], end)
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.units[infantry]["hex_key"], mid)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[infantry]["hex_key"], end)
 
     def test_m08_zero_mp_pursuit_minimum_and_special_one_hex_move_as_stack(self):
         from game.movement_sequence import orders, record_order
@@ -6280,6 +9147,172 @@ class CounterMechanicsTests(unittest.TestCase):
         while view.movement_window()[:2] == snapshot["player_turn"]:
             view.turn_state = advance_turn_state(view.turn_state)
         self.assertIsNone(review.saved("axis"))
+
+    def test_g01_mud_closes_individual_airfields_until_engineer_is_committed(self):
+        from game.air_transfer import AirTransfer
+        from game.airbase_operations_dialog import AirbaseOperationsDialog
+        from game.airbases import airbase_launch_capacity, recorded_airbase
+        from game.engineering_work import EngineeringWork
+        from rules.soviet_rail import factory_engineer_assignment_issue
+
+        view, site = self.view, self.key
+        draft, major, exempt, large_field = [key for key, _ in view.movement_neighbors(site, {})][:4]
+        catalog_path = self.write_definition()
+        catalog = json.loads(catalog_path.read_text())
+        fighter = catalog["definitions"]["same-type"]
+        fighter.update(counter_category="Air unit", nationality="Germany", unit_size="Wing",
+                       aircraft={"front": {"aircraft_type_code": "F", "range": "6"}})
+        catalog["definitions"]["engineer"] = self.engineering_definition("Airfield engineer", "Construction Engineer",
+                                                                           "Battalion", 1)
+        catalog_path.write_text(json.dumps(catalog))
+        for key, nation, settlement in ((site, "Soviet Union", "None"), (draft, "Soviet Union", "Small City"),
+                                        (major, "Soviet Union", "Major City"), (exempt, "Germany", "Small City"),
+                                        (large_field, "Soviet Union", "None")):
+            view.hexes[key] = {**view.movement_hex_record(key), "owner_side": "axis"}
+            view.map_definitions[key].update(review_status="Verified", starting_nation=nation,
+                                             weather_zone="CC", settlement={"type": settlement})
+        self.assertIsNone(AirbaseOperations(view, site).initial())
+        AirbaseOperations(view, site).record("register", capacity=6, amount=1, facility="airfield", ruling="Two fixture fields.")
+        AirbaseOperations(view, site).record("review_mud", capacity=6, amount=0, mud_geography="outside",
+                                             mud_field_sizes=[3, 3], ruling="Two individually rated fields.")
+        for key, capacity in ((draft, 3), (exempt, 3)):
+            AirbaseOperations(view, key).record("register", capacity=capacity, amount=0, ruling="Printed airport.")
+        AirbaseOperations(view, large_field).record("register", capacity=9, amount=1,
+                                                   ruling="Aggregate runway record pending a facility breakdown.")
+        AirbaseOperations(view, large_field).record("review_mud", capacity=9, amount=0, mud_geography="outside",
+                                                   mud_field_sizes=[6, 3], ruling="One six-wing and one three-wing field.")
+        # A legacy resident can carry a personal facility choice at an unregistered destination.
+        major_base = {**recorded_airbase(view, site)["base"], "id": on_map_location_id("airbase", major),
+                      "hex_key": list(major), "facility": "airfield"}
+        view.selected_hex_key = major
+        view.place_counter({"type_id": "same-type", "name": "Legacy resident", "image_path": str(self.image),
+                            "category": "Air unit", "active_face": "front"},
+                           opening_entry_id="mud-resident", setup_location=major_base)
+        view.selected_hex_key = site
+        pilot = view.place_counter({"type_id": "same-type", "name": "Fighter wing", "image_path": str(self.image),
+                                    "category": "Air unit", "active_face": "front"},
+                                   opening_entry_id="mud-wing", setup_location=recorded_airbase(view, site)["base"])
+        engineer = view.place_counter({"type_id": "engineer", "name": "Construction battalion", "image_path": str(self.image)})
+        while view.movement_window()[2] != "initial_air_and_naval_coop":
+            view.turn_state = advance_turn_state(view.turn_state)
+        weather = view.turn_state["weather_state"]
+        for face in (1, 6, 6):
+            weather = advance_weather_state(weather, 6, faces=[5, face])
+        view.turn_state["weather_state"] = weather
+        self.assertTrue(view.evaluate_hex_weather(site)["value"]["mud"])
+        flight = AirTransfer(view)
+        self.assertTrue(flight.can_land(major, "axis"))
+        self.assertTrue(flight.can_land(exempt, "axis"))
+        self.assertFalse(flight.can_land(draft, "axis"))
+        self.assertFalse(flight.can_land(site, "axis"))
+        self.assertEqual(airbase_launch_capacity(view, large_field, "axis"), 5)
+        review = AirReadiness(view, site)
+        with self.assertRaisesRegex(ValueError, "Mud closes"):
+            review.record("axis", [pilot], 6, 1, ruling="Attempt runway use while closed.")
+        dialog = AirbaseOperationsDialog(view)
+        dialog.operation.setCurrentIndex(dialog.operation.findData("assign_mud"))
+        dialog.mud_engineer.setCurrentIndex(dialog.mud_engineer.findData(engineer))
+        dialog.ruling.setText("Battalion operates both rated fields while muddy.")
+        dialog.apply()
+        self.assertEqual(dialog.result(), dialog.DialogCode.Accepted, dialog.status.text())
+        self.assertEqual(airbase_launch_capacity(view, site, "axis"), 5)
+        self.assertTrue(flight.can_land(site, "axis"))
+        self.assertIn("keeping an airbase open in mud", factory_engineer_assignment_issue(view, engineer))
+        self.assertNotIn(engineer, EngineeringWork(view).builders([site]))
+        self.assertTrue(view.undo_counter_action())
+        self.assertFalse(flight.can_land(site, "axis"))
+        save = self.root / "mud-runway-review.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertFalse(flight.can_land(site, "axis"))
+        self.assertTrue(view.redo_counter_action())
+        self.assertTrue(flight.can_land(site, "axis"))
+        review.record("axis", [pilot], 6, 1, ruling="Reviewed ready wing at the staffed field.")
+        while view.movement_window()[2] != "movement_ground_and_air":
+            view.turn_state = advance_turn_state(view.turn_state)
+        self.assertEqual(flight.launch_limit(pilot)[2], 36)
+        view.select_unit(engineer)
+        self.assertIn("keeping an airbase open in mud", view.move_unavailable_reason())
+        with patch.dict(view.turn_state, {"game_turn": view.turn_state["game_turn"] + 1}):
+            self.assertFalse(factory_engineer_assignment_issue(view, engineer))
+            self.assertFalse(flight.can_land(site, "axis"))
+        release_dialog = AirbaseOperationsDialog(view)
+        release_dialog.operation.setCurrentIndex(release_dialog.operation.findData("release_mud"))
+        release_dialog.ruling.setText("End assistance before the next mission.")
+        release_dialog.apply()
+        self.assertEqual(release_dialog.result(), release_dialog.DialogCode.Accepted, release_dialog.status.text())
+        self.assertFalse(factory_engineer_assignment_issue(view, engineer))
+        with self.assertRaisesRegex(ValueError, "Mud closes"):
+            flight.launch_limit(pilot)
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(flight.launch_limit(pilot)[2], 36)
+        self.assertTrue(view.redo_counter_action())
+        self.assertFalse(flight.can_land(site, "axis"))
+        self.assertTrue(view.undo_counter_action())
+        with self.assertRaisesRegex(ValueError, "Mud closes"):
+            flight.fly(pilot, draft, ruling="The small city airport is closed.")
+        flight.fly(pilot, major, ruling="Use the Major City airport in mud.")
+        self.assertEqual(view.units[pilot]["hex_key"], major)
+        self.assertNotIn("facility", view.units[pilot]["air_base"])
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.units[pilot]["hex_key"], site)
+
+    def test_g01_air_readiness_grounds_day_aircraft_during_polar_night(self):
+        from game.air_transfer import AirTransfer
+
+        view = self.view
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        day_type = catalog["definitions"]["same-type"]
+        day_type.update(counter_category="Air unit", nationality="Germany", unit_size="Wing",
+                        aircraft={"front": {"aircraft_type_code": "F", "range": "6"}})
+        catalog["definitions"]["night-fighter"] = {**day_type, "faces": {"front": {"descriptors": ["N"]}}}
+        path.write_text(json.dumps(catalog))
+        view.hexes[self.key]["owner_side"] = "axis"
+        view.map_definitions[self.key]["weather_zone"] = "A"
+        base = {"id": on_map_location_id("airbase", self.key), "kind": "airbase", "name": "Test Airfield",
+                "reference": "Test Airfield", "hex_key": list(self.key),
+                "source": {"file": "Test fixture", "edition": "1", "printed_page": 1, "pdf_page": 1}}
+        view.selected_hex_key = self.key
+        day, night = [view.place_counter({"type_id": kind, "name": name, "image_path": str(self.image),
+                                          "category": "Air unit", "active_face": "front"},
+                                         opening_entry_id=kind, setup_location=base)
+                      for kind, name in (("same-type", "Day fighter"), ("night-fighter", "Night fighter"))]
+        while view.movement_window()[2] != "initial_air_and_naval_coop":
+            view.turn_state = advance_turn_state(view.turn_state)
+        view.turn_state["month"] = 11
+        review = AirReadiness(view, self.key)
+        self.assertTrue(next(row[-1] for row in review.aircraft() if row[0] == day))
+        view.map_definitions[self.key]["weather_zone"] = "SA"
+        self.assertFalse(next(row[-1] for row in review.aircraft() if row[0] == day))
+        view.turn_state["month"] = 12
+        with self.assertRaisesRegex(ValueError, "Only night-capable aircraft"):
+            review.record("axis", [day], 2, 0, ruling="Test a day aircraft in polar night.")
+        dialog = AirReadinessDialog(view, site=self.key, side="axis")
+        self.addCleanup(dialog.close)
+        day_row, night_row = (dialog.roster.item(i) for i in range(2))
+        self.assertFalse(day_row.flags() & Qt.ItemFlag.ItemIsEnabled)
+        self.assertTrue(night_row.flags() & Qt.ItemFlag.ItemIsEnabled)
+        dialog.capacity.setValue(2)
+        dialog.ruling.setText("Reviewed availability during the polar night.")
+        night_row.setCheckState(Qt.CheckState.Checked)
+        dialog.record()
+        self.assertEqual(review.saved("axis")["aircraft"], [{"unit_id": night, "wings": "1"}])
+        self.assertEqual(view.units[day]["air_base"], base)
+        self.assertTrue(view.undo_counter_action())
+        winter_save = self.root / "g01-winter-readiness.json"
+        view.save_campaign(winter_save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(winter_save, self.root)
+        view.map_definitions[self.key]["weather_zone"] = "SA"
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(review.saved("axis")["aircraft"][0]["unit_id"], night)
+        while view.movement_window()[2] != "movement_ground_and_air":
+            view.turn_state = advance_turn_state(view.turn_state)
+        with self.assertRaisesRegex(ValueError, "Only night-capable aircraft"):
+            AirTransfer(view).launch_limit(day)
+        self.assertEqual(AirTransfer(view).launch_limit(night)[2], 36)
 
     def test_river_movement_tracks_connected_edges_allowance_stacking_and_history(self):
         from game.river_movement import RiverMovement
@@ -6940,6 +9973,8 @@ class CounterMechanicsTests(unittest.TestCase):
             self.assertEqual([view.units[uid]["naval_hits"] for uid in (first, second)], [1, 1])
 
     def test_river_coastal_interception_uses_recorded_transit_and_spends_surface_fuel(self):
+        from game.campaign_victory import current_score
+        from game.river_cargo import RiverCargo
         from game.river_movement import RiverMovement
         from game.river_operations import RiverOperations
         from rules.dice import DiceService
@@ -6956,19 +9991,21 @@ class CounterMechanicsTests(unittest.TestCase):
         view.map_definitions[coastal]["sea_zone"] = "Bravo"
         view.map_definitions[sea]["terrain"] = ["Lake/Sea"]
         view.map_definitions[port].update(port={"type": "General Port"}, port_component_verification_source="Reviewed port")
+        view.map_definitions[origin].update(port={"type": "General Port"}, port_component_verification_source="Reviewed port")
+        view.hexes[origin] = {**view.movement_hex_record(origin), "owner_side": "axis"}
         view.hexes[port] = {**view.movement_hex_record(port), "owner_side": "allied"}
         for left, right in ((origin, first_bank), (coastal, exit_bank)):
             for a, b in ((left, right), (right, left)):
                 side = dict(view.movement_neighbors(a, {}))[b]
                 view.map_definitions[a].setdefault("hexsides", {})[str(side)] = {"waterway": "Minor River", "navigation": "Navigable"}
         definitions = {
-            "rf": {"counter_category": "Naval unit", "nationality": "Germany", "review_status": "Verified",
-                   "unit_type": "River Flotilla", "naval": {"front": {"ship_type": "RF"}}},
+            "rsp": {"counter_category": "Naval unit", "nationality": "Germany", "review_status": "Verified",
+                    "unit_type": "River Shipping Points", "naval": {"front": {"ship_type": "RSP", "capacity_code": "3"}}},
             "cruiser": {"counter_category": "Naval unit", "nationality": "Soviet Union", "review_status": "Verified",
                         "unit_type": "Cruiser", "naval": {"front": {"ship_type": "CA", "gunnery": "3",
                         "protection": "4", "tactical_speed": "6"}}},
         }
-        flotilla = view.place_counter({"type_id": "rf", "name": "River craft", "image_path": str(self.image)})
+        shipping = view.place_counter({"type_id": "rsp", "name": "River shipping", "image_path": str(self.image)})
         view.selected_hex_key = port
         cruiser = view.place_counter({"type_id": "cruiser", "name": "Cruiser", "image_path": str(self.image)})
         dice = DiceService()
@@ -6978,6 +10015,9 @@ class CounterMechanicsTests(unittest.TestCase):
                   "frozen_tier": 0, "sea_condition": "Calm"}}),
               patch.object(view.dice_service, "roll", side_effect=lambda label, **kwargs: dice.roll(label, manual_faces=[5], **kwargs))):
             NavalRoutes(view).record("Bravo", ruling="Reviewed coastal home port")
+            while current_substep(view.turn_state)["substep_id"] != "initial_administration":
+                view.turn_state = advance_turn_state(view.turn_state)
+            view.record_supply_logistics("germany", origin, "receipt", lp_thirds=1)
             while current_substep(view.turn_state)["substep_id"] != "movement_naval_segments":
                 view.turn_state = advance_turn_state(view.turn_state)
             groups = NavalTaskGroups(view)
@@ -6986,26 +10026,35 @@ class CounterMechanicsTests(unittest.TestCase):
             fuel = groups.states()[group]["fuel"]
             self.prepare_movement_phase()
             with self.assertRaisesRegex(ValueError, "recorded sea reach"):
-                RiverOperations(view).engage(flotilla, cruiser, coastal=True, ruling="Reviewed patrol")
-            view.select_unit(flotilla)
+                RiverOperations(view).engage(shipping, cruiser, coastal=True, ruling="Reviewed patrol")
+            view.select_unit(shipping)
+            RiverCargo(view).record_stock("load", nation="germany", lp_thirds=1, ruling="Reviewed freight loaded at origin.")
             RiverMovement(view).commit([(tuple(sorted((origin, first_bank))), origin),
                                        (tuple(sorted((origin, coastal))), coastal, "Partial Sea"),
                                        (tuple(sorted((coastal, exit_bank))), exit_bank)],
                                        navigation_review=True, ruling="Confirmed coastal leg between mouths")
-            row = RiverOperations(view).engage(flotilla, cruiser, coastal=True, ruling="Confirmed coastal interception")
+            row = RiverOperations(view).engage(shipping, cruiser, coastal=True, ruling="Confirmed coastal interception")
             self.assertEqual(row["volleys"][1]["effective"], "12")
             self.assertEqual(row["volleys"][1]["drm"], 1)
             self.assertEqual(groups.states()[group]["fuel"], fuel - 1)
             self.assertEqual(view.units[cruiser]["naval_ammo_spent"], 1)
-            self.assertEqual(view.units[flotilla]["naval_hits"], 1)
+            self.assertEqual(view.units[shipping]["nsp_losses"], 1)
+
+            def lp_awards():
+                return [(side, points) for label, side, points in current_score(view)["lines"]
+                        if "Enemy LP captured or destroyed" in label]
+
+            self.assertEqual(lp_awards(), [("Allied", Fraction(5, 3))])
             self.assertTrue(view.undo_counter_action())
             self.assertEqual(groups.states()[group]["fuel"], fuel)
+            self.assertEqual(lp_awards(), [])
             self.assertTrue(view.redo_counter_action())
             saved = self.root / "river-interception.json"
             view.save_campaign(saved)
             with patch.object(view, "load_campaign", side_effect=self.load_maps):
                 view.load_campaign_save(saved, self.root)
             self.assertEqual(groups.states()[group]["fuel"], fuel - 1)
+            self.assertEqual(lp_awards(), [("Allied", Fraction(5, 3))])
 
     def test_basic_air_transfer_uses_active_face_range_and_friendly_bases_in_either_player_turn(self):
         from game.movement_sequence import orders, record_order
@@ -7219,6 +10268,7 @@ class CounterMechanicsTests(unittest.TestCase):
 
     def test_a03_outbound_airlift_escorts_fatigue_and_replay(self):
         from game.action_history import validate_air_transport
+        from game.air_engagement_dialog import AirEngagementDialog
         from game.air_replacements import AirReplacements
         from game.movement_sequence import orders, record_order
 
@@ -7318,6 +10368,34 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertNotIn("outbound_aa", unopposed_after_contact)
         self.assertIsNone(unopposed_after_contact["outbound_atac"]["stopped"])
         self.assertEqual(view.units[cargo]["hex_key"], target)
+        self.assertTrue(view.undo_counter_action())
+        tactics = AirEngagementDialog(model, first, "axis", [lift], self.window,
+                                      outbound={"interceptors": fighters[:2], "escorts": [escort]})
+        self.addCleanup(tactics.close)
+        for index, (uid, *_) in enumerate(tactics.rows):
+            role, bypass = tactics.table.cellWidget(index, 1), tactics.table.cellWidget(index, 2)
+            if uid in fighters[:2]:
+                role.setCurrentIndex(role.findData("superiority" if uid == fighters[0] else "destroyers"))
+            if uid in (escort, fighters[1]):
+                self.assertTrue(bypass.isEnabled())
+                bypass.setChecked(True)
+        tactics.ordered.setChecked(True)
+        tactics.record()
+        bypassed = model.fly([lift], cargo, target, ruling="Resolve two opposed bypasses during the airlift.",
+                             outbound_waypoints=[first, second, third], escorts=[escort],
+                             interceptions={1: tactics.result_plan}, outbound_aa_faces=[1, 1, 1])
+        engagement = bypassed["outbound_atac"]["contacts"][0]["formation"]["result"]["engagements"]
+        self.assertEqual([(stage["stage"], [(shot["source"], shot["target"]) for shot in stage["shots"]])
+                          for stage in engagement],
+                         [(1, [(fighters[0], escort)]), (2, [(escort, fighters[1])]), (3, [(fighters[1], lift)])])
+        self.assertEqual(engagement[0]["shots"][0]["modifier"] - engagement[2]["shots"][0]["modifier"], 3)
+        self.assertTrue(view.undo_counter_action())
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.action_history["entries"][view.action_history["cursor"] - 1]["payload"]["outbound_atac"],
+                         bypassed["outbound_atac"])
 
     def test_a04_outbound_airlift_secondary_aa_return_uses_unaffected_aircraft(self):
         from rules.airlift_aa import airlift_aa_losses, resolve_airlift_fire
@@ -7757,7 +10835,7 @@ class CounterMechanicsTests(unittest.TestCase):
         catalog = json.loads(path.read_text())
         template = catalog["definitions"]["same-type"]
         template.update(counter_category="Air unit", unit_size="Squadron", nationality="Germany",
-                        aircraft={"front": {"aircraft_type_code": "B", "range": "8", "close_air_support": "3"}})
+                        aircraft={"front": {"aircraft_type_code": "B", "range": "8", "close_air_support": "3", "capacity_code": "T"}})
         catalog["definitions"]["based"] = {**template, "nationality": "Soviet Union"}
         path.write_text(json.dumps(catalog))
         planes = []
@@ -7804,6 +10882,8 @@ class CounterMechanicsTests(unittest.TestCase):
         strike = AirbaseStrike(view).record(target, "axis", {planes[0]: "3"}, ruling="Reviewed target conditions.",
                                             ground_faces=[0, 1])
         self.assertEqual(strike["hits"], 1)
+        self.assertEqual(strike["points"], "9/2")
+        self.assertTrue(strike["loads"][0]["target_code_t"])
         self.assertEqual(strike["movement_mission"], raid["mission"])
         self.assertFalse(orders(view).pending("axis"))
         self.assertNotIn(planes[1], view.units)
@@ -7817,6 +10897,7 @@ class CounterMechanicsTests(unittest.TestCase):
             view.load_campaign_save(path, self.root)
         self.assertTrue(view.redo_counter_action())
         self.assertNotIn(planes[1], view.units)
+        self.assertEqual(view.action_history["entries"][-1]["payload"]["points"], "9/2")
         self.assertFalse(orders(view).pending("axis"))
         record_order(view, "finish", "axis")
         record_order(view, "seal", "allied")
@@ -7974,6 +11055,74 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertIn(uid, {source["id"] for source in land_fire(view, town, "axis", "Operational bombing")["sources"]})
         self.assertGreater(overrun_strength_input(view, view.units[uid], definition, attacking=False), 0)
         self.assertEqual(overrun_strength_input(view, {**view.units[uid], "hex_key": open_hex}, definition, attacking=False), 0)
+
+    def test_a04_positional_aa_split_combines_whole_points_and_reloads(self):
+        from game.air_defense_dialog import AirDefenseDialog
+        from game.overrun import overrun_strength_input
+        from game.target_aa import land_fire, positional_aa_waiting, transfer_positional_aa
+        from rules.turn_sequence import unit_stacking_points
+
+        view, origin = self.view, self.key
+        destination = next(site for site, _ in view.movement_neighbors(origin, {}))
+        self.review_attack_fixture(destination, origin)
+        for site in (origin, destination):
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": "axis"}
+            AirbaseOperations(view, site).record("register", capacity=2, amount=0, ruling="Reviewed fixture airfield.")
+        path = self.write_definition()
+        catalogue = json.loads(path.read_text())
+        battery_type = catalogue["definitions"]["same-type"]
+        battery_type.update(nationality="Germany", unit_type="Positional AA")
+        battery_type["ground"]["front"]["antiaircraft"] = "4"
+        path.write_text(json.dumps(catalogue))
+        view.selected_hex_key = origin
+        battery = self.place()
+        view.roll_turn_weather(manual_faces=[5, 1])
+        self.advance_reviewed_fixture()
+        view.review_ground_supply(battery, "General")
+        while view.movement_window()[2] != "movement_ground_and_air":
+            self.advance_reviewed_fixture()
+        self.assertEqual(overrun_strength_input(view, view.units[battery], battery_type, attacking=False), 1)
+        dialog = AirDefenseDialog(view)
+        self.addCleanup(dialog.close)
+        self.assertEqual(dialog.aa_donor.currentData(), battery)
+        dialog.aa_points.setValue(3)
+        dialog.ruling.setText("Transfer three reviewed points to a separate battery.")
+        dialog.record_redistribution()
+        self.assertIn("redistributed", dialog.feedback.text())
+        first, second = view.action_history["entries"][-1]["payload"]["counter_changes"]
+        detachment = second["unit_id"]
+        self.assertEqual(first["unit_id"], battery)
+        self.assertEqual(overrun_strength_input(view, view.units[detachment], battery_type, attacking=False), Fraction(3, 4))
+        load = unit_stacking_points(battery_type, for_transport=True, unit=view.units[battery])
+        self.assertEqual(Fraction(load["value"]), Fraction(1, 4))
+        fire = land_fire(view, origin, "allied", "Operational bombing")
+        self.assertEqual({row["id"]: row["points"] for row in fire["sources"] if row["class"] == "positional"},
+                         {battery: "1", detachment: "3"})
+        with self.assertRaisesRegex(ValueError, "fewer points"):
+            transfer_positional_aa(view, origin, battery, None, 1, "A split needs a counter left at the origin.")
+        transfer_positional_aa(view, origin, detachment, battery, 3, "Combine the two batteries.")
+        self.assertNotIn(detachment, view.units)
+        self.assertEqual(view.units[battery]["positional_aa_points"], 4)
+        view.select_unit(battery)
+        with (patch("maps.map_view.QInputDialog.getItem", side_effect=lambda *args, **_: (args[3][0], True)),
+              patch("maps.map_view.QMessageBox.question", return_value=QMessageBox.StandardButton.Yes)):
+            self.assertTrue(view.begin_counter_move())
+            self.assertTrue(view.move_counter_to(destination), view.move_feedback)
+            self.assertTrue(view.finish_counter_move())
+        transfer_positional_aa(view, destination, battery, None, 2, "Split after the batteries moved.")
+        second_detachment = view.action_history["entries"][-1]["payload"]["counter_changes"][1]["unit_id"]
+        self.assertTrue({battery, second_detachment} <= positional_aa_waiting(view, "axis"))
+        fire = land_fire(view, destination, "allied", "Operational bombing")
+        self.assertFalse(any(row["class"] == "positional" for row in fire["sources"]))
+        self.assertTrue(view.undo_counter_action())
+        view.select_unit(None)
+        save = self.root / "a04-positional-aa.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[second_detachment]["positional_aa_points"], 2)
+        self.assertTrue({battery, second_detachment} <= positional_aa_waiting(view, "axis"))
 
     def test_a04_organic_aa_defends_alone_and_combat_destruction_replays(self):
         from game.action_history import validate_combat_decisive_event
@@ -8367,6 +11516,87 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertTrue(view.redo_counter_action())
         self.assertNotIn(uid, recovery.pending())
 
+    def test_a04_shore_naval_bomber_takes_aa_after_hitting_ship_in_port(self):
+        from game.initial_phase import NavalAirAssignments
+        from game.movement_sequence import record_order
+        from game.naval_air_spotting import record_spotting
+        from game.naval_air_strike import NavalAirStrike
+        from game.turn_handoff import AirRecovery
+        from game.turn_handoff_dialog import AirRecoveryDialog
+        from rules.movement_sequence import SPOTTING
+
+        view = self.view
+        origin, battery_site, port = [view.canonical_hex_key(("Map 5", "HP-A", 10, row)) for row in (43, 44, 45)]
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        base = catalog["definitions"]["same-type"]
+        bomber = {**base, "counter_category": "Air unit", "unit_size": "Squadron", "nationality": "Germany",
+                  "aircraft": {"front": {"aircraft_type_code": "B", "range": "8", "close_air_support": "2", "capacity_code": "V"}}}
+        catalog["definitions"].update(
+            bomber=bomber, spotter={**bomber, "unit_size": "Wing"},
+            guns={**base, "unit_type": "Heavy Antiaircraft", "nationality": "Soviet Union", "unit_size": "Regiment",
+                  "ground": {"front": {"antiaircraft": "20"}}},
+            ship={**base, "counter_category": "Naval unit", "unit_type": "Cruiser", "nationality": "Soviet Union",
+                  "naval": {"front": {"ship_type": "CA", "tactical_speed": "7", "protection": "6"}}})
+        path.write_text(json.dumps(catalog))
+        for site, side in ((origin, "axis"), (battery_site, "allied"), (port, "allied")):
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": side}
+            view.map_definitions[site].update(surface="Land", terrain=["Clear"], review_status="Verified", weather_zone="CC")
+        view.map_definitions[port].update(surface="Mixed land/water", port={"type": "General Port"},
+                                          port_component_verification_source="Reviewed fixture port.")
+        AirbaseOperations(view, origin).record("register", capacity=2, amount=0, ruling="Reviewed airfield.")
+        view.selected_hex_key = origin
+        bomber_id, spotter = [view.place_counter({"type_id": kind, "category": "Air unit", "active_face": "front", "name": kind,
+                                                 "image_path": str(self.image)}, opening_entry_id=kind,
+                                                setup_location=recorded_airbase(view, origin)["base"])
+                               for kind in ("bomber", "spotter")]
+        view.selected_hex_key = battery_site
+        battery = view.place_counter({"type_id": "guns", "name": "Return-route battery", "image_path": str(self.image)})
+        view.selected_hex_key = port
+        ship = view.place_counter({"type_id": "ship", "name": "Docked cruiser", "image_path": str(self.image)})
+        view.set_optional_rules({"mid_course_aa": True})
+        start = view.turn_state
+        while view.movement_window()[2] != "movement_naval_segments":
+            view.turn_state = advance_turn_state(view.turn_state)
+        task = NavalTaskGroups(view).form([ship], "Docked cruiser", 14, "Reviewed port fleet.")
+        NavalRoutes(view).record("Alpha", ruling="Reviewed port's sea zone.")
+        view.turn_state = start
+        view.roll_turn_weather(manual_faces=[5, 1])
+        while view.movement_window()[2] != "initial_air_and_naval_coop":
+            self.advance_reviewed_fixture()
+        AirReadiness(view, origin).record("axis", [bomber_id, spotter], 2, 0, ruling="Ready shore aircraft.")
+        NavalAirAssignments(view).record(spotter, "area_spotting", range_band="Normal", ruling="Ready port spotting.")
+        NavalAirAssignments(view).record(bomber_id, "cooperation", ruling="Ready naval bomber.")
+        while view.movement_window()[2] != SPOTTING:
+            self.advance_reviewed_fixture()
+        record_spotting(view, spotter, task, {"ALPHA": 2}, ruling="Spotted the port from shore.", manual_faces=[8])
+        while view.movement_window()[2] != "movement_naval_segments":
+            self.advance_reviewed_fixture()
+        record_order(view, "finish", "axis")
+        NavalAirStrike(view).record(bomber_id, task, distance=2, band="normal", method="Bombing", locate_face=None,
+                                    hits={ship: 1}, disposition="ready", ruling="Reviewed a hit on the docked ship.")
+        while view.movement_window()[2] != "air_return":
+            self.advance_reviewed_fixture()
+        dialog = AirRecoveryDialog(view, self.window)
+        self.addCleanup(dialog.close)
+        dialog.aircraft.setCurrentIndex(dialog.aircraft.findData(bomber_id))
+        self.assertTrue(dialog.form.isRowVisible(dialog.return_route))
+        recovery = AirRecovery(view)
+        row = recovery.record(bomber_id, mode="land", site=origin, ruling="The bomber returned across the reviewed battery.",
+                              return_waypoints=[battery_site], return_aa_faces=[0, 0])
+        self.assertEqual(row["mode"], "lost")
+        self.assertEqual(row["return_aa"]["mission"], "naval_air_strike")
+        self.assertEqual(row["return_aa"]["contacts"][0]["fire"]["firing_heavy"], [battery])
+        self.assertEqual(view.units[ship]["naval_hits"], 1)
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "shore-naval-return-aa.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertNotIn(bomber_id, view.units)
+        self.assertEqual(view.units[ship]["naval_hits"], 1)
+
     def test_air_return_capture_spares_airborne_counter_then_records_eft_loss(self):
         from game.national_supply import record_source_roster
         from game.air_replacements import AirReplacements
@@ -8495,6 +11725,48 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertEqual(view.action_history["entries"][view.action_history["cursor"] - 1]["payload"]["overseas_msr"],
                          [list(source), list(alternate)])
         self.assertTrue(view.undo_counter_action())
+        from game.sea_ice import record_sea_ice
+
+        neighboring = {site for site, _ in view.movement_neighbors(alternate, {})}
+        crossing = next(site for site, _ in view.movement_neighbors(source, {})
+                        if site in neighboring and site not in (origin, target))
+        self.review_attack_fixture(crossing)
+        view.map_definitions[crossing].update(surface="Water", terrain=["Lake/Sea"], water_body="Sea",
+                                              transport_review_status="Verified")
+        del view.transport_segments["alternate-loc"]
+        for bank, opposite in ((source, alternate), (alternate, source)):
+            direction = dict(view.movement_neighbors(bank, {}))[opposite]
+            edge = view.map_definitions[bank].setdefault("hexsides", {}).setdefault(str(direction), {})
+            edge["waterway"] = "Narrow Strait"
+            view.map_definitions[bank].update(surface="Mixed land/water", port={"type": "General Port"}, water_body="Sea")
+        for index, (start, end) in enumerate(((source, crossing), (crossing, alternate))):
+            view.transport_segments[f"diversion-ferry-{index}"] = {"type": "Ferry", "source_key": start, "target_key": end}
+        view.selected_hex_key = source
+        WaterTransport(view).register("open_general", alternate, theatre="Fixture", group="Diversion", gauge=None,
+                                      ruling="An operational non-Continental ferry between the two friendly ports.")
+        expected_ferry = [list(site) for site in (source, crossing, alternate)]
+        with patch("game.supply_profiles.require_profile_funding", side_effect=funded):
+            ferry, = recovery.verified_diversions(uid)
+            self.assertEqual(ferry["overseas_msr"], expected_ferry)
+            record_sea_ice(view, source, "coastal", "Reviewed ice closes the ferry.")
+            self.assertFalse(list(recovery.verified_diversions(uid)))
+            with self.assertRaisesRegex(ValueError, "verified MSR"):
+                recovery.record(uid, mode="land", site=alternate, supply="overseas", source_site=source,
+                                ruling="The recorded ferry remains closed by ice.")
+            self.assertTrue(view.undo_counter_action())
+            landing = recovery.record(uid, mode="land", site=alternate, supply="overseas", source_site=source,
+                                       ruling="Reviewed funded terminal and open ferry.")
+        self.assertEqual(landing["overseas_msr"], expected_ferry)
+        self.assertEqual(landing["overseas_ferry"], next(iter(WaterRoutes(view).ledger.services)))
+        self.assertTrue(view.undo_counter_action())
+        view.select_unit(None)
+        ferry_save = self.root / "l02-air-return-ferry.json"
+        view.save_campaign(ferry_save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(ferry_save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[uid]["hex_key"], alternate)
+        self.assertTrue(view.undo_counter_action())
         view.selected_hex_key = alternate
         view.set_selected_hex_owner("allied")
         self.assertEqual(recovery.bases(uid), {})
@@ -8559,6 +11831,91 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertEqual(view.units[fighter]["hex_key"], first_sea)
         self.assertTrue(view.redo_counter_action())
         self.assertFalse(recovery.pending())
+
+    def test_a01_code_y_loads_at_dockyard_and_lands_ashore_after_ship_launch(self):
+        from game.carrier_air import CarrierAir
+        from game.carrier_air_dialog import CarrierAirDialog
+        from game.turn_handoff import AirRecovery
+
+        view, port = self.view, self.key
+        sea = next(key for key, _ in view.movement_neighbors(port, {}))
+        self.review_attack_fixture(port, sea)
+        view.hexes[port] = {**view.movement_hex_record(port), "owner_side": "axis"}
+        view.hexes[sea] = view.movement_hex_record(sea)
+        view.map_definitions[port].update(surface="Mixed land/water", port={"type": "General Port", "facilities": "Present"},
+                                          port_component_verification_source="Reviewed port.")
+        view.map_definitions[sea].update(surface="Water", terrain=["Lake/Sea"])
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        base = catalog["definitions"]["same-type"]
+        base.update(counter_category="Naval unit", nationality="Germany", unit_type="Cruiser",
+                    naval={"front": {"ship_type": "CLV", "tactical_speed": "6", "protection": "4", "capacity_code": "2"}})
+        catalog["definitions"]["catapult"] = {**base, "counter_category": "Air unit", "unit_size": "Squadron",
+                                             "aircraft": {"front": {"aircraft_type_code": "A", "range": "8",
+                                                                     "capacity_code": "Y"}}}
+        path.write_text(json.dumps(catalog))
+        view.selected_hex_key = port
+        ship = self.place()
+        AirbaseOperations(view, port).record("register", capacity=2, amount=0, ruling="Reviewed shore airfield.")
+        base = recorded_airbase(view, port)["base"]
+        first, second = [view.place_counter({"type_id": "catapult", "name": name, "category": "Air unit",
+                                            "active_face": "front", "image_path": str(self.image)},
+                                           opening_entry_id=name, setup_location=base)
+                         for name in ("Strike squadron", "Ferry squadron")]
+
+        def advance_to(phase, axis=False):
+            view.turn_state = advance_turn_state(view.turn_state)
+            while view.movement_window()[2] != phase or axis and phasing_side(view.turn_state) != "axis":
+                view.turn_state = advance_turn_state(view.turn_state)
+
+        advance_to("movement_naval_segments")
+        groups, decks = NavalTaskGroups(view), CarrierAir(view)
+        group = groups.form([ship], "Catapult cruiser", 12, "Reviewed operating capacity.")
+        with self.assertRaisesRegex(ValueError, "Naval Base or Dockyard"):
+            decks.record(ship, first, "board", ruling="A general port without a reviewed facility is insufficient.")
+        advance_to("initial_administration", axis=True)
+        EngineeringWork(view).perform("review_naval_facility", {}, facility="Naval dockyard", capacity=(6, 0),
+                                      ruling="Reviewed friendly naval dockyard.")
+        for aircraft in (first, second):
+            decks.record(ship, aircraft, "board", ruling="Loaded from the dockyard's airbase.")
+        advance_to("initial_air_and_naval_coop", axis=True)
+        for aircraft in (first, second):
+            decks.record(ship, aircraft, "review", ruling="Reviewed ship-launch readiness.")
+        advance_to("movement_naval_segments", axis=True)
+        view.selected_hex_key = port
+        groups.sail(group, sea, ["A"], arrive=False, ruling="Reviewed one-zone sailing.")
+        dialog = CarrierAirDialog(view, self.window)
+        self.addCleanup(dialog.close)
+        dialog.operation.setCurrentIndex(dialog.operation.findData("fly_off"))
+        dialog.aircraft.setCurrentIndex(dialog.aircraft.findData(second))
+        self.assertEqual(dialog.shore.itemData(0), port)
+        dialog.shore.setCurrentIndex(0)
+        dialog.ruling.setText("Fly directly ashore from the catapult ship.")
+        dialog.apply()
+        self.assertEqual(dialog.result(), dialog.DialogCode.Accepted, dialog.status.text())
+        self.assertEqual(view.units[second]["hex_key"], port)
+        self.assertEqual(groups.states()[group]["fuel"], 10)
+        self.assertTrue(view.undo_counter_action())
+        self.assertTrue(view.redo_counter_action())
+        decks.record(ship, first, "launch", mission="strike", target=sea,
+                     ruling="Reviewed local sortie from the ship.")
+        self.assertEqual(groups.states()[group]["fuel"], 9)
+        advance_to("air_return", axis=True)
+        recovery = AirRecovery(view)
+        self.assertTrue(recovery.pending()[first]["shore_only"])
+        with self.assertRaisesRegex(ValueError, "original carrier"):
+            recovery.record(first, mode="carrier", ruling="Code Y cannot recover aboard ship.")
+        result = recovery.record(first, mode="land", site=port, ruling="Return to the friendly shore airfield.")
+        self.assertEqual(result["supply"], "ship_launch")
+        self.assertNotIn("naval_air_home", view.units[first])
+        self.assertTrue(view.undo_counter_action())
+        path = self.root / "code-y-ship-launch.json"
+        view.save_campaign(path)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(path, self.root)
+        self.assertTrue(recovery.pending()[first]["shore_only"])
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[first]["hex_key"], port)
 
     def test_a01_carrier_boards_launches_and_recovers_at_moving_deck_after_reload(self):
         from game.carrier_air import CarrierAir
@@ -8966,23 +12323,34 @@ class CounterMechanicsTests(unittest.TestCase):
         from game.naval_air_strike import NavalAirStrike
         from game.naval_intelligence import NavalIntelligence
         from game.turn_handoff import AirRecovery
+        from game.victory_awards import automatic_awards
 
         view = self.view
         port, deck_site, centre, enemy_port, recovery_site = [
             view.canonical_hex_key(("Map 5", "HP-A", 10, row)) for row in (38, 40, 43, 45, 41)]
         path = self.write_definition()
         catalog = json.loads(path.read_text())
+        from rules.sides import default_setup
+
+        view.player_setup = default_setup([*view.player_setup["nations"],
+            {"nation_id": "japan", "name": "Japan", "aliases": [], "allegiance": "allied"}])
         fleet = catalog["definitions"]["same-type"]
         fleet.update(counter_category="Naval unit", nationality="Germany", unit_type="Fleet Carrier",
-                     naval={"front": {"ship_type": "CV", "tactical_speed": "7", "protection": "8", "capacity_code": "2R"}})
+                     naval={"front": {"ship_type": "CV", "tactical_speed": "7", "protection": "8", "capacity_code": "4R"}})
         catalog["definitions"]["target"] = {**fleet, "nationality": "Soviet Union", "unit_type": "Cruiser", "naval": {
             "front": {"ship_type": "CA", "tactical_speed": "6", "protection": "7", "antiaircraft": "10"}}}
+        catalog["definitions"]["ijn-target"] = {**fleet, "nationality": "Japan", "unit_type": "Cruiser", "naval": {
+            "front": {"ship_type": "CA", "tactical_speed": "6", "protection": "7", "antiaircraft": "0",
+                      "capacity_code": "L"}}}
         catalog["definitions"]["moored"] = {**fleet, "nationality": "Soviet Union", "unit_type": "Battleship", "naval": {
             "front": {"ship_type": "BB", "tactical_speed": "5", "protection": "8", "antiaircraft": "4"}}}
         catalog["definitions"]["deck-dive"] = {**fleet, "counter_category": "Air unit", "unit_size": "Wing",
                                                "service": "Luftwaffe", "aircraft": {
-            "front": {"aircraft_type_code": "D/A", "range": "8", "capacity_code": "CV", "close_air_support": "4",
+            "front": {"aircraft_type_code": "D/A", "range": "8", "capacity_code": "CVT", "close_air_support": "4",
                       "air_defense": "2"}}}
+        catalog["definitions"]["deck-missile"] = {**catalog["definitions"]["deck-dive"], "aircraft": {
+            "front": {"aircraft_type_code": "B", "range": "8", "capacity_code": "CM",
+                      "close_air_support": "4", "air_defense": "2"}}}
         catalog["definitions"]["interceptor"] = {**fleet, "nationality": "Soviet Union", "counter_category": "Air unit",
                                                 "unit_size": "Wing", "aircraft": {"front": {
                                                     "aircraft_type_code": "F", "range": "10", "attack_factor": "2"}}}
@@ -9000,8 +12368,12 @@ class CounterMechanicsTests(unittest.TestCase):
         aircraft = view.place_counter({"type_id": "deck-dive", "name": "Deck dive bomber", "category": "Air unit",
                                        "active_face": "front", "image_path": str(self.image)}, opening_entry_id="deck-flight",
                                       setup_location=recorded_airbase(view, port)["base"])
+        missile = view.place_counter({"type_id": "deck-missile", "name": "Deck missile bomber", "category": "Air unit",
+                                      "active_face": "front", "image_path": str(self.image)}, opening_entry_id="missile-flight",
+                                     setup_location=recorded_airbase(view, port)["base"])
         view.selected_hex_key = enemy_port
         victim = view.place_counter({"type_id": "target", "name": "Target cruiser", "image_path": str(self.image)})
+        long_lance = view.place_counter({"type_id": "ijn-target", "name": "Code L cruiser", "image_path": str(self.image)})
         moored = view.place_counter({"type_id": "moored", "name": "Moored battleship", "image_path": str(self.image)})
         AirbaseOperations(view, enemy_port).record("register", capacity=2, amount=0, ruling="Defending shore airfield.")
         fighter = view.place_counter({"type_id": "interceptor", "name": "Shore fighter", "category": "Air unit",
@@ -9018,8 +12390,9 @@ class CounterMechanicsTests(unittest.TestCase):
         view.selected_hex_key = port
         source = groups.form([carrier], "Deck group", 50, "Exercise carrier.")
         decks.record(carrier, aircraft, "board", ruling="Reviewed carrier wing.")
+        decks.record(carrier, missile, "board", ruling="Reviewed missile wing.")
         view.selected_hex_key = enemy_port
-        enemy = groups.form([victim], "Target force", 45, "Exercise cruiser.")
+        enemy = groups.form([victim, long_lance], "Target force", 45, "Exercise cruiser.")
         docked = groups.form([moored], "Port battle group", 40, "Exercise battleship.")
         groups.sail(enemy, centre, ["OPEN"], arrive=False, ruling="Spot-ready opposing fleet.")
         advance_direct("initial_administration")
@@ -9032,6 +12405,7 @@ class CounterMechanicsTests(unittest.TestCase):
         while view.movement_window()[2] != "initial_air_and_naval_coop":
             self.advance_reviewed_fixture()
         decks.record(carrier, aircraft, "review", ruling="Ready deck crew and aircraft.")
+        decks.record(carrier, missile, "review", ruling="Ready missile wing.")
         AirReadiness(view, enemy_port).record("allied", [fighter], 2, 0, ruling="Ready defending fighter.")
         while view.movement_window()[2] != "movement_naval_segments":
             self.advance_reviewed_fixture()
@@ -9060,6 +12434,11 @@ class CounterMechanicsTests(unittest.TestCase):
         sortie_turn = view.turn_state
         model.record(aircraft, enemy, centre=centre, **{**order, "bombing": None, "disposition": "eliminate"})
         self.assertNotIn(aircraft, view.units)
+        history = view.action_history
+        award_source = history["entries"][history["cursor"] - 1]["action_id"]
+        self.assertEqual([(category, side, points) for action, category, side, points, _ in
+                          automatic_awards(view, history["entries"][:history["cursor"]]) if action == award_source],
+                         [("a_d", "allied", 4)])
         advance_direct("initial_air_and_naval_coop")
         if phasing_side(view.turn_state) != "axis":
             advance_direct("initial_air_and_naval_coop")
@@ -9069,10 +12448,52 @@ class CounterMechanicsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "applicable territory"):
             replacements.record_credit("axis", loss, "East", "Deck dive bomber", "EFT", "Invalid sea loss disposition.")
         replacements.record_credit("axis", loss, "East", "Deck dive bomber", "EHT", "Reviewed loss over the sea.")
+        with self.assertRaisesRegex(ValueError, "different theatre"):
+            replacements.transfer_dead_aircraft("axis", loss, "EAST", "Identical dead pool.")
+        transfer = AirReplacementsDialog(view)
+        self.addCleanup(transfer.close)
+        transfer.operation.setCurrentIndex(transfer.operation.findData("dead_transfer"))
+        transfer.theatre.setText("West")
+        transfer.ruling.setText("Move the eliminated aircraft's rebuilding entitlement.")
+        transfer.commit()
+        self.assertEqual(transfer.result(), transfer.DialogCode.Accepted, transfer.feedback.text())
+        balances, posted, _, _, _ = replacements.ledger()
+        self.assertEqual(posted[loss]["theatre"], "west")
+        self.assertEqual({scope[3]: amount for scope, amount in balances.items()}, {"east": Fraction(1, 2)})
         loss_save = self.root / "a02-carrier-loss.json"
         view.save_campaign(loss_save)
         with patch.object(view, "load_campaign", side_effect=self.load_maps):
             view.load_campaign_save(loss_save, self.root)
+        self.assertEqual(replacements.ledger()[1][loss]["theatre"], "west")
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(replacements.ledger()[1][loss]["theatre"], "east")
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(replacements.ledger()[1][loss]["theatre"], "west")
+        view.selected_hex_key = port
+        arrival = {"status": "General", "ruling": "Reviewed supply at the receiving shore airbase."}
+        with self.assertRaisesRegex(ValueError, "sufficient ARPs"):
+            replacements.rebuild(loss, "front", ruling="The eastern credit stays in its own theatre.", arrival=arrival)
+        replacements.record_receipt("axis", "germany", "Luftwaffe", "West", "Deck dive bomber", "2",
+                                    "Reviewed OA specialist aircraft at the receiving theatre.", specialist=True)
+        replacements.rebuild(loss, "front", ruling="Rebuild the transferred aircraft ashore.", arrival=arrival)
+        self.assertEqual(view.units[aircraft]["hex_key"], port)
+        self.assertNotIn(aircraft, decks.occupants(carrier))
+        self.assertEqual(set(view.units[aircraft]).intersection(("naval_air_home", "deck_partner", "deck_transport", "deck_ready")), set())
+        self.assertEqual(sum(replacements.ledger()[0].values()), Fraction(1, 2))
+        self.assertEqual(sum(replacements.ledger()[3].values()), 0)
+        self.assertTrue(view.undo_counter_action())
+        rebuild_save = self.root / "transferred-carrier-wing-ashore.json"
+        view.save_campaign(rebuild_save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(rebuild_save, self.root)
+        self.assertNotIn(aircraft, view.units)
+        self.assertEqual(sum(replacements.ledger()[3].values()), 2)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[aircraft]["hex_key"], port)
+        self.assertNotIn(aircraft, decks.occupants(carrier))
+        self.assertTrue(view.undo_counter_action())
+        self.assertTrue(view.undo_counter_action())
+        self.assertTrue(view.undo_counter_action())
         self.assertEqual(sum(replacements.ledger()[0].values()), Fraction(1, 2))
         self.assertTrue(view.undo_counter_action())
         view.turn_state = sortie_turn
@@ -9167,6 +12588,59 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertEqual(current_ice["defense"]["aa_fire"], evidence)
         while view.action_history["cursor"] > ice_cursor:
             self.assertTrue(view.undo_counter_action())
+        missile_order = {**order, "defense_faces": [], "bombing": {"target_ship": victim, "sea": "Calm"}}
+        at_sea = model.record(missile, enemy, centre=centre, bombing_faces=[7, 1, 1, 1], **missile_order)
+        self.assertEqual(at_sea["automatic"]["load"]["sent"], "4")
+        self.assertEqual(at_sea["automatic"]["result"]["modifier"], 2)
+        self.assertEqual(at_sea["hits"], {victim: 1})
+        self.assertTrue(view.undo_counter_action())
+        critical = model.record(missile, enemy, centre=centre, bombing_faces=[7, 2, 1, 1, 1], **{
+            **missile_order, "bombing": {**missile_order["bombing"], "target_ship": long_lance}})
+        self.assertEqual(critical["hits"], {long_lance: 2})
+        self.assertTrue(critical["automatic"]["ijn_long_lance"])
+        self.assertEqual(critical["automatic"]["result"]["shots"][0]["critical"]["value"], 2)
+        critical_save = self.root / "a01-long-lance.json"
+        view.save_campaign(critical_save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(critical_save, self.root)
+        self.assertEqual(view.units[long_lance]["naval_hits"], 2)
+        self.assertTrue(view.undo_counter_action())
+        self.assertNotIn("naval_hits", view.units[long_lance])
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[long_lance]["naval_hits"], 2)
+        self.assertTrue(view.undo_counter_action())
+        torpedo_critical = model.record(aircraft, enemy, centre=centre, bombing_faces=[8, 5, 1, 1, 1, 1, 1, 2], **{
+            **missile_order, "method": "Torpedo bombing",
+            "bombing": {**missile_order["bombing"], "target_ship": long_lance}})
+        self.assertEqual(torpedo_critical["hits"], {long_lance: 2})
+        self.assertTrue(view.undo_counter_action())
+        model.record(missile, enemy, centre=centre, bombing_faces=[7, 0, 1, 1, 1], **{
+            **missile_order, "bombing": {**missile_order["bombing"], "target_ship": long_lance}})
+        self.assertNotIn(long_lance, view.units)
+        history = view.action_history
+        award_source = history["entries"][history["cursor"] - 1]["action_id"]
+        self.assertEqual([(category, side, points) for action, category, side, points, _ in
+                          automatic_awards(view, history["entries"][:history["cursor"]]) if action == award_source],
+                         [("major_warship", "axis", 3)])
+        self.assertTrue(view.undo_counter_action())
+        self.assertFalse(any(action == award_source for action, *_ in automatic_awards(
+            view, history["entries"][:history["cursor"]])))
+        self.assertTrue(view.redo_counter_action())
+        self.assertNotIn(long_lance, view.units)
+        self.assertTrue(view.undo_counter_action())
+        in_port = model.record(missile, docked, bombing_faces=[7, 1, 1, 1, 1, 1], **{
+            **missile_order, "bombing": {**missile_order["bombing"], "target_ship": moored}})
+        self.assertEqual(in_port["automatic"]["load"]["sent"], "6")
+        self.assertEqual(in_port["automatic"]["result"]["modifier"], 2)
+        self.assertEqual(in_port["hits"], {moored: 1})
+        self.assertTrue(view.undo_counter_action())
+        missile_save = self.root / "a01-code-m.json"
+        view.save_campaign(missile_save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(missile_save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[moored]["naval_hits"], 1)
+        self.assertTrue(view.undo_counter_action())
         storm_order = {**order, "bombing": {**order["bombing"], "sea": "Stormy"}}
         with patch("game.naval_air_strike.naval_weather", return_value={"sea_condition": "Stormy"}):
             storm_bombs = model.record(aircraft, enemy, centre=centre, bombing_faces=[8, 1, 1, 1, 1], **storm_order)
@@ -9729,6 +13203,104 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertEqual(port_hits(history["entries"], port, turn), 1)
         self.assertEqual(port_hits(history["entries"], port, turn + 1), 0)
 
+    def test_d02_ju88c6_configuration_changes_bai_and_uses_ordinary_cas(self):
+        from game.close_air_support import CloseAirSupport
+        from game.close_air_support_dialog import CloseAirSupportDialog
+        from game.combat_sequence import record_order as combat_order, stage_air_mission
+        from game.movement_sequence import record_order as movement_order
+        from rules.close_air_support import JU88C6_CONFIGURABLE_T
+
+        view, origin = self.view, self.key
+        target = next(site for site, _ in view.movement_neighbors(origin, {}))
+        self.review_attack_fixture(target, *(site for site, _ in view.movement_neighbors(target, {})))
+        for site, side in ((origin, "axis"), (target, "allied")):
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": side}
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        base = catalog["definitions"]["same-type"]
+        base.update(nationality="Germany", unit_size="Regiment")
+        catalog["definitions"]["defender"] = {**base, "nationality": "Soviet Union"}
+        catalog["definitions"][JU88C6_CONFIGURABLE_T] = {
+            **base, "designation": "Ju88C6 (T)", "counter_category": "Air unit", "unit_size": "Wing",
+            "aircraft": {"front": {"aircraft_type_code": "HF", "capacity_code": "(T)", "range": "8",
+                                    "close_air_support": "3"}},
+        }
+        catalog["definitions"]["dive-cas"] = {
+            **catalog["definitions"][JU88C6_CONFIGURABLE_T], "designation": "Dive bomber",
+            "aircraft": {"front": {"aircraft_type_code": "D", "capacity_code": "T", "range": "8",
+                                    "close_air_support": "3"}},
+        }
+        path.write_text(json.dumps(catalog))
+        view.selected_hex_key = target
+        view.place_counter({"type_id": "defender", "name": "Defending regiment", "image_path": str(self.image)})
+        view.selected_hex_key = origin
+        attacker = self.place()
+        AirbaseOperations(view, origin).record("register", capacity=4, amount=0, ruling="Reviewed fixture airfield.")
+        base_site = recorded_airbase(view, origin)["base"]
+        configured, standard, cas = (
+            view.place_counter({"type_id": JU88C6_CONFIGURABLE_T, "category": "Air unit", "active_face": "front",
+                                "name": label, "image_path": str(self.image)}, opening_entry_id=label, setup_location=base_site)
+            for label in ("Ground attack", "Standard bomber", "Close support")
+        )
+        dive = view.place_counter({"type_id": "dive-cas", "category": "Air unit", "active_face": "front",
+                                   "name": "Dive bomber", "image_path": str(self.image)},
+                                  opening_entry_id="dive-cas", setup_location=base_site)
+        view.roll_turn_weather(manual_faces=[5, 1])
+        while view.movement_window()[2] != "initial_air_and_naval_coop":
+            self.advance_reviewed_fixture()
+        AirReadiness(view, origin).record("axis", [configured, standard, cas, dive], 4, 0, ruling="Reviewed ready wings.")
+        while view.movement_window()[2] != "movement_ground_and_air":
+            self.advance_reviewed_fixture()
+        movement_order(view, "declare", "axis", kind="infrastructure_strike:bai", target=list(target),
+                       aircraft=[configured, standard], ruling="Declaring two wings for interdiction.")
+        movement_order(view, "seal", "axis")
+        view.selected_hex_key = target
+        dialog = CloseAirSupportDialog(view, self.window, infrastructure=True)
+        self.addCleanup(dialog.close)
+        dialog.target.setCurrentIndex(next(i for i in range(dialog.target.count()) if dialog.target.itemData(i)["kind"] == "bai"))
+        first, second = dialog.ids.index(configured), dialog.ids.index(standard)
+        self.assertEqual(dialog.table.item(first, 1).text(), "9/2")
+        dialog.table.cellWidget(first, 4).setChecked(True)
+        self.assertEqual(dialog.table.item(first, 1).text(), "19/2")
+        dialog.table.item(first, 2).setText("19/2")
+        dialog.table.item(second, 2).setText("9/2")
+        dialog.ruling.setText("One wing configured for ground attack, the other used ordinary bombing factors.")
+        dialog.resolve_button.click()
+        self.assertEqual(dialog.result(), dialog.DialogCode.Accepted, dialog.status.text())
+        bai = view.action_history["entries"][-1]["payload"]
+        self.assertEqual((bai["points"], bai["bai_level"]), ("14", 1))
+        configs = {load["unit_id"]: (load["bai_ground_configuration"], load["bai_bonus"]) for load in bai["loads"]}
+        self.assertEqual(configs, {configured: (True, 5), standard: (False, 0)})
+        while view.movement_window()[2] != "combat_declare_all_attacks":
+            self.advance_reviewed_fixture()
+        view.selected_hex_key = origin
+        view.select_unit(attacker)
+        view.declare_selected_ground_attack(target)
+        attack, = pending_ground_attacks(view.turn_state)
+        aid = attack["attack_id"]
+        combat_order(view, "supply", "axis", attack_id=aid, ruling="Reviewed the attacking supply.")
+        view.advance_turn_phase()
+        model = CloseAirSupport(view)
+        load = model.rating(cas, target)[2]
+        self.assertEqual((load["code_t"], load["ceiling"]), (False, "9/2"))
+        self.assertTrue(model.rating(dive, target)[2]["code_t"])
+        mission = stage_air_mission(model, aid, "axis", {cas: "4", dive: "3"}, ruling="Reviewed the two CAS wings.")
+        for side in ("axis", "allied"):
+            combat_order(view, "seal", side)
+        combat_order(view, "launch", "axis", mission=mission["mission"])
+        result = model.record(aid, "axis", mission["loads"], terrain_multiplier="1",
+                              ruling=mission["ruling"], defense=mission["defense"], mission_id=mission["mission"],
+                              manual_faces=[5])
+        self.assertEqual(result["factors"], 6)
+        self.assertEqual({row["unit_id"]: row["dive"] for row in result["loads"]}, {cas: False, dive: True})
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "ju88c6-missions.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.action_history["entries"][-1]["payload"]["factors"], 6)
+
     def test_a02_land_bai_zone_affects_movement_and_replays(self):
         from game.close_air_support_dialog import CloseAirSupportDialog
         from game.field_fortifications import FieldWorks
@@ -9769,6 +13341,7 @@ class CounterMechanicsTests(unittest.TestCase):
         view.transport_segments["bai-track"] = {"source_key": from_site, "target_key": friendly, "type": "High Capacity Railway"}
         view.selected_hex_key = from_site
         mover = self.place()
+        partner = self.place()
         AirbaseOperations(view, origin).record("register", capacity=2, amount=0, ruling="Reviewed exercise field.")
         view.selected_hex_key = origin
         bomber = view.place_counter({"type_id": "bai-aircraft", "category": "Air unit", "active_face": "front",
@@ -9826,6 +13399,14 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertEqual(combat_zones(view, zones(view), view.units[battery], "allied"), ((1,), ()))
         self.assertEqual(combat_zones(view, zones(view), view.units[battery], "axis"), ((), ()))
         self.assertEqual(FieldWorks(view).rate(friendly, None, reviewed="4"), 5)
+        view.selected_hex_key = from_site
+        view.select_unit(mover)
+        StackMovement(view).step(friendly, [mover, partner])
+        StackMovement(view).step(from_site, [mover, partner])
+        self.assertEqual(combat_zones(view, zones(view), view.units[partner], "allied"), ((), (1,)))
+        self.assertEqual(combat_zones(view, zones(view), view.units[partner], "axis"), ((), ()))
+        self.assertTrue(view.undo_counter_action())
+        self.assertTrue(view.undo_counter_action())
         self.assertTrue(view.undo_counter_action())
         self.assertEqual(zone_levels(view), {})
         self.assertTrue(view.redo_counter_action())
@@ -10683,7 +14264,14 @@ class CounterMechanicsTests(unittest.TestCase):
         review_port_restoration(view, operation="allocate_demolition", method={"Port": 3, "Naval dockyard": 1},
                                 ruling="Split the four hits between the port and dockyard.")
         review_port_restoration(view, operation="repair_roll", ruling="Recovered captured repair facilities.", manual_faces=[6])
-        review_port_restoration(view, operation="supply", method="delivered_gsp", ruling="Verified GSP delivery.")
+        from game.resource_logistics import ResourceLogistics
+
+        with self.assertRaisesRegex(ValueError, "qualifying delivery"):
+            review_port_restoration(view, operation="supply", method="delivered_fp", ruling="Unrecorded fuel.")
+        ResourceLogistics(view).receive_fuel("germany", port, 8, "Reviewed fixture Fuel Point delivery.")
+        delivery = view.action_history["entries"][-1]["action_id"]
+        supplied = review_port_restoration(view, operation="supply", method="delivered_fp", ruling="Verified FP delivery.")
+        self.assertEqual(supplied["delivery_id"], delivery)
         self.assertEqual(port_repair_ceiling(port_entries(view), port, "axis", 2, 6), 0)
         self.assertEqual(port_repair_ceiling(port_entries(view), port, "axis", 3, 6), 1)
         self.assertEqual(port_repair_ceiling(port_entries(view), port, "axis", 8, 6), 6)
@@ -10702,12 +14290,225 @@ class CounterMechanicsTests(unittest.TestCase):
         view.turn_state["game_turn"] = 3
         self.assertTrue(captured_port_service_issue(view, port, "axis"))
 
+    def test_g04_captured_port_rechecks_reviewed_high_capacity_rail_supply(self):
+        from game.history_panel import HistoryPanel
+        from game.port_capture import captured_port_service_issue, review_port_restoration
+        from game.port_capture_dialog import PortCaptureDialog
+        from game.resource_logistics import ResourceLogistics
+
+        source, port, _, _ = self.prepare_ground_overrun("movement_ground_and_air")
+        view = self.view
+        view.map_definitions[port].update(surface="Mixed land/water", port_component_verification_source="Fixture",
+                                          port={"type": "General Port", "facilities": "Present"})
+        self.resolve_overrun_in_app()
+        while (view.turn_state["game_turn"] < 2 or phasing_side(view.turn_state) != "axis"
+               or current_substep(view.turn_state)["substep_id"] != "initial_administration"):
+            view.turn_state = advance_turn_state(view.turn_state)
+        options = {"operation": "supply", "method": "high_capacity_rail", "ruling": "Reviewed fixture source and railway."}
+        view.select_unit(None)
+        view.selected_hex_key = port
+        with self.assertRaisesRegex(ValueError, "Mark the reviewed friendly supply source"):
+            review_port_restoration(view, **options)
+        view.selected_hex_key = source
+        self.assertTrue(view.set_national_supply_origin())
+        track = {"source_key": source, "target_key": port, "type": "Low Capacity Railway"}
+        view.transport_segments[0] = track
+        view.selected_hex_key = port
+        with self.assertRaisesRegex(ValueError, "working high-capacity railway"):
+            review_port_restoration(view, **options)
+        track["type"] = "High Capacity Railway"
+        for key in (source, port):
+            view.map_definitions[key]["starting_nation"] = "Germany"
+        view.record_supply_logistics("germany", source, "receipt", lp_thirds=0, gsp=2)
+        dialog = PortCaptureDialog(view)
+        self.addCleanup(dialog.close)
+        dialog.operation.setCurrentIndex(dialog.operation.findData("supply"))
+        dialog.method.setCurrentIndex(dialog.method.findData("high_capacity_rail"))
+        dialog.evidence.setText(options["ruling"])
+        dialog.apply()
+        self.assertEqual(dialog.result(), dialog.DialogCode.Accepted, dialog.feedback.text())
+        entry = view.action_history["entries"][-1]
+        self.assertEqual(entry["payload"]["rail_path"], [list(source), list(port)])
+        self.assertIn("High-capacity rail", HistoryPanel.event_details(entry, view=view))
+        self.assertIn("one full Game Turn", captured_port_service_issue(view, port, "axis"))
+
+        view.turn_state["game_turn"] = 3
+        while current_substep(view.turn_state)["substep_id"] != "movement_ground_and_air":
+            view.turn_state = advance_turn_state(view.turn_state)
+        self.assertFalse(captured_port_service_issue(view, port, "axis"))
+        ResourceLogistics(view).rail("germany", source, port, 0, 1, "Fixture GSP delivery by rail.", confirm_start=True)
+        shipment = view.action_history["entries"][-1]["action_id"]
+        view.selected_hex_key = source
+        RailWork(view).work("record_break", "Diagrammed break on the only service route.")
+        self.assertIn("no longer has", captured_port_service_issue(view, port, "axis"))
+        self.assertTrue(view.undo_counter_action())
+        self.assertFalse(captured_port_service_issue(view, port, "axis"))
+        save = self.root / "captured-port-rail-service.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        view.national_supply_origin = None
+        self.assertFalse(captured_port_service_issue(view, port, "axis"))
+        self.assertTrue(view.redo_counter_action())
+        self.assertIn("no longer has", captured_port_service_issue(view, port, "axis"))
+        while (view.turn_state["game_turn"] < 4 or phasing_side(view.turn_state) != "axis"
+               or current_substep(view.turn_state)["substep_id"] != "initial_administration"):
+            view.turn_state = advance_turn_state(view.turn_state)
+        view.selected_hex_key = port
+        review = review_port_restoration(view, operation="supply", method="delivered_gsp",
+                                         ruling="Use the GSPs unloaded before the rail break.")
+        self.assertEqual(review["delivery_id"], shipment)
+        self.assertFalse(captured_port_service_issue(view, port, "axis"))
+
+        catalog_path = self.root / "assets/counters/unit_definitions.json"
+        catalog = json.loads(catalog_path.read_text())
+        catalog["definitions"]["fixture-destroyer"] = {
+            **catalog["definitions"]["same-type"], "counter_category": "Naval unit", "unit_type": "Destroyer",
+            "naval": {"front": {"ship_type": "DD", "tactical_speed": "4", "protection": "4"}},
+        }
+        catalog_path.write_text(json.dumps(catalog))
+        ship = view.place_counter({"type_id": "fixture-destroyer", "name": "Fixture destroyer",
+                                   "image_path": str(self.image)})
+        while current_substep(view.turn_state)["substep_id"] != "movement_naval_segments":
+            view.turn_state = advance_turn_state(view.turn_state)
+        groups = NavalTaskGroups(view)
+        group = groups.form([ship], "Fixture destroyer", 4, "Reviewed capture and port access.")
+        state = groups.refuel(group, facility="Naval dockyard", supplied=True, full_fuel=8, fuel_points=4,
+                              ruling="Supported by the recorded GSP shipment.")
+        self.assertEqual(state["refueling"]["full_fuel"], 8)
+
+    def test_g04_captured_small_port_refuels_one_nsp_before_warship_service(self):
+        from game.naval_task_group_dialog import NavalRefuelDialog
+
+        _, port, _, _ = self.prepare_ground_overrun("movement_ground_and_air")
+        view = self.view
+        view.map_definitions[port].update(surface="Mixed land/water", port_component_verification_source="Fixture",
+                                          port={"type": "Small Port", "facilities": "Absent"})
+        self.resolve_overrun_in_app()
+        groups = NavalTaskGroups(view)
+        self.assertFalse(groups.verified_port(port, "axis"))
+        while (view.turn_state["game_turn"] < 2 or phasing_side(view.turn_state) != "axis"
+               or current_substep(view.turn_state)["substep_id"] != "movement_naval_segments"):
+            view.turn_state = advance_turn_state(view.turn_state)
+        view.selected_hex_key = port
+        view.select_unit(None)
+        catalog_path = self.root / "assets/counters/unit_definitions.json"
+        catalog = json.loads(catalog_path.read_text())
+        for code in ("NSP", "DD"):
+            catalog["definitions"][code] = {
+                **catalog["definitions"]["same-type"], "counter_category": "Naval unit",
+                "naval": {"front": {"ship_type": code, "tactical_speed": "4", "protection": "4", "capacity_code": "1"}},
+            }
+        catalog_path.write_text(json.dumps(catalog))
+        manifests = []
+        for code in ("DD", "NSP", "NSP"):
+            uid = view.place_counter({"type_id": code, "name": f"Fixture {code}", "image_path": str(self.image)})
+            manifests.append(groups.form([uid], view.units[uid]["name"], 4, "Reviewed fixture placement."))
+        ship, transport, other = manifests
+        refuel_options = {"facility": "None", "supplied": False, "full_fuel": 8, "fuel_points": 2,
+                "ruling": "The Small Port's one-NSP allowance after opening to the captor."}
+        with self.assertRaisesRegex(ValueError, "one full Game Turn"):
+            groups.refuel(ship, **refuel_options)
+        dialog = NavalRefuelDialog(view, groups, transport)
+        self.addCleanup(dialog.close)
+        dialog.full_fuel.setValue(refuel_options["full_fuel"])
+        dialog.points.setText(str(refuel_options["fuel_points"]))
+        dialog.ruling.setText(refuel_options["ruling"])
+        dialog.apply()
+        self.assertEqual(dialog.result(), dialog.DialogCode.Accepted, dialog.status.text())
+        self.assertTrue(groups.states()[transport]["refueling"]["small_nsp"])
+        with self.assertRaisesRegex(ValueError, "already booked"):
+            groups.refuel(other, **refuel_options)
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "captured-small-port-nsp.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertTrue(groups.states()[transport]["refueling"]["small_nsp"])
+
+    def test_g04_escaped_submarine_recovers_at_a_friendly_port_and_replays(self):
+        from game.port_capture import resolve_port_shipping
+        from game.submarine_patrol import SubmarinePatrols
+        from game.submarine_patrol_dialog import SubmarinePatrolDialog
+
+        source, port, attacker, _ = self.prepare_ground_overrun("movement_ground_and_air")
+        view = self.view
+        sea = next(site for site, _ in view.movement_neighbors(port, {}) if site != source)
+        refuge = next(site for site, _ in view.movement_neighbors(sea, {}) if site not in (port, source))
+        view.hexes[sea] = view.movement_hex_record(sea)
+        view.map_definitions[sea].update(surface="Water", terrain=["Lake/Sea"], terrain_review_status="Verified")
+        view.hexes[refuge] = {**view.movement_hex_record(refuge), "owner_side": "allied"}
+        for site in (port, refuge):
+            view.map_definitions[site].update(surface="Mixed land/water", terrain_review_status="Verified",
+                                              port_component_verification_source="Reviewed fixture submarine port.",
+                                              port={"type": "General Port", "facilities": "Present"})
+        path = self.root / "assets/counters/unit_definitions.json"
+        catalog = json.loads(path.read_text())
+        catalog["definitions"]["ssf"] = {**catalog["definitions"]["same-type"], "counter_category": "Naval unit",
+            "nationality": "Soviet Union", "naval": {"front": {"ship_type": "SSF", "patrol_range": "2", "protection": "2"}}}
+        path.write_text(json.dumps(catalog))
+        route = NavalRoutes(view)
+        for site, zone in ((port, "FIXTURE"), (sea, "FIXTURE"), (refuge, "REFUGE")):
+            view.selected_hex_key = site
+            route.record(zone, ruling="Reviewed the escape and refuge sea zones.")
+        view.selected_hex_key = port
+        ssf = view.place_counter({"type_id": "ssf", "name": "Fixture flotilla", "image_path": str(self.image)})
+        view.selected_hex_key = source
+        view.select_unit(attacker)
+        self.resolve_overrun_in_app(target=port)
+        view.select_unit(None)
+        view.selected_hex_key = port
+        row = resolve_port_shipping(view, anchor=sea, escape_fuel=8, manual_faces=[5],
+                                    ruling="Reviewed the flotilla's escape after occupation.")
+        self.assertEqual(row["results"][ssf]["outcome"], "escape")
+        self.assertEqual(view.units[ssf]["hex_key"], sea)
+        self.assertFalse(view.units[ssf].get("naval_task_group"))
+        capture_id = view.action_history["entries"][-1]["action_id"]
+        while (phasing_side(view.turn_state), view.movement_window()[2]) != ("allied", "movement_naval_segments"):
+            view.turn_state = advance_turn_state(view.turn_state)
+        patrols = SubmarinePatrols(view)
+        with self.assertRaisesRegex(ValueError, "friendly owned submarine port"):
+            patrols.return_to_port(ssf, port, ["FIXTURE"], "Attempt to enter the port that was just captured.")
+        with self.assertRaisesRegex(ValueError, "printed connection"):
+            patrols.return_to_port(ssf, refuge, ["FIXTURE", "REFUGE"], "Attempt to cross the unreviewed route.")
+        view.selected_hex_key = sea
+        route.record("FIXTURE", adjacent="REFUGE", ruling="Reviewed the sea-zone connection to refuge.")
+        with patch("game.submarine_patrol.sea_ice_conditions", return_value={refuge: "coastal"}):
+            with self.assertRaisesRegex(ValueError, "clear of coastal ice"):
+                patrols.return_to_port(ssf, refuge, ["FIXTURE", "REFUGE"], "Attempt to enter the frozen refuge.")
+        view.selected_hex_key = refuge
+        dialog = SubmarinePatrolDialog(view, self.window)
+        self.addCleanup(dialog.close)
+        dialog.ship.setCurrentIndex(dialog.ship.findData(ssf))
+        self.assertIn("Escaped at sea", dialog.position.text())
+        dialog.operation.setCurrentIndex(dialog.operation.findData("return"))
+        dialog.route.setText("FIXTURE, REFUGE")
+        dialog.evidence.setText("Reviewed recovery to the operating submarine port.")
+        dialog.record()
+        self.assertEqual(dialog.result(), dialog.DialogCode.Accepted, dialog.feedback.text())
+        self.assertEqual(view.units[ssf]["hex_key"], refuge)
+        self.assertEqual(view.action_history["entries"][-1]["payload"]["escape_id"], capture_id)
+        self.assertTrue(view.undo_counter_action())
+        view.select_unit(None)
+        save = self.root / "g04-submarine-escape-recovery.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertEqual(view.units[ssf]["hex_key"], sea)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[ssf]["hex_key"], refuge)
+        self.assertIsNone(patrols.port_escape(ssf))
+
     def test_g04_captured_shipping_dispositions_and_six_turn_release(self):
+        from game.history_panel import HistoryPanel
         from game.naval_port_service import NavalPortService
+        from game.resource_logistics import ResourceLogistics
+        from rules.naval_task_groups import ship_fuel
         from game.port_capture import port_entries, release_port_shipping, resolve_port_shipping
         from rules.port_capture import PORT_SHIPPING
 
-        _, port, _, _ = self.prepare_ground_overrun("movement_ground_and_air")
+        _, port, attacker, _ = self.prepare_ground_overrun("movement_ground_and_air")
         view = self.view
         sea = next(site for site, _ in view.movement_neighbors(port, {}) if site != view.selected_hex_key)
         view.hexes[sea] = view.movement_hex_record(sea)
@@ -10732,11 +14533,35 @@ class CounterMechanicsTests(unittest.TestCase):
         NavalRoutes(view).record("TEST", ruling="Reviewed port sea zone.")
         view.selected_hex_key = sea
         NavalRoutes(view).record("TEST", ruling="Reviewed open-water escape anchor.")
+        view.turn_state.update(side_order=["allied", "axis"], player_turn_index=0, substep_index=1)
+        while view.movement_window()[2] != "initial_administration":
+            view.turn_state = advance_turn_state(view.turn_state)
+        view.selected_hex_key = port
+        logistics = ResourceLogistics(view)
+        logistics.receive_fuel("soviet union", port, 8, "Reviewed Soviet fuel at the port.")
+        while view.movement_window()[1:] != [1, "movement_naval_segments"]:
+            view.turn_state = advance_turn_state(view.turn_state)
+        shipping = NavalTaskGroups(view)
+        refueling = shipping.form([escapes, captured], "Refueling destroyers", 4, "Reviewed individual sailing fuel.",
+                                   ship_balances={escapes: 8, captured: 4})
+        shipping.refuel(refueling, facility="Naval dockyard", supplied=True, ruling="Booked five FP.",
+                        full_fuel=12, fuel_points=5, fuel_nation="soviet union")
+        stock = "allied", "soviet union", port
+        self.assertEqual(logistics.stock().fuel[stock], 3)
+        view.turn_state = advance_turn_state(view.turn_state)
+        self.assertEqual(view.movement_window()[2], "movement_ground_and_air")
+        view.set_ground_supply(attacker, "Offensive")
         view.selected_hex_key = selection[0]
         view.select_unit(selection[1])
         self.resolve_overrun_in_app()
         view.select_unit(None)
         view.selected_hex_key = port
+        def fuel_at_port():
+            ledger = logistics.stock()
+            return ledger.fuel, ledger.fuel_held
+
+        stock_after_overrun = fuel_at_port()
+        self.assertLessEqual(sum(sum(ledger.values()) for ledger in stock_after_overrun), 3)
         row = resolve_port_shipping(view, anchor=sea, escape_fuel=7, manual_faces=[5, 0, 5, 6, 7],
                                     ruling="Reviewed each ship in port.")
         self.assertEqual(row["results"][nsp], {"outcome": "escape", "captured": 1})
@@ -10744,18 +14569,28 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertEqual(view.units[escapes]["hex_key"], sea)
         manifest = NavalTaskGroups(view).states()[view.units[escapes]["naval_task_group"]]
         self.assertFalse(manifest["port"])
+        self.assertEqual(ship_fuel(manifest, escapes), 8)
+        self.assertNotIn("refueling", manifest)
+        self.assertEqual(row["interrupted_refueling"], [refueling])
+        self.assertEqual(fuel_at_port(), stock_after_overrun)
         self.assertEqual((view.units[captured]["naval_hits"], view.units[captured]["naval_owner"]), (1.5, "axis"))
         self.assertTrue({lc, scuttled}.isdisjoint(view.units))
         source = port_entries(view)[-1]["action_id"]
         self.assertEqual(port_entries(view)[-1]["kind"], PORT_SHIPPING)
+        self.assertIn("unfinished refueling interrupted", HistoryPanel.event_details(port_entries(view)[-1], view=view))
         self.assertTrue(view.undo_counter_action())
         self.assertTrue({lc, scuttled}.issubset(view.units))
-        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(shipping.states()[refueling]["refueling"]["full_fuel"], 12)
 
         save = self.root / "port-prizes.json"
         view.save_campaign(save)
         with patch.object(view, "load_campaign", side_effect=self.load_maps):
             view.load_campaign_save(save, self.root)
+        self.assertIn("refueling", shipping.states()[refueling])
+        self.assertTrue(view.redo_counter_action())
+        self.assertNotIn(refueling, shipping.states())
+        self.assertEqual(ship_fuel(shipping.states()[view.units[escapes]["naval_task_group"]], escapes), 8)
+        self.assertEqual(fuel_at_port(), stock_after_overrun)
         while (view.turn_state["game_turn"] < 2 or phasing_side(view.turn_state) != "axis"
                or current_substep(view.turn_state)["substep_id"] != "initial_administration"):
             view.turn_state = advance_turn_state(view.turn_state)
@@ -10777,6 +14612,279 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertTrue(view.redo_counter_action())
         with self.assertRaisesRegex(ValueError, "already entered"):
             release_port_shipping(view, source, ruling="Duplicate.")
+
+    def test_g04_loaded_port_convoy_escapes_with_surviving_lift_and_recovers_cargo(self):
+        from game.campaign_victory import current_score
+        from game.port_capture import resolve_port_shipping
+        from game.resource_logistics import ResourceLogistics
+
+        source, port, attacker, _ = self.prepare_ground_overrun("movement_ground_and_air")
+        view = self.view
+        sea = next(site for site, _ in view.movement_neighbors(port, {}) if site != source)
+        view.hexes[sea] = view.movement_hex_record(sea)
+        view.map_definitions[sea].update(surface="Water", terrain=["Lake/Sea"], terrain_review_status="Verified")
+        view.map_definitions[port].update(surface="Mixed land/water", terrain_review_status="Verified",
+                                          port_component_verification_source="Reviewed fixture port.",
+                                          port={"type": "General Port", "facilities": "Present"})
+        path = self.root / "assets/counters/unit_definitions.json"
+        catalog = json.loads(path.read_text())
+        base = catalog["definitions"]["defender"]
+        catalog["definitions"]["nsp"] = {**base, "counter_category": "Naval unit", "unit_type": "Naval Shipping Points",
+                                         "naval": {"front": {"ship_type": "NSP", "tactical_speed": "2", "capacity_code": "4D"}}}
+        catalog["definitions"]["passenger"] = self.engineering_definition("Passenger", "Infantry", "Regiment", 1)
+        catalog["definitions"]["passenger"]["nationality"] = "Soviet Union"
+        path.write_text(json.dumps(catalog))
+        view.select_unit(None)
+        view.selected_hex_key = port
+        ships = [view.place_counter({"type_id": "nsp", "name": f"NSP {i}", "image_path": str(self.image)})
+                 for i in (1, 2)]
+        passenger = view.place_counter({"type_id": "passenger", "name": "Passenger Regiment", "image_path": str(self.image)})
+        view.turn_state.update(side_order=["allied", "axis"], player_turn_index=0, substep_index=1)
+        view.record_supply_logistics("soviet union", port, "receipt", lp_thirds=3, gsp=4)
+        NavalRoutes(view).record("PRIZE", ruling="Reviewed port sea zone.")
+        view.selected_hex_key = sea
+        NavalRoutes(view).record("PRIZE", ruling="Reviewed sea escape anchor.")
+        view.selected_hex_key = port
+        while view.movement_window()[2] != "movement_naval_segments":
+            view.turn_state = advance_turn_state(view.turn_state)
+        groups = NavalTaskGroups(view)
+        convoy = groups.form(ships, "Loaded convoy", 14, "Reviewed two transports in a friendly port.")
+        cargo = NavalCargo(view)
+        troops = cargo.record(convoy, operation="load", unit_id=passenger, ruling="Passenger embarkation.")
+        while view.movement_window()[2] != "pursuit_movement":
+            view.turn_state = advance_turn_state(view.turn_state)
+        stock = cargo.record(convoy, operation="load", nation="soviet union", lp_thirds=3, gsp="4",
+                             ruling="Transport the port's supply stock.")
+        while view.movement_window()[1:] != [1, "movement_ground_and_air"]:
+            view.turn_state = advance_turn_state(view.turn_state)
+        view.set_ground_supply(attacker, "Offensive")
+        view.selected_hex_key = source
+        view.select_unit(attacker)
+        self.resolve_overrun_in_app()
+        view.select_unit(None)
+        view.selected_hex_key = port
+        proof = "Reviewed conventional NSP cargo and the provisional port capture allocation."
+        options = {"anchor": sea, "cargo_nation": "germany", "ruling": proof}
+        wider = resolve_port_shipping(view, manual_faces=[3], **options)
+        escaped = view.units[passenger]["naval_cargo"]
+        self.assertEqual(set(groups.states()[escaped]["members"]), set(ships))
+        self.assertEqual(wider["cargo_recovery"]["gsp"], "4")
+        self.assertEqual(wider["cargo_recovery"]["lp_thirds"], 0)
+        self.assertTrue(view.undo_counter_action())
+        all_captured = resolve_port_shipping(view, manual_faces=[0], **options)
+        self.assertNotIn(passenger, view.units)
+        self.assertEqual(all_captured["cargo_recovery"]["lp_thirds"], 3)
+        self.assertEqual(all_captured["cargo_recovery"]["gsp"], "4")
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.units[passenger]["naval_cargo"], convoy)
+        row = resolve_port_shipping(view, manual_faces=[5], **options)
+        escaping = view.units[passenger]["naval_cargo"]
+        manifest = groups.states()[escaping]["cargo"]
+        self.assertEqual(manifest[troops["cargo_id"]]["unit_id"], passenger)
+        self.assertEqual(manifest[stock["cargo_id"]]["lp_thirds"], 1)
+        self.assertEqual(manifest[stock["cargo_id"]]["gsp"], "4")
+        self.assertEqual(row["cargo_recovery"], {"lp_thirds": 2, "gsp": "0", "fuel_points": "0",
+                                                "nation": "germany", "ready_turn": 2})
+        self.assertEqual(view.supply_stock("germany", port), (0, 0))
+        ledger = ResourceLogistics(view).stock()
+        ledger.release(2, "axis")
+        self.assertEqual(ledger.stock["axis", "germany", port], (2, 0))
+        awards = [(side, points) for label, side, points in current_score(view)["lines"]
+                  if "Enemy LP captured or destroyed" in label]
+        self.assertEqual(awards, [("Axis", Fraction(10, 3))])
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "cargo-in-captured-port.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertEqual(view.units[passenger]["naval_cargo"], convoy)
+        with patch.object(view.dice_service, "roll", side_effect=AssertionError("Capture redo must not reroll")):
+            self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[passenger]["naval_cargo"], escaping)
+        self.assertEqual(groups.states()[escaping]["cargo"], manifest)
+
+    def test_g04_loaded_tankers_escape_yield_fuel_or_scuttle_on_port_capture(self):
+        from game.port_capture import resolve_port_shipping
+        from game.port_capture_dialog import PortCaptureDialog
+        from game.resource_logistics import ResourceLogistics
+        from rules.naval_task_groups import ship_fuel
+
+        source, port, attacker, _ = self.prepare_ground_overrun("movement_ground_and_air")
+        view = self.view
+        sea = next(site for site, _ in view.movement_neighbors(port, {}) if site != source)
+        view.hexes[sea] = view.movement_hex_record(sea)
+        view.map_definitions[sea].update(surface="Water", terrain=["Lake/Sea"], terrain_review_status="Verified")
+        view.map_definitions[port].update(surface="Mixed land/water", terrain_review_status="Verified",
+                                          port_component_verification_source="Reviewed fixture port.",
+                                          port={"type": "General Port", "facilities": "Present"})
+        path = self.root / "assets/counters/unit_definitions.json"
+        catalog = json.loads(path.read_text())
+        catalog["definitions"]["tender"] = {
+            **catalog["definitions"]["defender"], "counter_category": "Naval unit", "unit_type": "Submarine Tender",
+            "naval": {"front": {"ship_type": "ST", "tactical_speed": "4", "protection": "3"}},
+        }
+        path.write_text(json.dumps(catalog))
+        view.select_unit(None)
+        view.selected_hex_key = port
+        ships = [view.place_counter({"type_id": "tender", "name": name, "image_path": str(self.image)})
+                 for name in ("Escaping tanker", "Captured tanker", "Scuttled tanker")]
+        view.turn_state.update(side_order=["allied", "axis"], player_turn_index=0, substep_index=1)
+        NavalRoutes(view).record("PRIZE", ruling="Reviewed port sea zone.")
+        view.selected_hex_key = sea
+        NavalRoutes(view).record("PRIZE", ruling="Reviewed sea escape anchor.")
+        view.selected_hex_key = port
+        while view.movement_window()[2] != "initial_administration":
+            view.turn_state = advance_turn_state(view.turn_state)
+        logistics = ResourceLogistics(view)
+        logistics.receive_fuel("soviet union", port, 29, "Reviewed opening fuel stock.")
+        while view.movement_window()[2] != "movement_naval_segments":
+            view.turn_state = advance_turn_state(view.turn_state)
+        groups, cargo = NavalTaskGroups(view), NavalCargo(view)
+        manifests = [groups.form([uid], view.units[uid]["name"], 12 + index, "Reviewed type ST in port.")
+                     for index, uid in enumerate(ships)]
+        loaded = [cargo.record(gid, operation="load", nation="soviet union", tender_id=uid, fuel_points=points,
+                               ruling="Reviewed dedicated tender fuel.")
+                  for gid, uid, points in zip(manifests, ships, (5, 14, 10))]
+        self.assertEqual(logistics.stock().fuel["allied", "soviet union", port], 0)
+        while view.movement_window()[1:] != [1, "movement_ground_and_air"]:
+            view.turn_state = advance_turn_state(view.turn_state)
+        view.set_ground_supply(attacker, "Offensive")
+        view.selected_hex_key = source
+        view.select_unit(attacker)
+        self.resolve_overrun_in_app()
+        view.select_unit(None)
+        view.selected_hex_key = port
+        dialog = PortCaptureDialog(view)
+        self.assertTrue(dialog.cargo_needs_recipient)
+        self.assertGreaterEqual(dialog.cargo_nation.findData("Germany"), 0)
+        row = resolve_port_shipping(view, anchor=sea, cargo_nation="germany", manual_faces=[5, 6, 7],
+                                    ruling="Resolve all three tender outcomes at the captured port.")
+        escaping, captured, scuttled = ships
+        group = view.units[escaping]["naval_task_group"]
+        cargo_id = loaded[0]["cargo_id"]
+        self.assertEqual(view.units[escaping]["hex_key"], sea)
+        self.assertEqual(cargo.manifest(groups.states()[group])[cargo_id]["fuel_points"], "5")
+        self.assertEqual(ship_fuel(groups.states()[group], escaping), 12)
+        self.assertEqual(view.units[captured]["naval_owner"], "axis")
+        self.assertNotIn("tanker_fuel", view.units[captured])
+        self.assertNotIn(scuttled, view.units)
+        self.assertEqual(row["cargo_recovery"]["fuel_points"], "14")
+        ledger = logistics.stock()
+        self.assertFalse(ledger.fuel.get(("axis", "germany", port), 0))
+        ledger.release(2, "axis")
+        self.assertEqual(ledger.fuel["axis", "germany", port], 14)
+
+        self.assertTrue(view.undo_counter_action())
+        self.assertTrue(all(view.units[uid]["tanker_fuel"] for uid in ships))
+        save = self.root / "tankers-in-captured-port.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        with patch.object(view.dice_service, "roll", side_effect=AssertionError("Capture redo must not reroll")):
+            self.assertTrue(view.redo_counter_action())
+        self.assertEqual(cargo.manifest(groups.states()[group])[cargo_id]["fuel_points"], "5")
+        self.assertNotIn("tanker_fuel", view.units[captured])
+        self.assertNotIn(scuttled, view.units)
+
+    def test_g04_loaded_barges_keep_escaping_loads_and_resolve_losses_on_capture(self):
+        from game.campaign_victory import current_score
+        from game.port_capture import resolve_port_shipping
+        from game.port_capture_dialog import PortCaptureDialog
+        from game.resource_logistics import ResourceLogistics
+        from rules.naval_cargo import barge_shipment
+
+        source, port, attacker, _ = self.prepare_ground_overrun("movement_ground_and_air")
+        view = self.view
+        sea = next(site for site, _ in view.movement_neighbors(port, {}) if site != source)
+        view.hexes[sea] = view.movement_hex_record(sea)
+        view.map_definitions[sea].update(surface="Water", terrain=["Lake/Sea"], terrain_review_status="Verified")
+        view.map_definitions[port].update(surface="Mixed land/water", terrain_review_status="Verified",
+                                          port_component_verification_source="Reviewed fixture port.",
+                                          port={"type": "Large Port", "facilities": "Present"})
+        path = self.root / "assets/counters/unit_definitions.json"
+        catalog = json.loads(path.read_text())
+        base = catalog["definitions"]["defender"]
+        catalog["definitions"]["barge"] = {
+            **base, "counter_category": "Naval unit", "unit_type": "Landing Barge",
+            "naval": {"front": {"ship_type": "LB", "tactical_speed": "1", "protection": "3", "capacity_code": "2"}},
+        }
+        catalog["definitions"]["passenger"] = self.engineering_definition("Passenger", "Infantry", "Regiment", 1)
+        catalog["definitions"]["passenger"]["nationality"] = "Soviet Union"
+        path.write_text(json.dumps(catalog))
+        view.select_unit(None)
+        view.selected_hex_key = port
+        barges = [view.place_counter({"type_id": "barge", "name": name, "image_path": str(self.image)})
+                  for name in ("Passenger escape", "Captured stores", "Scuttled stocks", "Captured passengers")]
+        passengers = [view.place_counter({"type_id": "passenger", "name": name, "image_path": str(self.image)})
+                      for name in ("Escaping regiment", "Captured regiment")]
+        view.turn_state.update(side_order=["allied", "axis"], player_turn_index=0, substep_index=1)
+        view.record_supply_logistics("soviet union", port, "receipt", lp_thirds=1, gsp=4)
+        NavalRoutes(view).record("PRIZE", ruling="Reviewed port sea zone.")
+        view.selected_hex_key = sea
+        NavalRoutes(view).record("PRIZE", ruling="Reviewed escape anchor.")
+        view.selected_hex_key = port
+        while view.movement_window()[2] != "movement_naval_segments":
+            view.turn_state = advance_turn_state(view.turn_state)
+        groups, cargo = NavalTaskGroups(view), NavalCargo(view)
+        manifests = [groups.form([uid], view.units[uid]["name"], 12, "Reviewed fixture landing barge.")
+                     for uid in barges]
+        for index, uid in ((0, passengers[0]), (3, passengers[1])):
+            cargo.record(manifests[index], operation="load", barge_id=barges[index], unit_id=uid,
+                         ruling="Load the reviewed regiment.")
+        cargo.record(manifests[1], operation="load", barge_id=barges[1], nation="soviet union", gsp="4",
+                     ruling="Load the port's GSP stock.")
+        cargo.record(manifests[2], operation="load", barge_id=barges[2], nation="soviet union", lp_thirds=1,
+                     ruling="Load a fractional LP on the synthetic two-SP barge.")
+        while view.movement_window()[1:] != [1, "movement_ground_and_air"]:
+            view.turn_state = advance_turn_state(view.turn_state)
+        view.set_ground_supply(attacker, "Offensive")
+        view.selected_hex_key = source
+        view.select_unit(attacker)
+        self.resolve_overrun_in_app()
+        view.select_unit(None)
+        view.selected_hex_key = port
+        dialog = PortCaptureDialog(view)
+        self.assertTrue(dialog.has_barges)
+        self.assertTrue(dialog.cargo_needs_recipient)
+        options = {"anchor": sea, "cargo_nation": "germany", "manual_faces": [5, 6, 7, 6],
+                   "ruling": "Resolve rated barges and their dedicated cargo."}
+        with patch("game.naval_routes.naval_weather", return_value={}):
+            with self.assertRaisesRegex(ValueError, "sea conditions"):
+                resolve_port_shipping(view, **options)
+        with patch("game.naval_routes.naval_weather", return_value={"sea_condition": "Stormy"}):
+            storm = resolve_port_shipping(view, barge_sea="Calm", **options)
+        self.assertEqual(storm["results"][barges[0]]["outcome"], "storm_lost")
+        self.assertNotIn(passengers[0], view.units)
+        self.assertTrue(view.undo_counter_action())
+        with patch("game.naval_routes.naval_weather", return_value={"sea_condition": "Calm"}):
+            row = resolve_port_shipping(view, **options)
+        escaping, captured, scuttled, captured_passengers = barges
+        self.assertEqual(view.units[escaping]["hex_key"], sea)
+        self.assertEqual(view.units[passengers[0]]["naval_cargo"], barge_shipment(escaping))
+        self.assertIn(passengers[0], view.units)
+        self.assertNotIn(passengers[1], view.units)
+        self.assertEqual(view.units[captured]["naval_owner"], "axis")
+        self.assertNotIn("landing_barge_cargo", view.units[captured])
+        self.assertNotIn("landing_barge_cargo", view.units[captured_passengers])
+        self.assertNotIn(scuttled, view.units)
+        self.assertEqual(row["cargo_recovery"]["gsp"], "4")
+        self.assertEqual(row["cargo_recovery"]["lp_thirds"], 0)
+        ledger = ResourceLogistics(view).stock()
+        ledger.release(row["cargo_recovery"]["ready_turn"], "axis")
+        self.assertEqual(ledger.stock["axis", "germany", port], (0, 4))
+        self.assertIn(("Axis", Fraction(5, 3)), [(side, vp) for label, side, vp in current_score(view)["lines"]
+                                                 if "Enemy LP captured or destroyed" in label])
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "loaded-barges-port-capture.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(all(uid in view.units for uid in passengers))
+        with patch.object(view.dice_service, "roll", side_effect=AssertionError("Capture redo must not reroll")):
+            self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[passengers[0]]["naval_cargo"], barge_shipment(escaping))
+        self.assertNotIn(passengers[1], view.units)
+        self.assertNotIn(scuttled, view.units)
 
     def test_g04_refinery_posts_fuel_once_per_allocated_capacity(self):
         from game.resource_logistics import ResourceLogistics
@@ -10810,6 +14918,100 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertNotIn(key, ResourceLogistics(view).stock().fuel)
         self.assertTrue(view.redo_counter_action())
         self.assertEqual(ResourceLogistics(view).stock().fuel[key], 200)
+
+    def test_g04_damaged_refinery_limits_fuel_until_engineers_restore_capacity(self):
+        from game.resource_logistics import ResourceLogistics
+        from game.strategic_strike import record_strategic_strike
+        from game.strategic_strike_dialog import StrategicStrikeDialog
+
+        view = self.view
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        base = catalog["definitions"]["same-type"]
+        for type_id, kind in (("field", "Oil Field"), ("refinery", "Oil Refinery")):
+            catalog["definitions"][type_id] = {**base, "counter_category": "Marker", "unit_type": kind,
+                                               "industry": {"printed_category": "1"}}
+        catalog["definitions"]["repair"] = {**base, "nationality": "Germany", "unit_type": "Construction Engineer",
+                                             "unit_size": "Brigade", "faces": {"front": {"status": "Full strength"}}}
+        path.write_text(json.dumps(catalog))
+        view.hexes[self.key]["owner_side"] = "axis"
+        view.map_definitions[self.key]["surface"] = "Land"
+
+        def place(type_id):
+            return view.place_counter({"type_id": type_id, "name": type_id, "image_path": str(self.image)})
+
+        place("field")
+        refinery, other_refinery = place("refinery"), place("refinery")
+        self.prepare_movement_phase()
+        view.turn_state["player_turn_index"] = 1
+        proof = "Reviewed attack, refinery damage and on-site engineers under R16a 8.H.6.b and 14.B.3.h."
+        with patch.object(view, "evaluate_hex_weather", return_value={"value": {"weather": "G"}}):
+            strike = record_strategic_strike(view, "oil", facility=refinery, targeted="80", bomber_group="other_bombers",
+                                             weather="Good", reference="Fixture refinery strike", damage_faces=[7],
+                                             duration_faces=[6], ruling=proof, confirmed=True)
+            record_strategic_strike(view, "oil", facility=other_refinery, targeted="80", bomber_group="other_bombers",
+                                    weather="Good", reference="Second fixture refinery strike", damage_faces=[7],
+                                    duration_faces=[6], ruling=proof, confirmed=True)
+        self.assertEqual((strike["hits"], strike["new_damage"], strike["added_turns"]), (6, 1, 2))
+
+        def next_axis_initial():
+            view.turn_state = advance_turn_state(view.turn_state)
+            while (phasing_side(view.turn_state), view.movement_window()[2]) != ("axis", "initial_administration"):
+                view.turn_state = advance_turn_state(view.turn_state)
+
+        next_axis_initial()
+        dialog = StrategicStrikeDialog(view, self.window)
+        self.addCleanup(dialog.close)
+        dialog.nation.setCurrentIndex(dialog.nation.findData("Germany"))
+        dialog.facility.setCurrentIndex(dialog.facility.findData(refinery))
+        dialog.refinery.setCurrentIndex(dialog.refinery.findData(refinery))
+        dialog.ruling.setText(proof)
+
+        def refine(amount):
+            dialog.operation.setCurrentIndex(dialog.operation.findData("refine"))
+            dialog.oil_amount.setText(amount)
+            dialog.confirmed.setChecked(True)
+            dialog.record()
+            return dialog.feedback.text()
+
+        def repair():
+            dialog.operation.setCurrentIndex(dialog.operation.findData("repair"))
+            dialog.confirmed.setChecked(True)
+            dialog.record()
+            return dialog.feedback.text()
+
+        self.assertIn("only 0 available Oil Points", refine("1/20"))
+        self.assertIn("requires at least 2 SP", repair())
+        engineer, second_engineer = sorted((place("repair"), place("repair")))
+        with patch.dict(view.units[second_engineer], entrained=True):
+            self.assertIn("Recorded one Game Turn", repair())
+            self.assertIn("at most one turn", repair())
+            dialog.facility.setCurrentIndex(dialog.facility.findData(other_refinery))
+            self.assertIn("requires at least 2 SP", repair())
+        self.assertIn("Recorded one Game Turn", repair())
+        dialog.facility.setCurrentIndex(dialog.facility.findData(refinery))
+        self.assertIn("only 17/40 available Oil Points", refine("1/2"))
+        self.assertIn("Recorded 85 FP", refine("17/40"))
+
+        next_axis_initial()
+        with patch.dict(view.units[engineer], entrained=True), patch.dict(view.units[second_engineer], entrained=True):
+            self.assertIn("requires at least 2 SP", repair())
+            self.assertIn("Recorded 100 FP", refine("1/2"))
+        self.assertIn("Recorded one Game Turn", repair())
+        self.assertIn("Recorded 100 FP", refine("1/2"))
+
+        logistics = ResourceLogistics(view)
+        key = "axis", "germany", self.key
+        self.assertEqual(logistics.stock().fuel[key], 285)
+        self.assertTrue(view.undo_counter_action())
+        view.select_unit(None)
+        save = self.root / "g04-damaged-refinery.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertEqual(logistics.stock().fuel[key], 185)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(logistics.stock().fuel[key], 285)
 
     def test_g04_factory_isolation_keeps_output_local_and_expires(self):
         from game.ground_replacements import GroundReplacements
@@ -10981,6 +15183,101 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertEqual(view.units[fighter]["hex_key"], refuge)
         self.assertTrue(view.undo_counter_action())
         self.assertEqual(view.units[fighter]["hex_key"], origin)
+
+    def test_g01_polar_night_limits_airbase_capture_escape_to_night_aircraft(self):
+        view = self.view
+        origin, refuge = (view.canonical_hex_key(("Map 5", "HP-A", 10, row)) for row in (43, 44))
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        base = catalog["definitions"]["same-type"]
+        for type_id, aircraft_type in (("day_fighter", "F"), ("night_fighter", "NF")):
+            catalog["definitions"][type_id] = {**base, "nationality": "Germany", "unit_size": "Wing",
+                "counter_category": "Air unit", "unit_type": "Fighter",
+                "aircraft": {"front": {"aircraft_type_code": aircraft_type, "range": "8"}}}
+        path.write_text(json.dumps(catalog))
+        for site, zone in ((origin, "A"), (refuge, "CC")):
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": "axis"}
+            view.map_definitions[site].update(surface="Land", weather_zone=zone)
+            AirbaseOperations(view, site).record("register", capacity=2, amount=0, ruling="Reviewed fixture airbase.")
+        view.selected_hex_key = origin
+        day, night = (view.place_counter({"type_id": type_id, "name": type_id, "image_path": str(self.image),
+                                          "category": "Air unit", "active_face": "front"},
+                                         opening_entry_id=f"fixture-{type_id}", setup_location=recorded_airbase(view, origin)["base"])
+                      for type_id in ("day_fighter", "night_fighter"))
+        self.prepare_movement_phase()
+        view.turn_state.update(month=11, half="I")
+        view.set_selected_hex_owner("allied")
+        operations = AirbaseOperations(view, origin)
+        review = {"capacity": 2, "amount": 0, "ruling": "Reviewed capture and selected escape airbase.",
+                  "escape_destination": refuge, "escape_faces": {day: [5], night: [5]}}
+        operations.record("capture", **review)
+        row = view.action_history["entries"][view.action_history["cursor"] - 1]["payload"]
+        self.assertEqual(set(row["escape_reviews"]), {night})
+        self.assertEqual(row["aircraft_dispositions"][day], "EFT")
+        self.assertNotIn(day, view.units)
+        self.assertEqual(view.units[night]["hex_key"], refuge)
+        self.assertTrue(view.undo_counter_action())
+        view.select_unit(None)
+        save = self.root / "g01-polar-airbase-escape.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertEqual(view.units[day]["hex_key"], origin)
+        self.assertTrue(view.redo_counter_action())
+        self.assertNotIn(day, view.units)
+        self.assertEqual(view.units[night]["hex_key"], refuge)
+        self.assertTrue(view.undo_counter_action())
+        view.map_definitions[origin]["weather_zone"] = "SA"
+        operations.record("capture", **review)
+        self.assertEqual(view.units[day]["hex_key"], refuge)
+        self.assertEqual(view.units[night]["hex_key"], refuge)
+
+    def test_g01_frozen_water_blocks_floatplane_escape_but_not_amphibian_runway_escape(self):
+        from game.sea_ice import record_sea_ice
+
+        view = self.view
+        origin, refuge = (view.canonical_hex_key(("Map 5", "HP-A", 10, row)) for row in (43, 44))
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        base = catalog["definitions"]["same-type"]
+        for type_id, code in (("flying_boat", "F"), ("amphibian", "Q")):
+            catalog["definitions"][type_id] = {**base, "nationality": "Germany", "unit_size": "Wing",
+                "counter_category": "Air unit", "unit_type": "Bomber",
+                "aircraft": {"front": {"aircraft_type_code": "B", "capacity_code": code, "range": "8"}}}
+        path.write_text(json.dumps(catalog))
+        for site in (origin, refuge):
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": "axis"}
+            view.map_definitions[site].update(surface="Mixed land/water", water_body="Sea", weather_zone="CC",
+                                              terrain_review_status="Verified",
+                                              port={"type": "General Port", "facilities": "Present"},
+                                              port_component_verification_source="Reviewed water and runway facilities.")
+            AirbaseOperations(view, site).record("register", capacity=2, amount=0, ruling="Reviewed fixture airbase.")
+        view.selected_hex_key = origin
+        flying_boat, amphibian = (
+            view.place_counter({"type_id": type_id, "name": type_id, "image_path": str(self.image),
+                                "category": "Air unit", "active_face": "front"},
+                               opening_entry_id=f"frozen-escape-{type_id}", setup_location=recorded_airbase(view, origin)["base"])
+            for type_id in ("flying_boat", "amphibian"))
+        self.prepare_movement_phase()
+        record_sea_ice(view, origin, "coastal", "Reviewed ice at the captured airbase.")
+        view.set_selected_hex_owner("allied")
+        model = AirbaseOperations(view, origin)
+        model.record("capture", capacity=2, amount=0, ruling="Reviewed capture and an open refuge.",
+                     escape_destination=refuge, escape_faces={flying_boat: [5], amphibian: [5]})
+        row = view.action_history["entries"][view.action_history["cursor"] - 1]["payload"]
+        self.assertEqual(set(row["escape_reviews"]), {amphibian})
+        self.assertNotIn(flying_boat, view.units)
+        self.assertEqual(view.units[amphibian]["hex_key"], refuge)
+        self.assertTrue(view.undo_counter_action())
+        view.select_unit(None)
+        save = self.root / "g01-frozen-water-escape.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertEqual(view.units[flying_boat]["hex_key"], origin)
+        self.assertTrue(view.redo_counter_action())
+        self.assertNotIn(flying_boat, view.units)
+        self.assertEqual(view.units[amphibian]["hex_key"], refuge)
 
     def test_airbase_repair_and_capture_update_capacity_and_remove_based_aircraft(self):
         view = self.view
@@ -11260,6 +15557,8 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertNotIn("naval_asw_spent", view.units[unit])
 
     def test_n03_dispersed_opening_replays_draw_and_separate_evasion(self):
+        from rules.naval_task_groups import ship_fuel, surface_tactical_speed
+
         view = self.view
         axis_port, sea, offshore, allied_port = [view.canonical_hex_key(("Map 5", "HP-A", 10, row)) for row in (40, 42, 43, 44)]
         path = self.write_definition()
@@ -11267,7 +15566,9 @@ class CounterMechanicsTests(unittest.TestCase):
         definition = catalog["definitions"]["same-type"]
         definition.update(counter_category="Naval unit", nationality="Germany", unit_type="Destroyer",
                           naval={"front": {"ship_type": "DD", "tactical_speed": "7", "protection": "4", "torpedo": "2"}})
-        catalog["definitions"]["opponent"] = {**definition, "nationality": "Soviet Union"}
+        for key, speed in (("opponent", "6"), ("fast-opponent", "8")):
+            catalog["definitions"][key] = {**definition, "nationality": "Soviet Union", "naval": {
+                "front": {**definition["naval"]["front"], "tactical_speed": speed}}}
         path.write_text(json.dumps(catalog))
         for site, side in ((axis_port, "axis"), (allied_port, "allied")):
             view.hexes[site] = {**view.movement_hex_record(site), "owner_side": side}
@@ -11285,6 +15586,7 @@ class CounterMechanicsTests(unittest.TestCase):
         axis_ships = [self.place() for _ in range(10)]
         view.selected_hex_key = allied_port
         escort = view.place_counter({"type_id": "opponent", "name": "Escort", "image_path": str(self.image)})
+        depleted = view.place_counter({"type_id": "fast-opponent", "name": "Fuel-limited escort", "image_path": str(self.image)})
         while view.movement_window()[2] != "movement_naval_segments":
             view.turn_state = advance_turn_state(view.turn_state)
         groups = NavalTaskGroups(view)
@@ -11292,13 +15594,14 @@ class CounterMechanicsTests(unittest.TestCase):
         axis = groups.form(axis_ships, "Dispersed force", 20, "Reviewed force.")
         groups.sail(axis, sea, ["EXERCISE"], arrive=False, ruling="Reviewed sea route.")
         view.selected_hex_key = allied_port
-        allied = groups.form([escort], "Escort group", 20, "Reviewed opposing group.")
+        allied = groups.form([escort, depleted], "Escort group", 2, "Reviewed opposing balances.", ship_balances={escort: 20})
         groups.sail(allied, offshore, ["ADJACENT"], arrive=False, ruling="Reviewed offshore route.")
         lookout = NavalSpotting(view)
         self.assertNotIn(allied, lookout.candidates(axis))
         self.assertIn(allied, lookout.extended_candidates(axis))
         lookout.record(axis, allied, 8, ruling="Reviewed adjacent-zone search contact.", manual_faces=[8], extended=True)
         groups.sail(allied, sea, ["ADJACENT", "EXERCISE"], arrive=False, ruling="Spotted group enters the engagement zone.")
+        self.assertEqual(ship_fuel(groups.states()[allied], depleted), 0)
         transit = NavalTransit(view)
         with self.assertRaisesRegex(ValueError, "exclude.*recorded Extended Search"):
             transit.resolve(axis, allied, withdrawals={}, volleys={}, combat_range="Long", ruling="Missing reserve draw.")
@@ -11315,18 +15618,25 @@ class CounterMechanicsTests(unittest.TestCase):
         participant = next(uid for uid in axis_ships if uid not in excluded)
         close = [{"direction": "Close", "nem": 0}, {"direction": "Close", "nem": 0}]
         volleys = {0: (escort, -9, 0, False, 0), 1: (participant, -9, 0, False, 0)}
-        held = transit.resolve(axis, allied, withdrawals={0: 0}, reserve_withdrawals={0: 0}, volleys=volleys,
+        held = transit.resolve(axis, allied, withdrawals={0: -5}, reserve_withdrawals={0: -5}, volleys=volleys,
                                combat_range="Long", sea="Calm", weather="G", ruling="Reserve fails to evade.",
                                manual_faces=[1, 8, 1, 1])
         self.assertEqual(held["dispersal"]["reserve"][0]["result"], "F")
+        self.assertEqual(held["dispersal"]["reserve"][0]["speed_drm"], "5")
+        self.assertEqual(held["withdrawals"][0]["speed_drm"], "5")
+        self.assertEqual(held["shots"][0]["fuel_drm"], 0)
+        self.assertEqual(ship_fuel(groups.states()[allied], escort), 17)
+        legacy = {uid: {"speed": rating["speed"]} for uid, rating in held["ordnance"][1].items()}
+        self.assertEqual(surface_tactical_speed(held["before_groups"][1], legacy), Fraction(3, 2))
         self.assertTrue(all("naval_ammo_spent" not in view.units[uid] for uid in excluded))
-        rejoined = transit.resolve(axis, allied, withdrawals={}, volleys=volleys, combat_range="Long",
+        rejoined = transit.resolve(axis, allied, withdrawals={}, volleys={0: (depleted, -9, 0, False, 0), 1: volleys[1]}, combat_range="Long",
                                    ruling="The previously excluded ships can fire now.", manual_faces=[1, 1])
+        self.assertEqual(rejoined["shots"][0]["fuel_drm"], 4)
         self.assertEqual(set(rejoined["armed"][0]), set(axis_ships))
         self.assertTrue(all(view.units[uid]["naval_ammo_spent"] == 1 for uid in excluded))
         self.assertTrue(view.undo_counter_action())
         self.assertTrue(view.undo_counter_action())
-        row = transit.resolve(axis, allied, withdrawals={0: 0}, reserve_withdrawals={0: 0},
+        row = transit.resolve(axis, allied, withdrawals={0: -5}, reserve_withdrawals={0: -5},
                               volleys=volleys, range_orders=close,
                               combat_range="Long", sea="Calm", weather="G", ruling="Reviewed opening allocations.",
                               manual_faces=[6, 8, 1, 1])
@@ -12064,6 +16374,96 @@ class CounterMechanicsTests(unittest.TestCase):
             self.assertIn(aircraft, recovery.pending())
             self.assertTrue(view.redo_counter_action())
 
+    def test_n01_cve_convoy_air_assignment_adds_asw_and_excludes_other_sorties(self):
+        from game.carrier_air import CarrierAir
+        from game.initial_phase import NavalAirAssignments, naval_air_assignments
+        from game.initial_phase_dialog import NavalAirAssignmentsDialog
+        from game.submarine_patrol import SubmarinePatrols
+
+        view = self.view
+        home, sea, port = [view.canonical_hex_key(("Map 5", "HP-A", 10, row)) for row in (40, 42, 44)]
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        ship = catalog["definitions"]["same-type"]
+        ship.update(counter_category="Naval unit", nationality="Soviet Union", naval={
+            "front": {"ship_type": "SSF", "patrol_range": "3", "torpedo": "9"},
+            "back": {"ship_type": "SSF", "patrol_range": "3", "torpedo": "4"}})
+        catalog["definitions"]["escort-carrier"] = {**ship, "nationality": "Germany", "unit_type": "Escort Carrier",
+            "naval": {"front": {"ship_type": "CVE", "tactical_speed": "5", "protection": "4", "capacity_code": "2R"}}}
+        catalog["definitions"]["merchant"] = {**ship, "nationality": "Germany", "unit_type": "Naval Shipping Points",
+            "naval": {"front": {"ship_type": "NSP", "tactical_speed": "4", "protection": "2", "capacity_code": "1"}}}
+        for kind, code in (("A", "CA"), ("B", "C")):
+            catalog["definitions"][kind] = {**ship, "nationality": "Germany", "counter_category": "Air unit",
+                "unit_size": "Squadron", "aircraft": {"front": {"aircraft_type_code": kind, "range": "8", "capacity_code": code}}}
+        path.write_text(json.dumps(catalog))
+        for site, owner in ((home, "allied"), (port, "axis")):
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": owner}
+            view.map_definitions[site].update(surface="Mixed land/water", port={"type": "General Port", "facilities": "Present"},
+                                              port_component_verification_source="Reviewed test port.")
+        view.hexes[sea] = view.movement_hex_record(sea)
+        view.map_definitions[sea].update(surface="Water", terrain=["Lake/Sea"])
+        view.selected_hex_key = home
+        ssf = self.place()
+        routes = NavalRoutes(view)
+        routes.record("HOME", ruling="Reviewed submarine port.")
+        view.selected_hex_key = sea
+        routes.record("SOUND", ruling="Reviewed offshore patrol station.")
+        routes.record("HOME", adjacent="SOUND", ruling="Reviewed connecting zones.")
+        view.selected_hex_key = port
+        routes.record("SOUND", ruling="The convoy port is in the Sound.")
+        carrier = view.place_counter({"type_id": "escort-carrier", "name": "CVE", "image_path": str(self.image)})
+        merchant = view.place_counter({"type_id": "merchant", "name": "Merchant", "image_path": str(self.image)})
+        AirbaseOperations(view, port).record("register", capacity=2, amount=0, ruling="Reviewed port airbase.")
+        aircraft = [view.place_counter({"type_id": kind, "name": kind + " squadron", "category": "Air unit",
+                                       "active_face": "front", "image_path": str(self.image)}, opening_entry_id=kind,
+                                      setup_location=recorded_airbase(view, port)["base"]) for kind in ("A", "B")]
+
+        def advance_to(phase, side):
+            while view.movement_window()[2] != phase or phasing_side(view.turn_state) != side:
+                view.turn_state = advance_turn_state(view.turn_state)
+
+        advance_to("movement_naval_segments", "axis")
+        groups, decks = NavalTaskGroups(view), CarrierAir(view)
+        convoy = groups.form([carrier, merchant], "Escorted convoy", 14, "Reviewed convoy and air deck.")
+        for uid in aircraft:
+            decks.record(carrier, uid, "board", ruling="Squadron boards its escort carrier.")
+        advance_to("movement_naval_segments", "allied")
+        patrol = SubmarinePatrols(view)
+        view.selected_hex_key = home
+        patrol.deploy(ssf, sea, ["HOME", "SOUND"], "normal", "Reviewed submarine patrol.")
+        advance_to("initial_air_and_naval_coop", "axis")
+        for uid in aircraft:
+            decks.record(carrier, uid, "review", ruling="Reviewed operating squadron.")
+        dialog = NavalAirAssignmentsDialog(view, self.window)
+        self.addCleanup(dialog.close)
+        dialog.role.setCurrentIndex(dialog.role.findData("convoy_protection"))
+        for uid in aircraft:
+            dialog.aircraft.setCurrentIndex(dialog.aircraft.findData(uid))
+            dialog.ruling.setText("Assign this squadron to convoy protection for the Game Turn.")
+            dialog.apply()
+            self.assertIn("Convoy protection recorded", dialog.status.text())
+        with self.assertRaisesRegex(ValueError, "until the next Game Turn"):
+            NavalAirAssignments(view).record(aircraft[0], "ordinary", ruling="Attempt to release the assignment.")
+        advance_to("movement_naval_segments", "axis")
+        view.selected_hex_key = port
+        groups.sail(convoy, sea, ["SOUND"], arrive=False, ruling="The escorted convoy enters the patrol zone.")
+        with self.assertRaisesRegex(ValueError, "committed to convoy protection"):
+            decks.record(carrier, aircraft[0], "launch", mission="strike", target=sea, ruling="An ineligible separate strike.")
+        detected = patrol.encounter(ssf, convoy, "detect", "The convoy's embarked squadrons search.", sea="Calm", manual_faces=[3])
+        self.assertEqual((detected["result"], detected["drms"]["asw"]), ("S", "36"))
+        strike = patrol.encounter(ssf, convoy, "asw", "Engage the spotted submarine.", sea="Calm", manual_faces=[9])
+        self.assertEqual(strike["drms"]["asw"], "36")
+        self.assertEqual(view.units[carrier]["naval_asw_spent"], 1)
+        self.assertTrue(view.undo_counter_action())
+        path = self.root / "cve-convoy-protection.json"
+        view.save_campaign(path)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(path, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[carrier]["naval_asw_spent"], 1)
+        advance_to("initial_air_and_naval_coop", "allied")
+        self.assertTrue(all(naval_air_assignments(view)[uid]["role"] == "convoy_protection" for uid in aircraft))
+
     def test_n02_submarine_patrol_torpedoes_save_and_iced_home_return(self):
         from game.action_history import validate_submarine_patrol
         from game.naval_ice import review_naval_ice
@@ -12721,8 +17121,640 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertEqual(groups.states()[release]["members"], [escorts[0]])
         self.assertEqual(groups.states()[support]["kind"], "Escort/Support Group")
 
+    def test_g01_storm_sailing_loses_only_barges_and_replays(self):
+        from game.movement_sequence import orders, record_order
+        from rules.naval_task_groups import naval_segment
+
+        view = self.view
+        origin, sea = [view.canonical_hex_key(("Map 5", "HP-A", 10, row)) for row in (40, 42)]
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        barge = catalog["definitions"]["same-type"]
+        barge.update(counter_category="Naval unit", unit_type="Landing Barge", nationality="Germany",
+                     naval={"front": {"ship_type": "LB", "tactical_speed": "1", "capacity_code": "1"}})
+        catalog["definitions"]["ship"] = {
+            **barge, "unit_type": "Destroyer",
+            "naval": {"front": {"ship_type": "DD", "tactical_speed": "7", "protection": "4"}},
+        }
+        path.write_text(json.dumps(catalog))
+        view.hexes[origin] = {**view.movement_hex_record(origin), "owner_side": "axis"}
+        view.hexes[sea] = view.movement_hex_record(sea)
+        view.map_definitions[origin].update(surface="Mixed land/water", port={"type": "General Port"},
+                                           port_component_verification_source="Reviewed port fixture")
+        view.map_definitions[sea].update(surface="Water", terrain=["Lake/Sea"])
+        view.selected_hex_key = origin
+        lb = self.place()
+        docked_lb = self.place()
+        ship = view.place_counter({"type_id": "ship", "name": "Destroyer", "image_path": str(self.image)})
+        view.roll_turn_weather(manual_faces=[5, 1])
+        while current_substep(view.turn_state)["substep_id"] != "movement_naval_segments":
+            self.advance_reviewed_fixture()
+
+        groups = NavalTaskGroups(view)
+        group = groups.form([lb, ship], "Mixed convoy", 32, "Reviewed weather fixture.",
+                            ship_balances={lb: 32, ship: 36})
+        routes = NavalRoutes(view)
+        view.selected_hex_key = origin
+        routes.record("Alpha", ruling="Reviewed port and offshore zone.")
+        view.selected_hex_key = sea
+        routes.record("Alpha", ruling="Reviewed offshore anchor.")
+
+        view.selected_hex_key = origin
+        only_barge = groups.form([docked_lb], "Barge group", 12, "Reviewed barge.")
+        with patch("game.naval_task_groups.naval_weather", return_value={"sea_condition": "Stormy"}):
+            groups.sail(only_barge, sea, ["Alpha"], arrive=False, ruling="Reviewed storm exposure.")
+        self.assertEqual(groups.states()[only_barge]["members"], [])
+        self.assertNotIn(docked_lb, view.units)
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.units[docked_lb]["hex_key"], origin)
+
+        for condition in ("Calm", "Rough", None):
+            with patch("game.naval_task_groups.naval_weather", return_value={"sea_condition": condition}):
+                groups.sail(group, sea, ["Alpha"], arrive=False, ruling="Reviewed departure.")
+            self.assertEqual(view.units[lb]["hex_key"], sea)
+            record = view.action_history["entries"][view.action_history["cursor"] - 1]["payload"]
+            self.assertEqual(record.get("unreviewed_barge_weather", []), ["Alpha"] if condition is None else [])
+            self.assertTrue(view.undo_counter_action())
+
+        with patch("game.naval_task_groups.naval_weather", return_value={"sea_condition": "Stormy"}):
+            groups.sail(group, sea, ["Alpha"], arrive=False, ruling="Reviewed storm exposure.")
+        self.assertNotIn(lb, view.units)
+        self.assertEqual(view.units[docked_lb]["hex_key"], origin)
+        self.assertEqual(view.units[ship]["hex_key"], sea)
+        self.assertEqual(groups.states()[group]["members"], [ship])
+        self.assertEqual(groups.states()[group]["fuel"], 35)
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.units[lb]["hex_key"], origin)
+        save = self.root / "g01-storm-barges.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertNotIn(lb, view.units)
+        self.assertEqual(groups.states()[group]["members"], [ship])
+
+        self.assertTrue(view.undo_counter_action())
+        for site in (origin, sea):
+            view.map_definitions[site]["weather_zone"] = "CC"
+        groups.sail(group, sea, ["Alpha"], arrive=False, ruling="Reviewed calm departure.")
+        self.assertIn(lb, view.units)
+        checked_storm_hold = False
+        while not view.turn_state["at_game_turn_start"]:
+            sequence = orders(view)
+            if sequence and sequence.naval and "axis" in sequence.sides:
+                if sequence.current == "allied":
+                    record_order(view, "finish", "allied")
+                if groups.states()[group]["segment"] != naval_segment(view.movement_window()):
+                    if not checked_storm_hold:
+                        with patch("game.naval_task_groups.naval_weather", return_value={"sea_condition": "Stormy"}):
+                            groups.hold(group, "Reviewed station exposed to a storm.")
+                        self.assertNotIn(lb, view.units)
+                        self.assertTrue(view.undo_counter_action())
+                        self.assertEqual(view.units[lb]["hex_key"], sea)
+                        checked_storm_hold = True
+                    groups.hold(group, "Remain offshore until the next Game Turn.")
+            self.advance_reviewed_fixture()
+        self.assertTrue(checked_storm_hold)
+        view.roll_turn_weather(manual_faces=[5, 0])
+        self.assertEqual(view.turn_state["weather_state"]["zones"]["CC"]["sea_condition"], "Stormy")
+        self.assertNotIn(lb, view.units)
+        self.assertEqual(view.units[docked_lb]["hex_key"], origin)
+        self.assertEqual(groups.states()[group]["members"], [ship])
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.units[lb]["hex_key"], sea)
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertNotIn(lb, view.units)
+        self.assertEqual(groups.states()[group]["members"], [ship])
+
+    def test_g01_barge_storm_destroys_embarked_ground_and_gsps(self):
+        from game.action_history import replacement_history
+        from game.naval_cargo_dialog import NavalCargoDialog
+        from game.naval_port_service_dialog import NavalPortServiceDialog
+
+        view = self.view
+        origin, destination, sea = [view.canonical_hex_key(("Map 5", "HP-A", 10, row)) for row in (40, 42, 44)]
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        barge = catalog["definitions"]["same-type"]
+        catalog["definitions"]["cargo-infantry"] = {**barge, "unit_size": "Battalion", "nationality": "Germany"}
+        barge.update(counter_category="Naval unit", unit_type="Landing Barge", nationality="Germany",
+                     naval={"front": {"ship_type": "LB", "tactical_speed": "1", "capacity_code": "1/2"}})
+        path.write_text(json.dumps(catalog))
+        for site in (origin, destination):
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": "axis"}
+            view.map_definitions[site].update(surface="Mixed land/water", weather_zone="CC",
+                                              port={"type": "General Port"},
+                                              port_component_verification_source="Reviewed fixture port.")
+        view.hexes[sea] = view.movement_hex_record(sea)
+        view.map_definitions[sea].update(surface="Water", terrain=["Lake/Sea"], weather_zone="CC")
+        view.selected_hex_key = origin
+        ship = self.place()
+        passenger_barge = self.place()
+        ground = view.place_counter({"type_id": "cargo-infantry", "name": "Embarking battalion", "image_path": str(self.image)})
+        view.roll_turn_weather(manual_faces=[5, 1])
+        while view.movement_window()[2] != "initial_administration":
+            self.advance_reviewed_fixture()
+        view.record_supply_logistics("germany", origin, "receipt", gsp=4)
+        service = NavalPortService(view)
+        service.record_nrp("receipt", "Germany", points="1/2", reference="Fixture naval replacement credit",
+                           ruling="Reviewed half-NRP available for civilian restoration.")
+        while view.movement_window()[2] != "movement_naval_segments":
+            self.advance_reviewed_fixture()
+        groups, model = NavalTaskGroups(view), NavalCargo(view)
+        group = groups.form([ship], "Supply barge", 16, "Reviewed half-SP barge.")
+        passenger_group = groups.form([passenger_barge], "Passenger barge", 16, "Reviewed half-SP barge.")
+        passenger = model.record(passenger_group, operation="load", barge_id=passenger_barge, unit_id=ground,
+                                 ruling="Reviewed half-SP light infantry.")
+        self.assertIsNone(view.units[ground]["hex_key"])
+        self.assertEqual(view.units[ground]["naval_cargo"], f"barge:{passenger_barge}")
+        with self.assertRaisesRegex(ValueError, "available lift"):
+            model.record(group, operation="load", barge_id=ship, nation="germany", gsp="3", ruling="Beyond the lift.")
+        dialog = NavalCargoDialog(view, group)
+        self.addCleanup(dialog.close)
+        dialog.operation.setCurrentIndex(dialog.operation.findData("stock"))
+        dialog.barge.setCurrentIndex(dialog.barge.findData(ship))
+        dialog.gsp.setText("2")
+        dialog.ruling.setText("Reviewed GSP supply and barge capacity.")
+        dialog.apply()
+        load = view.units[ship]["landing_barge_cargo"]
+        self.assertEqual(load["cargo"]["gsp"], "2")
+        self.assertEqual(view.supply_stock("germany", origin)[1], 2)
+        self.assertEqual(model.manifest(groups.states()[group]), {load["cargo_id"]: load["cargo"]})
+        while view.movement_window()[2] != "pursuit_movement":
+            self.advance_reviewed_fixture()
+
+        with patch("game.naval_task_groups.naval_weather", return_value={"sea_condition": "Stormy"}):
+            groups.sail_together([group, passenger_group], sea, ["BAY"], arrive=False, ruling="Reviewed Stormy bay.")
+        self.assertNotIn(ground, view.units)
+        self.assertNotIn(passenger_barge, view.units)
+        self.assertNotIn(ship, view.units)
+        self.assertEqual(replacement_history(view.action_history["entries"])[0], {})
+        self.assertEqual(model.manifest(groups.states()[group]), {})
+        self.assertEqual(view.supply_stock("germany", origin)[1], 2)
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "g01-barge-gsp.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertEqual(view.units[ship]["landing_barge_cargo"], load)
+        self.assertEqual(view.units[ground]["naval_cargo"], f"barge:{passenger_barge}")
+        self.assertTrue(view.redo_counter_action())
+        self.assertNotIn(ground, view.units)
+        self.assertNotIn(ship, view.units)
+        storm_cursor = view.action_history["cursor"]
+        self.assertEqual({loss["points"] for loss in service.nrp_accounts()[2].values()}, {"1/2"})
+        while view.movement_window()[2] != "initial_administration" or phasing_side(view.turn_state) != "axis":
+            if view.turn_state["at_game_turn_start"] and not view.turn_state["weather_determined"]:
+                view.roll_turn_weather(manual_faces=[5, 1])
+            else:
+                self.advance_reviewed_fixture()
+        civilian = NavalPortServiceDialog(view)
+        self.addCleanup(civilian.close)
+        civilian.action.setCurrentIndex(civilian.action.findData("nrp_restore_barge"))
+        civilian.sponsor.setCurrentText("Germany")
+        civilian.ruling.setText("Restore the first barge to the civilian economy.")
+        civilian.apply()
+        self.assertEqual(civilian.result(), civilian.DialogCode.Accepted, civilian.status.text())
+        balances, _, remaining = service.nrp_accounts()
+        self.assertEqual(balances[("axis", "germany")], 0)
+        self.assertEqual(len(remaining), 1)
+        self.assertNotIn(ship, view.units)
+        self.assertNotIn(passenger_barge, view.units)
+        with self.assertRaisesRegex(ValueError, "needs one NRP"):
+            service.record_nrp("restore_barge", "Germany", loss=next(iter(remaining)), ruling="No funding remains.")
+        self.assertTrue(view.undo_counter_action())
+        civilian_save = self.root / "g01-civilian-barge.json"
+        view.save_campaign(civilian_save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(civilian_save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(service.nrp_accounts()[0][("axis", "germany")], 0)
+        while view.action_history["cursor"] > storm_cursor:
+            self.assertTrue(view.undo_counter_action())
+        self.assertTrue(view.undo_counter_action())
+
+        groups.sail_together([group, passenger_group], destination, ["BAY"], arrive=True,
+                             ruling="Reviewed Calm alternative.")
+        while view.movement_window()[2] != "movement_naval_segments" or phasing_side(view.turn_state) != "axis":
+            if view.turn_state["at_game_turn_start"] and not view.turn_state["weather_determined"]:
+                view.roll_turn_weather(manual_faces=[5, 1])
+            else:
+                self.advance_reviewed_fixture()
+        view.selected_hex_key = destination
+        model.record(passenger_group, operation="unload", cargo_id=passenger["cargo_id"], ruling="Review disembarkation.")
+        self.assertEqual(view.units[ground]["hex_key"], destination)
+        self.assertNotIn("naval_cargo", view.units[ground])
+        model.record(group, operation="unload", cargo_id=load["cargo_id"], ruling="Review GSP receipt.")
+        self.assertEqual(view.supply_stock("germany", destination)[1], 2)
+        self.assertNotIn("landing_barge_cargo", view.units[ship])
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.units[ship]["landing_barge_cargo"], load)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.supply_stock("germany", destination)[1], 2)
+
+    def test_n02_landing_barge_unloads_ground_at_a_friendly_beach(self):
+        from game.movement_sequence import orders, record_order
+        from game.naval_cargo_dialog import NavalCargoDialog
+        from rules.naval_task_groups import naval_segment
+
+        view, origin = self.view, self.key
+        sea = next(site for site, _ in view.movement_neighbors(origin, {}) if site in view.map_definitions)
+        beach = next(site for site, _ in view.movement_neighbors(sea, {}) if site != origin and site in view.map_definitions)
+        for site, surface in ((origin, "Mixed land/water"), (sea, "Water"), (beach, "Mixed land/water")):
+            self.review_attack_fixture(site)
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": "axis"}
+            view.map_definitions[site].update(surface=surface, terrain_review_status="Verified", weather_zone="CC")
+        view.map_definitions[origin].update(port={"type": "General Port"}, port_component_verification_source="Fixture port.")
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        ground = catalog["definitions"]["same-type"]
+        ground.update(unit_size="Battalion", nationality="Germany")
+        catalog["definitions"]["heavy-cargo"] = {**ground, "faces": {"front": {"descriptors": ["Heavy Equipment"]}}}
+        catalog["definitions"]["barge"] = {**ground, "counter_category": "Naval unit", "unit_type": "Landing Barge",
+             "naval": {"front": {"ship_type": "LB", "tactical_speed": "1", "capacity_code": "1/2"}}}
+        path.write_text(json.dumps(catalog))
+        view.selected_hex_key = origin
+        uid = self.place()
+        barge = view.place_counter({"type_id": "barge", "name": "Transport barge", "image_path": str(self.image)})
+        heavy = view.place_counter({"type_id": "heavy-cargo", "name": "Heavy battalion", "image_path": str(self.image)})
+        heavy_barge = view.place_counter({"type_id": "barge", "name": "Equipment barge", "image_path": str(self.image)})
+        view.roll_turn_weather(manual_faces=[5, 1])
+        while view.movement_window()[2] != "movement_naval_segments":
+            self.advance_reviewed_fixture()
+        groups, model = NavalTaskGroups(view), NavalCargo(view)
+        convoy = groups.form([barge], "Beach transport", 16, "Reviewed barge.")
+        heavy_convoy = groups.form([heavy_barge], "Equipment transport", 16, "Reviewed barge.")
+        load = model.record(convoy, operation="load", barge_id=barge, unit_id=uid, ruling="Reviewed boarded battalion.")
+        heavy_load = model.record(heavy_convoy, operation="load", barge_id=heavy_barge, unit_id=heavy,
+                                  ruling="The battalion is carrying heavy equipment.")
+        self.assertTrue(heavy_load["cargo"]["heavy"])
+        groups.sail(convoy, sea, ["BAY"], arrive=False, ruling="Sail to the reviewed bay.")
+        reference = load["cargo_id"]
+        view.hexes[beach]["owner_side"] = "allied"
+        with self.assertRaisesRegex(ValueError, "uncontested, reviewed adjacent friendly beach"):
+            model.land_ground(convoy, reference, beach, sea="Calm", cliff=False, ruling="The beach is enemy owned.")
+        view.hexes[beach]["owner_side"] = "axis"
+        with patch("game.naval_routes.naval_weather", return_value={"sea_condition": "Stormy"}):
+            with self.assertRaisesRegex(ValueError, "Landing barges at sea are lost"):
+                model.land_ground(convoy, reference, beach, sea="Calm", cliff=False, ruling="Storm overrides the review.")
+        with patch("game.naval_routes.naval_weather", return_value={}):
+            with self.assertRaisesRegex(ValueError, "weather-adjusted landing barge lift"):
+                model.land_ground(convoy, reference, beach, sea="Rough", cliff=False, ruling="A full load in Rough seas.")
+            with self.assertRaisesRegex(ValueError, "needs 7 tactical movement points"):
+                model.land_ground(convoy, reference, beach, sea="Calm", cliff=True, ruling="The beach has a coastal cliff.")
+            with self.assertRaisesRegex(ValueError, "Review whether the selected shoreline has a coastal cliff"):
+                model.land_ground(convoy, reference, beach, sea="Calm", ruling="Unreviewed shoreline.")
+            dialog = NavalCargoDialog(view, convoy)
+            self.addCleanup(dialog.close)
+            dialog.beach.setCurrentIndex(next(i for i in range(dialog.beach.count()) if tuple(dialog.beach.itemData(i)) == beach))
+            dialog.sea.setCurrentIndex(dialog.sea.findData("Calm"))
+            dialog.cliff.setCurrentIndex(dialog.cliff.findData(False))
+            dialog.ruling.setText("Reviewed calm sea and clear shoreline.")
+            dialog.apply()
+        self.assertEqual(dialog.result(), dialog.DialogCode.Accepted, dialog.status.text())
+        self.assertEqual(view.units[uid]["hex_key"], beach)
+        self.assertEqual(view.units[uid]["ground_movement"]["spent"], "5")
+        self.assertFalse(model.manifest(groups.states()[convoy]))
+        landed = view.action_history["entries"][view.action_history["cursor"] - 1]["payload"]
+        self.assertEqual(landed["smp"], 2)
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.units[uid]["naval_cargo"], f"barge:{barge}")
+        view.select_unit(None)
+        save = self.root / "n02-friendly-beach.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[uid]["hex_key"], beach)
+        self.assertNotIn("landing_barge_cargo", view.units[barge])
+        while view.movement_window()[2] != "pursuit_movement":
+            self.advance_reviewed_fixture()
+        groups.sail(heavy_convoy, sea, ["BAY"], arrive=False, ruling="Put the equipment barge offshore.")
+        groups.hold(convoy, "The first barge holds offshore during Pursuit.")
+        with patch("game.naval_routes.naval_weather", return_value={}):
+            with self.assertRaisesRegex(ValueError, "lacks enough SMPs"):
+                model.land_ground(heavy_convoy, heavy_load["cargo_id"], beach, sea="Calm", cliff=False,
+                                  ruling="Heavy unloading needs the full allowance.")
+        while view.movement_window()[2] != "movement_naval_segments" or phasing_side(view.turn_state) != "axis":
+            if view.turn_state["at_game_turn_start"] and not view.turn_state["weather_determined"]:
+                view.roll_turn_weather(manual_faces=[5, 1])
+            else:
+                if (sequence := orders(view)) and sequence.naval and phasing_side(view.turn_state) == "allied":
+                    if sequence.current == "allied":
+                        record_order(view, "finish", "allied")
+                    for group in (convoy, heavy_convoy):
+                        if groups.states()[group]["segment"] != naval_segment(view.movement_window()):
+                            groups.hold(group, "The barge holds in the opposing Player Turn.")
+                self.advance_reviewed_fixture()
+        with patch("game.naval_routes.naval_weather", return_value={}):
+            landing = model.land_ground(heavy_convoy, heavy_load["cargo_id"], beach, sea="Calm", cliff=False,
+                                        ruling="Discharge the heavy battalion in the new naval segment.")
+        self.assertEqual(landing["smp"], landing["before_group"]["allowance"])
+        self.assertEqual(view.units[heavy]["hex_key"], beach)
+        heavy_save = self.root / "n02-heavy-beach-cargo.json"
+        view.save_campaign(heavy_save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(heavy_save, self.root)
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.units[heavy]["naval_cargo"], f"barge:{heavy_barge}")
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[heavy]["hex_key"], beach)
+
+    def test_n02_tranship_ground_from_nsp_to_barge_and_land_in_same_segment(self):
+        from game.naval_cargo_dialog import NavalCargoDialog
+
+        view, origin = self.view, self.key
+        sea = next(site for site, _ in view.movement_neighbors(origin, {}) if site in view.map_definitions)
+        beach = next(site for site, _ in view.movement_neighbors(sea, {}) if site != origin and site in view.map_definitions)
+        for site, surface in ((origin, "Mixed land/water"), (sea, "Water"), (beach, "Mixed land/water")):
+            self.review_attack_fixture(site)
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": "axis"}
+            view.map_definitions[site].update(surface=surface, terrain_review_status="Verified", weather_zone="CC")
+        view.map_definitions[origin].update(port={"type": "General Port"}, port_component_verification_source="Fixture port.")
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        ground = catalog["definitions"]["same-type"]
+        ground.update(nationality="Germany", unit_size="Battalion")
+        ground["ground"]["front"]["movement"] = "10"
+        for kind, code, capacity in (("nsp", "NSP", "4"), ("small-barge", "LB", "1/4"), ("barge", "LB", "1/2"),
+                                     ("lc", "LC", "1")):
+            catalog["definitions"][kind] = {**ground, "counter_category": "Naval unit",
+                "unit_type": {"NSP": "Naval Shipping Points", "LB": "Landing Barge", "LC": "Landing Craft"}[code],
+                "naval": {"front": {"ship_type": code, "tactical_speed": "2", "capacity_code": capacity}}}
+        path.write_text(json.dumps(catalog))
+        view.selected_hex_key = origin
+        uid = self.place()
+        nsp, small, barge, lc = [view.place_counter({"type_id": kind, "name": kind, "image_path": str(self.image)})
+                                  for kind in ("nsp", "small-barge", "barge", "lc")]
+        view.roll_turn_weather(manual_faces=[5, 1])
+        while view.movement_window()[2] != "movement_naval_segments":
+            self.advance_reviewed_fixture()
+        groups, cargo = NavalTaskGroups(view), NavalCargo(view)
+        convoy = groups.form([nsp, small, barge, lc], "NSP and landing craft", 16, "Reviewed group.")
+        load = cargo.record(convoy, operation="load", unit_id=uid, ruling="The ground counter boards the NSP convoy.")
+        reference = load["cargo_id"]
+        groups.sail(convoy, sea, ["BAY"], arrive=False, ruling="Sail into the friendly bay.")
+        with patch("game.naval_routes.naval_weather", return_value={"sea_condition": "Stormy"}):
+            with self.assertRaisesRegex(ValueError, "Landing barges at sea are lost"):
+                cargo.tranship_ground(convoy, reference, barge, ruling="Storm closes transhipment.")
+            with self.assertRaisesRegex(ValueError, "Stormy conditions prohibit"):
+                cargo.land_ground(convoy, reference, beach, landing_craft=lc, sea="Calm", cliff=False,
+                                  ruling="Known storm controls the outcome.")
+        with patch("game.naval_routes.naval_weather", return_value={}):
+            landing_dialog = NavalCargoDialog(view, convoy)
+            self.addCleanup(landing_dialog.close)
+            landing_dialog.operation.setCurrentIndex(landing_dialog.operation.findData("land_lc"))
+            landing_dialog.sea.setCurrentIndex(landing_dialog.sea.findData("Rough"))
+            landing_dialog.beach.setCurrentIndex(next(index for index in range(landing_dialog.beach.count())
+                                                       if landing_dialog.beach.itemData(index) == beach))
+            landing_dialog.cliff.setCurrentIndex(landing_dialog.cliff.findData(True))
+            landing_dialog.ruling.setText("Land via the rated LC and pay the reviewed cliff cost.")
+            landing_dialog.apply()
+            self.assertEqual(landing_dialog.result(), landing_dialog.DialogCode.Accepted, landing_dialog.status.text())
+            landed = view.action_history["entries"][view.action_history["cursor"] - 1]["payload"]
+            self.assertEqual(landed["beach_landing"]["lc"], lc)
+            self.assertEqual(landed["smp"], 4)
+            self.assertEqual(view.units[uid]["ground_movement"]["spent"], "8")
+            self.assertTrue(view.undo_counter_action())
+            view.select_unit(None)
+            save = self.root / "n02-nsp-lc-beach.json"
+            view.save_campaign(save)
+            with patch.object(view, "load_campaign", side_effect=self.load_maps):
+                view.load_campaign_save(save, self.root)
+            self.assertTrue(view.redo_counter_action())
+            self.assertEqual(view.units[uid]["hex_key"], beach)
+            self.assertNotIn(reference, groups.states()[convoy]["cargo"])
+            self.assertTrue(view.undo_counter_action())
+            with self.assertRaisesRegex(ValueError, "sufficient lift"):
+                cargo.tranship_ground(convoy, reference, small, sea="Calm", ruling="The small barge cannot take the counter.")
+            dialog = NavalCargoDialog(view, convoy)
+            self.addCleanup(dialog.close)
+            dialog.operation.setCurrentIndex(dialog.operation.findData("tranship"))
+            dialog.barge.setCurrentIndex(dialog.barge.findData(barge))
+            dialog.sea.setCurrentIndex(dialog.sea.findData("Calm"))
+            dialog.ruling.setText("Transfer to the half-SP barge alongside.")
+            dialog.apply()
+            self.assertEqual(dialog.result(), dialog.DialogCode.Accepted, dialog.status.text())
+            transfer = view.action_history["entries"][view.action_history["cursor"] - 1]["payload"]
+            self.assertEqual(transfer["smp"], 4)
+            self.assertFalse(groups.states()[convoy]["cargo"])
+            self.assertEqual(view.units[uid]["naval_cargo"], f"barge:{barge}")
+            self.assertEqual(view.units[uid]["ground_movement"]["spent"], "5")
+            cargo.land_ground(convoy, reference, beach, sea="Calm", cliff=False, ruling="Unload at the adjacent beach.")
+        self.assertEqual(view.units[uid]["hex_key"], beach)
+        self.assertEqual(view.units[uid]["ground_movement"]["spent"], "9")
+        self.assertTrue(view.undo_counter_action())
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.units[uid]["naval_cargo"], convoy)
+        view.select_unit(None)
+        save = self.root / "n02-nsp-barge-transhipment.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[uid]["naval_cargo"], f"barge:{barge}")
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[uid]["hex_key"], beach)
+
+    def test_n02_barge_reach_counts_coastal_zones_from_a_friendly_port(self):
+        view = self.view
+        home, near, far, refuge = [view.canonical_hex_key(("Map 5", "HP-A", 10, row)) for row in (40, 42, 44, 46)]
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        catalog["definitions"]["same-type"].update(
+            counter_category="Naval unit", unit_type="Landing Barge", nationality="Germany",
+            naval={"front": {"ship_type": "LB", "tactical_speed": "1", "capacity_code": "1"}})
+        path.write_text(json.dumps(catalog))
+        for site in (home, refuge):
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": "axis" if site == home else "allied"}
+            view.map_definitions[site].update(surface="Mixed land/water", weather_zone="CC", port={"type": "General Port"},
+                                              port_component_verification_source="Reviewed port fixture.")
+        for site in (near, far):
+            view.hexes[site] = view.movement_hex_record(site)
+            view.map_definitions[site].update(surface="Water", terrain=["Lake/Sea"], weather_zone="CC")
+        view.selected_hex_key = home
+        barge = self.place()
+        view.roll_turn_weather(manual_faces=[5, 1])
+        while current_substep(view.turn_state)["substep_id"] != "movement_naval_segments":
+            self.advance_reviewed_fixture()
+        groups, routes = NavalTaskGroups(view), NavalRoutes(view)
+        for site, zone in ((home, "Alpha"), (near, "Charlie"), (far, "Delta"), (refuge, "Delta")):
+            view.selected_hex_key = site
+            routes.record(zone, ruling="Reviewed coastal sea-zone anchor.")
+        for a, b in (("Alpha", "Bravo"), ("Bravo", "Charlie"), ("Charlie", "Delta")):
+            routes.record(a, adjacent=b, ruling="Reviewed coastal navigation edge.")
+        view.selected_hex_key = home
+        group = groups.form([barge], "Coastal landing barge", 20, "Reviewed barge.")
+        with self.assertRaisesRegex(ValueError, "within three sea zones of DELTA"):
+            groups.sail(group, far, ["Alpha", "Bravo", "Charlie", "Delta"], arrive=False, ruling="Beyond friendly support.")
+        groups.sail(group, near, ["Alpha", "Bravo", "Charlie"], arrive=False, ruling="The third zone is reachable.")
+        with self.assertRaisesRegex(ValueError, "within three sea zones of DELTA"):
+            groups.sail(group, far, ["Charlie", "Delta"], arrive=False, ruling="A new leg does not reset the distance.")
+        view.selected_hex_key = refuge
+        view.set_selected_hex_owner("axis")
+        groups.sail(group, far, ["Charlie", "Delta"], arrive=False, ruling="A reviewed friendly port now supports Delta.")
+        row = view.action_history["entries"][-1]["payload"]
+        self.assertIn({"site": list(refuge), "zone": "DELTA"}, row["barge_ports"])
+        self.assertEqual(view.units[barge]["hex_key"], far)
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "coastal-barge-range.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[barge]["hex_key"], far)
+
+    def test_g01_new_subzone_storm_loses_barges_already_offshore(self):
+        view = self.view
+        home, bay_port, bay, open_sea = [view.canonical_hex_key(("Map 5", "HP-A", 10, row)) for row in (40, 42, 44, 46)]
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        barge = catalog["definitions"]["same-type"]
+        barge.update(counter_category="Naval unit", unit_type="Landing Barge", nationality="Germany",
+                     naval={"front": {"ship_type": "LB", "tactical_speed": "1", "capacity_code": "1"}})
+        catalog["definitions"]["ship"] = {
+            **barge, "unit_type": "Destroyer",
+            "naval": {"front": {"ship_type": "DD", "tactical_speed": "7", "protection": "4"}},
+        }
+        path.write_text(json.dumps(catalog))
+        for site, climate in ((home, "CC1"), (bay_port, "CC2")):
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": "axis"}
+            view.map_definitions[site].update(surface="Mixed land/water", weather_zone=climate,
+                                              port={"type": "General Port"},
+                                              port_component_verification_source="Reviewed port fixture")
+        view.hexes[bay] = view.movement_hex_record(bay)
+        view.map_definitions[bay].update(surface="Water", terrain=["Lake/Sea"], weather_zone="CC2")
+        view.hexes[open_sea] = view.movement_hex_record(open_sea)
+        view.map_definitions[open_sea].update(surface="Water", terrain=["Lake/Sea"], weather_zone="CC1")
+        view.selected_hex_key = home
+        sailing_barge = self.place()
+        ship = view.place_counter({"type_id": "ship", "name": "Destroyer", "image_path": str(self.image)})
+        view.selected_hex_key = bay_port
+        offshore_barge = self.place()
+        view.roll_turn_weather(manual_faces=[5, 6])
+        self.assertEqual(view.turn_state["weather_state"]["zones"]["CC"]["sea_condition"], "Rough")
+        while current_substep(view.turn_state)["substep_id"] != "movement_naval_segments":
+            self.advance_reviewed_fixture()
+        groups, routes = NavalTaskGroups(view), NavalRoutes(view)
+        for site, zone in ((home, "ALPHA"), (bay_port, "BRAVO"), (bay, "BRAVO")):
+            view.selected_hex_key = site
+            routes.record(zone, ruling="Reviewed sea-zone anchor.")
+        routes.record("ALPHA", adjacent="BRAVO", ruling="Reviewed subzone connection.")
+        view.selected_hex_key = open_sea
+        routes.record("OPEN SEA", water="All sea", ruling="Reviewed all-sea zone on the fixture chart.")
+        routes.record("ALPHA", adjacent="OPEN SEA", ruling="Reviewed connection to open sea.")
+        routes.record("OPEN SEA", adjacent="BRAVO", ruling="Reviewed connection from open sea.")
+        view.selected_hex_key = home
+        approaching = groups.form([sailing_barge, ship], "Approaching convoy", 20, "Reviewed ships.")
+        view.selected_hex_key = bay_port
+        offshore = groups.form([offshore_barge], "Barges in the bay", 20, "Reviewed barge.")
+        groups.sail(offshore, bay, ["BRAVO"], arrive=False, ruling="Hold in the Rough bay.")
+        self.assertIn(offshore_barge, view.units)
+        with self.assertRaisesRegex(ValueError, "Landing barges cannot enter OPEN SEA"):
+            groups.sail(approaching, bay, ["ALPHA", "OPEN SEA", "BRAVO"], arrive=False, ruling="Route crosses open sea.")
+        self.assertEqual(view.units[sailing_barge]["hex_key"], home)
+        routes.require(home, bay, ["ALPHA", "OPEN SEA", "BRAVO"])
+        original_roll = view.dice_service.roll
+        with patch.object(view.dice_service, "roll", side_effect=lambda kind, **kw: original_roll(kind, manual_faces=[0], **kw)):
+            groups.sail(approaching, bay, ["ALPHA", "BRAVO"], arrive=False, ruling="Cross into the bay.")
+        weather_event = view.action_history["entries"][view.action_history["cursor"] - 1]["payload"]
+        self.assertEqual(weather_event["sea_variations"][0]["sea"], "Stormy")
+        self.assertIn(offshore, weather_event["offshore_storms"])
+        self.assertNotIn(sailing_barge, view.units)
+        self.assertNotIn(offshore_barge, view.units)
+        self.assertEqual(groups.states()[approaching]["members"], [ship])
+        self.assertEqual(groups.states()[offshore]["members"], [])
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.units[offshore_barge]["hex_key"], bay)
+        self.assertEqual(view.units[sailing_barge]["hex_key"], home)
+        save = self.root / "g01-storm-subzone.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertNotIn(sailing_barge, view.units)
+        self.assertNotIn(offshore_barge, view.units)
+
+    def test_d03_reviewed_strategic_port_approach_rolls_for_each_arriving_ship(self):
+        from game.action_history import validate_naval_task_group
+        from game.history_panel import HistoryPanel
+        from game.strategic_map import StrategicMap
+        from game.strategic_map_dialog import StrategicMapDialog
+
+        view = self.view
+        home, sea, harbor = [view.canonical_hex_key(("Map 5", "HP-A", 10, row)) for row in (40, 42, 43)]
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        catalog["definitions"]["same-type"].update(
+            counter_category="Naval unit", unit_type="Cruiser", nationality="Germany",
+            naval={"front": {"ship_type": "CA", "tactical_speed": "7", "protection": "6"}},
+        )
+        path.write_text(json.dumps(catalog))
+        for key in (home, harbor):
+            view.hexes[key] = {**view.movement_hex_record(key), "owner_side": "axis"}
+            view.map_definitions[key].update(surface="Mixed land/water", port={"type": "General Port"},
+                                             port_component_verification_source="Reviewed fixture port")
+        view.map_definitions[sea].update(surface="Water", terrain=["Lake/Sea"])
+        view.hexes[sea] = view.movement_hex_record(sea)
+        view.selected_hex_key = home
+        clear, damaged, near_miss, sunk = [self.place() for _ in range(4)]
+        view.roll_turn_weather(manual_faces=[5, 1])
+        while current_substep(view.turn_state)["substep_id"] != "movement_naval_segments":
+            self.advance_reviewed_fixture()
+        groups = NavalTaskGroups(view)
+        fleet = groups.form([clear, damaged, near_miss, sunk], "Approach fixture", 15, "Reviewed cruiser group.")
+        routes = NavalRoutes(view)
+        routes.record("Alpha", ruling="Reviewed departure port.")
+        view.selected_hex_key = harbor
+        strategic = StrategicMap(view)
+        strategic.register_base("fixture-reef", "Fixture Reef", "FBSZ1", ["naval"], page=1,
+                                reference="Fixture port symbol", ruling="Reviewed strategic base.", naval_exit="Bravo")
+        dialog = StrategicMapDialog(view)
+        self.assertEqual(dialog.approach_port.currentData(), "fixture-reef")
+        dialog.approach_evidence.setText("Reviewed fixture reef symbol.")
+        dialog.record_approach()
+        self.assertEqual(dialog.approach_port.count(), 0)
+        self.assertIn("18.F.5", HistoryPanel.event_details(view.action_history["entries"][-1]))
+        view.selected_hex_key = sea
+        routes.record("Bravo", ruling="Reviewed sea anchor outside the port.")
+        routes.record("Alpha", adjacent="Bravo", ruling="Reviewed open edge.")
+        groups.sail(fleet, sea, ["Alpha", "Bravo"], arrive=False, ruling="Sail to Bravo.")
+        roll = view.dice_service.roll
+        faces = iter([[9, 7], [9, 8], [5], [9, 9], [4], [0, 0], [0]])
+        with patch.object(view.dice_service, "roll", side_effect=lambda kind, **kw: roll(kind, manual_faces=next(faces), **kw)):
+            groups.sail(fleet, harbor, ["Bravo"], arrive=True, ruling="Enter marked port with a reef.")
+        entry = view.action_history["entries"][view.action_history["cursor"] - 1]
+        row = entry["payload"]
+        self.assertIn("100 / D10 10 · sunk", HistoryPanel.event_details(entry))
+        self.assertEqual(row["strategic_approach"]["base_id"], "fixture-reef")
+        self.assertEqual(row["strategic_approach"]["checks"][sunk]["approach"]["value"], 100)
+        self.assertEqual(view.units[damaged]["naval_hits"], 1)
+        self.assertEqual(view.units[clear].get("naval_hits", 0), 0)
+        self.assertEqual(view.units[near_miss].get("naval_hits", 0), 0)
+        self.assertEqual(view.units[damaged]["hex_key"], harbor)
+        self.assertNotIn(sunk, view.units)
+        self.assertEqual(groups.states()[fleet]["members"], [clear, damaged, near_miss])
+        self.assertEqual(groups.states()[fleet]["fuel"], 13)
+        with self.assertRaisesRegex(ValueError, "damage must match"):
+            validate_naval_task_group({**row, "after_group": {**row["after_group"], "fuel": 14}})
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.units[sunk]["hex_key"], sea)
+        save = self.root / "d03-strategic-port-approach.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        with patch.object(view.dice_service, "roll", side_effect=AssertionError("History must not reroll")):
+            self.assertTrue(view.redo_counter_action())
+        self.assertNotIn(sunk, view.units)
+        self.assertEqual(view.units[damaged]["naval_hits"], 1)
+        self.assertEqual(view.units[near_miss]["hex_key"], harbor)
+
     def test_naval_task_group_forms_sails_and_arrives_with_segment_and_fuel_spent(self):
         from game.movement_sequence import record_order, require_naval_side
+        from game.naval_port_service import NavalPortService
 
         view = self.view
         origin, sea, port, opponent_port = [view.canonical_hex_key(("Map 5", "HP-A", 10, row)) for row in (40, 42, 43, 44)]
@@ -12733,11 +17765,21 @@ class CounterMechanicsTests(unittest.TestCase):
                         naval={"front": {"ship_type": "DD", "tactical_speed": "7", "protection": "4"}})
         catalog["definitions"]["slow"] = {**template, "naval": {"front": {"ship_type": "DD", "tactical_speed": "6", "protection": "4"}}}
         catalog["definitions"]["opponent"] = {**template, "nationality": "Soviet Union"}
+        catalog["definitions"]["battleship"] = {
+            **template, "unit_type": "Battleship",
+            "naval": {"front": {"ship_type": "BB", "tactical_speed": "6", "protection": "4"}},
+        }
         path.write_text(json.dumps(catalog))
         for key in (origin, port, opponent_port):
             view.hexes[key] = {**view.movement_hex_record(key), "owner_side": "allied" if key == opponent_port else "axis"}
             view.map_definitions[key].update(surface="Mixed land/water", port={"type": "General Port"},
                                              port_component_verification_source="Reviewed port fixture")
+        view.map_definitions[port]["port"] = {"type": "Small Port", "facilities": "Present"}
+        view.selected_hex_key = port
+        repair = view.place_counter({"type_id": "battleship", "name": "Ship for repairs", "image_path": str(self.image)})
+        view.units[repair]["naval_hits"] = 1
+        view.action_history["entries"][-1]["after"]["naval_hits"] = 1
+        view.place_counter({"type_id": "battleship", "name": "Docked battleship", "image_path": str(self.image)})
         view.map_definitions[sea].update(surface="Water", terrain=["Lake/Sea"])
         view.hexes[sea] = view.movement_hex_record(sea)
         view.selected_hex_key = origin
@@ -12766,6 +17808,11 @@ class CounterMechanicsTests(unittest.TestCase):
         groups.sail(uid, sea, ["Alpha", "Bravo"], arrive=False, ruling="Confirmed adjacent printed sea zones.")
         self.assertEqual(view.units[fast]["hex_key"], sea)
         self.assertEqual(groups.states()[uid]["fuel"], 13)
+        with self.assertRaisesRegex(ValueError, "19/3 of 6 SP"):
+            groups.sail(uid, port, ["Bravo"], arrive=True, ruling="Both battleships still require basing.")
+        view.selected_hex_key = port
+        NavalPortService(view).record(repair, "dockyard", facility="Naval dockyard", supplied=True,
+                                      ruling="Reviewed dockyard and repair supply.", manual_faces=[2, 3])
         with self.assertRaisesRegex(ValueError, "recorded sea zone"):
             groups.sail(uid, port, ["Wrong zone"], arrive=True, ruling="Reviewed route.")
         groups.sail(uid, port, ["Bravo"], arrive=True, ruling="Reviewed friendly port access.")
@@ -12778,6 +17825,7 @@ class CounterMechanicsTests(unittest.TestCase):
         view.save_campaign(path)
         with patch.object(view, "load_campaign", side_effect=self.load_maps):
             view.load_campaign_save(path, self.root)
+        self.assertEqual(view.units[repair]["naval_port_work"]["kind"], "dockyard")
         self.assertTrue(view.redo_counter_action())
         self.assertEqual(view.units[slow]["hex_key"], port)
         self.assertTrue(groups.states()[uid]["port"])
@@ -12977,6 +18025,62 @@ class CounterMechanicsTests(unittest.TestCase):
             )
             self.assertIn(("armour shock", 1), mixed.modifiers)
 
+    def test_g01_mud_steps_down_attack_armour_without_changing_defending_at(self):
+        view = self.view
+        target = view.canonical_hex_key(("Map 5", "HP-A", 10, 44))
+        origin = next(key for key, side in view.movement_neighbors(target, {}) if side == 0)
+        for key, owner in ((origin, "axis"), (target, "allied")):
+            view.hexes[key] = {**view.movement_hex_record(key), "owner_side": owner}
+        self.review_attack_fixture(target, origin)
+        view.map_definitions[target]["hexsides"]["0"]["fortification"] = "Absent"
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        base = catalog["definitions"]["same-type"]
+        base["ground"]["front"].update(format="Separate attack / defense / movement", attack="8", defense="6")
+        base.update(unit_type="Armour", nationality="Germany", unit_size="Division")
+        catalog["definitions"]["at"] = {**base, "unit_type": "Anti Tank", "nationality": "Soviet Union"}
+        path.write_text(json.dumps(catalog))
+
+        view.selected_hex_key = origin
+        attackers = [self.place(), self.place()]
+        view.selected_hex_key = target
+        for name in ("AT 1", "AT 2"):
+            view.place_counter({"type_id": "at", "name": name, "image_path": str(self.image)})
+        while current_substep(view.turn_state)["substep_id"] != "combat_declare_all_attacks":
+            view.turn_state = advance_turn_state(view.turn_state)
+        dry = advance_weather_state(view.turn_state["weather_state"], 6, faces=[5, 6])
+        view.turn_state["weather_state"] = advance_weather_state(dry, 6, faces=[5, 6])
+        view.selected_hex_key = origin
+        for uid in attackers:
+            view.select_unit(uid)
+            view.declare_selected_ground_attack(target)
+
+        def modifiers():
+            attack, = pending_ground_attacks(view.turn_state)
+            with patch.object(view, "ground_supply_status", return_value="Offensive"):
+                return dict(view.ground_combat_factors(attack, edges=view.ground_attacker_edges(attack)).modifiers)
+
+        with patch.dict(view.turn_state, {"weather_state": dry}):
+            self.assertFalse(view.evaluate_hex_weather(target)["value"]["mud"])
+            self.assertEqual(modifiers()["armour shock"], 2)
+        self.assertTrue(view.evaluate_hex_weather(target)["value"]["mud"])
+        self.assertEqual(modifiers()["armour shock"], 1)
+        self.assertEqual(modifiers()["anti-tank"], -1)
+        edge = view.map_definitions[target]["hexsides"]["0"]
+        edge["waterway"] = "Minor River"
+        self.assertNotIn("armour shock", modifiers())
+        self.assertEqual(modifiers()["anti-tank"], -1)
+        edge["waterway"] = "None"
+
+        save = self.root / "mud-armour-shock.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.undo_counter_action())
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(modifiers()["armour shock"], 1)
+        self.assertEqual(modifiers()["anti-tank"], -1)
+
     def test_special_combat_terrain_and_national_rules_preserve_exact_points(self):
         from rules.armour_engineers import (armour_defence_eligibility, crossing_ase_factor, soviet_combat_points,
                                             target_ase_factor)
@@ -13062,8 +18166,36 @@ class CounterMechanicsTests(unittest.TestCase):
         group = groups.form(ships, "Evacuation convoy", 25, "Reviewed shipping")
         groups.sail(group, sea, ["Bravo"], arrive=False, ruling="First-segment approach")
         basis = {"infantry": "1", "armour": "1", "artillery": "1", "heavy_armour": "0"}
-        first_row = AmphibiousEvacuation(view).embark(group, beach, first, landing_craft=1, basis=basis,
-                                                     ruling="One landing craft for equipment rescue")
+        cargo_only = {**dict.fromkeys(basis, "0"), "infantry": "9/2"}
+        with patch("game.amphibious_evacuation.naval_weather", return_value={"sea_condition": "Rough"}):
+            with self.assertRaisesRegex(ValueError, "weather-adjusted beach lift"):
+                AmphibiousEvacuation(view).embark(group, beach, first, landing_craft=0,
+                                                 basis={**cargo_only, "infantry": "23/5"}, ruling="Over the Rough beach limit.")
+            rough = AmphibiousEvacuation(view).embark(group, beach, first, landing_craft=0, basis=cargo_only,
+                                                       ruling="Exactly 90% of the reviewed convoy lift.")
+            self.assertEqual(rough["beach_lift"]["factor"], "9/10")
+            with self.assertRaisesRegex(ValueError, "weather-adjusted beach lift"):
+                AmphibiousEvacuation(view).embark(group, beach, second, landing_craft=0,
+                                                 basis={**cargo_only, "infantry": "1/10"}, ruling="No beach allowance left.")
+            self.assertTrue(view.undo_counter_action())
+        with patch("game.amphibious_evacuation.naval_weather", return_value={"sea_condition": "Stormy"}):
+            embark_dialog = AmphibiousEvacuationDialog(view)
+            self.addCleanup(embark_dialog.close)
+            self.assertIn("Record the player ruling", embark_dialog.status.text())
+            self.assertEqual(embark_dialog.storm_throughput.count(), 3)
+            with self.assertRaisesRegex(ValueError, "choose half or full"):
+                AmphibiousEvacuation(view).embark(group, beach, first, landing_craft=0, basis=cargo_only,
+                                                 ruling="The throughput ruling is missing.")
+            with self.assertRaisesRegex(ValueError, "weather-adjusted beach lift"):
+                AmphibiousEvacuation(view).embark(group, beach, first, landing_craft=0, basis=cargo_only,
+                                                 storm_throughput="half", ruling="Apply half of the available beach lift.")
+            full = AmphibiousEvacuation(view).embark(group, beach, first, landing_craft=0, basis=cargo_only,
+                                                    storm_throughput="full", ruling="Apply reviewed full embarkation throughput.")
+            self.assertEqual(full["beach_lift"]["factor"], "1")
+            self.assertTrue(view.undo_counter_action())
+            first_row = AmphibiousEvacuation(view).embark(group, beach, first, landing_craft=1, basis=basis,
+                                                         storm_throughput="half", ruling="Reviewed Stormy ruling and one craft for rescue.")
+        self.assertEqual(first_row["sea_at_embarkation"], "Stormy")
         self.assertNotIn(first, view.units)
         self.assertEqual(first_row["left"]["armour"], "3/4")
         self.assertIn(group, NavalSpotting(view).spotted_groups("allied"))
@@ -13087,6 +18219,11 @@ class CounterMechanicsTests(unittest.TestCase):
         with patch.object(view, "load_campaign", side_effect=self.load_maps):
             view.load_campaign_save(save, self.root)
         self.assertIn(second_row["reference"], groups.states()[group]["cargo"])
+        restored = next(entry["payload"] for entry in view.action_history["entries"]
+                        if entry["kind"] == "amphibious_evacuation" and entry["payload"].get("reference") == first_row["reference"])
+        self.assertEqual(restored["sea_at_embarkation"], "Stormy")
+        self.assertEqual(restored["storm_throughput"], "half")
+        self.assertEqual(restored["beach_lift"]["factor"], "1/2")
         self.assertTrue(view.redo_counter_action())
         self.assertNotIn(second_row["reference"], groups.states()[group]["cargo"])
         while phasing_side(view.turn_state) != "allied" or view.movement_window()[2] != "initial_administration":
@@ -13166,6 +18303,99 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertEqual(view.supply_stock("germany", destination)[1], 0)
         self.assertTrue(view.redo_counter_action())
         self.assertEqual(view.supply_stock("germany", destination)[1], 4)
+
+    def test_l04_nsp_convoy_moves_packed_terminal_without_ground_mps(self):
+        from game.naval_cargo_dialog import NavalCargoDialog
+
+        view = self.view
+        origin, destination = [view.canonical_hex_key(("Map 5", "HP-A", 10, row)) for row in (40, 44)]
+        catalog_file = self.write_definition()
+        catalog = json.loads(catalog_file.read_text())
+        base = catalog["definitions"]["same-type"]
+        base.update(nationality="Germany", unit_type="Supply Terminal", unit_size="Not applicable",
+                    ground={"front": {"printed_rating": "ST"}, "back": {"printed_rating": "OP"}})
+        for capacity in (4, 5):
+            catalog["definitions"][f"lift-{capacity}"] = {
+                **base, "counter_category": "Naval unit", "unit_type": "Naval Shipping Points",
+                "naval": {"front": {"ship_type": "NSP", "capacity_code": f"{capacity}D", "tactical_speed": "2"}},
+            }
+        catalog_file.write_text(json.dumps(catalog))
+        for site in (origin, destination):
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": "axis"}
+            view.map_definitions[site].update(surface="Mixed land/water", port={"type": "General Port"},
+                                              port_component_verification_source="Reviewed fixture port.")
+        view.selected_hex_key = origin
+        terminal = self.place()
+        ships = [view.place_counter({"type_id": f"lift-{points}", "name": f"NSP counter {index}",
+                                     "image_path": str(self.image)}) for index, points in enumerate((4, 5, 5, 5))]
+        while view.movement_window()[2] != "movement_naval_segments":
+            view.turn_state = advance_turn_state(view.turn_state)
+        groups, model = NavalTaskGroups(view), NavalCargo(view)
+        short = groups.form(ships[:2], "Nine NSP", 25, "Reviewed insufficient lift.")
+        convoy = groups.form(ships[2:], "Ten NSP", 25, "Reviewed terminal lift.")
+        with patch.object(view, "effective_unit_face", return_value="back"):
+            with self.assertRaisesRegex(ValueError, "Pack the supply terminal"):
+                model.ground_cargo(terminal, "axis")
+        with self.assertRaisesRegex(ValueError, "available NSP lift"):
+            model.record(short, operation="load", unit_id=terminal, terminal_heavy=False, ruling="Reviewed handling.")
+        dialog = NavalCargoDialog(view, convoy)
+        self.addCleanup(dialog.close)
+        self.assertEqual(dialog.unit.currentData(), terminal)
+        dialog.ruling.setText("Reviewed terminal and ordinary handling for this fixture.")
+        dialog.apply()
+        self.assertIn("Review which port handling rate", dialog.status.text())
+        dialog.terminal_handling.setCurrentIndex(dialog.terminal_handling.findData(False))
+        dialog.apply()
+        manifest = groups.states()[convoy]["cargo"]
+        ref, load = next(iter(manifest.items()))
+        self.assertEqual((load["sp"], load["terminal"]), ("10", True))
+        self.assertNotIn("ground_movement", view.units[terminal])
+        self.assertIsNone(view.units[terminal]["hex_key"])
+        groups.sail(convoy, destination, ["COAST"], arrive=True, ruling="Reviewed route to the friendly port.")
+        model.record(convoy, operation="unload", cargo_id=ref, ruling="Reviewed receiving terminal berth.")
+        self.assertEqual(view.units[terminal]["hex_key"], destination)
+        self.assertNotIn("ground_movement", view.units[terminal])
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.units[terminal]["naval_cargo"], convoy)
+        save = self.root / "packed-terminal-cargo.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[terminal]["hex_key"], destination)
+        self.assertEqual(view.units[terminal]["type_id"], "same-type")
+
+        view.selected_hex_key = origin
+        ratings = ("10 SP", "15 SP", "Unlimited")
+        for index, rating in enumerate(ratings):
+            catalog["definitions"][f"qm-{index}"] = {
+                **base, "unit_type": "Motorised Quarter Master",
+                "ground": {"front": {"movement": "10", "capacity": rating}, "back": {"printed_rating": "OP"}},
+            }
+        catalog_file.write_text(json.dumps(catalog))
+        quartermasters = [view.place_counter({"type_id": f"qm-{index}", "name": f"Fixture QM {rating}",
+                                              "image_path": str(self.image)})
+                          for index, rating in enumerate(ratings)]
+        for uid, raw_sp in zip(quartermasters, (1, Fraction(3, 2), 2)):
+            _, cargo, _ = model.ground_cargo(uid, "axis")
+            self.assertEqual((Fraction(cargo["sp"]), cargo["multiplier"], cargo["heavy"]), (raw_sp, 3, True))
+        model.record(short, operation="load", unit_id=quartermasters[0], ruling="Reviewed motorised cargo handling.")
+        original_window = view.movement_window()
+        while view.movement_window() == original_window or (phasing_side(view.turn_state), view.movement_window()[2]) != (
+                "axis", "movement_naval_segments"):
+            view.turn_state = advance_turn_state(view.turn_state)
+        model.record(short, operation="load", unit_id=quartermasters[1], ruling="Reviewed motorised cargo handling.")
+        with self.assertRaisesRegex(ValueError, "available NSP lift"):
+            model.record(short, operation="load", unit_id=quartermasters[2], ruling="Reviewed motorised cargo handling.")
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.units[quartermasters[1]]["hex_key"], origin)
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[quartermasters[1]]["naval_cargo"], short)
+        manifest = groups.states()[short]["cargo"].values()
+        self.assertEqual(sum(Fraction(item["sp"]) * item["multiplier"] for item in manifest), Fraction(15, 2))
 
     def test_resource_ledger_tanker_and_dedicated_base_stores_replay_with_port_service(self):
         from game.resource_logistics import ResourceLogistics
@@ -14319,6 +19549,7 @@ class CounterMechanicsTests(unittest.TestCase):
         from game.carrier_air import CarrierAir
         from game.engineering_work import EngineeringWork
         from game.naval_task_group_dialog import NavalGunfireDialog
+        from game.victory_awards import automatic_awards
         from rules.carrier_air import carrier_damage_check
 
         view = self.view
@@ -14407,6 +19638,11 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertNotIn(carriers[1], view.units)
         self.assertNotIn(wings[1], view.units)
         self.assertIn(wings[2], view.units)
+        history = view.action_history
+        source = history["entries"][history["cursor"] - 1]["action_id"]
+        self.assertEqual([(side, points) for action, category, side, points, _ in
+                          automatic_awards(view, history["entries"][:history["cursor"]])
+                          if action == source and category == "capital_ship"], [("axis", 6)])
         invalid = deepcopy(row)
         invalid["carrier_losses"][0]["check"]["squadrons"] = 0
         with self.assertRaisesRegex(ValueError, "one embarked squadron"):
@@ -14424,6 +19660,10 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertEqual(view.units[wings[1]]["naval_air_home"], carriers[1])
         self.assertTrue(view.redo_counter_action())
         self.assertNotIn(wings[1], view.units)
+        history = view.action_history
+        self.assertEqual(sum(points for action, category, _, points, _ in
+                             automatic_awards(view, history["entries"][:history["cursor"]])
+                             if action == source and category == "capital_ship"), 6)
 
     def test_n03_ob_coastal_defence_uses_distinct_ranges_and_replays(self):
         from game.action_history import validate_coastal_fire
@@ -14547,7 +19787,8 @@ class CounterMechanicsTests(unittest.TestCase):
             view.turn_state = advance_turn_state(view.turn_state)
         groups, coastal = NavalTaskGroups(view), CoastalDefence(view)
         view.selected_hex_key = origin
-        group = groups.form([cruiser, battleship], "Passing group", 1, "Reviewed group with fuel for one leg.")
+        group = groups.form([cruiser, battleship], "Passing group", 1, "Reviewed individual fuel for the transit.",
+                            ship_balances={battleship: 20})
         groups.sail(group, sea, ["Bravo"], arrive=False, ruling="Reviewed restricted leg.")
         kwargs = {"transit": True, "weather": "G", "sea": "Stormy", "waters": "Fjord",
                   "drm": 0, "critical_drm": 0, "manual_faces": [4, 1],
@@ -14561,6 +19802,7 @@ class CounterMechanicsTests(unittest.TestCase):
         volley = coastal.record(group, battery, **kwargs)
         self.assertEqual([shot["range"] for shot in volley["shots"]], ["Short", "Short"])
         self.assertEqual(volley["shots"][0]["chart_drm"], {"sea": -2, "fuel_or_river": 4, "fjord": 2})
+        self.assertEqual(volley["shots"][1]["chart_drm"], {"sea": -2, "fuel_or_river": 0, "fjord": 2})
         self.assertFalse(volley["simultaneous"])
         self.assertEqual(view.units[cruiser]["naval_hits"], 1)
         with self.assertRaisesRegex(ValueError, "already fired"):
@@ -14653,8 +19895,9 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertEqual(supply.ledger().state(battery), ("Full", None))
 
     def test_scattering_loses_shipping_capacity_and_replays_cargo_loss(self):
-        from game.barbarossa_victory import current_score
+        from game.campaign_victory import current_score
         from game.naval_ice import review_naval_ice
+        from rules.naval_task_groups import ship_fuel
         self.assertEqual(scatter_losses(20, 0, False, False, False), 4)
         self.assertEqual(scatter_losses(20, 4, False, False, False), 0)
         self.assertEqual(scatter_losses(20, 0, True, True, False), 5)
@@ -14683,17 +19926,20 @@ class CounterMechanicsTests(unittest.TestCase):
         escort = view.place_counter({"type_id": "escort", "name": "Escort", "image_path": str(self.image)})
         while current_substep(view.turn_state)["substep_id"] != "initial_administration" or phasing_side(view.turn_state) != "allied":
             view.turn_state = advance_turn_state(view.turn_state)
-        view.record_supply_logistics("soviet union", opponent_port, "receipt", gsp=4)
+        view.record_supply_logistics("soviet union", opponent_port, "receipt", gsp=4, lp_thirds=1)
         while current_substep(view.turn_state)["substep_id"] != "movement_naval_segments":
             view.turn_state = advance_turn_state(view.turn_state)
         groups = NavalTaskGroups(view)
-        convoy = groups.form([lift, escort], "Convoy", 20, "Reviewed shipping and escort.")
-        stock = NavalCargo(view).record(convoy, operation="load", nation="soviet union", gsp="4",
-                                       ruling="Loaded four GSP.")
+        convoy = groups.form([lift, escort], "Convoy", 1, "Reviewed individual fuel for shipping and escort.",
+                             ship_balances={escort: 20})
+        stock = NavalCargo(view).record(convoy, operation="load", nation="soviet union", gsp="4", lp_thirds=1,
+                                       ruling="Loaded four GSP and one-third LP.")
         old_window = view.movement_window()
         while view.movement_window() == old_window or current_substep(view.turn_state)["substep_id"] != "pursuit_movement":
             view.turn_state = advance_turn_state(view.turn_state)
         groups.sail(convoy, sea, ["Bravo"], arrive=False, ruling="Reviewed route.")
+        self.assertEqual(ship_fuel(groups.states()[convoy], lift), 0)
+        self.assertEqual(ship_fuel(groups.states()[convoy], escort), 19)
         view.selected_hex_key = origin
         attacker = groups.form([cruiser], "Attack group", 20, "Reviewed warship.")
         groups.sail(attacker, sea, ["Bravo"], arrive=False, ruling="Reviewed route.")
@@ -14708,9 +19954,15 @@ class CounterMechanicsTests(unittest.TestCase):
         def scatter_awards():
             return [(side, points) for label, side, points in current_score(view)["lines"] if " · convoy scatter · " in label]
 
+        def lp_awards():
+            return [(side, points) for label, side, points in current_score(view)["lines"]
+                    if "Enemy LP captured or destroyed" in label]
+
         self.assertEqual(scatter_awards(), [("Axis", 60)])
+        self.assertEqual(lp_awards(), [])
         self.assertEqual(NavalCargo(view).capacity(groups.states()[convoy]), 3)
-        self.assertNotIn(stock["cargo_id"], groups.states()[convoy]["cargo"])
+        self.assertEqual(groups.states()[convoy]["cargo"][stock["cargo_id"]]["gsp"], "0")
+        self.assertEqual(groups.states()[convoy]["cargo"][stock["cargo_id"]]["lp_thirds"], 1)
         self.assertNotIn(convoy, NavalTransit(view).targets(attacker))
         self.assertIn(attacker, NavalSpotting(view).spotted_groups("allied"))
         self.assertTrue(view.undo_counter_action())
@@ -14794,6 +20046,94 @@ class CounterMechanicsTests(unittest.TestCase):
             view.load_campaign_save(save, self.root)
         self.assertEqual(view.units[lift]["nsp_losses"], 2)
 
+        self.assertTrue(view.undo_counter_action())
+        with patch.object(view.dice_service, "_rng") as rng:
+            rng.randrange.return_value = 3
+            result = ConvoyScatter(view).resolve(attacker, convoy, gunnery=10, rounds=0, evaded=False,
+                                                 night=False, radar=False, ruling="The winter losses sink the NSPs.")
+        self.assertEqual(result["losses"], 4)
+        self.assertEqual(lp_awards(), [("Axis", Fraction(5, 3))])
+        self.assertNotIn(lift, view.units)
+        self.assertEqual(groups.states()[convoy]["members"], [escort])
+        self.assertEqual(ship_fuel(groups.states()[convoy], escort), 19)
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(lp_awards(), [])
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(ship_fuel(groups.states()[convoy], escort), 19)
+        self.assertEqual(lp_awards(), [("Axis", Fraction(5, 3))])
+
+    def test_d04_submarine_torpedo_scores_fractional_enemy_lp_destroyed(self):
+        from game.campaign_victory import current_score
+        from game.submarine_patrol import SubmarinePatrols
+
+        view = self.view
+        home, sea, opponent_port = [view.canonical_hex_key(("Map 5", "HP-A", 10, row)) for row in (40, 42, 44)]
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        submarine = catalog["definitions"]["same-type"]
+        submarine.update(counter_category="Naval unit", nationality="Germany", naval={
+            "front": {"ship_type": "SSF", "patrol_range": "3", "torpedo": "9"}})
+        catalog["definitions"]["shipping"] = {**submarine, "nationality": "Soviet Union", "naval": {
+            "front": {"ship_type": "NSP", "capacity_code": "2D", "tactical_speed": "2", "protection": "2"}}}
+        path.write_text(json.dumps(catalog))
+        for site, side in ((home, "axis"), (opponent_port, "allied")):
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": side}
+            view.map_definitions[site].update(surface="Mixed land/water", port={"type": "General Port", "facilities": "Present"},
+                                               port_component_verification_source="Reviewed port fixture")
+        view.map_definitions[sea].update(surface="Water", terrain=["Lake/Sea"])
+        view.hexes[sea] = view.movement_hex_record(sea)
+        routes, groups, patrols = NavalRoutes(view), NavalTaskGroups(view), SubmarinePatrols(view)
+        for site in (home, sea, opponent_port):
+            view.selected_hex_key = site
+            routes.record("BRAVO", ruling="Reviewed fixture anchor.")
+        view.selected_hex_key = home
+        sub = self.place()
+        view.selected_hex_key = opponent_port
+        ship = view.place_counter({"type_id": "shipping", "name": "NSP", "image_path": str(self.image)})
+        while view.movement_window()[2] != "movement_naval_segments":
+            view.turn_state = advance_turn_state(view.turn_state)
+        patrols.deploy(sub, sea, ["BRAVO"], "normal", "Enter the reviewed patrol zone.")
+        while current_substep(view.turn_state)["substep_id"] != "initial_administration" or phasing_side(view.turn_state) != "allied":
+            view.turn_state = advance_turn_state(view.turn_state)
+        view.record_supply_logistics("soviet union", opponent_port, "receipt", lp_thirds=1)
+        while view.movement_window()[2] != "movement_naval_segments":
+            view.turn_state = advance_turn_state(view.turn_state)
+        view.selected_hex_key = opponent_port
+        convoy = groups.form([ship], "Supply convoy", 8, "Reviewed ship fuel.")
+        cargo = NavalCargo(view).record(convoy, operation="load", nation="soviet union", lp_thirds=1,
+                                       ruling="Loaded one-third LP.")
+        while view.movement_window()[2] != "pursuit_movement":
+            view.turn_state = advance_turn_state(view.turn_state)
+        groups.sail(convoy, sea, ["Bravo"], arrive=False, ruling="Sail to the reviewed zone using the printed spelling.")
+        self.assertIn(convoy, patrols.targets(sub), groups.states()[convoy])
+        contact = dict(sea="Calm", ruling="Reviewed convoy encounter.")
+        patrols.encounter(sub, convoy, "detect", modifier=-10, manual_faces=[1], **contact)
+        self.assertEqual(patrols.encounter(sub, convoy, "spot", modifier=10, manual_faces=[9], **contact)["result"], "S")
+        attack = patrols.encounter(sub, convoy, "attack", target=ship, attacks=1, modifier=10,
+                                   manual_faces=[9, 0, 1, 0], **contact)
+        self.assertEqual(attack["torpedoes"]["hits"], 1)
+        self.assertEqual(groups.states()[convoy]["cargo"], {})
+
+        def lp_awards():
+            return [(side, points) for label, side, points in current_score(view)["lines"]
+                    if "Enemy LP captured or destroyed" in label]
+
+        self.assertEqual(lp_awards(), [("Axis", Fraction(5, 3))])
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(lp_awards(), [])
+        self.assertIn(cargo["cargo_id"], groups.states()[convoy]["cargo"])
+        save = self.root / "torpedo-lp.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertEqual(groups.states()[convoy]["zone"], "Bravo")
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(lp_awards(), [("Axis", Fraction(5, 3))])
+        self.assertEqual(groups.states()[convoy]["cargo"], {})
+
     def test_naval_capital_ship_refuels_only_eligible_escorts_and_preserves_fractional_sma(self):
         battleship = {"nation": "United Kingdom", "code": "BB", "name": "Anson", "carrier_class": ""}
         with self.assertRaisesRegex(ValueError, "January I 1944"):
@@ -14835,6 +20175,7 @@ class CounterMechanicsTests(unittest.TestCase):
             ras.record_capital_transfer(source, target, target_fuel=15, **evidence)
         amounts = ras.record_capital_transfer(source, target, target_fuel=14, **evidence)
         self.assertEqual((amounts["delivered"], amounts["source_debit"]), ("7", "9/4"))
+        self.assertIn("7 SMA delivered", HistoryPanel.event_details(view.action_history["entries"][-1], view=view))
         self.assertEqual((groups.states()[source]["fuel"], groups.states()[source]["fuel_fraction"]), (41, "3/4"))
         self.assertEqual(groups.states()[target]["fuel"], 14)
         self.assertTrue(view.undo_counter_action())
@@ -14984,7 +20325,67 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertEqual(supplied["at_sea_since"], 1)
         self.assertTrue(sea_time_available(supplied, 4))
 
+    def test_n01_german_amc_replenishes_at_reviewed_movement_cost(self):
+        from game.naval_group_operations_dialog import NavalRasDialog
+
+        view = self.view
+        port, sea = [view.canonical_hex_key(("Map 5", "HP-A", 10, row)) for row in (39, 41)]
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        template = catalog["definitions"]["same-type"]
+        template.update(counter_category="Naval unit", unit_type="Destroyer", nationality="Germany",
+                        naval={"front": {"ship_type": "DD", "tactical_speed": "7", "protection": "4"}})
+        catalog["definitions"]["amc"] = {**template, "unit_type": "Armed Merchant Cruiser",
+                                         "naval": {"front": {"ship_type": "AMC", "tactical_speed": "6", "protection": "3"}}}
+        path.write_text(json.dumps(catalog))
+        view.hexes[port] = {**view.movement_hex_record(port), "owner_side": "axis"}
+        view.map_definitions[port].update(surface="Mixed land/water", port={"type": "General Port"},
+                                         port_component_verification_source="Reviewed port fixture")
+        view.map_definitions[sea].update(surface="Water", terrain=["Lake/Sea"])
+        view.selected_hex_key = port
+        destroyer = self.place()
+        view.units[destroyer]["naval_torpedo_spent"] = 1
+        view.action_history["entries"][-1]["after"]["naval_torpedo_spent"] = 1
+        amc = view.place_counter({"type_id": "amc", "name": "German AMC", "image_path": str(self.image)})
+        while current_substep(view.turn_state)["substep_id"] != "movement_naval_segments":
+            view.turn_state = advance_turn_state(view.turn_state)
+        groups, ras = NavalTaskGroups(view), NavalReplenishment(view)
+        supply = groups.form([amc], "Supply AMC", 10, "Reviewed armament and fuel.")
+        receiver = groups.form([destroyer], "Escort", 10, "Reviewed German escort.")
+        ras.record(supply, amc, points=20, supplied=True, ruling="German AMC refills as an ASR.")
+        groups.sail(supply, sea, ["B"], arrive=False, ruling="Reviewed route.")
+        groups.sail(receiver, sea, ["B"], arrive=False, ruling="Reviewed rendezvous.")
+        with self.assertRaisesRegex(ValueError, "reviewed German surface exception"):
+            ras.record(supply, amc, target_id=receiver, sea="Calm", points=5, target_fuel=10,
+                       ruling="The movement cost still needs review.")
+        dialog = NavalRasDialog(view, supply, self.window)
+        self.addCleanup(dialog.close)
+        dialog.conditions.setCurrentText("Calm")
+        dialog.points.setText("5")
+        dialog.ship_fields[destroyer].setText("10")
+        dialog.reviewed_smp.setText("2")
+        dialog.german_surface_review.setChecked(True)
+        dialog.torpedoes.setChecked(True)
+        dialog.ruling.setText("The German escort pays two SMP in this fixture ruling.")
+        dialog.apply()
+        self.assertEqual(dialog.result(), dialog.DialogCode.Accepted, dialog.status.text())
+        self.assertEqual((groups.states()[receiver]["fuel"], groups.states()[receiver]["spent"]), (10, 3))
+        self.assertEqual(view.units[amc]["naval_oiler"]["fuel"], "15")
+        self.assertNotIn("naval_torpedo_spent", view.units[destroyer])
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "german-amc.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertEqual(view.units[destroyer]["naval_torpedo_spent"], 1)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(groups.states()[receiver]["spent"], 3)
+        self.assertNotIn("naval_torpedo_spent", view.units[destroyer])
+
     def test_asr_fuel_and_torpedo_replenishment_replays_together(self):
+        from game.naval_group_operations_dialog import NavalRasDialog
+        from rules.naval_task_groups import naval_segment, ship_fuel, ship_sea_start
+
         view = self.view
         port, sea = [view.canonical_hex_key(("Map 5", "HP-A", 10, row)) for row in (39, 41)]
         path = self.write_definition()
@@ -14995,6 +20396,9 @@ class CounterMechanicsTests(unittest.TestCase):
         catalog["definitions"]["test-asr"] = {**template, "unit_type": "Replenishment Vessel",
                                                "naval": {"front": {"ship_type": "ASR", "tactical_speed": "6",
                                                                    "protection": "3"}}}
+        catalog["definitions"]["vindictive"] = {**template, "unit_type": "Aircraft Carrier",
+                                                "naval": {"front": {"ship_type": "CAV", "ship_name": "HMS Vindictive",
+                                                                    "tactical_speed": "6", "protection": "3"}}}
         path.write_text(json.dumps(catalog))
         view.hexes[port] = {**view.movement_hex_record(port), "owner_side": "allied"}
         view.map_definitions[port].update(surface="Mixed land/water", port={"type": "General Port"},
@@ -15005,13 +20409,21 @@ class CounterMechanicsTests(unittest.TestCase):
         # Seed a previously fired escort in this temporary campaign.
         view.units[escort].update(naval_torpedo_spent=2, naval_ammo_spent=1, naval_aa_spent=4)
         view.action_history["entries"][-1]["after"].update(naval_torpedo_spent=2, naval_ammo_spent=1, naval_aa_spent=4)
+        other = self.place()
+        view.units[other]["naval_torpedo_spent"] = 1
+        view.action_history["entries"][-1]["after"]["naval_torpedo_spent"] = 1
         asr = view.place_counter({"type_id": "test-asr", "name": "Test ASR", "image_path": str(self.image)})
+        vindictive = view.place_counter({"type_id": "vindictive", "name": "Vindictive counter", "image_path": str(self.image)})
         while current_substep(view.turn_state)["substep_id"] != "movement_naval_segments":
             view.turn_state = advance_turn_state(view.turn_state)
         groups = NavalTaskGroups(view)
         supply = groups.form([asr], "Supply group", 8, "Reviewed ASR.")
-        receiver = groups.form([escort], "Receiving escort", 8, "Reviewed escort.")
+        receiver = groups.form([escort, other], "Receiving escorts", 8, "Reviewed individual balances.",
+                               ship_balances={other: 12})
         ras = NavalReplenishment(view)
+        named_group = groups.form([vindictive], "Named replenishment ship", 8, "Reviewed carrier.")
+        ras.record(named_group, vindictive, points=20, supplied=True, ruling="HMS Vindictive acts as an ASR.")
+        self.assertEqual(view.units[vindictive]["naval_oiler"]["kind"], "ASR")
         with self.assertRaisesRegex(ValueError, "20 FP"):
             ras.record(supply, asr, points=21, supplied=True, ruling="Load too much.")
         ras.record(supply, asr, points=20, supplied=True, ruling="Load the ASR at a supplied port.")
@@ -15039,6 +20451,125 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertNotIn("naval_torpedo_spent", view.units[escort])
         self.assertNotIn("naval_aa_spent", view.units[escort])
         self.assertEqual(view.units[asr]["naval_oiler"]["fuel"], "0")
+        self.assertTrue(view.undo_counter_action())
+        while view.movement_window()[2] != "pursuit_movement":
+            view.turn_state = advance_turn_state(view.turn_state)
+        view.selected_hex_key = sea
+        first = groups.states()[receiver]["at_sea_since"]
+        now = naval_segment(view.movement_window())
+        self.assertGreater(now, first)
+        with self.assertRaisesRegex(ValueError, "must increase"):
+            ras.record(supply, asr, target_id=receiver, sea="Rough", points=1, ship_fuel_after={escort: "5"},
+                       ruling="Cannot debit a ship as part of a transfer.")
+        dialog = NavalRasDialog(view, supply)
+        self.addCleanup(dialog.close)
+        dialog.receiver.setCurrentIndex(dialog.receiver.findData(receiver))
+        dialog.conditions.setCurrentText("Rough")
+        dialog.ship_fields[escort].setText("25/2")
+        self.assertFalse(dialog.fuel.isEnabled())
+        dialog.points.setText("5")
+        dialog.torpedoes.setChecked(True)
+        dialog.provisions.setChecked(True)
+        dialog.ruling.setText("Refuel and restock one escort.")
+        dialog.apply()
+        self.assertEqual(dialog.result(), dialog.DialogCode.Accepted, dialog.status.text())
+        target = groups.states()[receiver]
+        self.assertEqual((ship_fuel(target, escort), ship_fuel(target, other)), (Fraction(25, 2), 11))
+        self.assertEqual((ship_sea_start(target, escort), ship_sea_start(target, other)), (now, first))
+        self.assertEqual(view.units[other]["naval_torpedo_spent"], 1)
+        self.assertNotIn("naval_torpedo_spent", view.units[escort])
+        self.assertEqual(view.units[asr]["naval_oiler"]["fuel"], "15")
+        self.assertTrue(view.undo_counter_action())
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(ship_fuel(groups.states()[receiver], escort), Fraction(25, 2))
+        self.assertEqual(view.units[other]["naval_torpedo_spent"], 1)
+
+    def test_n01_small_port_refuels_one_nsp_per_segment_without_port_supply(self):
+        from game.naval_task_group_dialog import NavalRefuelDialog
+        from game.resource_logistics import ResourceLogistics
+        from rules.naval_task_groups import naval_segment
+
+        view, port = self.view, self.key
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        definition = catalog["definitions"]["same-type"]
+        definition.update(counter_category="Naval unit", unit_type="Naval Shipping Points", nationality="Germany",
+                          naval={"front": {"ship_type": "NSP", "tactical_speed": "4", "capacity_code": "1", "protection": "2"}})
+        catalog["definitions"]["two-nsp"] = {**definition, "naval": {
+            "front": {**definition["naval"]["front"], "capacity_code": "2"}}}
+        catalog["definitions"]["escort"] = {**definition, "unit_type": "Destroyer",
+                                            "naval": {"front": {"ship_type": "DD", "tactical_speed": "7", "protection": "4"}}}
+        path.write_text(json.dumps(catalog))
+        view.map_definitions[port].update(surface="Mixed land/water", port={"type": "Small Port", "facilities": "Absent"},
+                                          port_component_verification_source="Reviewed Small Port.")
+        view.hexes[port] = {**view.movement_hex_record(port), "owner_side": "axis"}
+        view.selected_hex_key = port
+        first, second = self.place(), self.place()
+        double = view.place_counter({"type_id": "two-nsp", "name": "Two shipping points", "image_path": str(self.image)})
+        escort = view.place_counter({"type_id": "escort", "name": "Escort", "image_path": str(self.image)})
+        while view.movement_window()[2] != "initial_administration":
+            view.turn_state = advance_turn_state(view.turn_state)
+        logistics = ResourceLogistics(view)
+        logistics.receive_fuel("germany", port, 31, "Reviewed fuel delivery available without a magazine.")
+        logistics.naval_supply("germany", port, "The Small Port has no functioning Continental supply route.",
+                               supplied=False, system="continental")
+        while view.movement_window()[2] != "movement_naval_segments":
+            view.turn_state = advance_turn_state(view.turn_state)
+        groups = NavalTaskGroups(view)
+        a, b, large = [groups.form([uid], name, 4, "Reviewed merchant shipping.")
+                       for uid, name in ((first, "First shipping"), (second, "Second shipping"), (double, "Large counter"))]
+        screen = groups.form([escort], "Escort", 4, "Reviewed escort.")
+        options = {"facility": "None", "supplied": False, "ruling": "R16a Small Port NSP exception.",
+                   "full_fuel": 10, "fuel_points": "2"}
+        with self.assertRaisesRegex(ValueError, "one Naval Shipping Point"):
+            groups.refuel(large, **options)
+        dialog = NavalRefuelDialog(view, groups, a, self.window)
+        self.addCleanup(dialog.close)
+        self.assertEqual(dialog.fuel_nation.currentText(), "Small Port shipping allowance")
+        dialog.full_fuel.setValue(10)
+        dialog.points.setText("2")
+        dialog.ruling.setText(options["ruling"])
+        dialog.apply()
+        self.assertEqual(dialog.result(), dialog.DialogCode.Accepted, dialog.status.text())
+        self.assertTrue(groups.states()[a]["refueling"]["small_nsp"])
+        self.assertIn("one NSP", HistoryPanel.event_details(view.action_history["entries"][-1], view=view))
+        with self.assertRaisesRegex(ValueError, "already booked"):
+            groups.refuel(b, **options)
+        with self.assertRaisesRegex(ValueError, "full naval movement segments"):
+            groups.refuel(a, **options)
+        stock = ("axis", "germany", port)
+        self.assertEqual(logistics.stock().fuel[stock], 31)
+        with patch.dict(view.map_definitions[port]["port"], {"facilities": "Present"}):
+            with self.assertRaisesRegex(ValueError, "Review the Small Port's naval facility"):
+                groups.refuel(screen, **{**options, "fuel_points": "29", "fuel_nation": "germany"})
+        with self.assertRaisesRegex(ValueError, "insufficient available Fuel Points"):
+            groups.refuel(screen, **{**options, "fuel_points": "32", "fuel_nation": "germany"})
+        groups.refuel(screen, **{**options, "fuel_points": "29", "fuel_nation": "germany"})
+        self.assertEqual(logistics.stock().fuel[stock], 2)
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(logistics.stock().fuel[stock], 31)
+        self.assertTrue(view.redo_counter_action())
+        saved = self.root / "small-port-nsp.json"
+        view.save_campaign(saved)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(saved, self.root)
+        self.assertEqual(logistics.stock().fuel[stock], 2)
+        view.selected_hex_key = port
+        start = groups.states()[a]["refueling"]["segment"]
+        while (view.movement_window()[2] not in ("movement_naval_segments", "pursuit_movement")
+               or naval_segment(view.movement_window()) <= start):
+            view.turn_state = advance_turn_state(view.turn_state)
+        groups.refuel(a, **options)
+        self.assertEqual(groups.states()[a]["fuel"], 10)
+        self.assertTrue(view.undo_counter_action())
+        self.assertTrue(groups.states()[a]["refueling"]["small_nsp"])
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(groups.states()[a]["fuel"], 10)
+        groups.refuel(b, **options)
+        self.assertNotEqual(groups.states()[b]["refueling"]["segment"], start)
 
     def test_naval_search_and_refueling_follow_the_route_and_port_segment(self):
         view = self.view
@@ -15150,6 +20681,9 @@ class CounterMechanicsTests(unittest.TestCase):
             counter_category="Naval unit", unit_type="Cruiser", nationality="Soviet Union",
             naval={"front": {"ship_type": "CA", "tactical_speed": "6", "protection": "4", "gunnery": "8"}},
         )
+        catalog["definitions"]["naval-arsenal"] = {
+            **catalog["definitions"]["same-type"], "counter_category": "Marker", "unit_type": "Artillery Arsenal",
+        }
         path.write_text(json.dumps(catalog))
         for key in (*LENINGRAD_CORE, port, sea, target):
             view.hexes[key] = {**view.movement_hex_record(key), "owner_side": "allied" if key in LENINGRAD_CORE or key == port else "axis"}
@@ -15157,6 +20691,10 @@ class CounterMechanicsTests(unittest.TestCase):
                                           settlement={"name": "Poti"}, port_component_verification_source="Reviewed Poti fixture")
         view.map_definitions[sea].update(surface="Water", terrain=["Lake/Sea"])
         view.map_definitions[target]["surface"] = "Mixed land/water"
+        arsenal_site = sorted(LENINGRAD_CORE)[0]
+        view.selected_hex_key = arsenal_site
+        arsenal = view.place_counter({"type_id": "naval-arsenal", "name": "Fixture Leningrad naval arsenal",
+                                      "image_path": str(self.image)})
         view.selected_hex_key = port
         ship = self.place()
         while current_substep(view.turn_state)["substep_id"] != "movement_naval_segments":
@@ -15179,27 +20717,55 @@ class CounterMechanicsTests(unittest.TestCase):
             view.turn_state = advance_turn_state(view.turn_state)
         groups.sail(group, port, ["Bravo"], arrive=True, ruling="Direct port return.")
         view.turn_state.update(game_turn=3, player_turn_index=1, substep_index=1)
-        review("access", linked=True)
-        review("start", uid=ship)
         dialog = SovietNavalMaintenanceDialog(view)
         self.addCleanup(dialog.close)
         dialog.fleet.setCurrentIndex(dialog.fleet.findData("black_sea"))
+        dialog.linked.setChecked(True)
+        dialog.arsenal.setCurrentIndex(dialog.arsenal.findData(arsenal))
+        dialog.evidence.setText("Reviewed fixture A-2N arsenal and high-capacity line to Leningrad.")
+        dialog.record()
+        self.assertTrue(SovietNavalMaintenance(view).ledger.linked("black_sea", 3), dialog.status.text())
+        self.assertEqual(SovietNavalMaintenance(view).ledger.arsenal["unit_id"], arsenal)
+        SovietNavalMaintenance(view).record("access", "northern", linked=True, ruling="Reviewed White Sea Canal access.")
+        review("start", uid=ship)
         dialog.operation.setCurrentIndex(dialog.operation.findData("finish"))
         self.assertEqual(dialog.ship.count(), 1)
+
         view.turn_state["game_turn"] = 5
-        review("access", linked=False)
+        view.selected_hex_key = arsenal_site
+        self.assertTrue(view.set_selected_hex_owner("axis"))
+        rail = SovietRailOperations(view)
+        rail.capture_factory(arsenal, isolated=False, confirmed=True, ruling="Ground capture of the arsenal.")
+        maintenance = SovietNavalMaintenance(view).ledger
+        self.assertFalse(maintenance.linked("black_sea", 5))
+        self.assertFalse(maintenance.linked("northern", 5))
+        self.assertTrue(view.undo_counter_action())
+        self.assertTrue(SovietNavalMaintenance(view).ledger.linked("black_sea", 5))
+        self.assertTrue(view.redo_counter_action())
+
         view.turn_state["game_turn"] = 8
+        self.assertTrue(view.set_selected_hex_owner("allied"))
+        rail.capture_factory(arsenal, isolated=False, confirmed=True, ruling="Soviet liberation of the arsenal.")
+        ready = view.units[arsenal]["soviet_factory_capture"]["ready"]
+        view.turn_state["game_turn"] = ready - 1
+        with self.assertRaisesRegex(ValueError, "operating Leningrad arsenal"):
+            review("access", linked=True)
+        view.turn_state["game_turn"] = ready
         review("access", linked=True)
-        view.turn_state["game_turn"] = 14
+        self.assertFalse(SovietNavalMaintenance(view).ledger.linked("northern", ready))
+        view.turn_state["game_turn"] = ready + 6
         with self.assertRaisesRegex(ValueError, "not completed"):
             review("finish", uid=ship)
-        view.turn_state["game_turn"] = 15
+        view.turn_state["game_turn"] = ready + 7
         review("finish", uid=ship)
         save = self.root / "soviet-naval-maintenance.json"
         view.save_campaign(save)
         with patch.object(view, "load_campaign", side_effect=self.load_maps):
             view.load_campaign_save(save, self.root)
-        self.assertEqual(SovietNavalMaintenance(view).ledger.ships[ship]["used"], 0)
+        maintenance = SovietNavalMaintenance(view).ledger
+        self.assertEqual(maintenance.ships[ship]["used"], 0)
+        self.assertEqual(maintenance.arsenal["unit_id"], arsenal)
+        self.assertFalse(maintenance.linked("black_sea", ready - 1))
         self.assertTrue(view.undo_counter_action())
         self.assertIn("refit", SovietNavalMaintenance(view).ledger.ships[ship])
         self.assertTrue(view.redo_counter_action())
@@ -15263,6 +20829,120 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertTrue(view.redo_counter_action())
         self.assertTrue(view.redo_counter_action())
         self.assertEqual(ledger.stock().continental_munitioning["axis", site], 3)
+
+    def test_d01_axis_dockyard_uses_paid_monthly_repair_activation(self):
+        from game.naval_port_service_dialog import NavalPortServiceDialog
+        from game.resource_logistics import ResourceLogistics
+        from rules.naval_service import naval_repair_accounts, paid_dockyard_turns
+        from rules.turn_sequence import initiative_rule
+
+        view, port = self.view, self.key
+        view.hexes[port]["owner_side"] = "axis"
+        view.map_definitions[port].update(surface="Mixed land/water", port={"type": "Large Port", "facilities": "Present"},
+                                          port_component_verification_source="Reviewed test port.")
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        catalog["definitions"]["same-type"].update(
+            counter_category="Naval unit", unit_type="Destroyer", nationality="Germany",
+            naval={"front": {"ship_type": "DD", "tactical_speed": "7", "protection": "4"}})
+        path.write_text(json.dumps(catalog))
+        ship = self.place()
+        view.units[ship]["naval_hits"] = 1
+        view.action_history["entries"][-1]["after"]["naval_hits"] = 1
+        view.roll_turn_weather(manual_faces=[5, 1])
+        while view.movement_window()[2] != "initial_administration":
+            self.advance_reviewed_fixture()
+        service = NavalPortService(view)
+        dialog = NavalPortServiceDialog(view)
+        self.addCleanup(dialog.close)
+        dialog.action.setCurrentIndex(dialog.action.findData("nrp_receipt"))
+        dialog.sponsor.setCurrentText("Germany")
+        dialog.nrp_amount.setText("1")
+        dialog.nrp_source.setText("Fixture Order of Battle, entry 1")
+        dialog.ruling.setText("Reviewed NRP receipt for Germany.")
+        dialog.apply()
+        self.assertEqual(dialog.result(), dialog.DialogCode.Accepted, dialog.status.text())
+        with self.assertRaisesRegex(ValueError, "already been recorded"):
+            service.record_nrp("receipt", "Germany", reference="FIXTURE ORDER OF BATTLE, ENTRY 1", points=1,
+                               ruling="The same credit.")
+        service.record_nrp("activate", "Germany", facility="Naval dockyard", ruling="Monthly repair capacity.")
+        activation = view.action_history["entries"][-1]["action_id"]
+        with self.assertRaisesRegex(ValueError, "already activated"):
+            service.record_nrp("activate", "Germany", facility="Naval dockyard", ruling="Duplicate activation.")
+        entries = view.action_history["entries"][:view.action_history["cursor"]]
+        self.assertEqual(naval_repair_accounts(entries)[0][("axis", "germany")], Fraction(1, 2))
+        while view.movement_window()[2] != "movement_naval_segments":
+            self.advance_reviewed_fixture()
+        with self.assertRaisesRegex(ValueError, "current month"):
+            service.record(ship, "dockyard", facility="Shipyard", supplied=True, ruling="Wrong facility.")
+        month = view.turn_state["month"]
+        view.turn_state["month"] = month + 1
+        with self.assertRaisesRegex(ValueError, "current month"):
+            service.record(ship, "dockyard", facility="Naval dockyard", supplied=True, ruling="Prior month has expired.")
+        view.turn_state["month"] = month
+        service.record(ship, "dockyard", facility="Naval dockyard", supplied=True, ruling="Activated repair dock.",
+                       manual_faces=[1, 1])
+        self.assertEqual(view.action_history["entries"][-1]["payload"]["nrp_activation"], activation)
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "d01-nrp-dockyard.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[ship]["naval_port_work"]["kind"], "dockyard")
+        self.assertEqual(service.paid_repair_progress(view.units[ship]), (0, 3))
+
+        def advance_to(game_turn, substep):
+            while (view.turn_state["game_turn"] != game_turn or phasing_side(view.turn_state) != "axis"
+                   or view.movement_window()[2] != substep):
+                self.assertLessEqual(view.turn_state["game_turn"], game_turn)
+                if view.turn_state["at_game_turn_start"]:
+                    view.roll_turn_weather(manual_faces=[5, 1])
+                    if initiative_rule(view.turn_state):
+                        evidence = [{**finding, "status": "outside", "detail": "Outside the dockyard fixture."}
+                                    for finding in view.initiative_location_evidence()]
+                        view.record_turn_initiative(evidence)
+                self.advance_reviewed_fixture()
+
+        # June II earns one turn. July is unpaid. August is paid but the yard loses supply in August I.
+        logistics = ResourceLogistics(view)
+        advance_to(4, "initial_administration")
+        view.selected_hex_key = port
+        self.assertEqual(service.calendar_date(), [1941, 8, "I"])
+        self.assertEqual(service.paid_repair_progress(view.units[ship]), (1, 3))
+        service.record_nrp("activate", "Germany", facility="Naval dockyard", ruling="Renew repair capacity for August.")
+        logistics.naval_supply("germany", port, "The railway is cut in August I.", supplied=False, system="continental")
+        advance_to(5, "initial_administration")
+        logistics.naval_supply("germany", port, "Railway supply resumes in August II.", supplied=True, system="continental")
+        advance_to(6, "initial_administration")
+        view.selected_hex_key = port
+        self.assertEqual(service.paid_repair_progress(view.units[ship]), (2, 3))
+        late_renewal = copy.deepcopy(view.action_history["entries"][:view.action_history["cursor"]])
+        for entry in late_renewal:
+            if entry["kind"] == "naval_repair_points" and entry["payload"]["month"] == [1941, 8]:
+                entry["payload"]["window"][0] = 5
+        self.assertEqual(paid_dockyard_turns(late_renewal, view.units[ship]["naval_port_work"], port, "axis", 6,
+                                            service.calendar_date()), 2)
+        service.record_nrp("receipt", "Germany", reference="Fixture September receipt", points="1/2",
+                           ruling="Reviewed additional NRP.")
+        service.record_nrp("activate", "Germany", facility="Naval dockyard", ruling="Renew repair capacity for September.")
+        advance_to(6, "movement_naval_segments")
+        with self.assertRaisesRegex(ValueError, "2 of 3 repair turns"):
+            service.record(ship, "complete", facility="Naval dockyard", supplied=True, ruling="Still in repair.")
+        advance_to(8, "movement_naval_segments")
+        view.selected_hex_key = port
+        self.assertEqual(service.paid_repair_progress(view.units[ship]), (4, 3))
+        with self.assertRaisesRegex(ValueError, "originally booked facility"):
+            service.record(ship, "complete", facility="Shipyard", supplied=True, ruling="Wrong facility.")
+        service.record(ship, "complete", facility="Naval dockyard", supplied=True, ruling="Released in October after sufficient paid and supplied turns.")
+        self.assertEqual(view.units[ship].get("naval_hits", 0), 0)
+        self.assertTrue(view.undo_counter_action())
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertEqual(service.paid_repair_progress(view.units[ship]), (4, 3))
+        self.assertTrue(view.redo_counter_action())
+        self.assertNotIn("naval_port_work", view.units[ship])
 
     def test_naval_port_service_tracks_full_segment_and_dockyard_duration(self):
         view = self.view
@@ -15641,6 +21321,114 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertTrue(view.redo_counter_action())
         self.assertEqual(view.units[unit]["hex_key"], handoff)
 
+    def test_g04_omsk_engine_requires_high_capacity_strategic_rail(self):
+        from game.strategic_map import StrategicMap
+        from rules.strategic_map import validate_omsk_engine_link
+
+        view = self.view
+        site = self.key
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        factory = {**catalog["definitions"]["same-type"], "nationality": "Soviet Union", "counter_category": "Marker",
+                   "unit_type": "Aircraft Factory", "factory": {"front": {"capacity_status": "Full capacity"}}}
+        catalog["definitions"].update({"engine": {**factory, "designation": "Engine"},
+                                       "aircraft-factory": {**factory, "designation": "MiGG"}})
+        path.write_text(json.dumps(catalog))
+        view.hexes[site]["owner_side"] = "allied"
+        view.map_definitions[site].update(surface="Land", settlement={"type": "Major City"})
+        view.turn_state.update(at_game_turn_start=False, player_turn_index=1, substep_index=2)
+        strategic = StrategicMap(view)
+        for key, name, tactical in (("producer", "Producer city", True), ("junction", "East junction", False),
+                                     ("omsk", "Omsk", False)):
+            strategic.register_base(key, name, "Fixture strategic zone", ["ground"], tactical=tactical, page=1,
+                                    reference=f"Reviewed {name} base", ruling="Fixture board evidence.")
+        view.selected_hex_key = site
+        plant = view.place_counter({"type_id": "aircraft-factory", "name": "Test aircraft factory", "image_path": str(self.image)})
+        local = view.place_counter({"type_id": "engine", "name": "Local engines", "image_path": str(self.image)})
+        engine = view.place_counter({"type_id": "engine", "name": "Omsk engines", "image_path": str(self.image)},
+                                    setup_location=strategic.reviewed()[0]["omsk"]["location"])
+        self.assertIsNone(view.units[engine]["hex_key"])
+        operations = SovietRailOperations(view)
+        strategic.register_rail("producer", "omsk", "broad", "ussr_off_map", 4, 1, ruling="Low-capacity section.")
+        self.assertEqual(operations.connected_engine_factories(plant), {local})
+        strategic.register_rail("producer", "junction", "broad", "ussr_off_map", 4, 0, ruling="High-capacity railway.")
+        strategic.register_rail("junction", "omsk", "broad", "ussr_off_map", 5, 0, ruling="High-capacity railway.")
+        self.assertEqual(operations.connected_engine_factories(plant), {local, engine})
+        with self.assertRaisesRegex(ValueError, "Every reviewed leg"):
+            validate_omsk_engine_link(strategic.entries(), list(site), {
+                "engine": engine, "location": "holding:omsk", "bases": ["producer", "omsk"], "gauge": "broad",
+            })
+        row = operations.air_production(plant, model="MiG-3", service="PVO", theatre="Barbarossa", engines=2,
+                                        confirmed=True, ruling="Reviewed factory output and General Supply.")
+        self.assertEqual(row["omsk_engine_link"]["bases"], ["producer", "junction", "omsk"])
+        self.assertEqual(row["amount"], "3/8")
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "omsk-engine-link.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(AirReplacements(view).ledger()[0]["allied", "soviet union", "pvo", "barbarossa", "mig-3"], Fraction(3, 8))
+
+    def test_g04_engine_factory_connection_combines_rail_and_navigable_water(self):
+        from game.factory_intermodal import mixed_factory_paths
+
+        view, origin = self.view, self.key
+        transfer = next(key for key, _ in view.movement_neighbors(origin, {}))
+        engine_site = next(key for key, _ in view.movement_neighbors(transfer, {}) if key != origin)
+        self.review_attack_fixture(transfer, origin, engine_site)
+        self.review_attack_fixture(origin, transfer)
+        self.review_attack_fixture(engine_site, transfer)
+        for site in (origin, transfer, engine_site):
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": "allied"}
+            view.map_definitions[site].update(surface="Land", weather_zone="CC", transport_review_status="Verified")
+        channel = []
+        for a, b in ((transfer, engine_site), (engine_site, transfer)):
+            side = dict(view.movement_neighbors(a, {}))[b]
+            bank = view.map_definitions[a]["hexsides"][str(side)]
+            bank.update(waterway="Canal", navigation="Navigable")
+            channel.append(bank)
+        view.transport_segments["plant railway"] = {"source_key": origin, "target_key": transfer,
+                                                    "type": "Broad Gauge High Cap RR"}
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        factory = {**catalog["definitions"]["same-type"], "nationality": "Soviet Union", "counter_category": "Marker",
+                   "service": "Industry", "unit_type": "Aircraft Factory",
+                   "factory": {"front": {"capacity_status": "Full capacity"}}}
+        catalog["definitions"].update(engine={**factory, "designation": "Engine"},
+                                      plant={**factory, "designation": "MiGG"})
+        path.write_text(json.dumps(catalog))
+        ids = {}
+        for label, type_id, site in (("plant", "plant", origin), ("local", "engine", origin), ("remote", "engine", engine_site)):
+            view.selected_hex_key = site
+            ids[label] = view.place_counter({"type_id": type_id, "name": label, "image_path": str(self.image)})
+        view.roll_turn_weather(manual_faces=[5, 1])
+        view.turn_state.update(at_game_turn_start=False, player_turn_index=1)
+        while view.movement_window()[2] != "initial_air_and_naval_coop":
+            view.turn_state = advance_turn_state(view.turn_state)
+        rail = SovietRailOperations(view)
+        self.assertEqual(rail.connected_engine_factories(ids["plant"]), {ids["local"]})
+        view.map_definitions[transfer]["port"] = {"type": "General Port"}
+        with patch.dict(channel[0], navigation="Not navigable"):
+            self.assertEqual(rail.connected_engine_factories(ids["plant"]), {ids["local"]})
+        self.assertEqual(rail.connected_engine_factories(ids["plant"]), {ids["local"], ids["remote"]})
+        row = rail.air_production(ids["plant"], model="MiG-3", service="PVO", theatre="Barbarossa", engines=2,
+                                  confirmed=True, ruling="Reviewed the working rails, port transfer, and navigable canal.")
+        link = row["mixed_engine_links"][ids["remote"]]
+        self.assertEqual(link["rail_path"], [list(origin), list(transfer)])
+        self.assertEqual([set(map(tuple, edge)) for edge in link["river_edges"]], [{transfer, engine_site}])
+        reverse = mixed_factory_paths(view, WaterRoutes(view), engine_site, {origin}, set())[origin]
+        self.assertEqual(reverse["first"], "river")
+        self.assertEqual(reverse["rail_path"], [list(transfer), list(origin)])
+        self.assertEqual(row["amount"], "3/8")
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "mixed-engine-route.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.action_history["entries"][-1]["payload"]["mixed_engine_links"], row["mixed_engine_links"])
+
     def test_soviet_air_factory_production_posts_model_arp_using_engine_supply_and_capacity_face(self):
         view = self.view
         path = self.write_definition()
@@ -15654,6 +21442,15 @@ class CounterMechanicsTests(unittest.TestCase):
         view.hexes[self.key]["owner_side"] = "allied"
         view.place_counter({"type_id": "engine", "name": "Test engine factory", "image_path": str(self.image)})
         plant = view.place_counter({"type_id": "aircraft-factory", "name": "Test factory", "image_path": str(self.image)})
+        bank, direction = next(iter(view.movement_neighbors(self.key, {})))
+        view.map_definitions[self.key].update(weather_zone="CC", surface="Land")
+        view.map_definitions[bank].update(weather_zone="CC", surface="Land")
+        view.hexes[bank] = {**view.movement_hex_record(bank), "owner_side": "allied"}
+        river = {"waterway": "Canal", "navigation": "Unknown"}
+        view.map_definitions[self.key].setdefault("hexsides", {})[str(direction)] = river
+        view.selected_hex_key = bank
+        river_engine = view.place_counter({"type_id": "engine", "name": "Canal engine factory", "image_path": str(self.image)})
+        view.roll_turn_weather(manual_faces=[5, 1])
         view.turn_state.update(at_game_turn_start=False, player_turn_index=1)
         while view.movement_window()[2] != "initial_air_and_naval_coop":
             view.turn_state = advance_turn_state(view.turn_state)
@@ -15662,11 +21459,21 @@ class CounterMechanicsTests(unittest.TestCase):
                    "ruling": "Reviewed MiG-3 variant and active engine production."}
         with self.assertRaisesRegex(ValueError, "I turn only"):
             operations.air_production(plant, engines=1, **options)
+        self.assertNotIn(river_engine, operations.connected_engine_factories(plant))
+        river["navigation"] = "Navigable"
+        real_weather = view.evaluate_hex_weather
+        with patch.object(view, "evaluate_hex_weather", side_effect=lambda key=None: (
+            {"status": "allowed", "value": {"frozen_tier": 2}} if key == bank else real_weather(key)
+        )):
+            self.assertNotIn(river_engine, operations.connected_engine_factories(plant))
+        view.hexes[bank]["owner_side"] = "axis"
+        self.assertNotIn(river_engine, operations.connected_engine_factories(plant))
+        view.hexes[bank]["owner_side"] = "allied"
+        self.assertIn(river_engine, operations.connected_engine_factories(plant))
         dialog = SovietRailDialog(view)
         self.addCleanup(dialog.close)
         self.assertEqual(dialog.air_producer.currentData(), plant)
-        self.assertEqual(dialog.active_engines.minimum(), 1)
-        dialog.active_engines.setValue(2)
+        self.assertEqual(dialog.active_engines.minimum(), 2)
         dialog.air_model.setText("MiG-3")
         dialog.air_service.setText("PVO")
         dialog.air_theatre.setText("Barbarossa")
@@ -15674,11 +21481,15 @@ class CounterMechanicsTests(unittest.TestCase):
         dialog.air_confirmed.setChecked(True)
         dialog.air_production()
         self.assertIn("3/8 ARP", dialog.air_status.text())
+        production = view.action_history["entries"][view.action_history["cursor"] - 1]["payload"]
+        self.assertEqual(production["river_engines"], [river_engine])
         with self.assertRaisesRegex(ValueError, "already posted"):
             operations.air_production(plant, engines=2, **options)
+        view.selected_hex_key = self.key
         view.select_unit(plant)
         self.assertTrue(view.flip_selected_counter())
         view.turn_state.update(game_turn=2, month=7, half="I")
+        river["navigation"] = "Not navigable"
         self.assertEqual(operations.air_production(plant, engines=1, **options)["amount"], "1/4")
         scope = "allied", "soviet union", "pvo", "barbarossa", "mig-3"
         self.assertEqual(AirReplacements(view).ledger()[0][scope], Fraction(5, 8))
@@ -15688,8 +21499,145 @@ class CounterMechanicsTests(unittest.TestCase):
             view.load_campaign_save(save, self.root)
         self.assertTrue(view.undo_counter_action())
         self.assertEqual(AirReplacements(view).ledger()[0][scope], Fraction(3, 8))
+        self.assertTrue(any(entry["payload"].get("river_engines") == [river_engine]
+                            for entry in view.action_history["entries"][:view.action_history["cursor"]]
+                            if entry["kind"] == "soviet_factory_arp"))
         self.assertTrue(view.redo_counter_action())
         self.assertEqual(AirReplacements(view).ledger()[0][scope], Fraction(5, 8))
+
+    def test_g04_liberated_aircraft_factory_restarts_on_live_rail_then_produces_locally_after_cut(self):
+        view = self.view
+        route, path, catalogue = self.prepare_soviet_rail()
+        source, site = route[0], route[-1]
+        base = catalogue["definitions"]["same-type"]
+        catalogue["definitions"]["aero"] = {**base, "counter_category": "Marker", "service": "Industry", "designation": "MiGG",
+                                            "unit_type": "Aircraft Factory", "factory": {"front": {"capacity_status": "Full capacity"}}}
+        path.write_text(json.dumps(catalogue))
+        view.selected_hex_key = site
+        uid = view.place_counter({"type_id": "aero", "name": "Liberated aircraft factory", "image_path": str(self.image)})
+        operations = SovietRailOperations(view)
+        territory = TerritoryReview(view)
+        territory.apply("zoi", [site], "axis", ruling="Fixture Axis occupation of the factory hex.")
+        operations.capture_factory(uid, isolated=False, confirmed=True, ruling="Fixture Axis capture.")
+        view.turn_state["game_turn"] = 2
+        territory.apply("zoi", [site], "allied", ruling="Fixture Soviet occupation of the factory hex.")
+        operations.capture_factory(uid, isolated=False, confirmed=True, ruling="Fixture Soviet liberation.")
+        liberation = view.action_history["entries"][-1]["action_id"]
+        view.turn_state.update(game_turn=13, year=1942, month=5, half="I", substep_index=0)
+        while view.movement_window()[2] != "initial_air_and_naval_coop":
+            view.turn_state = advance_turn_state(view.turn_state)
+        options = {"model": "MiG-3", "service": "PVO", "theatre": "", "engines": 2, "confirmed": True,
+                   "ruling": "Reviewed fixture factory capacity, engine supply and eligible variant."}
+        with self.assertRaisesRegex(ValueError, "active factory"):
+            operations.air_production(uid, **options)
+        view.turn_state["game_turn"] = 14
+        with self.assertRaisesRegex(ValueError, "earlier connected production"):
+            operations.air_production(uid, isolated_since=14, **options)
+        with self.assertRaisesRegex(ValueError, "National Supply Source"):
+            operations.air_production(uid, **options)
+        view.select_unit(None)
+        view.selected_hex_key = source
+        self.assertTrue(view.set_national_supply_origin())
+        view.transport_segments[0]["type"] = "High Capacity Railway"
+        with self.assertRaisesRegex(ValueError, "broad-gauge"):
+            operations.air_production(uid, **options)
+
+        view.transport_segments[0]["type"] = "Broad Gauge High Cap RR"
+        dialog = SovietRailDialog(view)
+        self.addCleanup(dialog.close)
+        self.assertEqual(dialog.air_producer.currentData(), uid)
+        self.assertTrue(dialog.air_theatre.isReadOnly())
+        for widget, field in ((dialog.air_model, "model"), (dialog.air_service, "service"), (dialog.air_evidence, "ruling")):
+            widget.setText(options[field])
+        dialog.active_engines.setValue(2)
+        dialog.air_confirmed.setChecked(True)
+        dialog.air_production()
+        self.assertIn("1/2 ARP for national pool", dialog.air_status.text())
+        row = view.action_history["entries"][-1]["payload"]
+        connected_id = view.action_history["entries"][-1]["action_id"]
+        self.assertEqual(row["capture_id"], liberation)
+        self.assertEqual(row["rail_path"], list(map(list, route)))
+        view.turn_state.update(game_turn=15, half="II")
+        with self.assertRaisesRegex(ValueError, "still has a working railway"):
+            operations.air_production(uid, isolated_since=15, **options)
+        a, b = route[:2]
+        rail = RailNetwork(view)
+        for start, end in ((a, b), (b, a)):
+            direction = rail.neighbors(start)[end]
+            view.map_definitions[start]["hexsides"][str(direction)]["waterway"] = "Major River"
+        view.selected_hex_key = a
+        RailWork(view).work("bridge", "Fixture damage reduces the bridge to low-capacity rail.",
+                            segment=(a, b, "Broad Gauge High Cap RR"), bridge="partial")
+        with self.assertRaisesRegex(ValueError, "high-capacity broad-gauge"):
+            operations.air_production(uid, **options)
+        row = operations.air_production(uid, isolated_since=15, **options)
+        self.assertEqual((row["isolated_link_id"], row["amount"]), (connected_id, "1/16"))
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "liberated-aircraft-factory.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.action_history["entries"][-1]["payload"], row)
+        scope = "allied", "soviet union", "pvo", "national pool", "mig-3"
+        self.assertEqual(AirReplacements(view).ledger()[0][scope], Fraction(1, 2))
+        view.turn_state.update(game_turn=23, month=9, half="II")
+        with self.assertRaisesRegex(ValueError, "Keep the recorded isolation start"):
+            operations.air_production(uid, isolated_since=23, **options)
+        self.assertEqual(operations.air_production(uid, isolated_since=15, **options)["amount"], "0")
+
+    def test_g04_mbr2_production_requires_taganrog_lavochkin_and_eligible_counter(self):
+        view = self.view
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        base = {**catalog["definitions"]["same-type"], "nationality": "Soviet Union"}
+        factory = {**base, "counter_category": "Marker", "service": "Industry", "unit_type": "Aircraft Factory",
+                   "factory": {"front": {"capacity_status": "Full capacity"}}}
+        catalog["definitions"].update({"lavochkin": {**factory, "designation": "Lavochkin"},
+                                       "ilyushin": {**factory, "designation": "Ilyushin"},
+                                       "mbr2": {**base, "counter_category": "Air unit", "designation": "MBR-2",
+                                                "review_status": "Draft"}})
+        path.write_text(json.dumps(catalog))
+        taganrog, rostov = self.key, next(iter(view.movement_neighbors(self.key, {})))[0]
+        view.hexes[taganrog].update(game_reference="FB-QF:1908", owner_side="allied")
+        view.hexes[rostov] = {**view.movement_hex_record(rostov), "game_reference": "FB-QF:2009", "owner_side": "allied"}
+        taganrog_plant = view.place_counter({"type_id": "lavochkin", "name": "Taganrog Lavochkin", "image_path": str(self.image)})
+        other_plant = view.place_counter({"type_id": "ilyushin", "name": "Other manufacturer", "image_path": str(self.image)})
+        view.selected_hex_key = rostov
+        rostov_plant = view.place_counter({"type_id": "lavochkin", "name": "Rostov Lavochkin", "image_path": str(self.image)})
+        view.turn_state.update(at_game_turn_start=False, player_turn_index=1)
+        while view.movement_window()[2] != "initial_air_and_naval_coop":
+            view.turn_state = advance_turn_state(view.turn_state)
+        operations = SovietRailOperations(view)
+        options = {"model": "MBR 2", "service": "Red Navy Aviation (VMF)", "theatre": "Barbarossa", "engines": 2,
+                   "confirmed": True, "ruling": "SU-OB v1.7 printed pp9–10 / PDF pp10–11. Reviewed engine supply."}
+        for uid in (rostov_plant, other_plant):
+            with self.assertRaisesRegex(ValueError, "Only the Lavochkin factory at Taganrog"):
+                operations.air_production(uid, **options)
+        with self.assertRaisesRegex(ValueError, "verified Soviet aircraft counter"):
+            operations.air_production(taganrog_plant, **options)
+        catalog["definitions"]["mbr2"]["review_status"] = "Verified"
+        path.write_text(json.dumps(catalog))
+        dialog = SovietRailDialog(view)
+        self.addCleanup(dialog.close)
+        dialog.air_producer.setCurrentIndex(dialog.air_producer.findData(taganrog_plant))
+        dialog.air_model.setText(options["model"])
+        dialog.air_service.setText(options["service"])
+        dialog.air_theatre.setText(options["theatre"])
+        dialog.air_evidence.setText(options["ruling"])
+        dialog.active_engines.setValue(options["engines"])
+        dialog.air_confirmed.setChecked(True)
+        dialog.air_production()
+        self.assertIn("3/8 ARP", dialog.air_status.text())
+        scope = "allied", "soviet union", "red navy aviation (vmf)", "barbarossa", "mbr-2"
+        self.assertEqual(AirReplacements(view).ledger()[0][scope], Fraction(3, 8))
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "taganrog-air-factory.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(AirReplacements(view).ledger()[0][scope], Fraction(3, 8))
 
     def test_soviet_campaign_reviews_persist_and_gate_city_production(self):
         view = self.view
@@ -16038,6 +21986,8 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertEqual(view.units[factory]["soviet_factory_evacuation"]["ready"], 11)
 
     def test_soviet_factory_capture_delays_output_and_eliminates_entrained_counters(self):
+        from rules.replacements import NATIONAL_SRP_POOL
+
         view = self.view
         route, path, catalog = self.prepare_soviet_rail()
         base = {**catalog["definitions"]["same-type"], "counter_category": "Marker", "service": "Industry"}
@@ -16084,6 +22034,217 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertNotIn(stationary, operations.ground_producers())
         view.turn_state["game_turn"] = 23
         self.assertIn(stationary, operations.ground_producers())
+        capture_id = view.action_history["entries"][view.action_history["cursor"] - 1]["action_id"]
+        view.turn_state.update(substep_index=1, year=1942, month=5, half="II")
+        view.hexes[origin]["owner_side"] = "allied"
+        production = {"basis": 2, "service": "Red Army", "theatre": "", **options}
+        with self.assertRaisesRegex(ValueError, "earlier connected production posting"):
+            operations.production(stationary, **production, isolated_since=23)
+        with self.assertRaisesRegex(ValueError, "National Supply Source"):
+            operations.production(stationary, **production)
+        view.selected_hex_key = origin
+        self.assertTrue(view.set_national_supply_origin())
+        segment = view.transport_segments[0]
+        segment["type"] = "High Capacity Railway"
+        with self.assertRaisesRegex(ValueError, "broad-gauge"):
+            operations.production(stationary, **production)
+        segment["type"] = "Broad Gauge High Cap RR"
+        dialog = SovietRailDialog(view)
+        self.addCleanup(dialog.close)
+        self.assertEqual(dialog.producer.currentData(), stationary)
+        self.assertTrue(dialog.production_theatre.isReadOnly())
+        dialog.production_basis.setText("2")
+        dialog.production_evidence.setText("Reviewed live Soviet railway and printed arsenal capacity.")
+        dialog.production_confirmed.setChecked(True)
+        dialog.production()
+        entry = view.action_history["entries"][view.action_history["cursor"] - 1]
+        self.assertEqual(entry["payload"].get("capture_id"), capture_id, dialog.production_status.text())
+        self.assertEqual(entry["payload"]["rail_path"], list(map(list, route)))
+        scope = ("allied", "soviet union", "red army", NATIONAL_SRP_POOL)
+        self.assertEqual(GroundReplacements(view).ledger()[0][scope]["artillery"], 2)
+        view.turn_state.update(game_turn=24, month=6, half="I")
+        with self.assertRaisesRegex(ValueError, "still has a working railway"):
+            operations.production(stationary, **production, isolated_since=24)
+        segment["type"] = "High Capacity Railway"
+        local = operations.production(stationary, **production, isolated_since=24)
+        self.assertEqual(local["isolated_link_id"], entry["action_id"])
+        self.assertEqual(local["credit"], "1/4")
+        self.assertTrue(view.undo_counter_action())
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.action_history["entries"][view.action_history["cursor"] - 1]["payload"], local)
+        self.assertEqual(GroundReplacements(view).ledger()[0][scope]["artillery"], 2)
+
+    def test_g04_captured_ground_factory_production_requires_repaired_standard_gauge_link(self):
+        from rules.replacements import NATIONAL_SRP_POOL
+
+        view = self.view
+        route, path, catalog = self.prepare_soviet_rail()
+        base = catalog["definitions"]["same-type"]
+        catalog["definitions"]["arsenal"] = {**base, "counter_category": "Marker", "unit_type": "Artillery Arsenal"}
+        path.write_text(json.dumps(catalog))
+        origin, site = route[0], route[-1]
+        view.selected_hex_key = site
+        factory = view.place_counter({"type_id": "arsenal", "name": "Fixture captured arsenal", "image_path": str(self.image)})
+        for key in route:
+            view.hexes[key]["owner_side"] = "axis"
+        actions = SovietRailOperations(view)
+        actions.capture_factory(factory, isolated=True, confirmed=True, ruling="Recorded isolated capture.")
+        capture_id = view.action_history["entries"][-1]["action_id"]
+        ready = view.units[factory]["soviet_factory_capture"]["ready"]
+        view.turn_state.update(game_turn=ready - 1, side_order=["axis", "allied"], player_turn_index=0, substep_index=1,
+                               year=1942, month=3, half="II")
+        self.assertNotIn(factory, actions.ground_producers())
+        view.turn_state.update(game_turn=ready, month=4, half="I")
+        self.assertIn(factory, actions.ground_producers())
+        options = {"basis": "1/2", "service": "German Army", "theatre": "National pool",
+                   "confirmed": True, "ruling": "Verified factory capacity and German General Supply."}
+        with self.assertRaisesRegex(ValueError, "National Supply Source"):
+            actions.production(factory, **options)
+        view.select_unit(None)
+        view.selected_hex_key = origin
+        self.assertTrue(view.set_national_supply_origin())
+        with self.assertRaisesRegex(ValueError, "standard-gauge"):
+            actions.production(factory, **options)
+        for segment in view.transport_segments.values():
+            if segment["source_key"] in route and segment["target_key"] in route:
+                segment["type"] = "High Capacity Railway"
+        payload = actions.production(factory, **options)
+        self.assertEqual(payload["capture_id"], capture_id)
+        self.assertEqual(payload["rail_path"], list(map(list, route)))
+        scope = ("axis", "germany", "german army", NATIONAL_SRP_POOL)
+        self.assertEqual(GroundReplacements(view).ledger()[0][scope]["artillery"], Fraction(1, 2))
+        with self.assertRaisesRegex(ValueError, "already posted"):
+            actions.production(factory, **options)
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "recovered-factory-production.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(GroundReplacements(view).ledger()[0][scope]["artillery"], Fraction(1, 2))
+        link_id = view.action_history["entries"][view.action_history["cursor"] - 1]["action_id"]
+        since = ready + 1
+        view.turn_state["game_turn"] = since
+        with self.assertRaisesRegex(ValueError, "still has a working railway"):
+            actions.production(factory, **options, isolated_since=since)
+        view.selected_hex_key = route[1]
+        RailWork(view).work("record_break", "Reviewed broken high-capacity line since the connected posting.")
+        isolated = actions.production(factory, **options, isolated_since=since)
+        self.assertEqual(isolated["isolated_link_id"], link_id)
+        self.assertEqual(isolated["credit"], "1/16")
+        self.assertEqual(GroundReplacements(view).ledger()[0][scope]["artillery"], Fraction(1, 2))
+        from game.factory_replacements import stage_factory_draws
+
+        history = view.action_history
+        applied = history["entries"][:history["cursor"]]
+        draw = {"side": "axis", "nation": "germany", "service": "german army", "player_turn": isolated["player_turn"],
+                "counter_change": {"after": {"hex_key": site}}}
+        unpaid, expenditures = stage_factory_draws(view, applied, draw, {"artillery": Fraction(1, 8)})
+        self.assertEqual(unpaid["artillery"], Fraction(1, 16))
+        self.assertEqual(expenditures, [{"path": [list(site)], "paid": {"artillery": "1/16"}}])
+        view.turn_state["game_turn"] = since + 8
+        with self.assertRaisesRegex(ValueError, "Keep the recorded isolation start"):
+            actions.production(factory, **options, isolated_since=since + 1)
+        expired = actions.production(factory, **options, isolated_since=since)
+        self.assertEqual(expired["credit"], "0")
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "captured-factory-isolation.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.action_history["entries"][view.action_history["cursor"] - 1]["payload"]["credit"], "0")
+        self.assertEqual(GroundReplacements(view).ledger()[0][scope]["artillery"], Fraction(1, 2))
+
+    def test_g04_reviewed_heavy_armour_factory_posts_national_and_captured_local_output(self):
+        from game.factory_replacements import stage_factory_draws
+        from game.soviet_rail_dialog import SovietRailDialog
+        from rules.replacements import NATIONAL_SRP_POOL, ground_factory_credits
+
+        view = self.view
+        route, path, catalog = self.prepare_soviet_rail()
+        catalog["definitions"]["heavy-factory"] = {
+            **catalog["definitions"]["same-type"], "counter_category": "Marker", "unit_type": "Armour Factory",
+        }
+        path.write_text(json.dumps(catalog))
+        origin, site = route[0], route[-1]
+        view.selected_hex_key = site
+        factory = view.place_counter({"type_id": "heavy-factory", "name": "Fixture M-2/H-1 factory", "image_path": str(self.image)})
+        view.turn_state.update(side_order=["allied", "axis"], player_turn_index=0, substep_index=1)
+        actions = SovietRailOperations(view)
+        options = {"basis": "2", "heavy_basis": "1", "service": "Red Army", "theatre": "", "confirmed": True,
+                   "ruling": "Reviewed fixture M-2/H-1 mark and both printed production ratings."}
+        with self.assertRaisesRegex(ValueError, "National Supply Source"):
+            actions.production(factory, factory_mark="M/H", **options)
+        view.selected_hex_key = origin
+        self.assertTrue(view.set_national_supply_origin())
+        tracks = list(view.transport_segments.values())
+        tracks[0]["type"] = "Broad Gauge Low Cap RR"
+        with self.assertRaisesRegex(ValueError, "high-capacity broad-gauge"):
+            actions.production(factory, factory_mark="M/H", **options)
+        tracks[0]["type"] = "Broad Gauge High Cap RR"
+        dialog = SovietRailDialog(view)
+        self.addCleanup(dialog.close)
+        dialog.producer.setCurrentIndex(dialog.producer.findData(factory))
+        dialog.production_basis.setText("2")
+        dialog.production_evidence.setText(options["ruling"])
+        dialog.production_confirmed.setChecked(True)
+        dialog.production_heavy.setCurrentIndex(dialog.production_heavy.findData("M/H"))
+        dialog.production_heavy_basis.setText("1")
+        dialog.production()
+        self.assertIn("3/2 Armour SRP and 3/4 Heavy Armour SRP", dialog.production_status.text())
+        allied = ("allied", "soviet union", "red army", NATIONAL_SRP_POOL)
+        ledger = GroundReplacements(view)
+        self.assertEqual(ledger.ledger()[0][allied]["heavy_armour"], Fraction(3, 4))
+        self.assertEqual(ledger.ledger()[0][allied]["armour"], Fraction(3, 2))
+        production = view.action_history["entries"][-1]["payload"]
+        self.assertEqual(production["rail_path"], list(map(list, route)))
+        self.assertEqual(production["factory_mark"], "M/H")
+        damaged = {**production, "credit": "8/3"}
+        self.assertEqual(ground_factory_credits(damaged), {"armour": Fraction(16, 9), "heavy_armour": Fraction(8, 9)})
+        heavy_only = {key: value for key, value in damaged.items() if key != "heavy_basis"}
+        self.assertEqual(ground_factory_credits({**heavy_only, "factory_mark": "H"}), {"heavy_armour": Fraction(8, 3)})
+
+        for key in route:
+            view.hexes[key]["owner_side"] = "axis"
+        for track in tracks:
+            track["type"] = "High Capacity Railway"
+        view.turn_state.update(side_order=["axis", "allied"], player_turn_index=0, substep_index=1)
+        actions.capture_factory(factory, isolated=False, confirmed=True, ruling="Fixture capture of the H factory.")
+        ready = view.units[factory]["soviet_factory_capture"]["ready"]
+        view.turn_state.update(game_turn=ready, year=1941, month=12, half="II")
+        view.selected_hex_key = origin
+        self.assertTrue(view.set_national_supply_origin())
+        connected = actions.production(factory, **options)
+        self.assertEqual(connected["factory_mark"], "M/H")
+        axis = ("axis", "germany", "german army", NATIONAL_SRP_POOL)
+        self.assertEqual(ledger.ledger()[0][axis]["heavy_armour"], 1)
+        view.turn_state["game_turn"] = ready + 1
+        view.selected_hex_key = route[1]
+        RailWork(view).work("record_break", "Fixture rail break after the captured factory resumed production.")
+        local = actions.production(factory, isolated_since=ready + 1, **options)
+        self.assertEqual(local["credit"], "3/8")
+        self.assertEqual(ledger.ledger()[0][axis]["armour"], 2)
+        self.assertEqual(ledger.ledger()[0][axis]["heavy_armour"], 1)
+        draw = {"side": "axis", "nation": "germany", "service": "german army", "player_turn": local["player_turn"],
+                "counter_change": {"after": {"hex_key": site}}}
+        history = view.action_history
+        unpaid, draws = stage_factory_draws(view, history["entries"][:history["cursor"]], draw,
+                                           {"heavy_armour": Fraction(1, 4), "armour": Fraction(1, 2)})
+        self.assertEqual(unpaid, {"heavy_armour": Fraction(1, 8), "armour": Fraction(1, 4)})
+        self.assertEqual(draws, [{"path": [list(site)], "paid": {"heavy_armour": "1/8", "armour": "1/4"}}])
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "heavy-armour-factory.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(actions.recorded_factory_mark(factory), "M/H")
+        self.assertEqual(ledger.ledger()[0][axis]["heavy_armour"], 1)
+        self.assertEqual(view.action_history["entries"][view.action_history["cursor"] - 1]["payload"]["credit"], "3/8")
 
     def test_soviet_factory_reconstruction_consumes_funded_turns_and_replays_emplacement(self):
         view = self.view
@@ -16211,6 +22372,8 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertIsNone(view.units[factory]["hex_key"])
 
     def test_factory_combination_debits_one_lp_and_reserves_engineers(self):
+        from rules.replacements import NATIONAL_SRP_POOL
+
         view = self.view
         route, path, catalog = self.prepare_soviet_rail()
         base = catalog["definitions"]["same-type"]
@@ -16225,29 +22388,52 @@ class CounterMechanicsTests(unittest.TestCase):
         host = view.place_counter({"type_id": "factory", "name": "Stationary armour factory", "image_path": str(self.image)})
         engineer = view.place_counter({"type_id": "engineer", "name": "Construction Brigade", "image_path": str(self.image)})
         ops = SovietRailOperations(view)
+        view.hexes[origin]["owner_side"] = "axis"
+        ops.capture_factory(incoming, isolated=False, confirmed=True, ruling="Reviewed Axis capture.")
+        view.turn_state["game_turn"] = 2
+        view.hexes[origin]["owner_side"] = "allied"
+        ops.capture_factory(incoming, isolated=False, confirmed=True, ruling="Reviewed Soviet liberation.")
+        capture_id = view.action_history["entries"][-1]["action_id"]
+        view.turn_state["game_turn"] = 14
         threat = next(key for key, distance in view.hex_distances((origin,), 3).items() if distance == 3 and key not in route)
         with (patch.object(view, "enemy_ground_hexes", return_value={threat}),
               patch.object(view, "hex_zoi_contest", return_value=("None", False))):
             ops.factory(incoming, "entrain", goal=goal, ruling="Reviewed threat and railway.")
-            view.turn_state["game_turn"] = 2
+            view.turn_state["game_turn"] = 15
             ops.factory(incoming, "move", ruling="Reviewed Soviet rail evacuation.")
         view.turn_state["substep_index"] = 1
         with self.assertRaisesRegex(ValueError, "one Soviet LP"):
             ops.commission(incoming, "start", host=host, engineers=[engineer], ruling="Reviewed engineer assignment.")
         view.record_supply_logistics("soviet union", goal, "receipt", lp_thirds=3)
         state = ops.commission(incoming, "start", host=host, engineers=[engineer], ruling="Reviewed engineer assignment.")
-        self.assertEqual(state["ready"], 8)
+        self.assertEqual(state["ready"], 21)
         self.assertEqual(view.supply_stock("soviet union", goal)[0], 0)
         self.assertTrue(view.undo_counter_action())
         self.assertEqual(view.supply_stock("soviet union", goal)[0], 3)
         self.assertTrue(view.redo_counter_action())
         view.select_unit(engineer)
         self.assertIn("assigned to Soviet factory", view.move_unavailable_reason())
-        view.turn_state["game_turn"] = 8
+        view.turn_state.update(game_turn=21, year=1942, month=4, half="II")
         result = ops.commission(incoming, "finish", reduced_sp="1/2", ruling="Reviewed reduced Armour production rating.")
         self.assertEqual(result["host"], host)
         self.assertEqual(result["reduced_armour_srp"], "1/2")
         self.assertNotIn("assigned to Soviet factory", view.move_unavailable_reason())
+        view.select_unit(None)
+        view.selected_hex_key = origin
+        self.assertTrue(view.set_national_supply_origin())
+        output = ops.production(incoming, basis="1/2", service="Red Army", theatre="", confirmed=True,
+                                ruling="Recommissioned at the host and linked to the Soviet National Supply Source.")
+        self.assertEqual(output["capture_id"], capture_id)
+        self.assertEqual(output["site"], list(goal))
+        scope = ("allied", "soviet union", "red army", NATIONAL_SRP_POOL)
+        self.assertEqual(GroundReplacements(view).ledger()[0][scope]["armour"], Fraction(1, 2))
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "liberated-recommissioned-factory.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(GroundReplacements(view).ledger()[0][scope]["armour"], Fraction(1, 2))
 
     def test_order_227_sets_movement_ratings_limits_withdrawal_and_ends_with_initiative(self):
         view = self.view
@@ -16824,6 +23010,70 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertTrue(view.redo_counter_action())
         self.assertTrue(view.redo_counter_action())
         self.assertEqual(view.movement_points_spent(view.units[uid]), 3)
+
+    def test_g01_arctic_ice_uses_boundary_snow_and_replays(self):
+        from game.regional_ice import pending_regional_rolls, regional_entries, review_regional_markers, roll_regional_ice
+        from game.regional_ice_dialog import RegionalIceDialog
+
+        view = self.view
+        _, ice, _, _, _ = self.make_sea_ice_battle()
+        view.action_history["entries"].pop()
+        view.action_history["cursor"] -= 1
+        view.map_definitions[ice]["weather_zone"] = "SA1"
+        view.turn_state.update(month=10, half="I", at_game_turn_start=True, weather_determined=False)
+        view.roll_turn_weather(manual_faces=[1, 1])
+        options = {"arctic_entry": "on_map", "manual_faces": [4]}
+        with self.assertRaisesRegex(ValueError, "Roll local weather for SA1"):
+            roll_regional_ice(view, "arctic", "advance", "SA1", "Reviewed summer boundary.", **options)
+        view.roll_local_weather("SA1", manual_faces=[0])
+        with self.assertRaisesRegex(ValueError, "requires snow"):
+            roll_regional_ice(view, "arctic", "advance", "SA", "Reviewed summer boundary.", **options)
+        dialog = RegionalIceDialog(view)
+        dialog.region.setCurrentIndex(dialog.region.findData("arctic"))
+        dialog.climate.setText("SA1")
+        dialog.arctic_boundary.setCurrentIndex(dialog.arctic_boundary.findData("on_map"))
+        dialog.ruling.setText("Reviewed summer boundary.")
+        dialog.dice.setText("4")
+        dialog.roll.click()
+        row = pending_regional_rolls(regional_entries(view), view.turn_state["game_turn"])["arctic"]
+        self.assertEqual(row["boundary_weather"], {"subzone": "SA1", "temperature": "F", "snow": True})
+        self.assertEqual(row["arctic_entry"], "on_map")
+        self.assertEqual((row["allowance"], row["unit"]), (1, "rows"))
+        review_regional_markers(view, "arctic", [("Summer boundary", "first", [(ice, "full")])],
+                                "One reviewed sea-ice row.")
+        path = self.root / "arctic-boundary.json"
+        view.save_campaign(path)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(path, self.root)
+        self.assertEqual(sea_ice_conditions(view)[ice], "full")
+        self.assertTrue(view.undo_counter_action())
+        self.assertNotIn(ice, sea_ice_conditions(view))
+        self.assertTrue(view.undo_counter_action())
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.action_history["entries"][view.action_history["cursor"] - 1]["payload"], row)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(sea_ice_conditions(view)[ice], "full")
+
+        view.turn_state.update(game_turn=2, month=3, half="I", at_game_turn_start=True, weather_determined=False)
+        view.roll_turn_weather(manual_faces=[9, 1])
+        view.roll_local_weather("SA1", manual_faces=[5])
+        view.turn_state.update(game_turn=3, month=4, half="I", at_game_turn_start=True, weather_determined=False)
+        view.roll_turn_weather(manual_faces=[1, 7])
+        view.roll_local_weather("SA1", manual_faces=[1])
+        with self.assertRaisesRegex(ValueError, "snow-free turn"):
+            roll_regional_ice(view, "arctic", "retreat", "SA", "Reviewed retreat front.", manual_faces=[1])
+        retreat = roll_regional_ice(view, "arctic", "retreat", "SA1", "Reviewed retreat front.", manual_faces=[1])
+        self.assertEqual(retreat["boundary_weather"], {"subzone": "SA1", "temperature": "F", "snow": False})
+        review_regional_markers(view, "arctic", ["Summer boundary"], "Remove the last reviewed row.")
+        self.assertEqual(sea_ice_conditions(view)[ice], "open")
+        view.save_campaign(path)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(path, self.root)
+        self.assertEqual(sea_ice_conditions(view)[ice], "open")
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(sea_ice_conditions(view)[ice], "full")
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(sea_ice_conditions(view)[ice], "open")
 
     def test_g01_regional_markers_persist_until_thaw_and_restore_ground_losses(self):
         from game.regional_ice import review_regional_markers, roll_regional_ice
@@ -17590,6 +23840,54 @@ class CounterMechanicsTests(unittest.TestCase):
         self.view.hexes[unit_hex].pop("owner_side")
         self.assertIn("ownership is unknown", self.view.selected_msr_report())
 
+    def test_l04_supply_review_exempts_quartermasters_with_legacy_markers(self):
+        from game.supply_graph import SupplyGraph
+
+        view = self.view
+        catalog_file = self.write_definition()
+        catalog = json.loads(catalog_file.read_text())
+        data = catalog["definitions"]["same-type"]
+        data.update(nationality="Germany", unit_type="Infantry")
+        catalog["definitions"]["recipient"] = {**data}
+        catalog_file.write_text(json.dumps(catalog))
+        self.review_attack_fixture(self.key)
+        view.hexes[self.key] = {**view.movement_hex_record(self.key), "owner_side": "axis"}
+        uid = self.place()
+        recipient = view.place_counter({"type_id": "recipient", "name": "Fixture infantry", "image_path": str(self.image)})
+        view.turn_state = advance_turn_state(view.turn_state)
+        view.review_ground_supply(uid, "Isolated")
+        while not view.turn_state["at_game_turn_start"]:
+            view.turn_state = advance_turn_state(view.turn_state)
+        view.turn_state = advance_turn_state(view.turn_state)
+        view.review_ground_supply(uid, "Isolated")
+        self.assertEqual(view.ground_supply_status(view.units[uid]), "U2")
+        data.update(unit_type="Motorised Quarter Master",
+                    ground={"front": {"printed_rating": "OP", "capacity": "10 SP"}, "back": {"movement": "10"}})
+        catalog_file.write_text(json.dumps(catalog))
+        self.assertIsNone(view.ground_supply_status(view.units[uid]))
+        with self.assertRaisesRegex(ValueError, "do not roll"):
+            view.supply_collapse_context(view.units[uid])
+        with self.assertRaisesRegex(ValueError, "no individual supply grade"):
+            view.review_ground_supply(uid, "Isolated")
+        self.assertNotIn(uid, view.trace_ground_supply_side("axis", self.key))
+        self.assertEqual(SupplyGraph(view, recipient).element(uid)[0], "qm")
+        dialog = SupplyReviewDialog(view)
+        self.addCleanup(dialog.close)
+        self.assertIn(recipient, dialog.rows)
+        self.assertNotIn(uid, dialog.rows)
+        original_marker = dict(view.units[uid]["supply_marker"])
+        self.advance_reviewed_fixture()
+        self.assertEqual(view.movement_window()[2], "initial_administration")
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "quartermaster-legacy-supply.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertEqual(view.units[uid]["supply_marker"], original_marker)
+        self.assertIsNone(view.ground_supply_status(view.units[uid]))
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.movement_window()[2], "initial_administration")
+
     def test_supply_review_carries_marker_and_recovers_with_history(self):
         view = self.view
         catalog = self.write_definition()
@@ -18122,6 +24420,111 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertTrue(view.redo_counter_action())
         self.assertEqual(CapacityLedger(RailNetwork(view).entries).limit(2, CAPTURED_SOVIET_RAIL), Fraction(3, 2))
 
+    def test_g04_general_invaded_yard_transfers_capacity_after_capture_and_returns_it_on_liberation(self):
+        from game.history_panel import HistoryPanel
+        from game.resource_logistics import ResourceLogistics
+        from rules.rail_capacity import invaded_yard_capacity
+
+        view = self.view
+        origin, yard, _, _ = self.prepare_ground_overrun("movement_ground_and_air")
+        view.record_identity_review("allegiance", "romania", side="allied", source="Fixture scenario",
+                                    ruling="Romania and Germany oppose each other for this rail test.")
+        view.map_definitions[origin]["starting_nation"] = "Germany"
+        view.map_definitions[yard]["starting_nation"] = "Romania"
+        line = {"source_key": origin, "target_key": yard, "type": "High Capacity Railway"}
+        view.transport_segments[0] = line
+        self.resolve_overrun_in_app()
+        view.map_definitions[yard]["settlement"] = {"type": "Major City"}
+        view.selected_hex_key = origin
+        view.select_unit(None)
+        self.assertTrue(view.set_msr_origin())
+        view.selected_hex_key = yard
+        model = RailWork(view)
+        with self.assertRaisesRegex(ValueError, "after a durable capture"):
+            model.record_invaded_yard("germany", "standard", origin, ruling="Too early.")
+        while (view.turn_state["game_turn"] < 2 or phasing_side(view.turn_state) != "axis"
+               or current_substep(view.turn_state)["substep_id"] != "movement_ground_and_air"):
+            view.turn_state = advance_turn_state(view.turn_state)
+        line["type"] = "Broad Gauge High Cap RR"
+        with self.assertRaisesRegex(ValueError, "invader's gauge"):
+            model.record_invaded_yard("germany", "standard", origin, ruling="Wrong gauge.")
+        line["type"] = "High Capacity Railway"
+        dialog = RailOperationsDialog(view)
+        self.addCleanup(dialog.close)
+        dialog.invading_nation.setCurrentIndex(dialog.invading_nation.findData("germany"))
+        dialog.network_gauge.setCurrentIndex(dialog.network_gauge.findData("standard"))
+        dialog.network_note.setText("Reviewed Romanian Major City yard and standard-gauge rail at the start of the turn.")
+        dialog.yard_button.click()
+        network = dialog.network_selection.currentData()
+        self.assertEqual(network, "reviewed:Germany in Romania", dialog.network_status.text())
+        ledger = CapacityLedger(RailNetwork(view).entries)
+        self.assertEqual(ledger.limit(2, network), Fraction(3, 2))
+        self.assertEqual(ledger.limit(2, "romania"), Fraction(27, 2))
+        self.assertTrue(ledger.permits(2, "axis", network, "germany"))
+        self.assertFalse(ledger.permits(2, "allied", network, "romania"))
+        self.assertEqual(model.network_at(ledger, yard, "standard", "axis"), network)
+        self.assertIn("Romania loses 3/2 SP", HistoryPanel.event_details(view.action_history["entries"][-1], view=view))
+        self.assertEqual(invaded_yard_capacity("Small City", "romania"), 1)
+        self.assertEqual(invaded_yard_capacity("Large Town", "romania"), Fraction(1, 2))
+        with self.assertRaisesRegex(ValueError, "does not transfer"):
+            invaded_yard_capacity("Large Town", "ussr_on_map")
+        with self.assertRaisesRegex(ValueError, "already transfers"):
+            model.record_invaded_yard("germany", "standard", origin, ruling="Duplicate yard.")
+        with self.assertRaisesRegex(ValueError, "Recorded yards set"):
+            model.rule_network(network, "standard", [], limit=20, ruling="Avoid overriding automatic capacity.")
+        other = next(site for site, _ in view.movement_neighbors(yard, {}) if site != origin)
+        self.review_attack_fixture(other, yard)
+        view.map_definitions[other].update(starting_nation="Romania", settlement={"type": "Small City"},
+                                           transport_review_status="Verified")
+        view.hexes[other] = {**view.movement_hex_record(other), "owner_side": "allied"}
+        view.transport_segments[1] = {"source_key": yard, "target_key": other, "type": "High Capacity Railway"}
+        with self.assertRaisesRegex(ValueError, "each railway city"):
+            model.record_invaded_network(network, roster_confirmed=True, ruling="The fixture has two railway cities.")
+        TerritoryReview(view).apply("zoi", [other], "axis", ruling="Fixture occupation of the second railway city.")
+        view.selected_hex_key = other
+        while (view.turn_state["game_turn"] < 3 or phasing_side(view.turn_state) != "axis"
+               or current_substep(view.turn_state)["substep_id"] != "initial_administration"):
+            view.turn_state = advance_turn_state(view.turn_state)
+        model.record_invaded_yard("germany", "standard", origin, ruling="Second connected yard.")
+        self.assertEqual(CapacityLedger(RailNetwork(view).entries).limit(3, network), Fraction(5, 2))
+        dialog = RailOperationsDialog(view)
+        self.addCleanup(dialog.close)
+        dialog.network_gauge.setCurrentIndex(dialog.network_gauge.findData("standard"))
+        dialog.network_selection.setCurrentIndex(dialog.network_selection.findData(network))
+        dialog.network_note.setText("Complete fictional Romanian network roster, with both railway cities.")
+        dialog.yard_roster.setChecked(True)
+        dialog.yard_network_button.click()
+        ledger = CapacityLedger(RailNetwork(view).entries)
+        self.assertEqual(ledger.limit(3, network), 15, dialog.network_status.text())
+        self.assertEqual(ledger.limit(3, "romania"), 0)
+        with self.assertRaisesRegex(ValueError, "already transferred in full"):
+            model.record_invaded_network(network, roster_confirmed=True, ruling="Duplicate complete transfer.")
+        view.record_supply_logistics("germany", other, "receipt", gsp=2)
+        while current_substep(view.turn_state)["substep_id"] != "movement_ground_and_air":
+            view.turn_state = advance_turn_state(view.turn_state)
+        ResourceLogistics(view).rail("germany", other, origin, 0, 1, "Use the invaded railway for freight.",
+                                     gauge="standard", confirm_start=True)
+        ledger = CapacityLedger(RailNetwork(view).entries)
+        self.assertEqual(ledger.spent(3, network), Fraction(1, 4))
+        self.assertEqual(view.supply_stock("germany", origin), (0, 1))
+        TerritoryReview(view).apply("zoi", [yard], "allied", ruling="Fixture liberation of one railway city.")
+        ledger = CapacityLedger(RailNetwork(view).entries)
+        self.assertEqual(ledger.limit(3, "romania"), 14)
+        self.assertEqual(ledger.limit(3, network), 1)
+        self.assertIsNone(model.network_at(ledger, yard, "standard", "axis"))
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "invaded-rail-yard.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertEqual(CapacityLedger(RailNetwork(view).entries).limit(3, network), 15)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(CapacityLedger(RailNetwork(view).entries).limit(3, "romania"), 14)
+        TerritoryReview(view).apply("zoi", [other], "allied", ruling="Fixture liberation of the remaining city.")
+        ledger = CapacityLedger(RailNetwork(view).entries)
+        self.assertEqual(ledger.limit(3, "romania"), 15)
+        self.assertEqual(ledger.limit(3, network), 0)
+
     def setup_rail_corridor(self, *, broad=False):
         view = self.view
         path = [view.canonical_hex_key(("Map 5", "HP-A", 10, row)) for row in range(39, 60)]
@@ -18168,6 +24571,198 @@ class CounterMechanicsTests(unittest.TestCase):
         view.roll_turn_weather(manual_faces=[5, 1])
         view.advance_turn_phase()
         self.assertEqual(current_substep(view.turn_state)["substep_id"], "initial_supply_and_events")
+
+    def test_l04_motorised_quartermaster_sizes_book_exact_rail_lift(self):
+        from rules.turn_sequence import unit_stacking_points
+
+        view = self.view
+        path, _ = self.setup_rail_corridor()
+        catalog_file = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalog = json.loads(catalog_file.read_text())
+        base = catalog["definitions"]["same-type"]
+        ratings = {"small_qm": "10 SP", "medium_qm": "15 SP", "unlimited_qm": "Unlimited", "unknown_qm": ""}
+        for type_id, rating in ratings.items():
+            catalog["definitions"][type_id] = {
+                **base, "unit_type": "Motorised Quarter Master",
+                "ground": {"front": {"movement": "10", "capacity": rating}, "back": {"printed_rating": "OP"}},
+            }
+        catalog_file.write_text(json.dumps(catalog))
+        origin, destination = path[1:3]
+        view.selected_hex_key = origin
+        ids = [view.place_counter({"type_id": type_id, "name": type_id, "image_path": str(self.image)})
+               for type_id in (*ratings, "small_qm")]
+        rail = RailWork(view)
+        ruling = "Fixture capacity under R16a 15.L.2.f."
+        rail.rule_network("germany", "standard", (), limit="27/2", ruling=ruling)
+        self.assertEqual(Fraction(unit_stacking_points(catalog["definitions"]["unlimited_qm"])["value"]), 0)
+        for uid, load in zip(ids[:3], (3, Fraction(9, 2), 6)):
+            view.select_unit(uid)
+            rail.move(destination, "standard", ruling, confirm_start=True)
+            self.assertEqual(Fraction(view.units[uid]["rail_travel"]["load_sp"]), load)
+        view.select_unit(ids[3])
+        with self.assertRaisesRegex(ValueError, "Review the unit's stacking points"):
+            rail.move(destination, "standard", ruling, confirm_start=True)
+        view.select_unit(ids[4])
+        with self.assertRaisesRegex(ValueError, "0 SP left and needs 3 SP"):
+            rail.move(destination, "standard", ruling, confirm_start=True)
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.units[ids[2]]["hex_key"], origin)
+        save = self.root / "quartermaster-rail-lift.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[ids[2]]["hex_key"], destination)
+        self.assertEqual(Fraction(view.units[ids[2]]["rail_travel"]["load_sp"]), 6)
+
+    def test_l04_overseas_terminal_emplacement_rechecks_the_qmsr(self):
+        self.exercise_overseas_terminal_emplacement(river=False)
+
+    def test_l04_overseas_terminal_emplacement_rechecks_the_rvsr(self):
+        self.exercise_overseas_terminal_emplacement(river=True)
+
+    def exercise_overseas_terminal_emplacement(self, *, river):
+        from game.logistics_dialog import LogisticsDialog
+        from game.supply_distribution import manage_terminal
+        from game.supply_profiles import emplaced_terminal, record_profile
+
+        view = self.view
+        sites, _ = self.setup_rail_corridor()
+        source, site = sites[4 if river else 1], sites[5]
+        self.rail_next_initial()
+        self.advance_reviewed_fixture()
+        for city, name in ((sites[4], "West yard"), (site, "New terminal yard"), (sites[6], "East yard")):
+            view.map_definitions[city]["settlement"] = {"name": name, "type": "Major City"}
+        if river:
+            for bank, other, port_type in ((source, site, "Large Port"), (site, source, "General Port")):
+                view.map_definitions[bank].update(surface="Mixed land/water", port={"type": port_type},
+                                                  port_component_verification_source="Temporary river port.")
+                direction = dict(view.movement_neighbors(bank, {}))[other]
+                view.map_definitions[bank]["hexsides"][str(direction)].update(waterway="Minor River", navigation="Navigable",
+                                                                              high_mountain="None", escarpment="None")
+            view.selected_hex_key = source
+            RailWork(view).work("bridge", "Reviewed working fixture railway bridge at the river port.",
+                                segment=(source, site, "High Capacity Railway"), bridge="intact")
+        catalog_file = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalog = json.loads(catalog_file.read_text())
+        catalog["definitions"]["packed_terminal"] = {**catalog["definitions"]["terminal"],
+                                                       "ground": {"front": {"printed_rating": "ST"},
+                                                                  "back": {"printed_rating": "OP"}}}
+        catalog["definitions"]["qm"] = {**catalog["definitions"]["same-type"], "unit_type": "Quarter Master",
+                                         "ground": {"front": {"printed_rating": "OP", "capacity": "10 SP"},
+                                                    "back": {"movement": "10"}}}
+        if river:
+            catalog["definitions"]["qm"]["unit_type"] = "River Quarter Master"
+            catalog["definitions"]["qm"]["ground"]["back"] = {"printed_rating": "RQ", "capacity": "10 SP"}
+        catalog_file.write_text(json.dumps(catalog))
+        view.selected_hex_key = source
+        qm = view.place_counter({"type_id": "qm", "name": "Fixture supporting QM", "image_path": str(self.image)})
+        view.selected_hex_key = site
+        terminal = view.place_counter({"type_id": "packed_terminal", "name": "Fixture packed terminal",
+                                       "image_path": str(self.image)})
+        ruling = "Temporary Overseas rail yard under R16a 15.K.1.g.ii.2."
+        record_profile(view, "germany", "axis", site, "qm", ruling=ruling)
+        with self.assertRaisesRegex(ValueError, "Review the supply route"):
+            manage_terminal(view, "germany", site, terminal, "start")
+        with patch.dict(view.map_definitions[sites[4]], settlement={"name": "West town", "type": "Large Town"}):
+            with self.assertRaisesRegex(ValueError, "eligible Overseas port or rail site"):
+                manage_terminal(view, "germany", site, terminal, "start", qm_feeder=qm)
+        dialog = LogisticsDialog(view, self.window)
+        self.addCleanup(dialog.close)
+        dialog.operation.setCurrentIndex(dialog.operation.findData("st_start"))
+        self.assertEqual(dialog.target.currentData(), terminal)
+        dialog.qm.setCurrentIndex(dialog.qm.findData(qm))
+        dialog.record.click()
+        self.assertIn("Began terminal emplacement", dialog.report.toPlainText())
+        self.assertEqual(view.action_history["entries"][-1]["payload"]["qm_feeder"], qm)
+        self.assertIn("RvSR" if river else "QMSR", view.action_history["entries"][-1]["payload"]["ruling"])
+        self.assertFalse(emplaced_terminal(view, "germany", site))
+        with self.assertRaisesRegex(ValueError, "full Game Turn"):
+            manage_terminal(view, "germany", site, terminal, "complete")
+        save = self.root / "overseas-qmsr-emplacement.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.rail_next_initial()
+        self.advance_reviewed_fixture()
+        with patch.dict(view.hexes[source], owner_side="allied"):
+            blocked = "eligible Overseas port or rail site" if river else "operating Quartermaster"
+            with self.assertRaisesRegex(ValueError, blocked):
+                manage_terminal(view, "germany", site, terminal, "complete")
+        if river:
+            direction = dict(view.movement_neighbors(source, {}))[site]
+            edge = view.map_definitions[source]["hexsides"][str(direction)]
+            with patch.dict(edge, navigation="Not navigable"):
+                with self.assertRaisesRegex(ValueError, "navigable"):
+                    manage_terminal(view, "germany", site, terminal, "complete")
+        else:
+            with patch.dict(view.hexes[sites[3]], owner_side="allied"):
+                with self.assertRaises(ValueError):
+                    manage_terminal(view, "germany", site, terminal, "complete")
+        manage_terminal(view, "germany", site, terminal, "complete")
+        self.assertEqual(emplaced_terminal(view, "germany", site), terminal)
+        self.assertEqual(view.action_history["entries"][-1]["payload"]["qm_feeder"], qm)
+        self.assertTrue(view.undo_counter_action())
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(emplaced_terminal(view, "germany", site), terminal)
+
+    def test_l04_overseas_terminal_emplacement_rechecks_the_committed_rsr(self):
+        from game.logistics_dialog import LogisticsDialog
+        from game.supply_distribution import manage_terminal
+        from game.supply_profiles import emplaced_terminal, record_profile, reserve_rail
+
+        view = self.view
+        sites, _ = self.setup_rail_corridor()
+        source, site = sites[1], sites[5]
+        self.rail_next_initial()
+        self.advance_reviewed_fixture()
+        view.set_optional_rules({"no_qm_overseas_supply": True})
+        view.map_definitions[source].update(surface="Mixed land/water", port={"type": "Large Port"},
+                                            port_component_verification_source="Temporary source port.")
+        for yard in sites[4:7]:
+            view.map_definitions[yard]["settlement"] = {"name": view.mapped_hex_reference(yard), "type": "Major City"}
+        catalog_file = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalog = json.loads(catalog_file.read_text())
+        catalog["definitions"]["packed_terminal"] = {**catalog["definitions"]["terminal"], "ground": {
+            "front": {"printed_rating": "ST"}, "back": {"printed_rating": "OP"},
+        }}
+        catalog_file.write_text(json.dumps(catalog))
+        view.selected_hex_key = source
+        view.place_counter({"type_id": "terminal", "name": "Fixture railway source", "image_path": str(self.image)})
+        view.selected_hex_key = site
+        uid = view.place_counter({"type_id": "packed_terminal", "name": "Fixture rail yard terminal", "image_path": str(self.image)})
+        ruling = "Reviewed temporary exclusive railway under 15.E.1.a and 15.K.1.g.ii.2."
+        rail = RailWork(view)
+        rail.rule_network("germany", "standard", (), limit=18, ruling=ruling)
+        for origin in (source, site):
+            record_profile(view, "germany", "axis", origin, "no_qm", ruling=ruling)
+        with self.assertRaisesRegex(ValueError, "Commit the source railway"):
+            manage_terminal(view, "germany", site, uid, "start", rsr_source=source)
+        reserve_rail(view, "germany", source, ruling, gauge="standard")
+        dialog = LogisticsDialog(view, self.window)
+        self.addCleanup(dialog.close)
+        dialog.operation.setCurrentIndex(dialog.operation.findData("st_start"))
+        self.assertGreater(dialog.rsr_source.findData(source), 0)
+        dialog.rsr_source.setCurrentIndex(dialog.rsr_source.findData(source))
+        dialog.record.click()
+        self.assertIn("Began terminal emplacement", dialog.report.toPlainText())
+        save = self.root / "overseas-rsr-emplacement.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.rail_next_initial()
+        self.advance_reviewed_fixture()
+        with self.assertRaisesRegex(ValueError, "Commit the source railway"):
+            manage_terminal(view, "germany", site, uid, "complete")
+        reserve_rail(view, "germany", source, ruling, gauge="standard")
+        with patch.dict(view.transport_segments[3], type="Broad Gauge High Cap RR"):
+            self.assertRaises(ValueError, manage_terminal, view, "germany", site, uid, "complete")
+        manage_terminal(view, "germany", site, uid, "complete")
+        self.assertEqual(view.action_history["entries"][-1]["payload"]["rsr_source"], list(source))
+        self.assertEqual(emplaced_terminal(view, "germany", site), uid)
+        self.assertTrue(view.undo_counter_action())
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(emplaced_terminal(view, "germany", site), uid)
 
     def test_two_turn_terminal_relocation_through_rail_dialog_and_reload(self):
         view = self.view
@@ -18221,6 +24816,118 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertNotIn(uid, view.units)
         self.assertTrue(view.undo_counter_action())
         self.assertIn("terminal_transit", view.units[uid])
+
+    def test_l04_replace_lost_supply_terminal_at_an_overseas_port(self):
+        self.exercise_lost_supply_terminal_replacement(overseas=True)
+
+    def test_l04_replace_lost_supply_terminal_at_a_continental_port_on_the_loc(self):
+        self.exercise_lost_supply_terminal_replacement(overseas=False)
+
+    def exercise_lost_supply_terminal_replacement(self, *, overseas):
+        from game.ground_replacements import GroundReplacements
+        from game.logistics_dialog import LogisticsDialog
+        from game.supply_distribution import lost_supply_terminals, manage_terminal, replace_supply_terminal
+        from game.supply_graph_dialog import SupplyRosterDialog
+        from game.supply_profiles import emplaced_terminal, record_profile
+        from game.turn_handoff import review_end
+
+        view = self.view
+        sites, ids = self.setup_rail_corridor()
+        uid = ids["terminal"]
+        origin, destination, national = sites[-1], sites[-5], sites[-8]
+        view.map_definitions[destination].update(settlement={"type": "Major City"}, port={"type": "Great Port"})
+        catalogue_path = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalogue = json.loads(catalogue_path.read_text())
+        definition = catalogue["definitions"]["terminal"]
+        definition.update(service="German Army", ground={"front": {"printed_rating": "ST"},
+                                                          "back": {"printed_rating": "OP"}})
+        catalogue_path.write_text(json.dumps(catalogue))
+        proof = "Reviewed the terminal's loss in rail transit and its replacement city."
+        view.selected_hex_key = origin
+        view.select_unit(uid)
+        rail = RailWork(view)
+        rail.rule_network("germany", "standard", (), limit=5, ruling=proof)
+        rail.relocate_terminal(sites[-3], "standard", proof, confirm_start=True)
+        self.rail_next_initial()
+        while view.movement_window()[2] != "movement_ground_and_air":
+            self.advance_reviewed_fixture()
+        self.advance_reviewed_fixture()
+        self.assertNotIn(uid, view.units)
+        self.assertIn(uid, lost_supply_terminals(view, "germany"))
+        while view.movement_window()[2] != "initial_administration" or phasing_side(view.turn_state) != "axis":
+            if view.turn_state["at_game_turn_start"] and not view.turn_state["weather_determined"]:
+                view.roll_turn_weather(manual_faces=[5, 1])
+            if view.movement_window()[2] == "end_player_turn":
+                review_end(view, proof)
+            self.advance_reviewed_fixture()
+        if overseas:
+            record_profile(view, "germany", "axis", destination, "qm", ruling=proof)
+        else:
+            view.map_definitions[national].update(settlement={"name": "Fixture national source", "type": "Major City"})
+            roster = SupplyRosterDialog(view, "Germany", self.window)
+            self.addCleanup(roster.close)
+            roster.complete.setChecked(True)
+            roster.citation.setText(proof)
+            roster.cities.setPlainText(f"{view.mapped_hex_reference(national)} | Fixture national source | Major City | capital")
+            roster.record()
+            self.assertEqual(roster.result(), roster.DialogCode.Accepted, roster.message.text())
+        ground = GroundReplacements(view)
+        scope = ("axis", "germany", "german army", "east")
+        basis = {"infantry": "0", "armour": "1", "artillery": "0", "heavy_armour": "0"}
+        due = [view.turn_state[key] for key in ("year", "month", "half")]
+        ground.receive_production("germany", "German Army", reference="Fixture ST replacement reserve",
+                                  due=due, basis=basis, ruling=proof)
+        ground.ship_production((*scope[:3], "national pool"), theatre="East", mode="rail", overseas=False,
+                               manifest="Fixture ST replacement shipment", basis=basis, ruling=proof)
+        with self.assertRaisesRegex(ValueError, "needs one LP"):
+            replace_supply_terminal(view, "germany", destination, uid, scope, national_source=national)
+        view.record_supply_logistics("germany", destination, "receipt", lp_thirds=3)
+        with self.assertRaisesRegex(ValueError, "one Armour SRP"):
+            replace_supply_terminal(view, "germany", destination, uid, (*scope[:3], "west"), national_source=national)
+        with patch.dict(view.map_definitions[destination], settlement={"type": "None"}):
+            with self.assertRaisesRegex(ValueError, "verified city"):
+                replace_supply_terminal(view, "germany", destination, uid, scope, national_source=national)
+        self.assertEqual(ground.ledger()[0][scope]["armour"], 1)
+        self.assertEqual(view.supply_stock("germany", destination)[0], 3)
+        view.selected_hex_key = destination
+        dialog = LogisticsDialog(view, self.window)
+        self.addCleanup(dialog.close)
+        dialog.operation.setCurrentIndex(dialog.operation.findData("st_replace"))
+        if not overseas:
+            choices = [dialog.national_source.itemData(index) for index in range(dialog.national_source.count())]
+            dialog.national_source.setCurrentIndex(choices.index(national))
+        self.assertEqual(dialog.target.currentData(), uid)
+        self.assertEqual(dialog.terminal_pool.currentData(), scope)
+        dialog.record.click()
+        self.assertIn(uid, view.units, dialog.report.toPlainText())
+        self.assertEqual(view.units[uid]["hex_key"], destination)
+        self.assertEqual(view.units[uid]["active_face"], "front")
+        self.assertNotIn("terminal_transit", view.units[uid])
+        self.assertEqual(ground.ledger()[0][scope]["armour"], 0)
+        self.assertEqual(view.supply_stock("germany", destination)[0], 0)
+        self.assertFalse(emplaced_terminal(view, "germany", destination))
+        with self.assertRaisesRegex(ValueError, "recorded lost Supply Terminal"):
+            replace_supply_terminal(view, "germany", destination, uid, scope, national_source=national)
+        self.assertTrue(view.undo_counter_action())
+        self.assertNotIn(uid, view.units)
+        self.assertEqual(ground.ledger()[0][scope]["armour"], 1)
+        self.assertEqual(view.supply_stock("germany", destination)[0], 3)
+        save = self.root / "supply-terminal-replacement.json"
+        view.select_unit(None)
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[uid]["hex_key"], destination)
+        self.assertEqual(ground.ledger()[0][scope]["armour"], 0)
+        self.assertEqual(view.supply_stock("germany", destination)[0], 0)
+        manage_terminal(view, "germany", destination, uid, "start", national_source=national)
+        with self.assertRaisesRegex(ValueError, "full Game Turn"):
+            manage_terminal(view, "germany", destination, uid, "complete", national_source=national)
+        self.rail_next_initial()
+        self.advance_reviewed_fixture()
+        manage_terminal(view, "germany", destination, uid, "complete", national_source=national)
+        self.assertEqual(emplaced_terminal(view, "germany", destination), uid)
 
     def test_supply_graph_roster_rechecks_capture_recapture_and_break_after_reload(self):
         from game.national_supply import national_supply_status, source_rosters
@@ -18315,6 +25022,70 @@ class CounterMechanicsTests(unittest.TestCase):
         segment = view.transport_segments[len(sites) - 3]
         segment["type"] = "Broad Gauge High Cap RR"
         self.assertFalse(graph.trace(port, "rsr_st", evidence=evidence).found)
+
+    def test_l04_japan_uses_friendly_thai_terminal_and_quartermaster(self):
+        from game.supply_graph import SupplyGraph
+        from game.supply_profiles import apply_trace, fund, record_profile
+        from rules.sides import default_setup
+
+        view = self.view
+        sites, ids = self.setup_rail_corridor()
+        self.rail_next_initial()
+        view.player_setup = default_setup([*view.player_setup["nations"],
+                                           {"nation_id": "japan", "name": "Japan", "allegiance": "axis"},
+                                           {"nation_id": "thailand", "name": "Thailand", "allegiance": "axis"}])
+        catalog_file = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalog = json.loads(catalog_file.read_text())
+        base = catalog["definitions"]["same-type"]
+        motor_qm = {**base, "unit_type": "Quarter Master",
+                    "ground": {"front": {"printed_rating": "OP", "capacity": "5 SP"}, "back": {"movement": "10"}}}
+        catalog["definitions"].update({
+            "thai_terminal": {**catalog["definitions"]["terminal"], "nationality": "Thailand"},
+            "thai_qm": {**motor_qm, "nationality": "Thailand"},
+            "japan_qm": {**motor_qm, "nationality": "Japan"},
+            "japan_army": {**base, "nationality": "Japan", "unit_type": "Infantry Army HQ",
+                          "ground": {"front": {"movement": "8"}}},
+            "japan_infantry": {**base, "nationality": "Japan", "unit_type": "Infantry"},
+        })
+        catalog_file.write_text(json.dumps(catalog))
+        port, destination = sites[4], sites[8]
+        view.map_definitions[port].update(surface="Mixed land/water", port={"type": "Large Port"},
+                                          port_component_verification_source="Temporary regional port.")
+        view.selected_hex_key = port
+        terminal = view.place_counter({"type_id": "thai_terminal", "name": "Thai ST", "image_path": str(self.image)})
+        qm = view.place_counter({"type_id": "thai_qm", "name": "Thai QM", "image_path": str(self.image)})
+        view.selected_hex_key = destination
+        army = view.place_counter({"type_id": "japan_army", "name": "Japanese Army HQ", "image_path": str(self.image)})
+        unit = view.place_counter({"type_id": "japan_infantry", "name": "Japanese recipient", "image_path": str(self.image)})
+        japanese_qm = view.place_counter({"type_id": "japan_qm", "name": "Japanese QM", "image_path": str(self.image)})
+        graph = SupplyGraph(view, unit)
+        self.assertEqual(graph.element(qm)[0], "qm")
+        self.assertIsNone(SupplyGraph(view, ids["recipient"]).element(qm))
+        self.assertIsNone(SupplyGraph(view, qm).element(japanese_qm))
+        proof = "Temporary Japanese supply through assets shared by friendly Thailand under 15.K.1.i and 15.L.1.e."
+        record_profile(view, "japan", "axis", port, "qm", ruling=proof)
+        view.record_supply_logistics("japan", port, "receipt", lp_thirds=1)
+        fund(view, "japan", port, "general", proof)
+        trace = apply_trace(graph, port, "qmsr", [qm, army], status="General", ruling=proof)
+        self.assertTrue(trace.found, trace.report)
+        self.assertEqual(trace.profile_use["distribution"]["source"], terminal)
+        self.assertEqual(view.ground_supply_status(view.units[unit]), "General")
+        view.record_identity_review("allegiance", "thailand", source="Temporary scenario review", ruling=proof, side="neutral")
+        self.assertIsNone(graph.element(qm))
+        self.assertIsNone(graph.terminal(port))
+        with self.assertRaisesRegex(ValueError, "relay|Supply Terminal|emplaced ST"):
+            apply_trace(graph, port, "qmsr", [qm, army], status="General", ruling=proof)
+        self.assertTrue(view.undo_counter_action())
+        self.assertTrue(view.undo_counter_action())
+        self.assertIsNone(view.ground_supply_status(view.units[unit]))
+        save = self.root / "thai-japanese-supply.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.ground_supply_status(view.units[unit]), "General")
+        self.assertTrue(view.redo_counter_action())
+        self.assertIsNone(SupplyGraph(view, unit).element(qm))
 
     def test_supply_profiles_separate_optional_rsr_and_replay_stock_and_rail(self):
         from game.supply_graph import SupplyGraph
@@ -18538,7 +25309,7 @@ class CounterMechanicsTests(unittest.TestCase):
 
     def test_resource_ledger_occupation_seizes_stock_and_replays_the_parent_move(self):
         from game.action_history import append_event
-        from game.barbarossa_victory import record_victory
+        from game.campaign_victory import record_victory
         from game.resource_logistics import ResourceLogistics
 
         view = self.view
@@ -18682,6 +25453,152 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertEqual(trace.rail_path[0], source)
         self.assertEqual(trace.rail_path[-1], sites[6])
 
+    def test_l02_east_prussian_hq_off_rail_supply_and_live_mainland_reconnection(self):
+        from game.supply_graph import SupplyGraph
+        from game.supply_graph_dialog import SupplyProfileDialog
+        from game.supply_profiles import active_profile, apply_trace, record_profile, reserve_rail
+
+        view = self.view
+        sites, ids = self.setup_rail_corridor()
+        self.rail_next_initial()
+        mainland, source = sites[:2]
+        evidence = "Temporary fixture with a reviewed endpoint in the rest of Germany under R16a 15.F.1."
+        with self.assertRaisesRegex(ValueError, "separate printed German rail hex"):
+            record_profile(view, "germany", "axis", source, "exception", ruling=evidence,
+                           exception="east_prussia", mainland_rail_hex=source)
+        dialog = SupplyProfileDialog(view, self.window, source=source, nation="Germany")
+        self.addCleanup(dialog.close)
+        dialog.system.setCurrentIndex(dialog.system.findData("exception"))
+        dialog.exception.setCurrentIndex(dialog.exception.findData("east_prussia"))
+        dialog.mainland_rail_hex.setText(view.mapped_hex_reference(mainland))
+        dialog.ruling.setText(evidence)
+        dialog.save_profile()
+        profile = active_profile(view, "germany", source)
+        self.assertEqual(profile["payload"]["mainland_rail_hex"], list(mainland), dialog.status.text())
+        reserve_rail(view, "germany", source, evidence)
+        graph = SupplyGraph(view, ids["recipient"])
+        result = apply_trace(graph, source, "rsr_local", (), status="General", ruling=evidence)
+        self.assertTrue(result.found, result.report)
+
+        army_site = sites[2]
+        corps_site = next(site for site, _ in view.movement_neighbors(army_site, {}) if site not in sites)
+        self.review_attack_fixture(corps_site, army_site)
+        view.map_definitions[corps_site]["transport_review_status"] = "Verified"
+        view.hexes[corps_site] = {**view.movement_hex_record(corps_site), "owner_side": "axis"}
+        path = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalog = json.loads(path.read_text())
+        for role in ("Army", "Corps"):
+            catalog["definitions"][role] = {**catalog["definitions"]["same-type"], "unit_type": f"{role} HQ"}
+        path.write_text(json.dumps(catalog))
+        view.selected_hex_key = army_site
+        army = view.place_counter({"type_id": "Army", "name": "Army HQ on rail", "image_path": str(self.image)})
+        view.selected_hex_key = corps_site
+        corps = view.place_counter({"type_id": "Corps", "name": "Corps HQ off rail", "image_path": str(self.image)})
+        recipient = self.place()
+        trace = apply_trace(SupplyGraph(view, recipient), source, "rsr_local", [army, corps], status="General", ruling=evidence)
+        self.assertTrue(trace.found, trace.report)
+        self.assertEqual(trace.rail_path[-1], army_site)
+        self.assertEqual(trace.path[-1], corps_site)
+
+        territory = TerritoryReview(view)
+        territory.apply("zoi", [mainland], "allied", ruling="Mainland connection changes hands in the fixture.")
+        view.transport_segments[0]["type"] = "High Capacity Railway"
+        self.assertEqual(active_profile(view, "germany", source)["action_id"], profile["action_id"])
+        territory.apply("zoi", [mainland], "axis", ruling="Mainland rail restored to the supplying side.")
+        dialog.read_profile()
+        self.assertIn("ends when high-capacity rail", dialog.status.text())
+        with self.assertRaisesRegex(ValueError, "ends when high-capacity rail"):
+            apply_trace(graph, source, "rsr_local", (), status="General", ruling=evidence)
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(active_profile(view, "germany", source)["action_id"], profile["action_id"])
+        save = self.root / "east-prussia-reconnection.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        with self.assertRaisesRegex(ValueError, "ends when high-capacity rail"):
+            active_profile(view, "germany", source)
+
+    def test_l02_no_qm_rail_offensive_requires_the_printed_hq_chain(self):
+        from game.supply_graph import SupplyGraph
+        from game.supply_graph_dialog import SupplyRouteDialog
+        from game.supply_profiles import apply_trace, fund, record_profile, reserve_rail
+
+        view = self.view
+        sites, _ = self.setup_rail_corridor()
+        self.rail_next_initial()
+        source, site = sites[-1], sites[-8]
+        enemy_site = next(key for key, _ in view.movement_neighbors(site, {}) if key not in sites)
+        self.review_attack_fixture(enemy_site, site)
+        self.review_attack_fixture(site, enemy_site)
+        view.hexes[enemy_site] = {**view.movement_hex_record(enemy_site), "owner_side": "allied"}
+        for bank, other in ((enemy_site, site), (site, enemy_site)):
+            edge = dict(view.movement_neighbors(bank, {}))[other]
+            view.map_definitions[bank]["hexsides"][str(edge)].update(fortification="None", coastal_cliff="None")
+            view.map_definitions[bank].update(settlement={"type": "None"}, transport_review_status="Verified")
+        view.map_definitions[source]["port"] = {"type": "Large Port"}
+        catalog_path = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalog = json.loads(catalog_path.read_text())
+        base = catalog["definitions"]["same-type"]
+        for key, unit_type, attack, defence in (
+            ("army", "Army HQ", "0", "0"), ("corps", "Corps HQ", "0", "0"),
+            ("attacker", "Infantry", "4", "2"), ("defender", "Infantry", "2", "2"),
+        ):
+            catalog["definitions"][key] = {**base, "unit_type": unit_type,
+                "nationality": "Soviet Union" if key == "defender" else "Germany",
+                "ground": {"front": {"format": "Separate attack / defense / movement",
+                                     "attack": attack, "defense": defence, "movement": "6"}}}
+        catalog_path.write_text(json.dumps(catalog))
+
+        def place(type_id, key):
+            view.selected_hex_key = key
+            return view.place_counter({"type_id": type_id, "name": type_id, "image_path": str(self.image)})
+
+        army, corps, attacker = (place(type_id, site) for type_id in ("army", "corps", "attacker"))
+        defender = place("defender", enemy_site)
+        proof = "Reviewed optional Overseas terminal railway under R16a 15.E.1.a."
+        view.set_optional_rules({"no_qm_overseas_supply": True})
+        record_profile(view, "germany", "axis", source, "no_qm", ruling=proof)
+        view.record_supply_logistics("germany", source, "receipt", lp_thirds=2, gsp=8)
+        fund(view, "germany", source, "general", proof)
+        fund(view, "germany", source, "offensive", proof)
+        reserve_rail(view, "germany", source, proof)
+        with self.assertRaisesRegex(ValueError, "does not supply Army"):
+            apply_trace(SupplyGraph(view, army), source, "rsr_gsp", (), status="General", ruling=proof)
+        self.assertEqual(view.supply_stock("germany", source), (0, 8))
+        apply_trace(SupplyGraph(view, attacker), source, "rsr_st", (), status="General", ruling=proof)
+        view.set_ground_supply(defender, "General")
+        while view.movement_window()[2] != "combat_declare_all_attacks":
+            view.turn_state = advance_turn_state(view.turn_state)
+        view.selected_hex_key = site
+        view.select_unit(attacker)
+        view.declare_selected_ground_attack(enemy_site)
+
+        dialog = SupplyRouteDialog(view, attacker, source, "standard", self.window, status="Offensive")
+        self.addCleanup(dialog.close)
+        dialog.mode.setCurrentIndex(dialog.mode.findData("rsr_st"))
+        dialog.evidence.setText(proof)
+        dialog.element.setCurrentIndex(dialog.element.findData(army))
+        dialog.add.click()
+        dialog.trace()
+        self.assertIn("Army HQ followed by a Corps HQ", dialog.report.toPlainText())
+        self.assertFalse(dialog.post.isEnabled())
+        dialog.element.setCurrentIndex(dialog.element.findData(corps))
+        dialog.add.click()
+        dialog.trace()
+        self.assertTrue(dialog.post.isEnabled(), dialog.report.toPlainText())
+        dialog.post.click()
+        self.assertEqual(view.ground_supply_status(view.units[attacker]), "Offensive", dialog.report.toPlainText())
+        self.assertTrue(view.undo_counter_action())
+        view.select_unit(None)
+        save = self.root / "overseas-no-qm-rail-hqs.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertEqual(view.ground_supply_status(view.units[attacker]), "General")
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.ground_supply_status(view.units[attacker]), "Offensive")
+
     def test_no_qm_local_hqs_use_variable_msr_from_the_stock_site(self):
         from game.supply_graph import SupplyGraph
         from game.supply_profiles import record_profile
@@ -18778,7 +25695,132 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertTrue(view.redo_counter_action())
         self.assertEqual(review.saved("axis"), snapshot)
 
+    def test_l02_continental_air_readiness_traces_national_loc_and_rechecks_launch(self):
+        from game.air_transfer import AirMission
+        from game.arrival_supply import local_arrival_supply
+        from game.national_supply import record_source_roster
+
+        view = self.view
+        sites, _ = self.setup_rail_corridor()
+        source, base = sites[0], sites[-1]
+        view.transport_segments[0]["type"] = "High Capacity Railway"
+        self.rail_next_initial()
+        record_source_roster(view, "Germany", [{"site": source, "name": "Reviewed source", "size": "Great City",
+                                               "capital": True, "designated": True}], gauge="standard",
+                             complete=True, required_peers=0, citation="Temporary Continental source roster.")
+        for index in (len(sites) - 3, len(sites) - 2):
+            view.transport_segments.pop(index)
+        path = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalogue = json.loads(path.read_text())
+        catalogue["definitions"]["aircraft"] = {**catalogue["definitions"]["same-type"],
+                                                   "counter_category": "Air unit", "unit_size": "Squadron"}
+        path.write_text(json.dumps(catalogue))
+        AirbaseOperations(view, base).record("register", capacity=1, amount=0, ruling="Reviewed airbase.")
+        view.selected_hex_key = base
+        aircraft = view.place_counter({"type_id": "aircraft", "category": "Air unit", "name": "Source test aircraft",
+                                       "active_face": "front", "image_path": str(self.image)}, opening_entry_id="aircraft",
+                                      setup_location=recorded_airbase(view, base)["base"])
+        while view.movement_window()[2] != "initial_air_and_naval_coop":
+            view.turn_state = advance_turn_state(view.turn_state)
+        readiness = AirReadiness(view, base)
+        with self.assertRaisesRegex(ValueError, "eligible National Supply Source"):
+            readiness.continental_supply("germany", sites[2])
+        dialog = AirReadinessDialog(view, site=base, side="axis")
+        self.addCleanup(dialog.close)
+        dialog.supply.setCurrentIndex(dialog.supply.findData("in_supply"))
+        dialog.national_source.setText(view.mapped_hex_reference(source))
+        dialog.ruling.setText("R16a 15.C.5 direct airbase supply.")
+        dialog.roster.item(0).setCheckState(Qt.CheckState.Checked)
+        dialog.record()
+        self.assertEqual(dialog.result(), dialog.DialogCode.Accepted, dialog.feedback.text())
+        reviewed = readiness.saved("axis")
+        self.assertEqual(reviewed["continental_supply"]["loc"], list(map(list, sites[:-2])))
+        self.assertEqual(reviewed["continental_supply"]["msr"], list(map(list, sites[-3:])))
+        AirMission(view).check_launch_capacity(base, "axis", [aircraft])
+        self.assertEqual(local_arrival_supply(view, base, "axis", "Air unit"), "General")
+        cut_link = view.transport_segments.pop(7)
+        self.assertEqual(readiness.launch_supply(reviewed)["supply_status"], "continental_overextended")
+        self.assertIsNone(local_arrival_supply(view, base, "axis", "Air unit"))
+        AirMission(view).check_launch_capacity(base, "axis", [aircraft])
+        with patch.dict(view.hexes[sites[8]], owner_side="allied"):
+            with self.assertRaisesRegex(ValueError, "supply and isolation"):
+                AirMission(view).check_launch_capacity(base, "axis", [aircraft])
+        view.transport_segments[7] = cut_link
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "continental-airbase-readiness.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(readiness.saved("axis"), reviewed)
+        AirMission(view).check_launch_capacity(base, "axis", [aircraft])
+
+    def test_l02_air_readiness_rechecks_air_funded_motorised_qmsr(self):
+        from game.air_transfer import AirMission
+        from game.arrival_supply import local_arrival_supply
+        from game.supply_profiles import fund, record_profile
+
+        view = self.view
+        sites, _ = self.setup_rail_corridor()
+        self.rail_next_initial()
+        source, base = sites[-1], sites[-3]
+        view.map_definitions[source]["port"] = {"type": "Large Port"}
+        catalog_path = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalog = json.loads(catalog_path.read_text())
+        template = catalog["definitions"]["same-type"]
+        catalog["definitions"]["qm"] = {**template, "unit_type": "Quarter Master",
+                                        "ground": {"front": {"printed_rating": "OP"}, "back": {"movement": "4"}}}
+        catalog["definitions"]["aircraft"] = {**template, "counter_category": "Air unit", "unit_size": "Squadron"}
+        catalog_path.write_text(json.dumps(catalog))
+        view.selected_hex_key = source
+        qm = view.place_counter({"type_id": "qm", "name": "Motorised QM", "image_path": str(self.image)})
+        AirbaseOperations(view, base).record("register", capacity=1, amount=0, ruling="Reviewed airbase.")
+        view.selected_hex_key = base
+        aircraft = view.place_counter({"type_id": "aircraft", "category": "Air unit", "name": "Test air unit",
+                                       "active_face": "front", "image_path": str(self.image)}, opening_entry_id="aircraft",
+                                      setup_location=recorded_airbase(view, base)["base"])
+        proof = "Airbase reached by an air-funded motorised QMSR under R16a 15.D.1.d."
+        record_profile(view, "germany", "axis", source, "qm", ruling=proof)
+        view.record_supply_logistics("germany", source, "receipt", lp_thirds=2)
+        fund(view, "germany", source, "general", proof)
+        review = AirReadiness(view, base)
+        with self.assertRaisesRegex(ValueError, "funding|fund|spent"):
+            review.qm_supply("germany", source)
+        fund(view, "germany", source, "air", proof)
+        while view.movement_window()[2] != "initial_air_and_naval_coop":
+            view.turn_state = advance_turn_state(view.turn_state)
+        with patch.dict(view.units[qm], entrained=True):
+            with self.assertRaisesRegex(ValueError, "verified Quartermaster supply route"):
+                review.record("axis", [aircraft], 1, 0, ruling=proof, supply_status="in_supply", rail_source=source)
+        dialog = AirReadinessDialog(view, site=base, side="axis")
+        self.addCleanup(dialog.close)
+        dialog.supply.setCurrentIndex(dialog.supply.findData("in_supply"))
+        dialog.rail_source.setText(view.mapped_hex_reference(source))
+        dialog.ruling.setText(proof)
+        dialog.roster.item(0).setCheckState(Qt.CheckState.Checked)
+        dialog.record()
+        snapshot = review.saved("axis")
+        self.assertIsNotNone(snapshot, dialog.feedback.text())
+        self.assertEqual(snapshot["qm_supply"]["qm_chain"], [qm])
+        self.assertEqual(snapshot["qm_supply"]["qmsr_path"], [list(site) for site in reversed(sites[-3:])])
+        mission = AirMission(view)
+        mission.check_launch_capacity(base, "axis", [aircraft])
+        self.assertEqual(local_arrival_supply(view, base, "axis", "Air unit"), "General")
+        with patch.dict(view.units[qm], entrained=True):
+            self.assertIsNone(local_arrival_supply(view, base, "axis", "Air unit"))
+            self.assertEqual(review.launch_supply(snapshot)["supply_status"], "overseas_overextended")
+            with self.assertRaisesRegex(ValueError, "remaining launch capacity"):
+                mission.check_launch_capacity(base, "axis", [aircraft])
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "overseas-qm-air-readiness.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(review.saved("axis"), snapshot)
+
     def test_overseas_port_review_records_and_rechecks_verified_rvsr(self):
+        from game.air_transfer import AirMission
         from game.resource_logistics import ResourceLogistics
         from game.supply_profiles import fund, record_profile
 
@@ -18794,13 +25836,14 @@ class CounterMechanicsTests(unittest.TestCase):
                                                "ground": {"front": {"printed_rating": "OP"}}}
         catalog["definitions"]["rqm"] = {**base, "unit_type": "River Quarter Master",
                                           "ground": {"front": {"printed_rating": "OP", "capacity": "10 SP"}}}
+        catalog["definitions"]["aircraft"] = {**base, "counter_category": "Air unit", "unit_size": "Squadron"}
         catalog_path.write_text(json.dumps(catalog))
         view.selected_hex_key = source
         for type_id in ("terminal", "rqm"):
             view.place_counter({"type_id": type_id, "name": type_id, "image_path": str(self.image)})
         proof = "Fixture direct navigable river under R16a 15.D.1.e and 15.D.3."
         record_profile(view, "germany", "axis", source, "qm", ruling=proof)
-        view.record_supply_logistics("germany", source, "receipt", lp_thirds=1)
+        view.record_supply_logistics("germany", source, "receipt", lp_thirds=2)
         fund(view, "germany", source, "general", proof)
         logistics = ResourceLogistics(view)
         review_args = dict(supplied=True, system="overseas", source=source)
@@ -18822,6 +25865,33 @@ class CounterMechanicsTests(unittest.TestCase):
             bank["navigation"] = "Unknown"
         with self.assertRaisesRegex(ValueError, "needs a live Quartermaster supply route"):
             logistics.check_naval_route_supply(port, review)
+
+        for bank in banks:
+            bank["navigation"] = "Navigable"
+        view.map_definitions[port].pop("port")
+        AirbaseOperations(view, port).record("register", capacity=1, amount=0, ruling="Airbase at the reviewed bank.")
+        view.selected_hex_key = port
+        aircraft = view.place_counter({"type_id": "aircraft", "category": "Air unit", "name": "River-bank aircraft",
+                                       "active_face": "front", "image_path": str(self.image)},
+                                      opening_entry_id="river-bank-plane", setup_location=recorded_airbase(view, port)["base"])
+        fund(view, "germany", source, "air", proof)
+        while view.movement_window()[2] != "initial_air_and_naval_coop":
+            view.turn_state = advance_turn_state(view.turn_state)
+        readiness = AirReadiness(view, port)
+        readiness.record("axis", [aircraft], 1, 0, ruling=proof, supply_status="in_supply", rail_source=source)
+        ready = readiness.saved("axis")
+        self.assertEqual(ready["qm_supply"]["rvsr_edges"], review["rvsr_edges"])
+        AirMission(view).check_launch_capacity(port, "axis", [aircraft])
+        with patch.dict(banks[0], navigation="Not navigable"):
+            with self.assertRaisesRegex(ValueError, "verified Quartermaster supply route"):
+                readiness.qm_supply("germany", source)
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "overseas-river-air-readiness.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(readiness.saved("axis"), ready)
 
     def test_overseas_port_review_records_and_rechecks_direct_qmsr(self):
         from game.resource_logistics import ResourceLogistics
@@ -18870,10 +25940,781 @@ class CounterMechanicsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "needs a live Quartermaster supply route"):
             logistics.check_naval_route_supply(far_port, review)
 
+    def test_l02_mixed_overseas_qms_supply_a_port_and_airbase(self):
+        from game.air_transfer import AirMission
+        from game.resource_logistics import ResourceLogistics
+        from game.supply_profiles import fund, record_profile
+
+        view = self.view
+        river, _, _, _ = self.setup_ferry_ports(river=True)
+        transfer, port = river[0], river[-1]
+        neighbors = dict(view.movement_neighbors(port, {}))
+        source = next(site for site, _ in view.movement_neighbors(transfer, {}) if site not in river and site not in neighbors)
+        self.review_attack_fixture(source, transfer)
+        self.review_attack_fixture(transfer, source)
+        view.hexes[source] = {**view.movement_hex_record(source), "owner_side": "axis"}
+        view.map_definitions[source].update(port={"type": "Large Port", "facilities": "Absent"},
+                                            starting_nation="Germany", transport_review_status="Verified")
+        view.map_definitions[transfer]["port"] = {"type": "Large Port", "facilities": "Absent"}
+        view.map_definitions[transfer]["settlement"] = {"type": "Major City", "name": "Air QM transfer base"}
+        view.map_definitions[port]["port"]["facilities"] = "Present"
+        banks = []
+        for a, b in zip(river, river[1:]):
+            for start, end in ((a, b), (b, a)):
+                edge = dict(view.movement_neighbors(start, {}))[end]
+                bank = view.map_definitions[start]["hexsides"][str(edge)]
+                bank["navigation"] = "Navigable"
+                banks.append(bank)
+        catalog_path = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalog = json.loads(catalog_path.read_text())
+        base = catalog["definitions"]["same-type"]
+        for type_id, kind, ground in (
+            ("terminal", "Supply Terminal", {"front": {"printed_rating": "OP"}}),
+            ("qm", "Quarter Master", {"front": {"printed_rating": "OP", "capacity": "15 SP"},
+                                      "back": {"movement": "1", "capacity": "15 SP"}}),
+            ("rqm", "River Quarter Master", {"front": {"printed_rating": "OP", "capacity": "5 SP"}}),
+            ("aqm", "Air Quarter Master", {"front": {"printed_rating": "OP", "capacity": "20 SP"},
+                                          "back": {"movement": "8", "capacity": "20 SP"}}),
+            ("hq", "Army HQ", {"front": {"movement": "6"}}),
+        ):
+            catalog["definitions"][type_id] = {**base, "unit_type": kind, "ground": ground}
+        catalog["definitions"]["aircraft"] = {**base, "counter_category": "Air unit", "unit_size": "Squadron"}
+        catalog_path.write_text(json.dumps(catalog))
+        ids = {}
+        for type_id, site in (("terminal", source), ("qm", source), ("rqm", transfer), ("aqm", transfer), ("hq", port)):
+            view.selected_hex_key = site
+            ids[type_id] = view.place_counter({"type_id": type_id, "name": type_id, "image_path": str(self.image)})
+        proof = "Reviewed motorise-to-river relay and receiving HQ under R16a 15.M."
+        profile = record_profile(view, "germany", "axis", source, "qm", ruling=proof)
+        view.record_supply_logistics("germany", source, "receipt", lp_thirds=2)
+        fund(view, "germany", source, "general", proof)
+        fund(view, "germany", source, "air", proof)
+        logistics = ResourceLogistics(view)
+        view.units[ids["hq"]]["entrained"] = True
+        self.assertEqual(logistics.overseas_qm_route(profile, port), {})
+        view.units[ids["hq"]].pop("entrained")
+        trace = view.trace_counter_supply(None, source, site_nation="germany", target_override=transfer,
+                                          route_kind="qmsr", allowance=1, profile_leg=True)
+        self.assertTrue(trace.found, trace.report)
+        logistics.naval_supply("germany", port, proof, supplied=True, system="overseas", source=source)
+        review = logistics.stock().naval_reviews["axis", port]
+        self.assertEqual(review["qm_hq"], ids["hq"])
+        legs = review["mixed_qm_legs"]
+        self.assertEqual([(leg["kind"], leg["carrier"]) for leg in legs], [("qmsr", ids["qm"]), ("rvsr", ids["rqm"])])
+        self.assertEqual([leg["sp"] for leg in legs], ["15", "5"])
+        logistics.check_naval_route_supply(port, review)
+        with patch.dict(banks[0], navigation="Not navigable"):
+            with self.assertRaisesRegex(ValueError, "needs a live Quartermaster supply route"):
+                logistics.check_naval_route_supply(port, review)
+        AirbaseOperations(view, transfer).record("register", capacity=2, amount=0, ruling="Reviewed Air Quartermaster base.")
+        AirbaseOperations(view, port).record("register", capacity=1, amount=0, ruling="Airbase at the receiving port.")
+        view.selected_hex_key = port
+        aircraft = view.place_counter({"type_id": "aircraft", "category": "Air unit", "name": "Mixed-route aircraft",
+                                       "active_face": "front", "image_path": str(self.image)},
+                                      opening_entry_id="mixed-route-air", setup_location=recorded_airbase(view, port)["base"])
+        while view.movement_window()[2] != "initial_air_and_naval_coop":
+            view.turn_state = advance_turn_state(view.turn_state)
+        readiness = AirReadiness(view, port)
+        readiness.record("axis", [aircraft], 1, 0, ruling=proof, supply_status="in_supply", rail_source=source)
+        ready = readiness.saved("axis")
+        self.assertEqual(ready["qm_supply"]["mixed_qm_legs"], legs)
+        AirMission(view).check_launch_capacity(port, "axis", [aircraft])
+        save = self.root / "overseas-mixed-port-airbase.json"
+        self.assertTrue(view.undo_counter_action())
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertEqual(logistics.stock().naval_reviews["axis", port], review)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(readiness.saved("axis"), ready)
+        self.assertTrue(view.undo_counter_action())
+        with patch.dict(banks[0], navigation="Not navigable"):
+            for face in catalog["definitions"]["qm"]["ground"].values():
+                face["capacity"] = "1 SP"
+            catalog_path.write_text(json.dumps(catalog))
+            with self.assertRaisesRegex(ValueError, "verified Quartermaster supply route"):
+                readiness.qm_supply("germany", source)
+            for face in catalog["definitions"]["qm"]["ground"].values():
+                face["capacity"] = "15 SP"
+            catalog_path.write_text(json.dumps(catalog))
+            readiness.record("axis", [aircraft], 1, 0, ruling=proof, supply_status="in_supply", rail_source=source)
+            air_legs = readiness.saved("axis")["qm_supply"]["mixed_qm_legs"]
+            self.assertEqual([(leg["kind"], leg["carrier"]) for leg in air_legs], [("qmsr", ids["qm"]), ("asr", ids["aqm"])])
+            self.assertEqual(air_legs[-1]["range"], "8")
+            self.assertEqual(air_legs[-1]["sp"], "3")
+            AirMission(view).check_launch_capacity(port, "axis", [aircraft])
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertEqual(readiness.saved("axis")["qm_supply"]["mixed_qm_legs"], air_legs)
+
+    def test_l02_air_quartermaster_can_feed_but_not_directly_supply_a_naval_port(self):
+        from game.resource_logistics import ResourceLogistics
+        from game.resource_logistics_dialog import ResourceLogisticsDialog
+        from game.supply_profiles import fund, record_profile
+
+        view = self.view
+        sites, _ = self.setup_rail_corridor()
+        self.rail_next_initial()
+        source, relay, port = sites[-1], sites[-5], sites[-7]
+        view.map_definitions[source].update(settlement={"type": "Major City", "name": "Supply city"},
+                                            port={"type": "Large Port", "facilities": "Absent"})
+        view.map_definitions[port].update(surface="Mixed land/water",
+                                          port={"type": "General Port", "facilities": "Present"},
+                                          port_component_verification_source="Reviewed test port")
+        catalog_path = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalog = json.loads(catalog_path.read_text())
+        base = catalog["definitions"]["same-type"]
+        for type_id, unit_type, ground in (
+            ("aqm", "Air Quarter Master", {"front": {"printed_rating": "OP", "capacity": "4 SP"},
+                                          "back": {"movement": "6"}}),
+            ("motor_qm", "Quarter Master", {"front": {"printed_rating": "OP", "capacity": "5 SP"},
+                                           "back": {"movement": "4"}}),
+            ("naval_hq", "Army HQ", {"front": {"movement": "6"}}),
+        ):
+            catalog["definitions"][type_id] = {**base, "unit_type": unit_type, "ground": ground}
+        catalog_path.write_text(json.dumps(catalog))
+        proof = "Reviewed Air Quartermaster relay into the naval facility under R16a 15.D.1.e and 15.M."
+        for site in (source, relay, port):
+            AirbaseOperations(view, site).record("register", capacity=2, amount=0, ruling=proof)
+
+        def place(type_id, site):
+            view.selected_hex_key = site
+            return view.place_counter({"type_id": type_id, "name": type_id, "image_path": str(self.image)})
+
+        air_qm = place("aqm", source)
+        hq = place("naval_hq", port)
+        record_profile(view, "germany", "axis", source, "qm", ruling=proof)
+        view.record_supply_logistics("germany", source, "receipt", lp_thirds=2)
+        fund(view, "germany", source, "general", proof)
+        with self.assertRaisesRegex(ValueError, "needs current air funding"):
+            AirReadiness(view, port).qm_supply("germany", source)
+
+        dialog = ResourceLogisticsDialog(view, self.window)
+        self.addCleanup(dialog.close)
+        dialog.operation.setCurrentIndex(dialog.operation.findData("naval_supply_review"))
+        dialog.nation.setCurrentIndex(dialog.nation.findData("germany"))
+        dialog.naval_system.setCurrentIndex(dialog.naval_system.findData("overseas"))
+        dialog.site.setText(view.mapped_hex_reference(port))
+        dialog.destination.setText(view.mapped_hex_reference(source))
+        dialog.evidence.setText(proof)
+        dialog.naval_supplied.setChecked(True)
+        dialog.record.click()
+        self.assertIn("needs a land or river relay", dialog.feedback.text())
+        logistics = ResourceLogistics(view)
+        self.assertNotIn(("axis", port), logistics.stock().naval_reviews)
+        logistics.naval_supply("germany", source, proof, supplied=True, system="overseas", source=source)
+        local_review = logistics.stock().naval_reviews["axis", source]
+        logistics.check_naval_route_supply(source, local_review)
+        terminal, = (uid for uid, unit in view.units.items() if unit["type_id"] == "terminal")
+        with patch.dict(view.units[terminal], entrained=True):
+            with self.assertRaisesRegex(ValueError, "needs current general funding"):
+                logistics.check_naval_route_supply(source, local_review)
+        motor_qm = place("motor_qm", relay)
+        dialog.record.click()
+        self.assertIn("Reviewed naval supply", dialog.feedback.text())
+        review = logistics.stock().naval_reviews["axis", port]
+        self.assertEqual(review["qm_hq"], hq)
+        self.assertEqual([(leg["kind"], leg["carrier"], leg["sp"]) for leg in review["mixed_qm_legs"]],
+                         [("asr", air_qm, "3"), ("qmsr", motor_qm, "5")])
+        self.assertTrue(view.undo_counter_action())
+        view.select_unit(None)
+        save = self.root / "naval-air-quartermaster-relay.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(logistics.stock().naval_reviews["axis", port], review)
+        logistics.check_naval_route_supply(port, review)
+        with patch.dict(view.units[motor_qm], active_face="back"):
+            with self.assertRaisesRegex(ValueError, "needs a live Quartermaster supply route"):
+                logistics.check_naval_route_supply(port, review)
+        fund(view, "germany", source, "air", proof)
+        self.assertEqual(AirReadiness(view, port).qm_supply("germany", source)["qm_id"], air_qm)
+
+        catalog["definitions"]["relay_escort"] = {**base, "counter_category": "Naval unit",
+            "naval": {"front": {"ship_type": "DD", "tactical_speed": "5", "protection": "4"}}}
+        catalog_path.write_text(json.dumps(catalog))
+        escort = place("relay_escort", port)
+        view.units[escort]["naval_aa_spent"] = 1
+        view.action_history["entries"][-1]["after"]["naval_aa_spent"] = 1
+        while view.movement_window()[2] not in TASK_GROUP_WINDOWS:
+            view.turn_state = advance_turn_state(view.turn_state)
+        NavalTaskGroups(view).form([escort], "Fixture port escort", 10, proof)
+        service = NavalPortService(view)
+        service.record(escort, "rearm_aa", facility="None", supplied=True, ruling=proof)
+        ready = view.units[escort]["naval_port_work"]["ready"]
+        while view.movement_window()[2] not in TASK_GROUP_WINDOWS or naval_segment(view.movement_window()) < ready:
+            view.turn_state = advance_turn_state(view.turn_state)
+        with patch.dict(view.units[motor_qm], active_face="back"):
+            with self.assertRaisesRegex(ValueError, "needs a live Quartermaster supply route"):
+                service.record(escort, "complete", facility="None", supplied=True, ruling=proof)
+        self.assertEqual(view.units[escort]["naval_aa_spent"], 1)
+        service.record(escort, "complete", facility="None", supplied=True, ruling=proof)
+        self.assertNotIn("naval_aa_spent", view.units[escort])
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.units[escort]["naval_aa_spent"], 1)
+        self.assertTrue(view.redo_counter_action())
+        self.assertNotIn("naval_aa_spent", view.units[escort])
+
+    def test_l02_air_readiness_uses_direct_air_quartermaster_route(self):
+        from game.supply_profiles import fund, record_profile
+
+        view = self.view
+        sites, _ = self.setup_rail_corridor()
+        self.rail_next_initial()
+        source, base_site = sites[-1], sites[-5]
+        view.map_definitions[source].update(settlement={"type": "Major City", "name": "Supply city"},
+                                            port={"type": "Large Port"})
+        catalog_path = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalog = json.loads(catalog_path.read_text())
+        base = catalog["definitions"]["same-type"]
+        catalog["definitions"]["aqm"] = {**base, "unit_type": "Air Quarter Master", "ground": {
+            "front": {"printed_rating": "OP", "capacity": "4 SP"}, "back": {"movement": "6"}}}
+        catalog["definitions"]["aircraft"] = {**base, "counter_category": "Air unit", "unit_size": "Squadron"}
+        catalog_path.write_text(json.dumps(catalog))
+        for site in (source, base_site):
+            AirbaseOperations(view, site).record("register", capacity=2, amount=0, ruling="Reviewed fixture airbase.")
+        view.selected_hex_key = source
+        qm = view.place_counter({"type_id": "aqm", "name": "Air Quartermaster", "image_path": str(self.image)})
+        proof = "Reviewed active Air Quartermaster at the funded terminal and receiving field."
+        record_profile(view, "germany", "axis", source, "qm", ruling=proof)
+        view.record_supply_logistics("germany", source, "receipt", lp_thirds=2)
+        fund(view, "germany", source, "general", proof)
+        readiness = AirReadiness(view, base_site)
+        with self.assertRaisesRegex(ValueError, "current air funding"):
+            readiness.qm_supply("germany", source)
+        fund(view, "germany", source, "air", proof)
+        view.selected_hex_key = base_site
+        plane = view.place_counter({"type_id": "aircraft", "name": "Ready aircraft", "image_path": str(self.image),
+                                    "category": "Air unit", "active_face": "front"},
+                                  opening_entry_id="air-qm-setup", setup_location=recorded_airbase(view, base_site)["base"])
+        while view.movement_window()[2] != "initial_air_and_naval_coop":
+            view.turn_state = advance_turn_state(view.turn_state)
+        readiness.record("axis", [plane], 2, 0, ruling=proof, supply_status="in_supply", rail_source=source)
+        saved = readiness.saved("axis")["qm_supply"]
+        self.assertEqual((saved["qm_id"], saved["range"], saved["distance"]), (qm, "6", 4))
+        self.assertEqual(saved["asr_path"], [list(source), list(base_site)])
+        prior = view.map_definitions[source]["settlement"]
+        view.map_definitions[source]["settlement"] = {"type": "Small Town"}
+        with self.assertRaisesRegex(ValueError, "verified Quartermaster supply route"):
+            readiness.qm_supply("germany", source)
+        view.map_definitions[source]["settlement"] = prior
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "direct-air-quartermaster-readiness.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(readiness.saved("axis")["qm_supply"], saved)
+
+    def test_l02_oslo_terminal_supplies_off_rail_ground_unit_after_exclusive_commitment(self):
+        from game.supply_graph import SupplyGraph
+        from game.supply_profiles import apply_trace, fund, record_profile, reserve_rail
+
+        view = self.view
+        sites, ids = self.setup_rail_corridor()
+        self.rail_next_initial()
+        oslo, rail_end = sites[-1], sites[-5]
+        off_rail = next(key for key, _ in view.movement_neighbors(rail_end, {}) if key not in sites)
+        view.map_definitions[off_rail] = {**view.map_definitions[rail_end]}
+        view.hexes[off_rail] = {**view.movement_hex_record(off_rail), "owner_side": "axis"}
+        for key in (*sites, off_rail):
+            view.map_definitions[key]["starting_nation"] = "Norway"
+        view.map_definitions[oslo].update(settlement={"name": "Oslo", "type": "Major City"})
+        view.map_definitions[rail_end].update(settlement={"name": "Other city", "type": "Major City"})
+        view.selected_hex_key = off_rail
+        recipient = self.place()
+        view.select_unit(recipient)
+        evidence = "Temporary Norwegian rail network and Oslo terminal under R16a 15.F.2."
+        RailWork(view).rule_network("reviewed:norway", "standard", sites, limit=10, grant_access=True, ruling=evidence)
+        with self.assertRaisesRegex(ValueError, "terminal at Oslo"):
+            record_profile(view, "germany", "axis", rail_end, "exception",
+                           exception="norway", objectives=[oslo], ruling=evidence)
+        record_profile(view, "germany", "axis", oslo, "exception",
+                       exception="norway", objectives=[oslo], ruling=evidence)
+        view.record_supply_logistics("germany", oslo, "receipt", lp_thirds=1)
+        fund(view, "germany", oslo, "general", evidence)
+        graph = SupplyGraph(view, recipient)
+        with self.assertRaisesRegex(ValueError, "Commit the route"):
+            graph.trace(oslo, "rsr_st", rail_end=rail_end, evidence=evidence)
+        reserve_rail(view, "germany", oslo, evidence)
+        capacity = CapacityLedger(RailNetwork(view).entries)
+        self.assertIn("exclusively to supply", capacity.reason(view.turn_state["game_turn"], "axis", "reviewed:norway", 1))
+        trace = apply_trace(graph, oslo, "rsr_st", (), rail_end=rail_end, status="General", ruling=evidence)
+        self.assertTrue(trace.found, trace.report)
+        self.assertEqual(trace.rail_path, tuple(reversed(sites[-5:])))
+        self.assertEqual(trace.path[-2:], (rail_end, off_rail))
+        self.assertEqual(view.ground_supply_status(view.units[recipient]), "General")
+        self.assertFalse(view.turn_state["rules_profile"]["options"].get("no_qm_overseas_supply", False))
+        with patch.dict(view.units[ids["terminal"]], entrained=True):
+            with self.assertRaisesRegex(ValueError, "emplaced ST"):
+                graph.trace(oslo, "rsr_st", rail_end=rail_end, evidence=evidence)
+        path = self.root / "oslo-supply.json"
+        view.save_campaign(path)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(path, self.root)
+        self.assertTrue(view.undo_counter_action())
+        self.assertIsNone(view.ground_supply_status(view.units[recipient]))
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.ground_supply_status(view.units[recipient]), "General")
+        with patch.dict(view.hexes[oslo], owner_side="allied"):
+            with self.assertRaisesRegex(ValueError, "friendly ownership"):
+                SupplyGraph(view, recipient).trace(oslo, "rsr_st", rail_end=rail_end, evidence=evidence)
+
+        swedish_rail = sites[-7:-5]
+        for key in swedish_rail:
+            view.map_definitions[key]["starting_nation"] = "Sweden"
+        view.selected_hex_key = swedish_rail[0]
+        swedish_recipient = self.place()
+        graph = SupplyGraph(view, swedish_recipient)
+        with self.assertRaisesRegex(ValueError, "after a recorded invasion"):
+            apply_trace(graph, oslo, "rsr_st", (), status="General", ruling=evidence)
+        for key in swedish_rail:
+            view.hexes[key]["owner_side"] = "allied"
+            TerritoryReview(view).apply("zoi", [key], "axis", ruling="Fixture occupation following reviewed Axis invasion of Sweden.")
+        extended = apply_trace(graph, oslo, "rsr_st", (), status="General", ruling=evidence)
+        self.assertTrue(extended.found, extended.report)
+        self.assertEqual(extended.rail_path[-2:], tuple(reversed(swedish_rail)))
+        self.assertTrue(view.undo_counter_action())
+        view.save_campaign(path)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(path, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.ground_supply_status(view.units[swedish_recipient]), "General")
+
+    def test_l02_italian_east_africa_uses_both_named_rail_networks(self):
+        from game.supply_graph import SupplyGraph
+        from game.supply_profiles import apply_trace, record_profile, reserve_rail
+
+        view = self.view
+        sites, _ = self.setup_rail_corridor()
+        self.rail_next_initial()
+        massawa, addis_ababa, asmara = sites[0], sites[6], sites[12]
+        for key, name in ((massawa, "Massawa"), (addis_ababa, "Addis Ababa"), (asmara, "Asmara")):
+            view.map_definitions[key]["settlement"] = {"name": name, "type": "Major City"}
+        for segment in view.transport_segments.values():
+            segment["type"] = "Low Capacity Railway"
+        del view.transport_segments[5], view.transport_segments[11]
+        catalog_path = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalog = json.loads(catalog_path.read_text())
+        catalog["definitions"]["italian"] = {**catalog["definitions"]["same-type"], "nationality": "Italy"}
+        for role in ("Army", "Corps"):
+            catalog["definitions"][role] = {**catalog["definitions"]["italian"], "unit_type": f"{role} HQ"}
+        catalog_path.write_text(json.dumps(catalog))
+        view.selected_hex_key = sites[1]
+        recipient = view.place_counter({"type_id": "italian", "name": "Massawa fixture recipient", "image_path": str(self.image)})
+        view.select_unit(recipient)
+        rail = RailWork(view)
+        evidence = "Temporary Italian East Africa rail evidence under R16a 15.F.4.a."
+        for name, group in (("Massawa", sites[:6]), ("Addis Ababa", sites[6:12]), ("Asmara", sites[12:])):
+            rail.rule_network(f"reviewed:{name}", "standard", group, limit=4, grant_access=True, ruling=evidence)
+        record_profile(view, "italy", "axis", massawa, "exception", ruling=evidence,
+                       exception="aoi", objectives=[massawa, addis_ababa, asmara])
+        reserve_rail(view, "italy", massawa, evidence, gauge="standard")
+        reserve_rail(view, "italy", massawa, evidence, gauge="standard", network_site=asmara)
+        graph = SupplyGraph(view, recipient)
+        options = {"status": "General", "ruling": evidence, "rail_gauge": "standard"}
+        with self.assertRaisesRegex(ValueError, "both the Massawa and Addis Ababa"):
+            apply_trace(graph, massawa, "rsr_local", (), **options)
+        reserve_rail(view, "italy", massawa, evidence, gauge="standard", network_site=addis_ababa)
+        trace = apply_trace(graph, massawa, "rsr_local", (), **options)
+        self.assertTrue(trace.found, trace.report)
+        self.assertEqual(trace.rail_path, (massawa, sites[1]))
+        view.selected_hex_key = sites[7]
+        other = view.place_counter({"type_id": "italian", "name": "Addis fixture recipient", "image_path": str(self.image)})
+        trace = apply_trace(SupplyGraph(view, other), massawa, "rsr_local", (), **options)
+        self.assertTrue(trace.found, trace.report)
+        self.assertEqual(trace.rail_path, (addis_ababa, sites[7]))
+
+        army_site = sites[2]
+        corps_site = next(site for site, _ in view.movement_neighbors(army_site, {}) if site not in sites)
+        self.review_attack_fixture(corps_site, army_site)
+        view.map_definitions[corps_site]["transport_review_status"] = "Verified"
+        view.hexes[corps_site] = {**view.movement_hex_record(corps_site), "owner_side": "axis"}
+        view.selected_hex_key = army_site
+        army = view.place_counter({"type_id": "Army", "name": "Italian Army HQ", "image_path": str(self.image)})
+        view.selected_hex_key = corps_site
+        corps = view.place_counter({"type_id": "Corps", "name": "Italian Corps HQ", "image_path": str(self.image)})
+        inland = view.place_counter({"type_id": "italian", "name": "Off-rail recipient", "image_path": str(self.image)})
+        trace = apply_trace(SupplyGraph(view, inland), massawa, "rsr_local", (army, corps), **options)
+        self.assertTrue(trace.found, trace.report)
+        self.assertEqual(trace.rail_path, tuple(sites[:3]))
+        self.assertEqual(trace.path[-1], corps_site)
+        self.assertTrue(view.undo_counter_action())
+        view.select_unit(None)
+        save = self.root / "aoi-regional-networks.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        for uid in (recipient, other, inland):
+            self.assertEqual(view.ground_supply_status(view.units[uid]), "General")
+
+    def test_l02_assam_profile_requires_a_named_source_and_live_low_capacity_corridor(self):
+        from game.supply_graph import SupplyGraph
+        from game.supply_graph_dialog import SupplyProfileDialog
+        from game.supply_profiles import apply_trace, profile_at, record_profile, reserve_rail
+
+        view = self.view
+        sites, ids = self.setup_rail_corridor()
+        self.rail_next_initial()
+        calcutta, dhaka, assam = sites[0], sites[6], sites[5]
+        for site, name in ((calcutta, "Calcutta"), (dhaka, "Dhaka"), (assam, "Assam endpoint")):
+            view.map_definitions[site]["settlement"] = {"name": name, "type": "Major City"}
+        for index in range(5):
+            view.transport_segments[index]["type"] = "Low Capacity Railway"
+        evidence = "Synthetic Assam railway and printed endpoints under R16a 15.F.4.k."
+        with self.assertRaisesRegex(ValueError, "Calcutta or Dhaka"):
+            record_profile(view, "germany", "axis", sites[2], "exception", ruling=evidence,
+                           exception="india", objectives=[assam])
+        with self.assertRaisesRegex(ValueError, "endpoint in the Assam corridor"):
+            record_profile(view, "germany", "axis", calcutta, "exception", ruling=evidence,
+                           exception="india", objectives=[dhaka])
+
+        dialog = SupplyProfileDialog(view, self.window, source=calcutta, nation="Germany")
+        self.addCleanup(dialog.close)
+        dialog.system.setCurrentIndex(dialog.system.findData("exception"))
+        dialog.exception.setCurrentIndex(dialog.exception.findData("india"))
+        dialog.objectives.setText(view.mapped_hex_reference(assam))
+        dialog.ruling.setText(evidence)
+        dialog.save_profile()
+        profile = profile_at(view, "germany", calcutta)
+        self.assertIsNotNone(profile, dialog.status.text())
+        self.assertEqual(profile["payload"]["objectives"], [list(assam)])
+        recipient = ids["breaker"]
+        graph = SupplyGraph(view, recipient)
+        with self.assertRaisesRegex(ValueError, "General Supply only"):
+            graph.trace(calcutta, "rsr_local", status="Offensive", evidence=evidence)
+        with self.assertRaisesRegex(ValueError, "Commit the route"):
+            apply_trace(graph, calcutta, "rsr_local", (), status="General", ruling=evidence)
+        reserve_rail(view, "germany", calcutta, evidence)
+        self.assertIn("exclusively to supply", CapacityLedger(RailNetwork(view).entries).reason(
+            view.turn_state["game_turn"], "axis", "germany", 1))
+        trace = apply_trace(graph, calcutta, "rsr_local", (), status="General", ruling=evidence)
+        self.assertTrue(trace.found, trace.report)
+        self.assertEqual(trace.rail_path, tuple(sites[:3]))
+        self.assertTrue(view.undo_counter_action())
+        view.select_unit(None)
+        save = self.root / "assam-regional-network.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.ground_supply_status(view.units[recipient]), "General")
+
+        view.transport_segments[4]["type"] = "High Capacity Railway"
+        with self.assertRaisesRegex(ValueError, "reserved low-capacity railway"):
+            apply_trace(SupplyGraph(view, recipient), calcutta, "rsr_local", (), status="General", ruling=evidence)
+
+    def test_l02_regional_city_pair_must_be_connected_to_the_other_qualifying_city(self):
+        from game.supply_graph import SupplyGraph
+        from game.supply_profiles import apply_trace, record_profile, reserve_rail
+
+        view = self.view
+        sites, ids = self.setup_rail_corridor()
+        self.rail_next_initial()
+        source, town, peer = sites[1], sites[2], sites[4]
+        settlements = {source: {"name": "West City", "type": "Major City"},
+                       town: {"name": "Intermediate Town", "type": "Large Town"},
+                       peer: {"name": "East City", "type": "Major City"}}
+        for site, settlement in settlements.items():
+            view.map_definitions[site]["settlement"] = settlement
+        disconnected = view.transport_segments.pop(3)
+        evidence = "Synthetic paired-city regional rail route under R16a 15.F.4.b and i."
+        options = {"ruling": evidence, "objectives": [source, town, peer]}
+        for provision in ("north_africa", "vietnam"):
+            with self.assertRaisesRegex(ValueError, "operating friendly rail connection"):
+                record_profile(view, "germany", "axis", source, "exception", exception=provision, **options)
+
+        view.transport_segments[3] = disconnected
+        view.map_definitions[peer]["settlement"] = {"name": "West City", "type": "Major City"}
+        with self.assertRaisesRegex(ValueError, "two qualifying rail-linked cities"):
+            record_profile(view, "germany", "axis", source, "exception", exception="north_africa", **options)
+        view.map_definitions[peer]["settlement"] = {"name": "East City", "type": "Small City"}
+        with self.assertRaisesRegex(ValueError, "two qualifying rail-linked cities"):
+            record_profile(view, "germany", "axis", source, "exception", exception="vietnam", **options)
+        record_profile(view, "germany", "axis", source, "exception", exception="north_africa", **options)
+        view.map_definitions[peer]["settlement"] = settlements[peer]
+        record_profile(view, "germany", "axis", source, "exception", exception="vietnam", **options)
+        reserve_rail(view, "germany", source, evidence)
+        recipient = ids["breaker"]
+        trace = apply_trace(SupplyGraph(view, recipient), source, "rsr_local", (), status="General", ruling=evidence)
+        self.assertTrue(trace.found, trace.report)
+        self.assertEqual(trace.rail_path, (source, town))
+        self.assertTrue(view.undo_counter_action())
+        view.select_unit(None)
+        save = self.root / "regional-connected-qualifying-cities.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.ground_supply_status(view.units[recipient]), "General")
+        del view.transport_segments[3]
+        with self.assertRaisesRegex(ValueError, "operating friendly rail connection"):
+            SupplyGraph(view, recipient).trace(source, "rsr_local", evidence=evidence)
+
+    def test_l02_sumatra_allows_separate_working_yards_while_java_requires_a_connection(self):
+        from game.supply_graph import SupplyGraph
+        from game.supply_profiles import apply_trace, record_profile, reserve_rail
+
+        view = self.view
+        sites, ids = self.setup_rail_corridor()
+        self.rail_next_initial()
+        west, east = sites[1], sites[6]
+        view.map_definitions[west]["settlement"] = {"name": "Western yard", "type": "Small City"}
+        view.map_definitions[east]["settlement"] = {"name": "Eastern yard", "type": "Small City"}
+        connection = view.transport_segments.pop(4)
+        evidence = "Two temporary island yards and their rail links under R16a 15.F.4.g."
+        options = {"ruling": evidence, "objectives": [west, east]}
+        with self.assertRaisesRegex(ValueError, "operating friendly rail connection"):
+            record_profile(view, "germany", "axis", west, "exception", exception="java", **options)
+        view.transport_segments[4] = connection
+        record_profile(view, "germany", "axis", west, "exception", exception="java", **options)
+        del view.transport_segments[4]
+        view.map_definitions[east]["settlement"]["type"] = "Large Town"
+        with self.assertRaisesRegex(ValueError, "two reviewed, functioning rail marshalling yards"):
+            record_profile(view, "germany", "axis", west, "exception", exception="sumatra", **options)
+        view.map_definitions[east]["settlement"]["type"] = "Small City"
+        record_profile(view, "germany", "axis", west, "exception", exception="sumatra", **options)
+
+        reserve_rail(view, "germany", west, evidence)
+        recipient = ids["breaker"]
+        trace = apply_trace(SupplyGraph(view, recipient), west, "rsr_local", (), status="General", ruling=evidence)
+        self.assertTrue(trace.found, trace.report)
+        self.assertEqual(trace.rail_path, (west, sites[2]))
+        self.assertTrue(view.undo_counter_action())
+        view.select_unit(None)
+        save = self.root / "island-rail-supply.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.ground_supply_status(view.units[recipient]), "General")
+
+    def test_l02_named_regional_city_ownership_profiles_supply_units_on_reserved_rail(self):
+        from game.supply_graph import SupplyGraph
+        from game.supply_profiles import apply_trace, record_profile, reserve_rail
+
+        view = self.view
+        sites, _ = self.setup_rail_corridor()
+        self.rail_next_initial()
+        profiles = (("malaya", "Kuala Lumpur", "Singapore"), ("thailand", "Bangkok", "Chiang Mai"),
+                    ("cambodia", "Phnom Penh", "Sihanoukville"), ("ceylon", "Trincomalee", "Colombo"),
+                    ("libya", "Tripoli", "Benghazi"))
+        recipients = []
+        territory = TerritoryReview(view)
+        for index, (provision, first, second) in enumerate(profiles):
+            with self.subTest(provision=provision):
+                group = sites[1 + index * 4:5 + index * 4]
+                source, peer = group[0], group[-1]
+                view.map_definitions[source]["settlement"] = {"name": first, "type": "Major City"}
+                view.map_definitions[peer]["settlement"] = {"name": second, "type": "Major City"}
+                view.selected_hex_key = group[1]
+                uid = self.place()
+                view.select_unit(uid)
+                recipients.append(uid)
+                evidence = f"Synthetic {provision} rail profile and printed objectives under R16a 15.F."
+                RailWork(view).rule_network(f"reviewed:{provision}", "standard", group, limit=4, grant_access=True, ruling=evidence)
+                territory.apply("zoi", [peer], "allied", ruling="Temporary fixture loses the second named city.")
+                options = {"ruling": evidence, "exception": provision, "objectives": [source, peer]}
+                if provision != "libya":
+                    with self.assertRaisesRegex(ValueError, "ownership requirement"):
+                        record_profile(view, "germany", "axis", source, "exception", **options)
+                    self.assertTrue(view.undo_counter_action())
+                record_profile(view, "germany", "axis", source, "exception", **options)
+                reserve_rail(view, "germany", source, evidence)
+                trace = apply_trace(SupplyGraph(view, uid), source, "rsr_local", (), status="General", ruling=evidence)
+                self.assertTrue(trace.found, trace.report)
+                self.assertEqual(trace.rail_path, tuple(group[:2]))
+
+        self.assertTrue(view.undo_counter_action())
+        view.select_unit(None)
+        save = self.root / "regional-named-city-ownership.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual([view.ground_supply_status(view.units[uid]) for uid in recipients], ["General"] * len(profiles))
+
+    def test_l02_burma_city_control_and_japanese_transfer_use_distinct_eligibility(self):
+        from game.supply_graph import SupplyGraph
+        from game.supply_profiles import apply_trace, record_profile, reserve_rail
+        from rules.sides import default_setup
+
+        view = self.view
+        sites, _ = self.setup_rail_corridor()
+        self.rail_next_initial()
+        view.player_setup = default_setup([*view.player_setup["nations"], {"nation_id": "japan", "name": "Japan", "allegiance": "axis"}])
+        evidence = "Temporary Burma rail fixture under R16a 15.F.4.e."
+        source, city = sites[1], sites[4]
+        for site, name in ((source, "Rangoon"), (city, "Mandalay")):
+            view.map_definitions[site]["settlement"] = {"name": name, "type": "Major City"}
+        options = {"exception": "burma", "ruling": evidence}
+        with self.assertRaisesRegex(ValueError, "Only the Allies and Japan"):
+            record_profile(view, "germany", "axis", source, "exception", objectives=[source, city], **options)
+        for transfer in (None, 2):
+            with self.assertRaisesRegex(ValueError, "three-point transfer"):
+                record_profile(view, "japan", "axis", source, "exception", java_transfer=transfer, **options)
+
+        view.hexes[source]["owner_side"] = "allied"
+        with self.assertRaisesRegex(ValueError, "ownership requirement"):
+            record_profile(view, "soviet union", "allied", source, "exception", objectives=[source, city], **options)
+        view.hexes[city]["owner_side"] = "allied"
+        record_profile(view, "soviet union", "allied", source, "exception", objectives=[source, city], **options)
+        view.hexes[source]["owner_side"] = "axis"
+        self.assertEqual(view.hexes[city]["owner_side"], "allied")
+
+        catalog_path = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalog = json.loads(catalog_path.read_text())
+        catalog["definitions"]["japanese"] = {**catalog["definitions"]["same-type"], "nationality": "Japan"}
+        catalog_path.write_text(json.dumps(catalog))
+        view.selected_hex_key = sites[2]
+        uid = view.place_counter({"type_id": "japanese", "name": "Burma fixture recipient", "image_path": str(self.image)})
+        view.select_unit(uid)
+        RailWork(view).rule_network("reviewed:Burma", "standard", sites[1:4], limit=3, grant_access=True, ruling=evidence)
+        record_profile(view, "japan", "axis", source, "exception", java_transfer=3, **options)
+        reserve_rail(view, "japan", source, evidence, gauge="standard")
+        trace = apply_trace(SupplyGraph(view, uid), source, "rsr_local", (), status="General", ruling=evidence, rail_gauge="standard")
+        self.assertTrue(trace.found, trace.report)
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "burma-regional-networks.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.ground_supply_status(view.units[uid]), "General")
+
+    def test_l02_british_regional_rail_needs_a_funded_terminal_and_reaches_off_rail_units(self):
+        from game.supply_graph import SupplyGraph
+        from game.supply_profiles import apply_trace, fund, record_profile, reserve_rail
+
+        view = self.view
+        sites, _ = self.setup_rail_corridor()
+        self.rail_next_initial()
+        while phasing_side(view.turn_state) != "allied" or view.movement_window()[2] != "initial_supply_and_events":
+            view.turn_state = advance_turn_state(view.turn_state)
+        path = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalog = json.loads(path.read_text())
+        for key in ("same-type", "terminal"):
+            catalog["definitions"][f"british:{key}"] = {**catalog["definitions"][key], "nationality": "United Kingdom"}
+        path.write_text(json.dumps(catalog))
+        recipients = []
+        for provision, group in (("egypt", sites[4:9]), ("east_africa", sites[11:16])):
+            with self.subTest(provision=provision):
+                source, destination = group[0], group[-2]
+                off_rail = next(site for site, _ in view.movement_neighbors(destination, {}) if site not in sites)
+                self.review_attack_fixture(off_rail, destination)
+                view.map_definitions[off_rail]["transport_review_status"] = "Verified"
+                view.hexes[off_rail] = view.movement_hex_record(off_rail)
+                for site in (*group, off_rail):
+                    view.hexes[site]["owner_side"] = "allied"
+                    view.map_definitions[site]["starting_nation"] = "United Kingdom"
+                evidence = f"Synthetic British terminal and {provision} railway under R16a 15.F.4.c–d."
+                view.selected_hex_key = off_rail
+                uid = view.place_counter({"type_id": "british:same-type", "name": "Off-rail recipient", "image_path": str(self.image)})
+                view.select_unit(uid)
+                recipients.append(uid)
+                RailWork(view).rule_network(f"reviewed:{provision}", "standard", group, limit=4, grant_access=True, ruling=evidence)
+                record_profile(view, "united kingdom", "allied", source, "exception", ruling=evidence, exception=provision)
+                reserve_rail(view, "united kingdom", source, evidence, gauge="standard")
+                options = {"rail_end": destination, "rail_gauge": "standard", "status": "General", "ruling": evidence}
+                graph = SupplyGraph(view, uid)
+                with self.assertRaisesRegex(ValueError, "emplaced ST"):
+                    apply_trace(graph, source, "rsr_st", (), **options)
+                view.selected_hex_key = source
+                view.place_counter({"type_id": "british:terminal", "name": "Regional British ST", "image_path": str(self.image)})
+                with self.assertRaisesRegex(ValueError, "Record ⅓ LP for General Supply"):
+                    apply_trace(graph, source, "rsr_st", (), **options)
+                view.record_supply_logistics("united kingdom", source, "receipt", lp_thirds=1)
+                fund(view, "united kingdom", source, "general", evidence)
+                trace = apply_trace(graph, source, "rsr_st", (), **options)
+                self.assertTrue(trace.found, trace.report)
+                self.assertEqual(trace.path[-2:], (destination, off_rail))
+
+        self.assertTrue(view.undo_counter_action())
+        view.select_unit(None)
+        save = self.root / "british-regional-terminals.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual([view.ground_supply_status(view.units[uid]) for uid in recipients], ["General", "General"])
+
+    def test_l02_regional_committed_rail_extends_to_naval_and_air_services(self):
+        from game.air_transfer import AirMission
+        from game.resource_logistics import ResourceLogistics
+        from game.supply_profiles import fund, record_profile, reserve_rail
+
+        view = self.view
+        sites, _ = self.setup_rail_corridor()
+        self.rail_next_initial()
+        source, relay = sites[-1], sites[-5]
+        port = next(site for site, _ in view.movement_neighbors(relay, {}) if site not in sites)
+        self.review_attack_fixture(port, relay)
+        self.review_attack_fixture(relay, port)
+        view.hexes[port] = {**view.movement_hex_record(port), "owner_side": "axis"}
+        view.map_definitions[port].update(surface="Land", transport_review_status="Verified",
+                                         port={"type": "General Port", "facilities": "Present"})
+        catalog_path = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalog = json.loads(catalog_path.read_text())
+        base = catalog["definitions"]["same-type"]
+        catalog["definitions"].update(
+            qm={**base, "unit_type": "Quarter Master", "ground": {
+                "front": {"printed_rating": "OP", "capacity": "10 SP"}, "back": {"movement": "4"}}},
+            hq={**base, "unit_type": "Army HQ"},
+            aircraft={**base, "counter_category": "Air unit", "unit_size": "Squadron"},
+        )
+        catalog_path.write_text(json.dumps(catalog))
+        ids = {}
+        for role, site in (("qm", relay), ("hq", port)):
+            view.selected_hex_key = site
+            ids[role] = view.place_counter({"type_id": role, "name": role, "image_path": str(self.image)})
+        proof = "Reviewed the regional high-capacity railway and inland Quartermaster link (R16a 15.F.1 and 15.M)."
+        profile = record_profile(view, "germany", "axis", source, "exception", exception="east_prussia", ruling=proof)
+        view.record_supply_logistics("germany", source, "receipt", lp_thirds=2)
+        fund(view, "germany", source, "general", proof)
+        fund(view, "germany", source, "air", proof)
+        logistics = ResourceLogistics(view)
+        self.assertEqual(logistics.overseas_qm_route(profile, port), {})
+        reserve_rail(view, "germany", source, proof, gauge="standard")
+        logistics.naval_supply("germany", port, proof, supplied=True, system="overseas", source=source)
+        review = logistics.stock().naval_reviews["axis", port]
+        self.assertEqual(review["qm_id"], ids["qm"])
+        legs = review["mixed_qm_legs"]
+        self.assertEqual([leg["kind"] for leg in legs], ["rsr", "qmsr"])
+        self.assertEqual(legs[0]["path"], [list(site) for site in reversed(sites[-5:])])
+        self.assertEqual(legs[0]["gauge"], "standard")
+        original_tracks = dict(view.transport_segments)
+        view.transport_segments.pop(len(sites) - 2)
+        with self.assertRaisesRegex(ValueError, "needs a live Quartermaster"):
+            logistics.check_naval_route_supply(port, review)
+        view.transport_segments.update(original_tracks)
+        logistics.check_naval_route_supply(port, review)
+        AirbaseOperations(view, port).record("register", capacity=1, amount=0, ruling="Airbase at the receiving port.")
+        view.selected_hex_key = port
+        aircraft = view.place_counter({"type_id": "aircraft", "name": "Regional route aircraft", "category": "Air unit",
+                                       "active_face": "front", "image_path": str(self.image)},
+                                      opening_entry_id="regional-route-air", setup_location=recorded_airbase(view, port)["base"])
+        while view.movement_window()[2] != "initial_air_and_naval_coop":
+            view.turn_state = advance_turn_state(view.turn_state)
+        readiness = AirReadiness(view, port)
+        readiness.record("axis", [aircraft], 1, 0, ruling=proof, supply_status="in_supply", rail_source=source)
+        self.assertEqual(readiness.saved("axis")["qm_supply"]["mixed_qm_legs"], legs)
+        AirMission(view).check_launch_capacity(port, "axis", [aircraft])
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "regional-rail-readiness.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(readiness.saved("axis")["qm_supply"]["mixed_qm_legs"], legs)
+
     def test_no_qm_remote_port_supply_requires_a_live_reserved_rail_route(self):
         from game.naval_port_service import NavalPortService
         from game.resource_logistics import ResourceLogistics
         from game.supply_profiles import fund, record_profile, reserve_rail
+        from rules.naval_task_groups import naval_segment
 
         view = self.view
         sites, _ = self.setup_rail_corridor()
@@ -18932,6 +26773,23 @@ class CounterMechanicsTests(unittest.TestCase):
             groups.refuel(group, facility="None", supplied=True, ruling=proof, full_fuel=20, fuel_points=1)
         view.transport_segments[cut_edge] = segment
         service.record(escort, "rearm_aa", facility="None", supplied=True, ruling=proof)
+        ready = view.units[escort]["naval_port_work"]["ready"]
+        while view.movement_window()[2] not in TASK_GROUP_WINDOWS or naval_segment(view.movement_window()) < ready:
+            view.turn_state = advance_turn_state(view.turn_state)
+        view.transport_segments.pop(cut_edge)
+        with self.assertRaisesRegex(ValueError, "needs a verified RSR"):
+            service.record(escort, "complete", facility="None", supplied=True, ruling=proof)
+        self.assertIn("naval_port_work", view.units[escort])
+        view.transport_segments[cut_edge] = segment
+        service.record(escort, "complete", facility="None", supplied=True, ruling=proof)
+        self.assertNotIn("naval_aa_spent", view.units[escort])
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "overseas-port-service-resumption.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertNotIn("naval_aa_spent", view.units[escort])
 
     def test_supply_profiles_no_qm_ferry_applies_overextension_and_damage(self):
         from game.supply_graph import SupplyGraph
@@ -18984,7 +26842,7 @@ class CounterMechanicsTests(unittest.TestCase):
         sites, _ = self.setup_rail_corridor()
         self.rail_next_initial()
         source, destination = sites[-1], sites[-4]
-        view.map_definitions[source]["port"] = {"type": "Large Port"}
+        view.map_definitions[source].update(port={"type": "Large Port"}, settlement={"type": "Small City"})
         catalog_path = self.root / "assets" / "counters" / "unit_definitions.json"
         catalog = json.loads(catalog_path.read_text())
         catalog["definitions"]["aqm"] = {**catalog["definitions"]["same-type"], "unit_type": "Air Quarter Master", "ground": {
@@ -19013,6 +26871,1696 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertEqual(combat_credit(losses, "air_supply_half", "3", "1", disposition)["infantry"], Fraction(1, 6))
         full = combat_credit(losses, "air_supply_base", "3", "1", disposition)
         self.assertEqual((full["infantry"], full["armour"]), (Fraction(1, 3), 0))
+
+    def test_l04_air_quartermaster_uses_double_lift_only_within_half_radius(self):
+        from game.air_transfer import AirMission
+        from game.supply_graph import SupplyGraph
+        from game.supply_graph_dialog import SupplyRouteDialog
+        from game.supply_profiles import apply_trace, fund, record_profile
+
+        view = self.view
+        sites, _ = self.setup_rail_corridor()
+        self.rail_next_initial()
+        source = sites[-1]
+        view.map_definitions[source].update(port={"type": "Large Port"}, settlement={"type": "Small City"})
+        definitions = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalogue = json.loads(definitions.read_text())
+        catalogue["definitions"]["aqm"] = {**catalogue["definitions"]["same-type"], "nationality": "Italy", "unit_type": "Air Quarter Master", "ground": {
+            "front": {"printed_rating": "OP", "capacity": "6 SP"}, "back": {"movement": "10"}}}
+        definitions.write_text(json.dumps(catalogue))
+        AirbaseOperations(view, source).record("register", capacity=2, amount=0, ruling="Reviewed two-point operating runway.")
+        view.selected_hex_key = source
+        aqm = view.place_counter({"type_id": "aqm", "name": "Six-SP Air Quartermaster", "image_path": str(self.image)})
+        units = {}
+        for distance in (1, 3, 4, 5, 11):
+            view.selected_hex_key = sites[-1 - distance]
+            units[distance] = self.place()
+        proof = "Reviewed Air QM at a fixture airbase with a printed radius of ten."
+        record_profile(view, "germany", "axis", source, "qm", ruling=proof)
+        view.record_supply_logistics("germany", source, "receipt", lp_thirds=1)
+        fund(view, "germany", source, "general", proof)
+
+        def deliver(distance):
+            return apply_trace(SupplyGraph(view, units[distance]), source, "asr", (), qm_id=aqm,
+                               status="General", ruling=proof)
+
+        with patch.object(AirMission, "airbases", return_value={source: {}}):
+            dialog = SupplyRouteDialog(view, units[1], source, None, self.window)
+            self.addCleanup(dialog.close)
+            dialog.mode.setCurrentIndex(dialog.mode.findData("asr"))
+            dialog.special_qm.setCurrentIndex(dialog.special_qm.findData(aqm))
+            dialog.evidence.setText(proof)
+            dialog.trace()
+            self.assertTrue(dialog.post.isEnabled(), dialog.report.toPlainText())
+            self.assertIn("flies 1 of 10 hexes", dialog.report.toPlainText())
+            dialog.post.click()
+            self.assertEqual(view.ground_supply_status(view.units[units[1]]), "E1")
+            for distance in (3, 4):
+                trace = deliver(distance)
+                self.assertEqual(trace.profile_use["air_qm_legs"][aqm], {"range": "10", "distance": distance})
+                self.assertEqual(trace.profile_use["qm_limits"][aqm], "2")
+            with self.assertRaisesRegex(ValueError, "lacks remaining stacking-point capacity"):
+                deliver(5)
+            with self.assertRaisesRegex(ValueError, "within its ASR"):
+                deliver(11)
+            self.assertTrue(view.undo_counter_action())
+            view.select_unit(None)
+            save = self.root / "air-qm-radius-allowance.json"
+            view.save_campaign(save)
+            with patch.object(view, "load_campaign", side_effect=self.load_maps):
+                view.load_campaign_save(save, self.root)
+            self.assertTrue(view.redo_counter_action())
+            self.assertEqual(view.ground_supply_status(view.units[units[4]]), "E1")
+            with self.assertRaisesRegex(ValueError, "lacks remaining stacking-point capacity"):
+                deliver(5)
+            self.assertTrue(view.undo_counter_action())
+            self.assertTrue(view.undo_counter_action())
+            self.assertEqual(deliver(5).status, "E1")
+            with self.assertRaisesRegex(ValueError, "lacks remaining stacking-point capacity"):
+                deliver(3)
+            self.assertTrue(view.undo_counter_action())
+            AirbaseOperations(view, source).record("damage", capacity=2, amount=1, ruling="Reviewed runway hit.")
+            self.assertEqual(deliver(3).profile_use["qm_limits"][aqm], "2")
+            self.assertEqual(deliver(4).profile_use["qm_limits"][aqm], "2")
+            with self.assertRaisesRegex(ValueError, "lacks remaining stacking-point capacity"):
+                deliver(5)
+
+    def test_l04_air_quartermaster_assigns_and_releases_real_transports(self):
+        from game.air_quartermaster import AirQuartermasters
+        from game.air_transfer import AirTransfer
+        from game.history_panel import HistoryPanel
+        from game.movement_sequence import record_order
+        from game.supply_graph import SupplyGraph
+        from game.supply_profiles import apply_trace, fund, record_profile
+        from game.turn_handoff import review_end
+        from game.turn_handoff_dialog import AirQuartermasterDialog
+        from rules.air_quartermaster import held_by
+
+        view = self.view
+        sites, _ = self.setup_rail_corridor()
+        site, destination = sites[-1], sites[-3]
+        view.map_definitions[site].update(settlement={"type": "Major City"}, port={"type": "Large Port"})
+        view.map_definitions[destination].update(settlement={"type": "Major City"})
+        path = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalogue = json.loads(path.read_text())
+        ground = {**catalogue["definitions"]["same-type"], "nationality": "Italy"}
+        catalogue["definitions"]["aqm"] = {**ground, "unit_type": "Air Quarter Master", "ground": {
+            "front": {"capacity": "4 SP", "printed_rating": "OP"}, "back": {"movement": "8"}}}
+        for type_id, reach in (("loft", "8"), ("short", "7")):
+            catalogue["definitions"][type_id] = {**ground, "counter_category": "Air unit", "unit_size": "Wing",
+                "aircraft": {"front": {"aircraft_type_code": "T", "range": reach, "capacity_code": "2*"}}}
+        path.write_text(json.dumps(catalogue))
+        proof = "Reviewed fixture transports at the printed port and airbase."
+        AirbaseOperations(view, site).record("register", capacity=4, amount=0, ruling=proof)
+        AirbaseOperations(view, destination).record("register", capacity=4, amount=0, ruling=proof)
+        base = recorded_airbase(view, site)["base"]
+        view.selected_hex_key = site
+        marker = view.place_counter({"type_id": "aqm", "name": "Fixture Air QM", "image_path": str(self.image)})
+        ids = {}
+        for type_id in ("loft", "short"):
+            ids[type_id] = view.place_counter({"type_id": type_id, "category": "Air unit", "active_face": "front",
+                                              "name": type_id, "image_path": str(self.image)},
+                                             opening_entry_id=type_id, setup_location=base)
+        view.selected_hex_key = sites[-5]
+        recipient = self.place()
+        model = AirQuartermasters(view)
+        with self.assertRaisesRegex(ValueError, "during Air Return"):
+            model.record(marker, site, aircraft=[ids["loft"]], ruling=proof)
+
+        def advance():
+            phase = view.movement_window()[2]
+            if phase == "end_player_turn":
+                review_end(view, proof)
+            if phase == "initial_supply_and_events" and view.ground_supply_status(view.units[recipient]) == "E1":
+                view.review_ground_supply(recipient, "General")
+            if phase == "initial_air_and_naval_coop":
+                ready = [uid for uid in ids.values() if view.units[uid]["hex_key"] == site]
+                AirReadiness(view, site).record("axis", ready, 4, 0, ruling=proof)
+            self.advance_reviewed_fixture()
+
+        while view.movement_window()[2] != "air_return":
+            advance()
+        with self.assertRaisesRegex(ValueError, "printed range"):
+            model.record(marker, site, aircraft=[ids["short"]], ruling=proof)
+
+        dialog = AirQuartermasterDialog(view, self.window)
+        self.addCleanup(dialog.close)
+        self.assertEqual(dialog.transports.count(), 1)
+        dialog.transports.item(0).setSelected(True)
+        dialog.ruling.setText(proof)
+        dialog.post.click()
+        self.assertTrue(held_by(view.units[ids["loft"]], marker), dialog.status.text())
+        details = HistoryPanel.event_details(view.action_history["entries"][-1])
+        self.assertIn("Available from Game Turn 2.", details)
+        self.assertIn("loft · 5/2 SP", details)
+        self.assertEqual(view.units[ids["short"]]["hex_key"], site)
+        graph = SupplyGraph(view, marker)
+        self.assertFalse(graph.operational(graph.element(marker)))
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.units[ids["loft"]]["hex_key"], site)
+        save = self.root / "air-qm-assignment.json"
+        view.select_unit(None)
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertTrue(held_by(view.units[ids["loft"]], marker))
+        while view.movement_window()[0] == 1:
+            advance()
+        graph = SupplyGraph(view, marker)
+        qm = graph.element(marker)
+        self.assertTrue(graph.operational(qm))
+        self.assertEqual(qm[2]["assigned_lift"], Fraction(5, 2))
+        self.assertEqual(graph.qm_limit(qm, proof), Fraction(5, 2))
+        view.roll_turn_weather(manual_faces=[5, 1])
+        advance()
+        record_profile(view, "germany", "axis", site, "qm", ruling=proof)
+        view.record_supply_logistics("germany", site, "receipt", lp_thirds=1)
+        fund(view, "germany", site, "general", proof)
+        posted = apply_trace(SupplyGraph(view, recipient), site, "asr", (), qm_id=marker,
+                             status="General", ruling=proof)
+        self.assertEqual(posted.profile_use["qm_limits"][marker], "5/2")
+        while view.movement_window()[2] != "air_return":
+            advance()
+        AirQuartermasters(view).record(marker, site, release=True, ruling=proof)
+        self.assertTrue(held_by(view.units[marker], marker))
+        self.assertEqual(view.units[ids["loft"]]["hex_key"], site)
+        self.assertTrue(view.undo_counter_action())
+        self.assertTrue(held_by(view.units[ids["loft"]], marker))
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertTrue(held_by(view.units[marker], marker))
+        self.assertEqual(view.units[ids["loft"]]["hex_key"], site)
+        while view.movement_window()[2] != "movement_ground_and_air" or phasing_side(view.turn_state) != "axis":
+            if view.turn_state["at_game_turn_start"] and not view.turn_state["weather_determined"]:
+                view.roll_turn_weather(manual_faces=[5, 1])
+            advance()
+        record_order(view, "declare", "axis", aircraft=[ids["loft"]], target=list(destination),
+                     kind="air_transfer", ruling=proof)
+        record_order(view, "seal", "axis")
+        AirTransfer(view).fly(ids["loft"], destination, ruling=proof)
+        while view.movement_window()[2] != "air_return":
+            advance()
+        with self.assertRaisesRegex(ValueError, "transports based here"):
+            AirQuartermasters(view).record(marker, site, aircraft=[ids["loft"]], ruling=proof)
+        AirQuartermasters(view).record(marker, destination, aircraft=[ids["loft"]], ruling=proof)
+        self.assertEqual(view.units[marker]["hex_key"], destination)
+        self.assertTrue(held_by(view.units[ids["loft"]], marker))
+        graph = SupplyGraph(view, marker)
+        self.assertFalse(graph.operational(graph.element(marker)))
+
+    def test_l04_air_quartermaster_displaces_excess_aircraft_without_combat_credit(self):
+        from game.air_quartermaster import AirQuartermasters
+        from game.air_readiness_dialog import AirReadinessDialog
+        from game.air_replacements import AirReplacements
+        from game.air_transfer import AirMission
+        from game.airbases import airbase_launch_capacity
+        from game.turn_handoff import review_end
+        from game.turn_handoff_dialog import AirQuartermasterDialog, AirQuartermasterDisplacementDialog
+
+        view = self.view
+        sites, _ = self.setup_rail_corridor()
+        source, alternate = sites[-1], sites[-3]
+        view.map_definitions[source].update(settlement={"type": "Major City"})
+        path = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalogue = json.loads(path.read_text())
+        base = {**catalogue["definitions"]["same-type"], "nationality": "Italy"}
+        catalogue["definitions"]["assignment"] = {**base, "unit_type": "Air Quarter Master", "ground": {
+            "front": {"capacity": "4 SP", "printed_rating": "OP"}, "back": {"movement": "8"}}}
+        for kind, code in (("Transport", "T"), ("Fighter", "F")):
+            catalogue["definitions"][kind] = {**base, "counter_category": "Air unit", "unit_size": "Wing",
+                "service": "Regia Aeronautica", "aircraft": {"front": {
+                    "aircraft_type_code": code, "range": "8", "capacity_code": "2*" if code == "T" else "N/A"}}}
+        path.write_text(json.dumps(catalogue))
+        proof = "Reviewed temporary runway occupancy and compatible transfer destination."
+        AirbaseOperations(view, source).record("register", capacity=3, amount=0, ruling=proof)
+        AirbaseOperations(view, alternate).record("register", capacity=1, amount=0, ruling=proof)
+        view.selected_hex_key = source
+        marker = view.place_counter({"type_id": "assignment", "name": "Air QM", "image_path": str(self.image)})
+        ids = []
+        for kind, name in (("Transport", "Transport"), ("Fighter", "First fighter"), ("Fighter", "Second fighter")):
+            ids.append(view.place_counter({"type_id": kind, "category": "Air unit", "active_face": "front", "name": name,
+                                           "image_path": str(self.image)}, opening_entry_id=name,
+                                          setup_location=recorded_airbase(view, source)["base"]))
+        transport, transfer, eft = ids
+        while view.movement_window()[2] != "air_return":
+            self.advance_reviewed_fixture()
+        model = AirQuartermasters(view)
+        with self.assertRaisesRegex(ValueError, "remaining runway capacity"):
+            model.record(marker, source, aircraft=[transport], ruling=proof)
+        with self.assertRaisesRegex(ValueError, "can transfer"):
+            model.record(marker, source, aircraft=[transport], destinations={transfer: None, eft: None}, ruling=proof)
+        self.assertEqual([view.units[uid]["hex_key"] for uid in ids], [source] * 3)
+
+        def choose_displacement(dialog):
+            for uid, choice in dialog.choices.items():
+                destination = alternate if uid == transfer else None
+                index = next(index for index in range(choice.count()) if choice.itemData(index) == destination)
+                choice.setCurrentIndex(index)
+            dialog.post.click()
+            return dialog.result()
+
+        dialog = AirQuartermasterDialog(view, self.window)
+        self.addCleanup(dialog.close)
+        dialog.transports.item(0).setSelected(True)
+        dialog.ruling.setText(proof)
+        with patch.object(AirQuartermasterDisplacementDialog, "exec", choose_displacement):
+            dialog.post.click()
+        self.assertEqual(dialog.result(), dialog.DialogCode.Accepted, dialog.status.text())
+        self.assertEqual(view.units[transfer]["hex_key"], alternate)
+        self.assertNotIn(eft, view.units)
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual([view.units[uid]["hex_key"] for uid in ids], [source] * 3)
+        path = self.root / "air-qm-displacement.json"
+        view.select_unit(None)
+        view.save_campaign(path)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(path, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[transfer]["hex_key"], alternate)
+        self.assertNotIn(eft, view.units)
+        while view.movement_window()[0] == 1:
+            phase = view.movement_window()[2]
+            if phase == "end_player_turn":
+                review_end(view, proof)
+            if phase == "initial_air_and_naval_coop":
+                AirReadiness(view, alternate).record("axis", [transfer], 1, 0, ruling=proof)
+                model = AirReplacements(view)
+                key, loss = next(iter(model.casualties("axis")))
+                self.assertEqual((key[1], loss["disposition"], loss["steps"]), (eft, "EFT", 2))
+                model.record_credit("axis", key, "East", "Fighter", "EFT", proof)
+                self.assertIn(key, model.ledger()[1])
+                self.assertFalse(any(model.ledger()[0].values()))
+            self.advance_reviewed_fixture()
+        self.assertEqual(airbase_launch_capacity(view, source, "axis"), Fraction(1, 2))
+        ratings = catalogue["definitions"]["Fighter"]["aircraft"]["front"]
+        self.assertIn("too little basing capacity", AirMission(view).landing_issue(source, "axis", ratings, view.units[transfer]))
+        readiness = AirReadinessDialog(view, site=source, side="axis")
+        self.addCleanup(readiness.close)
+        self.assertIn("reserved by Air Quartermaster", readiness.summary.text())
+        view.save_campaign(path)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(path, self.root)
+        model = AirReplacements(view)
+        self.assertEqual(model.ledger()[1][key]["disposition"], "EFT")
+        self.assertFalse(any(model.ledger()[0].values()))
+        self.assertEqual(airbase_launch_capacity(view, source, "axis"), Fraction(1, 2))
+
+    def test_l04_air_quartermaster_forms_at_a_damaged_airbase(self):
+        self.exercise_air_quartermaster_closed_runway(damage_before_formation=True)
+
+    def test_l04_air_quartermaster_keeps_lift_after_damage_or_mud_closes_the_runway(self):
+        self.exercise_air_quartermaster_closed_runway(damage_before_formation=False)
+
+    def exercise_air_quartermaster_closed_runway(self, *, damage_before_formation):
+        from game.air_quartermaster import AirQuartermasters
+        from game.air_transfer import AirMission
+        from game.airbases import airbase_access_issue, airbase_launch_capacity
+        from game.supply_graph import SupplyGraph
+        from game.supply_profiles import apply_trace, fund, record_profile
+        from game.turn_handoff import review_end
+        from game.turn_handoff_dialog import AirQuartermasterDialog
+        from rules.air_quartermaster import held_by
+
+        view = self.view
+        sites, _ = self.setup_rail_corridor()
+        site, target = sites[-1], sites[-4]
+        view.map_definitions[site].update(settlement={"type": "Major City"}, port={"type": "Large Port"})
+        path = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalogue = json.loads(path.read_text())
+        italian = {**catalogue["definitions"]["same-type"], "nationality": "Italy"}
+        catalogue["definitions"]["aqm"] = {**italian, "unit_type": "Air Quarter Master", "ground": {
+            "front": {"capacity": "4 SP", "printed_rating": "OP"}, "back": {"movement": "8"}}}
+        catalogue["definitions"]["lift-wing"] = {**italian, "counter_category": "Air unit", "unit_size": "Wing",
+            "aircraft": {"front": {"aircraft_type_code": "T", "range": "8", "capacity_code": "2*"}}}
+        ratings = {"aircraft_type_code": "F", "range": "8"}
+        catalogue["definitions"]["ordinary-wing"] = {**italian, "counter_category": "Air unit", "unit_size": "Wing",
+            "aircraft": {"front": ratings}}
+        path.write_text(json.dumps(catalogue))
+        proof = "Reviewed four installed SP of airbase capacity and the current runway condition."
+        facilities = AirbaseOperations(view, site)
+        facilities.record("register", capacity=4, amount=0, facility="airfield", ruling=proof)
+        facilities.record("review_mud", capacity=4, amount=0, mud_geography="outside", mud_field_sizes=[4], ruling=proof)
+        base = recorded_airbase(view, site)["base"]
+        view.selected_hex_key = site
+        marker = view.place_counter({"type_id": "aqm", "name": "Fixture Air QM", "image_path": str(self.image)})
+        aircraft = {}
+        for kind in ("lift-wing", "ordinary-wing"):
+            aircraft[kind] = view.place_counter({"type_id": kind, "name": kind, "category": "Air unit",
+                                               "active_face": "front", "image_path": str(self.image)},
+                                              opening_entry_id=kind, setup_location=base)
+        view.selected_hex_key = target
+        recipient = self.place()
+        while view.movement_window()[2] != "air_return":
+            self.advance_reviewed_fixture()
+        if damage_before_formation:
+            facilities.record("damage", capacity=4, amount=4, ruling=proof)
+            self.assertEqual(airbase_launch_capacity(view, site, "axis"), 0)
+        dialog = AirQuartermasterDialog(view, self.window)
+        self.addCleanup(dialog.close)
+        dialog.ruling.setText(proof)
+        self.assertEqual(dialog.transports.count(), 1)
+        dialog.transports.item(0).setSelected(True)
+        dialog.post.click()
+        self.assertEqual(dialog.result(), dialog.DialogCode.Accepted, dialog.status.text())
+        self.assertTrue(held_by(view.units[aircraft["lift-wing"]], marker))
+        self.assertEqual(view.units[aircraft["ordinary-wing"]]["hex_key"], site)
+        while view.movement_window()[0] == 1:
+            phase = view.movement_window()[2]
+            if phase == "end_player_turn":
+                review_end(view, proof)
+            if phase == "initial_air_and_naval_coop" and not damage_before_formation:
+                AirReadiness(view, site).record("axis", [aircraft["ordinary-wing"]], 4, 0, ruling=proof)
+            self.advance_reviewed_fixture()
+        view.roll_turn_weather(manual_faces=[5, 1])
+        self.advance_reviewed_fixture()
+        record_profile(view, "germany", "axis", site, "qm", ruling=proof)
+        view.record_supply_logistics("germany", site, "receipt", lp_thirds=1)
+        fund(view, "germany", site, "general", proof)
+        graph = SupplyGraph(view, recipient)
+        if not damage_before_formation:
+            self.assertEqual(airbase_launch_capacity(view, site, "axis"), Fraction(3, 2))
+            weather = view.evaluate_hex_weather
+
+            def muddy_source(key):
+                result = weather(key)
+                return {**result, "value": {**result["value"], "mud": True}} if key == site else result
+
+            with patch.object(view, "evaluate_hex_weather", side_effect=muddy_source):
+                self.assertEqual(airbase_launch_capacity(view, site, "axis"), 0)
+                self.assertIn("Mud closes", airbase_access_issue(view, site, "axis"))
+                self.assertEqual(graph.trace(site, "asr", qm_id=marker, evidence=proof).profile_use["qm_limits"][marker], "5/2")
+            facilities.record("damage", capacity=4, amount=4, ruling=proof)
+        self.assertIn("reduced the airbase launch capacity to zero", airbase_access_issue(view, site, "axis"))
+        self.assertEqual(AirMission(view).landing_issue(site, "axis", ratings, view.units[aircraft["ordinary-wing"]]), "")
+        posted = apply_trace(graph, site, "asr", (), qm_id=marker, status="General", ruling=proof)
+        self.assertEqual(posted.profile_use["qm_limits"][marker], "5/2")
+        self.assertEqual(posted.status, "E1")
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "air-qm-closed-runway.json"
+        view.select_unit(None)
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.ground_supply_status(view.units[recipient]), "E1")
+        self.assertEqual(airbase_launch_capacity(view, site, "axis"), 0)
+        self.assertTrue(held_by(view.units[aircraft["lift-wing"]], marker))
+        self.assertEqual(view.units[aircraft["ordinary-wing"]]["hex_key"], site)
+
+    def test_l04_air_quartermaster_fighter_contacts_resolve_escorts_and_return(self):
+        from game.air_qm_fighters import AirQMFighters
+        from game.air_qm_interdiction_dialog import AirQMFighterDialog
+        from game.air_quartermaster import AirQuartermasters
+        from game.air_replacements import AirReplacements
+        from game.supply_graph import SupplyGraph
+        from game.supply_profiles import apply_trace, fund, record_profile
+        from game.turn_handoff import AirRecovery, review_end
+        from game.turn_panel import TurnPanel
+
+        view = self.view
+        sites, _ = self.setup_rail_corridor()
+        source, friendly_base, contact, arrival_base, target = [sites[-i] for i in (1, 2, 4, 6, 7)]
+        view.map_definitions[source].update(settlement={"type": "Major City"}, port={"type": "Large Port"})
+        view.hexes[contact]["owner_side"] = "allied"
+        path = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalogue = json.loads(path.read_text())
+        ground = catalogue["definitions"]["same-type"]
+        italian = {**ground, "nationality": "Italy"}
+        catalogue["definitions"]["aqm"] = {**italian, "unit_type": "Air Quarter Master", "ground": {
+            "front": {"capacity": "8 SP", "printed_rating": "OP"}, "back": {"movement": "8"}}}
+        catalogue["definitions"]["loft"] = {**italian, "counter_category": "Air unit", "unit_size": "Wing",
+            "faces": {"back": {"unit_size_override": "Squadron"}}, "aircraft": {
+                "front": {"aircraft_type_code": "T", "range": "8", "capacity_code": "4"},
+                "back": {"aircraft_type_code": "T", "range": "8", "capacity_code": "2"}}}
+        for key, nation, attack, defence in (("escort", "Italy", "8", "9"), ("fighter", "Soviet Union", "7", "8")):
+            catalogue["definitions"][key] = {**ground, "nationality": nation, "counter_category": "Air unit",
+                "unit_size": "Wing", "aircraft": {"front": {"aircraft_type_code": "F", "range": "8",
+                    "capacity_code": "N/A", "attack_factor": attack, "air_defense": defence}}}
+        fighter = catalogue["definitions"]["fighter"]
+        fighter["faces"] = {"back": {"unit_size_override": "Squadron"}}
+        fighter["aircraft"]["back"] = {**fighter["aircraft"]["front"], "attack_factor": "5"}
+        path.write_text(json.dumps(catalogue))
+        proof = "Reviewed legal shortest route and fighter assignments at the contact."
+        for site, capacity in ((source, 8), (friendly_base, 2), (contact, 2), (arrival_base, 2)):
+            AirbaseOperations(view, site).record("register", capacity=capacity, amount=0, ruling=proof)
+        view.selected_hex_key = source
+        marker = view.place_counter({"type_id": "aqm", "name": "Air QM", "image_path": str(self.image)})
+
+        def air_counter(kind, tag, site):
+            view.selected_hex_key = site
+            return view.place_counter({"type_id": kind, "category": "Air unit", "active_face": "front", "name": tag,
+                                       "image_path": str(self.image)}, opening_entry_id=tag,
+                                      setup_location=recorded_airbase(view, site)["base"])
+
+        transports = [air_counter("loft", f"Transport {index}", source) for index in (1, 2)]
+        escort = air_counter("escort", "Escort", friendly_base)
+        fighters = [air_counter("fighter", f"Interceptor {index}", contact) for index in (1, 2)]
+        view.selected_hex_key = target
+        recipient = self.place()
+        while view.movement_window()[2] != "air_return":
+            self.advance_reviewed_fixture()
+        AirQuartermasters(view).record(marker, source, aircraft=transports, ruling=proof)
+
+        def advance():
+            phase = view.movement_window()[2]
+            if phase == "end_player_turn":
+                review_end(view, proof)
+            if phase == "initial_air_and_naval_coop":
+                AirReadiness(view, friendly_base).record("axis", [escort], 2, 0, ruling=proof)
+                AirReadiness(view, contact).record("allied", fighters, 2, 0, ruling=proof)
+            self.advance_reviewed_fixture()
+
+        while view.movement_window()[0] == 1:
+            advance()
+        view.roll_turn_weather(manual_faces=[5, 1])
+        advance()
+        record_profile(view, "germany", "axis", source, "qm", ruling=proof)
+        view.record_supply_logistics("germany", source, "receipt", lp_thirds=1)
+        fund(view, "germany", source, "general", proof)
+        supply = apply_trace(SupplyGraph(view, recipient), source, "asr", (), qm_id=marker, destination=arrival_base,
+                             status="General", ruling=proof)
+        self.assertEqual(supply.status, "General")
+        while view.movement_window()[2] != "movement_ground_and_air":
+            advance()
+        model = AirQMFighters(view, target)
+        _, _, delivery = next(model.deliveries())
+        self.assertEqual(model.contact_distances(marker, delivery)[contact], (3, 2))
+        inputs = dict(attackers=[fighters[0]], escorts=[escort], recipient_order=[recipient], aircraft_order=transports, ruling=proof)
+        with self.assertRaisesRegex(ValueError, "interior hex"):
+            model.record_fighters(marker, delivery["action_id"], target, **inputs)
+
+        findings = []
+
+        def fly(dialog):
+            index = next(i for i in range(dialog.contact.count()) if dialog.contact.itemData(i) == contact)
+            dialog.contact.setCurrentIndex(index)
+            for roster, expected in ((dialog.attackers, fighters[0]), (dialog.escorts, escort)):
+                for i in range(roster.count()):
+                    item = roster.item(i)
+                    if item.data(Qt.ItemDataRole.UserRole) == expected:
+                        item.setCheckState(Qt.CheckState.Checked)
+            dialog.ruling.setText(proof)
+            faces = iter((1, 2))
+            roll = view.dice_service.roll
+            with patch.object(view.dice_service, "roll", side_effect=lambda kind, **kwargs: roll(
+                    kind, purpose=kwargs["purpose"], manual_faces=[next(faces)])):
+                dialog.post.click()
+            findings.append((dialog.result(), dialog.feedback.text(), dialog.attackers.count(), dialog.escorts.count()))
+            return dialog.result()
+
+        view.selected_hex_key = target
+        panel = TurnPanel(view, self.window)
+        self.addCleanup(panel.close)
+        self.assertFalse(panel.air_qm_fighters_button.isHidden())
+        with patch.object(AirQMFighterDialog, "exec", fly):
+            panel.air_qm_fighters_button.click()
+        self.assertEqual(findings[0][0], 1, findings)
+        blocked = view.action_history["entries"][-1]["payload"]
+        self.assertEqual(blocked["formation"]["result"]["outcomes"][fighters[0]]["return"], "R")
+        self.assertEqual(blocked["hits"], 0)
+        self.assertEqual(view.ground_supply_status(view.units[recipient]), "General")
+        self.assertTrue(view.undo_counter_action())
+        reduced = model.record_fighters(marker, delivery["action_id"], contact, **inputs, atac_faces=[1, 6], interdiction_face=2)
+        self.assertEqual(reduced["strike"], {fighters[0]: "5"})
+        self.assertEqual(reduced["hits"], 1)
+        loss = next(iter(AirReplacements(view).casualties("allied", include_current=True)))[1]
+        self.assertEqual((loss["steps"], loss["disposition"]), (1, "EFT"))
+        self.assertTrue(view.undo_counter_action())
+        model.record_fighters(marker, delivery["action_id"], contact, **inputs, atac_faces=[1, 2])
+        with self.assertRaisesRegex(ValueError, "distinct ready fighters"):
+            model.record_fighters(marker, delivery["action_id"], contact, **inputs)
+        result = model.record_fighters(marker, delivery["action_id"], contact, **{
+            **inputs, "attackers": [fighters[1]], "escorts": [], "interdiction_face": 2})
+        self.assertEqual(result["hits"], 3)
+        self.assertEqual(view.ground_supply_status(view.units[recipient]), "U1")
+        self.assertNotIn(transports[0], view.units)
+        self.assertEqual(view.units[transports[1]]["active_face"], "back")
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.ground_supply_status(view.units[recipient]), "General")
+        save = self.root / "air-qm-fighter.json"
+        view.select_unit(None)
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.ground_supply_status(view.units[recipient]), "U1")
+        while view.movement_window()[2] != "air_return":
+            advance()
+        recovery = AirRecovery(view)
+        self.assertEqual(set(recovery.pending()), {escort, fighters[1]})
+        self.assertEqual(view.units[fighters[0]]["hex_key"], contact)
+        for uid, site in ((escort, friendly_base), (fighters[1], contact)):
+            recovery.record(uid, mode="land", site=site, ruling=proof)
+        self.assertFalse(recovery.pending())
+
+    def test_l04_air_quartermaster_area_aa_interrupts_supply_and_reduces_a_transport(self):
+        self.exercise_air_quartermaster_area_aa()
+
+    def test_l04_continued_air_quartermaster_support_exposes_aged_e2_to_interdiction(self):
+        self.exercise_air_quartermaster_area_aa(continue_e2=True)
+
+    def test_l04_interdiction_removes_offensive_supply_that_depends_on_the_same_air_qm(self):
+        self.exercise_air_quartermaster_area_aa(offensive="same")
+
+    def test_l04_interdiction_restores_e1_when_only_the_separate_offensive_air_qm_is_hit(self):
+        self.exercise_air_quartermaster_area_aa(offensive="separate")
+
+    def test_l04_interdiction_breaks_air_supplied_general_basis_after_local_offensive_gsp_spending(self):
+        self.exercise_air_quartermaster_area_aa(offensive="gsp")
+
+    def exercise_air_quartermaster_area_aa(self, *, continue_e2=False, offensive=None):
+        from game.air_qm_fighters import AirQMFighters
+        from game.air_qm_interdiction import AirQMInterdiction
+        from game.air_qm_interdiction_dialog import AirQMInterdictionDialog
+        from game.air_quartermaster import AirQuartermasters
+        from game.air_replacements import AirReplacements
+        from game.supply_graph import SupplyGraph
+        from game.supply_graph_dialog import SupplyRouteDialog
+        from game.supply_profiles import apply_trace, fund, record_profile
+        from game.supply_review import SupplyReviewDialog
+        from game.turn_handoff import review_end
+        from rules.supply import pending_collapse
+
+        view = self.view
+        sites, _ = self.setup_rail_corridor()
+        source, target, light_site, heavy_site, far_site, late_site = [sites[-offset] for offset in (1, 7, 8, 10, 11, 9)]
+        if offensive:
+            self.review_attack_fixture(light_site, target)
+        view.map_definitions[source].update(settlement={"type": "Major City"}, port={"type": "Large Port"})
+        view.map_definitions[heavy_site]["settlement"] = {"type": "Great City"}
+        path = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalogue = json.loads(path.read_text())
+        ground = catalogue["definitions"]["same-type"]
+        if continue_e2:
+            ground["faces"]["back"] = {"status": "Reduced"}
+        italian = {**ground, "nationality": "Italy"}
+        catalogue["definitions"]["aqm"] = {**italian, "unit_type": "Air Quarter Master", "ground": {
+            "front": {"capacity": "8 SP", "printed_rating": "OP"}, "back": {"movement": "8"}}}
+        catalogue["definitions"]["loft"] = {**italian, "counter_category": "Air unit", "unit_size": "Wing",
+            "service": "Regia Aeronautica", "designation": "Fixture Transport",
+            "faces": {"back": {"unit_size_override": "Squadron"}},
+            "aircraft": {"front": {"aircraft_type_code": "T", "range": "8", "capacity_code": "4"},
+                         "back": {"aircraft_type_code": "T", "range": "8", "capacity_code": "2"}}}
+        for kind in ("Light", "Heavy"):
+            catalogue["definitions"][kind] = {**ground, "nationality": "Soviet Union",
+                "unit_type": kind + " Antiaircraft", "ground": {"front": {"movement": "6", "antiaircraft": "8"}}}
+        path.write_text(json.dumps(catalogue))
+        proof = "Reviewed fixture supply, mounted batteries and area-AA allocation."
+        AirbaseOperations(view, source).record("register", capacity=8, amount=0, ruling=proof)
+        AirbaseOperations(view, target).record("register", capacity=2, amount=0, ruling=proof)
+        view.selected_hex_key = source
+        marker = view.place_counter({"type_id": "aqm", "name": "Air QM", "image_path": str(self.image)})
+        aircraft = [view.place_counter({"type_id": "loft", "category": "Air unit", "active_face": "front",
+                                       "name": f"Transport {index}", "image_path": str(self.image)},
+                                      opening_entry_id=f"transport:{index}", setup_location=recorded_airbase(view, source)["base"])
+                    for index in (1, 2)]
+        guns = []
+        for site, kind in ((light_site, "Light"), (heavy_site, "Heavy"), (far_site, "Light"), (late_site, "Light")):
+            view.hexes[site]["owner_side"] = "allied"
+            view.selected_hex_key = site
+            guns.append(view.place_counter({"type_id": kind, "name": kind + " AA", "active_face": "front",
+                                           "image_path": str(self.image)}))
+        view.selected_hex_key = target
+        ground_ids = [self.place() for _ in range(6)]
+        if offensive == "separate":
+            alternate = sites[-2]
+            view.map_definitions[alternate].update(settlement={"type": "Major City"}, port={"type": "Large Port"})
+            AirbaseOperations(view, alternate).record("register", capacity=4, amount=0, ruling=proof)
+            view.selected_hex_key = alternate
+            view.place_counter({"type_id": "terminal", "name": "Second terminal", "image_path": str(self.image)})
+            other_marker = view.place_counter({"type_id": "aqm", "name": "Second Air QM", "image_path": str(self.image)})
+            other_transport = view.place_counter({"type_id": "loft", "category": "Air unit", "active_face": "front",
+                                                  "name": "Second Air QM transport", "image_path": str(self.image)},
+                                                 opening_entry_id="second-aqm-transport",
+                                                 setup_location=recorded_airbase(view, alternate)["base"])
+        while view.movement_window()[2] != "air_return":
+            self.advance_reviewed_fixture()
+        AirQuartermasters(view).record(marker, source, aircraft=aircraft, ruling=proof)
+        if offensive == "separate":
+            AirQuartermasters(view).record(other_marker, alternate, aircraft=[other_transport], ruling=proof)
+        while view.movement_window()[0] == 1:
+            if view.movement_window()[2] == "end_player_turn":
+                review_end(view, proof)
+            self.advance_reviewed_fixture()
+        view.roll_turn_weather(manual_faces=[5, 1])
+        self.advance_reviewed_fixture()
+        record_profile(view, "germany", "axis", source, "qm", ruling=proof)
+        view.record_supply_logistics("germany", source, "receipt", lp_thirds=2 if offensive == "same" else 1)
+        fund(view, "germany", source, "general", proof)
+
+        def supply(uid, *, destination=None):
+            return apply_trace(SupplyGraph(view, uid), source, "asr", (), qm_id=marker, destination=destination,
+                               status="General", ruling=proof)
+
+        first = ground_ids[0]
+        if offensive:
+            self.assertEqual(supply(first).status, "E1")
+            basis_id = view.action_history["entries"][-1]["action_id"]
+            earlier_supply = view.units[first]["ground_supply"]
+            earlier_marker = view.units[first]["supply_marker"]
+            if offensive == "gsp":
+                view.record_supply_logistics("germany", target, "receipt", gsp=1)
+            else:
+                if offensive == "separate":
+                    record_profile(view, "germany", "axis", alternate, "qm", ruling=proof)
+                    view.record_supply_logistics("germany", alternate, "receipt", lp_thirds=2)
+                    fund(view, "germany", alternate, "general", proof)
+                fund(view, "germany", alternate if offensive == "separate" else source, "offensive", proof)
+            while view.movement_window()[2] != "combat_declare_all_attacks":
+                self.advance_reviewed_fixture()
+            view.selected_hex_key = target
+            view.select_unit(first)
+            view.declare_selected_ground_attack(light_site)
+            if offensive == "gsp":
+                view.record_supply_logistics("germany", target, "gsp_offensive", unit_id=first)
+            else:
+                apply_trace(SupplyGraph(view, first), alternate if offensive == "separate" else source, "asr", (),
+                            qm_id=other_marker if offensive == "separate" else marker, status="Offensive", ruling=proof)
+            commitment = view.action_history["entries"][-1]["action_id"]
+            self.assertEqual(view.ground_supply_status(view.units[first]), "Offensive")
+            accounts = [source, target] + ([alternate] if offensive == "separate" else [])
+            spent = [view.supply_stock("germany", key) for key in accounts]
+            model = AirQMInterdiction(view, target)
+            if offensive == "separate":
+                self.assertEqual(model.area_recipients(other_marker)[first]["action_id"], commitment)
+                self.assertEqual(model.area_recipients(marker)[first]["action_id"], basis_id)
+                outcome = model.record(other_marker, firing=[guns[0]], affected=[first], aircraft_order=[other_transport],
+                                       ruling=proof, manual_faces=[1])
+                self.assertEqual(outcome["recipients"][first]["after"], "E1")
+                self.assertEqual(view.units[first]["ground_supply"], earlier_supply)
+                self.assertEqual(view.units[first]["supply_marker"], earlier_marker)
+                self.assertEqual(model.area_recipients(marker)[first]["action_id"], basis_id)
+            else:
+                self.assertEqual(model.area_recipients(marker)[first]["action_id"], basis_id)
+                outcome = model.record(marker, firing=[guns[0]], affected=[first], aircraft_order=aircraft,
+                                       ruling=proof, manual_faces=[1])
+                self.assertEqual(outcome["recipients"][first]["offensive_id"], commitment)
+                self.assertEqual(outcome["recipients"][first]["after"], "U1")
+            expected = "E1" if offensive == "separate" else "U1"
+            self.assertEqual(view.ground_supply_status(view.units[first]), expected)
+            self.assertEqual([view.supply_stock("germany", key) for key in accounts], spent)
+            self.assertTrue(view.undo_counter_action())
+            self.assertEqual(view.ground_supply_status(view.units[first]), "Offensive")
+            save = self.root / "offensive-air-qm-interdiction.json"
+            view.select_unit(None)
+            view.save_campaign(save)
+            with patch.object(view, "load_campaign", side_effect=self.load_maps):
+                view.load_campaign_save(save, self.root)
+            self.assertTrue(view.redo_counter_action())
+            self.assertEqual(view.ground_supply_status(view.units[first]), expected)
+            self.assertEqual([view.supply_stock("germany", key) for key in accounts], spent)
+            return
+        if continue_e2:
+            unsupported = ground_ids[1]
+            view.review_ground_supply(unsupported, "Overextended")
+            self.assertEqual(supply(first).status, "E1")
+            original_delivery = view.action_history["entries"][-1]["action_id"]
+            for turn in (3, 4):
+                while view.movement_window()[0] < turn:
+                    phase = view.movement_window()[2]
+                    if phase == "end_player_turn":
+                        review_end(view, proof)
+                    if phase == "initial_supply_and_events":
+                        view.review_ground_supply(first, "Overextended")
+                        view.review_ground_supply(unsupported, "Overextended")
+                    self.advance_reviewed_fixture()
+                view.roll_turn_weather(manual_faces=[5, 1])
+                self.advance_reviewed_fixture()
+                view.review_ground_supply(first, "Overextended")
+                view.review_ground_supply(unsupported, "Overextended")
+            self.assertEqual(view.ground_supply_status(view.units[first]), "E2")
+            self.assertEqual(view.ground_supply_status(view.units[unsupported]), "E2")
+            aged_marker = view.units[first]["supply_marker"]
+            self.assertGreater(aged_marker["aged_through"] - aged_marker["onset_game_turn"], 1)
+            model = AirQMInterdiction(view, target)
+            self.assertEqual(list(model.recipients()), [])
+            view.record_supply_logistics("germany", source, "receipt", lp_thirds=1)
+            fund(view, "germany", source, "general", proof)
+            with self.assertRaisesRegex(ValueError, "direct supply route"):
+                apply_trace(SupplyGraph(view, first), source, "asr", (), qm_id=marker, destination=target,
+                            status="General", ruling=proof, continue_air_qm=True)
+            with self.assertRaisesRegex(ValueError, "original Air Quartermaster"):
+                apply_trace(SupplyGraph(view, unsupported), source, "asr", (), qm_id=marker,
+                            status="General", ruling=proof, continue_air_qm=True)
+            route = SupplyRouteDialog(view, first, source, None, self.window)
+            self.addCleanup(route.close)
+            route.mode.setCurrentIndex(route.mode.findData("asr"))
+            route.special_qm.setCurrentIndex(route.special_qm.findData(marker))
+            self.assertFalse(route.continue_air_qm.isHidden())
+            route.continue_air_qm.setChecked(True)
+            route.evidence.setText(proof)
+            route.trace()
+            self.assertTrue(route.post.isEnabled(), route.report.toPlainText())
+            route.post.click()
+            self.assertEqual(route.result(), route.DialogCode.Accepted, route.report.toPlainText())
+            continuation = view.action_history["entries"][-1]
+            self.assertEqual(continuation["payload"]["continuing_air_qm"], original_delivery)
+            self.assertEqual(view.units[first]["supply_marker"], aged_marker)
+            self.assertEqual([(qm, uid, entry["action_id"]) for qm, uid, entry in AirQMFighters(view, target).deliveries()],
+                             [(marker, first, continuation["action_id"])])
+            with self.assertRaisesRegex(ValueError, "original Air Quartermaster"):
+                apply_trace(SupplyGraph(view, first), source, "asr", (), qm_id=marker, status="General",
+                            ruling=proof, continue_air_qm=True)
+            model.record(marker, firing=[guns[0]], affected=[first], aircraft_order=aircraft,
+                         ruling=proof, manual_faces=[1])
+            self.assertEqual(view.ground_supply_status(view.units[first]), "U2")
+            self.assertEqual(view.units[first]["supply_marker"]["phase_side"], aged_marker["phase_side"])
+            self.assertTrue(view.undo_counter_action())
+            self.assertEqual(view.units[first]["supply_marker"], aged_marker)
+            save = self.root / "air-qm-e2-interdiction.json"
+            view.select_unit(None)
+            view.save_campaign(save)
+            with patch.object(view, "load_campaign", side_effect=self.load_maps):
+                view.load_campaign_save(save, self.root)
+            self.assertTrue(view.redo_counter_action())
+            self.assertEqual(view.ground_supply_status(view.units[first]), "U2")
+            self.assertEqual(list(model.recipients()), [])
+            while not view.turn_state["at_game_turn_start"]:
+                phase = view.movement_window()[2]
+                if phase == "end_player_turn":
+                    review_end(view, proof)
+                if phase == "initial_supply_and_events":
+                    view.review_ground_supply(first, "Isolated")
+                    view.review_ground_supply(unsupported, "Overextended")
+                    if pending_collapse(view.units[first], view.movement_window()[:2]):
+                        context = view.ground_collapse_context(first)
+                        view.roll_ground_collapse(first, city=context.city or "none", freezing=bool(context.freezing),
+                                                  manual_faces=[1])
+                self.advance_reviewed_fixture()
+            view.roll_turn_weather(manual_faces=[5, 1])
+            self.advance_reviewed_fixture()
+            view.review_ground_supply(first, "Isolated")
+            self.assertEqual(view.ground_supply_status(view.units[first]), "U3")
+            return
+        self.assertEqual(supply(first, destination=target).status, "General")
+        model = AirQMInterdiction(view, target)
+        self.assertEqual(set(dict(model.firing_sources("axis"))), {guns[0], guns[1], guns[3]})
+        with self.assertRaisesRegex(ValueError, "distinct enemy AA counters"):
+            model.record(marker, firing=guns, affected=[first], aircraft_order=aircraft, ruling=proof)
+        with self.assertRaisesRegex(ValueError, "complete block"):
+            model.record(marker, firing=[guns[1]], affected=[first], aircraft_order=aircraft, ruling=proof)
+        with self.assertRaisesRegex(ValueError, "whole recipient"):
+            model.record(marker, firing=guns[:2], affected=[], aircraft_order=aircraft, ruling=proof)
+
+        def use_dialog(dialog):
+            for index in range(dialog.firing.count()):
+                item = dialog.firing.item(index)
+                if item.data(Qt.ItemDataRole.UserRole) in guns[:2]:
+                    item.setCheckState(Qt.CheckState.Checked)
+            dialog.affected.item(0).setCheckState(Qt.CheckState.Checked)
+            dialog.ruling.setText(proof)
+            self.assertIn("2 complete AA blocks", dialog.strength.text())
+            dice = iter((5, 4))
+            roll = view.dice_service.roll
+            with patch.object(view.dice_service, "roll", side_effect=lambda kind, **kwargs: roll(
+                    kind, purpose=kwargs["purpose"], manual_faces=[next(dice)])):
+                dialog.post.click()
+            return dialog.result()
+
+        view.select_unit(first)
+        review = SupplyReviewDialog(view, self.window)
+        self.addCleanup(review.close)
+        self.assertFalse(review.air_qm_aa.isHidden())
+        with patch.object(AirQMInterdictionDialog, "exec", use_dialog):
+            review.air_qm_aa.click()
+        self.assertEqual(view.ground_supply_status(view.units[first]), "U1")
+        self.assertEqual(view.units[aircraft[0]]["active_face"], "back")
+        self.assertEqual(set(dict(model.firing_sources("axis"))), {guns[3]})
+        finding = view.action_history["entries"][-1]["payload"]
+        self.assertEqual(finding["losses"][aircraft[0]], {"steps": 1, "lift": "2"})
+        self.assertEqual(next(iter(AirReplacements(view).casualties("axis", include_current=True)))[1]["disposition"], "EHT")
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.ground_supply_status(view.units[first]), "General")
+        self.assertEqual(view.units[aircraft[0]]["active_face"], "front")
+        path = self.root / "air-qm-aa.json"
+        view.select_unit(None)
+        view.save_campaign(path)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(path, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.ground_supply_status(view.units[first]), "U1")
+        self.assertEqual(view.units[aircraft[0]]["active_face"], "back")
+        for uid in ground_ids[1:5]:
+            trace = supply(uid)
+            self.assertEqual(trace.profile_use["qm_limits"][marker], "6")
+            self.assertEqual(trace.profile_use["air_qm_legs"][marker]["interdiction"], "1")
+        with self.assertRaisesRegex(ValueError, "remaining stacking-point capacity"):
+            supply(ground_ids[-1])
+        with self.assertRaisesRegex(ValueError, "distinct enemy AA counters"):
+            model.record(marker, firing=[guns[1], guns[3]], affected=[ground_ids[1]], aircraft_order=aircraft,
+                         ruling=proof, manual_faces=[5, 4])
+        model.record(marker, firing=[guns[3]], affected=[ground_ids[1]], aircraft_order=aircraft,
+                     ruling=proof, manual_faces=[5])
+        self.assertNotIn(aircraft[0], view.units)
+        self.assertEqual(view.units[aircraft[1]]["active_face"], "back")
+        self.assertEqual(view.ground_supply_status(view.units[ground_ids[1]]), "U1")
+        self.assertEqual(SupplyGraph(view, marker).element(marker)[2]["assigned_lift"], 2)
+        while view.movement_window()[2] != "initial_air_and_naval_coop" or phasing_side(view.turn_state) != "allied":
+            phase = view.movement_window()[2]
+            if phase == "end_player_turn":
+                review_end(view, proof)
+            if phase == "initial_supply_and_events" and phasing_side(view.turn_state) == "allied":
+                for uid in ground_ids:
+                    view.review_ground_supply(uid, "General")
+            self.advance_reviewed_fixture()
+        replacements = AirReplacements(view)
+        losses = dict(replacements.casualties("axis"))
+        self.assertEqual(len(losses), 3)
+        for key, loss in losses.items():
+            self.assertEqual((loss["disposition"], loss["steps"]), ("EHT", 1))
+            replacements.record_credit("axis", key, "East", "Fixture Transport", "EHT", proof)
+        self.assertEqual(sum(replacements.ledger()[0].values()), Fraction(3, 4))
+        view.save_campaign(path)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(path, self.root)
+        self.assertEqual(sum(AirReplacements(view).ledger()[0].values()), Fraction(3, 4))
+
+    def test_l04_air_quartermaster_longer_routes_debit_the_same_allowance(self):
+        from game.supply_graph import SupplyGraph
+        from game.supply_graph_dialog import SupplyRouteDialog
+        from game.supply_profiles import apply_trace, fund, record_profile
+
+        view = self.view
+        sites, _ = self.setup_rail_corridor()
+        self.rail_next_initial()
+        source = sites[-1]
+        view.map_definitions[source].update(port={"type": "Large Port"}, settlement={"type": "Small City"})
+        path = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalogue = json.loads(path.read_text())
+        base = {**catalogue["definitions"]["same-type"], "unit_type": "Air Quarter Master", "ground": {
+            "front": {"printed_rating": "OP", "capacity": "8 SP"}, "back": {"movement": "10"}}}
+        for nation in ("Italy", "Hungary"):
+            catalogue["definitions"][f"aqm:{nation}"] = {**base, "nationality": nation}
+        path.write_text(json.dumps(catalogue))
+        proof = "Reviewed assigned transports and authorized range under R16a 15.L.4.d and 8.B.6."
+        AirbaseOperations(view, source).record("register", capacity=8, amount=0, ruling=proof)
+        view.selected_hex_key = source
+        aqm = view.place_counter({"type_id": "aqm:Italy", "name": "Italian Air QM", "image_path": str(self.image)})
+        other = view.place_counter({"type_id": "aqm:Hungary", "name": "Hungarian Air QM", "image_path": str(self.image)})
+        units = {}
+        for distance in (2, 6, 14, 15, 16, 20):
+            view.selected_hex_key = sites[-1 - distance]
+            units[distance] = self.place()
+        record_profile(view, "germany", "axis", source, "qm", ruling=proof)
+        view.record_supply_logistics("germany", source, "receipt", lp_thirds=1)
+        fund(view, "germany", source, "general", proof)
+
+        def deliver(distance, band="Normal"):
+            return apply_trace(SupplyGraph(view, units[distance]), source, "asr", (), qm_id=aqm,
+                               air_qm_range=band, status="General", ruling=proof)
+
+        with self.assertRaisesRegex(ValueError, "within its ASR"):
+            deliver(14)
+        with self.assertRaisesRegex(ValueError, "within its ASR"):
+            deliver(16, "Extended")
+        with self.assertRaisesRegex(ValueError, "nation cannot use Extended Range"):
+            SupplyGraph(view, units[14]).trace(source, "asr", qm_id=other, air_qm_range="Extended", evidence=proof)
+        with patch.dict(view.map_definitions[source], terrain=["Mountain"]):
+            with self.assertRaisesRegex(ValueError, "Clear or Hills terrain"):
+                deliver(2)
+        with patch.dict(view.map_definitions[source], port={}):
+            with self.assertRaisesRegex(ValueError, "city with a Large or Great Port"):
+                deliver(2)
+        other_flight = SupplyGraph(view, units[14]).trace(source, "asr", qm_id=other, air_qm_range="Long", evidence=proof)
+        self.assertEqual(other_flight.profile_use["air_qm_legs"][other]["band"], "Long")
+
+        deliver(2)
+        dialog = SupplyRouteDialog(view, units[15], source, None, self.window)
+        self.addCleanup(dialog.close)
+        dialog.mode.setCurrentIndex(dialog.mode.findData("asr"))
+        dialog.special_qm.setCurrentIndex(dialog.special_qm.findData(aqm))
+        dialog.air_qm_range.setCurrentIndex(dialog.air_qm_range.findData("Extended"))
+        dialog.evidence.setText(proof)
+        dialog.trace()
+        self.assertTrue(dialog.post.isEnabled(), dialog.report.toPlainText())
+        self.assertIn("15 hexes at Extended Range", dialog.report.toPlainText())
+        dialog.post.click()
+        long = deliver(20, "Long")
+        self.assertEqual(long.profile_use["air_qm_legs"][aqm], {"range": "10", "distance": 20, "band": "Long"})
+        with self.assertRaisesRegex(ValueError, "remaining stacking-point capacity"):
+            deliver(14, "Extended")
+        self.assertTrue(view.undo_counter_action())
+        view.select_unit(None)
+        save = self.root / "air-qm-long-range.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        with self.assertRaisesRegex(ValueError, "remaining stacking-point capacity"):
+            deliver(14, "Extended")
+        self.assertEqual(deliver(6).status, "E1")
+
+    def test_l04_air_quartermaster_reserves_upstream_road_lift_before_other_supply(self):
+        self.exercise_air_quartermaster_priority(river=False)
+
+    def test_l04_air_quartermaster_reserves_upstream_river_lift_before_other_supply(self):
+        self.exercise_air_quartermaster_priority(river=True)
+
+    def mark_priority_fixture_river(self, route):
+        view = self.view
+        edges = list(zip(route, route[1:]))
+        for left, bank, right in zip(route, route[1:], route[2:]):
+            neighbors = dict(view.movement_neighbors(bank, {}))
+            for direction in ((neighbors[left] + 1) % 6, (neighbors[left] + 2) % 6):
+                other = next(key for key, side in neighbors.items() if side == direction)
+                if other not in view.hexes:
+                    view.hexes[other] = {**view.movement_hex_record(other), "owner_side": "axis"}
+                    view.map_definitions[other] = {"review_status": "Verified", "surface": "Land", "terrain": ["Clear"],
+                                                   "weather_zone": "CC", "hexsides": {}}
+                edges.append((bank, other))
+        for a, b in edges:
+            for left, right in ((a, b), (b, a)):
+                edge = dict(view.movement_neighbors(left, {}))[right]
+                view.map_definitions[left]["hexsides"].setdefault(str(edge), {}).update(
+                    waterway="Minor River", navigation="Navigable")
+
+    def exercise_air_quartermaster_priority(self, *, river):
+        from game.air_qm_supply import AirQuartermasterSupply
+        from game.air_quartermaster import AirQuartermasters
+        from game.supply_graph import SupplyGraph
+        from game.supply_graph_dialog import AirQMPriorityDialog, SupplyProfileDialog
+        from game.supply_profiles import apply_trace, fund, record_profile
+        from game.turn_handoff import review_end
+
+        view = self.view
+        sites, _ = self.setup_rail_corridor()
+        source, airbase, destination = sites[-1], sites[-5], sites[-9]
+        view.map_definitions[source].update(port={"type": "Large Port"})
+        view.map_definitions[airbase].update(settlement={"type": "Major City"})
+        touching = set(sites[-6:-3])
+        view.transport_segments = {key: segment for key, segment in view.transport_segments.items()
+                                   if not touching.intersection((segment["source_key"], segment["target_key"]))}
+        route = sites[-5:]
+        if river:
+            self.mark_priority_fixture_river(route)
+        else:
+            for index, (a, b) in enumerate(zip(route, route[1:]), start=30):
+                view.transport_segments[index] = {"source_key": a, "target_key": b, "type": "Metalled Road"}
+        if river:
+            view.map_definitions[airbase]["port"] = {"type": "Small Port"}
+        path = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalogue = json.loads(path.read_text())
+        template = catalogue["definitions"]["same-type"]
+        for key, role, capacity, movement in (("motor", "River Quarter Master" if river else "Quarter Master", "3 SP", "6"),
+                                               ("air", "Air Quarter Master", "2 SP", "8"),
+                                               ("army", "Army HQ", None, None)):
+            ground = {"front": {"printed_rating": "OP", "capacity": capacity}, "back": {"movement": movement}}
+            catalogue["definitions"][key] = {**template, "unit_type": role, "ground": ground}
+        catalogue["definitions"]["air"]["nationality"] = "Italy"
+        catalogue["definitions"]["loft"] = {**template, "nationality": "Italy", "counter_category": "Air unit",
+            "unit_size": "Wing", "aircraft": {"front": {"aircraft_type_code": "T", "range": "8", "capacity_code": "2"}}}
+        path.write_text(json.dumps(catalogue))
+        proof = "Reviewed feeder route, funded supply terminal and priority under 15.L.4.a.iii."
+        AirbaseOperations(view, airbase).record("register", capacity=4, amount=0, ruling=proof)
+        AirbaseOperations(view, destination).record("register", capacity=4, amount=0, ruling=proof)
+        view.selected_hex_key = source
+        motor = view.place_counter({"type_id": "motor", "name": "Upstream feeder", "image_path": str(self.image)})
+        view.selected_hex_key = airbase
+        aqm = view.place_counter({"type_id": "air", "name": "Air Quartermaster", "image_path": str(self.image)})
+        aircraft = view.place_counter({"type_id": "loft", "category": "Air unit", "active_face": "front", "name": "Transport",
+                                       "image_path": str(self.image)}, opening_entry_id="loft",
+                                      setup_location=recorded_airbase(view, airbase)["base"])
+        view.selected_hex_key = sites[-2]
+        direct = [self.place(), self.place()]
+        view.selected_hex_key = destination
+        army = view.place_counter({"type_id": "army", "name": "Destination HQ", "image_path": str(self.image)})
+        mixed = [self.place() for _ in range(3)]
+        record_profile(view, "germany", "axis", source, "qm", ruling=proof)
+        while view.movement_window()[2] != "air_return":
+            self.advance_reviewed_fixture()
+        connection = AirQuartermasterSupply(SupplyGraph(view, mixed[0]))
+        self.assertIsNone(connection.nearby_connection(airbase))
+        self.assertEqual(connection.feeder_route(source, motor, {"site": list(source)}), ("local", (source,)))
+        self.assertEqual(connection.feeder_route(airbase, motor, {"site": list(source)})[0], "river" if river else "road")
+        rail = {"source_key": sites[-6], "target_key": airbase, "type": "High Capacity Railway"}
+        with patch.dict(view.transport_segments, {77: rail}):
+            self.assertEqual(AirQuartermasterSupply(connection.graph).nearby_connection(airbase)[0], "rail")
+        with patch.dict(view.transport_segments, {77: {**rail, "type": "Low Capacity Railway"}}):
+            self.assertIsNone(AirQuartermasterSupply(connection.graph).nearby_connection(airbase))
+        with patch.dict(view.map_definitions[sites[-6]], port={"type": "General Port"}):
+            self.assertEqual(connection.nearby_connection(airbase), ("port", sites[-6]))
+            with patch.dict(view.hexes[sites[-6]], owner_side="allied"):
+                self.assertIsNone(connection.nearby_connection(airbase))
+        broken = {"port": {}} if river else {"transport_review_status": "Unknown"}
+        with patch.dict(view.map_definitions[airbase], broken):
+            with self.assertRaisesRegex(ValueError, "supply access"):
+                AirQuartermasters(view).record(aqm, airbase, aircraft=[aircraft], ruling=proof)
+        AirQuartermasters(view).record(aqm, airbase, aircraft=[aircraft], ruling=proof)
+        while view.movement_window()[0] == 1:
+            if view.movement_window()[2] == "end_player_turn":
+                review_end(view, proof)
+            self.advance_reviewed_fixture()
+        view.roll_turn_weather(manual_faces=[5, 1])
+        self.advance_reviewed_fixture()
+        view.record_supply_logistics("germany", source, "receipt", lp_thirds=1)
+        fund(view, "germany", source, "general", proof)
+
+        ordinary_mode = "rvsr" if river else "qmsr"
+        ordinary_chain = () if river else (motor,)
+        ordinary_options = {"qm_id": motor, "destination": airbase} if river else {}
+
+        def deliver(uid, mode, relays, **options):
+            return apply_trace(SupplyGraph(view, uid), source, mode, relays, status="General", ruling=proof, **options)
+
+        chain = (motor, aqm, army)
+        with self.assertRaisesRegex(ValueError, "Reserve upstream lift"):
+            deliver(mixed[0], "mixed", chain)
+        deliver(direct[0], ordinary_mode, ordinary_chain, **ordinary_options)
+        deliver(direct[1], ordinary_mode, ordinary_chain, **ordinary_options)
+        with self.assertRaisesRegex(ValueError, "before other allocations"):
+            connection.record(aqm, source, motor, proof)
+        self.assertTrue(view.undo_counter_action())
+
+        def use_picker(dialog):
+            self.assertEqual(dialog.marker.currentData(), aqm)
+            self.assertEqual(dialog.feeder.currentData(), (motor,))
+            dialog.post.click()
+            return dialog.result()
+
+        profile = SupplyProfileDialog(view, self.window, source=source, nation="germany")
+        self.addCleanup(profile.close)
+        with patch.object(AirQMPriorityDialog, "exec", use_picker):
+            profile.air_qm_supply.click()
+        self.assertEqual(connection.reservation(aqm)["sp"], "2")
+        self.assertEqual(connection.reservation(aqm)["connection"], "river" if river else "road")
+        self.assertTrue(view.undo_counter_action())
+        self.assertTrue(SupplyGraph(view, direct[1]).trace(source, ordinary_mode, ordinary_chain,
+                                                              evidence=proof, **ordinary_options).found)
+        save = self.root / "air-qm-priority.json"
+        view.select_unit(None)
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        with self.assertRaisesRegex(ValueError, "remaining stacking-point capacity"):
+            deliver(direct[1], ordinary_mode, ordinary_chain, **ordinary_options)
+        with patch.dict(view.map_definitions[airbase], broken):
+            with self.assertRaisesRegex(ValueError, "Transport review is incomplete|two different ports"):
+                deliver(mixed[0], "mixed", chain)
+        for uid in mixed[:2]:
+            trace = deliver(uid, "mixed", chain)
+            self.assertEqual(trace.profile_use["air_qm_legs"][aqm]["feeder"], motor)
+        with self.assertRaisesRegex(ValueError, "remaining stacking-point capacity"):
+            deliver(mixed[-1], "mixed", chain)
+
+    def test_l04_remote_air_quartermaster_reserves_every_feeder_in_its_chain(self):
+        self.exercise_remote_air_quartermaster_priority(river=False)
+
+    def test_l04_remote_air_quartermaster_reserves_road_and_river_feeders(self):
+        self.exercise_remote_air_quartermaster_priority(river=True)
+
+    def test_l04_air_quartermaster_reserves_from_a_motorised_feeder_pool(self):
+        self.exercise_remote_air_quartermaster_priority(river=False, pooled=True)
+
+    def test_l04_air_quartermaster_reserves_river_lift_across_reviewed_water(self):
+        self.exercise_remote_air_quartermaster_priority(river=True, water=True)
+
+    def test_l04_air_quartermaster_reserves_lift_beyond_committed_regional_rail(self):
+        self.exercise_regional_air_quartermaster_priority()
+
+    def test_l04_air_quartermaster_reserves_lift_through_a_later_regional_rail_handoff(self):
+        self.exercise_regional_air_quartermaster_priority(handoff=True)
+
+    def test_l04_air_quartermaster_priority_tracks_two_rail_handoffs_including_its_airbase(self):
+        self.exercise_regional_air_quartermaster_priority(handoff=True, final_rail=True)
+
+    def test_l04_air_quartermaster_assam_low_rail_feeds_the_motorised_link(self):
+        self.exercise_regional_air_quartermaster_priority(low_rail=True)
+
+    def test_l04_air_return_forms_air_quartermaster_when_rail_starts_mid_chain(self):
+        from game.air_quartermaster import assignment_for
+        from game.supply_profiles import fund, record_profile, reserve_rail
+        from game.turn_handoff_dialog import AirQuartermasterDialog
+
+        view = self.view
+        sites, _ = self.setup_rail_corridor()
+        self.rail_next_initial()
+        source, junction, remote, base = (sites[-index] for index in (1, 3, 7, 10))
+        view.map_definitions[source]["port"] = {"type": "Large Port"}
+        view.map_definitions[base]["settlement"] = {"type": "Major City"}
+        for index in range(len(sites) - 1):
+            if not len(sites) - 7 <= index < len(sites) - 3:
+                view.transport_segments.pop(index)
+        road = [*zip(sites[-3:-1], sites[-2:]), *zip(sites[-10:-7], sites[-9:-6])]
+        for index, (a, b) in enumerate(road, start=30):
+            view.transport_segments[index] = {"source_key": a, "target_key": b, "type": "Metalled Road"}
+        path = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalogue = json.loads(path.read_text())
+        definition = catalogue["definitions"]["same-type"]
+        for kind, role, movement in (("short", "Quarter Master", "2"), ("remote", "Quarter Master", "3"),
+                                      ("air", "Air Quarter Master", "8")):
+            catalogue["definitions"][kind] = {**definition, "unit_type": role, "ground": {
+                "front": {"printed_rating": "OP", "capacity": "3 SP"}, "back": {"movement": movement}}}
+        catalogue["definitions"]["transport"] = {**definition, "counter_category": "Air unit", "unit_size": "Wing",
+            "aircraft": {"front": {"aircraft_type_code": "T", "range": "8", "capacity_code": "2"}}}
+        path.write_text(json.dumps(catalogue))
+        proof = "Reviewed the road approach to the regional rail junction and the road after the receiving Quartermaster."
+        AirbaseOperations(view, base).record("register", capacity=4, amount=0, ruling=proof)
+        ids = {}
+        for name, kind, site in (("first", "short", source), ("junction", "short", junction),
+                                  ("remote", "remote", remote), ("air", "air", base)):
+            view.selected_hex_key = site
+            ids[name] = view.place_counter({"type_id": kind, "name": name, "image_path": str(self.image)})
+        transport = view.place_counter({"type_id": "transport", "category": "Air unit", "active_face": "front",
+                                        "name": "Transport", "image_path": str(self.image)}, opening_entry_id="handoff-loft",
+                                       setup_location=recorded_airbase(view, base)["base"])
+        record_profile(view, "germany", "axis", source, "exception", exception="east_prussia", ruling=proof)
+        view.record_supply_logistics("germany", source, "receipt", lp_thirds=1)
+        fund(view, "germany", source, "general", proof)
+        reserve_rail(view, "germany", source, proof, gauge="standard", network_site=junction)
+        while view.movement_window()[2] != "air_return":
+            if view.movement_window()[2] == "initial_air_and_naval_coop":
+                AirReadiness(view, base).record("axis", [transport], 4, 0, ruling=proof)
+            self.advance_reviewed_fixture()
+
+        cut = len(sites) - 4
+        with patch.dict(view.transport_segments):
+            view.transport_segments.pop(cut)
+            blocked = AirQuartermasterDialog(view, self.window)
+            self.addCleanup(blocked.close)
+            self.assertEqual(blocked.base.count(), 0)
+        dialog = AirQuartermasterDialog(view, self.window)
+        self.addCleanup(dialog.close)
+        self.assertEqual(dialog.base.currentData(), base)
+        dialog.ruling.setText(proof)
+        dialog.transports.item(0).setSelected(True)
+        dialog.post.click()
+        self.assertEqual(dialog.result(), dialog.DialogCode.Accepted, dialog.status.text())
+        access = assignment_for(view, ids["air"])["regional_rail_access"]
+        self.assertEqual(access["source"], list(source))
+        self.assertEqual(access["feeders"], [ids[name] for name in ("first", "junction", "remote")])
+        self.assertEqual(access["handoffs"][0]["path"], list(map(list, reversed(sites[-7:-2]))))
+        self.assertEqual(access["handoffs"][0]["receiver"], ids["remote"])
+        self.assertTrue(view.undo_counter_action())
+        view.select_unit(None)
+        save = self.root / "air-return-mid-chain-rail.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(assignment_for(view, ids["air"])["regional_rail_access"], access)
+
+    def exercise_regional_air_quartermaster_priority(self, *, handoff=False, final_rail=False, low_rail=False):
+        from game.air_qm_supply import AirQuartermasterSupply
+        from game.air_quartermaster import AirQuartermasters, assignment_for
+        from game.supply_graph import SupplyGraph
+        from game.supply_graph_dialog import AirQMPriorityDialog
+        from game.supply_profiles import apply_trace, entries, fund, record_profile, reserve_rail
+        from game.turn_handoff import review_end
+        from rules.supply_profiles import SUPPLY_RAIL
+
+        view = self.view
+        sites, _ = self.setup_rail_corridor()
+        self.rail_next_initial()
+        source, relay, base, destination = (sites[-index] for index in (1, 4, 7, 10))
+        view.map_definitions[source].update(port={"type": "Large Port"})
+        view.map_definitions[base].update(settlement={"type": "Major City"})
+        if low_rail:
+            view.map_definitions[source]["settlement"] = {"name": "Calcutta", "type": "Major City"}
+            view.map_definitions[relay]["settlement"] = {"name": "Assam endpoint", "type": "Major City"}
+            for segment in view.transport_segments.values():
+                segment["type"] = "Low Capacity Railway"
+        rail_access = {key: segment for key, segment in view.transport_segments.items()
+                       if set(sites[-8:-5]).intersection((segment["source_key"], segment["target_key"]))}
+        if not (final_rail or low_rail):
+            for key in rail_access:
+                view.transport_segments.pop(key)
+        else:
+            # Keep rail at the receiving airbase while separating its tracks from the feeder network.
+            view.transport_segments.pop(len(sites) - 9)
+        for key, (a, b) in enumerate(zip(sites[-7:-4], sites[-6:-3]), start=30):
+            view.transport_segments[key] = {"source_key": a, "target_key": b, "type": "Metalled Road"}
+        path = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalogue = json.loads(path.read_text())
+        template = catalogue["definitions"]["same-type"]
+        for key, role, capacity, movement in (("motor", "Quarter Master", "3 SP", "3"),
+                                               ("air", "Air Quarter Master", "2 SP", "8"),
+                                               ("army", "Army HQ", None, None), ("corps", "Corps HQ", None, None)):
+            catalogue["definitions"][key] = {**template, "unit_type": role, "ground": {
+                "front": {"printed_rating": "OP", "capacity": capacity}, "back": {"movement": movement}}}
+        catalogue["definitions"]["air"]["nationality"] = "Italy"
+        catalogue["definitions"]["loft"] = {**template, "nationality": "Italy", "counter_category": "Air unit", "unit_size": "Wing",
+            "aircraft": {"front": {"aircraft_type_code": "T", "range": "8", "capacity_code": "2"}}}
+        catalogue["definitions"]["regional-receiving-wing"] = {**catalogue["definitions"]["loft"], "nationality": "Germany"}
+        path.write_text(json.dumps(catalogue))
+        proof = "Reviewed the committed regional railway and the feeder road to the airbase."
+        for site in (base, destination):
+            AirbaseOperations(view, site).record("register", capacity=4, amount=0, ruling=proof)
+        ids = {}
+        placements = [("motor", "motor", relay), ("local_corps", "corps", relay),
+                      ("air", "air", base), ("army", "army", destination)]
+        if handoff:
+            placements.insert(0, ("first", "motor", source))
+        for name, kind, site in placements:
+            view.selected_hex_key = site
+            ids[name] = view.place_counter({"type_id": kind, "name": name, "image_path": str(self.image)})
+        view.selected_hex_key = base
+        transport = view.place_counter({"type_id": "loft", "category": "Air unit", "active_face": "front",
+                                        "name": "Transport", "image_path": str(self.image)}, opening_entry_id="regional-loft",
+                                       setup_location=recorded_airbase(view, base)["base"])
+        view.selected_hex_key = destination
+        recipients = [self.place() for _ in range(3)]
+        view.selected_hex_key = relay
+        ordinary = [self.place(), self.place()]
+        profile_options = {"exception": "india", "objectives": [relay]} if low_rail else {"exception": "east_prussia"}
+        record_profile(view, "germany", "axis", source, "exception", ruling=proof, **profile_options)
+        view.record_supply_logistics("germany", source, "receipt", lp_thirds=1)
+        fund(view, "germany", source, "general", proof)
+        formation = AirQuartermasters(view)
+        if not handoff:
+            self.assertNotIn(base, formation.sites(ids["air"]))
+        reserve_rail(view, "germany", source, proof, gauge="standard")
+        self.assertIn(base, formation.sites(ids["air"]))
+        while view.movement_window()[2] != "air_return":
+            if view.movement_window()[2] == "initial_air_and_naval_coop":
+                AirReadiness(view, base).record("axis", [transport], 4, 0, ruling=proof)
+            self.advance_reviewed_fixture()
+        assignment = formation.record(ids["air"], base, aircraft=[transport], ruling=proof)
+        formation_access = assignment.get("regional_rail_access")
+        if not handoff:
+            self.assertEqual(formation_access["feeders"], [ids["motor"]])
+        turn = view.movement_window()[0]
+        while view.movement_window()[0] == turn:
+            if view.movement_window()[2] == "end_player_turn":
+                review_end(view, proof)
+            self.advance_reviewed_fixture()
+        view.roll_turn_weather(manual_faces=[5, 1])
+        self.advance_reviewed_fixture()
+        view.record_supply_logistics("germany", source, "receipt", lp_thirds=2)
+        fund(view, "germany", source, "general", proof)
+        fund(view, "germany", source, "air", proof)
+        supply = AirQuartermasterSupply(SupplyGraph(view, recipients[0]))
+        upstream = (ids["first"],) if handoff else ()
+        receivers = (ids["motor"], ids["air"]) if final_rail else (ids["motor"],)
+        with self.assertRaisesRegex(ValueError, "committed regional railway"):
+            supply.record(ids["air"], source, ids["motor"], proof, upstream=upstream, rail_gauge="standard", rail_to=receivers)
+        reserve_rail(view, "germany", source, proof, gauge="standard")
+        committed = next(entry["payload"] for entry in reversed(entries(view)) if entry["kind"] == SUPPLY_RAIL)
+        if low_rail:
+            with self.assertRaisesRegex(ValueError, "qualifying Air Quartermaster basing connection"):
+                supply.record(ids["air"], source, ids["motor"], proof, rail_gauge="standard",
+                              rail_to=(ids["motor"], ids["air"]))
+            self.assertIsNone(supply.reservation(ids["air"]))
+        dialog = AirQMPriorityDialog(view, "germany", source, self.window, ruling=proof)
+        self.addCleanup(dialog.close)
+        if not handoff:
+            self.assertEqual(dialog.feeder.count(), 0)
+        dialog.rail_gauge.setCurrentIndex(dialog.rail_gauge.findData("standard"))
+        if handoff:
+            for index in range(dialog.rail_receivers.count()):
+                item = dialog.rail_receivers.item(index)
+                if item.data(Qt.ItemDataRole.UserRole) in receivers:
+                    item.setSelected(True)
+            choices = [dialog.feeder.itemData(index) for index in range(dialog.feeder.count())]
+            self.assertIn((*upstream, ids["motor"]), choices)
+            dialog.feeder.setCurrentIndex(choices.index((*upstream, ids["motor"])))
+        self.assertEqual(dialog.feeder.currentData(), (*upstream, ids["motor"]))
+        dialog.post.click()
+        self.assertEqual(dialog.result(), dialog.DialogCode.Accepted, dialog.feedback.text())
+        booking = supply.reservation(ids["air"])
+        approach = booking["upstream"][0]["rail_transfer"] if handoff else booking["rail_approach"]
+        self.assertEqual(approach["path"], list(map(list, reversed(sites[-4:]))))
+        self.assertEqual(approach["network"], committed["network"])
+        if final_rail:
+            self.assertEqual(booking["rail_transfer"]["receiver"], ids["air"])
+            self.assertEqual(booking["rail_transfer"]["path"], list(map(list, reversed(sites[-7:-3]))))
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "regional-priority-air-qm.json"
+        view.select_unit(None)
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(supply.reservation(ids["air"]), booking)
+        self.assertEqual(assignment_for(view, ids["air"]).get("regional_rail_access"), formation_access)
+
+        def deliver(uid, chain, *, railway=True):
+            return apply_trace(SupplyGraph(view, uid), source, "mixed", chain, status="General", ruling=proof,
+                               rail_to=tuple(receiver for receiver in receivers if receiver in chain) if railway else (),
+                               rail_gauge="standard")
+
+        chain = (*upstream, ids["motor"], ids["air"], ids["army"])
+        if low_rail:
+            with self.assertRaisesRegex(ValueError, "General Supply only"):
+                SupplyGraph(view, recipients[0]).trace(source, "mixed", chain, status="Offensive", evidence=proof,
+                                                       rail_to=receivers, rail_gauge="standard")
+        with self.assertRaisesRegex(ValueError, "railway approach recorded"):
+            deliver(recipients[0], chain, railway=False)
+        readiness = AirReadiness(view, destination)
+        review = readiness.qm_supply("germany", source)
+        self.assertEqual([leg["kind"] for leg in review["mixed_qm_legs"]], ["rsr", "rsr" if final_rail else "qmsr", "asr"])
+        self.assertEqual(review["mixed_qm_legs"][0]["network"], committed["network"])
+        if handoff:
+            self.assertEqual(review["mixed_qm_legs"][0]["handoff"], {"feeders": [ids["first"]], "sp": "2"})
+        if final_rail:
+            self.assertEqual(review["mixed_qm_legs"][1]["handoff"], {"feeders": [ids["motor"]], "sp": "2"})
+        with patch.dict(view.transport_segments):
+            view.transport_segments.pop(len(sites) - 2)
+            with self.assertRaises(ValueError):
+                deliver(recipients[0], chain)
+            with self.assertRaisesRegex(ValueError, "verified Quartermaster supply route"):
+                readiness.qm_supply("germany", source)
+        if low_rail:
+            with patch.dict(view.transport_segments[len(sites) - 2], type="High Capacity Railway"):
+                with self.assertRaises(ValueError):
+                    deliver(recipients[0], chain)
+                with self.assertRaisesRegex(ValueError, "verified Quartermaster supply route"):
+                    readiness.qm_supply("germany", source)
+        deliver(ordinary[0], (*upstream, ids["motor"], ids["local_corps"]))
+        with self.assertRaisesRegex(ValueError, "remaining stacking-point capacity"):
+            deliver(ordinary[1], (*upstream, ids["motor"], ids["local_corps"]))
+        for uid in recipients[:2]:
+            self.assertEqual(deliver(uid, chain).profile_use["network"], committed["network"])
+        with self.assertRaisesRegex(ValueError, "remaining stacking-point capacity"):
+            deliver(recipients[2], chain)
+        while view.movement_window()[2] != "initial_air_and_naval_coop":
+            self.advance_reviewed_fixture()
+        view.selected_hex_key = destination
+        wing = view.place_counter({"type_id": "regional-receiving-wing", "category": "Air unit", "active_face": "front",
+                                  "name": "Receiving Wing", "image_path": str(self.image)}, opening_entry_id="regional-receiving-wing",
+                                 setup_location=recorded_airbase(view, destination)["base"])
+        readiness.record("axis", [wing], 4, 0, ruling=proof, supply_status="in_supply", rail_source=source)
+        self.assertEqual(readiness.saved("axis")["qm_supply"], review)
+        self.assertTrue(view.undo_counter_action())
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(readiness.saved("axis")["qm_supply"], review)
+
+    def exercise_remote_air_quartermaster_priority(self, *, river, pooled=False, water=False):
+        from game.air_qm_supply import AirQuartermasterSupply
+        from game.air_quartermaster import AirQuartermasters, assignment_for
+        from game.supply_graph import SupplyGraph
+        from game.supply_graph_dialog import AirQMPriorityDialog
+        from game.supply_profiles import apply_trace, entries, fund, record_profile
+        from game.turn_handoff import review_end
+        from game.turn_handoff_dialog import AirQuartermasterDialog
+        from rules.supply_profiles import SupplyProfileLedger
+
+        view = self.view
+        sites, _ = self.setup_rail_corridor()
+        source, transfer, airbase, destination = (sites[-index] for index in (1, 3, 7, 10))
+        view.map_definitions[source].update(port={"type": "Large Port"})
+        view.map_definitions[airbase].update(settlement={"type": "Major City"})
+        neighborhood = set(sites[-8:-5])
+        view.transport_segments = {key: segment for key, segment in view.transport_segments.items()
+                                   if not neighborhood.intersection((segment["source_key"], segment["target_key"]))}
+        road = sites[-3:] if river else sites[-7:]
+        for index, (a, b) in enumerate(zip(road, road[1:]), start=30):
+            view.transport_segments[index] = {"source_key": a, "target_key": b, "type": "Metalled Road"}
+        if river:
+            view.map_definitions[transfer]["port"] = {"type": "Large Port"}
+            view.map_definitions[airbase]["port"] = {"type": "Small Port"}
+            if water:
+                shore_from, shore_to = sites[-5], sites[-6]
+                self.mark_priority_fixture_river(sites[-5:-2])
+                self.mark_priority_fixture_river(sites[-7:-5])
+                for shore in (shore_from, shore_to):
+                    view.map_definitions[shore].update(surface="Mixed land/water", water_body="Lake")
+            else:
+                self.mark_priority_fixture_river(sites[-7:-2])
+        path = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalogue = json.loads(path.read_text())
+        template = catalogue["definitions"]["same-type"]
+        for key, role, capacity, movement in (("first", "Quarter Master", "3 SP", "3"),
+                                               ("remote", "River Quarter Master" if river else "Quarter Master", "4 SP", "5"),
+                                               ("air", "Air Quarter Master", "2 SP", "8"),
+                                               ("army", "Army HQ", None, None)):
+            catalogue["definitions"][key] = {**template, "unit_type": role, "ground": {
+                "front": {"printed_rating": "OP", "capacity": capacity}, "back": {"movement": movement}}}
+        catalogue["definitions"]["air"]["nationality"] = "Italy"
+        if pooled:
+            catalogue["definitions"]["first"]["ground"]["front"]["capacity"] = "1 SP"
+            catalogue["definitions"]["second"] = {**template, "unit_type": "Quarter Master", "ground": {
+                "front": {"printed_rating": "OP", "capacity": "2 SP"}, "back": {"movement": "4"}}}
+        catalogue["definitions"]["loft"] = {**template, "nationality": "Italy", "counter_category": "Air unit",
+            "unit_size": "Wing", "aircraft": {"front": {"aircraft_type_code": "T", "range": "8", "capacity_code": "2"}}}
+        if pooled or water:
+            catalogue["definitions"]["receiving-wing"] = {**catalogue["definitions"]["loft"], "nationality": "Germany"}
+        path.write_text(json.dumps(catalogue))
+        proof = "Reviewed two verified feeders and a funded terminal supplying the Air Quartermaster."
+        AirbaseOperations(view, airbase).record("register", capacity=4, amount=0, ruling=proof)
+        AirbaseOperations(view, destination).record("register", capacity=4, amount=0, ruling=proof)
+        ids = {}
+        placements = [("first", source), ("remote", transfer), ("air", airbase), ("army", destination)]
+        if pooled:
+            placements.append(("second", source))
+        for key, site in placements:
+            view.selected_hex_key = site
+            ids[key] = view.place_counter({"type_id": key, "name": key, "image_path": str(self.image)})
+        view.selected_hex_key = airbase
+        transport = view.place_counter({"type_id": "loft", "category": "Air unit", "active_face": "front",
+                                        "name": "Transport", "image_path": str(self.image)}, opening_entry_id="loft",
+                                       setup_location=recorded_airbase(view, airbase)["base"])
+        view.selected_hex_key = destination
+        air_recipients = [self.place() for _ in range(3)]
+        view.selected_hex_key = sites[-2]
+        ordinary = [self.place(), self.place()]
+        record_profile(view, "germany", "axis", source, "qm", ruling=proof)
+        while view.movement_window()[2] != "air_return":
+            self.advance_reviewed_fixture()
+        if water:
+            formation = AirQuartermasterDialog(view, self.window)
+            self.addCleanup(formation.close)
+            self.assertEqual(formation.base.count(), 0)
+            formation.water_qm.setCurrentIndex(formation.water_qm.findData(ids["remote"]))
+            formation.water_link.setText(", ".join(view.mapped_hex_reference(site) for site in (shore_from, shore_to)))
+            with patch("game.supply_graph.sea_ice_conditions", return_value={shore_to: "coastal"}):
+                formation.ruling.setText(proof)
+                formation.water_link.editingFinished.emit()
+                self.assertEqual(formation.base.count(), 0)
+            formation.water_link.editingFinished.emit()
+            self.assertEqual(formation.base.currentData(), airbase)
+            formation.transports.item(0).setSelected(True)
+            formation.ruling.editingFinished.emit()
+            formation.post.click()
+            self.assertEqual(formation.result(), formation.DialogCode.Accepted, formation.status.text())
+            access = assignment_for(view, ids["air"])["river_access"]
+            self.assertEqual(access["feeders"], [ids["first"], ids["remote"]])
+            self.assertEqual(access["water_link"], list(map(list, (shore_from, shore_to))))
+            self.assertTrue(view.undo_counter_action())
+            view.select_unit(None)
+            formation_save = self.root / "air-qm-river-formation.json"
+            view.save_campaign(formation_save)
+            with patch.object(view, "load_campaign", side_effect=self.load_maps):
+                view.load_campaign_save(formation_save, self.root)
+            self.assertTrue(view.redo_counter_action())
+            self.assertEqual(assignment_for(view, ids["air"])["river_access"], access)
+        else:
+            AirQuartermasters(view).record(ids["air"], airbase, aircraft=[transport], ruling=proof)
+        while view.movement_window()[0] == 1:
+            if view.movement_window()[2] == "end_player_turn":
+                review_end(view, proof)
+            self.advance_reviewed_fixture()
+        view.roll_turn_weather(manual_faces=[5, 1])
+        self.advance_reviewed_fixture()
+        view.record_supply_logistics("germany", source, "receipt", lp_thirds=2)
+        fund(view, "germany", source, "general", proof)
+        fund(view, "germany", source, "air", proof)
+
+        crossing = {ids["remote"]: (shore_from, shore_to)} if water else {}
+
+        def deliver(uid, mode, relays):
+            options = {"water_link": crossing[ids["remote"]], "qm_id": ids["remote"]} if water and mode == "mixed" else {}
+            return apply_trace(SupplyGraph(view, uid), source, mode, relays, status="General", ruling=proof, **options)
+
+        source_feeders = (ids["first"], ids["second"]) if pooled else (ids["first"],)
+        feeders = (*source_feeders, ids["remote"])
+        chain = (*feeders, ids["air"], ids["army"])
+        with self.assertRaisesRegex(ValueError, "Reserve upstream lift"):
+            deliver(air_recipients[0], "mixed", chain)
+        supply = AirQuartermasterSupply(SupplyGraph(view, air_recipients[0]))
+        for uid in ordinary:
+            deliver(uid, "qmsr", source_feeders)
+        with self.assertRaisesRegex(ValueError, "before other allocations"):
+            supply.record(ids["air"], source, ids["remote"], proof, upstream=feeders[:-1], crossing=crossing)
+        self.assertIsNone(supply.reservation(ids["air"]))
+        self.assertTrue(view.undo_counter_action())
+        self.assertTrue(view.undo_counter_action())
+        dialog = AirQMPriorityDialog(view, "germany", source, self.window, ruling=proof)
+        self.addCleanup(dialog.close)
+        if water:
+            self.assertEqual(dialog.feeder.count(), 0)
+            dialog.water_qm.setCurrentIndex(dialog.water_qm.findData(ids["remote"]))
+            dialog.water_link.setText(", ".join(view.mapped_hex_reference(site) for site in crossing[ids["remote"]]))
+            dialog.water_link.editingFinished.emit()
+        if pooled:
+            choices = [dialog.feeder.itemData(index) for index in range(dialog.feeder.count())]
+            self.assertIn(feeders, choices)
+            dialog.feeder.setCurrentIndex(choices.index(feeders))
+        self.assertEqual(dialog.feeder.currentData(), feeders)
+        dialog.post.click()
+        self.assertEqual(dialog.result(), dialog.DialogCode.Accepted, dialog.feedback.text())
+        reservation = supply.reservation(ids["air"])
+        self.assertEqual((reservation["feeder"], reservation["sp"]), (ids["remote"], "2"))
+        self.assertEqual(reservation["upstream"][0]["path"][-1], list(transfer))
+        if pooled:
+            self.assertEqual([(member["feeder"], member["sp"]) for member in reservation["upstream"][0]["members"]],
+                             [(uid, "1") for uid in source_feeders])
+        self.assertEqual(reservation["connection"], "river" if river else "road")
+        if water:
+            self.assertEqual(reservation["water_link"], list(map(list, crossing[ids["remote"]])))
+        self.assertTrue(view.undo_counter_action())
+        self.assertIsNone(supply.reservation(ids["air"]))
+        save = self.root / "remote-air-qm-priority.json"
+        view.select_unit(None)
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        readiness = AirReadiness(view, destination)
+        air_service = readiness.qm_supply("germany", source)
+        self.assertEqual([leg["carrier"] for leg in air_service["mixed_qm_legs"]], [source_feeders[-1], ids["remote"], ids["air"]])
+        self.assertEqual(air_service["mixed_qm_legs"][-1]["sp"], "2")
+        if pooled:
+            self.assertEqual(air_service["mixed_qm_legs"][0]["carrier_pool"], list(source_feeders))
+        if water:
+            self.assertEqual(air_service["mixed_qm_legs"][1]["water_link"], reservation["water_link"])
+            with patch.dict(view.map_definitions[shore_from], surface="Land"):
+                with self.assertRaisesRegex(ValueError, "consecutive verified water or shore"):
+                    deliver(air_recipients[0], "mixed", chain)
+                with self.assertRaisesRegex(ValueError, "needs a verified Quartermaster supply route"):
+                    readiness.qm_supply("germany", source)
+            with patch("game.supply_graph.sea_ice_conditions", return_value={shore_to: "coastal"}):
+                with self.assertRaisesRegex(ValueError, "free of ice"):
+                    deliver(air_recipients[0], "mixed", chain)
+        with self.assertRaisesRegex(ValueError, "Reserve upstream lift"):
+            deliver(air_recipients[0], "mixed", chain[1:])
+        deliver(ordinary[0], "qmsr", source_feeders)
+        with self.assertRaisesRegex(ValueError, "remaining stacking-point capacity"):
+            deliver(ordinary[1], "qmsr", source_feeders)
+        with patch.dict(view.map_definitions[transfer], transport_review_status="Unknown"):
+            with self.assertRaisesRegex(ValueError, "Transport review is incomplete"):
+                deliver(air_recipients[0], "mixed", chain)
+        for uid in air_recipients[:2]:
+            trace = deliver(uid, "mixed", chain)
+            self.assertEqual(trace.profile_use["air_qm_legs"][ids["air"]]["feeder"], ids["remote"])
+        with self.assertRaisesRegex(ValueError, "remaining stacking-point capacity"):
+            deliver(air_recipients[-1], "mixed", chain)
+        stamp = tuple(view.movement_window()[:2])
+        ledger = SupplyProfileLedger(entries(view)).lift
+        self.assertEqual(ledger.ordinary_limit(stamp, ids["first"], 1 if pooled else 3), 0 if pooled else 1)
+        self.assertEqual(ledger.ordinary_limit(stamp, ids["remote"], 4), 2)
+        self.assertEqual([ledger.reserved_used[stamp, ids["air"], uid, False] for uid in feeders], [1, 1, 2] if pooled else [2, 2])
+        if pooled or water:
+            while view.movement_window()[2] != "initial_air_and_naval_coop":
+                self.advance_reviewed_fixture()
+            view.selected_hex_key = destination
+            readiness_wing = view.place_counter({"type_id": "receiving-wing", "category": "Air unit", "active_face": "front",
+                                                 "name": "Receiving Wing", "image_path": str(self.image)},
+                                                 opening_entry_id="receiving-wing",
+                                                 setup_location=recorded_airbase(view, destination)["base"])
+            readiness.record("axis", [readiness_wing], 4, 0, ruling=proof, supply_status="in_supply", rail_source=source)
+            self.assertEqual(readiness.saved("axis")["qm_supply"]["mixed_qm_legs"], air_service["mixed_qm_legs"])
+            self.assertTrue(view.undo_counter_action())
+            view.save_campaign(save)
+            with patch.object(view, "load_campaign", side_effect=self.load_maps):
+                view.load_campaign_save(save, self.root)
+            self.assertTrue(view.redo_counter_action())
+            self.assertEqual(readiness.saved("axis")["qm_supply"]["mixed_qm_legs"], air_service["mixed_qm_legs"])
+
+    def test_l04_mixed_air_quartermaster_shares_lift_and_keeps_upstream_limit(self):
+        from game.air_transfer import AirMission
+        from game.supply_graph import SupplyGraph
+        from game.supply_profiles import apply_trace, fund, record_profile
+
+        view = self.view
+        sites, _ = self.setup_rail_corridor()
+        self.rail_next_initial()
+        source, destination = sites[-1], sites[-4]
+        view.map_definitions[source].update(port={"type": "Large Port"}, settlement={"type": "Major City"})
+        path = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalogue = json.loads(path.read_text())
+        for uid, role, capacity, movement in (("motor", "Quarter Master", "3 SP", "6"),
+                                               ("air", "Air Quarter Master", "2 SP", "10"),
+                                               ("army", "Army HQ", None, None)):
+            ground = {"front": {"printed_rating": "OP", "capacity": capacity}, "back": {"movement": movement}}
+            catalogue["definitions"][uid] = {**catalogue["definitions"]["same-type"], "unit_type": role, "ground": ground}
+        catalogue["definitions"]["air"]["nationality"] = "Italy"
+        path.write_text(json.dumps(catalogue))
+        view.selected_hex_key = source
+        motor = view.place_counter({"type_id": "motor", "name": "Motor Quartermaster", "image_path": str(self.image)})
+        aqm = view.place_counter({"type_id": "air", "name": "Air Quartermaster", "image_path": str(self.image)})
+        view.selected_hex_key = destination
+        army = view.place_counter({"type_id": "army", "name": "Army HQ", "image_path": str(self.image)})
+        recipients = [self.place() for _ in range(3)]
+        view.selected_hex_key = sites[-2]
+        reserve, excess = self.place(), self.place()
+        extended_base = sites[-13]
+        view.selected_hex_key = extended_base
+        extended_army = view.place_counter({"type_id": "army", "name": "Army HQ beyond normal radius", "image_path": str(self.image)})
+        extended_recipient = self.place()
+        proof = "15.L.4.d and 15.M.2.d, short airborne leg with a three-SP motor relay."
+        record_profile(view, "germany", "axis", source, "qm", ruling=proof)
+        view.record_supply_logistics("germany", source, "receipt", lp_thirds=1)
+        fund(view, "germany", source, "general", proof)
+
+        chain = (motor, aqm, army)
+        with patch.object(AirMission, "airbases", return_value={source: {}, destination: {}, extended_base: {}}):
+            graph = SupplyGraph(view, extended_recipient)
+            with self.assertRaisesRegex(ValueError, "within its ASR"):
+                graph.trace(source, "mixed", (motor, aqm, extended_army), evidence=proof)
+            preview = graph.trace(source, "mixed", (motor, aqm, extended_army), evidence=proof, air_qm_range="Extended")
+            self.assertEqual(preview.profile_use["air_qm_legs"][aqm], {"range": "10", "distance": 12, "band": "Extended"})
+            for uid in recipients:
+                trace = apply_trace(SupplyGraph(view, uid), source, "mixed", chain, status="General", ruling=proof)
+                self.assertEqual(trace.profile_use["air_qm_legs"][aqm], {"range": "10", "distance": 3})
+            with self.assertRaisesRegex(ValueError, "remaining stacking-point capacity"):
+                apply_trace(SupplyGraph(view, reserve), source, "mixed", chain, status="General", ruling=proof)
+            drop = apply_trace(SupplyGraph(view, reserve), source, "asr", (), qm_id=aqm, status="General", ruling=proof)
+            self.assertEqual(drop.status, "E1")
+            with self.assertRaisesRegex(ValueError, "remaining stacking-point capacity"):
+                apply_trace(SupplyGraph(view, excess), source, "asr", (), qm_id=aqm, status="General", ruling=proof)
+
+    def test_l04_german_transport_efficiency_uses_base_weather_and_campaign_year(self):
+        from game.supply_graph import SupplyGraph
+        from game.supply_profiles import apply_trace, fund, record_profile
+
+        view = self.view
+        sites, _ = self.setup_rail_corridor()
+        self.rail_next_initial()
+        source, target = sites[-1], sites[-3]
+        view.map_definitions[source].update(port={"type": "Large Port"}, settlement={"type": "Small City"})
+        path = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalogue = json.loads(path.read_text())
+        catalogue["definitions"]["air"] = {**catalogue["definitions"]["same-type"], "unit_type": "Air Quarter Master", "ground": {
+            "front": {"printed_rating": "OP", "capacity": "10 SP"}, "back": {"movement": "10"}}}
+        path.write_text(json.dumps(catalogue))
+        proof = "Reviewed German Air Quartermaster and eight-point base, C16 p25."
+        AirbaseOperations(view, source).record("register", capacity=8, amount=0, ruling=proof)
+        view.selected_hex_key = source
+        aqm = view.place_counter({"type_id": "air", "name": "German Air Quartermaster", "image_path": str(self.image)})
+        view.selected_hex_key = target
+        recipient = self.place()
+        record_profile(view, "germany", "axis", source, "qm", ruling=proof)
+        view.record_supply_logistics("germany", source, "receipt", lp_thirds=1)
+        fund(view, "germany", source, "general", proof)
+
+        graph = SupplyGraph(view, recipient)
+        real_weather = view.evaluate_hex_weather
+        for year, weather, expected in ((1941, "G", "12"), (1942, "P", "12"), (1941, "S", "2"), (1943, "S", "4")):
+            with self.subTest(year=year, weather=weather):
+                view.turn_state["year"] = year
+                with patch.object(view, "evaluate_hex_weather", side_effect=lambda key: {"value": {"weather": weather}} if key == source else real_weather(key)):
+                    trace = graph.trace(source, "asr", qm_id=aqm, evidence=proof)
+                self.assertEqual(trace.profile_use["qm_limits"][aqm], expected)
+        with patch.object(view, "evaluate_hex_weather", side_effect=lambda key: {} if key == source else real_weather(key)):
+            with self.assertRaisesRegex(ValueError, "base weather.*C16 p25"):
+                graph.trace(source, "asr", qm_id=aqm, evidence=proof)
+        with patch.object(view, "evaluate_hex_weather", side_effect=lambda key: {"value": {"weather": "S"}} if key == source else real_weather(key)):
+            trace = apply_trace(graph, source, "asr", (), qm_id=aqm, status="General", ruling=proof)
+        self.assertEqual(trace.profile_use["qm_limits"][aqm], "4")
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "german-air-qm-transport-efficiency.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.action_history["entries"][-1]["payload"]["qm_limits"][aqm], "4")
 
     def test_supply_profiles_river_qm_general_port_option_and_stock(self):
         from game.resource_logistics import ResourceLogistics
@@ -19192,6 +28740,525 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertTrue(view.redo_counter_action())
         self.assertNotIn("terminal_emplacement", view.units[uid])
 
+    def test_l04_entrained_terminal_limits_live_offensive_distribution(self):
+        from game.supply_distribution import manage_terminal
+
+        view = self.view
+        sites, ids = self.setup_rail_corridor()
+        terminal, start, destination = ids["terminal"], sites[-1], sites[-2]
+        source = sites[1]
+        catalog_file = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalog = json.loads(catalog_file.read_text())
+        base = catalog["definitions"]["same-type"]
+        catalog["definitions"]["terminal"]["ground"] = {"front": {"printed_rating": "OP"}, "back": {"printed_rating": "ST"}}
+        for kind in ("Army HQ", "Infantry"):
+            catalog["definitions"][kind] = {**base, "unit_type": kind, "ground": {"front": {"movement": "10"}}}
+        catalog_file.write_text(json.dumps(catalog))
+        view.map_definitions[start].update(settlement={"name": "Fixture terminal city", "type": "Major City"},
+                                          surface="Mixed land/water", port={"type": "Large Port"},
+                                          port_component_verification_source="Reviewed temporary port.")
+        self.rail_next_initial()
+        view.selected_hex_key = destination
+        armies = [view.place_counter({"type_id": "Army HQ", "name": f"Fixture Army {number}",
+                                      "image_path": str(self.image)}) for number in (1, 2)]
+        units = [view.place_counter({"type_id": "Infantry", "name": f"Fixture recipient {number}",
+                                     "image_path": str(self.image)}) for number in (1, 2)]
+        nation = "germany"
+        view.record_supply_logistics(nation, start, "receipt", lp_thirds=2)
+        for army in armies:
+            view.record_supply_logistics(nation, start, "army_lp", unit_id=army,
+                                         terminal_confirmed=True, national_source=source)
+        self.advance_reviewed_fixture()
+        manage_terminal(view, nation, start, terminal, "pack")
+        while view.movement_window()[2] != "movement_ground_and_air":
+            self.advance_reviewed_fixture()
+        view.selected_hex_key = start
+        view.select_unit(terminal)
+        RailWork(view).move(destination, "standard", "Reviewed terminal train under 15.K.1.", confirm_start=True)
+        while view.movement_window()[2] != "combat_declare_all_attacks":
+            view.turn_state = advance_turn_state(view.turn_state)
+        for unit in units:
+            view.set_ground_supply(unit, "General")
+        evidence = {"terminal_confirmed": True, "national_source": source}
+        view.record_supply_logistics(nation, destination, "hq_offensive", army_id=armies[0], unit_id=units[0], **evidence)
+        self.assertTrue(view.action_history["entries"][-1]["payload"]["terminal_moving"])
+        with self.assertRaisesRegex(ValueError, "Offensive Supply Army HQ limit"):
+            view.record_supply_logistics(nation, destination, "hq_offensive", army_id=armies[1], unit_id=units[1], **evidence)
+        self.assertEqual(view.ground_supply_status(view.units[units[1]]), "General")
+        self.assertTrue(view.undo_counter_action())
+        view.select_unit(None)
+        save = self.root / "entrained-terminal-distribution.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.ground_supply_status(view.units[units[0]]), "Offensive")
+
+    def test_l04_motor_quartermasters_load_move_and_discharge_a_terminal(self):
+        from game.supply_profiles import emplaced_terminal
+        from game.terminal_qm_transport import TerminalQMTransport
+        from game.terminal_qm_transport_dialog import TerminalQMTransportDialog
+        from rules.terminal_supply import TERMINAL_QM_CARRIAGE
+
+        view, origin = self.view, self.key
+        destination = next(key for key, _ in view.movement_neighbors(origin, {}))
+        self.review_attack_fixture(origin, destination)
+        self.review_attack_fixture(destination, origin)
+        for site in (origin, destination):
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": "axis"}
+            view.map_definitions[site]["transport_review_status"] = "Verified"
+        view.transport_segments["QM line"] = {"source_key": origin, "target_key": destination,
+                                               "type": "High Capacity Railway"}
+        catalog_path = self.write_definition()
+        catalog = json.loads(catalog_path.read_text())
+        base = catalog["definitions"]["same-type"]
+        base.update(nationality="Germany", unit_type="Supply Terminal",
+                    ground={"front": {"printed_rating": "ST"}, "back": {"printed_rating": "OP"}})
+        catalog["definitions"]["army"] = {**base, "unit_type": "Army HQ", "ground": {"front": {"movement": "6"}}}
+        for capacity in ("8 SP", "15 SP", "Unlimited"):
+            catalog["definitions"][capacity] = {
+                **base, "unit_type": "Quarter Master", "unit_size": "Brigade",
+                "ground": {"front": {"printed_rating": "12", "movement": "12", "capacity": capacity},
+                           "back": {"printed_rating": "OP", "capacity": capacity}},
+            }
+        catalog_path.write_text(json.dumps(catalog))
+        terminal = self.place()
+        carriers = [view.place_counter({"type_id": rating, "name": rating, "image_path": str(self.image)})
+                    for rating in ("8 SP", "15 SP", "Unlimited")]
+        view.selected_hex_key = destination
+        armies = [view.place_counter({"type_id": "army", "name": name, "image_path": str(self.image)})
+                  for name in ("First Army", "Second Army")]
+        view.selected_hex_key = origin
+        self.prepare_movement_phase()
+        view.movement_mode = "Tactical"
+        ruling = "R16a 15.L.2.e and 15.K.1.d. Reviewed mixed carrier shares."
+        transport = TerminalQMTransport(view)
+        with self.assertRaisesRegex(ValueError, "combined capacity"):
+            transport.perform(terminal, "load", carrier_ids=carriers[:2], ruling=ruling)
+        dialog = TerminalQMTransportDialog(view, self.window)
+        self.addCleanup(dialog.close)
+        self.assertEqual(dialog.terminal.currentData(), terminal)
+        self.assertEqual(dialog.carriers.count(), 3)
+        dialog.carriers.selectAll()
+        with patch("game.terminal_qm_transport_dialog.QMessageBox.warning") as warning:
+            dialog.load_button.click()
+        warning.assert_not_called()
+        self.assertEqual(dialog.result(), dialog.DialogCode.Accepted)
+        self.assertEqual(view.units[terminal][TERMINAL_QM_CARRIAGE], dict(zip(carriers, ("8", "15", None))))
+        view.select_unit(carriers[0])
+        self.assertIn("Supply Terminal Transport", view.move_unavailable_reason())
+        self.assertIsNone(emplaced_terminal(view, "germany", origin))
+        self.assertEqual(emplaced_terminal(view, "germany", origin, allow_moving=True), terminal)
+        self.assertEqual([view.movement_points_spent(view.units[uid]) for uid in carriers], [5, 5, 5])
+        costs = transport.step_quotes(carriers)[destination]
+        transport.perform(terminal, "move", destination=destination, ruling=ruling)
+        self.assertEqual({view.units[uid]["hex_key"] for uid in [terminal, *carriers]}, {destination})
+        self.assertEqual(emplaced_terminal(view, "germany", destination, allow_moving=True), terminal)
+        TerminalQMTransport(view).perform(terminal, "unload", ruling=ruling)
+        self.assertIsNone(emplaced_terminal(view, "germany", destination, allow_moving=True))
+        self.assertEqual([view.movement_points_spent(view.units[uid]) for uid in carriers],
+                         [10 + costs[uid] for uid in carriers])
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "quartermaster-terminal-transport.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertEqual(emplaced_terminal(view, "germany", destination, allow_moving=True), terminal)
+        self.assertTrue(view.redo_counter_action())
+        self.assertNotIn(TERMINAL_QM_CARRIAGE, view.units[terminal])
+        self.assertTrue(view.undo_counter_action())
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(view.units[terminal]["hex_key"], origin)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[terminal]["hex_key"], destination)
+        self.rail_next_initial()
+        found = view.verify_continental_terminal("germany", destination, origin, rail_gauge="standard", allow_moving=True)
+        self.assertTrue(found.operational, found.report)
+        self.assertTrue(found.moving)
+        view.record_supply_logistics("germany", destination, "receipt", lp_thirds=3)
+        args = {"terminal_confirmed": True, "national_source": origin, "rail_gauge": "standard"}
+        view.record_supply_logistics("germany", destination, "army_lp", unit_id=armies[0], **args)
+        with self.assertRaisesRegex(ValueError, "only one Army HQ"):
+            view.record_supply_logistics("germany", destination, "army_lp", unit_id=armies[1], **args)
+        while view.movement_window()[2] != "movement_ground_and_air":
+            view.turn_state = advance_turn_state(view.turn_state)
+        transport = TerminalQMTransport(view)
+        with self.assertRaisesRegex(ValueError, "destroyed or separated"):
+            transport.perform(terminal, "release", ruling=ruling)
+        # A forced retreat separates one of the carriers from the terminal.
+        view.units[carriers[0]] = {**view.units[carriers[0]], "hex_key": origin}
+        self.assertIsNone(emplaced_terminal(view, "germany", destination, allow_moving=True))
+        with self.assertRaisesRegex(ValueError, "present and eligible"):
+            transport.perform(terminal, "unload", ruling=ruling)
+        review = transport.perform(terminal, "release", ruling="Reviewed the separated carrier and packed terminal location.")
+        self.assertEqual(review["interrupted"], [carriers[0]])
+        self.assertNotIn(TERMINAL_QM_CARRIAGE, view.units[terminal])
+        self.assertTrue(view.undo_counter_action())
+        self.assertIn(TERMINAL_QM_CARRIAGE, view.units[terminal])
+        self.assertTrue(view.redo_counter_action())
+        self.assertNotIn(TERMINAL_QM_CARRIAGE, view.units[terminal])
+
+    def test_l04_naval_interdiction_spots_and_damages_river_quartermaster(self):
+        from game.naval_spotting import NavalSpotting
+        from game.river_qm_interdiction import RiverQMInterdiction
+        from game.river_qm_interdiction_dialog import RiverQMInterdictionDialog
+        from game.supply_graph import SupplyGraph
+
+        view = self.view
+        fleet_port, origin, sea, destination = [
+            view.canonical_hex_key(("Map 5", "HP-A", 10, row)) for row in range(40, 44)
+        ]
+        for site, owner in ((fleet_port, "axis"), (origin, "allied"), (sea, None), (destination, "allied")):
+            self.review_attack_fixture(site)
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": owner}
+            view.map_definitions[site].update(surface="Water" if site == sea else "Mixed land/water",
+                                              water_body="Sea", weather_zone="CC")
+            if site != sea:
+                view.map_definitions[site].update(port={"type": "Large Port"}, port_component_verification_source="Fixture.")
+        catalog_path = self.write_definition()
+        catalog = json.loads(catalog_path.read_text())
+        base = catalog["definitions"]["same-type"]
+        catalog["definitions"]["rqm"] = {
+            **base, "nationality": "Soviet Union", "unit_type": "River Quarter Master",
+            "ground": {"front": {"printed_rating": "RQ", "capacity": "5 SP"},
+                       "back": {"printed_rating": "OP", "capacity": "5 SP"}},
+        }
+        base.update(nationality="Germany", counter_category="Naval unit", unit_type="Battleship",
+                    naval={"front": {"ship_type": "BB", "tactical_speed": "6", "protection": "8", "gunnery": "5"}})
+        catalog_path.write_text(json.dumps(catalog))
+        view.selected_hex_key = origin
+        qm = view.place_counter({"type_id": "rqm", "name": "Rated River Quartermaster",
+                                 "image_path": catalog["definitions"]["rqm"]["back_image"]})
+        view.selected_hex_key = fleet_port
+        ship = self.place()
+        second_ship = self.place()
+        third_ship = self.place()
+        while view.movement_window()[2] != "movement_naval_segments":
+            view.turn_state = advance_turn_state(view.turn_state)
+        for site in (fleet_port, sea):
+            view.selected_hex_key = site
+            NavalRoutes(view).record("CROSSING", ruling="Reviewed coastal sea-zone fixture.")
+        view.selected_hex_key = fleet_port
+        groups = NavalTaskGroups(view)
+        group = groups.form([ship], "Interception group", 14, "Reviewed naval supply.")
+        groups.sail(group, sea, ["CROSSING"], arrive=False, ruling="Move to the exposed sea zone.")
+        view.selected_hex_key = fleet_port
+        second_group = groups.form([second_ship, third_ship], "Following group", 14, "Reviewed naval supply.")
+        groups.sail(second_group, sea, ["CROSSING"], arrive=False, ruling="Move to the same exposed sea zone.")
+        model = RiverQMInterdiction(view)
+        fuel = groups.states()[group]["fuel"]
+        route = [origin, sea, destination]
+        arguments = {"radar": False, "spotting_drm": 0, "gunnery_drm": 0, "critical_drm": 0,
+                     "ruling": "Confirmed the operating route and daylight conditions (R16a 15.L.3.f)."}
+        with patch("game.river_qm_interdiction.naval_weather", return_value={"weather": "G", "sea_condition": "Calm"}):
+            view.map_definitions[sea]["water_body"] = "Inland Lake"
+            with self.assertRaisesRegex(ValueError, "open sea hex"):
+                model.record(group, qm, destination, route, ship, manual_faces=[0, 8], **arguments)
+            view.map_definitions[sea]["water_body"] = "Sea"
+            missed = model.record(group, qm, destination, route, ship, manual_faces=[1], **arguments)
+            self.assertFalse(missed["spotted"])
+            self.assertFalse(missed["shots"])
+            self.assertEqual(groups.states()[group]["fuel"], fuel)
+            with self.assertRaisesRegex(ValueError, "already searched"):
+                model.record(group, qm, destination, route, ship, manual_faces=[0, 8], **arguments)
+            self.assertTrue(view.undo_counter_action())
+            dialog = RiverQMInterdictionDialog(view, group, self.window)
+            self.addCleanup(dialog.close)
+            dialog.destination.setText(view.mapped_hex_reference(destination))
+            dialog.water_link.setText(", ".join(view.mapped_hex_reference(site) for site in route))
+            dialog.ruling.setText(arguments["ruling"])
+            original_roll = view.dice_service.roll
+            faces = iter([0, 8])
+
+            def fixed(roll_type, **kwargs):
+                return original_roll(roll_type, **{**kwargs, "manual_faces": [next(faces)]})
+
+            with patch.object(view.dice_service, "roll", side_effect=fixed):
+                dialog.resolve.click()
+            self.assertEqual(dialog.result(), dialog.DialogCode.Accepted, dialog.status.text())
+        self.assertEqual(dialog.result_row["damage_sp"], 2)
+        self.assertEqual(view.units[ship]["naval_ammo_spent"], 1)
+        self.assertEqual(groups.states()[group]["fuel"], fuel - 1)
+        self.assertIn(group, NavalSpotting(view).spotted_groups("allied"))
+        graph = SupplyGraph(view, qm)
+        self.assertEqual(graph.qm_limit(graph.element(qm), ""), 3)
+        first_row = view.action_history["entries"][view.action_history["cursor"] - 1]["payload"]
+        # Replay the saved single-ship schema that preceded pooled fire.
+        legacy_assignment, = first_row.pop("fire_assignments")
+        first_row.pop("interference_drm")
+        first_row.update(fire_ship=legacy_assignment["ship"], fire_profile=legacy_assignment["profile"])
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "river-quartermaster-interdiction.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        with patch.object(view.dice_service, "roll", side_effect=AssertionError("Redo must not reroll")):
+            self.assertTrue(view.redo_counter_action())
+        self.assertEqual(graph.qm_limit(graph.element(qm), ""), 3)
+        self.assertEqual(groups.states()[group]["fuel"], fuel - 1)
+        first = view.action_history["entries"][view.action_history["cursor"] - 1]
+        second_fuel = groups.states()[second_group]["fuel"]
+        with patch("game.river_qm_interdiction.naval_weather", return_value={"weather": "G", "sea_condition": "Calm"}):
+            with self.assertRaisesRegex(ValueError, "only once"):
+                model.record(second_group, qm, destination, route, [second_ship, second_ship], **arguments)
+            self.assertEqual(groups.states()[second_group]["fuel"], second_fuel)
+            follow_up_dialog = RiverQMInterdictionDialog(view, second_group, self.window)
+            self.addCleanup(follow_up_dialog.close)
+            follow_up_dialog.ships.item(1).setSelected(True)
+            follow_up_dialog.destination.setText(view.mapped_hex_reference(destination))
+            follow_up_dialog.water_link.setText(", ".join(view.mapped_hex_reference(site) for site in route))
+            follow_up_dialog.ruling.setText(arguments["ruling"])
+            faces = iter([5])
+            with patch.object(view.dice_service, "roll", side_effect=fixed):
+                follow_up_dialog.resolve.click()
+            self.assertEqual(follow_up_dialog.result(), dialog.DialogCode.Accepted, follow_up_dialog.status.text())
+            follow_up = follow_up_dialog.result_row
+        self.assertEqual(follow_up["prior_contact"], first["action_id"])
+        self.assertIsNone(follow_up["spotting_roll"])
+        self.assertEqual(follow_up["interference_drm"], -1)
+        self.assertEqual([(shot["column"], shot["result"]) for shot in follow_up["shots"]], [(6, "M*")])
+        self.assertEqual(groups.states()[second_group]["fuel"], second_fuel - 1)
+        self.assertEqual([view.units[uid]["naval_ammo_spent"] for uid in (second_ship, third_ship)], [1, 1])
+        self.assertEqual(graph.qm_limit(graph.element(qm), ""), 1)
+        self.assertTrue(view.undo_counter_action())
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        with patch.object(view.dice_service, "roll", side_effect=AssertionError("Redo must not reroll pooled fire")):
+            self.assertTrue(view.redo_counter_action())
+        self.assertEqual(groups.states()[second_group]["fuel"], second_fuel - 1)
+        self.assertEqual([view.units[uid]["naval_ammo_spent"] for uid in (second_ship, third_ship)], [1, 1])
+        self.assertEqual(graph.qm_limit(graph.element(qm), ""), 1)
+
+    def test_l04_river_terminal_transport_requires_double_lift_to_operate(self):
+        from game.supply_profiles import emplaced_terminal
+        from game.terminal_qm_transport import TerminalQMTransport
+        from game.terminal_qm_transport_dialog import TerminalQMTransportDialog
+        from rules.terminal_supply import TERMINAL_QM_CARRIAGE, TERMINAL_QM_RIVER
+
+        view, origin = self.view, self.key
+        destination = next(key for key, _ in view.movement_neighbors(origin, {}))
+        outer = dict(view.movement_neighbors(origin, {})).keys() & dict(view.movement_neighbors(destination, {})).keys()
+        water = min(outer)
+        self.review_attack_fixture(origin, destination)
+        self.review_attack_fixture(destination, origin)
+        self.review_attack_fixture(water)
+        view.hexes[water] = view.movement_hex_record(water)
+        view.map_definitions[water].update(surface="Water", water_body="Sea")
+        for site, other in ((origin, destination), (destination, origin)):
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": "axis"}
+            view.map_definitions[site].update(surface="Mixed land/water", port={"type": "Large Port"})
+            side = dict(view.movement_neighbors(site, {}))[other]
+            view.map_definitions[site]["hexsides"][str(side)].update(waterway="Minor River", navigation="Navigable")
+        catalog_path = self.write_definition()
+        catalog = json.loads(catalog_path.read_text())
+        base = catalog["definitions"]["same-type"]
+        base.update(nationality="Germany", unit_type="Supply Terminal",
+                    ground={"front": {"printed_rating": "ST"}, "back": {"printed_rating": "OP"}})
+        catalog["definitions"]["rqm"] = {
+            **base, "unit_type": "River Quarter Master", "unit_size": "Brigade",
+            "ground": {"front": {"printed_rating": "RQ", "capacity": "Unlimited"},
+                       "back": {"printed_rating": "OP", "capacity": "Unlimited"}},
+        }
+        catalog["definitions"]["rated-rqm"] = {**catalog["definitions"]["rqm"], "ground": {
+            "front": {"printed_rating": "RQ", "capacity": "15 SP"}, "back": {"printed_rating": "OP", "capacity": "15 SP"},
+        }}
+        catalog_path.write_text(json.dumps(catalog))
+        terminal = self.place()
+        carriers = [view.place_counter({"type_id": "rqm", "name": name, "image_path": str(self.image)})
+                    for name in ("First River Quartermaster", "Second River Quartermaster")]
+        rated = [view.place_counter({"type_id": "rated-rqm", "name": f"15 SP River Quartermaster {index}",
+                                    "image_path": str(self.image)}) for index in range(1, 3)]
+        self.prepare_movement_phase()
+        ruling = "Reviewed navigable river and port handling (R16a 15.L.3.c)."
+        transport = TerminalQMTransport(view)
+        with self.assertRaisesRegex(ValueError, "combined capacity"):
+            transport.perform(terminal, "load", carrier_ids=rated[:1], river=True, ruling=ruling)
+        transport.perform(terminal, "load", carrier_ids=rated, river=True, ruling=ruling)
+        self.assertIsNone(emplaced_terminal(view, "germany", origin, allow_moving=True))
+        self.assertTrue(view.undo_counter_action())
+        transport.perform(terminal, "load", carrier_ids=carriers[:1], river=True, ruling=ruling)
+        self.assertTrue(view.units[terminal][TERMINAL_QM_RIVER])
+        self.assertIsNone(emplaced_terminal(view, "germany", origin, allow_moving=True))
+        self.assertTrue(view.undo_counter_action())
+        transport.perform(terminal, "load", carrier_ids=carriers, river=True, ruling=ruling)
+        self.assertEqual(emplaced_terminal(view, "germany", origin, allow_moving=True), terminal)
+        edge = dict(view.movement_neighbors(origin, {}))[destination]
+        river = view.map_definitions[origin]["hexsides"][str(edge)]
+        river["navigation"] = "Not navigable"
+        with self.assertRaisesRegex(ValueError, "No reviewed navigable stretch"):
+            transport.perform(terminal, "move", destination=destination, ruling=ruling)
+        river["navigation"] = "Navigable"
+        dialog = TerminalQMTransportDialog(view, self.window)
+        self.addCleanup(dialog.close)
+        self.assertEqual(dialog.destination.currentData(), destination)
+        dialog.ruling.setText(ruling)
+        with patch("game.terminal_qm_transport_dialog.QMessageBox.warning") as warning:
+            dialog.move_button.click()
+        warning.assert_not_called()
+        self.assertEqual(dialog.result(), dialog.DialogCode.Accepted)
+        moves = view.action_history["entries"][-1]["payload"]["river_path"]
+        self.assertEqual([set(map(tuple, edge)) for edge in moves], [{origin, destination}])
+        self.assertEqual({view.units[uid]["hex_key"] for uid in [terminal, *carriers]}, {destination})
+        self.assertEqual([view.movement_points_spent(view.units[uid]) for uid in carriers], [0, 0])
+        TerminalQMTransport(view).perform(terminal, "unload", ruling=ruling)
+        self.assertNotIn(TERMINAL_QM_RIVER, view.units[terminal])
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "river-terminal-transport.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertEqual(emplaced_terminal(view, "germany", destination, allow_moving=True), terminal)
+        self.assertTrue(view.redo_counter_action())
+        self.assertNotIn(TERMINAL_QM_CARRIAGE, view.units[terminal])
+        self.assertIsNone(emplaced_terminal(view, "germany", destination, allow_moving=True))
+        self.assertTrue(view.undo_counter_action())
+        self.assertTrue(view.undo_counter_action())
+        view.selected_hex_key = origin
+        transport = TerminalQMTransport(view)
+        with self.assertRaisesRegex(ValueError, "consecutive verified water"):
+            transport.perform(terminal, "move", destination=destination, water_link=[origin, water, water, destination],
+                              ruling="Reviewed interrupted water stretch.")
+        crossing = transport.perform(terminal, "move", destination=destination, water_link=[origin, water, destination],
+                                     ruling="Reviewed open water, ice and convoy interdiction on the coastal crossing.")
+        self.assertEqual((crossing["river_path"], crossing["river_before"]), ([], 0))
+        self.assertEqual(crossing["water_link"], [list(site) for site in (origin, water, destination)])
+        self.assertTrue(view.undo_counter_action())
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertEqual(view.units[terminal]["hex_key"], origin)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[terminal]["hex_key"], destination)
+
+    def test_l04_motor_quartermaster_emplacement_and_packing_take_full_game_turns(self):
+        from game.supply_distribution import manage_quartermaster
+        from game.supply_graph import SupplyGraph
+        from rules.terminal_supply import QM_EMPLACEMENT
+
+        view, site = self.view, self.key
+        destination = next(key for key, _ in view.movement_neighbors(site, {}))
+        self.review_attack_fixture(site, destination)
+        for key in (site, destination):
+            view.hexes[key] = {**view.movement_hex_record(key), "owner_side": "axis"}
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        definition = catalog["definitions"]["same-type"]
+        definition.update(nationality="Germany", unit_type="Quarter Master", unit_size="Brigade",
+                          ground={"front": {"printed_rating": "20", "movement": "20"},
+                                  "back": {"printed_rating": "OP"}})
+        path.write_text(json.dumps(catalog))
+        view.selected_hex_key = site
+        qm = self.place()
+        graph = SupplyGraph(view, None, site_nation="Germany")
+
+        def advance_to(turn, phase):
+            while (view.turn_state["game_turn"] != turn or phasing_side(view.turn_state) != "axis"
+                   or view.movement_window()[2] != phase):
+                self.assertLessEqual(view.turn_state["game_turn"], turn)
+                view.turn_state = advance_turn_state(view.turn_state)
+
+        advance_to(1, "initial_administration")
+        dialog = LogisticsDialog(view)
+        self.addCleanup(dialog.close)
+        dialog.nation.setCurrentIndex(dialog.nation.findData("germany"))
+        dialog.operation.setCurrentIndex(dialog.operation.findData("qm_emplace"))
+        dialog.target.setCurrentIndex(dialog.target.findData(qm))
+        dialog.record.click()
+        self.assertIn("Began Quartermaster emplacement", dialog.report.toPlainText())
+        self.assertFalse(graph.operational(graph.element(qm)))
+        with self.assertRaisesRegex(ValueError, "one full Game Turn"):
+            manage_quartermaster(view, "germany", site, qm, "complete")
+        self.assertIn("Continental Supply and Spending", view.flip_unavailable_reason())
+        advance_to(1, "movement_ground_and_air")
+        self.assertIn("Quartermaster", view.move_unavailable_reason())
+        with self.assertRaisesRegex(ValueError, "Quartermaster"):
+            RailWork(view).counter()
+        advance_to(2, "initial_administration")
+        manage_quartermaster(view, "germany", site, qm, "complete")
+        self.assertTrue(graph.operational(graph.element(qm)))
+        self.assertEqual(view.units[qm]["active_face"], "back")
+        manage_quartermaster(view, "germany", site, qm, "pack")
+        self.assertTrue(graph.operational(graph.element(qm)))
+        with self.assertRaisesRegex(ValueError, "one full Game Turn"):
+            manage_quartermaster(view, "germany", site, qm, "complete")
+        save = self.root / "packing-quartermaster.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertEqual(view.units[qm][QM_EMPLACEMENT], {"started": 2, "from": "OP"})
+        self.assertTrue(graph.operational(graph.element(qm)))
+        advance_to(3, "initial_administration")
+        manage_quartermaster(view, "germany", site, qm, "complete")
+        self.assertEqual(view.units[qm]["active_face"], "front")
+        self.assertFalse(graph.operational(graph.element(qm)))
+        self.assertTrue(view.undo_counter_action())
+        self.assertTrue(graph.operational(graph.element(qm)))
+        self.assertTrue(view.redo_counter_action())
+        self.assertNotIn(QM_EMPLACEMENT, view.units[qm])
+        advance_to(3, "movement_ground_and_air")
+        view.select_unit(qm)
+        self.assertEqual(view.move_unavailable_reason(), "")
+
+    def test_l04_river_quartermaster_port_emplacement_and_packing_replay(self):
+        from game.supply_distribution import manage_quartermaster
+        from game.supply_graph import SupplyGraph
+        from game.supply_profiles import record_profile
+        from rules.terminal_supply import QM_EMPLACEMENT
+
+        view, site = self.view, self.key
+        view.hexes[site] = {**view.movement_hex_record(site), "owner_side": "axis"}
+        view.map_definitions[site].update(surface="Mixed land/water", port={"type": "General Port"})
+        path = self.write_definition()
+        catalog = json.loads(path.read_text())
+        base = catalog["definitions"]["same-type"]
+        base.update(nationality="Germany", unit_type="River Quarter Master", unit_size="Brigade",
+                    ground={"front": {"printed_rating": "RQ", "capacity": "10 SP"},
+                            "back": {"printed_rating": "OP", "capacity": "10 SP"}})
+        catalog["definitions"]["larger-rqm"] = {**base, "ground": {
+            "front": {"printed_rating": "RQ", "capacity": "15 SP"}, "back": {"printed_rating": "OP", "capacity": "15 SP"},
+        }}
+        path.write_text(json.dumps(catalog))
+        view.selected_hex_key = site
+        qm = self.place()
+        larger = view.place_counter({"type_id": "larger-rqm", "name": "15 SP River QM", "image_path": str(self.image)})
+        view.turn_state.update(at_game_turn_start=False, player_turn_index=0, substep_index=1)
+        with self.assertRaisesRegex(ValueError, "General Port exception"):
+            manage_quartermaster(view, "germany", site, qm, "emplace")
+        profile = record_profile(view, "germany", "axis", site, "qm", general_rqm=True, ruling="Reviewed optional General Port.")
+        with self.assertRaisesRegex(ValueError, "General Port exception"):
+            manage_quartermaster(view, "germany", site, larger, "emplace")
+        dialog = LogisticsDialog(view)
+        self.addCleanup(dialog.close)
+        dialog.nation.setCurrentIndex(dialog.nation.findData("germany"))
+        dialog.operation.setCurrentIndex(dialog.operation.findData("qm_emplace"))
+        dialog.target.setCurrentIndex(dialog.target.findData(qm))
+        dialog.record.click()
+        self.assertIn("Began Quartermaster emplacement", dialog.report.toPlainText())
+        self.assertEqual(view.action_history["entries"][-1]["payload"]["river_port"]["profile"], profile["action_id"])
+        graph = SupplyGraph(view, None, site_nation="Germany")
+        self.assertFalse(graph.operational(graph.element(qm)))
+        with self.assertRaisesRegex(ValueError, "one full Game Turn"):
+            manage_quartermaster(view, "germany", site, qm, "complete")
+        view.turn_state.update(game_turn=2, month=7, half="I")
+        manage_quartermaster(view, "germany", site, qm, "complete")
+        self.assertTrue(graph.operational(graph.element(qm)))
+        view.select_unit(qm)
+        self.assertFalse(view.flip_selected_counter())
+        manage_quartermaster(view, "germany", site, qm, "pack")
+        self.assertTrue(graph.operational(graph.element(qm)))
+        view.turn_state.update(game_turn=3, half="II")
+        manage_quartermaster(view, "germany", site, qm, "complete")
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "river-qm-emplacement.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertIn(QM_EMPLACEMENT, view.units[qm])
+        self.assertTrue(view.redo_counter_action())
+        self.assertNotIn(QM_EMPLACEMENT, view.units[qm])
+        self.assertFalse(graph.operational(graph.element(qm)))
+
     def test_rail_trip_debits_proportional_operational_movement(self):
         view = self.view
         path, ids = self.setup_rail_corridor()
@@ -19317,6 +29384,9 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertIsNotNone(finding, report)
         self.assertTrue(finding.found, report)
         self.assertIn("standard", report)
+        view.confirm_traced_general_supply({ids["recipient"]: finding})
+        recorded_route = view.units[ids["recipient"]]["ground_supply"]["bai_route"]
+        self.assertEqual(recorded_route, [list(site) for site in path[1:]])
         while current_substep(view.turn_state)["substep_id"] != "movement_ground_and_air":
             self.advance_reviewed_fixture()
         select(ids["mover"])
@@ -19837,6 +29907,48 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertEqual((storm["points"], storm["bai_level"]), ("9", 0))
         self.assertFalse(zones(view))
 
+    def test_a04_positional_aa_uses_its_redistributed_points_on_a_ferry(self):
+        from game.target_aa import transfer_positional_aa
+
+        view = self.view
+        path, mover, _, _ = self.setup_ferry_ports()
+        origin, target = path[0], path[-1]
+        self.assertIn("Service recorded", self.select_ferry_service(path, mover, "open_general", continental=True))
+        service = next(iter(WaterRoutes(view).ledger.services))
+        record_path = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalogue = json.loads(record_path.read_text())
+        definition = catalogue["definitions"]["same-type"]
+        catalogue["definitions"]["battery"] = {**definition, "unit_type": "Positional AA", "nationality": "Germany",
+            "ground": {"front": {**definition["ground"]["front"], "antiaircraft": "4", "movement": "0"}}}
+        record_path.write_text(json.dumps(catalogue))
+        view.selected_hex_key = origin
+        battery = view.place_counter({"type_id": "battery", "category": "Ground unit", "name": "Fixture battery",
+                                      "active_face": "front", "image_path": str(self.image)})
+        transfer_positional_aa(view, origin, battery, None, 3, "Detach three positional AA points.")
+        detachment = view.action_history["entries"][-1]["payload"]["counter_changes"][1]["unit_id"]
+        while view.movement_window()[2] != "movement_naval_segments":
+            self.advance_reviewed_fixture()
+
+        def move(dialog):
+            dialog.service.setCurrentIndex(dialog.service.findData(service))
+            dialog.heavy.setCurrentIndex(dialog.heavy.findData(False))
+            dialog.trip_note.setText("Safe passage for three detached AA points.")
+            dialog.trip_preview.click()
+            report = dialog.trip_report.toPlainText()
+            dialog.trip_commit.click()
+            return report
+
+        self.assertIn("3/4 SP", self.use_water_dialog(origin, detachment, move))
+        self.assertEqual(view.units[detachment]["hex_key"], target)
+        self.assertTrue(view.undo_counter_action())
+        view.select_unit(None)
+        save = self.root / "a04-aa-ferry.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[detachment]["hex_key"], target)
+
     def test_open_ferry_capacity_cargo_supply_and_damage_replay(self):
         view = self.view
         path, mover, spare, receiver = self.setup_ferry_ports()
@@ -20282,6 +30394,225 @@ class CounterMechanicsTests(unittest.TestCase):
         view.set_ground_supply(one, "Offensive")
         self.assertNotIn("soviet_hq", view.units[one]["ground_supply"])
 
+    def test_l04_german_rear_headquarters_extends_and_limits_live_distribution(self):
+        view = self.view
+        sites, _ = self.setup_rail_corridor()
+        source, terminal_site, army_site = sites[0], sites[1], sites[8]
+        view.transport_segments[0]["type"] = "High Capacity Railway"
+        view.map_definitions[terminal_site].update(settlement={"name": "Fixture command city", "type": "Major City"},
+                                                  surface="Mixed land/water", port={"type": "Large Port"},
+                                                  port_component_verification_source="Reviewed temporary port.")
+        self.rail_next_initial()
+        catalog_file = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalog = json.loads(catalog_file.read_text())
+        base = catalog["definitions"]["same-type"]
+        for kind in ("Army HQ", "Army Group HQ", "Infantry"):
+            catalog["definitions"][kind] = {**base, "unit_type": kind,
+                                              "ground": {"front": {"movement": "10"}}}
+        catalog_file.write_text(json.dumps(catalog))
+
+        view.selected_hex_key = terminal_site
+        terminal = view.place_counter({"type_id": "terminal", "name": "Fixture terminal", "image_path": str(self.image)})
+        group = view.place_counter({"type_id": "Army Group HQ", "name": "Fixture rear command", "image_path": str(self.image)})
+        view.selected_hex_key = army_site
+        armies = [view.place_counter({"type_id": "Army HQ", "name": f"Fixture Army {number}", "image_path": str(self.image)})
+                  for number in range(1, 6)]
+        recipient = view.place_counter({"type_id": "Infantry", "name": "Fixture infantry", "image_path": str(self.image)})
+        nation = "germany"
+        plain, without_group, _ = view.trace_continental_hq(nation, terminal_site, armies[0], national_source=source)
+        self.assertEqual(plain, terminal)
+        self.assertFalse(without_group.found, without_group.report)
+        selected, with_group, _ = view.trace_continental_hq(nation, terminal_site, armies[0], national_source=source,
+                                                            army_group_id=group, army_group_role="rear_bonus")
+        self.assertEqual(selected, terminal)
+        self.assertTrue(with_group.found, with_group.report)
+        self.assertIn("+2 ST MSR", with_group.report)
+        view.record_supply_logistics(nation, terminal_site, "receipt", lp_thirds=5)
+        view.selected_hex_key = terminal_site
+        dialog = LogisticsDialog(view)
+        self.addCleanup(dialog.close)
+        dialog.nation.setCurrentIndex(dialog.nation.findData(nation))
+        dialog.operation.setCurrentIndex(dialog.operation.findData("army_lp"))
+        dialog.target.setCurrentIndex(dialog.target.findData(armies[0]))
+        dialog.army_group.setCurrentIndex(dialog.army_group.findData(group))
+        dialog.army_group_role.setCurrentIndex(dialog.army_group_role.findData("rear_bonus"))
+        dialog.national_source.setCurrentIndex(dialog.national_source.findData(source))
+        dialog.terminal.setChecked(True)
+        dialog.record.click()
+        self.assertEqual(view.supply_stock(nation, terminal_site), (4, 0), dialog.report.toPlainText())
+        allocation = {"terminal_confirmed": True, "national_source": source,
+                      "army_group_id": group, "army_group_role": "rear_bonus"}
+        for army in armies[1:4]:
+            view.record_supply_logistics(nation, terminal_site, "army_lp", unit_id=army, **allocation)
+        with self.assertRaisesRegex(ValueError, "four Army"):
+            view.record_supply_logistics(nation, terminal_site, "army_lp", unit_id=armies[4], **allocation)
+        self.assertEqual(view.supply_stock(nation, terminal_site), (1, 0))
+        while view.movement_window()[2] != "combat_declare_all_attacks":
+            view.turn_state = advance_turn_state(view.turn_state)
+        view.set_ground_supply(recipient, "General")
+        combat = {"unit_id": recipient, "army_id": armies[3], "terminal_confirmed": True, "national_source": source}
+        cursor = view.action_history["cursor"]
+        with patch.dict(view.hexes[sites[4]], owner_side="allied"):
+            with self.assertRaises(ValueError):
+                view.record_supply_logistics(nation, terminal_site, "hq_offensive", **combat)
+        self.assertEqual(view.action_history["cursor"], cursor)
+        view.record_supply_logistics(nation, terminal_site, "hq_offensive", **combat)
+        self.assertEqual(view.ground_supply_status(view.units[recipient]), "Offensive")
+        self.assertTrue(view.undo_counter_action())
+        save = self.root / "rear-headquarters-supply.json"
+        view.select_unit(None)
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.ground_supply_status(view.units[recipient]), "Offensive")
+
+    def test_l04_extended_continental_distribution_requires_an_operating_quartermaster(self):
+        view = self.view
+        sites, _ = self.setup_rail_corridor()
+        source, terminal_site, qm_site, army_site = sites[0], sites[1], sites[5], sites[12]
+        view.transport_segments[0]["type"] = "High Capacity Railway"
+        view.map_definitions[terminal_site].update(settlement={"name": "Fixture command city", "type": "Major City"},
+                                                  surface="Mixed land/water", port={"type": "Large Port"},
+                                                  port_component_verification_source="Reviewed temporary port.")
+        self.rail_next_initial()
+        catalog_file = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalog = json.loads(catalog_file.read_text())
+        base = catalog["definitions"]["same-type"]
+        for kind in ("Army HQ", "Army Group HQ", "Infantry"):
+            catalog["definitions"][kind] = {**base, "unit_type": kind, "ground": {"front": {"movement": "10"}}}
+        catalog["definitions"]["qm"] = {**base, "unit_type": "Quarter Master", "ground": {
+            "front": {"printed_rating": "OP", "capacity": "10 SP"}, "back": {"movement": "10"},
+        }}
+        catalog_file.write_text(json.dumps(catalog))
+
+        def place(kind, name, site):
+            view.selected_hex_key = site
+            return view.place_counter({"type_id": kind, "name": name, "image_path": str(self.image)})
+
+        terminal = place("terminal", "Fixture terminal", terminal_site)
+        group = place("Army Group HQ", "Fixture extended command", terminal_site)
+        qm = place("qm", "Fixture motorised Quartermaster", qm_site)
+        army = place("Army HQ", "Fixture Army HQ", army_site)
+        recipient = place("Infantry", "Fixture infantry", army_site)
+        nation = "germany"
+        terms = {"terminal_confirmed": True, "national_source": source, "army_group_id": group,
+                 "army_group_role": "extended", "qm_id": qm}
+        view.record_supply_logistics(nation, terminal_site, "receipt", lp_thirds=1)
+        with patch.dict(view.units[qm], active_face="back"):
+            with self.assertRaisesRegex(ValueError, "operational motorised QM"):
+                view.record_supply_logistics(nation, terminal_site, "army_lp", unit_id=army, **terms)
+        self.assertEqual(view.supply_stock(nation, terminal_site), (1, 0))
+        view.record_supply_logistics(nation, terminal_site, "army_lp", unit_id=army, **terms)
+        self.assertEqual(view.supply_stock(nation, terminal_site), (0, 0))
+        while view.movement_window()[2] != "combat_declare_all_attacks":
+            view.turn_state = advance_turn_state(view.turn_state)
+        view.set_ground_supply(recipient, "General")
+        offensive = {"unit_id": recipient, "army_id": army, "terminal_confirmed": True, "national_source": source}
+        with patch.dict(view.units[qm], active_face="back"):
+            with self.assertRaisesRegex(ValueError, "operational motorised QM"):
+                view.record_supply_logistics(nation, terminal_site, "hq_offensive", **offensive)
+        view.record_supply_logistics(nation, terminal_site, "hq_offensive", **offensive)
+        route = view.units[recipient]["ground_supply"]["distribution_source"]
+        self.assertEqual((route["terminal_id"], route["army_group_id"]), (terminal, group))
+        self.assertEqual(view.ground_supply_status(view.units[recipient]), "Offensive")
+        self.assertTrue(view.undo_counter_action())
+        view.select_unit(None)
+        save = self.root / "extended-continental-supply.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.ground_supply_status(view.units[recipient]), "Offensive")
+
+    def test_l04_live_front_command_loss_reaches_the_combat_preview_after_reopen(self):
+        from game.supply_distribution import record_general_distribution
+        from game.supply_graph import SupplyGraph
+
+        view = self.view
+        sites, _ = self.setup_rail_corridor()
+        source, terminal_site, group_site, army_site = sites[0], sites[1], sites[3], sites[4]
+        view.transport_segments[0]["type"] = "High Capacity Railway"
+        view.map_definitions[terminal_site].update(settlement={"name": "Fixture command city", "type": "Major City"},
+                                                  surface="Mixed land/water", port={"type": "Large Port"},
+                                                  port_component_verification_source="Reviewed temporary port.")
+        enemy_site = next(key for key, _ in view.movement_neighbors(group_site, {}) if key not in sites)
+        self.review_attack_fixture(enemy_site, group_site)
+        self.review_attack_fixture(group_site, enemy_site, army_site)
+        self.review_attack_fixture(army_site, group_site)
+        for bank, other in ((enemy_site, group_site), (group_site, enemy_site),
+                            (group_site, army_site), (army_site, group_site)):
+            edge = dict(view.movement_neighbors(bank, {}))[other]
+            view.map_definitions[bank]["hexsides"][str(edge)].update(fortification="None", coastal_cliff="None")
+        view.map_definitions[group_site]["settlement"] = {"type": "None"}
+        view.map_definitions[enemy_site]["transport_review_status"] = "Verified"
+        view.hexes[enemy_site] = {**view.movement_hex_record(enemy_site), "owner_side": "allied"}
+        self.rail_next_initial()
+        catalog_file = self.root / "assets" / "counters" / "unit_definitions.json"
+        catalog = json.loads(catalog_file.read_text())
+        base = catalog["definitions"]["same-type"]
+        for kind, attack, defence in (("Army Group HQ", "0", "0"), ("Army HQ", "0", "0"), ("Infantry", "2", "1")):
+            catalog["definitions"][kind] = {**base, "unit_type": kind, "ground": {"front": {
+                "format": "Separate attack / defense / movement", "attack": attack, "defense": defence, "movement": "10",
+            }}}
+        catalog["definitions"]["soviet_armour"] = {
+            **base, "nationality": "Soviet Union", "unit_type": "Armour", "unit_size": "Division",
+            "faces": {"front": {"status": "Full strength"}, "back": {"status": "Reduced"}},
+            "ground": {
+                "front": {"format": "Separate attack / defense / movement", "attack": "24",
+                          "defense": "6", "movement": "14"},
+                "back": {"format": "Separate attack / defense / movement", "attack": "12",
+                         "defense": "3", "movement": "14"},
+            },
+        }
+        catalog_file.write_text(json.dumps(catalog))
+
+        def place(kind, name, site):
+            view.selected_hex_key = site
+            return view.place_counter({"type_id": kind, "name": name, "image_path": str(self.image)})
+
+        terminal = place("terminal", "Fixture terminal", terminal_site)
+        group = place("Army Group HQ", "Fixture front command", group_site)
+        army = place("Army HQ", "Fixture Army HQ", army_site)
+        recipient = place("Infantry", "Fixture supplied defender", army_site)
+        guard = place("Infantry", "Front command guard", group_site)
+        attacker = place("soviet_armour", "Fixture Soviet armour", enemy_site)
+        nation = "germany"
+        view.record_supply_logistics(nation, terminal_site, "receipt", lp_thirds=1)
+        view.record_supply_logistics(nation, terminal_site, "army_lp", unit_id=army, terminal_confirmed=True,
+                                     national_source=source, army_group_id=group, army_group_role="front")
+        while (phasing_side(view.turn_state), view.movement_window()[2]) != ("allied", "initial_supply_and_events"):
+            view.turn_state = advance_turn_state(view.turn_state)
+        trace = record_general_distribution(SupplyGraph(view, recipient), terminal_site, (group, army),
+                                            national_source=source, ruling="Verified front command in the opposing Player Turn.")
+        self.assertTrue(trace.found, trace.report)
+        self.assertEqual(view.units[recipient]["ground_supply"]["distribution_source"]["terminal_id"], terminal)
+        while view.movement_window()[2] != "movement_ground_and_air":
+            view.turn_state = advance_turn_state(view.turn_state)
+        view.set_ground_supply(guard, "General")
+        view.set_ground_supply(attacker, "Offensive")
+        view.selected_hex_key = enemy_site
+        view.select_unit(attacker)
+        self.resolve_overrun_in_app(target=group_site)
+        self.assertNotIn(group, view.units)
+        self.assertTrue(view.undo_counter_action())
+        self.assertIn(group, view.units)
+        view.select_unit(None)
+        save = self.root / "lost-front-command.json"
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertNotIn(group, view.units)
+        while view.movement_window()[2] != "combat_declare_all_attacks":
+            view.turn_state = advance_turn_state(view.turn_state)
+        view.selected_hex_key = group_site
+        view.select_unit(attacker)
+        view.declare_selected_ground_attack(army_site)
+        attack, = pending_ground_attacks(view.turn_state)
+        details = view.ground_combat_factors(attack).details
+        self.assertTrue(any("Fixture supplied defender" in line and "15.N.2.b" in line for line in details), details)
+
     def test_continental_hq_trace_and_stockpile_transactions_survive_save(self):
         from game.supply_distribution import record_general_distribution
         from game.supply_graph import SupplyGraph
@@ -20291,6 +30622,8 @@ class CounterMechanicsTests(unittest.TestCase):
         catalog = json.loads(catalog_path.read_text())
         base = catalog["definitions"]["same-type"]
         base.update(nationality="Germany", unit_size="Division", faces={"front": {"status": "Full strength"}})
+        base["ground"] = {"front": {"format": "Separate attack / defense / movement",
+                                     "attack": "8", "defense": "4", "movement": "10"}}
         locations = [view.canonical_hex_key(("Map 5", "HP-A", 10, row)) for row in range(39, 43)]
         national_source, terminal, army, corps = locations
         edge = {"waterway": "None", "escarpment": "Absent", "high_mountain": "Absent"}
@@ -20380,6 +30713,12 @@ class CounterMechanicsTests(unittest.TestCase):
                                             (ids["Army Group HQ"], ids["Army HQ"], ids["Corps HQ"]),
                                             national_source=national_source, ruling="Verified terminal and the front HQ chain.")
         self.assertEqual(trace.distribution["army_group_id"], ids["Army Group HQ"])
+        view.selected_hex_key = corps
+        bypass = view.place_counter({"type_id": "Infantry", "name": "Fixture bypassing infantry", "image_path": str(self.image)})
+        bypass_trace = record_general_distribution(SupplyGraph(view, bypass), terminal,
+                                                   (ids["Army HQ"], ids["Corps HQ"]), national_source=national_source,
+                                                   ruling="Verified terminal supply bypassing the front command.")
+        self.assertIsNone(bypass_trace.distribution["army_group_id"])
         view.record_supply_logistics(nation, army, "receipt", gsp=4)
         view.record_supply_logistics(nation, army, "hq_gsp_general", unit_id=ids["Recon"],
                                      army_id=ids["Army HQ"], corps_id=ids["Corps HQ"])
@@ -20387,6 +30726,44 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertEqual(view.supply_stock(nation, army), (0, 0))
         while current_substep(view.turn_state)["substep_id"] != "combat_declare_all_attacks":
             view.turn_state = advance_turn_state(view.turn_state)
+        target = next(key for key, _ in view.movement_neighbors(corps, {}) if key not in locations)
+        self.review_attack_fixture(target, corps)
+        view.hexes[target] = {**view.movement_hex_record(target), "owner_side": "allied"}
+        catalog["definitions"]["opponent"] = {**base, "nationality": "Soviet Union", "unit_type": "Infantry"}
+        catalog_path.write_text(json.dumps(catalog))
+        view.selected_hex_key = target
+        opponent = view.place_counter({"type_id": "opponent", "name": "Fixture defender", "image_path": str(self.image)})
+        view.set_ground_supply(opponent, "General")
+        for uid in (infantry, bypass):
+            view.selected_hex_key = corps
+            view.select_unit(uid)
+            view.declare_selected_ground_attack(target)
+        attack, = pending_ground_attacks(view.turn_state)
+        factors = view.ground_combat_factors(attack)
+        effects = [line for line in factors.details if "15.N.2.a" in line]
+        self.assertEqual(len(effects), 1, factors.details)
+        self.assertIn("Fixture bypassing infantry", effects[0])
+        enemy_neighbors = dict(view.movement_neighbors(target, {}))
+        adjacent = next(key for key, _ in view.movement_neighbors(corps, {})
+                        if key not in (*locations, target) and key not in enemy_neighbors)
+        self.review_attack_fixture(adjacent, corps)
+        view.map_definitions[adjacent]["transport_review_status"] = "Verified"
+        view.transport_segments["corps route"] = {"source_key": corps, "target_key": adjacent, "type": "Tarmac Road"}
+        view.hexes[adjacent] = {**view.movement_hex_record(adjacent), "owner_side": "axis"}
+        view.selected_hex_key = adjacent
+        adjacent_unit = view.place_counter({"type_id": "Infantry", "name": "Adjacent fixture infantry",
+                                            "image_path": str(self.image)})
+        view.set_ground_supply(adjacent_unit, "General")
+        issue = {"unit_id": adjacent_unit, "terminal_confirmed": True, "army_id": ids["Army HQ"],
+                 "corps_id": ids["Corps HQ"], "national_source": national_source}
+        view.set_optional_rules({"corps_offensive_same_hex": True})
+        cursor = view.action_history["cursor"]
+        with self.assertRaisesRegex(ValueError, "15.P.4"):
+            view.record_supply_logistics(nation, terminal, "hq_offensive", **issue)
+        self.assertEqual(view.action_history["cursor"], cursor)
+        view.set_optional_rules({"corps_offensive_same_hex": False})
+        view.record_supply_logistics(nation, terminal, "hq_offensive", **issue)
+        self.assertEqual(view.ground_supply_status(view.units[adjacent_unit]), "Offensive")
         view.record_supply_logistics(
             nation, terminal, "hq_offensive", unit_id=infantry, terminal_confirmed=True,
             army_id=ids["Army HQ"], corps_id=ids["Corps HQ"], national_source=national_source,
@@ -20395,6 +30772,7 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertEqual(view.supply_stock(nation, terminal), (1, 3))
         self.assertEqual(view.units[infantry]["ground_supply"]["distribution_source"]["army_group_id"], ids["Army Group HQ"])
         path = self.root / "stockpiles.json"
+        view.select_unit(None)
         view.save_campaign(path)
         with patch.object(view, "load_campaign", side_effect=self.load_maps):
             view.load_campaign_save(path, self.root)
@@ -20405,6 +30783,58 @@ class CounterMechanicsTests(unittest.TestCase):
         self.assertEqual(view.ground_supply_status(view.units[infantry]), "General")
         self.assertTrue(view.redo_counter_action())
         self.assertEqual(view.ground_supply_status(view.units[infantry]), "Offensive")
+
+    def test_g01_flooded_msr_uses_both_banks_and_keeps_los_after_reopen(self):
+        view = self.view
+        origin = self.key
+        target, side = next(iter(view.movement_neighbors(origin, {})))
+        self.review_attack_fixture(target, origin)
+        crossing = {"waterway": "Minor River", "escarpment": "Absent", "high_mountain": "Absent"}
+        for key, zone, terrain in ((origin, "CC", ["Clear"]), (target, "MW", ["Swamp"])):
+            view.hexes[key] = {**view.movement_hex_record(key), "owner_side": "axis"}
+            view.map_definitions[key].update(terrain=terrain, weather_zone=zone, transport_review_status="Verified")
+            view.map_definitions[key]["hexsides"] = {}
+        view.map_definitions[origin]["hexsides"][str(side)] = crossing
+        catalog = self.write_definition()
+        definitions = json.loads(catalog.read_text())
+        definitions["definitions"]["same-type"]["nationality"] = "Germany"
+        catalog.write_text(json.dumps(definitions))
+        view.selected_hex_key = target
+        uid = self.place()
+
+        def trace():
+            return view.trace_counter_supply(uid, origin, allowance=20, adjacent_only=True)
+
+        before = trace()
+        self.assertTrue(before.found, before.report)
+        dry = view.turn_state["weather_state"]
+        wet = dry
+        for _ in range(3):
+            wet = advance_weather_state(wet, 6, faces=[5, 0])
+        self.assertTrue(wet["zones"]["CC"]["flooding"])
+        wet["zones"]["MW"] = dry["zones"]["MW"]
+        view.turn_state["weather_state"] = wet
+        flooded = trace()
+        self.assertTrue(flooded.found, flooded.report)
+        self.assertEqual(flooded.cost, before.cost + 1)
+        short = view.trace_counter_supply(uid, origin, allowance=before.cost, adjacent_only=True)
+        self.assertFalse(short.found)
+        los = view.trace_counter_supply(uid, origin, route_kind="los", adjacent_only=True)
+        self.assertEqual(los.los_path, (origin, target))
+
+        path = self.root / "flooded-msr.json"
+        view.save_campaign(path)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(path, self.root)
+        self.assertEqual(trace().cost, flooded.cost)
+
+        # The same reviewed crossing needs an extra terrain allowance in Sub-Arctic weather.
+        view.turn_state["weather_state"] = dry
+        view.map_definitions[target].update(weather_zone="SA", terrain=["Woods"])
+        self.assertEqual(view.evaluate_hex_weather(target)["value"]["weather"], "G")
+        self.assertEqual(trace().cost, 6)
+        too_short = view.trace_counter_supply(uid, origin, allowance=5, adjacent_only=True)
+        self.assertFalse(too_short.found)
 
     def test_initial_supply_review_traces_both_sides_and_records_only_on_confirmation(self):
         from game.history_panel import HistoryPanel

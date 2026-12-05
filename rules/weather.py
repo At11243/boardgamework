@@ -7,9 +7,12 @@ Sources:
   while C16 p31 says 9 or 10. R16a governs per SRC-01.
 """
 from copy import deepcopy
+from fractions import Fraction
 import re
 
 from .foundations import decision_result, source_locator
+
+BEACH_CARGO_SCALE = {"Calm": Fraction(1), "Rough": Fraction(9, 10), "Stormy": Fraction(1, 2)}
 
 WEATHER_SOURCE = source_locator("R16a", "3.A", printed_page=13, pdf_page=15)
 FREEZING_SOURCE = source_locator("R16a", "3.A.8.b", printed_page=14, pdf_page=16)
@@ -28,6 +31,17 @@ CLIMATE_ZONES = {
     "MW": "Mediterranean Wet",
     "NW": "North Africa Wet",
 }
+
+AMPHIBIOUS_LANDING_CONDITIONS = ("Inland water", "Calm", "Rough", "Stormy")
+
+
+def require_amphibious_landing_conditions(conditions):
+    """R16a 3.A.5.d.iv.3.d, printed p14 / PDF p16."""
+    if conditions not in AMPHIBIOUS_LANDING_CONDITIONS:
+        raise ValueError("Review whether the landing used inland water or the condition of its sea zone.")
+    if conditions == "Stormy":
+        raise ValueError("Stormy seas prohibit amphibious landings (R16a 3.A.5.d.iv.3.d).")
+
 
 # R16a 3.A.8.b.i: terrain freezing applies in CC, ST, A, and SA.
 FREEZING_TERRAIN_ZONES = ("CC", "ST", "A", "SA")
@@ -512,6 +526,7 @@ def hex_weather_status(hex_properties, weather_state, *, allow_pending_subzone=F
             "mud": zone_rec["mud"],
             "flooding": zone_rec["flooding"],
             "frozen_tier": zone_rec["frozen_tier"],
+            "consecutive_freezing": zone_rec["consecutive_freezing"],
             "combat_drm": combat_drm,
             "arctic_restrictions": arctic,
         },

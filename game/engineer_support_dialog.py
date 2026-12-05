@@ -91,7 +91,8 @@ class EngineerSupportDialog(QDialog):
                     self.group.addItem(group["name"], uid)
         if operation == "release":
             entries = support_entries(self.view)
-            active = active_engineer_support(entries, RailState(entries, self.view.turn_state).turn_starts)
+            active = active_engineer_support(entries, RailState(entries, self.view.turn_state).turn_starts,
+                                             game_turn=self.view.turn_state["game_turn"])
             for uid, (_, row) in active.items():
                 if row["side"] == side and tuple(row["site"]) == self.site:
                     self.assignment.addItem(row["operation"].replace("_", " "), uid)

@@ -29,6 +29,10 @@ class AmphibiousEvacuationDialog(QDialog):
         self.ruling = QLineEdit()
         self.lc = QSpinBox()
         self.lc.setRange(0, 99)
+        self.storm_throughput = QComboBox()
+        self.storm_throughput.addItem("Choose the reviewed throughput", None)
+        self.storm_throughput.addItem("Half beach throughput", "half")
+        self.storm_throughput.addItem("Full shipping lift", "full")
         self.cost = {branch: QLineEdit() for branch in ("infantry", "armour", "artillery")}
         for control in self.cost.values():
             control.setPlaceholderText("Use the reviewed chart when blank")
@@ -48,7 +52,7 @@ class AmphibiousEvacuationDialog(QDialog):
         self.rows = {}
         form.addRow("Operation", self.operation)
         fields = [("Declared beach", self.beach), ("Convoy", self.group), ("Counter or consignment", self.cargo),
-                  ("LC capacity assigned to equipment rescue", self.lc),
+                  ("LC capacity assigned to equipment rescue", self.lc), ("Stormy embarkation", self.storm_throughput),
                   *((f"Reviewed {branch.title()} SRP cost", widget) for branch, widget in self.cost.items()),
                   ("Capturing nation", self.nation), ("Capturing service", self.service), ("Replacement pool theatre", self.theatre),
                   ("Capture die", self.die), ("Beach, route, or equipment evidence", self.ruling)]
@@ -87,11 +91,11 @@ class AmphibiousEvacuationDialog(QDialog):
                 if self.evacuation.groups.group_side(uid) == self.evacuation.side and group["port"] == arrive and group["members"]:
                     self.group.addItem(group["name"], uid)
         self.refresh_cargo()
+        if embark:
+            return
         if operation == "declare":
             selected = self.view.selected_hex_key
             self.status.setText(f"Beach: {self.view.mapped_hex_reference(selected)}" if selected else "Select a beach on the campaign map.")
-        elif embark:
-            self.status.setText("Sail the convoy to the adjacent water anchor in the first naval segment. Confirm the beach approach and any LC assignments.")
         elif arrive:
             self.status.setText("Sail to a friendly port and choose the theatre that receives the surviving SRPs.")
         elif capture:
@@ -102,9 +106,26 @@ class AmphibiousEvacuationDialog(QDialog):
     def refresh_cargo(self):
         self.cargo.clear()
         operation = self.operation.currentData()
-        if operation == "embark" and (site := self.beach.currentData()):
-            for uid, unit in self.evacuation.ground_at(tuple(site)).items():
-                self.cargo.addItem(unit["name"], uid)
+        if operation == "embark":
+            if site := self.beach.currentData():
+                for uid, unit in self.evacuation.ground_at(tuple(site)).items():
+                    self.cargo.addItem(unit["name"], uid)
+            group = self.evacuation.groups.states().get(self.group.currentData())
+            sea = self.evacuation.sea_condition(group) if group else None
+            for widget in (self.storm_throughput, self.rows[self.storm_throughput]):
+                widget.setVisible(sea == "Stormy")
+            if sea != "Stormy":
+                self.storm_throughput.setCurrentIndex(0)
+            guidance = "Sail the convoy to the adjacent water anchor in the first naval segment. Confirm the beach approach and any LC assignments."
+            if sea == "Stormy":
+                guidance = "Stormy seas. Record the player ruling for beach embarkation and throughput."
+            elif sea == "Rough":
+                guidance = f"Rough seas reduce beach cargo throughput by 10%. {guidance}"
+            elif sea:
+                guidance = f"{sea} seas. {guidance}"
+            elif group:
+                guidance = f"Sea conditions unrecorded. {guidance}"
+            self.status.setText(guidance)
         elif operation == "arrive" and (group := self.group.currentData()):
             for uid, item in self.evacuation.groups.states()[group].get("cargo", {}).items():
                 if item.get("evacuation"):
@@ -126,7 +147,8 @@ class AmphibiousEvacuationDialog(QDialog):
                 basis = {branch: field.text().strip() for branch, field in self.cost.items()}
                 reviewed = {**{branch: value or "0" for branch, value in basis.items()}, "heavy_armour": "0"}
                 evacuation.embark(self.group.currentData(), tuple(self.beach.currentData() or ()), self.cargo.currentData(),
-                                   landing_craft=self.lc.value(), ruling=ruling, basis=reviewed if any(basis.values()) else None)
+                                   landing_craft=self.lc.value(), ruling=ruling, basis=reviewed if any(basis.values()) else None,
+                                   storm_throughput=self.storm_throughput.currentData())
             elif operation == "arrive":
                 evacuation.arrive(self.group.currentData(), self.cargo.currentData(), self.theatre.text(), ruling)
             elif operation == "capture":

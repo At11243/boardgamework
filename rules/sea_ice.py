@@ -13,7 +13,7 @@ REGIONAL_ICE_NAMES = {
 
 
 def seasonal_ice_eligibility(region, direction, month, half, weather, *, previously_advanced=False,
-                             previously_retreated=False, arctic_entry_confirmed=False):
+                             previously_retreated=False, arctic_entry_confirmed=False, arctic_entry=None):
     """Check the dated and climatic triggers, R16a 3.B.5.c–f and i–j."""
     if region not in REGIONAL_ICE_NAMES or direction not in ("advance", "retreat"):
         raise ValueError("Choose a Barbarossa sea ice region and an operation.")
@@ -31,8 +31,15 @@ def seasonal_ice_eligibility(region, direction, month, half, weather, *, previou
     if region == "arctic":
         if month not in (10, 11, 12, 1, 2, 3, 4):
             raise ValueError("Arctic ice advances from October through April.")
-        if not previously_advanced and month in (10, 11, 12) and (not weather["snow"] or not arctic_entry_confirmed):
-            raise ValueError("Before January, confirm the printed summer line or the applicable off-map Barents arrival.")
+        if arctic_entry not in (None, "on_map", "off_map"):
+            raise ValueError("Review whether the Arctic ice enters from a boundary on or off the displayed map.")
+        if previously_advanced:
+            return
+        early = month in (10, 11, 12)
+        if (arctic_entry == "on_map" or arctic_entry is None and early) and not weather["snow"]:
+            raise ValueError("The Arctic advance requires snow at the reviewed boundary.")
+        if arctic_entry != "on_map" and early and not arctic_entry_confirmed:
+            raise ValueError("Early off-map arrival requires confirmation that ice first reached the Barents winter line last Game Turn.")
     elif month == 10 or (month == 11 and half != "II") or weather["temperature"] != "F":
         raise ValueError("Advance starts no earlier than November II and requires Freezing at the winter ice boundary.")
 

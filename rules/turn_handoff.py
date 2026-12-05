@@ -1,5 +1,6 @@
 """Air Return and end-of-turn history records (R16a 6.3.f–g and 8.B.5)."""
 from rules.foundations import to_fraction
+from rules.air_quartermaster import AIR_QM_ASSIGNMENT, AIR_QM_COMBAT
 from rules.interdiction import BAI_KINDS
 from rules.overflight_aa import validate_return_aa
 
@@ -10,9 +11,11 @@ HANDOFF_OPENED = "turn_handoff_opened"
 TURN_END_REVIEW = "turn_end_review"
 AIR_LOSS_SOURCES = (
     "air_supply", "air_transport", "airbase_operation", "close_air_support", "airbase_strike", "infrastructure_strike",
-    "strategic_strike", "combat_carpet_bombing", "naval_air_strike", "airborne_drop", AIR_RECOVERY,
+    "strategic_strike", "combat_carpet_bombing", "naval_air_strike", "airborne_drop", AIR_RECOVERY, AIR_QM_ASSIGNMENT,
+    *AIR_QM_COMBAT,
 )
-RETURN_FLIGHTS = (frozenset(AIR_LOSS_SOURCES) - {"air_supply", "air_transport", "airbase_operation", "airborne_drop", AIR_RECOVERY}) | {"air_asw"}
+RETURN_FLIGHTS = (frozenset(AIR_LOSS_SOURCES) - {"air_supply", "air_transport", "airbase_operation", "airborne_drop",
+                                              AIR_RECOVERY, AIR_QM_ASSIGNMENT, *AIR_QM_COMBAT}) | {"air_asw"}
 
 
 def player_window(turn):
@@ -44,13 +47,14 @@ def validate_roster(rows, site_key=tuple):
                 or not isinstance(source, str) or not source
                 or row.get("range") is not None and to_fraction(row["range"]) <= 0
                 or row.get("distance") is not None and (type(row["distance"]) is not int or row["distance"] < 0)
+                or "shore_only" in row and (kind != "carrier" or row["shore_only"] is not True or row.get("base"))
                 or kind == "carrier" and (not isinstance(row.get("carrier"), str) or not row["carrier"])):
             raise ValueError("Invalid Air Return side, mission or range.")
         checked[uid] = {**row, **{key: list(site_key(row[key])) for key in ("base", "position") if row.get(key) is not None}}
     return checked
 
 
-def validate_recovery(row, changes, site_key=tuple):
+def validate_recovery(row, changes, site_key=tuple, *, route_key=tuple):
     if (not valid_window(row.get("window"), AIR_RETURN) or len(changes) != 1
             or row.get("side") not in ("axis", "allied") or not isinstance(row.get("source"), str) or not row["source"]):
         raise ValueError("A recovery needs one aircraft and its recorded Air Return mission.")
@@ -59,6 +63,10 @@ def validate_recovery(row, changes, site_key=tuple):
     if row.get("unit_id") != change["unit_id"]:
         raise ValueError("The recovery snapshot must match the selected aircraft.")
     mode = row.get("mode")
+    ferry = row.get("overseas_ferry")
+    if ferry is not None and (mode != "land" or row.get("supply") != "overseas"
+                              or not isinstance(ferry, str) or not ferry or "overseas_msr" not in row):
+        raise ValueError("A ferry route must name a reviewed Overseas diversion service.")
     if mode == "lost":
         if (new is not None or row.get("disposition") not in ("EFT", "EHT")
                 or row.get("reason") not in ("no_landing", "intercepted", "overflight_aa")):
@@ -77,9 +85,9 @@ def validate_recovery(row, changes, site_key=tuple):
             distance = row.get("distance")
             if (tuple(base.get("hex_key") or ()) != site or base.get("kind") != "airbase" or new.get("naval_air_home")
                     or type(distance) is not int or distance < 0 or to_fraction(row.get("range")) < distance
-                    or row.get("supply") not in ("home", "continental", "overseas")):
+                    or row.get("supply") not in ("home", "continental", "overseas", "ship_launch")):
                 raise ValueError("Record the airbase, legal return distance, and any alternate-base supply.")
-            if row["supply"] != "home":
+            if row["supply"] in ("continental", "overseas"):
                 source = site_key(row.get("supply_source"))
                 if row["supply"] == "continental":
                     route = row.get("rail_loc")
@@ -92,7 +100,8 @@ def validate_recovery(row, changes, site_key=tuple):
                 if (row["supply"] != "overseas" or not isinstance(route, list) or not route
                         or site_key(route[0]) != source or site_key(route[-1]) != site):
                     raise ValueError("The recorded Overseas MSR must connect the air supply terminal to the alternate landing hex.")
-                row = {**row, "overseas_msr": [list(site_key(key)) for key in route]}
+                key_for_route = route_key if ferry else site_key
+                row = {**row, "overseas_msr": [list(key_for_route(key)) for key in route]}
         elif new.get("naval_air_home") != row.get("carrier") or new.get("air_base") is not None:
             raise ValueError("Recover the aircraft onto its recorded ship.")
         permitted = {"hex_key", "stack_order", "mission", "air_base", "naval_air_home"}
@@ -178,12 +187,16 @@ def validate_handoff_history(entries):
             if (active != row["window"][:2] or phase != AIR_RETURN or unit.get("source") != row["source"]
                     or unit.get("side") not in (None, row["side"])):
                 raise ValueError("A recovery must match an outstanding aircraft in its Air Return window.")
+            if (row.get("mode") == "carrier" and unit.get("shore_only") or row.get("mode") == "land"
+                    and (row.get("supply") == "ship_launch") != unit.get("shore_only", False)):
+                raise ValueError("Code Y ship launches must recover at a friendly airbase.")
             if route := row.get("return_aa"):
                 from rules.foundations import effective_option
 
                 if (sources.get(unit.get("source")) != route["mission"] or unit.get("position") != route["path"][0]
                         or unit.get("range") != route["range"] or state is not None
-                        and not effective_option(state["rules_profile"]["options"], "mid_course_aa")):
+                        and not effective_option(state["rules_profile"]["options"], "mid_course_aa")
+                        or route["mission"] == "naval_air_strike" and unit.get("kind") != "sortie"):
                     raise ValueError("Use the returning bombing mission's recorded origin, range and Mid-Course AA option.")
             if sources.get(unit.get("source")) == "bai" and (row.get("contact") == "overflight_aa" or row.get("reason") == "overflight_aa"):
                 raise ValueError("BAI aircraft do not engage Mid-Course AA.")

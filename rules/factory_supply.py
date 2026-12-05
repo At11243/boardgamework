@@ -4,7 +4,7 @@ from collections import defaultdict
 from fractions import Fraction
 
 from rules.foundations import to_fraction
-from rules.replacements import SOVIET_SRP_FACTORIES
+from rules.replacements import ground_factory_credits
 
 PRODUCTION_EVENTS = ("soviet_factory_srp", "soviet_factory_arp")
 
@@ -29,9 +29,10 @@ def isolated_factory_stocks(entries, row, cost, *, air=False):
         if kind == production:
             if previous.get("isolated_since") is None or previous["player_turn"] > turn:
                 continue
-            branch = "arp" if air else SOVIET_SRP_FACTORIES[previous["factory_type"]]
-            if branch in cost:
-                stocks[tuple(previous["site"])][branch] += to_fraction(previous["amount"] if air else previous["credit"])
+            credits = {"arp": to_fraction(previous["amount"])} if air else ground_factory_credits(previous)
+            for branch, amount in credits.items():
+                if branch in cost:
+                    stocks[tuple(previous["site"])][branch] += amount
         else:
             for draw in previous.get("local_factory_draws", ()):
                 balance = stocks[tuple(draw["path"][0])]
@@ -82,10 +83,25 @@ def factory_supply_scale(row):
     return Fraction(1, 8) if turn < since + 8 else Fraction()
 
 
+def captured_factory_last_connection(entries, unit_id, capture_id, site):
+    return next((entry for entry in reversed(entries) if entry["kind"] in PRODUCTION_EVENTS
+                 and (row := entry["payload"])["unit_id"] == unit_id and row.get("capture_id") == capture_id
+                 and tuple(row.get("site", ())) == tuple(site)
+                 and row.get("isolated_since") is None), None)
+
+
 def validate_factory_supply_history(entries, row):
     since = row.get("isolated_since")
     if since is None:
         return
+    if capture_id := row.get("capture_id"):
+        linked = captured_factory_last_connection(entries, row["unit_id"], capture_id, row["site"])
+        if not linked or row.get("isolated_link_id") != linked["action_id"] or since <= linked["payload"]["player_turn"][0]:
+            raise ValueError("Captured factory isolation must follow a connected production posting for this capture.")
+        if any(entry["kind"] in PRODUCTION_EVENTS and (prior := entry["payload"])["unit_id"] == row["unit_id"]
+               and prior.get("isolated_link_id") == linked["action_id"] and prior.get("isolated_since") != since
+               for entry in entries):
+            raise ValueError("Keep the recorded isolation start until another connected posting restores the link.")
     for entry in reversed(entries):
         if entry["kind"] not in PRODUCTION_EVENTS or entry["payload"]["unit_id"] != row["unit_id"]:
             continue

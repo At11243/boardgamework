@@ -2,14 +2,17 @@
 
 from copy import deepcopy
 
-from counters.counter_faces import face_pixmap, validate_assignment
+from counters.counter_faces import face_pixmap, flipped_instance, validate_assignment
 from game.action_history import append_event
 from game.air_replacements import AirReplacements
+from game.air_transfer import AirMission
+from maps.mapping_fields import details_component_verified
 from rules.air_replacements import air_steps
 from rules.sides import nationality_key
 from rules.soviet_guards import (
-    GUARDS_AIR, GUARDS_AIR_COSTS, GUARDS_CONVERSION, GUARDS_FORMATION, GUARDS_FORMATIONS,
-    GUARDS_JANUARY, GUARDS_PHASES, GUARDS_RIFLE, MOSKVA_GUARDS, soviet_type_id,
+    GUARDS_AIR, GUARDS_AIR_COSTS, GUARDS_CONVERSION, GUARDS_FORMATION,
+    GUARDS_FIXED_RIFLE, GUARDS_PHASES, GUARDS_RIFLE, MOSKVA_GUARDS, SOVIET_FORMATIONS,
+    formation_source_matches, formation_target,
 )
 from rules.soviet_special_units import verified_soviet_ground
 from rules.turn_sequence import phasing_side
@@ -34,12 +37,12 @@ def convert_guards(view, target, *, historical, confirmed, ruling, theatre="Barb
             raise ValueError("Choose the verified 1 Moskva Mechanised Division.")
         target_id, target_face, name, debits = MOSKVA_GUARDS[1], "front", "1M Guards Motor Rifle Division", []
         armour = 2 if status == "Full strength" else 1
-    elif target in GUARDS_JANUARY:
+    elif target in GUARDS_FIXED_RIFLE:
         kind = "ground"
-        source, target_id, target_face, source_name, required_site = GUARDS_JANUARY[target]
+        source, target_id, target_face, source_name, required_site = GUARDS_FIXED_RIFLE[target]
         status = definition.get("faces", {}).get(face, {}).get("status")
         if unit["type_id"] != source or not verified_soviet_ground(definition) or status != "Reduced":
-            raise ValueError(f"Select the verified reduced {source_name} for this January conversion.")
+            raise ValueError(f"Select the verified reduced {source_name} for this conversion.")
         if required_site and view.mapped_hex_reference(unit["hex_key"]) != required_site:
             raise ValueError(f"This conversion takes place at Krasnodar ({required_site}).")
         name = "2M Guards Semi-Motorised Rifle Division" if target == "2M" else f"{target} Guards Rifle Division"
@@ -127,32 +130,58 @@ def guard_arp_debits(view, definitions, theatre, arp_type, cost):
 
 
 def formation_candidates(view, recipe):
-    spec = GUARDS_FORMATIONS.get(recipe)
+    spec = SOVIET_FORMATIONS.get(recipe)
     if not spec:
         return {}
-    named = {soviet_type_id(value) for value in spec["sources"]}
+    armour = "armour_face_aliases" in spec
+    rocket = spec.get("rocket_faces")
+    air = AirMission(view)
     definitions = view.load_unit_definitions_lookup()
     candidates = {}
     for uid, unit in view.units.items():
         site, definition = unit["hex_key"], definitions.get(unit["type_id"], {})
         face = view.effective_unit_face(unit)
         if (site is None or unit.get("mission") or unit.get("naval_cargo") or unit.get("entrained")
-                or not verified_soviet_ground(definition) or view.campaign_unit_side(definition) != "allied"
-                or definition.get("faces", {}).get(face, {}).get("status") != "Full strength"):
+                or not verified_soviet_ground(definition) or view.campaign_unit_side(definition) != "allied"):
+            continue
+        if rocket:
+            if not formation_source_matches(spec, 0, unit):
+                continue
+            target_face = rocket[unit["type_id"]]
+            source_ratings = definition.get("ground", {}).get(face, {})
+            target_ratings = definition.get("ground", {}).get(target_face, {})
+            if (definition.get("unit_type") != "Rocket Artillery" or definition.get("back_appearance") != "Printed image"
+                    or (source_ratings.get("attack"), source_ratings.get("defense"), source_ratings.get("movement")) != ("3", "1", "12")
+                    or (target_ratings.get("attack"), target_ratings.get("defense"), target_ratings.get("movement")) != ("9", "3", "12")):
+                continue
+            candidates[uid] = unit
             continue
         ratings = definition.get("ground", {}).get(face, {})
+        if armour:
+            if (site != spec.get("site", site)
+                    or (ratings.get("attack"), ratings.get("defense"), ratings.get("movement")) != ("5", "4", "16")):
+                continue
+            if city_sheet := spec.get("city_sheet"):
+                props = view.map_definitions.get(site, {})
+                if (site[1] != city_sheet or not details_component_verified(props)
+                        or (props.get("settlement") or {}).get("type") not in ("Great City", "Major City")):
+                    continue
+            if not air.friendly_owned(site, "allied"):
+                continue
+        elif definition.get("faces", {}).get(face, {}).get("status") != "Full strength":
+            continue
         extra = (spec["extra_cavalry"] and definition.get("unit_size") == "Brigade"
                  and definition.get("unit_type") == "Cavalry" and ratings.get("combat_strength") == "2"
                  and ratings.get("movement") == "9")
         if spec["extra_cavalry"] and (site != view.selected_hex_key or site[1] not in ("FB-QF", "FB-RF")):
             continue
-        if unit["type_id"] in named or extra:
+        if extra or any(formation_source_matches(spec, index, unit) for index in range(len(spec["sources"]))):
             candidates[uid] = unit
     return candidates
 
 
 def convert_guards_formation(view, recipe, unit_ids, *, theatre, confirmed, ruling):
-    spec = GUARDS_FORMATIONS.get(recipe)
+    spec = SOVIET_FORMATIONS.get(recipe)
     window = view.movement_window()
     if (not spec or not view.board_records or view.history_blocked() or not confirmed or not ruling.strip()
             or view.turn_state["at_game_turn_start"] or phasing_side(view.turn_state) != "allied"
@@ -163,8 +192,8 @@ def convert_guards_formation(view, recipe, unit_ids, *, theatre, confirmed, ruli
         raise ValueError("Choose distinct eligible source counters.")
     selected = [candidates[uid] for uid in unit_ids]
     named, extras = [], selected.copy()
-    for number in spec["sources"]:
-        matches = [unit for unit in extras if unit["type_id"] == soviet_type_id(number)]
+    for index in range(len(spec["sources"])):
+        matches = [unit for unit in extras if formation_source_matches(spec, index, unit)]
         if len(matches) != 1:
             raise ValueError("Select exactly one of each named source formation.")
         named.append(matches[0])
@@ -180,16 +209,28 @@ def convert_guards_formation(view, recipe, unit_ids, *, theatre, confirmed, ruli
         uid = before["unit_id"]
         after = None
         if index < len(spec["targets"]):
-            target = soviet_type_id(spec["targets"][index])
+            target, face = formation_target(spec, index, before)
             definition = definitions.get(target, {})
-            if (not verified_soviet_ground(definition)
-                    or definition.get("faces", {}).get("front", {}).get("status") != "Full strength"
-                    or any(unit["type_id"] == target for unit in view.units.values())):
-                raise ValueError("The verified Guards replacement must be available outside play.")
-            after = {**deepcopy(before), "type_id": target, "name": definition["designation"], "active_face": "front",
-                     "image_path": definition["front_image"]}
-            after.pop("face_assignment", None)
-            pixmaps[uid] = face_pixmap(after, view.counter_project_dir)
+            if spec.get("rocket_faces"):
+                after, pixmaps[uid] = flipped_instance(before, view.counter_project_dir)
+                if after["active_face"] != face:
+                    raise ValueError("Choose the reviewed rocket battalion face.")
+                after["name"] = (definition.get("faces", {}).get(face, {}).get("printed_designation")
+                                 or definition["designation"])
+            else:
+                status = "Reduced" if face == "back" else "Full strength"
+                ratings = definition.get("ground", {}).get(face, {})
+                if (not verified_soviet_ground(definition)
+                        or definition.get("faces", {}).get(face, {}).get("status") != status
+                        or "armour_face_aliases" in spec
+                        and (ratings.get("attack"), ratings.get("defense"), ratings.get("movement")) != spec.get(
+                            "target_ratings", ("17", "15", "16"))
+                        or any(unit["type_id"] == target for unit in view.units.values())):
+                    raise ValueError("The verified formation counter must be available outside play.")
+                after = {**deepcopy(before), "type_id": target, "name": definition["designation"], "active_face": face,
+                         "image_path": definition[f"{face}_image"]}
+                after.pop("face_assignment", None)
+                pixmaps[uid] = face_pixmap(after, view.counter_project_dir)
         changes.append({"unit_id": uid, "before": before, "after": after})
     row = {"window": window, "recipe": recipe, "theatre": theatre, "ruling": ruling.strip(),
            "date": [view.turn_state[key] for key in ("year", "month", "half")], "counter_changes": changes}

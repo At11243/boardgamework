@@ -43,7 +43,7 @@ def river_bank_blocked(view, bank, side, definitions, residents=None):
         allegiance = view.campaign_unit_side(definition)
         if allegiance in (side, "neutral"):
             continue
-        defence = printed_ground_strength(definition, view.effective_unit_face(unit), attacking=False)
+        defence = printed_ground_strength(definition, view.effective_unit_face(unit), attacking=False, unit=unit)
         if allegiance is None or defence is None:
             raise ValueError("This bank has a ground counter whose side or defence needs review.")
         if defence > 0:
@@ -291,11 +291,17 @@ class RiverMovement:
                 and self._ferry_ground_counter(unit)}
 
     def _ferry_ground_counter(self, unit):
+        from game.terminal_qm_transport import shared_terminal_movement_issue
+        from rules.terminal_supply import quartermaster_movement_issue
+
         definition = self.definitions.get(unit["type_id"], {})
+        face = self.view.effective_unit_face(unit)
         return (definition.get("counter_category") == "Ground unit" and definition.get("review_status") == "Verified"
                 and self.view.campaign_unit_side(definition) == self.side and not unit.get("mission")
                 and not unit.get("naval_cargo") and not opening_movement_restriction(unit, self.view.turn_state)
-                and classify_campaign_movement(definition, unit, active_face=self.view.effective_unit_face(unit))["status"] == "allowed")
+                and not shared_terminal_movement_issue(self.view, unit)
+                and not quartermaster_movement_issue(unit, definition, face)
+                and classify_campaign_movement(definition, unit, active_face=face)["status"] == "allowed")
 
     def ferry(self, uid, destination, kind, *, ruling):
         view = self.view

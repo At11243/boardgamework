@@ -1,1 +1,1 @@
-"""TSWW game package."""
+"""campaign game package."""

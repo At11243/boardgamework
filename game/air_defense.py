@@ -61,7 +61,8 @@ class AirDefense:
             face = view.effective_unit_face(unit)
             ratings = definition.get("aircraft", {}).get(face, {})
             kind = (ratings.get("aircraft_type_code") or "").strip().upper()
-            if floatplane_base(view, origin, ratings)[0]:
+            issue, water = floatplane_base(view, origin, ratings)
+            if issue:
                 continue
             if night and kind not in ("NF", "NHF"):
                 continue
@@ -76,7 +77,8 @@ class AirDefense:
             limit = day_interception_range(definition, face)
             if limit is not None:
                 limit = opening.intercept_limit(unit, definition, limit)
-            if limit is None or airbase_access_issue(view, origin, side):
+            if limit is None or airbase_access_issue(view, origin, side,
+                                                   facility=base.get("facility"), water=water):
                 continue
             if origin != self.target and restricted_base(timing, origin):
                 continue

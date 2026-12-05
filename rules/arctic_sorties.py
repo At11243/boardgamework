@@ -49,6 +49,8 @@ def summer_interceptions(view, site, uid):
 
 
 def guided_aircraft_used(entries, window):
+    from rules.air_quartermaster import AIR_QM_FIGHTERS
+
     spent = set()
     for entry in entries:
         row = entry.get("payload")
@@ -56,6 +58,8 @@ def guided_aircraft_used(entries, window):
             continue
         if entry["kind"] == "movement_order":
             spent.update(row.get("launched", ()))
+        elif entry["kind"] == AIR_QM_FIGHTERS:
+            spent.update(row["flights"])
         elif entry["kind"] == ARCTIC_TURNAROUND:
             spent.difference_update(change["unit_id"] for change in row["counter_changes"])
     return spent

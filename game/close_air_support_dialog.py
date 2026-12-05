@@ -11,11 +11,17 @@ from game.air_engagement_dialog import AirEngagementDialog
 from game.target_aa import land_fire
 from game.infrastructure_strike import InfrastructureStrike
 from game.movement_sequence import orders, stage_defense, stage_raid
+from game.strategic_strike import recorded_flying_weather
 from rules.air_engagement import NIGHT_RANGES
 from rules.interdiction import BAI_KINDS
+from rules.infrastructure_strike import RIVER_BOMBING_WATERS
+from rules.strategic_strike import WEATHER_FACTOR
 from rules.turn_sequence import pending_ground_attacks, phasing_side
 
-INFRASTRUCTURE_LABELS = {"port": "Port", "rail": "Rail line", "yard": "Rail marshalling yard",
+INFRASTRUCTURE_LABELS = {"port": "Port", "rail": "Rail line", "yard": "Rail marshalling yard", "bridge": "Bridge bombing",
+                         "river_craft": "River craft bombing",
+                         "coastal_battery": "Coastal battery bombing",
+                         "naval_facility": "Naval facility bombing",
                          "bai": "Battlefield air interdiction", "sea_bai": "Sea-zone battlefield air interdiction"}
 
 
@@ -58,8 +64,9 @@ class CloseAirSupportDialog(QDialog):
             sides = (combat_declaration[1],)
         for side in sides:
             self.side.addItem(side.title(), side)
-        self.table = QTableWidget(0, 4)
-        self.table.setHorizontalHeaderLabels(("Aircraft", "Maximum factors", "Factors", "Enemy interceptor"))
+        self.table = QTableWidget(0, 5)
+        self.table.setHorizontalHeaderLabels(("Aircraft", "Maximum factors", "Factors", "Enemy interceptor", "Ground attack (T)"))
+        self.table.setColumnHidden(4, True)
         self.auto = QCheckBox("Resolve target interception and AA")
         self.auto.setChecked(bool(combat_declaration) or self.bombing and not self.declare_raid)
         self.auto.setVisible(not self.bombing)
@@ -91,6 +98,10 @@ class CloseAirSupportDialog(QDialog):
         self.bai_hex_count.setSpecialValueText("Unreviewed")
         self.bai_hex_count.setToolTip("Include water hexes in the count. Confirm all land batteries in the zone are entered.")
         self.functioning_yard = QCheckBox("Confirmed enemy rail supply line to this yard")
+        self.bridge_end = QComboBox()
+        self.unit_target, self.river_water = QComboBox(), QComboBox()
+        self.facility_clear = QCheckBox("Confirm all shipping under construction or repair is recorded")
+        self.river_water.addItems(("", *RIVER_BOMBING_WATERS))
         self.aa.setRange(0, 99)
         for box in (self.aa_drm, self.intercept, self.reply):
             box.setRange(-30, 30)
@@ -114,6 +125,10 @@ class CloseAirSupportDialog(QDialog):
         if self.night_supported:
             form.addRow("Flight conditions", self.night_region)
         form.addRow(self.functioning_yard)
+        form.addRow("Other bridge bank", self.bridge_end)
+        form.addRow("Target counter", self.unit_target)
+        form.addRow("Reviewed water", self.river_water)
+        form.addRow(self.facility_clear)
         form.addRow(self.weather_preview)
         form.addRow("Operating conditions and resolved defenses", self.ruling)
         form.addRow(self.status)
@@ -131,6 +146,7 @@ class CloseAirSupportDialog(QDialog):
         self.night_region.currentIndexChanged.connect(self.select_flight_conditions)
         self.calculate_aa.toggled.connect(self.update_defense)
         self.bai_hex_count.valueChanged.connect(self.update_aa_preview)
+        self.bridge_end.currentIndexChanged.connect(self.update_aa_preview)
         self.refresh()
         self.update_defense()
 
@@ -169,8 +185,12 @@ class CloseAirSupportDialog(QDialog):
             self.calculate_aa.setChecked(True)
         self.previous_kind = kind
         self.layout().setRowVisible(self.determined, self.auto.isChecked() and not self.defend_order and not bai)
-        self.layout().setRowVisible(self.weather_preview, bool(attack and not self.carpet))
-        if attack and not self.carpet and kind != "sea_bai":
+        self.layout().setRowVisible(self.weather_preview, bool(attack))
+        if attack and self.carpet:
+            weather = recorded_flying_weather(self.model.view, tuple(attack["target_hex"]))
+            self.weather_preview.setText(f"Target weather {weather} · delivered factors ×{WEATHER_FACTOR[weather]}"
+                                         if weather else "Determine target weather before resolving carpet bombing.")
+        elif attack and kind != "sea_bai":
             weather = ground_bombing_weather(self.model.view, tuple(attack["target_hex"]), self.side.currentData())
             if weather:
                 label = {"G": "Good", "P": "Poor", "S": "Severe"}[weather["weather"]]
@@ -179,9 +199,18 @@ class CloseAirSupportDialog(QDialog):
                 self.weather_preview.setText("Target weather unrecorded. Include it in the mission review.")
         self.functioning_yard.setChecked(False)
         self.layout().setRowVisible(self.functioning_yard, bool(attack and attack.get("kind") == "yard"))
+        self.layout().setRowVisible(self.bridge_end, kind == "bridge")
+        self.bridge_end.clear()
+        self.layout().setRowVisible(self.unit_target, kind in ("river_craft", "coastal_battery", "naval_facility"))
+        self.layout().setRowVisible(self.river_water, kind == "river_craft")
+        self.unit_target.clear()
+        self.river_water.setCurrentIndex(0)
+        self.layout().setRowVisible(self.facility_clear, kind == "naval_facility")
+        self.facility_clear.setChecked(False)
         self.terrain.setEnabled(self.side.currentData() == phasing_side(self.model.view.turn_state))
         self.ids = []
         self.table.setRowCount(0)
+        self.table.setColumnHidden(4, True)
         self.resolve_button.setEnabled(False)
         if not attack:
             if self.infrastructure:
@@ -192,6 +221,22 @@ class CloseAirSupportDialog(QDialog):
             try:
                 site, side = tuple(attack["target_hex"]), self.side.currentData()
                 target_type = self.model.target_type(site, side)
+                if kind == "bridge":
+                    for end in sorted(target_type):
+                        self.bridge_end.addItem(self.model.view.mapped_hex_reference(end), end)
+                if kind == "river_craft":
+                    for uid, (unit, *_) in target_type.items():
+                        self.unit_target.addItem(unit["name"], uid)
+                    mapped_water = self.model.river_water(site)
+                    self.river_water.setEnabled(mapped_water is None)
+                    if mapped_water:
+                        self.river_water.setCurrentText(mapped_water)
+                if kind == "coastal_battery":
+                    for uid, unit in target_type.items():
+                        self.unit_target.addItem(unit["name"], uid)
+                if kind == "naval_facility":
+                    for facility in sorted(target_type):
+                        self.unit_target.addItem(facility, facility)
                 if kind == "sea_bai":
                     zone, area, _ = target_type
                     weather = self.model.mission_weather(site, side, zone=zone)
@@ -230,23 +275,52 @@ class CloseAirSupportDialog(QDialog):
             for interceptor, name, *_ in candidates:
                 fighter.addItem(name, interceptor)
             self.table.setCellWidget(index, 3, fighter)
+            if "bai_ground_configuration" in rating:
+                config = QCheckBox()
+                config.setAccessibleName(f"{unit['name']} ground attack configuration")
+                config.toggled.connect(lambda selected, counter=uid, row=index:
+                                       self.configure_ground_attack(counter, row, selected))
+                self.table.setCellWidget(index, 4, config)
+                self.table.setColumnHidden(4, False)
         self.resolve_button.setEnabled(bool(self.ids))
         self.update_defense()
         if self.infrastructure and not self.ids:
             self.status.setText("No ready aircraft can strike this target in the current substep.")
+
+    def configure_ground_attack(self, uid, row, selected):
+        configured = self.model.ground_attack_configured
+        if selected:
+            configured.add(uid)
+        else:
+            configured.discard(uid)
+        target = tuple(self.target.currentData()["target_hex"])
+        try:
+            _, _, rating = self.model.rating(uid, target)
+        except ValueError as error:
+            self.status.setText(str(error))
+            return
+        self.table.item(row, 1).setText(rating["ceiling"])
+        self.status.clear()
 
     def update_aa_preview(self):
         attack = self.target.currentData()
         side = self.side.currentData()
         if not self.calculate_aa.isChecked() or not attack or not side:
             return
-        label = ("Carpet bombing" if self.carpet else "BAI" if attack.get("kind") == "bai" else "Port bombing" if attack.get("kind") == "port"
+        label = ("Carpet bombing" if self.carpet else "BAI" if attack.get("kind") == "bai" else "Port bombing"
+                 if attack.get("kind") in ("port", "naval_facility")
                  else "Operational bombing" if self.bombing else "CAS")
         try:
             site = tuple(attack["target_hex"])
             if attack.get("kind") == "sea_bai":
                 _, area, _ = self.model.target_type(site, side)
                 fire = self.model.sea_aa(site, side, area, self.bai_hex_count.value())
+            elif attack.get("kind") == "bridge":
+                end = self.bridge_end.currentData()
+                if end is None:
+                    self.aa_preview.clear()
+                    return
+                fire = self.model.bridge_aa(site, end, side)
             else:
                 fire = land_fire(self.model.view, site, side, label, attack=None if self.bombing else attack)
         except ValueError as error:
@@ -284,7 +358,9 @@ class CloseAirSupportDialog(QDialog):
                 defenses.update(interceptions={}, formation=dialog.result_plan)
             if self.infrastructure:
                 self.model.record(tuple(attack["target_hex"]), self.side.currentData(), delivered, ruling=self.ruling.text(),
-                                  defense=defenses, functioning_yard=self.functioning_yard.isChecked())
+                                  defense=defenses, functioning_yard=self.functioning_yard.isChecked(),
+                                  bridge_end=self.bridge_end.currentData(), unit_target=self.unit_target.currentData(),
+                                  river_water=self.river_water.currentText(), facility_clear=self.facility_clear.isChecked())
             elif self.defend_order:
                 stage_defense(self.model, self.defend_order, defenses, self.ruling.text())
             elif self.declare_raid:

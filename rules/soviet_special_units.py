@@ -7,7 +7,10 @@ from rules.sides import nationality_key
 
 DOVATOR_COUNTER_ID = "vassal:133:240151"
 SOVIET_SPECIAL_ACTION = "soviet_special_action"
+SPECIAL_FORCES_STRANDED = "special_forces_stranded"
 SOVIET_SKI_CONVERSION = "soviet_ski_conversion"
+# Soviet OB v1.7, printed p47 / PDF p48.
+SAPPER_ARMIES = frozenset(("vassal:133:241627", "vassal:133:241628"))
 # The two imported representations of the same reviewed no. 1 reversible formation.
 SKI_CONVERSION_PAIRS = {"vassal:133:241011": "1", "vassal:133:241182": "1"}
 SKI_CONVERSION_CITIES = ("Major City", "Great City")

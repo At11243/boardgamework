@@ -1,4 +1,5 @@
 """Dated Guards conversions and named special unit actions."""
+from calendar import month_abbr
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QAbstractItemView, QCheckBox, QComboBox, QDialog, QFormLayout, QLabel, QLineEdit, QListWidget, QListWidgetItem, QPushButton, QSpinBox
@@ -7,7 +8,8 @@ from game.air_supply import AirSupply
 from game.soviet_guards import convert_guards, convert_guards_formation, formation_candidates
 from game.soviet_special_operations import special_action
 from rules.air_replacements import air_steps
-from rules.soviet_guards import GUARDS_AIR, GUARDS_AIR_COSTS, GUARDS_FORMATIONS, GUARDS_JANUARY, GUARDS_RIFLE
+from rules.soviet_guards import (GUARDS_AIR, GUARDS_AIR_COSTS, GUARDS_FIXED_RIFLE, GUARDS_FIXED_RIFLE_SCHEDULE,
+                                  GUARDS_RIFLE, SOVIET_FORMATIONS)
 
 
 class SovietSpecialDialog(QDialog):
@@ -24,7 +26,7 @@ class SovietSpecialDialog(QDialog):
         for label, key in (
             ("Convert to a Guards Rifle Division", "ground"),
             ("Upgrade to Guards Aviation", "air"),
-            ("Convert Guards formations", "formation"),
+            ("Convert Soviet formations", "formation"),
             ("Retreat before a declared attack", "retreat"),
             ("Spot with Dovator", "recon"),
         ):
@@ -65,13 +67,14 @@ class SovietSpecialDialog(QDialog):
             self.target.addItem("1M Guards Motor Rifle Division · 1 Moskva", "1M")
             for number, (_, source) in GUARDS_RIFLE.items():
                 self.target.addItem(f"{number} Guards Rifle Division · historical source {source}", number)
-            for number, (_, _, _, source, _) in GUARDS_JANUARY.items():
-                self.target.addItem(f"{number} Guards · Jan II 1942 · {source}", number)
+            for number, (_, _, _, source, _) in GUARDS_FIXED_RIFLE.items():
+                (year, month, half), _ = GUARDS_FIXED_RIFLE_SCHEDULE[number]
+                self.target.addItem(f"{number} Guards · {month_abbr[month]} {('I', 'II')[half - 1]} {year} · {source}", number)
         elif operation == "air":
             for model, (_, _, arp_type) in GUARDS_AIR.items():
                 self.target.addItem(f"Guards {model} · {GUARDS_AIR_COSTS.get(model, 2)} Type {arp_type} ARP", model)
         elif operation == "formation":
-            for key, line in GUARDS_FORMATIONS.items():
+            for key, line in SOVIET_FORMATIONS.items():
                 self.target.addItem(line["label"], key)
         self.layout().setRowVisible(self.target, operation in ("ground", "air", "formation"))
         self.layout().setRowVisible(self.aircraft, operation == "air")
@@ -81,9 +84,9 @@ class SovietSpecialDialog(QDialog):
         self.layout().setRowVisible(self.destination, operation in ("retreat", "recon"))
         self.layout().setRowVisible(self.drm, operation == "retreat")
         self.prompt.setText({
-                "ground": "Select the printed source counter. The Guards entries include September II and January II conversions.",
+                "ground": "Select the printed source counter for the dated Guards conversion.",
                 "air": "Choose a matching reduced aircraft from the airbase roster and apply its December I or II upgrade.",
-            "formation": "Select the printed source formations. For 3GKC, assemble the brigades in the selected QF or RF hex first.",
+            "formation": "Select the printed source formations at the required assembly hex.",
             "retreat": "Select the defending OMSBON or Dovator counter and an adjacent legal retreat hex before rolling on the CRT.",
             "recon": "Select Dovator after Tactical Movement and enter the hex of an adjacent enemy stack.",
         }[operation])

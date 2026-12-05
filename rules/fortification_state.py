@@ -43,6 +43,12 @@ class FortificationLedger:
         self.ports = {}
         self.destroyed = set()
         for entry in entries:
+            if entry["kind"] == "infrastructure_strike" and (strike := entry["payload"].get("battery_strike")):
+                row = entry["payload"]
+                uid = strike["unit_id"]
+                if uid in self.destroyed:
+                    raise ValueError("A destroyed fortification cannot be bombed again.")
+                self.bombing_hits[uid, player_turn_number(row["window"])] += row["hits"]
             if entry["kind"] == "naval_gunfire":
                 if simultaneous_mission is None or entry["action_id"] != simultaneous_mission:
                     for attack in recorded_bombardments(entry["payload"]):

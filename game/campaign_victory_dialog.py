@@ -3,20 +3,23 @@
 from PySide6.QtWidgets import QCheckBox, QComboBox, QDialog, QFormLayout, QHeaderView, QLabel, QLineEdit, QPushButton, QTableWidget, QTableWidgetItem
 
 from game.air_supply import AirSupply
-from game.barbarossa_victory import active_entries, current_score, record_victory
-from rules.barbarossa_victory import AGREED_WINNERS, VICTORY_EVENT, VP_BONUSES, VP_GENERAL
+from game.campaign_victory import active_entries, capturable_terminals, current_score, record_victory
+from rules.campaign_victory import AGREED_WINNERS, VICTORY_EVENT, VP_BONUSES, VP_GENERAL
 
 
-class BarbarossaVictoryDialog(QDialog):
+class CampaignVictoryDialog(QDialog):
     def __init__(self, view, parent=None):
         super().__init__(parent)
         self.view = view
-        self.setWindowTitle("Standalone Barbarossa Victory")
+        self.setWindowTitle("Campaign Victory")
         self.resize(690, 570)
         form = QFormLayout(self)
         self.operation, self.side, self.category, self.kind = QComboBox(), QComboBox(), QComboBox(), QComboBox()
         for label, key in (("View score", "view"), ("Review scoring objective", "objective"),
                            ("Register verified cities and ports in play", "objective_roster"),
+                           ("Review Great City isolation", "isolate_city"), ("Reopen Great City supply", "reopen_city"),
+                           ("Review captured Supply Terminal", "capture_terminal"),
+                           ("Review open Volga corridor", "review_volga"), ("Review cut Volga corridor", "cut_volga"),
                            ("Post reviewed VP award", "award"), ("Record final score", "final"),
                            ("Record mutually agreed result", "agreed")):
             self.operation.addItem(label, key)
@@ -35,6 +38,14 @@ class BarbarossaVictoryDialog(QDialog):
         self.kind.addItem("Existing named city footprint", "named")
         self.kind.addItem("Smolensk or Donbas capture footprint", "capture")
         self.name, self.sites, self.quantity, self.reference, self.award_date, self.ruling = (QLineEdit() for _ in range(6))
+        self.supply_source, self.supply_nation = QLineEdit(), QComboBox()
+        self.terminal = QComboBox()
+        self.supply_source.setPlaceholderText("Printed hex reference of the Allied National Supply Source")
+        for record in view.campaign_identity().nations_on("allied"):
+            self.supply_nation.addItem(record["name"], record["name"])
+        soviet = self.supply_nation.findData("Soviet Union")
+        if soviet >= 0:
+            self.supply_nation.setCurrentIndex(soviet)
         self.sites.setPlaceholderText("Comma-separated printed references, or leave blank for the selected hex")
         self.award_date.setPlaceholderText("1942-01-I or leave blank for the current Game Turn")
         self.reference.setPlaceholderText("Use source:<action ID> for a recorded action")
@@ -58,6 +69,9 @@ class BarbarossaVictoryDialog(QDialog):
         form.addRow("Objective class", self.kind)
         form.addRow("Objective name", self.name)
         form.addRow("Objective hexes", self.sites)
+        form.addRow("National Supply Source", self.supply_source)
+        form.addRow("Supply nation", self.supply_nation)
+        form.addRow("Captured Supply Terminal", self.terminal)
         form.addRow("Agreed result", self.winner)
         form.addRow("Agreed victory conditions", self.terms)
         form.addRow(self.axis_accept)
@@ -73,10 +87,21 @@ class BarbarossaVictoryDialog(QDialog):
 
     def refresh(self, *_):
         operation = self.operation.currentData()
-        for widget in (self.side, self.category, self.quantity, self.reference, self.award_date):
+        for widget in (self.category, self.quantity, self.reference, self.award_date):
             self.layout().setRowVisible(widget, operation == "award")
-        for widget in (self.kind, self.name, self.sites):
+        self.layout().setRowVisible(self.side, operation in ("award", "review_volga", "cut_volga"))
+        self.layout().labelForField(self.side).setText("Traffic side" if operation in ("review_volga", "cut_volga") else "Scoring side")
+        for widget in (self.kind, self.name):
             self.layout().setRowVisible(widget, operation == "objective")
+        self.layout().setRowVisible(self.sites, operation in ("objective", "review_volga"))
+        self.layout().labelForField(self.sites).setText("Astrakhan and Moscow" if operation == "review_volga" else "Objective hexes")
+        for widget in (self.supply_source, self.supply_nation):
+            self.layout().setRowVisible(widget, operation == "reopen_city")
+        self.layout().setRowVisible(self.terminal, operation == "capture_terminal")
+        if operation == "capture_terminal":
+            self.terminal.clear()
+            for uid, (unit, _) in capturable_terminals(self.view).items():
+                self.terminal.addItem(unit["name"], uid)
         for widget in (self.winner, self.terms, self.axis_accept, self.allied_accept):
             self.layout().setRowVisible(widget, operation == "agreed")
         for widget in (self.ruling, self.confirmed):
@@ -110,12 +135,19 @@ class BarbarossaVictoryDialog(QDialog):
         operation = self.operation.currentData()
         options = {"confirmed": self.confirmed.isChecked(), "ruling": self.ruling.text()}
         try:
-            if operation == "objective":
+            if operation in ("objective", "review_volga"):
                 references = [ref.strip() for ref in self.sites.text().split(",") if ref.strip()]
                 sites = [AirSupply(self.view).resolve_drop_reference(ref) for ref in references]
                 if not sites and self.view.selected_hex_key is not None:
                     sites = [self.view.selected_hex_key]
-                options.update(name=self.name.text(), sites=sites, kind=self.kind.currentData())
+                options.update(name=self.name.text(), sites=sites, kind=self.kind.currentData(), side=self.side.currentData())
+            elif operation == "cut_volga":
+                options["side"] = self.side.currentData()
+            elif operation == "reopen_city":
+                source = AirSupply(self.view).resolve_drop_reference(self.supply_source.text())
+                options.update(supply_source=source, supply_nation=self.supply_nation.currentData())
+            elif operation == "capture_terminal":
+                options["terminal_id"] = self.terminal.currentData()
             elif operation == "award":
                 date = None
                 if self.award_date.text().strip():

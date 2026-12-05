@@ -1,12 +1,17 @@
 """Turn Sequence controls for Air Return and close-of-turn review."""
 from PySide6.QtWidgets import (
-    QComboBox, QDialog, QFormLayout, QInputDialog, QLabel, QLineEdit, QListWidget, QPushButton, QSpinBox,
+    QAbstractItemView, QComboBox, QDialog, QFormLayout, QInputDialog, QLabel, QLineEdit, QListWidget, QListWidgetItem,
+    QPushButton, QSpinBox,
 )
+from PySide6.QtCore import Qt
 
+from game.air_quartermaster import AirQuartermasters, assignment_for
 from game.air_supply import AirSupply
+from game.supply_graph_dialog import reviewed_river_crossing
 from game.turn_handoff import AirRecovery, accounting, handoff, review_end
 from game.return_overflight import return_mission
 from rules.foundations import effective_option
+from rules.turn_sequence import phasing_side
 
 
 class AirRecoveryDialog(QDialog):
@@ -52,12 +57,15 @@ class AirRecoveryDialog(QDialog):
         self.find_diversion = QPushButton("Find Verified Diversion…")
         self.carrier = QPushButton("Recover to Assigned Ship")
         self.eliminate = QPushButton("Record Aircraft Loss")
+        self.quartermasters = QPushButton("Air Quartermaster Assignments…")
         self.land.clicked.connect(lambda: self.record("land"))
         self.find_diversion.clicked.connect(self.select_verified_diversion)
         self.carrier.clicked.connect(lambda: self.record("carrier"))
         self.eliminate.clicked.connect(lambda: self.record("lost"))
-        for button in (self.find_diversion, self.land, self.carrier, self.eliminate):
+        self.quartermasters.clicked.connect(lambda: AirQuartermasterDialog(self.view, self).exec())
+        for button in (self.find_diversion, self.land, self.carrier, self.eliminate, self.quartermasters):
             self.form.addRow(button)
+        self.quartermasters.setVisible(any(AirQuartermasters(view).markers()))
         self.aircraft.currentIndexChanged.connect(self.refresh_airbases)
         self.base.currentIndexChanged.connect(self.refresh_supply)
         self.refresh()
@@ -178,6 +186,152 @@ class AirRecoveryDialog(QDialog):
         self.return_route.clear()
         self.damage.setCurrentIndex(0)
         self.refresh()
+
+
+class AirQuartermasterDialog(QDialog):
+    def __init__(self, view, parent=None):
+        super().__init__(parent)
+        self.view = view
+        self.model = AirQuartermasters(view)
+        self.setWindowTitle("Air Quartermaster Assignments")
+        self.marker, self.base = QComboBox(), QComboBox()
+        self.water_qm, self.water_link = QComboBox(), QLineEdit()
+        self.water_link.setPlaceholderText("Printed hexes, comma-separated")
+        self.transports = QListWidget()
+        self.transports.setSelectionMode(QAbstractItemView.SelectionMode.MultiSelection)
+        self.ruling, self.status = QLineEdit(), QLabel()
+        self.status.setWordWrap(True)
+        self.post = QPushButton()
+        form = QFormLayout(self)
+        for label, field in (("Air Quartermaster", self.marker), ("River QM for non-river stretch", self.water_qm),
+                             ("Reviewed non-river stretch", self.water_link), ("Airbase", self.base),
+                             ("Transports", self.transports), ("Reviewed assignment", self.ruling)):
+            form.addRow(label, field)
+        form.addRow(self.status)
+        form.addRow(self.post)
+        for uid in self.model.markers():
+            self.marker.addItem(view.units[uid]["name"], uid)
+        self.water_qm.addItem("None", None)
+        for uid, unit in view.units.items():
+            definition = self.model.definitions.get(unit["type_id"], {})
+            if (definition.get("review_status") == "Verified" and definition.get("unit_type") == "River Quarter Master"
+                    and unit["hex_key"] is not None and view.campaign_unit_side(definition, unit) == phasing_side(view.turn_state)):
+                self.water_qm.addItem(unit["name"], uid)
+        self.form = form
+        self.marker.currentIndexChanged.connect(self.refresh_bases)
+        self.water_qm.currentIndexChanged.connect(self.refresh_bases)
+        self.water_link.editingFinished.connect(self.refresh_bases)
+        self.ruling.editingFinished.connect(self.refresh_bases)
+        self.base.currentIndexChanged.connect(self.refresh_transports)
+        self.post.clicked.connect(self.record)
+        self.refresh_bases()
+
+    def refresh_bases(self):
+        selected = self.base.currentData()
+        marker = self.marker.currentData()
+        assignment = assignment_for(self.view, marker)
+        release = bool(assignment and assignment["operation"] == "form")
+        for field in (self.water_qm, self.water_link):
+            self.form.setRowVisible(field, not release and self.water_qm.count() > 1)
+        self.base.blockSignals(True)
+        self.base.clear()
+        issue = None
+        try:
+            crossing = {} if release else reviewed_river_crossing(self.view, self.water_qm.currentData(), self.water_link.text())
+        except ValueError as error:
+            issue = str(error)
+        else:
+            bases = self.model.sites(marker, crossing=crossing, ruling=self.ruling.text()) if marker else {}
+            for site, base in bases.items():
+                self.base.addItem(base["name"], site)
+                if site == selected:
+                    self.base.setCurrentIndex(self.base.count() - 1)
+        self.base.blockSignals(False)
+        self.refresh_transports()
+        if issue:
+            self.status.setText(issue)
+
+    def refresh_transports(self):
+        selected = {item.data(Qt.ItemDataRole.UserRole) for item in self.transports.selectedItems()}
+        self.transports.clear()
+        marker, site = self.marker.currentData(), self.base.currentData()
+        assignment = assignment_for(self.view, marker)
+        self.release = bool(assignment and assignment["operation"] == "form")
+        self.post.setText("Release Assigned Aircraft" if self.release else "Form Air Quartermaster")
+        self.post.setEnabled(site is not None)
+        self.transports.setEnabled(not self.release)
+        if site is None:
+            self.status.setText("No eligible friendly airbase.")
+            return
+        try:
+            roster = assignment["lift"].items() if self.release else self.model.candidates(marker, site)
+            for uid, capacity in roster:
+                name = self.view.units.get(uid, {}).get("name", uid)
+                item = QListWidgetItem(f"{name} · {capacity} SP", self.transports)
+                item.setData(Qt.ItemDataRole.UserRole, uid)
+                item.setSelected(uid in selected)
+        except ValueError as error:
+            self.status.setText(str(error))
+            self.post.setEnabled(False)
+            return
+        self.status.setText("Release aircraft at this base before transferring them."
+                            if self.release else "Select transports after landing them here. They supply from the next Game Turn.")
+        if not self.release and not self.transports.count():
+            self.post.setEnabled(False)
+
+    def record(self):
+        aircraft = [item.data(Qt.ItemDataRole.UserRole) for item in self.transports.selectedItems()]
+        marker, site = self.marker.currentData(), self.base.currentData()
+        try:
+            crossing = {} if self.release else reviewed_river_crossing(self.view, self.water_qm.currentData(), self.water_link.text())
+            if not self.release and aircraft and self.ruling.text().strip():
+                residents, room = self.model.displacement(marker, site, aircraft)
+                if sum(residents.values()) > room:
+                    dialog = AirQuartermasterDisplacementDialog(self.model, marker, site, aircraft, self.ruling.text(),
+                                                               residents, room, self, crossing=crossing)
+                    if dialog.exec() == QDialog.DialogCode.Accepted:
+                        self.accept()
+                    return
+            self.model.record(marker, site, aircraft=aircraft, release=self.release, ruling=self.ruling.text(), crossing=crossing)
+        except ValueError as error:
+            self.status.setText(str(error))
+            return
+        self.accept()
+
+
+class AirQuartermasterDisplacementDialog(QDialog):
+    def __init__(self, model, marker, site, aircraft, ruling, residents, room, parent=None, *, crossing=None):
+        super().__init__(parent)
+        self.model, self.marker, self.site = model, marker, site
+        self.aircraft, self.ruling = aircraft, ruling
+        self.crossing = crossing
+        self.setWindowTitle("Air Quartermaster Aircraft Displacement")
+        form = QFormLayout(self)
+        self.choices = {}
+        self.status = QLabel(f"Choose which aircraft will leave. The runway has room for {room} remaining wings.")
+        self.status.setWordWrap(True)
+        form.addRow(self.status)
+        side = phasing_side(model.view.turn_state)
+        for uid, wings in residents.items():
+            choice = self.choices[uid] = QComboBox()
+            choice.addItem("Stay at this airbase", "stay")
+            for destination, (base, distance, _) in model.transfer_options(uid, site, side, wings, {}).items():
+                choice.addItem(f"Transfer to {base['name']} · {distance} hexes", destination)
+            choice.addItem("EFT if no legal transfer · no combat credit", None)
+            form.addRow(f"{model.view.units[uid]['name']} · {wings} wings", choice)
+        self.post = QPushButton("Record Assignment and Displacement")
+        self.post.clicked.connect(self.record)
+        form.addRow(self.post)
+
+    def record(self):
+        destinations = {uid: choice.currentData() for uid, choice in self.choices.items() if choice.currentData() != "stay"}
+        try:
+            self.model.record(self.marker, self.site, aircraft=self.aircraft, destinations=destinations,
+                              ruling=self.ruling, crossing=self.crossing)
+        except ValueError as error:
+            self.status.setText(str(error))
+            return
+        self.accept()
 
 
 class EndTurnDialog(QDialog):

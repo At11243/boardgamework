@@ -3,7 +3,8 @@ from fractions import Fraction
 
 from game.action_history import append_event, counter_changes, ownership_changes
 from maps.mapping_fields import terrain_component_verified
-from rules.engineer_support import CONSTRUCTION, active_engineer_support, support_points
+from rules.engineer_support import (CONSTRUCTION, MUD_AIRBASE_PHASES, MUD_AIRBASE_SUPPORT,
+                                    active_engineer_support, support_points)
 from rules.engineering import ENGINEERING_EVENT
 from rules.foundations import to_fraction
 from rules.rail import RailState
@@ -22,7 +23,8 @@ def live_engineer_support(view, *, entries=None, windows=None):
         return {}
     windows = RailState(entries, view.turn_state).turn_starts if windows is None else windows
     result = {}
-    for uid, (index, row) in active_engineer_support(entries, windows).items():
+    commitments = active_engineer_support(entries, windows, game_turn=view.turn_state["game_turn"])
+    for uid, (index, row) in commitments.items():
         sites = {item["unit_id"]: tuple(item["site"]) for item in row["engineers"]}
         working_hexes = set(sites.values()) | {tuple(row["site"])}
         if any(view.units.get(engineer, {}).get("hex_key") != site for engineer, site in sites.items()):
@@ -41,8 +43,10 @@ def live_engineer_support(view, *, entries=None, windows=None):
 
 
 def engineer_support_issue(view, uid):
-    if any(uid == member["unit_id"] for row in live_engineer_support(view).values() for member in row["engineers"]):
-        return "This engineer is committed to beach or bridge support."
+    for row in live_engineer_support(view).values():
+        if any(uid == member["unit_id"] for member in row["engineers"]):
+            label = "keeping an airbase open in mud" if row["operation"] == MUD_AIRBASE_SUPPORT else "beach or bridge support"
+            return f"This engineer is committed to {label}."
     return ""
 
 
@@ -91,6 +95,16 @@ class EngineerSupport:
                     or view.hexes.get(end, {}).get("owner_side") != side
                     or bridge.get("duration") == 40):
                 raise ValueError("Review the destroyed Soviet major rail bridge and confirm that the 40-turn exception does not apply.")
+        elif operation == MUD_AIRBASE_SUPPORT:
+            from game.airbases import AirbaseOperations, muddy_runway_closure
+
+            state = AirbaseOperations(view, site).initial()
+            closed, issue = muddy_runway_closure(view, site, state, staffed=False)
+            if issue:
+                raise ValueError(issue)
+            if window[2] not in MUD_AIRBASE_PHASES or not state or state["side"] != side or not closed:
+                raise ValueError("Assign an engineer at a friendly airbase affected by mud during its Initial Phase.")
+            end = None
         else:
             if window[2] not in ("initial_supply_and_events", "initial_administration") or not reviewed_beach(view, site, side):
                 raise ValueError("Assign engineers during the owning Initial Phase at a reviewed friendly beach.")
@@ -100,7 +114,7 @@ class EngineerSupport:
         if not selected or len(set(selected)) != len(selected) or not set(selected) <= choices.keys():
             raise ValueError("Select eligible friendly engineers in the working hexes.")
         members = [choices[uid] for uid in selected]
-        if operation != "support_bridge_loc" and any(
+        if operation not in ("support_bridge_loc", MUD_AIRBASE_SUPPORT) and any(
             view.ground_supply_status(view.units[uid]) != "Offensive" for uid in selected
         ):
             raise ValueError("Beach engineers need Offensive Supply and must remain at the beach for the Player Turn.")
@@ -117,8 +131,9 @@ class EngineerSupport:
     def release(self, key, *, ruling):
         view = self.view
         side = phasing_side(view.turn_state)
-        _, row = active_engineer_support(support_entries(view), RailState(support_entries(view), view.turn_state).turn_starts).get(
-            key, (None, {}))
+        entries = support_entries(view)
+        windows = RailState(entries, view.turn_state).turn_starts
+        _, row = active_engineer_support(entries, windows, game_turn=view.turn_state["game_turn"]).get(key, (None, {}))
         if not row or row["side"] != side:
             raise ValueError("Choose a recorded friendly assignment to release.")
         site = tuple(row["site"])

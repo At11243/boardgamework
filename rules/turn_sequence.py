@@ -13,6 +13,7 @@ import re
 from maps.mapping_fields import terrain_component_verified
 
 from .artillery_effects import ARTILLERY_HQ_TYPES, artillery_hq_count, artillery_kind, ground_face_type
+from .movement import GROUND_TRANSPORT_TYPES
 from .positional_aa import is_positional_aa, positional_aa_points
 from .foundations import (
      decision_result,
@@ -634,7 +635,7 @@ def pursuit_movement_allowance(
     )
 
 
-def unit_stacking_points(definition, *, active_face="front", for_transport=False):
+def unit_stacking_points(definition, *, active_face="front", for_transport=False, unit=None):
     """Determine exact Stacking Points (SP) for a unit face per R16a 5.A.6 & C16 p4.
 
     - XXX (Corps) = 4 SP
@@ -671,7 +672,7 @@ def unit_stacking_points(definition, *, active_face="front", for_transport=False
         if not for_transport:
             return decision_result("allowed", "Positional AA does not count against hex stacking.",
                                    value=Fraction(), sources=source)
-        points = positional_aa_points(definition, active_face)
+        points = positional_aa_points(definition, active_face, unit)
         if points is None:
             return decision_result("insufficient_information", "Verify the number of positional AA points.",
                                    sources=source)
@@ -682,9 +683,23 @@ def unit_stacking_points(definition, *, active_face="front", for_transport=False
         definition.get("ground", {}).get(active_face, {}).get("unit_type_override")
         or definition.get("unit_type", "")
     )
-    if for_transport and unit_type in ARTILLERY_HQ_TYPES | {"Transport", "Heavy Transport"}:
-        points = 1 if unit_type in ARTILLERY_HQ_TYPES else 2
-        return decision_result("allowed", f"{unit_type} uses {points} SP of transport capacity.",
+    from .terminal_supply import MOTORISED_QM_TYPES, motorised_qm_rating, motorised_qm_size
+
+    if unit_type in MOTORISED_QM_TYPES:
+        if not for_transport:
+            return decision_result("allowed", "Motorised Quartermasters use no ground stacking SP.",
+                                   value=Fraction(), sources=[source_locator("R16a", "15.L.1.c", printed_page=121, pdf_page=123)])
+        source = [source_locator("R16a", "15.L.2.f", printed_page=122, pdf_page=124)]
+        try:
+            points = motorised_qm_size(motorised_qm_rating(definition.get("ground") or {}))
+        except ValueError as error:
+            return decision_result("insufficient_information", str(error), sources=source)
+        return decision_result("allowed", "Rail and naval transport treble this motorised transport size.",
+                               value=points, sources=source)
+    if unit_type in GROUND_TRANSPORT_TYPES or for_transport and unit_type in ARTILLERY_HQ_TYPES:
+        points = (1 if unit_type in ARTILLERY_HQ_TYPES else 2) if for_transport else 0
+        note = f"{unit_type} uses {points} SP of transport capacity." if for_transport else "Ground transports use no ground stacking SP."
+        return decision_result("allowed", note,
                                value=Fraction(points), sources=[
                                    source_locator("R16a", "14.D.1.a / 14.E.1", printed_page=102, pdf_page=104),
                                ])
@@ -693,7 +708,7 @@ def unit_stacking_points(definition, *, active_face="front", for_transport=False
                                value={"sp": "1", "is_artillery": False},
                                sources=[source_locator("R16a", "4.A.5", printed_page=20, pdf_page=22)])
     if "HQ" in unit_type or unit_type in (
-        "Quarter Master", "Air Quarter Master", "River Quarter Master",
+        "Air Quarter Master", "River Quarter Master",
         "Supply Terminal", "Air Group HQ", "Coastal Defense",
     ):
         return decision_result(

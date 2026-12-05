@@ -1,1 +1,1 @@
-"""TSWW maps package."""
+"""campaign maps package."""

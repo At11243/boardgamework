@@ -13,17 +13,19 @@ from rules.foundations import to_fraction
 from rules.infrastructure_strike import port_damage_history, port_repair_rate
 from rules.movement import MOVEMENT_MODE_MULTIPLIERS, classify_ground_unit_movement
 from rules.opening_setup import opening_movement_restriction
+from rules.port_capture import port_capture
 from rules.rail import (BRIDGE_RULINGS, GAUGES, NATIONAL_GAUGES, RAIL_TYPES, RailState, player_window,
                         rail_paths, rail_points_per_mp, rail_segment, rail_trip_cost)
-from rules.rail_capacity import (CAPACITY_EVENT, CAPTURED_SOVIET_RAIL, CHART_NETWORKS, SOVIET_RAIL_CAPTURE,
+from rules.rail_capacity import (CAPACITY_EVENT, CAPTURED_SOVIET_RAIL, CHART_NETWORKS, INVADED_RAIL_NETWORK, INVADED_RAIL_YARD, RAIL_CITIES,
+                                 SOVIET_RAIL_CAPTURE,
                                  CapacityLedger, capacity_load, charged_networks,
-                                 compact_networks, extend_journey, network_label, valid_network)
+                                 compact_networks, extend_journey, invaded_yard_capacity, network_label, valid_network)
 from rules.rail_marshalling import is_yard_work, yard_hits_remaining, yard_repair_cost
 from rules.sides import nationality_key
 from rules.soviet_northern_supply import ONEGA_CROSSINGS, ONEGA_RAIL, ONEGA_ROUTE, onega_project
 from rules.soviet_rail import factory_engineer_assignment_issue
 from rules.supply import ground_supply_effects
-from rules.terminal_supply import TERMINAL_TRANSIT, terminal_faces, terminal_origin_lost
+from rules.terminal_supply import TERMINAL_TRANSIT, quartermaster_movement_issue, terminal_faces, terminal_origin_lost
 from rules.turn_sequence import phasing_side, unit_stacking_points
 
 
@@ -197,6 +199,8 @@ class RailWork:
                      if any(name == nationality_key(value) for value in (row["name"], *row.get("aliases", ())))), None)
 
     def network_at(self, ledger, site, gauge, side):
+        if network := ledger.invaded_network_at(site, gauge, side):
+            return network
         if (assignment := ledger.assignments.get((site, gauge))) and assignment[1] == side:
             return assignment[0]
         nation = self.roster_id(self.view.map_definitions.get(site, {}).get("starting_nation"))
@@ -209,6 +213,114 @@ class RailWork:
         if network in CHART_NETWORKS and CHART_NETWORKS[network][2] == gauge:
             return network
         return None
+
+    def record_invaded_yard(self, invader, gauge, railhead, *, section="", ruling):
+        view, site = self.view, self.view.selected_hex_key
+        window, side = view.movement_window(), phasing_side(view.turn_state)
+        if (not view.board_records or view.history_blocked() or view.turn_state["at_game_turn_start"]
+                or not ruling.strip()):
+            raise ValueError("Review the captured yard during the owning Player Turn.")
+        identity = view.campaign_identity()
+        props = view.map_definitions.get(site, {})
+        invaded = self.roster_id(view.starting_nationality(site))
+        defender = "ussr_on_map" if invaded == "ussr" else invaded
+        if (not invader or identity.side(invader) != side or invader == invaded or defender not in CHART_NETWORKS
+                or defender == CAPTURED_SOVIET_RAIL):
+            raise ValueError("Choose the invading nation and a yard in an opposing listed railway network.")
+        if side == "axis" and defender == "ussr_on_map":
+            raise ValueError("Use Captured Soviet Rail Capacity for the Axis in the USSR.")
+        native_gauges = {chart[2] for name, chart in CHART_NETWORKS.items()
+                         if chart[1] == invader and name != CAPTURED_SOVIET_RAIL}
+        if gauge not in native_gauges:
+            raise ValueError("Use the invading nation's applicable railway gauge.")
+        city = (props.get("settlement") or {}).get("type")
+        if "Verified" not in (props.get("review_status"), props.get("details_review_status")):
+            raise ValueError("Verify the captured settlement and its marshalling yard.")
+        amount = invaded_yard_capacity(city, defender)
+        rail = RailNetwork(view)
+        capture = port_capture(rail.entries, site)
+        if not capture or capture[1] != side or capture[2] >= tuple(window[:2]):
+            raise ValueError("Wait until the owning Player Turn after a durable capture.")
+        if railhead is None or railhead == site:
+            raise ValueError("Choose a different friendly railhead joined to this yard.")
+        definitions = view.load_unit_definitions_lookup()
+        enemies = view.enemy_ground_hexes(side, definitions)
+        prior_owners, _ = rail.start_owners()
+        occupants = {}
+        for unit in view.units.values():
+            occupants.setdefault(unit["hex_key"], []).append(unit)
+
+        def open_site(key):
+            owner = view.hexes.get(key, {}).get("owner_side")
+            return (owner == side and prior_owners.get(key, owner) == side and key not in enemies
+                    and not rail_influence_issue(view, key, side, definitions, occupants))
+
+        def edges(key):
+            if not open_site(key):
+                return
+            for end, kind in rail.links.get(key, ()):
+                if rail.reviewed(key, end) and open_site(end):
+                    use = rail.use(key, end, kind)
+                    if not use.movement and use.gauge == gauge:
+                        yield end, kind, 1
+
+        route = rail_paths(railhead, edges, len(rail.links), destination=site).get(site)
+        if not route:
+            raise ValueError("Trace reviewed, turn-start friendly rail on the invader's gauge to the captured yard.")
+        path = route[0]
+        sites = [list(key) for key in path if self.roster_id(view.starting_nationality(key)) == invaded]
+        nation = next(row["name"] for row in view.player_setup["nations"] if row["nation_id"] == invader)
+        suffix = f" ({section.strip()})" if section.strip() else ""
+        network = f"reviewed:{nation} in {network_label(defender)}{suffix}"
+        row = {"side": side, "window": window, "capture_id": capture[0], "site": list(site), "city": city,
+               "defender": defender, "invader": invader, "network": network, "gauge": gauge, "sites": sites,
+               "path": [list(key) for key in path], "ruling": ruling.strip()}
+        append_event(view.action_history, INVADED_RAIL_YARD, row,
+                     f"{view.mapped_hex_reference(site)} railway yard · {amount} SP to {network_label(network)}")
+        view.history_changed.emit()
+        view.stack_changed.emit()
+        return row
+
+    def record_invaded_network(self, network, *, roster_confirmed, ruling):
+        view = self.view
+        if (not view.board_records or view.history_blocked() or view.turn_state["at_game_turn_start"]
+                or roster_confirmed is not True or not ruling.strip()):
+            raise ValueError("Confirm the complete railway city roster and cite its evidence.")
+        side, window = phasing_side(view.turn_state), view.movement_window()
+        rail = RailNetwork(view)
+        ledger = CapacityLedger(rail.entries)
+        if network not in ledger.invaded_networks or ledger.identity[network][1] != side:
+            raise ValueError("Choose a recorded invaded network belonging to the phasing side.")
+        _, defender = ledger.invaded_networks[network]
+        homeland = CHART_NETWORKS[defender][1]
+        cities = sorted(site for site, props in view.map_definitions.items()
+                        if (props.get("settlement") or {}).get("type") in RAIL_CITIES
+                        and self.roster_id(view.starting_nationality(site)) == homeland
+                        and rail.links.get(site))
+        if not cities:
+            raise ValueError("Review at least one railway city before confirming the network's capture.")
+        yards = [ledger.invaded_yards.get(site) for site in cities]
+        if any(not yard or yard["network"] != network for yard in yards):
+            raise ValueError("Review each railway city's capture before transferring the whole network.")
+        gauge = ledger.identity[network][0]
+        heads = {tuple(yard["path"][0]) for yard in yards}
+        if len(heads) != 1:
+            raise ValueError("Review one connected railhead for all the captured network's cities.")
+        head = next(iter(heads))
+        for yard in yards:
+            path = list(map(tuple, yard["path"]))
+            if (path[0] != head or any(view.hexes.get(key, {}).get("owner_side") != side for key in path)
+                    or any(not any(end == second and rail.reviewed(first, second)
+                                   and not (use := rail.use(first, second, kind)).movement and use.gauge == gauge
+                                   for end, kind in rail.links.get(first, ())) for first, second in pairwise(path))):
+                raise ValueError("Every captured city needs a working friendly railway from the common railhead.")
+        row = {"side": side, "window": window, "network": network, "defender": defender, "cities": list(map(list, cities)),
+               "ruling": ruling.strip()}
+        append_event(view.action_history, INVADED_RAIL_NETWORK, row,
+                     f"{network_label(network)} · full {CHART_NETWORKS[defender][3]} SP railway capacity")
+        view.history_changed.emit()
+        view.stack_changed.emit()
+        return row
 
     def record_soviet_yard_capture(self, *, isolated_turn, capture_turn, ruling):
         view = self.view
@@ -371,6 +483,8 @@ class RailWork:
         if view.overrun_movement_ended(unit):
             raise ValueError("This unit must stop after its overrun.")
         face = view.effective_unit_face(unit)
+        if reason := quartermaster_movement_issue(unit, definition, face):
+            raise ValueError(reason)
         ratings = definition.get("ground", {}).get(face, {})
         kind = ratings.get("unit_type_override") or definition.get("unit_type")
         if kind == "Supply Terminal":
@@ -491,7 +605,7 @@ class RailWork:
                 if reason := stavka(path):
                     issues.add((destination, reason))
                     del routes[destination]
-        stacking = unit_stacking_points(definition, active_face=view.effective_unit_face(unit), for_transport=True)
+        stacking = unit_stacking_points(definition, active_face=view.effective_unit_face(unit), for_transport=True, unit=unit)
         capacity = None
         if kind == "Supply Terminal":
             capacity = Fraction(10)  # R16a 15.K.1.b. Ground stacking is a separate calculation.

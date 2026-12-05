@@ -5,11 +5,11 @@ from game.action_history import append_event
 from counters.counter_faces import face_pixmap
 from game.cas_defense import CASDefense
 from game.combat_sequence import authorize_air_result
-from rules.air_operations import printed_air_range, supplied_bombing_factor
+from rules.air_operations import printed_air_range, supplied_bombing_factor, unbracketed_code_t
 from rules.air_engagement import night_formation
 from rules.air_transport import extended_airlift_available
 from rules.air_weather import reviewed_ground_bombing_scale
-from rules.close_air_support import CAS_PHASE, cas_ceiling, cas_factors, cas_total
+from rules.close_air_support import CAS_PHASE, JU88C6_CONFIGURABLE_T, cas_ceiling, cas_factors, cas_total
 from rules.foundations import floor_whole, to_fraction
 from rules.turn_sequence import pending_ground_attacks, phasing_side
 
@@ -35,7 +35,7 @@ class CloseAirSupport(AirMission):
         code = (ratings.get("capacity_code") or "").strip().upper()
         if not code or code == "UNKNOWN":
             raise ValueError("Review the aircraft's code before assigning CAS.")
-        code_t = "T" in code
+        code_t = unbracketed_code_t(code) and unit["type_id"] != JU88C6_CONFIGURABLE_T
         printed = supplied_bombing_factor(ratings.get("close_air_support"), self.view.ground_supply_status(unit))
         reach = printed_air_range(ratings)
         distance = self.flight_distances(unit["hex_key"], [target], 2 * reach, (unit,)).get(target, 0)
@@ -44,7 +44,7 @@ class CloseAirSupport(AirMission):
         extended = extended_airlift_available(definition)
         ceiling = cas_ceiling(printed, distance, reach, extended, code_t)
         return unit, side, {"unit_id": uid, "printed": str(printed), "range": str(reach), "distance": distance,
-                            "extended": extended, "code_t": code_t, "ceiling": str(ceiling)}
+                            "extended": extended, "code_t": code_t, "dive": kind == "D", "ceiling": str(ceiling)}
 
     def record(self, attack_id, side, delivered, *, terrain_multiplier, ruling, manual_faces=None, defense=None, defense_faces=None, mission_id=None):
         view = self.view

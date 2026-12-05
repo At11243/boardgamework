@@ -1,7 +1,7 @@
 """National government and surrender rules, R16a 19.B, p173 / PDF p175."""
 
 from rules.dice import validate_roll
-from rules.barbarossa_victory import victory_date
+from rules.campaign_victory import victory_date
 from rules.foundations import to_fraction
 
 

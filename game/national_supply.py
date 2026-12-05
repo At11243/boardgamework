@@ -190,7 +190,8 @@ def _roster_supply_status(view, row, site, side):
                               rail_complete=complete, **options)
 
 
-def _rail_linked_cities(view, site, side, gauge, peer_sites, required, *, neutral_nation=None, report_completeness=False):
+def _rail_linked_cities(view, site, side, gauge, peer_sites, required, *, neutral_nation=None,
+                        report_completeness=False, rail_stage=None, allowed_site=None):
     """Return distinct rail-linked peer cities using current campaign conditions."""
     if not peer_sites and not report_completeness:
         return set()
@@ -203,7 +204,7 @@ def _rail_linked_cities(view, site, side, gauge, peer_sites, required, *, neutra
         if report_completeness and getattr(view, "map_definitions", {}).get(start, {}).get("transport_review_status") != "Verified":
             complete = False
         for end, kind in rail.links.get(start, ()):
-            if end in reached:
+            if end in reached or (allowed_site is not None and not allowed_site(end)):
                 continue
             owner = _friendly_owner(view, end, side, neutral_nation=neutral_nation)
             if owner is None:
@@ -214,6 +215,8 @@ def _rail_linked_cities(view, site, side, gauge, peer_sites, required, *, neutra
             if use is None or use.pending:
                 complete = False
             if use is None or use.supply or use.gauge != gauge:
+                continue
+            if rail_stage is not None and (use.stage != rail_stage or use.movement or use.movement_cost != (4 if rail_stage else 1)):
                 continue
             if end in peer_sites:
                 found.add(peer_sites[end])

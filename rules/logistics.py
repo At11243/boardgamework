@@ -2,13 +2,14 @@
 
 from fractions import Fraction
 
-from .distribution import DistributionLedger, front_command_state, quartermaster_allocations
+from .distribution import DistributionLedger, ProfiledQuartermasterLift, front_command_state
 from .arctic_sorties import ARCTIC_TURNAROUND, turnaround_debit
 from .foundations import to_fraction
 from .national_politics import campaign_month, swedish_transit_charge
 from .resources import RESOURCE_EVENT, ResourceLedger, scenario_lp_issue
 from .soviet_rail import SOVIET_FACTORY_COMMISSION
-from .supply_profiles import SUPPLY_FUND, SUPPLY_USE
+from .supply_profiles import SUPPLY_AQM, SUPPLY_FUND, SUPPLY_USE
+from .terminal_supply import TERMINAL_REPLACEMENT
 
 
 def italian_ob_lp_thirds(turn):
@@ -60,8 +61,12 @@ def supply_balances(entries, *, resource_ledger=False):
     swedish_transit = {}
     army_allocations = {}
     distribution = DistributionLedger()
+    profiled_lift = ProfiledQuartermasterLift(distribution.qm_load)
     for index, entry in enumerate(entries):
         resources.observe(entry)
+        if entry["kind"] == TERMINAL_REPLACEMENT:
+            row = entry["payload"]
+            resources.change((row["side"], row["nation"], tuple(row["site"])), -3)
         if entry["kind"] == ARCTIC_TURNAROUND:
             row = entry["payload"]
             lp, gsp = turnaround_debit(row)
@@ -75,7 +80,8 @@ def supply_balances(entries, *, resource_ledger=False):
         if entry["kind"] == "naval_refuel":
             resources.spend_port_fuel(entry["payload"])
         if entry["kind"] == "naval_port_service":
-            resources.port_service(entry["payload"])
+            row = entry["payload"]
+            resources.port_service(row, entries=entries[:index] if "nrp_paid_turns" in row else ())
         if entry["kind"] == "soviet_naval_maintenance" and entry["payload"]["operation"] in ("start", "finish"):
             review = resources.naval_reviews.get(("allied", tuple(entry["payload"]["site"])))
             if review and not review["supplied"]:
@@ -94,6 +100,8 @@ def supply_balances(entries, *, resource_ledger=False):
                 raise ValueError("Deploy new-build naval shipping only at a supplied shipyard.")
         if entry["kind"] == "naval_cargo":
             resources.naval_cargo(entry["payload"])
+        if entry["kind"] == SUPPLY_AQM:
+            profiled_lift.reserve(entry["payload"])
         if entry["kind"] in (SUPPLY_FUND, SUPPLY_USE):
             row = entry["payload"]
             key = row["side"], row["nation"], tuple(row["site"])
@@ -106,9 +114,12 @@ def supply_balances(entries, *, resource_ledger=False):
                 stamp = tuple(row["window"][:2])
                 attacking = row["status"] == "Offensive"
                 limits = {qm: to_fraction(limit) if limit is not None else None for qm, limit in row["qm_limits"].items()}
-                current = {qm: distribution.qm_load.get((stamp, qm, attacking), 0) for qm in limits}
-                for qm, used in quartermaster_allocations(limits, row.get("qm_pools", ()), current, to_fraction(row["sp"])).items():
-                    distribution.quartermaster(stamp, qm, row["unit_id"], used, limits[qm], offensive=attacking)
+                allocations, short, limits, dedicated = profiled_lift.plan(
+                    stamp, attacking, limits, row.get("qm_pools", ()), to_fraction(row["sp"]), row.get("air_qm_legs", {}))
+                for qm, used in allocations.items():
+                    if qm not in dedicated:
+                        distribution.quartermaster(stamp, qm, row["unit_id"], used, limits[qm], offensive=attacking)
+                    profiled_lift.note_use(stamp, attacking, qm, used, short, dedicated)
             if entry["kind"] == SUPPLY_USE and (chain := row.get("distribution")):
                 lost = front_command_state(entries[:index], row["window"])[1] if row["status"] == "Offensive" else {}
                 distribution.assign(tuple(row["window"][:2]), chain["source"], army=row.get("army_id"),
@@ -207,7 +218,7 @@ def supply_balances(entries, *, resource_ledger=False):
                 if army_allocations.get(army) != (key[:2], record["terminal_id"], *command):
                     raise ValueError("That Army HQ needs a current LP allocation from this terminal.")
                 if record.get("qm_id"):
-                    limit = record["qm_limit"]
+                    limit = profiled_lift.ordinary_limit(window, record["qm_id"], record["qm_limit"])
                     distribution.quartermaster(window, record["qm_id"], record["counter_changes"][0]["unit_id"],
                                                 to_fraction(record["qm_sp"]),
                                                 to_fraction(limit) if limit is not None else None, offensive=True)

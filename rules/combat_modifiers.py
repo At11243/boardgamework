@@ -115,6 +115,7 @@ class GroundCombatFactors:
     heavy_aa_candidates: tuple[tuple[str, str], ...] = ()
     ade_candidates: tuple[tuple[str, str], ...] = ()
     political_police: bool = False
+    isolated_coastal_fire: tuple[tuple[str, str], ...] = ()
 
 
 def national_combat_efficiency(nation, year, *, service=None, size=None, designation=None):
@@ -209,9 +210,11 @@ def printed_hex_fortification(properties):
 
 def reduced_printed_fortifications(entries):
     """R16a 4.A.2. Read the retreat and advance from the active history."""
+    from .terminal_supply import QM_RETREAT_UNEMPLACEMENT
+
     reduced = set()
     retreat_effects = {"retreat", "commando retreat", "no legal retreat", "enemy ZOI elimination",
-                       "stacking reduction", "enemy ZOI reduction"}
+                       "stacking reduction", "enemy ZOI reduction", QM_RETREAT_UNEMPLACEMENT}
     for entry in entries:
         if entry["kind"] == "combat_advance" and entry["payload"].get("defender_retreated") is True:
             reduced.add(tuple(entry["payload"]["advances"][0]["after"]["hex_key"]))

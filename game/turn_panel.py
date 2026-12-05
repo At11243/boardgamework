@@ -77,7 +77,7 @@ from rules.turn_sequence import (
 from game.soviet_politics import politics_history, recorded_combat_withdrawal
 from game.stavka_combat import StavkaCombat
 from rules.soviet_politics import active_order_227, active_order_270
-from rules.weather import TEMPERATURE_LABELS, WEATHER_LABELS
+from rules.weather import AMPHIBIOUS_LANDING_CONDITIONS, TEMPERATURE_LABELS, WEATHER_LABELS
 from game.supply_review import SupplyReviewDialog
 from game.combat_retreat import CombatRetreatPlan
 from game.overrun_dialog import GroundOverrunDialog
@@ -620,6 +620,9 @@ class GroundCombatOddsDialog(QDialog):
                 "ade_ready": rulings.get("ade_ready", []), "ade_source": rulings.get("ade_source", ""),
                 "at_terrain_scale": rulings.get("at_terrain_scale"), "at_terrain_source": rulings.get("at_terrain_source", ""),
             }
+            if (factors.isolated_coastal_fire and factors.defence == to_fraction(self.defence.text())
+                    and not row["manual_column"] and not self.assume_supply.isChecked()):
+                row["coastal_ammunition"] = dict(factors.isolated_coastal_fire)
         return row
 
     @staticmethod
@@ -1344,6 +1347,9 @@ class GroundCombatRetreatDialog(QDialog):
             effect = choice.effect
             if choice.continues:
                 effect += ", then continue due to stacking"
+            if choice.river_banks:
+                via = ", ".join(self.plan.view.mapped_hex_reference(bank) for bank in choice.river_banks)
+                effect += f", via {via}"
             label = ("Eliminate (no legal retreat)" if choice.destination is None
                      else f"{self.plan.view.mapped_hex_reference(choice.destination)} ({effect})")
             self.destination.addItem(label, choice)
@@ -1477,6 +1483,8 @@ class TurnPanel(QWidget):
         self.infrastructure_strike_button.clicked.connect(lambda: CloseAirSupportDialog(self.view, self, infrastructure=True).exec())
         self.airborne_button = QPushButton("Airborne Landing…")
         self.airborne_button.clicked.connect(lambda: AirborneDialog(self.view, self).exec())
+        self.air_qm_fighters_button = QPushButton("Intercept Air QM Supply…")
+        self.air_qm_fighters_button.clicked.connect(self.open_air_qm_fighters)
         self.air_return_button = QPushButton("Air Return…")
         self.air_return_button.clicked.connect(lambda: AirRecoveryDialog(self.view, self).exec())
         self.end_turn_button = QPushButton("End Player Turn Review…")
@@ -1492,7 +1500,8 @@ class TurnPanel(QWidget):
             self.resolve_overrun_button, self.overrun_button,
             self.declare_button,
             self.carpet_review_button, self.combat_orders_button, self.cas_button, self.movement_orders_button, self.airbase_strike_button, self.infrastructure_strike_button, self.airborne_button,
-            self.surprise_button, self.amphibious_surprise_button, self.recce_button, self.combat_odds_button, self.air_return_button, self.end_turn_button, self.advance_button,
+            self.surprise_button, self.amphibious_surprise_button, self.recce_button, self.combat_odds_button,
+            self.air_qm_fighters_button, self.air_return_button, self.end_turn_button, self.advance_button,
         ):
             layout.addWidget(widget)
         self.next_label = QLabel()
@@ -1798,6 +1807,8 @@ class TurnPanel(QWidget):
         self.combat_orders_button.setEnabled(not self.view.history_blocked())
         self.cas_button.setVisible(substep == "combat_cas_and_carpet_bombing" and not guided_combat)
         guided_movement = movement_orders(self.view) is not None
+        self.air_qm_fighters_button.setVisible(self.can_intercept_air_qm(substep))
+        self.air_qm_fighters_button.setEnabled(not self.view.history_blocked())
         self.movement_orders_button.setText("Pursuit Orders…" if substep == "pursuit_movement" else "Movement Orders…")
         self.movement_orders_button.setVisible(guided_movement)
         self.movement_orders_button.setEnabled(not self.view.history_blocked())
@@ -2070,12 +2081,18 @@ class TurnPanel(QWidget):
                                               list(counters), editable=False)
         if not accepted:
             return
+        conditions, accepted = QInputDialog.getItem(
+            self, "Amphibious Surprise", "Water and sea condition at the time of landing",
+            ("Select conditions", *AMPHIBIOUS_LANDING_CONDITIONS), editable=False)
+        if not accepted:
+            return
         source, accepted = QInputDialog.getText(self, "Amphibious Surprise", "Evidence for the same-turn landing")
         if not accepted:
             return
         try:
             row = resolve_airborne_surprise(self.view, attack["attack_id"], reviewed_landing=(
-                counters[unit], {"Assault": "assault", "Raid": "raid", "Tactical landing": "tactical"}[kind], source))
+                counters[unit], {"Assault": "assault", "Raid": "raid", "Tactical landing": "tactical"}[kind], source),
+                landing_conditions=conditions)
         except ValueError as error:
             QMessageBox.warning(self, "Cannot Roll Amphibious Surprise", str(error))
             return
@@ -2361,6 +2378,19 @@ class TurnPanel(QWidget):
         if not self.view.board_records or self.view.history_blocked():
             return
         OptionalRulesDialog(self.view, self).exec()
+
+    def can_intercept_air_qm(self, substep):
+        from game.air_qm_fighters import AirQMFighters
+        from rules.air_quartermaster import AIR_QM_ATTACK_WINDOW
+
+        site = self.view.selected_hex_key
+        return bool(substep == AIR_QM_ATTACK_WINDOW and site is not None and any(AirQMFighters(self.view, site).deliveries()))
+
+    def open_air_qm_fighters(self):
+        from game.air_qm_interdiction_dialog import AirQMFighterDialog
+
+        if self.can_intercept_air_qm(self.view.movement_window()[2]):
+            AirQMFighterDialog(self.view, self.view.selected_hex_key, self).exec()
 
     def open_supply_review(self, *_):
         if self.supply_review_button.isEnabled():

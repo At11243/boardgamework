@@ -5,24 +5,27 @@ from fractions import Fraction
 
 from counters.counter_faces import face_pixmap, identified_face, validate_assignment
 from counters.counter_state import stack_ids
-from game.action_history import (append_event, arko_replacement_losses, replacement_casualty_changes,
+from game.action_history import (append_event, arko_replacement_losses, counter_changes, replacement_casualty_changes,
                                  replacement_disposition, replacement_history, replacement_loss_window)
 from game.factory_replacements import stage_factory_draws
 from rules.national_surrender import finnish_internment
 from maps.mapping_fields import terrain_component_verified
 from rules.artillery_effects import ground_face_type
 from rules.foundations import to_fraction
+from rules.movement import GROUND_TRANSPORT_TYPES, classify_campaign_movement
 from rules.national_operations import active_operations_srp, political_rebuild_priority
 from rules.combat_sequence import CARPET
 from rules.replacements import (BRANCHES, CARRIED_REDUCED, DEAD_PILE_TRANSFER, LOSS_ACTIONS, NATIONAL_SRP_POOL,
-                                REPLACEMENT_GROUP, SCHEDULED_SRP_RECEIPT,
+                                FINNISH_EQUIPMENT, FINNISH_EQUIPMENT_CAPTURE, REPLACEMENT_GROUP, SCHEDULED_SRP_RECEIPT,
                                 SRP_SHIPMENT, amounts, cargo_replacement_losses, chart_cost, ob_counter_type, rebuild_cost, retired_ob_types,
-                                serialized, special_ground_rebuild_basis)
+                                finnish_equipment_source, serialized, special_ground_rebuild_basis)
 from rules.ground_reconnaissance import GROUND_RECCE
 from rules.sides import nationality_key
-from rules.national_defection import defection_sides, update_defection_sides
+from rules.national_defection import FINNISH_NAMES, defection_sides, update_defection_sides
+from rules.positional_aa import is_positional_aa, positional_aa_points
 from rules.turn_sequence import non_phasing_side, phasing_side
 from rules.amphibious_evacuation import EVACUATION
+from rules.soviet_special_units import verified_soviet_ground
 
 
 class GroundReplacements:
@@ -36,6 +39,55 @@ class GroundReplacements:
     def entries(self):
         history = self.view.action_history
         return history["entries"][:history["cursor"]]
+
+    def finnish_equipment_choices(self):
+        view = self.view
+        side = phasing_side(view.turn_state)
+        if not self.available() or view.campaign_unit_side({"nationality": "Finland"}) != side:
+            return {}
+        entries = self.entries()
+        claimed = {(row["source_id"], row["unit_id"]) for entry in entries if entry["kind"] == FINNISH_EQUIPMENT_CAPTURE
+                   for row in (entry["payload"],)}
+        definitions, types, choices = view.load_unit_definitions_lookup(), {}, {}
+        for entry in entries:
+            if entry["kind"] in LOSS_ACTIONS and (row := entry["payload"]).get("replacement_isolation"):
+                before_turn = row["before_turn"]
+                if phasing_side(before_turn) == side and before_turn["game_turn"] < view.turn_state["game_turn"]:
+                    for uid in row["replacement_isolation"]:
+                        stamp = entry["action_id"], uid
+                        if stamp in claimed or not (evidence := finnish_equipment_source(entry, uid)):
+                            continue
+                        casualty, attackers = evidence
+                        forces = {actor: types.get(actor) for actor in attackers}
+                        if any(nationality_key(definitions.get(actor_type, {}).get("nationality") or "") not in FINNISH_NAMES
+                               or definitions.get(actor_type, {}).get("review_status") != "Verified"
+                               for actor_type in forces.values()):
+                            continue
+                        definition = definitions.get(casualty["type_id"], {})
+                        if verified_soviet_ground(definition):
+                            face = view.effective_unit_face(casualty)
+                            category = finnish_equipment_class(casualty, definition, face)
+                            if category:
+                                choices[stamp] = casualty["name"], category, forces
+            for change in counter_changes(entry):
+                if change["after"] is not None:
+                    types[change["unit_id"]] = change["after"]["type_id"]
+        return choices
+
+    def claim_finnish_equipment(self, loss_id, theatre, ruling):
+        choice = self.finnish_equipment_choices().get(loss_id)
+        theatre = nationality_key(theatre)
+        if not choice or not theatre or not ruling.strip():
+            raise ValueError("Choose a qualifying Finnish combat loss, its receiving theatre and reviewed evidence.")
+        name, category, forces = choice
+        armour, artillery = FINNISH_EQUIPMENT[category]
+        row = {"side": phasing_side(self.view.turn_state), "nation": "finland", "service": "finnish army",
+               "theatre": theatre, "player_turn": self.view.movement_window()[:2], "ruling": ruling.strip(),
+               "source_id": loss_id[0], "unit_id": loss_id[1], "attacker_types": forces, "equipment_class": category,
+               "basis": serialized({**dict.fromkeys(BRANCHES, 0), "armour": armour, "artillery": artillery})}
+        append_event(self.view.action_history, FINNISH_EQUIPMENT_CAPTURE, row, f"Finnish troops recovered equipment from {name}")
+        self.view.history_changed.emit()
+        return row
 
     def ledger(self):
         return replacement_history(self.entries())
@@ -173,12 +225,13 @@ class GroundReplacements:
         for entry in entries:
             update_defection_sides(political_sides, entry)
             embarked = cargo_replacement_losses(entry)
-            payload = entry["payload"] if entry["kind"] == EVACUATION else entry.get("payload", {})
+            payload = entry.get("payload", {})
+            transports = (replacement_casualty_changes(entry, arko)
+                          if entry["kind"] in ("move", "stack_move") else ())
             evacuated = entry["kind"] == EVACUATION and payload["operation"] == "embark" and payload["reference"] in arrivals
             if (entry["kind"] not in LOSS_ACTIONS and not finnish_internment(entry)
-                    and not embarked and not evacuated and entry["action_id"] not in arko):
+                    and not embarked and not evacuated and not transports and entry["action_id"] not in arko):
                 continue
-            payload = entry["payload"]
             turn = payload.get("before_turn", {})
             window = replacement_loss_window(entry)
             if window > current or window == current and not include_current:
@@ -262,6 +315,15 @@ class GroundReplacements:
                          if data.get("status") == "Full strength"), None)
             if full is None and status == "Full strength":
                 full = old_face
+            if is_positional_aa(definition, old_face):
+                old_points = positional_aa_points(definition, old_face, before)
+                new_points = positional_aa_points(definition, new_face, after) if new_face else 0
+                full_points = positional_aa_points(definition, full, before) if full else None
+                rating = chart_cost(definition, full, Fraction(full_points, 4)) if full_points else None
+                lost = str(Fraction(old_points - new_points, 4)) if old_points is not None and new_points is not None else actual
+                return rating, status, lost
+            if after is None and ground_face_type(definition, old_face) in GROUND_TRANSPORT_TYPES:
+                return special_ground_rebuild_basis(ground_face_type(definition, old_face)), status, "2"
             if actual is None:
                 actual = str(self.view.combat_stacking_points(definition, old_face, before["name"])
                              - (self.view.combat_stacking_points(definition, new_face, before["name"]) if new_face else 0))
@@ -506,6 +568,23 @@ class GroundReplacements:
                 and "Semi Motorized" not in details.get(full, {}).get("descriptors", [])):
             return
         raise ValueError("The reviewed counter does not match the selected Heavy Armour class.")
+
+
+def finnish_equipment_class(unit, definition, face):
+    size = definition.get("faces", {}).get(face, {}).get("unit_size_override") or definition.get("unit_size")
+    kind = ground_face_type(definition, face)
+    if size == "Brigade" and kind in ("Armour", "Light Armour"):
+        return "tank brigade"
+    if kind == "Artillery" and size == "Regiment":
+        return "artillery regiment"
+    if kind not in ("Infantry", "Light Infantry", "Mountain Infantry") or size not in ("Division", "Regiment"):
+        return None
+    movement = classify_campaign_movement(definition, unit, active_face=face)
+    traits = movement.get("value") or {}
+    if movement["status"] == "allowed" and not traits.get("is_semi_motorised"):
+        prefix = "motorised " if traits.get("is_motorised") else ""
+        return f"{prefix}infantry {size.lower()}"
+    return None
 
 
 def suggested_loss_basis(loss):

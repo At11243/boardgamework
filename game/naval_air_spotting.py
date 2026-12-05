@@ -59,11 +59,13 @@ def spotting_orders(view, uid):
     size = aircraft_wing_size(definition, face)
     band = assignment["range_band"].lower()
     readiness = AirReadiness(view, origin).saved(side) if origin is not None else None
+    issue, water = floatplane_base(view, origin, ratings) if origin else ("No home airbase.", False)
     if (not readiness or definition.get("review_status") != "Verified"
             or (unit.get("air_base") or {}).get("kind") != "airbase"
             or unit.get("mission") or (unit.get("last_air_mission") or {}).get("player_turn") == window[:2]
-            or not AirMission(view).friendly_owned(origin, side) or airbase_access_issue(view, origin, side)
-            or floatplane_base(view, origin, ratings)[0]
+            or not AirMission(view).friendly_owned(origin, side)
+            or airbase_access_issue(view, origin, side, facility=unit["air_base"].get("facility"), water=water)
+            or issue
             or not any(row["unit_id"] == uid and to_fraction(row["wings"]) == size for row in readiness["aircraft"])):
         raise ValueError("The spotter needs an accessible home base and matching aircraft readiness.")
     if issue := winter_air_issue(view, origin, definition, face):

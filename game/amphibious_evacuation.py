@@ -4,12 +4,14 @@ from uuid import uuid4
 
 from game.action_history import append_event
 from game.ground_special_effects import active_kind
+from game.naval_routes import naval_weather
 from game.naval_task_groups import NavalTaskGroups
 from maps.mapping_fields import terrain_component_verified
 from rules.amphibious_evacuation import (EVACUATION, EVACUATION_INITIAL, abandoned_equipment, capture_equipment,
-                                          evacuation_beach_key, evacuation_booking, evacuation_equipment, evacuation_freight)
+                                          evacuation_beach_key, evacuation_booking, evacuation_equipment, evacuation_freight,
+                                          evacuation_lift_factor)
 from rules.foundations import to_fraction
-from rules.naval_task_groups import TASK_GROUP_WINDOWS
+from rules.naval_task_groups import TASK_GROUP_WINDOWS, naval_segment
 from rules.replacements import chart_cost
 from rules.sides import nationality_key
 from rules.turn_sequence import phasing_side
@@ -82,7 +84,10 @@ class AmphibiousEvacuation:
             raise ValueError("Select an available shipping group outside transit combat.")
         return lift
 
-    def embark(self, group, site, uid, *, landing_craft, ruling, basis=None):
+    def sea_condition(self, group):
+        return naval_weather(self.view, tuple(group["site"]), zone=group["zone"]).get("sea_condition")
+
+    def embark(self, group, site, uid, *, landing_craft, ruling, basis=None, storm_throughput=None):
         view = self.view
         if self.window[2] not in TASK_GROUP_WINDOWS or site not in self.declarations() or not self.beach(site):
             raise ValueError("Embark during your first or second naval segment from a declared friendly beach.")
@@ -113,11 +118,14 @@ class AmphibiousEvacuation:
         if not nation or not service:
             raise ValueError("Review the evacuated counter's national service.")
         saved, left = evacuation_equipment(basis, sp, landing_craft)
+        condition = self.sea_condition(before)
+        beach_lift = {"segment": naval_segment(self.window), "factor": str(evacuation_lift_factor(condition, storm_throughput))}
         reference = uuid4().hex
-        freight = evacuation_freight(saved, nation, service, reference)
+        freight = evacuation_freight(saved, nation, service, reference, beach_lift=beach_lift)
         capacity = sum(points for _, points in lift.values())
         after = evacuation_booking(before, self.window, "embark", reference, freight, capacity)
         return self.commit("embark", site, ruling, group_id=group, before_group=before, after_group=after,
+                           sea_at_embarkation=condition, beach_lift=beach_lift, storm_throughput=storm_throughput,
                            lift=lift, reference=reference, cargo=freight, landing_craft=landing_craft,
                            nation=nation, service=service, ground_sp=str(sp), basis={k: str(v) for k, v in basis.items()},
                            left={k: str(v) for k, v in left.items()}, counter_changes=[{"unit_id": uid, "before": unit, "after": None}])

@@ -39,7 +39,7 @@ from game.soviet_recovery_dialog import SovietRecoveryDialog
 from game.soviet_special_dialog import SovietSpecialDialog
 from game.partisan_dialog import PartisanDialog
 from game.stack_reveal_dialog import StackRevealDialog
-from game.barbarossa_victory_dialog import BarbarossaVictoryDialog
+from game.campaign_victory_dialog import CampaignVictoryDialog
 from game.national_surrender_dialog import NationalSurrenderDialog
 from game.strategic_strike_dialog import StrategicStrikeDialog
 from game.engineering_dialog import EngineeringDialog, FormationDialog
@@ -70,7 +70,7 @@ class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
 
-        self.setWindowTitle("TSWW Barbarossa")
+        self.setWindowTitle("Campaign Wargame")
         self.resize(1200, 800)
 
         self.map_view = MapView(self)
@@ -355,6 +355,7 @@ class MainWindow(QMainWindow):
         game_menu.addAction("National Supply Sources…", self.open_national_supply_sources)
         game_menu.addAction("Supply System Profiles…", self.open_supply_profiles)
         game_menu.addAction("Resource Ledger…", self.open_resource_ledger)
+        game_menu.addAction("Supply Terminal Transport…", self.open_terminal_qm_transport)
         self.reinforcement_action = game_menu.addAction("Place Next Counter as Reinforcement")
         self.reinforcement_action.setCheckable(True)
         self.reinforcement_action.toggled.connect(lambda enabled: self.counter_dock.show() if enabled else None)
@@ -420,8 +421,8 @@ class MainWindow(QMainWindow):
         stack_reveal = QAction("Ground Stack Reveals...", self)
         stack_reveal.triggered.connect(lambda: self.open_national_campaign_review(StackRevealDialog))
         game_menu.addAction(stack_reveal)
-        victory = QAction("Standalone Barbarossa Victory...", self)
-        victory.triggered.connect(lambda: self.open_national_campaign_review(BarbarossaVictoryDialog))
+        victory = QAction("Campaign Victory...", self)
+        victory.triggered.connect(lambda: self.open_national_campaign_review(CampaignVictoryDialog))
         national_surrender = QAction("Government and National Surrender...", self)
         national_surrender.triggered.connect(lambda: self.open_national_campaign_review(NationalSurrenderDialog))
         game_menu.addAction(victory)
@@ -506,7 +507,7 @@ class MainWindow(QMainWindow):
         open_action.triggered.connect(self.open_map)
         file_menu.addAction(open_action)
 
-        campaign_action = QAction("Open Barbarossa Campaign", self)
+        campaign_action = QAction("Open 1941 Eastern Front Campaign", self)
         campaign_action.setShortcut("Ctrl + Shift + O")
         campaign_action.triggered.connect(self.open_campaign)
         file_menu.addAction(campaign_action)
@@ -593,7 +594,7 @@ class MainWindow(QMainWindow):
         save_action.triggered.connect(self.save_campaign)
         file_menu.addAction(save_action)
 
-        load_save_action = QAction("Load Campaign Save...", self)
+        load_save_action = QAction("Open Campaign Save...", self)
         load_save_action.triggered.connect(self.load_campaign_save)
         file_menu.addAction(load_save_action)
 
@@ -682,6 +683,15 @@ class MainWindow(QMainWindow):
             return
         ResourceLogisticsDialog(view, self).exec()
 
+    def open_terminal_qm_transport(self):
+        from game.terminal_qm_transport_dialog import TerminalQMTransportDialog
+
+        view = self.map_view
+        if not view.board_records or view.history_blocked() or view.movement_window()[2] != "movement_ground_and_air":
+            QMessageBox.information(self, "Supply Terminal Transport", "Select the terminal's hex during Ground Movement.")
+            return
+        TerminalQMTransportDialog(view, self).exec()
+
     def open_swedish_transit(self):
         if not self.map_view.board_records or self.map_view.history_blocked():
             QMessageBox.information(self, "German Transit Through Sweden", "Open the campaign and finish active map tools first.")
@@ -755,7 +765,7 @@ class MainWindow(QMainWindow):
     def open_map(self):
         filename, _ = QFileDialog.getOpenFileName(
             self,
-            "Open a Barbarossa map",
+            "Open Campaign Map",
             str(maps_dir),
             "Map images (*.png *.jpg *.jpeg)",
         )
@@ -777,7 +787,7 @@ class MainWindow(QMainWindow):
         size = self.map_view.original_size
         name = Path(filename).name
 
-        self.setWindowTitle(f"TSWW Barbarossa - {name}")
+        self.setWindowTitle(f"Campaign Wargame - {name}")
         self.statusBar().showMessage(
             f"{name} | Original: {size.width()} x {size.height()} pixels"
             " | Scroll to zoom | Drag to pan | f to fit"
@@ -799,7 +809,7 @@ class MainWindow(QMainWindow):
             return
 
         self.stack_inspector.set_demo_mode(False)
-        self.setWindowTitle("TSWW Barbarossa -- Campaign")
+        self.setWindowTitle("Campaign Wargame -- Campaign")
         self.statusBar().showMessage(
             f"{count} campaign boards loaded"
             " | Scroll to zoom | Drag to pan | f to fit |"
@@ -836,12 +846,12 @@ class MainWindow(QMainWindow):
         _, x, y = self.map_view.hex_key_geometry(self.map_view.selected_hex_key)
         self.map_view.fitInView(QRectF(x - 240, y - 270, 870, 560), Qt.AspectRatioMode.KeepAspectRatio)
         if full_turn:
-            self.setWindowTitle("TSWW Barbarossa - Kerch Turn Walkthrough")
+            self.setWindowTitle("Campaign Wargame - Kerch Turn Walkthrough")
             self.statusBar().showMessage(
                 "Kerch walkthrough | Start with Review Supply for Both Sides in Turn Sequence. F9 advances one substep."
             )
         else:
-            self.setWindowTitle("TSWW Barbarossa - Kerch Movement Demo")
+            self.setWindowTitle("Campaign Wargame - Kerch Movement Demo")
             self.statusBar().showMessage(
                 "Kerch demo | Move the selected armour from Lenine through QE:1023 to Proyozerne, then choose Done Move (F8)."
             )
@@ -857,8 +867,8 @@ class MainWindow(QMainWindow):
 
         filename, _ = QFileDialog.getSaveFileName(
             self,
-            "Save Barbarossa campaign",
-            str(project_dir / "barbarossa_campaign.json"),
+            "Save Campaign",
+            str(project_dir / "campaign.json"),
             "Campaign saves (*.json)",
         )
 
@@ -889,7 +899,7 @@ class MainWindow(QMainWindow):
     def load_campaign_save(self):
         filename, _ = QFileDialog.getOpenFileName(
             self,
-            "Load barbarossa campaign save",
+            "Open Campaign Save",
             str(project_dir),
             "Campaign saves (*.json)",
         )
@@ -914,7 +924,7 @@ class MainWindow(QMainWindow):
             return
 
         self.stack_inspector.set_demo_mode(False)
-        self.setWindowTitle(f"TSWW Barbarossa - {Path(filename).name}")
+        self.setWindowTitle(f"Campaign Wargame - {Path(filename).name}")
         self.statusBar().showMessage(
             f"Loaded {count} hex records"
             " | J to jump to marker | F to fit map"
@@ -985,7 +995,7 @@ class MainWindow(QMainWindow):
         filename, _ = QFileDialog.getSaveFileName(
             self,
             "Export saved mapping information",
-            str(project_dir / f"barbarossa_mapping_{timestamp}.zip"),
+            str(project_dir / f"campaign_mapping_{timestamp}.zip"),
             "Mapping backups (*.zip)",
         )
 
@@ -1013,7 +1023,7 @@ class MainWindow(QMainWindow):
             ]
 
             notes = (
-                "TSWW Barbarossa mapping backup\n"
+                "Campaign Wargame mapping backup\n"
                 f"Created {datetime.now().astimezone().isoformat()}\n\n"
                 "Contains saved mapping data and grid definitions.\n"
                 "Map images and campaign game saves are separate.\n\n"
@@ -1026,7 +1036,7 @@ class MainWindow(QMainWindow):
 
             with NamedTemporaryFile(
                 dir=destination.parent,
-                prefix="barbarossa_backup_",
+                prefix="campaign_backup_",
                 suffix=".tmp",
                 delete=False,
             ) as temporary:
@@ -1070,6 +1080,7 @@ class MainWindow(QMainWindow):
 
 def main():
     app = QApplication(sys.argv)
+    app.setApplicationName("Campaign Wargame")
     app.setStyle("Fusion")
 
     window = MainWindow()

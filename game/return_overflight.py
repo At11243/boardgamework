@@ -15,7 +15,8 @@ def return_mission(view, flight):
     if not effective_option(view.turn_state["rules_profile"]["options"], "mid_course_aa") or not flight.get("position"):
         return None
     return next((entry for entry in reversed(entries(view)) if entry["action_id"] == flight["source"]
-                 and entry["kind"] in RETURN_AA_MISSIONS and entry["payload"].get("target_kind") not in BAI_KINDS), None)
+                 and entry["kind"] in RETURN_AA_MISSIONS and entry["payload"].get("target_kind") not in BAI_KINDS
+                 and (entry["kind"] != "naval_air_strike" or flight["kind"] == "sortie")), None)
 
 
 def resolve_return_aa(recovery, flight, unit, destination, waypoints, faces=None):
@@ -30,7 +31,7 @@ def resolve_return_aa(recovery, flight, unit, destination, waypoints, faces=None
         raise ValueError("Enter each adjacent, accessible hex of the return route within range.")
     definition = view.load_unit_definitions_lookup()[unit["type_id"]]
     side = flight["side"]
-    label = "Daylight oil bombing" if mission["kind"] == "strategic_strike" else "Operational bombing"
+    label = "Daylight oil bombing" if RETURN_AA_MISSIONS[mission["kind"]] == "strategic" else "Operational bombing"
     formation = ((mission["payload"].get("defense") or {}).get("formation") or {}).get("plan") or {}
     batteries = [(index, view.hexes.get(site, {}).get("owner_side"),
                   land_fire(view, site, side, label, night=bool(formation.get("night"))))

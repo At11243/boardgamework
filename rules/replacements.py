@@ -8,6 +8,7 @@ from rules.combat_sequence import CARPET
 from rules.commando_retreat import escort_disposition
 from rules.foundations import to_fraction
 from rules.ground_reconnaissance import GROUND_RECCE
+from rules.movement import GROUND_TRANSPORT_TYPES
 from rules.partisans import PARTISAN_ALLOCATION
 from rules.soviet_fuel import baku_fuel_active
 from rules.submarine_patrol import SUBMARINE_PATROL
@@ -17,6 +18,7 @@ BRANCHES = ("infantry", "armour", "artillery", "heavy_armour")
 LOSS_ACTIONS = ("combat_losses", "combat_retreat", "combat_decisive", "combat_stavka", "ground_overrun", GROUND_RECCE, CARPET)
 FACTORY_SRP_PRODUCTION = "soviet_factory_srp"
 SCHEDULED_SRP_RECEIPT = "scheduled_srp_receipt"
+FINNISH_EQUIPMENT_CAPTURE = "finnish_equipment_capture"
 OB_CAVALRY_DISBAND = "ob_cavalry_disband"
 OB_NOVEMBER_WITHDRAWAL = "ob_november_withdrawal"
 OB_MECH_CONVERSION = "ob_mech_conversion"
@@ -27,9 +29,63 @@ REPLACEMENT_GROUP = "replacement_group"
 NATIONAL_SRP_POOL = "national pool"
 REPLACEMENT_ACTIONS = ("replacement_post", "replacement_rebuild", "replacement_donation", "motor_restore",
                        FACTORY_SRP_PRODUCTION, SCHEDULED_SRP_RECEIPT, OB_CAVALRY_DISBAND, OB_MECH_CONVERSION,
-                       OB_NOVEMBER_WITHDRAWAL, OB_ENGINEER_CONVERSION, SRP_SHIPMENT, DEAD_PILE_TRANSFER, REPLACEMENT_GROUP)
+                       OB_NOVEMBER_WITHDRAWAL, OB_ENGINEER_CONVERSION, SRP_SHIPMENT, DEAD_PILE_TRANSFER, REPLACEMENT_GROUP,
+                       FINNISH_EQUIPMENT_CAPTURE)
+
+# One capture credit per destroyed counter, R16a 17.C.3.xi, printed pp144–145.
+FINNISH_EQUIPMENT = {
+    "infantry division": (0, Fraction(1, 2)),
+    "motorised infantry division": (Fraction(1, 2), Fraction(1, 2)),
+    "tank brigade": (Fraction(1, 2), 0),
+    "infantry regiment": (0, Fraction(3, 20)),
+    "motorised infantry regiment": (Fraction(3, 20), Fraction(3, 20)),
+    "artillery regiment": (0, Fraction(1, 4)),
+}
+
+
+def finnish_equipment_source(entry, casualty):
+    """Find a destroyed, combat-time isolated defender and the recorded attacking force."""
+    if not entry or entry["kind"] not in ("combat_losses", "combat_retreat", "combat_decisive", "combat_stavka"):
+        return None
+    payload = entry["payload"]
+    if payload.get("replacement_isolation", {}).get(casualty) != "Isolated":
+        return None
+    attack = next((attack for attack in payload["before_turn"].get("declared_attacks", ())
+                   if attack["attack_id"] == payload.get("attack_id")), {})
+    attackers = attack.get("attacker_ids", ())
+    if not attackers or casualty in attackers:
+        return None
+    destroyed = next((row["before"] for row in payload["counter_changes"]
+                      if row["unit_id"] == casualty and row["after"] is None), None)
+    return (destroyed, attackers) if destroyed else None
 CARRIED_REDUCED = "carried-reduced"
 SOVIET_SRP_FACTORIES = {"Armour Factory": "armour", "Artillery Arsenal": "artillery"}
+
+
+def ground_factory_branch(factory_type, factory_mark=None):
+    """R16a 4.F.2.a, printed p23 / PDF p25."""
+    if not isinstance(factory_type, str) or factory_type not in SOVIET_SRP_FACTORIES:
+        raise ValueError("Choose a reviewed ground factory.")
+    if factory_mark is None:
+        return SOVIET_SRP_FACTORIES[factory_type]
+    if factory_type == "Armour Factory" and factory_mark in ("H", "M/H"):
+        return "heavy_armour" if factory_mark == "H" else "armour"
+    raise ValueError("A reviewed Heavy Armour (H) mark belongs to an Armour Factory.")
+
+
+def ground_factory_credits(row):
+    branch = ground_factory_branch(row.get("factory_type"), row.get("factory_mark"))
+    credit = to_fraction(row["credit"])
+    if row.get("factory_mark") != "M/H":
+        if "heavy_basis" in row:
+            raise ValueError("Separate Heavy Armour capacity requires a reviewed M/H factory.")
+        return {branch: credit}
+    heavy, total = to_fraction(row.get("heavy_basis")), to_fraction(row["basis"])
+    if not 0 < heavy < total:
+        raise ValueError("Enter both positive printed capacities for a reviewed M/H factory.")
+    # A hit reduces the factory's shared output. Apportion the remaining credit by the printed ratings.
+    heavy_credit = credit * heavy / total
+    return {"armour": credit - heavy_credit, "heavy_armour": heavy_credit}
 
 
 def combat_loss_posts(entry):
@@ -237,7 +293,7 @@ def special_ground_rebuild_basis(kind):
     if kind in ARTILLERY_HQ_TYPES:
         return {"infantry": Fraction(0), "armour": Fraction(1, 2),
                 "artillery": Fraction(1, 2), "heavy_armour": Fraction(0)}
-    if kind in ("Transport", "Heavy Transport"):
+    if kind in GROUND_TRANSPORT_TYPES:
         return {"infantry": Fraction(0), "armour": Fraction(2),
                 "artillery": Fraction(0), "heavy_armour": Fraction(0)}
     return None

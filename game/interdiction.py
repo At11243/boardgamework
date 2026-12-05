@@ -69,6 +69,8 @@ def combat_zones(view, active, unit, side):
             seen.add(id(payload))
         if entry.get("unit_id") == unit["unit_id"] and entry["kind"] == "move":
             path = (entry.get("movement_route") or {}).get("path", ())
+        elif entry["kind"] == "stack_move" and any(change["unit_id"] == unit["unit_id"] for change in payload["counter_changes"]):
+            path = (payload["origin"], payload["destination"])
         elif entry["kind"] == "rail_move" and (payload.get("counter_change") or {}).get("unit_id") == unit["unit_id"]:
             path = payload.get("path", ())
         elif entry["kind"] == "water_move" and (payload.get("counter_change") or {}).get("unit_id") == unit["unit_id"]:

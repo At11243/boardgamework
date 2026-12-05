@@ -1,5 +1,6 @@
 """Staged ground retreats under R16a 5.A.8.c, 7.B.1.b.iii and 10.G.2."""
 
+from collections import deque
 from copy import deepcopy
 from dataclasses import dataclass
 
@@ -7,12 +8,14 @@ from counters.counter_faces import flipped_instance, identified_face
 from counters.counter_state import stack_ids
 from game.sea_ice import reviewed_surface, sea_ice_conditions
 from game.soviet_opening import campaign_stacking
+from maps.mapping_fields import details_component_verified, reconcile_hexsides, terrain_component_verified
 from rules.airborne import ground_airborne_markings
 from rules.commando_retreat import ESCORT_ELIMINATIONS, escort_effect
-from rules.movement import ground_unit_is_commando
+from rules.movement import classify_ground_unit_movement, ground_unit_is_commando
 from rules.sea_ice import FULL_ICE
 from rules.national_operations import german_ground
 from rules.soviet_special_units import is_dovator
+from rules.terminal_supply import MOTORISED_QM_TYPES, QM_EMPLACEMENT, QM_RETREAT_UNEMPLACEMENT
 
 
 @dataclass(frozen=True)
@@ -20,6 +23,7 @@ class RetreatChoice:
     destination: tuple | None
     effect: str
     continues: bool = False
+    river_banks: tuple = ()
 
 
 class CombatRetreatPlan:
@@ -86,11 +90,24 @@ class CombatRetreatPlan:
                                                                or ratings.get("format") == "Coastal defense"):
             return [RetreatChoice(None, "no legal retreat")]
         other = "back" if face == "front" else "front"
+        if self.attack_id is not None and definition.get("review_status") == "Verified" and kind == "River Quarter Master":
+            emplaced = (ratings.get("printed_rating") or "").strip().upper() == "OP"
+            if emplaced and (assignment.get("back_appearance") != "Printed image"
+                             or other not in definition.get("ground", {})
+                             or (definition.get("ground", {}).get(other, {}).get("printed_rating") or "").strip().upper() == "OP"):
+                raise ValueError("Review the River Quartermaster's movement face before retreating (15.L.3.a).")
+            return self.river_quartermaster_choices(unit, other if emplaced else face, emplaced)
+        motor_qm = self.attack_id is not None and kind in MOTORISED_QM_TYPES
+        unemplaces = motor_qm and (ratings.get("printed_rating") or "").strip().upper() == "OP"
+        move_face = other if unemplaces else face
+        if unemplaces and (assignment.get("back_appearance") != "Printed image"
+                          or classify_ground_unit_movement(definition, active_face=move_face)["status"] != "allowed"):
+            raise ValueError("Review the Quartermaster’s printed movement face before retreating (15.L.2.a).")
         faces = definition.get("faces", {})
         commando = ground_unit_is_commando(*ground_airborne_markings(definition, face))
         german = german_ground(definition)
         ignores_axis_zoi = self.side == "allied" and is_dovator(definition)
-        can_reduce = (assignment.get("back_appearance") == "Printed image"
+        can_reduce = (not motor_qm and assignment.get("back_appearance") == "Printed image"
                       and faces.get(face, {}).get("status") == "Full strength"
                       and faces.get(other, {}).get("status") == "Reduced")
         candidates = []
@@ -131,33 +148,40 @@ class CombatRetreatPlan:
                 resident_id = None
             if resident_id is not None:
                 continue
+            contested = False
             if key not in context["ezoi"]:
-                context["ezoi"][key] = (
-                    self.view.get_hex_ezoi_level(key, self.side, units=zoi_units) if "zoi_units" in context
-                    else self.view.get_hex_ezoi_level(key, self.side)
-                )
+                if motor_qm:
+                    context["ezoi"][key], contested = self.view.hex_zoi_contest(key, self.side, units=zoi_units)
+                else:
+                    context["ezoi"][key] = (
+                        self.view.get_hex_ezoi_level(key, self.side, units=zoi_units) if "zoi_units" in context
+                        else self.view.get_hex_ezoi_level(key, self.side)
+                    )
             level = context["ezoi"][key]
-            commando_exception = commando and empty and level in ("Reduced", "Full")
-            german_exception = german and empty and level == "Reduced"
-            enemy_zoi = level != "None" and not (commando_exception or german_exception or ignores_axis_zoi)
-            if enemy_zoi and not allow_ezoi:
+            if motor_qm and level == "Unknown":
+                uncertain = True
+                continue
+            commando_exception = not motor_qm and commando and empty and level in ("Reduced", "Full")
+            german_exception = not motor_qm and german and empty and level == "Reduced"
+            enemy_zoi = level != "None" and not (contested or commando_exception or german_exception or ignores_axis_zoi)
+            if enemy_zoi and (motor_qm or not allow_ezoi):
                 continue
             step_context = {**context, "ignore_zoi_cost": True} if commando_exception or german_exception else context
             if ice.get(origin) in FULL_ICE:
                 if reviewed_surface(self.view, key) not in ("Land", "Mixed land/water"):
                     continue
                 step_context = {**step_context, "sea_ice_crossing": True, "landing_from_sea_ice": ice.get(key) == "coastal"}
-            cost, _, reason = self.view.movement_edge_cost({**unit, "active_face": face}, origin, key, side, step_context)
+            cost, _, reason = self.view.movement_edge_cost({**unit, "active_face": move_face}, origin, key, side, step_context)
             if cost is None:
                 uncertain |= not reason.startswith("Cannot enter hex:")
                 continue
-            stacking = self.stacking(unit, key)
+            stacking = self.stacking(unit, key, move_face)
             if stacking == "insufficient_information":
                 uncertain = True
                 continue
             overstacked = stacking == "prohibited"
             # R16a 10.G.2.a.ii ranks the destination before applying losses.
-            rank = 2 * enemy_zoi + overstacked
+            rank = 2 * (enemy_zoi or contested) + overstacked
             if enemy_zoi and (not can_reduce or ice.get(origin) in FULL_ICE or "enemy ZOI reduction" in self.effects[uid]):
                 candidates.append((rank, RetreatChoice(key, "enemy ZOI elimination")))
                 continue
@@ -166,6 +190,8 @@ class CombatRetreatPlan:
                 candidates.append((rank, RetreatChoice(key, "enemy ZOI reduction", still_overstacked)))
             else:
                 effect = "commando retreat" if commando_exception else "retreat"
+                if unemplaces:
+                    effect = QM_RETREAT_UNEMPLACEMENT
                 candidates.append((rank, RetreatChoice(key, effect, overstacked)))
                 if overstacked and can_reduce and self.stacking(unit, key, other) == "allowed":
                     candidates.append((rank, RetreatChoice(key, "stacking reduction")))
@@ -178,24 +204,90 @@ class CombatRetreatPlan:
             raise ValueError("An unverified hex could have retreat priority. Adjudicate it using Record Manual Outcome.")
         return [choice for rank, choice in candidates if rank == best]
 
+    def river_quartermaster_choices(self, unit, face, emplaced):
+        from game.water_transport import WaterRoutes
+
+        view, origin = self.view, unit["hex_key"]
+        routes = WaterRoutes(view)
+        enemies = view.enemy_ground_hexes(self.side, self.definitions, units=self.units)
+        choices, bank_access = {}, {}
+        effect = QM_RETREAT_UNEMPLACEMENT if emplaced else "retreat"
+        pending = deque([(origin, None, ())])
+        visited = set()
+        uncertain = False
+        while pending:
+            bank, incoming, path = pending.popleft()
+            neighbors = routes.rail.neighbors(bank)
+            for site, direction in sorted(neighbors.items()):
+                if incoming is not None and (direction - neighbors[incoming]) % 6 not in (1, 5):
+                    continue
+                if site == origin or site in path or (bank, site) in visited or site in enemies:
+                    continue
+                owner = view.hexes.get(site, {}).get("owner_side")
+                if owner in ("allied", "axis") and owner != self.side:
+                    continue
+                water, navigation = routes.river_edge(bank, site)
+                if water is None:
+                    sides = []
+                    for a, b in ((bank, site), (site, bank)):
+                        props = view.map_definitions.get(a, {})
+                        opposite = routes.rail.neighbors(a).get(b)
+                        sides.append(props.get("hexsides", {}).get(str(opposite), {}) if details_component_verified(props) else {})
+                    edge, _ = reconcile_hexsides(*sides, fields=("waterway",))
+                    uncertain |= "waterway" not in edge
+                    continue
+                if navigation == "Not navigable":
+                    continue
+                if site not in bank_access:
+                    bank_access[site] = view.get_hex_ezoi_level(site, self.side, units=self.units)
+                if bank_access[site] in ("Reduced", "Full"):
+                    continue
+                weather = [view.evaluate_hex_weather(key) for key in (bank, site)]
+                if any(item["status"] == "allowed" and item["value"]["frozen_tier"] >= 2 for item in weather):
+                    continue
+                if (owner != self.side or bank_access[site] == "Unknown" or navigation != "Navigable"
+                        or any(item["status"] != "allowed" for item in weather)
+                        or any(not terrain_component_verified(view.map_definitions.get(key, {}))
+                               or view.map_definitions.get(key, {}).get("surface") not in ("Land", "Mixed land/water")
+                               for key in (bank, site))):
+                    uncertain = True
+                    continue
+                visited.add((bank, site))
+                banks = (*path, site)
+                pending.append((site, bank, banks))
+                if site not in choices and routes.port(site):
+                    stacking = self.stacking(unit, site, face)
+                    if stacking == "allowed":
+                        choices[site] = RetreatChoice(site, effect, river_banks=path)
+                    uncertain |= stacking == "insufficient_information"
+                uncertain |= not details_component_verified(view.map_definitions.get(site, {}))
+        if not choices:
+            if uncertain:
+                raise ValueError("No friendly port has a verified open river retreat. Review unresolved routes under 15.L.3.a.")
+            return [RetreatChoice(None, "no legal retreat")]
+        return list(choices.values())
+
     def choose(self, uid, choice, *, allow_ezoi=False):
         if choice not in self.choices(uid, allow_ezoi=allow_ezoi):
             raise ValueError("Choose an available destination with the required retreat priority.")
         unit = self.units[uid]
-        if choice.effect in ("enemy ZOI reduction", "stacking reduction"):
+        if choice.effect in ("enemy ZOI reduction", "stacking reduction", QM_RETREAT_UNEMPLACEMENT):
             unit, _ = flipped_instance(unit, self.view.counter_project_dir)
         else:
             unit = unit.copy()
         if choice.destination is not None:
+            self.paths[uid].extend(choice.river_banks)
             self.paths[uid].append(choice.destination)
         if choice.effect in ("no legal retreat", "enemy ZOI elimination"):
             self.units.pop(uid)
         else:
             unit["hex_key"] = choice.destination
+            unit.pop(QM_EMPLACEMENT, None)
             unit["stack_order"] = max((self.units[other]["stack_order"]
                                        for other in stack_ids(self.units, choice.destination)), default=-1) + 1
             self.units[uid] = unit
         self.effects[uid].append(choice.effect)
+        self.effects[uid].extend("retreat" for _ in choice.river_banks)
         self.current = uid if choice.continues else None
         if not choice.continues:
             self.pending.remove(uid)
@@ -229,6 +321,8 @@ class CombatRetreatPlan:
             definition = self.definitions[unit["type_id"]]
             face = identified_face(unit, unit.get("face_assignment") or definition, self.view.counter_project_dir)
             kind, _ = ground_airborne_markings(definition, face)
+            if self.attack_id is not None and kind in MOTORISED_QM_TYPES | {"River Quarter Master"}:
+                return ()
             if (not kind or kind == "Fortified Region (UR)"
                     or definition.get("ground", {}).get(face, {}).get("format") == "Coastal defense"):
                 raise ValueError("All escorted counters need verified, mobile ground faces.")

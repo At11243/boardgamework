@@ -3,11 +3,12 @@ from fractions import Fraction
 
 from rules.foundations import to_fraction
 from rules.naval_task_groups import (cruising_allowance, fuel_available, group_station_cost, naval_segment,
-                                     sea_time_available, with_fuel)
+                                     sea_time_available, ship_departure_fuel, ship_fuel, ship_sea_start,
+                                     with_fuel, with_ship_fuel)
 from rules.sides import nationality_key
 
 RAS_NAVIES = {"britain", "british", "uk", "united kingdom", "great britain", "british commonwealth", "canada", "australia",
-              "new zealand", "south africa", "united states", "united states of america", "usa", "u.s.a.", "japan"}
+              "new zealand", "south africa", "united states", "united states of america", "usa", "u.s.a.", "japan", "germany"}
 ROYAL_NAVY = {"britain", "british", "uk", "united kingdom", "great britain"}
 US_NAVY = {"united states", "united states of america", "usa", "u.s.a."}
 RN_OILER_CARRIERS = {"victorious", "illustrious", "formidable", "indomitable", "implacable", "indefatigable"}
@@ -17,8 +18,8 @@ US_OILER_CARRIER_CLASSES = ("Essex", "Midway")
 def ras_navy(nation):
     value = nationality_key(nation)
     if value not in RAS_NAVIES:
-        raise ValueError("Surface replenishment at sea requires an eligible Allied or Japanese navy.")
-    return "japan" if value == "japan" else "allied"
+        raise ValueError("Surface replenishment at sea requires an eligible Allied, German or Japanese navy.")
+    return value if value in ("germany", "japan") else "allied"
 
 
 def fuel_stock_limit(kind, named, capacity):
@@ -49,18 +50,52 @@ def replenish_torpedoes(unit):
     return after
 
 
-def replenish_receiver(before, window, navy, named, target_fuel, *, provisions=False):
+def replenish_receiver(before, window, navy, named, target_fuel, *, provisions=False, ship_fuel_after=None,
+                       reviewed_smp=None, german_surface_review=False):
     segment = naval_segment(window)
     cost = 2 if navy == "japan" else 0 if named else 1
+    if navy == "germany":
+        if german_surface_review is not True:
+            raise ValueError("Confirm the reviewed German surface exception for this transfer.")
+        if type(reviewed_smp) is not int or reviewed_smp < 0:
+            raise ValueError("Record the reviewed German receiving SMP charge.")
+        cost = reviewed_smp
+    elif reviewed_smp is not None or german_surface_review is not False:
+        raise ValueError("Use the published SMP charge for the receiving navy.")
     idle = max(0, segment - before["segment"] - 1) * group_station_cost(before)
     spent = (before["spent"] if before["segment"] == segment else 0) + cost
-    if (type(target_fuel) is not int or target_fuel <= before["fuel"] - idle or before.get("held_segment") == segment
-            or spent > cruising_allowance(before) or not sea_time_available(before, segment)):
+    if (before.get("held_segment") == segment or spent > cruising_allowance(before) or not sea_time_available(before, segment)):
         raise ValueError("The receiving group needs available movement, time at sea, and a higher reviewed SMA.")
-    result = {**with_fuel(before, target_fuel), "segment": segment, "spent": spent}
+    filled = set(before["members"])
+    if ship_fuel_after is None:
+        if type(target_fuel) is not int or target_fuel <= before["fuel"] - idle:
+            raise ValueError("Enter a higher reviewed receiving SMA.")
+        result = with_fuel(before, target_fuel)
+    else:
+        if not isinstance(ship_fuel_after, dict) or not ship_fuel_after or set(ship_fuel_after) - filled:
+            raise ValueError("Enter receiving SMA for the ships taking fuel.")
+        filled = set(ship_fuel_after)
+        balances = {uid: max(0, ship_fuel(before, uid) - idle) for uid in before["members"]}
+        for uid, raw in ship_fuel_after.items():
+            amount = to_fraction(raw)
+            maximum = ship_departure_fuel(before, uid)
+            if before.get("extended_supply") and maximum:
+                maximum += maximum // 2
+            if amount <= balances[uid] or maximum and amount > maximum:
+                raise ValueError("The ship's reviewed receiving SMA must increase and fit its recorded tank limit.")
+            balances[uid] = amount
+        result = with_ship_fuel(before, balances)
+        if target_fuel is not None and to_fraction(target_fuel) != fuel_available(result):
+            raise ValueError("The resulting group SMA must equal the lowest receiving balance.")
+    result.update(segment=segment, spent=spent)
     if provisions and not (before.get("extended_supply") or before.get("long_sea_time")):
-        result["at_sea_since"] = segment
-        result.pop("ship_sea_start", None)
+        starts = {uid: segment if uid in filled else ship_sea_start(before, uid) for uid in before["members"]}
+        oldest = min(starts.values())
+        result["at_sea_since"] = oldest
+        if any(value != oldest for value in starts.values()):
+            result["ship_sea_start"] = starts
+        else:
+            result.pop("ship_sea_start", None)
     return result, cost, idle
 
 

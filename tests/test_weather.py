@@ -191,6 +191,15 @@ class WeatherRulesTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "non-freezing"):
             seasonal_ice_eligibility("azov", "retreat", 3, "I", cold)
         seasonal_ice_eligibility("azov", "retreat", 3, "I", warm)
+        with self.assertRaisesRegex(ValueError, "requires snow"):
+            seasonal_ice_eligibility("arctic", "advance", 1, "I", warm, arctic_entry="on_map")
+        seasonal_ice_eligibility("arctic", "advance", 1, "I", cold, arctic_entry="on_map")
+        with self.assertRaisesRegex(ValueError, "Barents winter line"):
+            seasonal_ice_eligibility("arctic", "advance", 12, "II", cold, arctic_entry="off_map")
+        seasonal_ice_eligibility("arctic", "advance", 12, "II", warm, arctic_entry="off_map",
+                                 arctic_entry_confirmed=True)
+        seasonal_ice_eligibility("arctic", "advance", 1, "I", warm, arctic_entry="off_map")
+        seasonal_ice_eligibility("arctic", "advance", 10, "I", cold, arctic_entry_confirmed=True)
         self.assertEqual(seasonal_ice_allowance("baltic", "advance", 11, 17), (17, "markers"))
         self.assertEqual(seasonal_ice_allowance("azov", "retreat", 3, 9), (4, "markers"))
         self.assertEqual(seasonal_ice_allowance("arctic", "advance", 10, 7), (1, "rows"))

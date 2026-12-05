@@ -1,4 +1,4 @@
-"""UI-independent TSWW rules foundations.
+"""UI-independent campaign rules foundations.
 
 Dice: v1.6a Rule 2.C.1, printed p8 / PDF p10.
 Rounding: Rule 2.A and 2.C.2 on the same page retain fractions unless the

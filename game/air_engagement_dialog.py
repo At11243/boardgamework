@@ -85,7 +85,7 @@ class AirEngagementDialog(QDialog):
                 self.table.setCellWidget(index, column, widget)
 
             def reflect(*_, role=role, bypass=bypass, gci=gci, patrol=side_role == "patrol"):
-                bypass.setEnabled(outbound is None and role.currentData() in ("destroyers", "escorts", "jettison"))
+                bypass.setEnabled(role.currentData() in ("destroyers", "escorts", "jettison"))
                 gci.setEnabled(outbound is None and not patrol and role.currentData() in ("destroyers", "superiority"))
 
             role.currentIndexChanged.connect(reflect)

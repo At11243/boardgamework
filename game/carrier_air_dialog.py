@@ -20,7 +20,7 @@ class CarrierAirDialog(QDialog):
         for uid, (ship, _, group, face) in self.ships.items():
             station = "in port" if group["port"] else group["zone"]
             self.ship.addItem(f"{ship['name']} · {station} · printed capacity {face.get('capacity_code') or 'unknown'}", uid)
-        for label, operation in (("Embark or rejoin from shore", "board"), ("Fly ashore from port", "fly_off"),
+        for label, operation in (("Embark or rejoin from shore", "board"), ("Fly ashore", "fly_off"),
                                  ("Review deck readiness", "review"), ("Launch CAP", "cap"),
                                  ("Record a reviewed carrier strike", "strike"),
                                  ("Recover a naval strike for turnaround", "turnaround")):

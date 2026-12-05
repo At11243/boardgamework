@@ -352,7 +352,7 @@ class GroundOverrun:
         definition = self.definitions[unit["type_id"]]
         face = identified_face(unit, unit.get("face_assignment") or definition, self.root)
         data = definition.get("ground", {}).get(face, {})
-        return (printed_ground_strength(definition, face, attacking=False) == 0
+        return (printed_ground_strength(definition, face, attacking=False, unit=unit) == 0
                 or any(str(data.get(field, "")).strip() == "(1)" for field in ("defense", "combat_strength")))
 
     def check_stacking(self, view, attackers, units=None):
@@ -396,8 +396,8 @@ def overrun_strength_input(view, unit, definition, *, attacking):
     if not special_forces(view, unit, definition):
         supplied_zones, crossed_zones = combat_zones(view, zones(view), unit, view.campaign_unit_side(definition, unit))
     status, _ = interdicted_combat_supply(status, supplied_zones)
-    supplied = supply_adjusted_ground_strength(definition, face, status, attacking=attacking)
-    value = supplied if supplied is not None else printed_ground_strength(definition, face, attacking=attacking)
+    supplied = supply_adjusted_ground_strength(definition, face, status, attacking=attacking, unit=unit)
+    value = supplied if supplied is not None else printed_ground_strength(definition, face, attacking=attacking, unit=unit)
     if value is not None and guided_invasion_turn(view) == 1 and soviet_ground(view, definition):
         definitions = view.load_unit_definitions_lookup()
         roles = artillery_stack(view, unit["hex_key"], "allied", definitions)[0]

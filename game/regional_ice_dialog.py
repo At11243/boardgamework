@@ -23,7 +23,13 @@ class RegionalIceDialog(QDialog):
         self.direction.addItem("Retreat", "retreat")
         props = view.map_definitions.get(view.selected_hex_key, {})
         self.climate = QLineEdit(props.get("weather_zone") or "")
-        self.arctic = QCheckBox("Summer line on map or earlier Barents arrival confirmed from the map")
+        self.climate.setToolTip("For Arctic snow, use the printed boundary's numbered subzone if present. "
+                                "Roll its local weather in Turn Sequence before recording the ice roll.")
+        self.arctic_boundary = QComboBox()
+        self.arctic_boundary.addItem("Choose the reviewed advance boundary", None)
+        self.arctic_boundary.addItem("Printed summer line or Kara Sea on the displayed map", "on_map")
+        self.arctic_boundary.addItem("Summer line off the displayed map", "off_map")
+        self.arctic = QCheckBox("Ice first reached the Barents winter line last Game Turn")
         self.ruling = QLineEdit()
         self.ruling.setPlaceholderText("Printed W/S boundary and reviewed front evidence")
         self.dice = QLineEdit()
@@ -39,12 +45,14 @@ class RegionalIceDialog(QDialog):
         self.remainder.setPlaceholderText("Required if the reviewed map front supports fewer markers or rows")
         self.apply = QPushButton("Apply Reviewed Markers")
         for label, control in (("Region", self.region), ("Operation", self.direction), ("Boundary climate zone", self.climate),
-                               ("", self.arctic), ("Dice", self.dice), ("Map evidence", self.ruling), ("", self.roll),
+                               ("Arctic advance boundary", self.arctic_boundary), ("", self.arctic),
+                               ("Dice", self.dice), ("Map evidence", self.ruling), ("", self.roll),
                                ("", self.status), ("Markers", self.markers), ("", self.suggest), ("Unused allowance", self.remainder),
                                ("", self.apply)):
             form.addRow(label, control)
         self.region.currentIndexChanged.connect(self.refresh)
         self.direction.currentIndexChanged.connect(self.refresh)
+        self.arctic_boundary.currentIndexChanged.connect(self.refresh)
         self.roll.clicked.connect(self.record_roll)
         self.apply.clicked.connect(self.apply_markers)
         self.refresh()
@@ -58,7 +66,11 @@ class RegionalIceDialog(QDialog):
         active = regional_markers(regional_entries(self.view))[region]
         self.roll.setEnabled(pending is None)
         self.apply.setEnabled(pending is not None)
-        self.arctic.setVisible(region == "arctic")
+        arctic_advance = region == "arctic" and self.direction.currentData() == "advance" and pending is None
+        self.arctic_boundary.setVisible(arctic_advance)
+        form = self.layout()
+        form.labelForField(self.arctic_boundary).setVisible(arctic_advance)
+        self.arctic.setVisible(arctic_advance and self.arctic_boundary.currentData() == "off_map")
         self.suggest.setVisible(region == "azov" and self.direction.currentData() == "advance")
         self.direction.setEnabled(pending is None)
         if pending:
@@ -84,8 +96,10 @@ class RegionalIceDialog(QDialog):
     def record_roll(self):
         try:
             dice = [int(face) for face in self.dice.text().split()] or None
-            roll_regional_ice(self.view, self.region.currentData(), self.direction.currentData(), self.climate.text(),
-                              self.ruling.text(), arctic_entry_confirmed=self.arctic.isChecked(), manual_faces=dice)
+            region, direction = self.region.currentData(), self.direction.currentData()
+            boundary = self.arctic_boundary.currentData() if region == "arctic" and direction == "advance" else None
+            roll_regional_ice(self.view, region, direction, self.climate.text(), self.ruling.text(), arctic_entry=boundary,
+                              arctic_entry_confirmed=boundary == "off_map" and self.arctic.isChecked(), manual_faces=dice)
         except ValueError as error:
             QMessageBox.warning(self, "Cannot Record Sea Ice Roll", str(error))
         else:

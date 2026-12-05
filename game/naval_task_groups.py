@@ -3,13 +3,15 @@ from copy import deepcopy
 from uuid import uuid4
 
 from counters.counter_faces import face_pixmap
-from game.action_history import append_event
-from game.naval_routes import NavalRoutes, local_sea_variations
+from game.action_history import append_event, counter_changes
+from game.defection_escape import DEFECTION_ESCAPE
+from game.naval_routes import NavalRoutes, local_sea_variations, naval_weather
 from maps.mapping_fields import terrain_component_verified
 from rules.foundations import effective_option, to_fraction
 from rules.infrastructure_strike import port_damage_history
 from rules.air_asw import AIR_ASW
 from rules.naval_air_strike import naval_deck_launches
+from rules.naval_cargo import lost_barge_passengers
 from rules.national_surrender import NATIONAL_SURRENDER, pending_naval_orders
 from rules.national_defection import DEFECTION_NAMES
 from rules.national_operations import check_dkm_departure, dkm_operation_interval, record_dkm_departure
@@ -22,14 +24,15 @@ from rules.naval_service import (CAPITAL_SHIPS, EMERGENCY_SUPPORT, MAJOR_COMBATA
                                  needs_emergency_service, port_fuel_limit, prepare_cruising_leg, refuel_duration,
                                  require_full_departure_ammunition)
 from rules.naval_task_groups import (ESCORT_GROUP, ESCORT_GROUP_FIELDS, TASK_GROUP_WINDOWS, active_escort_groups,
-                                     cruising_allowance, escort_group_formation, finish_cruising_leg, group_station_cost, hold_station,
+                                     cruising_allowance, escort_group_formation, finish_cruising_leg, group_idle_fuel, group_station_cost, hold_station,
                                      joint_contact_stop, joint_departure, naval_segment, naval_zone_cost, reorganized_groups, require_depleted_return, require_reviewed_route,
                                      reviewed_tank_balances, search_sailing, sea_time_available, surface_group_type,
-                                     ship_fuel, validate_joint_sailings, with_fuel, with_ship_fuel)
-from rules.opening_setup import PORT_BASING_CAPACITY, on_map_location_id, opening_port_basing
+                                     ship_fuel, sailing_loss_survivors, validate_joint_sailings, with_fuel, with_ship_fuel)
+from rules.opening_setup import PORT_BASING_CAPACITY, on_map_location_id, opening_port_basing, port_basing_entry
 from rules.port_capture import PORT_SHIPPING, port_capture
 from rules.river_operations import RIVER_OPERATION
 from rules.sides import nationality_key
+from rules.strategic_map import port_approach_result, state as strategic_map_state
 from rules.submarine_patrol import SUBMARINE_PATROL
 from rules.turn_sequence import phasing_side
 
@@ -55,23 +58,33 @@ class NavalTaskGroups:
             elif entry["kind"] in DEFECTION_NAMES and row["operation"] == "peace":
                 rows.extend({"group_id": uid, "side": side, "window": row["window"], "zones": [], "political": True}
                             for uid, side in row["group_sides"].items())
+            elif entry["kind"] == DEFECTION_ESCAPE and row["before_group"] is None and row["group_id"] is not None:
+                rows.append({"group_id": row["group_id"], "side": "allied", "window": row["window"], "zones": []})
         return rows
 
     def group_side(self, group):
         return next((row["side"] for row in reversed(self.entries()) if row["group_id"] == group), None)
 
     def states(self):
+        from rules.river_qm_interdiction import RIVER_QM_INTERDICTION
+
         states = {}
         history = self.view.action_history
         for entry in history["entries"][:history["cursor"]]:
             row = entry.get("payload")
-            if entry["kind"] == "naval_task_group":
-                states[row["group_id"]] = row["after_group"]
+            if entry["kind"] in ("naval_task_group", DEFECTION_ESCAPE):
+                if row["group_id"] is not None:
+                    states[row["group_id"]] = row["after_group"]
+                states.update({uid: storm["after_group"] for uid, storm in row.get("offshore_storms", {}).items()})
+            elif entry["kind"] == "weather_roll":
+                states.update({uid: storm["after_group"] for uid, storm in row.get("storm_barges", {}).items()})
+            elif entry["kind"] == "infrastructure_strike":
+                states.update(row.get("facility_strike", {}).get("after_groups", {}))
             elif entry["kind"] in ("naval_transit", "convoy_engagement"):
                 states.update(zip(row["groups"], row["after_groups"]))
             elif entry["kind"] in (DIVISION_ROUND, DIVISION_SPLIT):
                 states.update(row["after_groups"])
-            elif entry["kind"] == CARRIER_AIR:
+            elif entry["kind"] in (CARRIER_AIR, RIVER_QM_INTERDICTION):
                 states[row["group_id"]] = row["after_group"]
             elif entry["kind"] == AIR_ASW and (deck := row.get("carrier")):
                 states[deck["group_id"]] = deck["after_group"]
@@ -462,7 +475,7 @@ class NavalTaskGroups:
             ledger = port_damage_history(history["entries"][:history["cursor"]])
             available = ledger.military_capacity(destination, window[0], printed)
             status, reason = opening_port_basing(view.map_definitions[destination], [
-                {"definition": definitions.get(unit["type_id"], {}), "active_face": view.effective_unit_face(unit)}
+                port_basing_entry(definitions.get(unit["type_id"], {}), view.effective_unit_face(unit), unit)
                 for unit in [*residents, *ships, *(view.units[uid] for uid in arrival_peers)]
             ], capacity_override=available)
             if status != "Ready":
@@ -490,7 +503,11 @@ class NavalTaskGroups:
                 raise ValueError("A frozen departure needs a replenished icebreaker, full replenishment and a reviewed W-line within four hexes.")
             distance, anchor = min(ends)
             icing.update(icebreaker=eligible[0], distance=distance, anchor=list(anchor))
-        NavalRoutes(view).require(origin, destination, zones, winter_zones=winter_zones, icebreaker=bool(icing.get("icebreaker")))
+        barges = self.landing_barges(state) if "Convoy" in state["kind"] else []
+        routes = NavalRoutes(view)
+        routes.require(origin, destination, zones, winter_zones=winter_zones,
+                                  icebreaker=bool(icing.get("icebreaker")), barges=bool(barges), underway=not state["port"])
+        barge_ports = routes.barge_range(origin, destination, zones, side, underway=not state["port"], arrive=arrive) if barges else None
         search_plan = search_sailing(state["kind"], self.ship_codes(ships), zones, not state["port"]) if search else None
         search_fuel = search_plan["fuel"] if search_plan else 0
         floatplane_plan, floatplane_fuel = None, 0
@@ -519,7 +536,7 @@ class NavalTaskGroups:
         if state.get("held_segment") == segment:
             raise ValueError("Holding station used this entire naval movement segment.")
         spent = cost + floatplane_fuel + (state["spent"] if segment == state["segment"] else 0)
-        idle_fuel = 0 if state["port"] else max(0, segment - state["segment"] - 1) * group_station_cost(state)
+        idle_fuel = group_idle_fuel(state, segment)
         depleted = not state["port"] and state["fuel"] == 0
         if depleted:
             require_depleted_return(state, arrive=arrive, confirmed=emergency_port_confirmed, spent=spent, search=search or floatplanes)
@@ -562,7 +579,7 @@ class NavalTaskGroups:
                     full_supply=full_supply, extended_codes=extended_codes, fuel_emergency=emergency, dkm=dkm,
                     long_sea_time=long_sea_time,
                     sea_variations=local_sea_variations(view, window, origin, destination, [zone.strip().upper() for zone in zones]) if sea_review else (),
-                    naval_ice=icing, floatplane_plan=floatplane_plan)
+                    naval_ice=icing, floatplane_plan=floatplane_plan, barges=barges, barge_ports=barge_ports)
 
     def floatplane_ships(self, ships):
         view = self.view
@@ -637,34 +654,46 @@ class NavalTaskGroups:
         from game.port_capture import captured_port_service_issue
         from game.resource_logistics import ResourceLogistics
 
-        if issue := captured_port_service_issue(view, site, side):
-            raise ValueError(issue)
+        port = view.map_definitions.get(site, {}).get("port") or {}
+        ships = [view.units.get(uid) for uid in state["members"]]
+        if any(not ship or ship.get("naval_task_group") != group or ship["hex_key"] != site for ship in ships):
+            raise ValueError("The task group's composition or location has changed.")
+        codes = self.ship_codes(ships)
+        small_nsp = bool(work.get("small_nsp")) if work else False
+        if not work and port.get("type") == "Small Port" and codes == ["NSP"]:
+            from game.naval_cargo import NavalCargo
+
+            if sum(NavalCargo(view).shipping_lift(state).values()) != 1:
+                raise ValueError("The Small Port exception services one Naval Shipping Point per segment.")
+            small_nsp = True
+        # Rule 15.X.6.b.iii lets one NSP use the port without the ship-support facilities.
+        if not (small_nsp and facility == "None"):
+            if issue := captured_port_service_issue(view, site, side):
+                raise ValueError(issue)
 
         logistics = ResourceLogistics(view)
         ledger = logistics.stock()
-        if not work:
+        if not work and not small_nsp:
             logistics.check_naval_route_supply(site, ledger.naval_reviews.get((side, site)))
         segment = naval_segment(window)
         service_segment = segment + (state["segment"] == segment)
         phasing = phasing_side(view.turn_state)
-        restriction = ledger.fuel_restriction(side, site, service_segment // 4 + 1, from_stock=bool(fuel_nation),
-                                              window=window, phasing=phasing)
+        restriction = None if small_nsp else ledger.fuel_restriction(side, site, service_segment // 4 + 1,
+                                                                    from_stock=bool(fuel_nation), window=window, phasing=phasing)
         if work:
             fuel_nation = work.get("fuel_nation")
             restriction = work.get("fuel_restriction")
         if fuel_nation and view.campaign_unit_side({"nationality": fuel_nation}) != side:
             raise ValueError("Choose the friendly nation supplying the reserved Fuel Points.")
         if not self.verified_port(site, side) or supplied is not True and not (
-                fuel_nation or restriction and restriction.get("grace_port")):
+                small_nsp or fuel_nation or restriction and restriction.get("grace_port")):
             raise ValueError("Confirm that the group's verified friendly port is supplied.")
-        port = view.map_definitions[site]["port"]
         if facility != "None" and port.get("facilities") != "Present":
             raise ValueError("Confirm any enhanced fuel service against a verified naval facility symbol.")
-        ships = [view.units.get(uid) for uid in state["members"]]
-        if any(not ship or ship.get("naval_task_group") != group or ship["hex_key"] != site for ship in ships):
-            raise ValueError("The task group's composition or location has changed.")
-        codes = self.ship_codes(ships)
-        limit = port_fuel_limit(port["type"], codes, facility, from_stock=bool(fuel_nation), restriction=restriction)
+        limit = None if small_nsp else port_fuel_limit(port["type"], codes, facility, from_stock=bool(fuel_nation),
+                                                       restriction=restriction)
+        if limit is None and not small_nsp and port.get("facilities") != "Absent":
+            raise ValueError("Review the Small Port's naval facility before booking a delivered-stock transfer.")
         if work:
             if naval_segment(window) < work["segment"] + refuel_duration(state):
                 raise ValueError("Refueling requires the recorded full naval movement segments in port.")
@@ -677,7 +706,7 @@ class NavalTaskGroups:
             operation = "complete"
         else:
             points = to_fraction(fuel_points)
-            if type(full_fuel) is not int or full_fuel <= 0 or not 0 < points <= limit:
+            if type(full_fuel) is not int or full_fuel <= 0 or points <= 0 or limit is not None and points > limit:
                 raise ValueError("Record the reviewed higher full-tank SMA and the required Fuel Points.")
             tanks = reviewed_tank_balances(state, full_fuel, ship_tanks or {})
             if not any(value > ship_fuel(state, uid) for uid, value in tanks.items()):
@@ -690,6 +719,8 @@ class NavalTaskGroups:
                 after["refueling"]["fuel_nation"] = fuel_nation
             if restriction:
                 after["refueling"]["fuel_restriction"] = restriction
+            if small_nsp:
+                after["refueling"]["small_nsp"] = True
             operation = "start"
         payload = {"group_id": group, "side": side, "site": list(site), "window": window, "supplied": supplied,
                    "port_type": port["type"], "facility": facility, "codes": codes, "operation": operation,
@@ -699,6 +730,8 @@ class NavalTaskGroups:
             payload["fuel_nation"] = fuel_nation
         if restriction:
             payload["fuel_restriction"] = restriction
+        if small_nsp:
+            payload["small_nsp"] = True
         append_event(view.action_history, "naval_refuel", payload,
                      f"{state['name']} · {'started' if operation == 'start' else 'completed'} port refueling")
         view.stack_changed.emit()
@@ -854,7 +887,7 @@ class NavalTaskGroups:
                         hold=True, beach_support=beach_support)
             return
         cost = group_station_cost(state)
-        idle_fuel = max(0, segment - state["segment"] - 1) * cost
+        idle_fuel = group_idle_fuel(state, segment)
         if state.get("long_sea_time") and segment - state["at_sea_since"] == 7:
             raise ValueError("Return to port during the last optional sea-time segment.")
         if state["segment"] == segment or state["fuel"] < cost + idle_fuel or not sea_time_available(state, segment):
@@ -869,7 +902,7 @@ class NavalTaskGroups:
     def movement_row(self, group, side, window, before, after, changes, *, ruling, zones, cost, ratings=None, hold=False, idle_fuel=0, escort_reviews=None,
                emergency_port_confirmed=False, search_plan=None, full_supply=False, extended_codes=None,
                fuel_emergency=None, dkm=None, beach_support=None, sea_variations=(), naval_ice=None, long_sea_time=False,
-               floatplane_plan=None):
+                     floatplane_plan=None, barges=(), barge_ports=None):
         if not ruling.strip():
             raise ValueError("Record the reviewed ship ratings or printed route and port-access evidence.")
         return {
@@ -887,23 +920,183 @@ class NavalTaskGroups:
             **({"beach_base": beach_support} if beach_support is not None else {}),
             **({"sea_variations": sea_variations} if sea_variations else {}),
             **({"naval_ice": naval_ice} if naval_ice else {}),
+            **({"landing_barges": barges} if barges else {}),
+            **({"barge_ports": barge_ports} if barge_ports is not None else {}),
             "counter_changes": deepcopy(changes),
         }
+
+    def landing_barges(self, group):
+        view = self.view
+        definitions = view.load_unit_definitions_lookup()
+        barges = []
+        for uid in group["members"]:
+            ship = view.units.get(uid)
+            if ship is None or ship["hex_key"] != tuple(group["site"]):
+                continue
+            definition = definitions.get(ship["type_id"], {})
+            ratings = definition.get("naval", {}).get(view.effective_unit_face(ship), {})
+            if definition.get("review_status") == "Verified" and (ratings.get("ship_type") or "").strip().upper() == "LB":
+                barges.append(uid)
+        return barges
+
+    def storm_passenger_losses(self, barge_changes):
+        changes = []
+        for uid, shipment in lost_barge_passengers(barge_changes).items():
+            unit = self.view.units.get(uid)
+            if unit is None or unit.get("naval_cargo") != shipment:
+                raise ValueError("Review the missing embarked ground counter before resolving the barge loss.")
+            changes.append({"unit_id": uid, "before": unit, "after": None})
+        return changes
+
+    def civilian_barge_costs(self, group, barges):
+        from rules.sides import nationality_key
+
+        view = self.view
+        definitions = view.load_unit_definitions_lookup()
+        side = self.group_side(group)
+        costs = {}
+        for uid in barges:
+            ship = view.units[uid]
+            definition = definitions[ship["type_id"]]
+            rating = definition["naval"][view.effective_unit_face(ship)]
+            nation = nationality_key(definition.get("nationality") or "")
+            try:
+                points = to_fraction((rating.get("capacity_code") or "").removesuffix("D")) - ship.get("nsp_losses", 0)
+            except ValueError:
+                continue
+            if side in ("axis", "allied") and nation and points > 0:
+                costs[uid] = {"side": side, "nation": nation, "name": ship["name"], "points": str(points)}
+        return costs
+
+    def offshore_storm_losses(self, weather_state=None, *, variations=(), excluding=()):
+        storms = {}
+        active_engagements = self.engagements()
+        storm_zones = {row["zone"].casefold() for row in variations if row["sea"] == "Stormy"}
+        for uid, group in self.states().items():
+            if (uid in excluding or uid in active_engagements or group["port"]
+                    or not group["members"] or "Convoy" not in group["kind"]
+                    or variations and group["zone"].casefold() not in storm_zones):
+                continue
+            barges = self.landing_barges(group)
+            if barges and naval_weather(self.view, tuple(group["site"]), zone=group["zone"],
+                                        weather_state=weather_state,
+                                        pending_variations=variations).get("sea_condition") == "Stormy":
+                changes = [{"unit_id": barge, "before": self.view.units[barge], "after": None} for barge in barges]
+                storm = {"before_group": group, "after_group": sailing_loss_survivors(group, barges),
+                         "counter_changes": changes}
+                if costs := self.civilian_barge_costs(uid, barges):
+                    storm["civilian_barges"] = costs
+                if cargo := self.storm_passenger_losses(changes):
+                    storm["cargo_losses"] = cargo
+                storms[uid] = storm
+        return storms
+
+    def apply_storm_exposure(self, row, variations):
+        before, sailed = row["before_group"], row["after_group"]
+        if before is None or "Convoy" not in before["kind"]:
+            return
+        lost = self.landing_barges(before)
+        if not lost:
+            return
+        zones = row["zones"]
+        unknown_zones = []
+        for index, zone in enumerate(zones):
+            if index == len(zones) - 1:
+                site = tuple(sailed["site"])
+            else:
+                site = tuple(before["site"]) if not index else None
+            weather = naval_weather(self.view, site, zone=zone, pending_variations=variations)
+            sea = weather.get("sea_condition")
+            if sea not in ("Calm", "Rough", "Stormy"):
+                unknown_zones.append(zone)
+            if sea == "Stormy":
+                row["storm_barges"] = {"zone": zone, "members": lost, "before_losses": sailed}
+                if costs := self.civilian_barge_costs(row["group_id"], lost):
+                    row["storm_barges"]["civilian_barges"] = costs
+                row["after_group"] = sailing_loss_survivors(sailed, lost)
+                if row["hold"]:
+                    row["counter_changes"] = [{"unit_id": uid, "before": self.view.units[uid], "after": None} for uid in lost]
+                else:
+                    for change in row["counter_changes"]:
+                        if change["unit_id"] in lost:
+                            change["after"] = None
+                if cargo := self.storm_passenger_losses(row["counter_changes"]):
+                    row["storm_barges"]["cargo_losses"] = cargo
+                break
+        if unknown_zones:
+            row["unreviewed_barge_weather"] = list(dict.fromkeys(unknown_zones))
+
+    def apply_strategic_port_approach(self, row):
+        after = row["after_group"]
+        if not row["before_group"] or not after["port"] or not row["zones"]:
+            return
+        from game.naval_transit import NavalTransit
+        from game.pursuit import active_entries
+
+        view = self.view
+        site = tuple(after["site"])
+        bases, _ = strategic_map_state(active_entries(view))
+        base = next((base for base in bases.values() if base.get("navigation_hazard")
+                     and tuple(base["location"]["hex_key"]) == site), None)
+        if base is None:
+            return
+        before = row["before_group"]
+        members = set(before["members"])
+        try:
+            ratings = NavalTransit(view).ship_ratings(before)
+        except ValueError:
+            row["unreviewed_strategic_approach"] = base["id"]
+            return
+        if any(unit.get("naval_air_home") in members or unit.get("deck_partner") in members for unit in view.units.values()):
+            row["unreviewed_strategic_approach"] = base["id"]
+            return
+        checks = {}
+        for uid, rating in ratings.items():
+            die = view.dice_service.roll("percentile", purpose="Strategic port approach")
+            checks[uid] = {"approach": die, "code": rating["code"], "protection": rating["protection"]}
+            if die["value"] >= 98:
+                checks[uid]["effect"] = view.dice_service.roll("1D10", purpose="Strategic port approach damage")
+        arrivals = row["counter_changes"]
+        row["after_group"], row["counter_changes"] = port_approach_result(after, arrivals, checks)
+        row["strategic_approach"] = {"base_id": base["id"], "before_damage": after, "arrivals": arrivals, "checks": checks}
 
     def commit_movement(self, rows):
         view = self.view
         history = view.action_history
         staged = {**history, "entries": list(history["entries"])}
         changes = []
+        variations = rows[0].get("sea_variations", ())
+        if any(item["sea"] == "Stormy" for item in variations):
+            offshore = self.offshore_storm_losses(variations=variations, excluding={row["group_id"] for row in rows})
+            if offshore:
+                rows[0]["offshore_storms"] = offshore
         for row in rows:
+            self.apply_storm_exposure(row, variations)
+            self.apply_strategic_port_approach(row)
             after = row["after_group"]
             action = ("sailed together" if "joint_sailing" in row else "held station" if row["hold"] else
                       "formed" if not row["before_group"] else "arrived" if after["port"] else "sailed")
-            append_event(staged, "naval_task_group", row, f"{after['name']} \u00b7 {action}")
-            changes.extend(row["counter_changes"])
+            description = f"{after['name']} \u00b7 {action}"
+            if storm := row.get("storm_barges"):
+                description += f" \u00b7 {len(storm['members'])} landing barge counter(s) lost in {storm['zone']}"
+            if unknown := row.get("unreviewed_barge_weather"):
+                description += f" \u00b7 landing barge exposure unreviewed in {', '.join(unknown)}"
+            if offshore := row.get("offshore_storms"):
+                count = sum(len(storm["counter_changes"]) for storm in offshore.values())
+                description += f" \u00b7 {count} additional offshore landing barge counter(s) lost"
+            if approach := row.get("strategic_approach"):
+                sunk = len(approach["arrivals"]) - len(after["members"])
+                damaged = sum(change["after"] is not None
+                              and change["after"].get("naval_hits", 0) > change["before"].get("naval_hits", 0)
+                              for change in row["counter_changes"])
+                description += f" \u00b7 strategic approach: {damaged} damaged, {sunk} sunk"
+            if "unreviewed_strategic_approach" in row:
+                description += " \u00b7 strategic approach damage requires review"
+            append_event(staged, "naval_task_group", row, description)
+            changes.extend(counter_changes(staged["entries"][staged["cursor"] - 1]))
         if len(rows) > 1:
             validate_joint_sailings(staged["entries"], staged["cursor"])
-        pixmaps = {change["unit_id"]: face_pixmap(change["after"], view.counter_project_dir) for change in changes}
+        pixmaps = {change["unit_id"]: face_pixmap(change["after"], view.counter_project_dir) for change in changes if change["after"] is not None}
         site = tuple(rows[-1]["after_group"]["site"])
         new_hex = view.movement_hex_record(site) if site not in view.hexes else None
         history.update(staged)

@@ -11,18 +11,18 @@ from game.arrival_supply_dialog import review_arrival
 from game.naval_task_groups import NavalTaskGroups
 from game.soviet_naval_maintenance import SovietNavalMaintenance
 from maps.mapping_fields import details_component_verified, verified_arrival_land
-from game.soviet_recovery import MOSCOW_HEXES
+from game.soviet_recovery import MOSCOW_CORE, MOSCOW_HEXES
 from maps.mapping_fields import terrain_component_verified
 from rules.artillery_effects import ground_face_type
 from rules.foundations import to_fraction
 from rules.grand_campaign_arrivals import (
-    ARCHANGELSK, LENINGRAD_PORT, LENIN_BATTALION, LENIN_DESTINATION, LENIN_LINK, LENIN_REFERENCE, LENIN_SITE,
+    ARCHANGELSK, LENINGRAD_COMMISSIONS, LENINGRAD_PORT, LENIN_BATTALION, LENIN_DESTINATION, LENIN_LINK, LENIN_REFERENCE, LENIN_SITE,
     JULY_II_CAVALRY_DISBAND, JULY_II_DISBAND_REFERENCE, JULY_II_MECH_REFERENCE, JULY_II_MECH_SOURCES,
     JULY_II_MECH_TARGETS, OB_NAVAL_READINESS, POLYARNY_LABEL,
     NOVEMBER_I_ENGINEER_REFERENCE, NOVEMBER_I_ENGINEERS, NOVEMBER_I_POLICE, NOVEMBER_I_WITHDRAWALS,
-    REVERSIBLE_ENGINEERS, SOVIET_NOVEMBER_I, november_withdrawal_source,
-    READINESS_ORDERS, SEPARATE_PARA_RIFLE_BRIGADES, SEVASTOPOL, SOVIET_AUGUST_I, SOVIET_JUNE_II, SOVIET_JULY_I, SOVIET_JULY_II, STRASHNY_COMMISSION, STRASHNY_LABEL,
-    STRASHNY_TYPE, URITSKIY_ORDER, ReadinessOrder,
+    REVERSIBLE_ENGINEERS, SOVIET_JANUARY_I, SOVIET_NOVEMBER_I, SOVIET_NOVEMBER_II, november_withdrawal_source,
+    READINESS_ORDERS, SEPARATE_PARA_RIFLE_BRIGADES, SEVASTOPOL, SOVIET_AUGUST_I, SOVIET_JUNE_II,
+    SOVIET_JULY_I, SOVIET_JULY_II, URITSKIY_ORDER, ReadinessOrder,
     apply_naval_readiness_order, uritskiy_transfer_status,
 )
 from rules.national_operations import LENINGRAD_CORE
@@ -33,6 +33,7 @@ from rules.resources import ownership_changes
 from rules.sides import nationality_key
 from rules.soviet_fuel import BAKU
 from rules.soviet_northern_supply import KRONSHTADT
+from rules.soviet_politics import ROSTOV_CORE, STALINGRAD_CORE
 from rules.soviet_special_units import DOVATOR_COUNTER_ID, verified_soviet_ground
 from rules.turn_sequence import current_substep, phasing_side, turn_label, unit_stacking_points
 
@@ -55,6 +56,7 @@ class GrandCampaignArrival:
     aa_rating: str | None = None
     city_sites: tuple = ()
     city_scope: str | None = None
+    distinct_city: bool = False
 
     @property
     def label(self):
@@ -600,6 +602,447 @@ NOVEMBER_I_ARRIVALS = (
     GrandCampaignArrival("65 Rifle Division", "vassal:133:240858", OKTYABSKOE, "Oktyabskoe SG:2905",
                          due=SOVIET_NOVEMBER_I, printed_page=39, combined_ratings=("14", "6")),
 )
+NOVEMBER_II_ARRIVALS = (
+    GrandCampaignArrival("39A Rifle Corps HQ", "vassal:133:240262", ARCHANGELSK, "Archangel QH:1301",
+                         due=SOVIET_NOVEMBER_II, printed_page=40),
+    GrandCampaignArrival("60A Rifle Corps HQ", "vassal:133:240283", GORKY, "Gorky QG:2708",
+                         due=SOVIET_NOVEMBER_II, printed_page=40),
+    *(GrandCampaignArrival(f"{number} Guards Rocket Artillery Battalion", f"vassal:133:{piece}", None,
+                           "Any Great or Major City", due=SOVIET_NOVEMBER_II, printed_page=39,
+                           unit_kind="Rocket Artillery", unit_size="Battalion", rifle_ratings=("3", "1", "12"),
+                           face_descriptors=("Semi Motorized",), city_scope="major")
+      for number, piece in ((25, 241323), (28, 241324))),
+    *(GrandCampaignArrival(name, f"vassal:133:{piece}", site, destination, due=SOVIET_NOVEMBER_II,
+                           printed_page=40, face=face, rifle_ratings=ratings)
+      for name, piece, site, destination, face, ratings in (
+          ("223 Reduced Azerbaijani Rifle Division", 241654, KRASNODAR, "Krasnodar QE:2023", "back", ("2", "3", "6")),
+          ("393 Reduced Georgian Rifle Division", 241668, ("Map 12", "FB-RE", 13, 20), "Gori RE:0833", "back", ("2", "3", "6")),
+          ("395 Reduced Georgian Rifle Division", 241669, TBILISI, "Tbilisi RE:1132", "back", ("2", "3", "6")),
+          ("407 Reduced Georgian Rifle Division", 241676, ("Map 12", "FB-RE", 16, 17), "Akhaltsikhe RE:0530", "back", ("2", "3", "6")),
+          ("406 Reduced Georgian Rifle Division", 241675, ("Map 12", "FB-RE", 19, 22), "Kirovakan RE:1027", "back", ("2", "3", "6")),
+          ("231 Reduced Rifle Division", 240507, ("Map 6", "FB-RG", 48, 40), "Kungur RG:2723", "back", ("3", "4", "6")),
+          ("415 Rifle Division", 240660, ISHIM, "Ishim SG:3030", "front", ("7", "8", "6")),
+      )),
+    *(GrandCampaignArrival(f"{number}RB Rifle Regiment", f"vassal:133:{piece}", site, destination,
+                           due=SOVIET_NOVEMBER_II, printed_page=40, unit_size="Regiment", rifle_ratings=("2", "3", "6"))
+      for site, destination, first_number, first_piece in ((ISHIM, "Ishim SG:3030", 41, 240908),
+                                                           (ZLATOUST, "Zlatoust SG:0714", 46, 240913))
+      for number, piece in enumerate(range(first_piece, first_piece + 5), first_number)),
+)
+SOVIET_DECEMBER_I = (1941, 12, "I")
+DECEMBER_I_ARRIVALS = (
+    GrandCampaignArrival("1 Anti-Tank Battalion", "vassal:133:239490", GORKY, "Gorky QG:2708",
+                         due=SOVIET_DECEMBER_I, printed_page=41, unit_kind="Anti Tank", unit_size="Battalion",
+                         combined_ratings=("1", "6")),
+    GrandCampaignArrival("86RB Rifle Regiment", "vassal:133:240935", ZLATOUST, "Zlatoust SG:0714",
+                         due=SOVIET_DECEMBER_I, printed_page=41, unit_size="Regiment", combined_ratings=("3", "6")),
+    *(GrandCampaignArrival(f"{number} Guards Rocket Artillery Battalion", f"vassal:133:{piece}", None,
+                           "Any Great or Major City", due=SOVIET_DECEMBER_I, printed_page=41,
+                           unit_kind="Rocket Artillery", unit_size="Battalion", rifle_ratings=("3", "1", "12"),
+                           face_descriptors=("Semi Motorized",), city_scope="major")
+      for number, piece in ((31, 241325), (34, 241326), (37, 241327))),
+    *(GrandCampaignArrival(f"{number} VMF Rifle Regiment", f"vassal:133:{piece}", site, destination,
+                           due=SOVIET_DECEMBER_I, printed_page=41, unit_size="Regiment", rifle_ratings=("3", "4", "6"))
+      for number, piece, site, destination in (
+          (61, 241730, ZLATOUST, "Zlatoust SG:0714"), (65, 241734, ZLATOUST, "Zlatoust SG:0714"),
+          (72, 241742, ISHIM, "Ishim SG:3030"), (73, 241743, ISHIM, "Ishim SG:3030"),
+          (154, 241760, MOSCOW_CORE, "Moscow-Kremlin QG:1003"),
+      )),
+    *(GrandCampaignArrival(name, f"vassal:133:{piece}", site, destination, due=SOVIET_DECEMBER_I,
+                           printed_page=41, face=face, rifle_ratings=ratings)
+      for name, piece, site, destination, face, ratings in (
+          ("345 Chechen Rifle Division", 241663, ("Map 12", "FB-RE", 5, 30), "Makhachkala RE:1841", "front", ("5", "6", "6")),
+          ("404 Reduced Azerbaijani Rifle Division", 241674, ("Map 12", "FB-RE", 16, 40), "Sumgait RE:2830", "back", ("2", "3", "6")),
+          ("409 Reduced Armenian Rifle Division", 241678, ("Map 12", "FB-RE", 17, 22), "Stepanavan RE:1029", "back", ("2", "3", "6")),
+          ("408 Reduced Armenian Rifle Division", 241677, ("Map 12", "FB-RE", 22, 23), "Yerevan RE:1124", "back", ("2", "3", "6")),
+      )),
+)
+SOVIET_DECEMBER_II = (1941, 12, "II")
+DECEMBER_II_ARRIVALS = (
+    *(GrandCampaignArrival(f"{name} Army HQ", f"vassal:133:{piece}", None, "Any Great or Major City",
+                           due=SOVIET_DECEMBER_II, printed_page=42, unit_kind="Army HQ", unit_size="Army / Front",
+                           city_scope="major")
+      for name, piece in (("Bryansk", 240202), ("Volkhov", 240216))),
+    GrandCampaignArrival("1SA Rifle Corps HQ", "vassal:133:240224", None, "Any Great or Major City",
+                         due=SOVIET_DECEMBER_II, printed_page=42, city_scope="major"),
+    GrandCampaignArrival("319 Reduced Rifle Division", "vassal:133:240586", ("Map 6", "FB-QG", 63, 7), "Balakhna QG:2509",
+                         due=SOVIET_DECEMBER_II, printed_page=42, face="back", rifle_ratings=("3", "4", "6")),
+    GrandCampaignArrival("2 Anti-Tank Battalion", "vassal:133:239491", GORKY, "Gorky QG:2708",
+                         due=SOVIET_DECEMBER_II, printed_page=42, unit_kind="Anti Tank", unit_size="Battalion",
+                         combined_ratings=("1", "6")),
+    *(GrandCampaignArrival(f"{number} Guards Rocket Artillery Battalion", f"vassal:133:{piece}", None,
+                           "Any Great or Major City", due=SOVIET_DECEMBER_II, printed_page=42,
+                           unit_kind="Rocket Artillery", unit_size="Battalion", rifle_ratings=("3", "1", "12"),
+                           face_descriptors=("Semi Motorized",), city_scope="major")
+      for number, piece in ((40, 241328), (43, 241329), (46, 241330))),
+    *(GrandCampaignArrival(f"{number}RB Rifle Regiment", f"vassal:133:{piece}", ARCHANGELSK, "Archangel QH:1301",
+                           due=SOVIET_DECEMBER_II, printed_page=42, unit_size="Regiment", combined_ratings=("3", "6"))
+      for number, piece in ((32, 240898), (33, 240899))),
+    *(GrandCampaignArrival(f"{number} VMF Rifle Regiment", f"vassal:133:{piece}", ("Map 12", "FB-SE", 16, 53), "Krasnovodsk SE:1130",
+                           due=SOVIET_DECEMBER_II, printed_page=42, unit_size="Regiment", rifle_ratings=("3", "4", "6"))
+      for number, piece in ((74, 241744), (75, 241745))),
+)
+JANUARY_I_ARRIVALS = (
+    GrandCampaignArrival("3 Anti-Tank Battalion", "vassal:133:239492", GORKY, "Gorky QG:2708",
+                         due=SOVIET_JANUARY_I, printed_page=43, unit_kind="Anti Tank", unit_size="Battalion",
+                         combined_ratings=("1", "6")),
+    GrandCampaignArrival("47A Rifle Corps HQ", "vassal:133:240270", ("Map 12", "FB-RE", 22, 23), "Yerevan RE:1124",
+                         due=SOVIET_JANUARY_I, printed_page=43),
+    GrandCampaignArrival("8 NKVD Semi-Motorised Rifle Brigade", "vassal:133:241580", VORONEZH, "Voronezh QF:1733",
+                         due=SOVIET_JANUARY_I, printed_page=43, unit_size="Brigade", rifle_ratings=("2", "3", "12"),
+                         face_descriptors=("Semi Motorized",)),
+    GrandCampaignArrival("83TB Armour Regiment", "vassal:133:239692", CHELYABINSK, "Chelyabinsk SG:1414",
+                         due=SOVIET_JANUARY_I, printed_page=43, unit_kind="Armour", unit_size="Regiment",
+                         rifle_ratings=("5", "4", "16")),
+    *(GrandCampaignArrival(f"{number}GRC Guards Rifle Corps HQ", f"vassal:133:{piece}", None, "Any Great or Major City",
+                           due=SOVIET_JANUARY_I, printed_page=43, unit_kind="Gds Corps HQ", unit_size="Corps", city_scope="major")
+      for number, piece in ((1, 241446), (2, 241448))),
+    *(GrandCampaignArrival(f"{number} Guards Semi-Motorised Artillery Battalion", f"vassal:133:{piece}", None,
+                           "Any Great or Major City", due=SOVIET_JANUARY_I, printed_page=43, unit_kind="Artillery",
+                           unit_size="Battalion", combined_ratings=("2", "12"), face_descriptors=("Semi Motorized",), city_scope="major")
+      for number, piece in ((37, 241303), (38, 241304))),
+    *(GrandCampaignArrival(f"{number} Guards Rocket Artillery Battalion", f"vassal:133:{piece}", None,
+                           "Any Great or Major City", due=SOVIET_JANUARY_I, printed_page=43,
+                           unit_kind="Rocket Artillery", unit_size="Battalion", rifle_ratings=("3", "1", "12"),
+                           face_descriptors=("Semi Motorized",), city_scope="major")
+      for number, piece in ((49, 241331), (52, 241332), (55, 241333), (58, 241334))),
+    *(GrandCampaignArrival(f"{number} Reduced Rifle Division", f"vassal:133:{piece}", site, destination,
+                           due=SOVIET_JANUARY_I, printed_page=43, face="back", rifle_ratings=("3", "4", "6"))
+      for number, piece, site, destination in ((410, 240657, ARCHANGELSK, "Archangel QH:1301"),
+                                               (397, 240653, ("Map 9", "FB-RF", 14, 17), "Atkarsk RF:0536"))),
+    *(GrandCampaignArrival(f"{number} VMF Rifle Regiment", f"vassal:133:{piece}", ("Map 12", "FB-RE", 3, 16), "Pyatigorsk RE:0443",
+                           due=SOVIET_JANUARY_I, printed_page=43, unit_size="Regiment", rifle_ratings=("3", "4", "6"))
+      for number, piece in ((68, 241737), (89, 241755), (81, 241750))),
+    *(GrandCampaignArrival(f"{number} Semi-Motorised Artillery Regiment", f"vassal:133:{piece}", OKTYABSKOE, "Oktyabskoe SG:2905",
+                           due=SOVIET_JANUARY_I, printed_page=43, unit_kind="Artillery", unit_size="Regiment",
+                           combined_ratings=("5", "12"), face_descriptors=("Semi Motorized",))
+      for number, piece in ((42, 239185), (50, 239189))),
+)
+SOVIET_JANUARY_II = (1942, 1, "II")
+JANUARY_II_ARRIVALS = (
+    GrandCampaignArrival("4 Anti-Tank Battalion", "vassal:133:239493", GORKY, "Gorky QG:2708",
+                         due=SOVIET_JANUARY_II, printed_page=45, unit_kind="Anti Tank", unit_size="Battalion",
+                         combined_ratings=("1", "6")),
+    GrandCampaignArrival("423 Reduced Rifle Division", "vassal:133:240663", ISHIM, "Ishim SG:3030",
+                         due=SOVIET_JANUARY_II, printed_page=45, face="back", rifle_ratings=("3", "4", "6")),
+    GrandCampaignArrival("76 Semi-Motorised Artillery Regiment", "vassal:133:239193", OKTYABSKOE, "Oktyabskoe SG:2905",
+                         due=SOVIET_JANUARY_II, printed_page=45, unit_kind="Artillery", unit_size="Regiment",
+                         combined_ratings=("5", "12"), face_descriptors=("Semi Motorized",)),
+)
+SOVIET_FEBRUARY_I = (1942, 2, "I")
+FEBRUARY_I_ARRIVALS = (
+    GrandCampaignArrival("5 Anti-Tank Battalion", "vassal:133:239494", GORKY, "Gorky QG:2708",
+                         due=SOVIET_FEBRUARY_I, printed_page=46, unit_kind="Anti Tank", unit_size="Battalion",
+                         combined_ratings=("1", "6")),
+    GrandCampaignArrival("69A Rifle Corps HQ", "vassal:133:240292", VORONEZH, "Voronezh QF:1733",
+                         due=SOVIET_FEBRUARY_I, printed_page=46),
+    GrandCampaignArrival("70A Rifle Corps HQ", "vassal:133:240293", SVERDLOVSK, "Sverdlovsk SG:0825",
+                         due=SOVIET_FEBRUARY_I, printed_page=46),
+    GrandCampaignArrival("Crimea Army HQ", "vassal:133:240204", KRASNODAR, "Krasnodar QE:2023",
+                         due=SOVIET_FEBRUARY_I, printed_page=46, unit_kind="Army HQ", unit_size="Army / Front"),
+    GrandCampaignArrival("17KC Kuban Kazakh Cavalry Division", "vassal:133:240145", KRASNODAR, "Krasnodar QE:2023",
+                         due=SOVIET_FEBRUARY_I, printed_page=46, unit_kind="Cavalry", combined_ratings=("12", "9")),
+    GrandCampaignArrival("14KC Reduced Cavalry Division", "vassal:133:240143", ARCHANGELSK, "Archangel QH:1301",
+                         due=SOVIET_FEBRUARY_I, printed_page=46, unit_kind="Cavalry", face="back", rifle_ratings=("5", "4", "9")),
+    GrandCampaignArrival("84TB Light Armour Battalion", "vassal:133:239967", STALINGRAD, "Stalingrad RF:0520",
+                         due=SOVIET_FEBRUARY_I, printed_page=46, unit_kind="Light Armour", unit_size="Battalion",
+                         combined_ratings=("2", "16")),
+    GrandCampaignArrival("63TB Armour Regiment", "vassal:133:239680", ("Map 12", "FB-RE", 22, 23), "Yerevan RE:1124",
+                         due=SOVIET_FEBRUARY_I, printed_page=46, unit_kind="Armour", unit_size="Regiment", combined_ratings=("5", "18")),
+    GrandCampaignArrival("86TB Armour Regiment", "vassal:133:239694", CHELYABINSK, "Chelyabinsk SG:1414",
+                         due=SOVIET_FEBRUARY_I, printed_page=46, unit_kind="Armour", unit_size="Regiment", rifle_ratings=("5", "4", "16")),
+    *(GrandCampaignArrival(f"{name} Guards Rifle Corps HQ", f"vassal:133:{piece}", None, destination,
+                           due=SOVIET_FEBRUARY_I, printed_page=45, unit_kind="Gds Corps HQ", unit_size="Corps", city_scope=scope)
+      for name, piece, scope, destination in (("4GRC", 241451, "pg_ph", "Any city in PG or PH"),
+                                               ("3GRC", 241450, "major", "Any Great or Major City"))),
+    *(GrandCampaignArrival(f"{number} Guards Semi-Motorised Artillery Battalion", f"vassal:133:{piece}", None, destination,
+                           due=SOVIET_FEBRUARY_I, printed_page=45, unit_kind="Artillery", unit_size="Battalion",
+                           combined_ratings=("2", "12"), face_descriptors=("Semi Motorized",), city_scope=scope)
+      for number, piece, scope, destination in ((40, 241306, "pg_ph", "Any city in PG or PH"),
+                                                 (39, 241305, "major", "Any Great or Major City"))),
+    *(GrandCampaignArrival(f"{number} Mortar Battalion", f"vassal:133:{piece}", None, "Any Great or Major City",
+                           due=SOVIET_FEBRUARY_I, printed_page=45, unit_kind="Mortar", unit_size="Battalion",
+                           combined_ratings=("2", "6"), city_scope="major", distinct_city=True)
+      for number, piece in ((17, 239372), (167, 239383), (603, 239391))),
+    *(GrandCampaignArrival(f"{number} VMF Rifle Regiment", f"vassal:133:{piece}", site, destination,
+                           due=SOVIET_FEBRUARY_I, printed_page=46, unit_size="Regiment", rifle_ratings=("3", "4", "6"))
+      for number, piece, site, destination in (
+          (82, 241751, ("Map 9", "FB-QE", 52, 8), "Armavir QE:2624"),
+          (83, 241752, ("Map 9", "FB-QE", 52, 8), "Armavir QE:2624"),
+          (142, 241758, STALINGRAD, "Stalingrad RF:0520"),
+          (138, 241757, ASTRAKHAN, "Astrakhan RF:1707"),
+          (63, 241732, SVERDLOVSK, "Sverdlovsk SG:0825"),
+      )),
+    *(GrandCampaignArrival(f"{number} Semi-Motorised Artillery Regiment", f"vassal:133:{piece}", OKTYABSKOE, "Oktyabskoe SG:2905",
+                           due=SOVIET_FEBRUARY_I, printed_page=46, unit_kind="Artillery", unit_size="Regiment",
+                           combined_ratings=("5", "12"), face_descriptors=descriptors)
+      for number, piece, descriptors in ((282, 239304, ("Semi Motorized", "Heavy")), (548, 239253, ("Semi Motorized",)))),
+)
+SOVIET_FEBRUARY_II = (1942, 2, "II")
+FEBRUARY_II_ARRIVALS = (
+    GrandCampaignArrival("5GRC Guards Rifle Corps HQ", "vassal:133:241452", None, "Any Great or Major City",
+                         due=SOVIET_FEBRUARY_II, printed_page=47, unit_kind="Gds Corps HQ", unit_size="Corps", city_scope="major"),
+    GrandCampaignArrival("41 Guards Semi-Motorised Artillery Battalion", "vassal:133:241307", None, "Any Great or Major City",
+                         due=SOVIET_FEBRUARY_II, printed_page=47, unit_kind="Artillery", unit_size="Battalion",
+                         combined_ratings=("2", "12"), face_descriptors=("Semi Motorized",), city_scope="major"),
+    GrandCampaignArrival("6 Anti-Tank Battalion", "vassal:133:239495", GORKY, "Gorky QG:2708", due=SOVIET_FEBRUARY_II,
+                         printed_page=47, unit_kind="Anti Tank", unit_size="Battalion", combined_ratings=("1", "6")),
+    GrandCampaignArrival("15K Don Kazakh Cavalry Brigade", "vassal:133:240105", STALINGRAD, "Stalingrad RF:0520",
+                         due=SOVIET_FEBRUARY_II, printed_page=47, unit_kind="Cavalry", unit_size="Brigade", combined_ratings=("3", "9")),
+    GrandCampaignArrival("45A Light AA Battalion", "vassal:133:238962", ("Map 6", "FB-RG", 55, 31), "Izhevsk RG:1916",
+                         due=SOVIET_FEBRUARY_II, printed_page=47, unit_kind="Light Antiaircraft", unit_size="Battalion",
+                         combined_ratings=("1", "12"), face_descriptors=("Semi Motorized",), aa_rating="4"),
+    GrandCampaignArrival("389 Reduced Rifle Division", "vassal:133:240649", AKTYUBINSK, "Aktyubinsk SF:0735",
+                         due=SOVIET_FEBRUARY_II, printed_page=47, face="back", rifle_ratings=("3", "4", "6")),
+    *(GrandCampaignArrival(f"{number}SA Militia Construction Regiment", f"vassal:133:{piece}", site, destination,
+                           due=SOVIET_FEBRUARY_II, printed_page=47, unit_kind="Construction Engineer", unit_size="Regiment",
+                           combined_ratings=("0", "4"))
+      for number, piece, site, destination in ((7, 241627, KRASNODAR, "Krasnodar QE:2023"),
+                                               (8, 241628, TBILISI, "Tbilisi RE:1132"))),
+    *(GrandCampaignArrival(f"{number} Mortar Battalion", f"vassal:133:{piece}", None, "Any Great or Major City",
+                           due=SOVIET_FEBRUARY_II, printed_page=47, unit_kind="Mortar", unit_size="Battalion",
+                           combined_ratings=("2", "6"), city_scope="major", distinct_city=True)
+      for number, piece in ((408, 239390), (164, 239381), (24, 239374))),
+    *(GrandCampaignArrival(f"{number}TB Armour Regiment", f"vassal:133:{piece}", site, destination,
+                           due=SOVIET_FEBRUARY_II, printed_page=47, unit_kind="Armour", unit_size="Regiment", rifle_ratings=("5", "4", "16"))
+      for number, piece, site, destination in ((201, 239771, GORKY, "Gorky QG:2708"),
+                                               (100, 239700, CHELYABINSK, "Chelyabinsk SG:1414"))),
+    *(GrandCampaignArrival(f"{number}TB Light Armour Battalion", f"vassal:133:{piece}", site, destination,
+                           due=SOVIET_FEBRUARY_II, printed_page=47, unit_kind="Light Armour", unit_size="Battalion", combined_ratings=("2", "16"))
+      for number, piece, site, destination in ((94, 239972, ("Map 5", "FB-QG", 69, 93), "Balashikha QG:1203"),
+                                               (169, 240021, STALINGRAD, "Stalingrad RF:0520"))),
+)
+SOVIET_MARCH_I = (1942, 3, "I")
+MARCH_I_ARRIVALS = (
+    GrandCampaignArrival("7 Anti-Tank Battalion", "vassal:133:239496", GORKY, "Gorky QG:2708", due=SOVIET_MARCH_I,
+                         printed_page=48, unit_kind="Anti Tank", unit_size="Battalion", combined_ratings=("1", "6")),
+    GrandCampaignArrival("60A Light AA Battalion", "vassal:133:238966", ("Map 6", "FB-RG", 55, 31), "Izhevsk RG:1916",
+                         due=SOVIET_MARCH_I, printed_page=48, unit_kind="Light Antiaircraft", unit_size="Battalion",
+                         combined_ratings=("1", "12"), face_descriptors=("Semi Motorized",), aa_rating="4"),
+    GrandCampaignArrival("399 Reduced Rifle Division", "vassal:133:240654", ISHIM, "Ishim SG:3030", due=SOVIET_MARCH_I,
+                         printed_page=48, face="back", rifle_ratings=("3", "4", "6")),
+    *(GrandCampaignArrival(f"{number} Mortar Battalion", f"vassal:133:{piece}", None, "Any Great or Major City",
+                           due=SOVIET_MARCH_I, printed_page=48, unit_kind="Mortar", unit_size="Battalion",
+                           combined_ratings=("2", "6"), city_scope="major", distinct_city=True)
+      for number, piece in ((51, 239376), (151, 239378), (161, 239379))),
+    *(GrandCampaignArrival(f"{number} Georgian Rifle Division", f"vassal:133:{piece}", TBILISI, "Tbilisi RE:1132",
+                           due=SOVIET_MARCH_I, printed_page=48, rifle_ratings=("5", "6", "6"))
+      for number, piece in ((414, 241679), (417, 241681))),
+    *(GrandCampaignArrival(f"{number}TB Armour Regiment", f"vassal:133:{piece}", site, destination,
+                           due=SOVIET_MARCH_I, printed_page=48, unit_kind="Armour", unit_size="Regiment", rifle_ratings=("5", "4", "16"))
+      for number, piece, site, destination in ((177, 239757, GORKY, "Gorky QG:2708"),
+                                               (90, 239696, STALINGRAD, "Stalingrad RF:0520"))),
+    *(GrandCampaignArrival(f"{number}TB Light Armour Battalion", f"vassal:133:{piece}", site, destination,
+                           due=SOVIET_MARCH_I, printed_page=48, unit_kind="Light Armour", unit_size="Battalion", combined_ratings=("2", "16"))
+      for number, piece, site, destination in ((184, 240028, ("Map 5", "FB-QG", 69, 93), "Balashikha QG:1203"),
+                                               (176, 240024, STALINGRAD, "Stalingrad RF:0520"))),
+    *(GrandCampaignArrival(f"{number}RB Rifle Regiment", f"vassal:133:{piece}", site, destination,
+                           due=SOVIET_MARCH_I, printed_page=48, unit_size="Regiment", combined_ratings=("3", "6"))
+      for number, piece, site, destination in ((114, 240950, ZLATOUST, "Zlatoust SG:0714"),
+                                               (115, 240951, ZLATOUST, "Zlatoust SG:0714"),
+                                               (137, 240971, ISHIM, "Ishim SG:3030"),
+                                               (140, 240973, ISHIM, "Ishim SG:3030"))),
+)
+SOVIET_MARCH_II = (1942, 3, "II")
+MARCH_II_ARRIVALS = (
+    GrandCampaignArrival("8 Anti-Tank Battalion", "vassal:133:239497", GORKY, "Gorky QG:2708", due=SOVIET_MARCH_II,
+                         printed_page=49, unit_kind="Anti Tank", unit_size="Battalion", combined_ratings=("1", "6")),
+    GrandCampaignArrival("39A Light AA Battalion", "vassal:133:238958", ("Map 6", "FB-RG", 55, 31), "Izhevsk RG:1916",
+                         due=SOVIET_MARCH_II, printed_page=50, unit_kind="Light Antiaircraft", unit_size="Battalion",
+                         combined_ratings=("1", "12"), face_descriptors=("Semi Motorized",), aa_rating="1"),
+    GrandCampaignArrival("185TB Armour Regiment", "vassal:133:239762", GORKY, "Gorky QG:2708", due=SOVIET_MARCH_II,
+                         printed_page=49, unit_kind="Armour", unit_size="Regiment", rifle_ratings=("5", "4", "16")),
+    GrandCampaignArrival("101TB Armour Regiment", "vassal:133:239701", ("Map 12", "FB-RE", 22, 23), "Yerevan RE:1124",
+                         due=SOVIET_MARCH_II, printed_page=50, unit_kind="Armour", unit_size="Regiment", combined_ratings=("5", "18")),
+    *(GrandCampaignArrival(f"{number} Mortar Battalion", f"vassal:133:{piece}", None, "Any Great or Major City",
+                           due=SOVIET_MARCH_II, printed_page=49, unit_kind="Mortar", unit_size="Battalion",
+                           combined_ratings=("3", "6"), city_scope="major", distinct_city=True)
+      for number, piece in ((171, 239386), (172, 239387), (184, 239389))),
+    *(GrandCampaignArrival(f"{number}TB Light Armour Battalion", f"vassal:133:{piece}", site, destination,
+                           due=SOVIET_MARCH_II, printed_page=page, unit_kind="Light Armour", unit_size="Battalion",
+                           combined_ratings=("2", "16"))
+      for number, piece, site, destination, page in (
+          (91, 239971, ("Map 5", "FB-QG", 68, 97), "Orekhovo-Zuyevo QG:1604", 49),
+          (87, 239969, ("Map 5", "FB-QG", 69, 93), "Balashikha QG:1203", 50),
+          (137, 240000, KRASNODAR, "Krasnodar QE:2023", 50),
+          (134, 239998, SARATOV, "Saratov RF:0734", 50), (135, 239999, SARATOV, "Saratov RF:0734", 50),
+          (182, 240027, STALINGRAD, "Stalingrad RF:0520", 50),
+      )),
+    *(GrandCampaignArrival(f"{name} Rifle Regiment", f"vassal:133:{piece}", site, destination,
+                           due=SOVIET_MARCH_II, printed_page=page, unit_size="Regiment", combined_ratings=("3", "6"))
+      for name, piece, site, destination, page in (
+          ("157RB", 240988, GORKY, "Gorky QG:2708", 49),
+          ("121RB", 240957, SARATOV, "Saratov RF:0734", 50), ("123RB", 240958, SARATOV, "Saratov RF:0734", 50),
+          ("116RB", 240952, ZLATOUST, "Zlatoust SG:0714", 50), ("117RB", 240953, ZLATOUST, "Zlatoust SG:0714", 50),
+          ("87RB Turkmen", 241635, AKTYUBINSK, "Aktyubinsk SF:0735", 50),
+      )),
+    *(GrandCampaignArrival(f"{name} Rifle Regiment", f"vassal:133:{piece}", site, destination,
+                           due=SOVIET_MARCH_II, printed_page=50, unit_size="Regiment", rifle_ratings=("2", "3", "6"))
+      for name, piece, site, destination in (
+          ("130RB", 240965, ZLATOUST, "Zlatoust SG:0714"), ("131RB", 240966, ZLATOUST, "Zlatoust SG:0714"),
+          ("89RB Uzbek", 241636, AKTYUBINSK, "Aktyubinsk SF:0735"), ("229RB", 240995, ISHIM, "Ishim SG:3030"),
+      )),
+)
+SOVIET_APRIL_I = (1942, 4, "I")
+APRIL_I_ARRIVALS = (
+    GrandCampaignArrival("OMSBON-2", "vassal:133:241586", None, "Any Moscow city hex",
+                         due=SOVIET_APRIL_I, printed_page=51, unit_kind="Commando/Special Forces",
+                         unit_size="Regiment", combined_ratings=("1", "6"), city_sites=MOSCOW_HEXES),
+    GrandCampaignArrival("114TB Armour Regiment", "vassal:133:239707", GORKY, "Gorky QG:2708",
+                         due=SOVIET_APRIL_I, printed_page=51, unit_kind="Armour", unit_size="Regiment",
+                         rifle_ratings=("5", "4", "16")),
+    GrandCampaignArrival("13TC Reduced Armour Division", "vassal:133:239869", STALINGRAD, "Stalingrad RF:0520",
+                         due=SOVIET_APRIL_I, printed_page=51, unit_kind="Armour", face="back", rifle_ratings=("8", "7", "16")),
+    GrandCampaignArrival("44sd Port Engineer Brigade", "vassal:133:241106", BAKU, "Baku RE:2929",
+                         due=SOVIET_APRIL_I, printed_page=51, unit_kind="Port Engineer", unit_size="Brigade",
+                         combined_ratings=("0", "4")),
+    GrandCampaignArrival("41A Light AA Battalion", "vassal:133:238959", ("Map 6", "FB-RG", 55, 31), "Izhevsk RG:1916",
+                         due=SOVIET_APRIL_I, printed_page=51, unit_kind="Light Antiaircraft", unit_size="Battalion",
+                         combined_ratings=("1", "12"), face_descriptors=("Semi Motorized",), aa_rating="4"),
+    *(GrandCampaignArrival(f"{number} Anti-Tank Battalion", f"vassal:133:{piece}", GORKY, "Gorky QG:2708",
+                           due=SOVIET_APRIL_I, printed_page=51, unit_kind="Anti Tank", unit_size="Battalion",
+                           combined_ratings=("1", "6"))
+      for number, piece in ((9, 239498), (10, 239499))),
+    *(GrandCampaignArrival(f"{number} Mortar Battalion", f"vassal:133:{piece}", None, "Any Great or Major City",
+                           due=SOVIET_APRIL_I, printed_page=51, unit_kind="Mortar", unit_size="Battalion",
+                           combined_ratings=("3", "6"), city_scope="major", distinct_city=True)
+      for number, piece in ((165, 239382), (170, 239385), (175, 239388))),
+    *(GrandCampaignArrival(f"{number}TB Light Armour Battalion", f"vassal:133:{piece}", site, destination,
+                           due=SOVIET_APRIL_I, printed_page=51, unit_kind="Light Armour", unit_size="Battalion",
+                           combined_ratings=("2", "16"))
+      for number, piece, site, destination in (
+          (98, 239973, ("Map 5", "FB-QG", 69, 93), "Balashikha QG:1203"),
+          (193, 240032, SARATOV, "Saratov RF:0734"),
+      )),
+    *(GrandCampaignArrival(f"{number}RB Rifle Regiment", f"vassal:133:{piece}", site, destination,
+                           due=SOVIET_APRIL_I, printed_page=51, unit_size="Regiment", combined_ratings=("3", "6"))
+      for site, destination, regiments in (
+          (GORKY, "Gorky QG:2708", ((256, 240999), (257, 241000))),
+          (SARATOV, "Saratov RF:0734", ((118, 240954), (119, 240955), (134, 240969), (136, 240970))),
+          (ZLATOUST, "Zlatoust SG:0714", ((124, 240959), (125, 240960))),
+          (ISHIM, "Ishim SG:3030", ((144, 240976), (145, 240977), (146, 240978), (149, 240981))),
+      )
+      for number, piece in regiments),
+    *(GrandCampaignArrival(f"{number}RB Rifle Regiment", f"vassal:133:{piece}", site, destination,
+                           due=SOVIET_APRIL_I, printed_page=51, unit_size="Regiment", rifle_ratings=("2", "3", "6"))
+      for number, piece, site, destination in (
+          (161, 240991, GORKY, "Gorky QG:2708"),
+          (147, 240979, ISHIM, "Ishim SG:3030"), (148, 240980, ISHIM, "Ishim SG:3030"),
+      )),
+)
+SOVIET_APRIL_II = (1942, 4, "II")
+APRIL_II_ARRIVALS = (
+    GrandCampaignArrival("1 Anti-Tank Regiment", "vassal:133:239500", GORKY, "Gorky QG:2708",
+                         due=SOVIET_APRIL_II, printed_page=52, unit_kind="Anti Tank", unit_size="Regiment",
+                         combined_ratings=("3", "6")),
+    GrandCampaignArrival("416 Reduced Azerbaijani Rifle Division", "vassal:133:241680", ("Map 12", "FB-RE", 16, 40),
+                         "Sumgait RE:2830", due=SOVIET_APRIL_II, printed_page=52, face="back", rifle_ratings=("2", "3", "6")),
+    *(GrandCampaignArrival(f"{number}GRC Guards Rifle Corps HQ", f"vassal:133:{piece}", None, "Any Great or Major City",
+                           due=SOVIET_APRIL_II, printed_page=52, unit_kind="Gds Corps HQ", unit_size="Corps", city_scope="major")
+      for number, piece in ((6, 241454), (7, 241455), (8, 241456))),
+    *(GrandCampaignArrival(f"{number} Mortar Battalion", f"vassal:133:{piece}", None, "Any Great or Major City",
+                           due=SOVIET_APRIL_II, printed_page=52, unit_kind="Mortar", unit_size="Battalion",
+                           combined_ratings=("3", "6"), city_scope="major", distinct_city=True)
+      for number, piece in ((111, 239377), (162, 239380), (169, 239384))),
+    *(GrandCampaignArrival(f"{number}TB Armour Regiment", f"vassal:133:{piece}", site, destination,
+                           due=SOVIET_APRIL_II, printed_page=52, unit_kind="Armour", unit_size="Regiment",
+                           rifle_ratings=("5", "4", "16"))
+      for number, piece, site, destination in (
+          (160, 239747, GORKY, "Gorky QG:2708"), (117, 239710, CHELYABINSK, "Chelyabinsk SG:1414"),
+      )),
+    *(GrandCampaignArrival(f"{number}TB Light Armour Battalion", f"vassal:133:{piece}", site, destination,
+                           due=SOVIET_APRIL_II, printed_page=52, unit_kind="Light Armour", unit_size="Battalion",
+                           combined_ratings=("2", "16"))
+      for number, piece, site, destination in (
+          (158, 240015, ("Map 5", "FB-QG", 68, 97), "Orekhovo-Zuyevo QG:1604"),
+          (191, 240031, TBILISI, "Tbilisi RE:1132"),
+          (106, 239976, ("Map 6", "FB-SG", 46, 51), "Sverdlovsk SG:0825"),
+      )),
+    *(GrandCampaignArrival(f"{number}RB Rifle Regiment", f"vassal:133:{piece}", site, destination,
+                           due=SOVIET_APRIL_II, printed_page=52, unit_size="Regiment", combined_ratings=("3", "6"))
+      for number, piece, site, destination in (
+          (104, 240940, GORKY, "Gorky QG:2708"), (105, 240941, GORKY, "Gorky QG:2708"),
+          (126, 240961, SARATOV, "Saratov RF:0734"), (127, 240962, SARATOV, "Saratov RF:0734"),
+          (150, 240982, AKTYUBINSK, "Aktyubinsk SF:0735"),
+      )),
+    *(GrandCampaignArrival(f"{number}RB Rifle Regiment", f"vassal:133:{piece}", site, destination,
+                           due=SOVIET_APRIL_II, printed_page=52, unit_size="Regiment", rifle_ratings=("2", "3", "6"))
+      for number, piece, site, destination in (
+          (103, 240939, KRASNODAR, "Krasnodar QE:2023"), (153, 240985, AKTYUBINSK, "Aktyubinsk SF:0735"),
+      )),
+)
+SOVIET_MAY_I = (1942, 5, "I")
+MAY_I_ARRIVALS = (
+    GrandCampaignArrival("1bTB Armour Regiment", "vassal:133:239620", ("Map 5", "FB-PG", 47, 73), "Leningrad PG:2225",
+                         due=SOVIET_MAY_I, printed_page=53, unit_kind="Armour", unit_size="Regiment",
+                         rifle_ratings=("5", "4", "16")),
+    GrandCampaignArrival("53A Rifle Corps HQ", "vassal:133:240276", ("Map 12", "FB-RE", 22, 23), "Yerevan RE:1124",
+                         due=SOVIET_MAY_I, printed_page=53),
+    GrandCampaignArrival("4KC Cavalry Division", "vassal:133:240132", AKTYUBINSK, "Aktyubinsk SF:0735",
+                         due=SOVIET_MAY_I, printed_page=53, unit_kind="Cavalry", combined_ratings=("9", "9")),
+    GrandCampaignArrival("203 Rifle Division", "vassal:133:240485", ("Map 12", "FB-QE", 2, 6), "Maikop QE:2420",
+                         due=SOVIET_MAY_I, printed_page=53, rifle_ratings=("7", "8", "6")),
+    GrandCampaignArrival("69A Light AA Battalion", "vassal:133:238967", ("Map 6", "FB-RG", 55, 31), "Izhevsk RG:1916",
+                         due=SOVIET_MAY_I, printed_page=53, unit_kind="Light Antiaircraft", unit_size="Battalion",
+                         combined_ratings=("1", "12"), face_descriptors=("Semi Motorized",), aa_rating="1"),
+    GrandCampaignArrival("2 Anti-Tank Regiment", "vassal:133:239502", GORKY, "Gorky QG:2708",
+                         due=SOVIET_MAY_I, printed_page=53, unit_kind="Anti Tank", unit_size="Regiment",
+                         combined_ratings=("3", "6")),
+    GrandCampaignArrival("151RB Rifle Regiment", "vassal:133:240983", ZLATOUST, "Zlatoust SG:0714",
+                         due=SOVIET_MAY_I, printed_page=53, unit_size="Regiment", rifle_ratings=("2", "3", "6")),
+    *(GrandCampaignArrival(f"{number}TB Armour Regiment", f"vassal:133:{piece}", site, destination,
+                           due=SOVIET_MAY_I, printed_page=53, unit_kind="Armour", unit_size="Regiment",
+                           rifle_ratings=("5", "4", "16"))
+      for number, piece, site, destination in (
+          (170, 239754, GORKY, "Gorky QG:2708"), (118, 239711, CHELYABINSK, "Chelyabinsk SG:1414"),
+      )),
+    *(GrandCampaignArrival(f"{number}TB Light Armour Battalion", f"vassal:133:{piece}", site, destination,
+                           due=SOVIET_MAY_I, printed_page=53, unit_kind="Light Armour", unit_size="Battalion",
+                           combined_ratings=("2", "16"))
+      for number, piece, site, destination in (
+          (179, 240026, ("Map 5", "FB-QG", 68, 97), "Orekhovo-Zuyevo QG:1604"),
+          (159, 240016, ("Map 5", "FB-QG", 69, 93), "Balashikha QG:1203"),
+          (140, 240001, KRASNODAR, "Krasnodar QE:2023"),
+          (153, 240012, SARATOV, "Saratov RF:0734"), (151, 240010, TBILISI, "Tbilisi RE:1132"),
+      )),
+    *(GrandCampaignArrival(f"{number}RB Rifle Regiment", f"vassal:133:{piece}", site, destination,
+                           due=SOVIET_MAY_I, printed_page=53, unit_size="Regiment", combined_ratings=("3", "6"))
+      for site, destination, regiments in (
+          (GORKY, "Gorky QG:2708", ((106, 240942), (109, 240945))),
+          (SARATOV, "Saratov RF:0734", ((120, 240956),)),
+          (TBILISI, "Tbilisi RE:1132", ((9, 240873), (11, 240875), (155, 240986))),
+          (ZLATOUST, "Zlatoust SG:0714", ((128, 240963), (129, 240964), (152, 240984))),
+      )
+      for number, piece in regiments),
+)
+SOVIET_MAY_II = (1942, 5, "II")
+MAY_II_ARRIVALS = (
+    GrandCampaignArrival("96 Reduced Rifle Division", "vassal:133:240392", ("Map 9", "FB-QF", 42, 3), "Rostov QF:2009",
+                         due=SOVIET_MAY_II, printed_page=54, face="back", rifle_ratings=("3", "4", "6")),
+    GrandCampaignArrival("70A Light AA Battalion", "vassal:133:238968", ("Map 6", "FB-RG", 55, 31), "Izhevsk RG:1916",
+                         due=SOVIET_MAY_II, printed_page=54, unit_kind="Light Antiaircraft", unit_size="Battalion",
+                         combined_ratings=("1", "12"), face_descriptors=("Semi Motorized",), aa_rating="1"),
+    GrandCampaignArrival("180TB Armour Regiment", "vassal:133:239759", STALINGRAD, "Stalingrad RF:0520",
+                         due=SOVIET_MAY_II, printed_page=54, unit_kind="Armour", unit_size="Regiment",
+                         rifle_ratings=("5", "4", "16")),
+    GrandCampaignArrival("3 Anti-Tank Regiment", "vassal:133:239504", GORKY, "Gorky QG:2708",
+                         due=SOVIET_MAY_II, printed_page=54, unit_kind="Anti Tank", unit_size="Regiment",
+                         combined_ratings=("3", "6")),
+    GrandCampaignArrival("41A Rifle Corps HQ", "vassal:133:240264", ("Map 6", "FB-SG", 56, 72), "Novolshimskoye SG:2915",
+                         due=SOVIET_MAY_II, printed_page=55),
+    GrandCampaignArrival("109RB Kazakh Rifle Regiment", "vassal:133:241642", AKTYUBINSK, "Aktyubinsk SF:0735",
+                         due=SOVIET_MAY_II, printed_page=55, unit_size="Regiment", combined_ratings=("3", "6")),
+    *(GrandCampaignArrival(f"{number}TB Light Armour Battalion", f"vassal:133:{piece}", site, destination,
+                           due=SOVIET_MAY_II, printed_page=54, unit_kind="Light Armour", unit_size="Battalion",
+                           combined_ratings=("2", "16"))
+      for number, piece, site, destination in (
+          (196, 240034, ("Map 5", "FB-QG", 68, 97), "Orekhovo-Zuyevo QG:1604"),
+          (156, 240014, ("Map 5", "FB-QG", 69, 93), "Balashikha QG:1203"),
+      )),
+    *(GrandCampaignArrival(f"{number}RB Rifle Regiment", f"vassal:133:{piece}", GORKY, "Gorky QG:2708",
+                           due=SOVIET_MAY_II, printed_page=54, unit_size="Regiment", combined_ratings=("3", "6"))
+      for number, piece in ((110, 240946), (112, 240948), (113, 240949))),
+)
 ARRIVALS_BY_DATE = {DUE: ARRIVALS, SOVIET_JULY_I: JULY_I_ARRIVALS,
                     SOVIET_JULY_II: (*JULY_II_ARRIVALS, *JULY_II_CITY_ARRIVALS),
                     SOVIET_AUGUST_I: (*AUGUST_I_ARRIVALS, *AUGUST_I_CITY_ARRIVALS),
@@ -608,7 +1051,20 @@ ARRIVALS_BY_DATE = {DUE: ARRIVALS, SOVIET_JULY_I: JULY_I_ARRIVALS,
                     SOVIET_SEPTEMBER_II: (*SEPTEMBER_II_ARRIVALS, *SEPTEMBER_II_LIGHT_ARMOUR_CHOICES, RIGA_NKVD_FALLBACK),
                     SOVIET_OCTOBER_I: OCTOBER_I_ARRIVALS,
                     SOVIET_OCTOBER_II: OCTOBER_II_ARRIVALS,
-                    SOVIET_NOVEMBER_I: NOVEMBER_I_ARRIVALS}
+                    SOVIET_NOVEMBER_I: NOVEMBER_I_ARRIVALS,
+                    SOVIET_NOVEMBER_II: NOVEMBER_II_ARRIVALS,
+                    SOVIET_DECEMBER_I: DECEMBER_I_ARRIVALS,
+                    SOVIET_DECEMBER_II: DECEMBER_II_ARRIVALS,
+                    SOVIET_JANUARY_I: JANUARY_I_ARRIVALS,
+                    SOVIET_JANUARY_II: JANUARY_II_ARRIVALS,
+                    SOVIET_FEBRUARY_I: FEBRUARY_I_ARRIVALS,
+                    SOVIET_FEBRUARY_II: FEBRUARY_II_ARRIVALS,
+                    SOVIET_MARCH_I: MARCH_I_ARRIVALS,
+                    SOVIET_MARCH_II: MARCH_II_ARRIVALS,
+                    SOVIET_APRIL_I: APRIL_I_ARRIVALS,
+                    SOVIET_APRIL_II: APRIL_II_ARRIVALS,
+                    SOVIET_MAY_I: MAY_I_ARRIVALS,
+                    SOVIET_MAY_II: MAY_II_ARRIVALS}
 
 
 def grand_campaign_play(view):
@@ -674,6 +1130,8 @@ def pending_arrivals(view):
     entries = history["entries"][:history["cursor"]]
     used = {unit["type_id"] for unit in view.units.values()}
     for entry in entries:
+        if entry["kind"] == "turn_advance":
+            used.update(loss["type_id"] for loss in entry["payload"].get("lost_reinforcements", ()))
         if entry["kind"] == "reinforcement_arrival":
             row = entry["payload"]
             arrived = arrival_counter(row, row["counter_changes"][0])
@@ -681,6 +1139,26 @@ def pending_arrivals(view):
                 used.add(arrived["type_id"])
     return tuple(arrival for arrival in due if arrival.type_id not in used
                  and (arrival != RIGA_NKVD_FALLBACK or riga_axis_control_at_arrival_cutoff(view, entries)))
+
+
+def fixed_ground_arrival_losses(view, after):
+    """R16a 16.A.1.a. An unplaced fixed arrival cannot appear in enemy-owned territory."""
+    if not soviet_initial_phase(view) or current_substep(after)["substep_id"] in ARRIVAL_WINDOWS:
+        return []
+    date = current_date(view)
+    alternatives = {arrival.type_id for due, arrivals in ARRIVALS_BY_DATE.items() if due > date for arrival in arrivals}
+    definitions = view.load_unit_definitions_lookup()
+    losses = []
+    for arrival in pending_arrivals(view):
+        definition = definitions.get(arrival.type_id, {})
+        if (not arrival.site or arrival.linked_withdrawal or arrival.city_sites or arrival.city_scope
+                or arrival.type_id in alternatives or definition.get("review_status") != "Verified"
+                or definition.get("counter_category") != "Ground unit"
+                or view.hexes.get(arrival.site, {}).get("owner_side") != "axis"):
+            continue
+        losses.append({"type_id": arrival.type_id, "name": arrival.name, "site": list(arrival.site),
+                       "reference": arrival.schedule()["reference"]})
+    return losses
 
 
 def pending_readiness(view):
@@ -972,23 +1450,26 @@ def convert_engineer(view, uid, theatre, ruling):
     view.history_changed.emit()
 
 
-def pending_strashny(view):
-    if not available(view) or any(unit["type_id"] == STRASHNY_TYPE for unit in view.units.values()):
+def pending_naval_commission(view, type_id):
+    order = LENINGRAD_COMMISSIONS.get(type_id)
+    if (not order or not soviet_initial_phase(view) or tuple(order[1]["due"]) != current_date(view)
+            or any(unit["type_id"] == type_id for unit in view.units.values())):
         return False
     history = view.action_history
     return not any(
         entry["kind"] == "reinforcement_arrival"
-        and arrival_counter(entry["payload"], entry["payload"]["counter_changes"][0])["type_id"] == STRASHNY_TYPE
+        and arrival_counter(entry["payload"], entry["payload"]["counter_changes"][0])["type_id"] == type_id
         for entry in history["entries"][:history["cursor"]]
     )
 
 
-def commission_strashny(view, parent):
-    if not pending_strashny(view):
-        raise ValueError("DD Strashny is due once during the Soviet June II Initial Phase.")
+def commission_naval_arrival(view, type_id, parent):
+    if not pending_naval_commission(view, type_id):
+        raise ValueError("Choose a pending ship during its published Soviet Initial Phase.")
+    name, commission = LENINGRAD_COMMISSIONS[type_id]
     if not NavalTaskGroups(view).verified_port(LENINGRAD_PORT, "allied"):
-        raise ValueError("Commission DD Strashny at the verified friendly Leningrad port.")
-    definition = view.load_unit_definitions_lookup().get(STRASHNY_TYPE, {})
+        raise ValueError(f"Commission {name} at the verified friendly Leningrad port.")
+    definition = view.load_unit_definitions_lookup().get(type_id, {})
     front = definition.get("front_image")
     if (definition.get("review_status") != "Verified" or definition.get("counter_category") != "Naval unit"
             or view.campaign_unit_side(definition) != "allied"
@@ -1004,8 +1485,8 @@ def commission_strashny(view, parent):
         return None
     if not view.select_campaign_point(area.center()) or view.selected_hex_key != LENINGRAD_PORT:
         raise ValueError("Cannot select the published Leningrad arrival port.")
-    return view.place_counter({"type_id": STRASHNY_TYPE, "image_path": front, "name": "DD Strashny"},
-                              reinforcement={**review, "naval_commission": STRASHNY_COMMISSION})
+    return view.place_counter({"type_id": type_id, "image_path": front, "name": name},
+                              reinforcement={**review, "naval_commission": commission})
 
 
 def apply_readiness_order(view, order):
@@ -1052,6 +1533,30 @@ def show_uritskiy_transfer(parent, status):
                             f"{detail}\n\nSoviet OB v1.7, printed p. 24 / PDF p. 25")
 
 
+def arrival_city_name(view, site):
+    site = tuple(site)
+    for name, core in (("leningrad", LENINGRAD_CORE), ("moscow", MOSCOW_HEXES), ("rostov", ROSTOV_CORE),
+                       ("stalingrad", STALINGRAD_CORE)):
+        if site in core:
+            return name
+    return ((view.map_definitions.get(site, {}).get("settlement") or {}).get("name") or "").strip().casefold()
+
+
+def distinct_arrival_cities(view, arrival):
+    history = view.action_history
+    cohort = {order.type_id for order in ARRIVALS_BY_DATE[arrival.due] if order.distinct_city}
+    used = set()
+    for entry in history["entries"][:history["cursor"]]:
+        if entry["kind"] == "reinforcement_arrival":
+            row = entry["payload"]
+            if row.get("ground_schedule", {}).get("due") != list(arrival.due):
+                continue
+            counter = arrival_counter(row, row["counter_changes"][0])
+            if counter and counter["type_id"] in cohort:
+                used.add(arrival_city_name(view, counter["hex_key"]))
+    return used
+
+
 def eligible_arrival_sites(view, arrival):
     air = AirMission(view)
     sites = arrival.city_sites or (arrival.site,)
@@ -1061,10 +1566,14 @@ def eligible_arrival_sites(view, arrival):
                        and (arrival.city_scope == "major"
                             or nationality_key(properties.get("starting_nation") or "") == "soviet union")
                        and (properties.get("settlement") or {}).get("type") in ("Great City", "Major City"))
-    elif arrival.city_scope == "pg":
+    elif arrival.city_scope in ("pg", "pg_ph"):
+        regions = ("FB-PG", "FB-PH") if arrival.city_scope == "pg_ph" else ("FB-PG",)
         sites = sorted(site for site, properties in view.map_definitions.items()
-                       if site[1] == "FB-PG" and details_component_verified(properties)
+                       if site[1] in regions and details_component_verified(properties)
                        and (properties.get("settlement") or {}).get("type") in ("Great City", "Major City", "Small City"))
+    if arrival.distinct_city:
+        used = distinct_arrival_cities(view, arrival) | {""}
+        sites = [site for site in sites if arrival_city_name(view, site) not in used]
     return tuple(site for site in sites
                  if view.canonical_hex_key(site) == site and verified_arrival_land(view.map_definitions.get(site, {}))
                  and air.friendly_owned(site, "allied"))
@@ -1137,8 +1646,9 @@ def choose_grand_campaign_arrival(view, parent):
     choices.update(dict.fromkeys(conversions))
     choices.update(dict.fromkeys(engineers))
     choices.update(dict.fromkeys(withdrawals))
-    if pending_strashny(view):
-        choices[STRASHNY_LABEL] = None
+    commissions = {f"Commission {name} · Leningrad": type_id
+                   for type_id, (name, _) in LENINGRAD_COMMISSIONS.items() if pending_naval_commission(view, type_id)}
+    choices.update(dict.fromkeys(commissions))
     if status:
         choices[URITSKIY_STATUS_LABEL] = None
     if not choices:
@@ -1151,8 +1661,8 @@ def choose_grand_campaign_arrival(view, parent):
         order = choices[label]
         if label == URITSKIY_STATUS_LABEL:
             show_uritskiy_transfer(parent, status)
-        elif label == STRASHNY_LABEL:
-            commission_strashny(view, parent)
+        elif label in commissions:
+            commission_naval_arrival(view, commissions[label], parent)
         elif label in disbands:
             theatre, accepted = QInputDialog.getText(parent, "Cavalry disbanding", "Receiving Red Army theatre pool")
             if accepted:

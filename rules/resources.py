@@ -205,7 +205,13 @@ def validate_resource_event(row, site_key):
             row["rail_path"] = [list(site_key(key)) for key in path]
             if row["rail_path"][0] != row["source"] or row["rail_path"][-1] != row["site"]:
                 raise ValueError("The naval RSR must connect its supplying terminal to the reviewed port.")
-        if "rvsr_edges" in row:
+        if "mixed_qm_legs" in row or "qm_hq" in row:
+            from rules.supply_profiles import validate_mixed_service_qm_route
+
+            if op != "naval_supply_review" or "source" not in row:
+                raise ValueError("Mixed QMs supply a naval port from its reviewed terminal.")
+            row["mixed_qm_legs"] = validate_mixed_service_qm_route(row, row["source"], row["site"], site_key)
+        elif "rvsr_edges" in row:
             edges, qm = row["rvsr_edges"], row.get("qm_id")
             if (op != "naval_supply_review" or "source" not in row or "rail_path" in row or "qmsr_path" in row
                     or "qm_chain" in row or not isinstance(qm, str) or not qm
@@ -371,6 +377,7 @@ class ResourceLedger:
         self.ownership = {}
         self.resolved_captures = set()
         self.lp_captures = {}
+        self.lp_destructions = {}
 
     def observe(self, entry):
         for change in ownership_changes(entry):
@@ -417,10 +424,30 @@ class ResourceLedger:
         if entry["kind"] == SUPPLY_FUND and payload["purpose"] == "naval":
             key = payload["side"], payload["nation"], tuple(payload["site"])
             self.naval_funding[key, tuple(payload["window"][:2])] = payload["profile_id"]
-        if self.qm_cargo and isinstance(payload, dict):
-            for change in payload.get("counter_changes", ()):
+        if entry["kind"] == "port_shipping" and (recovery := payload.get("cargo_recovery")):
+            side, site = payload["side"], tuple(payload["site"])
+            stamp = recovery["ready_turn"], (side, recovery["nation"], site)
+            lp, gsp, fuel = recovery["lp_thirds"], to_fraction(recovery["gsp"]), to_fraction(recovery["fuel_points"])
+            previous_lp, previous_gsp = self.captured.get(stamp, (0, 0))
+            if lp or gsp:
+                self.captured[stamp] = previous_lp + lp, previous_gsp + gsp
+            if fuel:
+                self.fuel_held[stamp] = self.fuel_held.get(stamp, 0) + fuel
+            if lp:
+                self.lp_captures[entry["action_id"], side, site] = lp
+        if self.qm_cargo:
+            changes = (payload.get("counter_changes", ()) if isinstance(payload, dict) else ())
+            quartermasters = (payload.get("quartermaster_losses", ()) if entry["kind"] == "stack_move"
+                             else entry.get("quartermaster_losses", ()))
+            for change in changes:
                 if change.get("before") and change.get("after") is None:
                     self.qm_cargo.pop(change["unit_id"], None)
+            for change in quartermasters:
+                cargo = self.qm_cargo.pop(change["unit_id"], None)
+                if cargo and cargo["lp_thirds"]:
+                    credited_side = "allied" if cargo["side"] == "axis" else "axis"
+                    key = entry["action_id"], credited_side
+                    self.lp_destructions[key] = self.lp_destructions.get(key, 0) + cargo["lp_thirds"]
         if entry["kind"] == "turn_advance" and isinstance(payload, dict):
             after = payload["after_turn"]
             self.release(after["game_turn"], after["side_order"][after["player_turn_index"]])
@@ -632,11 +659,14 @@ class ResourceLedger:
         site, side = tuple(row["site"]), row["side"]
         nation = row.get("fuel_nation")
         review = self.naval_reviews.get((side, site))
-        expected = self.fuel_restriction(side, site, row["after_group"]["refueling"]["segment"] // 4 + 1,
-                                         from_stock=bool(nation), window=row["window"], phasing=row.get("phasing_side"))
+        small_nsp = row.get("small_nsp")
+        expected = None if small_nsp else self.fuel_restriction(
+            side, site, row["after_group"]["refueling"]["segment"] // 4 + 1,
+            from_stock=bool(nation), window=row["window"], phasing=row.get("phasing_side"),
+        )
         if row.get("fuel_restriction") != expected:
             raise ValueError("The refueling booking must match the port's recorded supply restriction.")
-        if review and not review["supplied"] and not nation:
+        if review and not review["supplied"] and not nation and not small_nsp:
             if not expected or not expected.get("grace_port"):
                 raise ValueError("Refuel at this out-of-supply port from delivered Fuel Point stock.")
             from .opening_setup import PORT_BASING_CAPACITY
@@ -680,7 +710,7 @@ class ResourceLedger:
         return bool(review and not review["supplied"] and review["facility"] and review.get("system") == "continental"
                     and turn < first + 2)
 
-    def port_service(self, row):
+    def port_service(self, row, *, entries=()):
         from .naval_task_groups import naval_segment
 
         side, site = row["side"], tuple(row["site"])
@@ -692,7 +722,14 @@ class ResourceLedger:
             work = before["naval_port_work"]
             outage = interrupted_port_turns(self.naval_review_timeline.get((side, site), ()),
                                              work["start"][0], row["window"][0])
-            if row["window"][0] < work["ready"] + len(outage):
+            if work.get("paid_calendar"):
+                from .naval_service import paid_dockyard_turns
+
+                paid = paid_dockyard_turns(entries, work, site, side, row["window"][0], row["nrp_completion_date"],
+                                          outages=outage)
+                if row["nrp_paid_turns"] != paid or paid < work["ready"] - work["start"][0]:
+                    raise ValueError("Only turns with both supply and a paid facility activation advance this repair.")
+            elif row["window"][0] < work["ready"] + len(outage):
                 raise ValueError("Full repairs are still short of supplied Game Turns after the port outage.")
         if (review and review["supplied"] and review["facility"] and review.get("system") == "overseas"
                 and kind not in ("seaworthy", "rearm_aa")

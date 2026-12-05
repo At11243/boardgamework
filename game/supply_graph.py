@@ -1,19 +1,23 @@
 """Review connected supply legs without making resource or supply-profile decisions."""
 
 from dataclasses import replace
-import re
 
+from counters.counter_faces import identified_face
 from game.air_transfer import AirMission
-from game.national_supply import national_supply_status
+from game.national_supply import national_supply_gauge, national_supply_status
 from game.rail_work import rail_influence_issue
 from game.sea_ice import reviewed_surface, sea_ice_conditions
 from game.water_transport import WaterRoutes, shortest_route
+from maps.mapping_fields import details_component_verified, terrain_component_verified
+from rules.air_transport import AIR_QM_RANGE_BANDS, EXTENDED_RANGE_NATIONS
+from rules.air_quartermaster import remaining_interdiction
 from rules.foundations import effective_option, to_fraction
 from rules.sides import nationality_key
 from rules.supply import ContinentalSupplyTrace
 from rules.sea_ice import FULL_ICE
-from rules.supply_profiles import SYSTEMS, route_allowed
-from rules.terminal_supply import moving_rail_terminal
+from rules.supply_profiles import SYSTEMS, air_qm_transport_efficiency, route_allowed
+from rules.terminal_supply import (explicitly_unlimited_qm, motorised_qm_faces, moving_terminal, printed_qm_capacities,
+                                   river_qm_faces, river_qm_hull_capacity, river_qm_port_allowed)
 
 
 ROLES = {"Supply Terminal": "terminal", "Quarter Master": "qm", "Motorised Quarter Master": "qm",
@@ -48,6 +52,11 @@ class SupplyGraph:
                 or not AirMission(self.view).friendly_owned(unit["hex_key"], self.side)):
             return None
         face = self.view.effective_unit_face(unit)
+        if unit.get("active_face") == "unassigned" and (motorised_qm_faces(definition) or river_qm_faces(definition)):
+            try:
+                face = identified_face(unit, unit.get("face_assignment") or definition, self.view.counter_project_dir)
+            except ValueError:
+                return None
         ground = definition.get("ground", {})
         ratings = ground.get(face, {})
         role = logistics_role(ratings.get("unit_type_override") or definition.get("unit_type") or "")
@@ -59,6 +68,15 @@ class SupplyGraph:
             return None
         if uid == army_as_corps and role == "army":
             role = "corps"
+        if role == "rqm" and unit.get("river_qm_hits"):
+            ratings = {**ratings, "river_qm_hits": unit["river_qm_hits"]}
+        if role == "aqm":
+            from game.air_quartermaster import assigned_lift, assignment_for
+
+            ratings = {**ratings, "air_qm_nation": owner}
+            if assignment := assignment_for(self.view, uid):
+                lift = assigned_lift(self.view, uid, assignment)
+                ratings.update(assigned_lift=lift, printed_rating="OP" if lift else "")
         return role, unit["hex_key"], ratings, ground
 
     def relays(self):
@@ -135,8 +153,10 @@ class SupplyGraph:
         return ratings.pop()
 
     def trace(self, origin, mode, relays=(), *, national_source=None, rail_end=None, rail_gauge=None, evidence="", special=(),
-              status="General", qm_id=None, destination=None, army_as_corps=None, rail_to=(), water_link=()):
-        from game.supply_profiles import active_profile, entries, no_qm_enabled, profile_at, supply_terms
+              status="General", qm_id=None, destination=None, army_as_corps=None, rail_to=(), water_link=(), air_qm_range="Normal",
+              continue_air_qm=False):
+        from game.supply_profiles import (ASSAM_GENERAL_ONLY, active_profile, continuing_air_qm_review, entries,
+                                          no_qm_enabled, profile_at, supply_terms)
         from rules.supply_profiles import SupplyProfileLedger
         from rules.turn_sequence import phasing_side
 
@@ -144,6 +164,8 @@ class SupplyGraph:
         if self.side not in ("axis", "allied") or not view.units.get(uid, {}).get("hex_key") or origin is None:
             raise ValueError("Choose a mapped source and a verified on-map recipient on a known side.")
         profile = profile_at(view, self.nation, origin)
+        if continue_air_qm and (mode != "asr" or status != "General" or destination is not None or not profile):
+            raise ValueError("Continuing E2 support needs the original Air Quartermaster's direct supply route.")
         if mode == "los":
             return self._trace_geometry(origin, mode, relays, national_source=national_source, evidence=evidence, special=special)
         if any(self.engineer_corps(relay) for relay in relays) and (status == "Offensive" or not self.engineer_recipient()):
@@ -159,6 +181,8 @@ class SupplyGraph:
                 raise ValueError(f"This route is outside the {SYSTEMS[policy['system']]} profile.")
             if policy["system"] == "exception":
                 exception = policy["exception"]
+                if exception == "india" and status == "Offensive":
+                    raise ValueError(ASSAM_GENERAL_ONLY)
                 if exception in ("east_prussia", "aoi") and mode not in ("rsr_local", "rsr_gsp", "mixed"):
                     raise ValueError("Use the local rail-net route or expend local GSPs.")
                 if exception in ("norway", "egypt", "east_africa") and mode not in ("rsr_st", "mixed"):
@@ -168,6 +192,9 @@ class SupplyGraph:
             if policy["system"] == "no_qm" and any((element := self.element(uid)) and element[0] in ("qm", "aqm", "rqm")
                     and element[1] == origin and self.operational(element) for uid in view.units):
                 raise ValueError("An operational Quartermaster is present at this source. Use the standard Overseas system.")
+            if (policy["system"] == "no_qm" and mode == "rsr_st" and status == "Offensive"
+                    and tuple(element[0] for relay in relays if (element := self.element(relay))) != ("army", "corps")):
+                raise ValueError("Terminal railway Offensive Supply needs an Army HQ followed by a Corps HQ (15.E.1.a.i).")
             if mode == "qmsr" and (policy["system"] == "continental") != (national_source is not None):
                 raise ValueError("An Extended Continental QM uses a rail-connected ST and Army Group HQ. An Overseas QM uses its supplying port.")
         elif mode not in ("msr", "qmsr", "rsr_st", "rsr_gsp"):
@@ -183,11 +210,13 @@ class SupplyGraph:
         elif mode == "overseas_ferry":
             result = self.overseas_ferry(origin, destination, relays)
         elif mode == "mixed":
+            rail_gauge = rail_gauge or national_supply_gauge(view, self.nation)
             result = self.mixed_route(origin, relays, rail_to, rail_gauge, policy, evidence, army_as_corps,
-                                      water_link=water_link, water_qm=qm_id if water_link else None)
+                                      water_link=water_link, water_qm=qm_id if water_link else None, air_qm_range=air_qm_range)
         elif mode in ("rvsr", "asr"):
             result = self.special_route(origin, mode, qm_id, destination, relays, evidence, status=status,
-                                        army_as_corps=army_as_corps, water_link=water_link if mode == "rvsr" else ())
+                                        army_as_corps=army_as_corps, water_link=water_link if mode == "rvsr" else (),
+                                        air_qm_range=air_qm_range)
         else:
             result = self._trace_geometry(origin, mode, relays, national_source=national_source, rail_end=rail_end,
                                           rail_gauge=rail_gauge, evidence=evidence, special=special,
@@ -224,7 +253,8 @@ class SupplyGraph:
             else:
                 previous_motor_site = None
         pools = [pool for pool in pools if len(pool) > 1]
-        status = result.status if result.status in ("E1", "E2") else status
+        continuation = continuing_air_qm_review(self, profile, qm_id, result.air_qm_legs) if continue_air_qm else None
+        status = "E2" if continuation else result.status if result.status in ("E1", "E2") else status
         terminal = self.terminal(origin, allow_moving=True)
         local_stock = mode == "port_msr" and (not terminal or not relays) or (mode == "rvsr" and not terminal)
         if mode == "mixed":
@@ -232,7 +262,8 @@ class SupplyGraph:
             window, phasing = view.movement_window(), phasing_side(view.turn_state)
             local_stock = not ledger.paid(profile, window, phasing, "offensive" if status == "Offensive" else "general")
         gsp, network = supply_terms(view, profile, mode, result.rail_path, status, qm_limits, sp,
-                                    local_stock=local_stock, qm_pools=pools)
+                                    local_stock=local_stock, qm_pools=pools, air_qm_legs=result.air_qm_legs,
+                                    rail_gauge=rail_gauge)
         if gsp and view.supply_stock(self.nation, origin, side=self.side)[1] < gsp:
             raise ValueError(f"The source needs {gsp} GSP for this counter's stacking points.")
         roles = {element[0]: relay for relay in relays if (element := self.element(relay, army_as_corps))}
@@ -240,15 +271,31 @@ class SupplyGraph:
         if policy["system"] != "continental" and (roles.get("army") or roles.get("corps") or roles.get("army_group")
                                                   or terminal and not local_stock):
             chain = {"source": terminal or f"site:{profile['action_id']}", "army_group_id": roles.get("army_group"),
-                     "terminal_moving": bool(terminal and moving_rail_terminal(view.units[terminal], view.turn_state["game_turn"]))}
+                     "terminal_moving": bool(terminal and moving_terminal(view.units[terminal], view.units,
+                                                                          view.turn_state["game_turn"]))}
+        flight_notes = []
+        for key, leg in (result.air_qm_legs or {}).items():
+            lift = "unlimited lift" if qm_limits[key] is None else f"{qm_limits[key]} SP before range adjustments"
+            distance = f"{leg['distance']} hexes at {leg['band']} Range (printed radius {leg['range']})" if "band" in leg else (
+                f"{leg['distance']} of {leg['range']} hexes")
+            charges = AIR_QM_RANGE_BANDS[leg.get("band", "Normal")][1]
+            adjustment = f" Each SP delivered uses {charges} SP of normal lift." if charges > 1 else ""
+            if penalty := leg.get("interdiction"):
+                adjustment += f" Area AA reduces further delivery by {penalty} SP."
+            flight_notes.append(f"{view.units[key]['name']} flies {distance} with {lift}.{adjustment}")
+        route_report = ("Confirmed continuing Air QM support at E2. Retain the existing marker age."
+                        if continuation else result.report)
+        report = "\n".join((f"{SYSTEMS[policy['system']]} · {status}", route_report, *flight_notes))
         return replace(result, status=status, profile_use={"sp": str(sp), "gsp": str(gsp), "network": network,
                                                            "local_stock": local_stock, "army_id": roles.get("army"),
                                                            "corps_id": roles.get("corps"),
                                                            "distribution": chain,
                                                            "qm_pools": pools,
+                                                           **({"continuing_air_qm": continuation} if continuation else {}),
+                                                           **({"air_qm_legs": result.air_qm_legs} if result.air_qm_legs else {}),
                                                            "qm_limits": {key: str(limit) if limit is not None else None
                                                                          for key, limit in qm_limits.items()}},
-                       report=f"{SYSTEMS[profile['payload']['system']]} · {status}\n{result.report}")
+                       report=report)
 
     def offensive_recipient(self, relays, army_as_corps=None):
         if not relays:
@@ -262,12 +309,13 @@ class SupplyGraph:
         return site == recipient or role == "corps" and not same_hex and any(
             key == recipient for key, _ in self.view.movement_neighbors(site, {}))
 
-    def mixed_route(self, origin, relays, rail_to, gauge, policy, evidence, army_as_corps, *, water_link=(), water_qm=None):
+    def mixed_route(self, origin, relays, rail_to, gauge, policy, evidence, army_as_corps, *, water_link=(), water_qm=None,
+                    air_qm_range="Normal"):
         """Trace the links in order. The ledger charges all QMs on the same route (15.M)."""
         view = self.view
         chain = [(uid, self.element(uid, army_as_corps)) for uid in relays]
-        if not evidence.strip() or not self.terminal(origin) or any(not item for _, item in chain):
-            raise ValueError("A mixed chain needs a verified emplaced terminal, verified relays and reviewed route authority.")
+        if not evidence.strip() or not self.terminal(origin, allow_moving=True) or any(not item for _, item in chain):
+            raise ValueError("A mixed chain needs an operating terminal, verified relays and reviewed route authority.")
         if len(set(relays)) != len(relays) or self.uid in relays or set(rail_to) - set(relays):
             raise ValueError("Use each relay once and attach rail legs to their receiving elements.")
         if rail_to and policy["system"] != "exception":
@@ -283,12 +331,20 @@ class SupplyGraph:
         air = AirMission(view)
         notes, path, rail_path = [], [origin], []
         previous, start, motor_allowance = None, origin, None
+        air_qm_legs, air_feeders, air_rail_approaches, ground_feeders = {}, {}, {}, []
         target = view.units[self.uid]["hex_key"]
         for uid, element in (*chain, (self.uid, ("unit", target, {}, {}))):
             role, site, _, _ = element
             if role in ("qm", "rqm", "aqm") and not self.operational(element):
                 raise ValueError("Each Quartermaster in the chain must show its operational face.")
             parent = previous[0] if previous else None
+            if role == "aqm" and parent in ("qm", "rqm"):
+                incoming_rail = set((*ground_feeders, uid)).intersection(rail_to)
+                if "assigned_lift" in element[2] and incoming_rail:
+                    air_rail_approaches[uid] = incoming_rail
+                air_feeders[uid] = tuple(ground_feeders)
+            if role in ("qm", "rqm"):
+                ground_feeders.append(uid)
             if uid in rail_to:
                 if parent in ("army_group", "army", "corps"):
                     raise ValueError("An HQ can only distribute through a subordinate HQ or to units.")
@@ -304,10 +360,12 @@ class SupplyGraph:
                 leg = ContinentalSupplyTrace(note + f"River QM · {len(river)} navigable hexsides (15.M.2.c).",
                                               found=True, path=(start, *crossing, site))
             elif parent == "aqm":
-                if (start not in air.airbases() or site not in air.airbases() or not air.friendly_owned(site, self.side)
-                        or site != start and site not in air.flight_distances(
-                            start, [site], self.printed_movement(previous[3]), (view.units[previous_uid],))):
+                if site not in air.airbases() or not air.friendly_owned(site, self.side):
                     raise ValueError("An Air QM link must reach a friendly airbase within its printed range.")
+                air_qm_legs[previous_uid] = self.air_qm_leg(air, previous_uid, start, site, previous, air_qm_range,
+                                                          feeders=air_feeders.get(previous_uid, ()), supply_source=origin,
+                                                          water_qm=water_qm, water_link=water_link,
+                                                          rail_to=air_rail_approaches.get(previous_uid, ()), rail_gauge=gauge)
                 if role not in ("qm", "rqm", "aqm"):
                     self.mixed_rail_endpoint("aqm", site)
                 leg = ContinentalSupplyTrace("Air QM between friendly airbases (15.M.2.d).",
@@ -316,6 +374,10 @@ class SupplyGraph:
                 leg_options = {"hq_nation": self.nation}
                 if parent == "qm":
                     leg_options = {"route_kind": "qmsr", "allowance": motor_allowance}
+                    if role == "aqm" and "assigned_lift" in element[2]:
+                        from game.air_qm_supply import SUPPLY_ROADS
+
+                        leg_options["arrival_links"] = SUPPLY_ROADS
                 elif parent == "corps":
                     leg_options = {"adjacent_only": True}
                 leg = view.trace_counter_supply(uid, start, rail_gauge=gauge, profile_leg=True, **leg_options)
@@ -327,7 +389,7 @@ class SupplyGraph:
                 printed = self.printed_movement(element[3])
                 motor_allowance = min(printed, motor_allowance) if parent == "qm" and start == site and uid not in rail_to else printed
             previous, start, previous_uid = element, site, uid
-        return replace(self.result(notes, path, evidence), rail_path=tuple(rail_path))
+        return replace(self.result(notes, path, evidence), rail_path=tuple(rail_path), air_qm_legs=air_qm_legs or None)
 
     def mixed_rail_endpoint(self, parent, site):
         if parent == "rqm" and not WaterRoutes(self.view).port(site):
@@ -339,16 +401,30 @@ class SupplyGraph:
                                                       for end, kind in lines.links.get(site, ())):
                 raise ValueError("An Air QM's onward rail transfer needs a reviewed airbase on usable rail.")
 
-    @staticmethod
-    def qm_limit(element, evidence):
-        ratings = element[2]
-        capacities = [ratings.get("capacity") or "", *(face.get("capacity") or "" for face in element[3].values())]
-        limits = {to_fraction(match[1]) for value in capacities if (match := re.fullmatch(r"\s*(\d+(?:\.\d+)?)\s*SP\s*", value, re.I))}
+    def qm_limit(self, element, evidence):
+        limits = printed_qm_capacities(element[3])
+        damage = element[2].get("river_qm_hits", 0)
         if len(limits) == 1:
-            return limits.pop()
-        if not limits and "unlimited" in evidence.casefold():
-            return None
-        raise ValueError("Confirm the printed SP allowance or cite the scenario’s unlimited QM authority.")
+            limit = max(0, limits.pop() - damage)
+        elif not limits and explicitly_unlimited_qm(element[3]):
+            limit = max(0, river_qm_hull_capacity(element[3]) - damage) if damage else None
+        elif not limits and "unlimited" in evidence.casefold() and not damage:
+            limit = None
+        else:
+            raise ValueError("Confirm the printed SP allowance or cite the scenario’s unlimited QM authority.")
+        if element[0] == "aqm":
+            from game.airbases import AirbaseOperations, installed_air_qm_capacity
+
+            view, site = self.view, element[1]
+            if (assigned := element[2].get("assigned_lift")) is not None:
+                limit = assigned if limit is None else min(limit, assigned)
+            if state := AirbaseOperations(view, site).initial():
+                base_capacity = installed_air_qm_capacity(state)
+                limit = base_capacity if limit is None else min(limit, base_capacity)
+            if limit:
+                weather = (view.evaluate_hex_weather(site).get("value") or {}).get("weather")
+                limit *= air_qm_transport_efficiency(element[2]["air_qm_nation"], view.turn_state["year"], weather)
+        return limit
 
     def port_msr(self, origin, relays, gauge):
         """15.E.1.b port and airbase choices use distinct HQ allowances."""
@@ -405,7 +481,56 @@ class SupplyGraph:
         return replace(leg, path=path, status=status,
                        report=f"R16a 15.E.1.c and 7.F.6.c · Overseas ferry sustains {status}.\n" + leg.report)
 
-    def special_route(self, origin, mode, qm_id, destination, relays, evidence, *, status, army_as_corps, water_link=()):
+    def air_qm_base_issue(self, site):
+        props = self.view.map_definitions.get(site, {})
+        if not terrain_component_verified(props) or not details_component_verified(props):
+            return "Review the Air Quartermaster airbase terrain and city or port (15.L.4.a.ii)."
+        if props.get("surface") not in ("Land", "Mixed land/water") or not set(props.get("terrain") or ()) & {"Clear", "Hills"}:
+            return "An Air Quartermaster needs an airbase in Clear or Hills terrain (15.L.4.a.ii)."
+        city = (props.get("settlement") or {}).get("type")
+        port = (props.get("port") or {}).get("type")
+        if city not in ("Major City", "Great City") and (city != "Small City" or port not in ("Large Port", "Great Port")):
+            return "An Air Quartermaster needs a Major or Great City, or a city with a Large or Great Port (15.L.4.a.ii)."
+        return ""
+
+    def air_qm_leg(self, air, uid, origin, end, qm, maximum, *, feeders=(), supply_source=None, water_qm=None, water_link=(),
+                   rail_gauge=None, rail_to=()):
+        if maximum not in AIR_QM_RANGE_BANDS:
+            raise ValueError("Choose Normal, Extended or Long Range for the Air Quartermaster.")
+        reach = self.printed_movement(qm[3])
+        extended = qm[2]["air_qm_nation"] in EXTENDED_RANGE_NATIONS
+        if maximum == "Extended" and not extended:
+            raise ValueError("This Air Quartermaster's nation cannot use Extended Range (15.L.4.d and 8.B.6.d).")
+        if origin not in air.airbases():
+            raise ValueError("The Air QM needs a mapped airbase and a recipient or base within its ASR.")
+        if issue := self.air_qm_base_issue(origin):
+            raise ValueError(issue)
+        flight_limit = reach * AIR_QM_RANGE_BANDS[maximum][0]
+        distance = 0 if end == origin else air.flight_distances(origin, [end], flight_limit, (self.view.units[uid],)).get(end)
+        if distance is None:
+            raise ValueError("The Air QM needs a mapped airbase and a recipient or base within its ASR.")
+        leg = {"range": str(reach), "distance": distance}
+        if "assigned_lift" in qm[2]:
+            from game.air_qm_supply import AirQuartermasterSupply
+
+            supply = AirQuartermasterSupply(self)
+            if feeders:
+                crossing = {water_qm: water_link} if water_qm in feeders and water_link else {}
+                supply.live_priority(uid, origin, feeders[-1], supply_source, upstream=feeders[:-1], crossing=crossing,
+                                     rail_gauge=rail_gauge if rail_to else None, rail_to=rail_to)
+                leg["feeder"] = feeders[-1]
+            elif not supply.nearby_connection(origin):
+                raise ValueError("This Air Quartermaster needs a qualifying port, high-capacity railway, or a reserved upstream QM route (15.L.4.a.iii).")
+            leg["endpoints"] = [list(origin), list(end)]
+        history = self.view.action_history
+        if hits := remaining_interdiction(history["entries"][:history["cursor"]], self.view.movement_window(), uid):
+            leg["interdiction"] = str(hits)
+        if distance > reach:
+            leg["band"] = "Extended" if extended and distance * 2 <= reach * 3 else "Long"
+        return leg
+
+    def special_route(self, origin, mode, qm_id, destination, relays, evidence, *, status, army_as_corps, water_link=(),
+                      air_qm_range="Normal"):
         view = self.view
         qm = self.element(qm_id)
         if not qm or qm[0] != {"rvsr": "rqm", "asr": "aqm"}[mode] or qm[1] != origin or not self.operational(qm):
@@ -416,17 +541,16 @@ class SupplyGraph:
         air = AirMission(view)
         if mode == "asr":
             end = destination or target
-            if origin not in air.airbases() or end != origin and end not in air.flight_distances(
-                    origin, [end], self.printed_movement(qm[3]), (view.units[qm_id],)):
-                raise ValueError("The Air QM needs a mapped airbase and a recipient or base within its ASR.")
+            legs = {qm_id: self.air_qm_leg(air, qm_id, origin, end, qm, air_qm_range)}
             if destination is None:
                 grade = "Offensive" if status == "Offensive" else "E1"
                 return ContinentalSupplyTrace(f"Air QM airdrop · R16a 15.D.4.b–d. Record {grade}.",
-                                              found=True, status=grade, path=(origin, target))
+                                              found=True, status=grade, path=(origin, target), air_qm_legs=legs)
             if end not in air.airbases() or not air.friendly_owned(end, self.side):
                 raise ValueError("The ASR must arrive at a friendly airbase.")
             leg = view.trace_counter_supply(self.uid, end, hq_nation=self.nation, profile_leg=True)
-            return replace(leg, path=(origin, *leg.path), report="Air Supply Route · R16a 15.D.4.a\n" + leg.report)
+            return replace(leg, path=(origin, *leg.path), report="Air Supply Route · R16a 15.D.4.a\n" + leg.report,
+                           air_qm_legs=legs)
         from game.supply_profiles import profile_at
 
         policy = profile_at(view, self.nation, origin)["payload"]
@@ -460,14 +584,22 @@ class SupplyGraph:
         return f"Reviewed non-river stretch (15.L.3) · {refs}\n"
 
     def river_supply_link(self, origin, destination, qm, policy, evidence, *, water_link=(), with_split=False,
-                          navigation_review=True):
+                          navigation_review=True, receiving_bank=False):
         from game.supply_profiles import port_class
 
         view = self.view
-        port, capacity = port_class(view, origin), self.qm_limit(qm, evidence)
-        if port not in ("Large Port", "Great Port") and not (port == "General Port" and policy.get("general_rqm")
-                                                            and capacity is not None and capacity <= 10):
+        port = port_class(view, origin)
+        self.qm_limit(qm, evidence)
+        ratings = printed_qm_capacities(qm[3])
+        printed = ratings.pop() if len(ratings) == 1 else None
+        if not river_qm_port_allowed(port, printed, policy.get("general_rqm")):
             raise ValueError("A River QM needs a Large or Great Port, or the reviewed 10-SP General Port exception.")
+        return self.reviewed_river_route(origin, destination, evidence, water_link=water_link, with_split=with_split,
+                                         navigation_review=navigation_review, receiving_bank=receiving_bank)
+
+    def reviewed_river_route(self, origin, destination, evidence, *, water_link=(), with_split=False,
+                             navigation_review=True, receiving_bank=False):
+        view = self.view
         if destination is None:
             raise ValueError("Choose the serviced river port.")
         routes = WaterRoutes(view)
@@ -498,6 +630,10 @@ class SupplyGraph:
             first = river_leg(origin, water_link[0])
             river_before = len(first)
             river = (*first, *river_leg(water_link[-1], destination))
+        elif receiving_bank:
+            if not routes.port(origin) or not AirMission(view).friendly_owned(destination, self.side):
+                raise ValueError("Trace the river from a reviewed port to a friendly bank.")
+            river = routes.river_path(origin, destination, navigation_review=navigation_review)
         else:
             river = routes.route(origin, destination, "river_general", navigation_review=navigation_review)
         if len(river) > 120:
@@ -619,7 +755,8 @@ class SupplyGraph:
             if mode == "rsr_gsp" and (not policy or policy.get("exception") != "east_prussia") and not (
                     ports.port(origin) or origin in AirMission(view).airbases()):
                 raise ValueError("An overseas GSP rail route starts at a verified port or airbase.")
-            if mode == "rsr_gsp" and any(role in ("army", "army_group") for role, *_ in elements):
+            if mode == "rsr_gsp" and any(element and element[0] in ("army", "army_group")
+                                         for element in (*elements, self.element(uid))):
                 raise ValueError("An RSR starting with GSPs does not supply Army or Army Group HQs.")
             east_prussia = exception == "east_prussia"
             local_stage = 0 if east_prussia else 1 if exception in ("aoi", "india") else None
@@ -682,18 +819,14 @@ class SupplyGraph:
                 route.update(hq_nation=self.nation)
                 if parent == "corps" and mode != "msr":
                     route.update(adjacent_only=True)
-                if parent == "army" and exception and (role == "corps" or east_prussia):
-                    route.update(rail_msr=True, rail_stage=local_stage)
-                    if east_prussia:
-                        route.update(hq_nation=None, allowance=6)
+                if parent == "army" and exception == "east_prussia":
+                    route.update(hq_nation=None, allowance=6)
             if start != target and route.get("route_kind", "msr") == "msr" and bridge_msr_loss != 0:
                 route["bridge_msr_loss"] = bridge_msr_loss
                 bridge_msr_loss = 0
             leg = view.trace_counter_supply(relay, start, **route)
             if not add(leg):
                 return ContinentalSupplyTrace("\n\n".join(notes))
-            if route.get("rail_msr"):
-                rail_path = (*rail_path, *leg.path[1:])
             if role == "qm":
                 printed = self.printed_movement(ratings)
                 allowance = min(printed, allowance) if parent == "qm" and start == target else printed

@@ -34,12 +34,23 @@ def local_arrival_supply(view, site, side, category):
     if len(grades) == 1:
         return grades.pop()
     if not grades and category == "Air unit":
-        review = AirReadiness(view, site).saved(side) or {}
+        readiness = AirReadiness(view, site)
+        review = readiness.saved(side) or {}
         if review.get("supply_status") == "in_supply":
-            return "General"
+            try:
+                live = readiness.launch_supply(review)
+            except ValueError:
+                return None
+            if live.get("supply_status") == "in_supply":
+                return "General"
     if not grades and category == "Naval unit":
-        review = ResourceLogistics(view).stock().naval_reviews.get((side, site))
+        logistics = ResourceLogistics(view)
+        review = logistics.stock().naval_reviews.get((side, site))
         if review and review["supplied"]:
+            try:
+                logistics.check_naval_route_supply(site, review)
+            except ValueError:
+                return None
             return "General"
     return None
 

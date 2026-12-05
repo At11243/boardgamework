@@ -5,9 +5,10 @@ from game.naval_task_groups import NavalTaskGroups
 from game.soviet_naval_maintenance import SovietNavalMaintenance
 from rules.foundations import to_fraction
 from rules.naval_combat import HIT_POINTS, SURFACE_SHIPS
-from rules.naval_service import (CAPITAL_SHIPS, MAJOR_COMBATANTS, DOCKYARD_INITIAL, GAME_TURN_SERVICE, MAJOR_DOCKYARD_OWNERS, SERVICE_FACILITIES, SERVICE_KINDS,
+from rules.naval_service import (CAPITAL_SHIPS, MAJOR_COMBATANTS, DOCKYARD_INITIAL, GAME_TURN_SERVICE, MAJOR_DOCKYARD_OWNERS,
+                                 NRP_EVENT, REPAIR_FACILITIES, SERVICE_FACILITIES, SERVICE_KINDS, naval_repair_accounts,
                                  complete_service, dockyard_capacity_check, dockyard_repair_hits, needs_emergency_service,
-                                 service_mature, service_port_allowed, service_ready)
+                                 paid_dockyard_turns, service_mature, service_port_allowed, service_ready)
 from rules.naval_task_groups import naval_segment
 from rules.turn_sequence import phasing_side
 
@@ -16,6 +17,71 @@ class NavalPortService:
     def __init__(self, view):
         self.view = view
         self.groups = NavalTaskGroups(view)
+
+    def nrp_accounts(self):
+        history = self.view.action_history
+        return naval_repair_accounts(history["entries"][:history["cursor"]])
+
+    def record_nrp(self, operation, nation, *, ruling, facility=None, reference="", points=None, loss=None):
+        from rules.sides import nationality_key
+
+        view, site = self.view, self.view.selected_hex_key
+        side, window = phasing_side(view.turn_state), view.movement_window()
+        nation = nationality_key(nation)
+        if (not view.board_records or view.history_blocked() or window[2] != DOCKYARD_INITIAL or not ruling.strip()
+                or side not in ("axis", "allied") or view.campaign_unit_side({"nationality": nation}) != side):
+            raise ValueError("Choose the sponsoring nation and review NRP administration in its Initial Phase.")
+        row = {"operation": operation, "side": side, "nation": nation, "window": window, "ruling": ruling.strip(),
+               "month": [view.turn_state["year"], view.turn_state["month"]]}
+        if operation == "receipt":
+            row.update(reference=nationality_key(reference), points=str(to_fraction(points)))
+            description = "Naval repair point receipt"
+        elif operation == "activate":
+            port = view.map_definitions.get(site, {}).get("port") or {}
+            if (not self.groups.verified_port(site, side) or port.get("facilities") != "Present"
+                    or facility not in REPAIR_FACILITIES):
+                raise ValueError("Select a verified friendly port with the reviewed repair facility.")
+            row.update(site=list(site), facility=facility)
+            description = f"Activated {facility} for naval repairs"
+        elif operation == "restore_barge":
+            outstanding = self.nrp_accounts()[2]
+            if loss not in outstanding or outstanding[loss]["nation"] != nation:
+                raise ValueError("Choose an unpaid civilian barge loss from the sponsoring nation's ledger.")
+            choice = outstanding[loss]
+            row.update(loss_action=loss[0], barge=loss[1], points=choice["points"])
+            description = f"Restored civilian capacity for {choice['name']}"
+        else:
+            raise ValueError("Choose an NRP receipt, monthly repair activation, or civilian barge restoration.")
+        append_event(view.action_history, NRP_EVENT, row, description)
+        view.history_changed.emit()
+        return row
+
+    def repair_activation(self, site, side, facility):
+        view = self.view
+        balances, activated, _ = self.nrp_accounts()
+        if side != "axis" or not any(pool[0] == side for pool in balances):
+            return {}
+        month = view.turn_state["year"], view.turn_state["month"]
+        reference = activated.get((side, site, facility, month))
+        if not reference:
+            raise ValueError("Activate this repair facility for the current month before booking full dockyard repairs.")
+        return {"nrp_month": list(month), "nrp_activation": reference}
+
+    def calendar_date(self):
+        return [self.view.turn_state[field] for field in ("year", "month", "half")]
+
+    def paid_repair_progress(self, unit, *, ledger=None):
+        from game.resource_logistics import ResourceLogistics
+        from rules.resources import interrupted_port_turns
+
+        history = self.view.action_history
+        work, site = unit["naval_port_work"], unit["hex_key"]
+        turn = self.view.turn_state["game_turn"]
+        ledger = ResourceLogistics(self.view).stock() if ledger is None else ledger
+        outages = interrupted_port_turns(ledger.naval_review_timeline.get(("axis", site), ()), work["start"][0], turn)
+        done = paid_dockyard_turns(history["entries"][:history["cursor"]], work, site, "axis", turn,
+                                   self.calendar_date(), outages=outages)
+        return done, work["ready"] - work["start"][0]
 
     def candidates(self, site):
         view = self.view
@@ -76,7 +142,7 @@ class NavalPortService:
         logistics = ResourceLogistics(view)
         ledger = logistics.stock()
         review = ledger.naval_reviews.get((side, site))
-        if operation != "complete" and kind != "seaworthy":
+        if kind != "seaworthy":
             logistics.check_naval_route_supply(site, review)
         stores = {}
         if review and not review["supplied"] and kind == "rearm":
@@ -141,10 +207,18 @@ class NavalPortService:
             "facility": facility, "ship_code": code, "side": side, "counter_changes": [{"before": before}], **emergency_cost,
         })
         roll = None
+        activation = {}
         arrived_now = False
         if operation == "complete":
             if not work or not service_mature(work, window):
                 raise ValueError("The ship's port work has not finished.")
+            if calendar := work.get("paid_calendar"):
+                if facility != calendar["facility"]:
+                    raise ValueError("Complete the paid repair at its originally booked facility.")
+                done, needed = self.paid_repair_progress(before, ledger=ledger)
+                if done < needed:
+                    raise ValueError(f"Paid dockyard work has completed {done} of {needed} repair turns with supply.")
+                activation = {"nrp_completion_date": self.calendar_date(), "nrp_paid_turns": done}
             after = complete_service(before)
             label = "Completed"
         else:
@@ -162,6 +236,7 @@ class NavalPortService:
             if kind == "fuel_damage" and not before.get("naval_fuel_repair_turns"):
                 raise ValueError("Select a ship with recorded damage from fuel-depleted sailing.")
             if kind == "dockyard":
+                activation = self.repair_activation(site, side, facility)
                 roll = view.dice_service.roll("2D10", manual_faces=manual_faces, purpose="Dockyard repair duration")
             group = self.groups.states().get(before.get("naval_task_group"), {})
             arrived_now = kind not in GAME_TURN_SERVICE and group.get("segment") == naval_segment(window)
@@ -169,6 +244,9 @@ class NavalPortService:
             ready = service_ready(kind, window, roll["value"] if roll else None, dockyard_repair_hits(before), arrived_now,
                                   fuel_damage=before.get("naval_fuel_repair_turns", 0), recovery_until=recovery_until)
             after = {**before, "naval_port_work": {"kind": kind, "start": window, "ready": ready}}
+            if activation:
+                activation["nrp_start_date"] = self.calendar_date()
+                after["naval_port_work"]["paid_calendar"] = {"start_date": activation["nrp_start_date"], "facility": facility}
             if support:
                 after["naval_port_work"]["support"] = support
             label = "Started"
@@ -176,7 +254,7 @@ class NavalPortService:
         row = {"window": window, "site": list(site), "side": side, "operation": operation, "ship_code": code,
                "protection": protection, "port_type": port_type, "facility": facility, "supplied": supplied,
                "roll": roll, "arrived_now": arrived_now, "ruling": ruling.strip(), "counter_changes": [snapshot],
-               "phasing_side": phasing_side(view.turn_state), **emergency_cost, **stores}
+               "phasing_side": phasing_side(view.turn_state), **emergency_cost, **stores, **activation}
         if support:
             row["support"] = support
         if operation == "rearm_aa" and recovery_until:

@@ -8,6 +8,7 @@ FINNISH_DECISION = "finnish_armistice_decision"
 FINNISH_RETREAT = "finnish_defection_retreat"
 FINNISH_NAMES = {"finland", "finnish"}
 DEFECTION_NAMES = {ROMANIAN_DEFECTION: ROMANIAN_NAMES, FINNISH_DECISION: FINNISH_NAMES}
+DEFECTION_ESCAPE = "defection_port_escape"
 
 
 def finnish_rejection_result(row):

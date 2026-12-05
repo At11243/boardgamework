@@ -87,9 +87,17 @@ class SubmarinePatrolDialog(QDialog):
         if uid in pairs:
             for member in (uid, pairs[uid]):
                 self.loss.addItem(self.view.units[member]["name"], member)
-        self.position.setText((f"On patrol · {state['zone']} · {state['mode'].replace('_', ' ')}" if state["active"]
-                               else f"In port · Ready Game Turn {state['refit_release'][0]}, Player Turn {state['refit_release'][1] + 1}")
-                              if state else "No deployment recorded")
+        escape = self.patrols.port_escape(uid)
+        if escape:
+            position = f"Escaped at sea · {escape['payload']['zone']}"
+        elif state and state["active"]:
+            position = f"On patrol · {state['zone']} · {state['mode'].replace('_', ' ')}"
+        elif state:
+            release = state["refit_release"]
+            position = f"In port · Ready Game Turn {release[0]}, Player Turn {release[1] + 1}"
+        else:
+            position = "No deployment recorded"
+        self.position.setText(position)
         if peer:
             self.position.setText(f"{self.position.text()} | Coordinated with {self.view.units[peer]['name']}")
         encounter = op not in ("deploy", "return", "consolidate", "replenish", "coordinate")

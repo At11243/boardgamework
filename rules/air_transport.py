@@ -20,6 +20,12 @@ EXTENDED_RANGE_NATIONS = {
     "united states", "united states of america", "usa", "u.s.a.", "france", "free france",
 }
 
+AIR_QM_RANGE_BANDS = {
+    "Normal": (Fraction(1), 1),
+    "Extended": (Fraction(3, 2), 2),
+    "Long": (Fraction(2), 4),
+}
+
 
 def extended_airlift_available(definition):
     return nationality_key(definition.get("nationality") or "") in EXTENDED_RANGE_NATIONS

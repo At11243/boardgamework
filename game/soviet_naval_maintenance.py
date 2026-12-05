@@ -50,7 +50,13 @@ class SovietNavalMaintenance:
             if any(base in names for names in REFIT_PORTS.values()):
                 raise ValueError(f"Assign {unit['name']} to its fleet in Soviet Naval Maintenance before combat.")
 
-    def record(self, operation, fleet, *, ruling, uid=None, used=0, linked=None):
+    def arsenals(self):
+        from game.soviet_rail import SovietRailOperations
+
+        factories = SovietRailOperations(self.view).operating_factories(("Artillery Arsenal",))
+        return {uid: unit for uid, (unit, _) in factories.items() if unit["hex_key"] in LENINGRAD_CORE}
+
+    def record(self, operation, fleet, *, ruling, uid=None, used=0, linked=None, arsenal_id=None):
         view = self.view
         window = view.movement_window()
         if (not view.board_records or view.history_blocked() or view.turn_state["at_game_turn_start"]
@@ -58,10 +64,19 @@ class SovietNavalMaintenance:
             raise ValueError("Record the fleet's reviewed maintenance evidence during a Player Turn.")
         row = {"operation": operation, "fleet": fleet, "window": window, "ruling": ruling.strip()}
         if operation == "access":
-            if type(linked) is not bool or linked and any(
-                view.hexes.get(view.canonical_hex_key(key), {}).get("owner_side") != "allied" for key in LENINGRAD_CORE
-            ):
-                raise ValueError("A working route needs Soviet ownership of the reviewed Leningrad core and a confirmed route.")
+            if type(linked) is not bool:
+                raise ValueError("Review whether the fleet route to Leningrad is open.")
+            if linked:
+                reviewed = self.ledger.arsenal
+                selected = arsenal_id or (reviewed["unit_id"] if reviewed else None)
+                if selected:
+                    arsenal = self.arsenals().get(selected)
+                    if not arsenal:
+                        raise ValueError("Choose the operating Leningrad arsenal with the reviewed naval-gun (N) mark.")
+                    row["arsenal"] = {"unit_id": selected, "site": list(arsenal["hex_key"])}
+                elif any(view.hexes.get(view.canonical_hex_key(key), {}).get("owner_side") != "allied"
+                         for key in LENINGRAD_CORE):
+                    raise ValueError("A working route needs Soviet ownership of the reviewed Leningrad core and a confirmed route.")
             row["linked"] = linked
             label = f"{FLEET_ROUTES[fleet]} link {'available' if linked else 'cut'}"
         else:

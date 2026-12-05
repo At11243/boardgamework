@@ -265,7 +265,7 @@ class UnitEditor(QMainWindow):
     def __init__(self):
         super().__init__()
 
-        self.setWindowTitle("TSWW Barbarossa — Unit Catalog Editor")
+        self.setWindowTitle("Campaign Wargame — Unit Catalog Editor")
         self.resize(1100, 750)
 
         self.selected_type_id = None

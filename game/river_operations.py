@@ -125,7 +125,7 @@ class RiverOperations:
         if not river_bank_blocked(self.view, target, side, self.definitions):
             raise ValueError("Forced-entry loss needs a bank occupied by a reviewed enemy ground defender.")
         changes = {}
-        hull = self._hull(uid, code, printed, 4 if code == "RF" else printed, changes)
+        hull = self.hull_effect(uid, code, printed, 4 if code == "RF" else printed, changes)
         return self._commit("forced_entry", uid, ruling, changes, side=side, attack_id=attack_id,
                             target=list(target), hulls={uid: hull})
 
@@ -135,7 +135,7 @@ class RiverOperations:
         if code != "RSP" or result not in RIVER_GROUND_HITS:
             raise ValueError("Choose a reviewed ground combat result for an RSP.")
         changes = {}
-        hull = self._hull(uid, code, printed, printed if result == "DE" else RIVER_GROUND_HITS[result], changes)
+        hull = self.hull_effect(uid, code, printed, printed if result == "DE" else RIVER_GROUND_HITS[result], changes)
         return self._commit("rsp_damage", uid, ruling, changes, side=side, attack_id=attack_id, result=result,
                             hulls={uid: hull})
 
@@ -258,15 +258,15 @@ class RiverOperations:
             elif hits:
                 rating = profiles[i]["code"]
                 capacity = printed if i == 0 else other_printed
-                hulls[actor] = self._hull(actor, rating, capacity, hits, changes)
+                hulls[actor] = self.hull_effect(actor, rating, capacity, hits, changes)
         return self._commit(operation, uid, ruling, changes, side=side,
                             participants=participants, profiles=profiles, volleys=volleys,
                             modifiers=list(modifiers), critical_drms=list(critical_drms), hulls=hulls, **group)
 
-    def _hull(self, uid, code, printed, hits, changes):
+    def hull_effect(self, uid, code, printed, hits, changes, *, from_air=False):
         unit = self.view.units[uid]
         before = printed - unit.get("nsp_losses", 0) if code == "RSP" else flotilla_capacity(unit.get("naval_hits", 0))
-        after = remaining_river_craft(unit, code, printed, hits)
+        after = remaining_river_craft(unit, code, printed, hits, from_air=from_air)
         remaining = printed - after.get("nsp_losses", 0) if code == "RSP" else flotilla_capacity((after or {"naval_hits": 4})["naval_hits"])
         cargo = cargo_manifest(self.entries, uid)
         rolls = []

@@ -588,7 +588,7 @@ def record_model_review(path, finding, observed, queue_name):
 class RapidMapReviewer(QMainWindow):
     def __init__(self, *, assisted_review=False, blind_review=False):
         super().__init__()
-        self.setWindowTitle("TSWW Barbarossa — Rapid Hex, Settlement, Road & Escarpment Classifier")
+        self.setWindowTitle("Campaign Wargame — Rapid Hex, Settlement, Road & Escarpment Classifier")
         self.resize(1380, 860)
         QImageReader.setAllocationLimit(2048)
 

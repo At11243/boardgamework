@@ -15,13 +15,16 @@ def shipment_id(carrier):
     return f"river:{carrier}"
 
 
-def cargo_manifest(entries, carrier=None):
+def cargo_manifest(entries, carrier=None, *, lp_destructions=None):
     manifests = {}
     tactical_sp = {}
     for entry in entries:
         row = entry.get("payload", {})
-        if entry["kind"] == RIVER_OPERATION:
-            for uid, loss in row.get("hulls", {}).items():
+        river_strike = row.get("river_strike") if entry["kind"] == "infrastructure_strike" else None
+        if entry["kind"] == RIVER_OPERATION or river_strike:
+            hulls = row.get("hulls", {}) if not river_strike else (
+                {river_strike["unit_id"]: river_strike["effect"]} if river_strike["effect"] else {})
+            for uid, loss in hulls.items():
                 if carrier is not None and uid != carrier:
                     continue
                 cargo = manifests.get(uid, {})
@@ -38,6 +41,11 @@ def cargo_manifest(entries, carrier=None):
                          if item.get("kind") == "stock" and survivors.get(uid) != item}
                 if expected != loss["cargo_losses"] or stock != loss.get("stock_losses", {}):
                     raise ValueError("River cargo losses do not agree with the hull event.")
+                if lp_destructions is not None and stock:
+                    thirds = sum(cargo[reference]["lp_thirds"] - (after or {}).get("lp_thirds", 0)
+                                 for reference, after in stock.items())
+                    if thirds:
+                        lp_destructions[entry["action_id"], uid] = thirds
                 manifests[uid] = survivors
             continue
         if entry["kind"] == RIVER_DAMAGE and (carrier is None or row["unit_id"] == carrier):

@@ -3,6 +3,9 @@ from rules.air_engagement import CHOICES, replay_engagement
 from rules.foundations import to_fraction
 
 
+OUTBOUND_UNSUPPORTED_CHOICES = frozenset(CHOICES) - {"escort_bypass", "destroyer_bypass"}
+
+
 def escorts_at(escorts, engagements, retired, distance):
     return [uid for uid, profile in escorts.items() if uid not in retired
             and distance <= 2 * to_fraction(profile["range"]) - 5 * bool(engagements.get(uid))]
@@ -62,7 +65,7 @@ def validate_airlift_atac(route, transports, origin, destination, distance, side
             raise ValueError("Record the intercepted airlift formation and results.")
         plan, profiles = formation.get("plan"), formation.get("profiles")
         if (not isinstance(plan, dict) or not isinstance(profiles, dict) or plan.get("night") or plan.get("cancelled")
-                or any(plan.get(choice) for choice in (*CHOICES, "acev"))
+                or plan.get("acev") or any(plan.get(choice) for choice in OUTBOUND_UNSUPPORTED_CHOICES)
                 or formation.get("fire") != {"return_fire": False, "attack_drm": 0, "reply_drm": 0}):
             raise ValueError("Use the supported daylight outbound fighter formation.")
         active = escorts_at(escorts, engagements, retired, index)

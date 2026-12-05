@@ -1,11 +1,12 @@
 """National-source evidence and extended route previews for Supply Review."""
 
-from PySide6.QtWidgets import (QCheckBox, QComboBox, QDialog, QFormLayout, QLabel, QLineEdit,
-                               QListWidget, QPlainTextEdit, QPushButton, QSpinBox)
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import (QAbstractItemView, QCheckBox, QComboBox, QDialog, QFormLayout, QLabel, QLineEdit,
+                               QListWidget, QListWidgetItem, QPlainTextEdit, QPushButton, QSpinBox)
 
 from game.national_supply import national_supply_gauge, national_supply_status, record_source_roster, source_nation, source_rosters
 from game.supply_graph import SupplyGraph
-from game.supply_profiles import apply_trace, fund, no_qm_enabled, profile_at, record_profile, reserve_rail
+from game.supply_profiles import INITIAL, apply_trace, exception_issue, fund, no_qm_enabled, profile_at, record_profile, reserve_rail
 from rules.rail import GAUGES
 from rules.sides import nationality_key
 from rules.supply_profiles import EXCEPTIONS, SYSTEMS, SupplyProfileLedger, route_allowed
@@ -19,6 +20,14 @@ def supply_hex(view, reference):
     if len(keys) != 1:
         raise ValueError(f"Use one mapped printed hex reference, including its region ({reference}).")
     return keys[0]
+
+
+def reviewed_river_crossing(view, feeder, reference):
+    if not reference.strip():
+        return {}
+    if not feeder:
+        raise ValueError("Choose the River Quartermaster operating the non-river stretch.")
+    return {feeder: tuple(supply_hex(view, ref) for ref in reference.split(","))}
 
 
 class SupplyRosterDialog(QDialog):
@@ -125,6 +134,8 @@ class SupplyProfileDialog(QDialog):
         form = self.form = QFormLayout(self)
         self.nation, self.system, self.exception, self.purpose, self.gauge = (QComboBox() for _ in range(5))
         self.site, self.objectives, self.ruling, self.network_site = (QLineEdit() for _ in range(4))
+        self.mainland_rail_hex = QLineEdit()
+        self.mainland_rail_hex.setPlaceholderText("Reviewed German rail hex outside East Prussia")
         self.east_connected = QCheckBox("High-capacity rail now connects East Prussia to Germany")
         self.java_transfer = QCheckBox("Reviewed three rail capacity points transferred from Java")
         self.general_rqm = QCheckBox("Allow a River QM of at most 10 SP at a General Port")
@@ -151,10 +162,14 @@ class SupplyProfileDialog(QDialog):
             form.addRow(label, widget)
         for item in (self.general_rqm, self.east_connected, self.java_transfer):
             form.addRow(item)
+        form.addRow("Mainland rail connection", self.mainland_rail_hex)
         for name, action in (("Record Profile", self.save_profile), ("Spend ⅓ LP", self.fund_source), ("Commit Local Rail to Supply", self.commit_rail)):
             button = QPushButton(name)
             form.addRow(button)
             button.clicked.connect(action)
+        self.air_qm_supply = QPushButton("Reserve Air Quartermaster Lift…")
+        self.air_qm_supply.clicked.connect(self.open_air_qm_supply)
+        form.addRow(self.air_qm_supply)
         form.addRow(self.status)
         self.nation.setCurrentIndex(max(0, self.nation.findData(nationality_key(nation or ""))))
         self.nation.currentIndexChanged.connect(self.read_profile)
@@ -169,6 +184,7 @@ class SupplyProfileDialog(QDialog):
         for widget in (self.exception, self.objectives):
             self.form.setRowVisible(widget, bool(exception))
         self.form.setRowVisible(self.east_connected, exception == "east_prussia")
+        self.form.setRowVisible(self.mainland_rail_hex, exception == "east_prussia")
         self.form.setRowVisible(self.java_transfer, exception == "burma")
         self.form.setRowVisible(self.network_site, bool(exception))
         self.form.setRowVisible(self.general_rqm, system in ("qm", "exception"))
@@ -184,6 +200,8 @@ class SupplyProfileDialog(QDialog):
         self.objectives.setText(", ".join(self.view.mapped_hex_reference(tuple(site)) for site in row.get("objectives", ())))
         self.ruling.setText(row.get("ruling", ""))
         self.east_connected.setChecked(row.get("high_rail_connected", False))
+        mainland = row.get("mainland_rail_hex")
+        self.mainland_rail_hex.setText(self.view.mapped_hex_reference(tuple(mainland)) if mainland else "")
         self.java_transfer.setChecked(row.get("java_transfer") == 3)
         self.general_rqm.setChecked(row.get("general_rqm", False))
         text = f"Saved profile · {SYSTEMS[row['system']]}" if row else "Choose a source and record its scenario system."
@@ -194,16 +212,26 @@ class SupplyProfileDialog(QDialog):
             paid = [purpose for purpose in ("general", "offensive", "air", "naval") if (*key, purpose) in ledger.funding]
             lp, gsp = self.view.supply_stock(row["nation"], tuple(row["site"]), side=row["side"])
             text += f"\n{lp} LP thirds and {gsp} GSP available. Funded this Player Turn · {', '.join(paid) or 'none'}."
+            if mainland and (issue := exception_issue(self.view, row)):
+                text += f"\n{issue}"
         self.status.setText(text)
+        self.air_qm_supply.setVisible(row.get("system") in ("qm", "exception")
+                                      and self.view.movement_window()[2] in INITIAL)
         self.show_options()
 
     def save_profile(self):
-        self.run(lambda nation, site, ruling: record_profile(
-            self.view, nation, self.view.campaign_unit_side({"nationality": nation}), site, self.system.currentData(), ruling=ruling,
-            exception=self.exception.currentData() if self.system.currentData() == "exception" else None,
-            objectives=[supply_hex(self.view, part) for part in self.objectives.text().split(",") if part.strip()],
-            java_transfer=3 if self.java_transfer.isChecked() else None,
-            high_rail_connected=self.east_connected.isChecked(), general_rqm=self.general_rqm.isChecked()))
+        def save(nation, site, ruling):
+            system = self.system.currentData()
+            exception = self.exception.currentData() if system == "exception" else None
+            mainland = self.mainland_rail_hex.text().strip() if exception == "east_prussia" else ""
+            return record_profile(
+                self.view, nation, self.view.campaign_unit_side({"nationality": nation}), site, system, ruling=ruling,
+                exception=exception, objectives=[supply_hex(self.view, part) for part in self.objectives.text().split(",") if part.strip()],
+                java_transfer=3 if self.java_transfer.isChecked() else None,
+                high_rail_connected=self.east_connected.isChecked(), general_rqm=self.general_rqm.isChecked(),
+                mainland_rail_hex=supply_hex(self.view, mainland) if mainland else None)
+
+        self.run(save)
 
     def fund_source(self):
         self.run(lambda nation, site, ruling: fund(self.view, nation, site, self.purpose.currentData(), ruling))
@@ -215,6 +243,12 @@ class SupplyProfileDialog(QDialog):
             if self.system.currentData() == "exception"
             and self.network_site.text().strip() else None))
 
+    def open_air_qm_supply(self):
+        def open_reservations(nation, site, ruling):
+            AirQMPriorityDialog(self.view, nation, site, self, ruling=ruling).exec()
+
+        self.run(open_reservations)
+
     def run(self, action):
         try:
             action(self.nation.currentData(), supply_hex(self.view, self.site.text()), self.ruling.text())
@@ -222,6 +256,109 @@ class SupplyProfileDialog(QDialog):
             self.status.setText(str(error))
             return
         self.read_profile()
+
+
+class AirQMPriorityDialog(QDialog):
+    def __init__(self, view, nation, source, parent=None, *, ruling=""):
+        from game.air_qm_supply import AirQuartermasterSupply
+
+        super().__init__(parent)
+        self.setWindowTitle("Reserve Air Quartermaster Lift")
+        self.view, self.source = view, source
+        self.graph = SupplyGraph(view, None, site_nation=nation)
+        self.supply = AirQuartermasterSupply(self.graph)
+        self.marker, self.feeder = QComboBox(), QComboBox()
+        self.water_qm, self.water_link = QComboBox(), QLineEdit()
+        self.rail_gauge = QComboBox()
+        self.rail_receivers = QListWidget()
+        self.rail_receivers.setSelectionMode(QAbstractItemView.SelectionMode.MultiSelection)
+        self.rail_receivers.setMaximumHeight(100)
+        self.rail_gauge.addItem("No regional railway", None)
+        if rail := self.supply.regional_rail(profile_at(view, nation, source)):
+            for gauge in rail.gauges:
+                self.rail_gauge.addItem(gauge.title(), gauge)
+        self.water_link.setPlaceholderText("Printed hexes, comma-separated")
+        self.ruling, self.feedback = QLineEdit(ruling), QLabel()
+        self.feedback.setWordWrap(True)
+        self.post = QPushButton("Reserve Priority Lift")
+        form = QFormLayout(self)
+        form.addRow("Funded source", QLabel(view.mapped_hex_reference(source)))
+        form.addRow("Air Quartermaster", self.marker)
+        form.addRow("Regional railway gauge", self.rail_gauge)
+        form.addRow("Rail receivers (blank uses first QM)", self.rail_receivers)
+        self.form = form
+        form.setRowVisible(self.rail_gauge, self.rail_gauge.count() > 1)
+        form.addRow("River QM for non-river stretch", self.water_qm)
+        form.addRow("Reviewed non-river stretch", self.water_link)
+        form.addRow("Upstream Quartermaster chain", self.feeder)
+        form.addRow("Reviewed connection", self.ruling)
+        form.addRow(self.feedback)
+        form.addRow(self.post)
+        for uid, unit in view.units.items():
+            if (element := self.graph.element(uid)) and element[0] == "aqm" and "assigned_lift" in element[2] and self.graph.operational(element):
+                self.marker.addItem(unit["name"], uid)
+        self.water_qm.addItem("None", None)
+        for uid, role in self.graph.relays().items():
+            if role == "rqm" and self.graph.operational(self.graph.element(uid)):
+                self.water_qm.addItem(self.view.units[uid]["name"], uid)
+            if role in ("qm", "rqm", "aqm") and self.graph.operational(self.graph.element(uid)):
+                item = QListWidgetItem(self.view.units[uid]["name"], self.rail_receivers)
+                item.setData(Qt.ItemDataRole.UserRole, uid)
+        form.setRowVisible(self.water_qm, self.water_qm.count() > 1)
+        form.setRowVisible(self.water_link, self.water_qm.count() > 1)
+        self.marker.currentIndexChanged.connect(self.refresh_feeders)
+        self.rail_gauge.currentIndexChanged.connect(self.refresh_feeders)
+        self.rail_receivers.itemSelectionChanged.connect(self.refresh_feeders)
+        self.water_qm.currentIndexChanged.connect(self.refresh_feeders)
+        self.water_link.editingFinished.connect(self.refresh_feeders)
+        self.ruling.editingFinished.connect(self.refresh_feeders)
+        self.post.clicked.connect(self.record)
+        self.refresh_feeders()
+
+    def refresh_feeders(self):
+        selected = self.feeder.currentData()
+        self.feeder.clear()
+        gauge = self.rail_gauge.currentData()
+        self.form.setRowVisible(self.rail_receivers, gauge is not None)
+        try:
+            crossing = self.reviewed_crossing()
+        except ValueError as error:
+            self.post.setEnabled(False)
+            self.feedback.setText(str(error))
+            return
+        if marker := self.marker.currentData():
+            site = self.view.units[marker]["hex_key"]
+            for chain in self.supply.potential_chains(site, self.source, crossing=crossing, ruling=self.ruling.text(),
+                                                      rail_gauge=gauge, rail_to=self.selected_rail_receivers(), marker=marker):
+                groups = self.supply.feeder_groups(chain)
+                names = [" + ".join(self.view.units[uid]["name"] for uid in group) for group in groups]
+                self.feeder.addItem(" → ".join(names), chain)
+                if chain == selected:
+                    self.feeder.setCurrentIndex(self.feeder.count() - 1)
+        self.post.setEnabled(bool(self.feeder.count()))
+        self.feedback.setText("The reservation covers the operating Air Quartermaster within the chain's weakest link."
+                              if self.feeder.count() else "No reviewed feeder chain connects this terminal and airbase.")
+
+    def reviewed_crossing(self):
+        return reviewed_river_crossing(self.view, self.water_qm.currentData(), self.water_link.text())
+
+    def selected_rail_receivers(self):
+        if self.rail_gauge.currentData() is None:
+            return None
+        return {item.data(Qt.ItemDataRole.UserRole) for item in self.rail_receivers.selectedItems()} or None
+
+    def record(self):
+        try:
+            chain = self.feeder.currentData()
+            if not chain:
+                raise ValueError("Choose a reviewed feeder chain.")
+            self.supply.record(self.marker.currentData(), self.source, chain[-1], self.ruling.text(), upstream=chain[:-1],
+                               crossing=self.reviewed_crossing(), rail_gauge=self.rail_gauge.currentData(),
+                               rail_to=self.selected_rail_receivers())
+        except ValueError as error:
+            self.feedback.setText(str(error))
+            return
+        self.accept()
 
 
 class SupplyRouteDialog(QDialog):
@@ -237,6 +374,10 @@ class SupplyRouteDialog(QDialog):
         self.last_inputs = None
         form = self.form = QFormLayout(self)
         self.mode, self.element, self.special_qm = QComboBox(), QComboBox(), QComboBox()
+        self.air_qm_range = QComboBox()
+        for band in ("Normal", "Extended", "Long"):
+            self.air_qm_range.addItem(band, band)
+        self.air_qm_range.setToolTip("Review the assigned transports before choosing a range beyond the printed radius.")
         self.origin, self.national, self.endpoint, self.evidence = (QLineEdit() for _ in range(4))
         self.water_link = QLineEdit()
         self.water_link.setPlaceholderText("Printed hexes in travel order, separated by commas")
@@ -244,6 +385,7 @@ class SupplyRouteDialog(QDialog):
         self.elements, self.report = QListWidget(), QPlainTextEdit()
         self.army_as_corps = QCheckBox("Final Army HQ serves as a Corps HQ (15.D.1.a)")
         self.add_via_rail = QCheckBox("Reach this element by a regional RSR (15.M.1.b)")
+        self.continue_air_qm = QCheckBox("Confirm continuing Air Quartermaster support at E2")
         self.elements.setMaximumHeight(96)
         self.report.setReadOnly(True)
         for label, mode in (("Continental MSR chain", "msr"), ("Motorised QM chain", "qmsr"),
@@ -255,6 +397,7 @@ class SupplyRouteDialog(QDialog):
             self.mode.addItem(label, mode)
         for label, widget in (("Route", self.mode), ("Origin hex", self.origin), ("National source for ST, or LOS origin", self.national),
                               ("Rail head, serviced port, or airbase", self.endpoint), ("River or Air QM", self.special_qm),
+                              ("Maximum Air QM range", self.air_qm_range),
                               ("Logistics counter", self.element),
                               ("Route elements in order", self.elements), ("Rule, authority and operating evidence", self.evidence)):
             form.addRow(label, widget)
@@ -269,6 +412,7 @@ class SupplyRouteDialog(QDialog):
             form.addRow(widget)
         form.insertRow(form.indexOf(self.add), self.army_as_corps)
         form.insertRow(form.indexOf(self.add), self.add_via_rail)
+        form.insertRow(form.indexOf(self.add), self.continue_air_qm)
         form.insertRow(form.indexOf(self.add), "Optional reviewed sea or lake stretch (15.L.3)", self.water_link)
         self.add.clicked.connect(self.add_element)
         remove.clicked.connect(self.remove_element)
@@ -276,7 +420,9 @@ class SupplyRouteDialog(QDialog):
         self.use.clicked.connect(self.accept)
         self.post.clicked.connect(self.post_trace)
         self.special_qm.currentIndexChanged.connect(self.invalidate)
+        self.air_qm_range.currentIndexChanged.connect(self.invalidate)
         self.army_as_corps.toggled.connect(self.invalidate)
+        self.continue_air_qm.toggled.connect(self.invalidate)
         self.mode.currentIndexChanged.connect(self.refresh_mode)
         for field in (self.origin, self.national, self.endpoint, self.evidence, self.water_link):
             field.textChanged.connect(self.invalidate)
@@ -289,6 +435,10 @@ class SupplyRouteDialog(QDialog):
 
     def refresh_mode(self, *_):
         self.mode_id = self.mode.currentData()
+        self.continue_air_qm.setChecked(False)
+        self.form.setRowVisible(self.continue_air_qm,
+                                self.mode_id == "asr" and self.status == "General" and self.recording
+                                and self.view.ground_supply_status(self.view.units[self.model.uid]) == "E2")
         self.form.setRowVisible(self.water_link, self.mode_id in ("rvsr", "mixed"))
         self.route.clear()
         self.rail_to.clear()
@@ -306,6 +456,7 @@ class SupplyRouteDialog(QDialog):
         self.add.setEnabled(bool(self.element.count()))
         self.form.setRowVisible(self.endpoint, self.mode_id.startswith("rsr") or self.mode_id in ("los", "asr", "rvsr", "overseas_ferry"))
         self.form.setRowVisible(self.special_qm, self.mode_id in ("asr", "rvsr", "mixed"))
+        self.form.setRowVisible(self.air_qm_range, self.mode_id in ("asr", "mixed"))
         self.army_as_corps.setChecked(False)
         self.form.setRowVisible(self.army_as_corps, self.mode_id in ("qmsr", "rvsr", "mixed"))
         self.add_via_rail.setChecked(False)
@@ -354,6 +505,10 @@ class SupplyRouteDialog(QDialog):
                            special=self.route if self.mode_id == "los" else (),
                            army_as_corps=relays[-1] if relays and self.army_as_corps.isChecked() else None,
                            rail_to=tuple(self.rail_to))
+            if self.mode_id in ("asr", "mixed"):
+                options["air_qm_range"] = self.air_qm_range.currentData()
+            if self.continue_air_qm.isChecked():
+                options["continue_air_qm"] = True
             if self.mode_id in ("rvsr", "mixed") and self.water_link.text().strip():
                 options["water_link"] = tuple(supply_hex(self.view, ref) for ref in self.water_link.text().split(","))
             self.last_inputs = ((origin, self.mode_id, relays), options)

@@ -34,10 +34,10 @@ def field_contribution(level, other_equivalent):
     return min(level, 4 - other_equivalent)
 
 
-def construction_rate(base, *, severe=False, mud=False, optional_frozen=False):
+def construction_rate(base, *, severe=False, mud=False, freezing=False):
     if base <= 0:
         raise ValueError("Enter a positive MP construction rate.")
-    return base * (2 if severe else 1) * (2 if mud else 1) * (4 if optional_frozen else 1)
+    return base * (2 if severe else 1) * (2 if mud else 1) * (4 if freezing else 1)
 
 
 class FieldFortificationLedger:

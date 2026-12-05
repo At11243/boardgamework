@@ -9,7 +9,7 @@ from rules.sides import nationality_key
 HEAVY_AA_MODE = "heavy_aa_mode"
 ORGANIC_AA_DESTROYED = "organic_aa_destroyed"
 AA_CHARGES = 4
-AA_MISSIONS = {"cas", "carpet", "operational", "strategic", "naval_bombing", "naval_torpedo", "bai", "sea_bai"}
+AA_MISSIONS = {"cas", "carpet", "operational", "strategic", "naval_bombing", "naval_torpedo", "bai", "sea_bai", "bridge"}
 ORGANIC_NATIONS = ("western", "soviet", "minor_axis", "italy", "germany", "neutral")
 # Facility rows are cumulative with settlements and ports. Dockyard values
 # are the parenthetical entries in the Naval Base (Dockyard) chart row.
@@ -180,8 +180,8 @@ def validate_aa_fire(record, mission_ids, *, fired=True):
             raise ValueError("Record one reviewed AA rating per source.")
         ids.add(source["id"])
         for field in ("static", "german_radar_area"):
-            if field in source and (record["mission"] not in ("bai", "sea_bai") or type(source[field]) is not bool):
-                raise ValueError("Record local radar evidence only for AA spread across an interdiction zone.")
+            if field in source and (record["mission"] not in ("bai", "sea_bai", "bridge") or type(source[field]) is not bool):
+                raise ValueError("Record local radar evidence only for missions with multiple firing sites.")
         if source["class"] == "ship":
             if record["mission"] == "sea_bai":
                 raise ValueError("Only land batteries count against sea-zone interdiction.")

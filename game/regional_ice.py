@@ -2,7 +2,7 @@
 
 from rules.sea_ice import (FULL_ICE, REGIONAL_ICE_NAMES, seasonal_ice_allowance,
                            seasonal_ice_dice, seasonal_ice_eligibility)
-from rules.weather import parse_climate_zone_parts
+from rules.weather import hex_weather_status, parse_climate_zone_parts
 from maps.mapping_fields import inland_water
 
 ROLL = "regional_ice_roll"
@@ -40,7 +40,17 @@ def season(region, year, month):
     return year if month >= (10 if region == "arctic" else 11) else year - 1
 
 
-def regional_timing(entries, turn, region, direction, climate, arctic_entry_confirmed):
+def local_boundary_weather(turn, climate):
+    # R16a 3.A.7–8.a (printed p14 / PDF p16) and 3.B.5.c–d (printed p17 / PDF p19).
+    result = hex_weather_status({"weather_zone": climate}, turn["weather_state"])
+    if result["status"] != "allowed":
+        raise ValueError(result["explanation"])
+    weather = result["value"]
+    return {key: weather[key] for key in ("subzone", "temperature", "snow")}
+
+
+def regional_timing(entries, turn, region, direction, climate, arctic_entry_confirmed, *,
+                    boundary_weather=None, arctic_entry=None):
     if not turn["at_game_turn_start"] or not turn["weather_determined"]:
         raise ValueError("Resolve regional sea ice after the Game Turn weather roll, before the first Player Turn.")
     prior = [entry["payload"] for entry in entries if entry["kind"] == ROLL and entry["payload"]["region"] == region]
@@ -50,27 +60,41 @@ def regional_timing(entries, turn, region, direction, climate, arctic_entry_conf
     directions = {row["direction"] for row in prior if row["season"] == this_season}
     zone, _ = parse_climate_zone_parts(climate)
     weather = turn["weather_state"]["zones"].get(zone, {})
+    # Older rolls replay the parent-zone check used when they were recorded.
+    if boundary_weather is not None:
+        if region != "arctic" or boundary_weather != local_boundary_weather(turn, climate):
+            raise ValueError("Recorded Arctic boundary weather must match the turn's local weather.")
+        weather = boundary_weather
     seasonal_ice_eligibility(region, direction, turn["month"], turn["half"], weather,
                              previously_advanced="advance" in directions, previously_retreated="retreat" in directions,
-                             arctic_entry_confirmed=arctic_entry_confirmed)
+                             arctic_entry_confirmed=arctic_entry_confirmed, arctic_entry=arctic_entry)
     if direction == "retreat" and not regional_markers(entries).get(region):
         raise ValueError("This region has no recorded sea ice markers to remove.")
     return this_season
 
 
-def roll_regional_ice(view, region, direction, climate, ruling, *, arctic_entry_confirmed=False, manual_faces=None):
+def roll_regional_ice(view, region, direction, climate, ruling, *, arctic_entry=None,
+                      arctic_entry_confirmed=False, manual_faces=None):
     from game.action_history import append_event
 
     if not view.board_records or view.history_blocked() or not ruling.strip():
         raise ValueError("Finish the active action and record the source for the printed sea ice boundary.")
     turn = view.turn_state
-    this_season = regional_timing(regional_entries(view), turn, region, direction, climate, arctic_entry_confirmed)
+    if region == "arctic" and direction == "advance" and arctic_entry not in ("on_map", "off_map"):
+        raise ValueError("Choose the reviewed Arctic advance boundary.")
+    boundary_weather = local_boundary_weather(turn, climate) if region == "arctic" and turn["weather_determined"] else None
+    this_season = regional_timing(regional_entries(view), turn, region, direction, climate, arctic_entry_confirmed,
+                                  boundary_weather=boundary_weather, arctic_entry=arctic_entry)
     roll = view.dice_service.roll(seasonal_ice_dice(region), manual_faces=manual_faces,
                                  purpose=f"{REGIONAL_ICE_NAMES[region]} sea ice {direction}")
     count, unit = seasonal_ice_allowance(region, direction, turn["month"], roll["value"])
     row = {"region": region, "direction": direction, "climate": climate.strip().upper(), "season": this_season,
            "game_turn": turn["game_turn"], "turn": turn, "roll": roll, "allowance": count, "unit": unit,
            "arctic_entry_confirmed": arctic_entry_confirmed, "ruling": ruling.strip()}
+    if boundary_weather is not None:
+        row["boundary_weather"] = boundary_weather
+    if arctic_entry is not None:
+        row["arctic_entry"] = arctic_entry
     append_event(view.action_history, ROLL, row, f"{REGIONAL_ICE_NAMES[region]} sea ice {direction} · {count} {unit}")
     view.history_changed.emit()
     return row

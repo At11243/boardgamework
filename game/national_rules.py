@@ -3,12 +3,15 @@
 from collections import defaultdict
 from fractions import Fraction
 
+from counters.counter_faces import identified_face
 from game.action_history import append_event
+from game.ground_special_effects import active_kind
 from game.national_supply import reviewed_supply_rail_use
 from game.rail_work import RailNetwork
 from game.swedish_supply_data import HAPARANDA, TORNIO, TORNIO_RAIL_TYPE
 from rules.foundations import to_fraction
 from rules.movement import classify_campaign_movement
+from rules.national_defection import FINNISH_NAMES
 from rules.national_operations import (
     LENINGRAD_CORE, LENINGRAD_OUTCOME, NATIONAL_OPERATION_RULES, army_fuel_outcome,
     validate_national_operation_history, withdrawal_outcome,
@@ -28,6 +31,46 @@ _WEST_POLISH_HEXES = {("Map 8", "FB-OF", 23, 40), ("Map 8", "FB-OF", 22, 40)}
 
 def active_history(view):
     return view.action_history["entries"][:view.action_history["cursor"]]
+
+
+def finnish_leader_defence_cev(view, recipient, side, definitions):
+    """Finnish field command, R16a 17.C.3.x (p144 / PDF p146) and UICFB p2."""
+    site = recipient["hex_key"]
+    nearby = {site, *(key for key, _ in view.movement_neighbors(site, {}))}
+    corps_sites, army_sites, leaders = set(), set(), {}
+    for unit in view.units.values():
+        position = unit["hex_key"]
+        if position is None or unit.get("entrained") or unit.get("naval_cargo") or unit.get("mission"):
+            continue
+        definition = definitions.get(unit["type_id"], {})
+        if (definition.get("review_status") != "Verified" or nationality_key(definition.get("nationality") or "") not in FINNISH_NAMES
+                or view.campaign_unit_side(definition, unit) != side):
+            continue
+        if definition.get("counter_category") == "Commander":
+            key = {"vassal:133:237880": "Mannerheim", "vassal:133:237881": "Siilasvuo"}.get(unit["type_id"])
+            if not key:
+                continue
+            try:
+                face = identified_face(unit, unit.get("face_assignment") or definition, view.counter_project_dir)
+                value = to_fraction(definition.get("commander", {}).get(face, {}).get("defense_cev"))
+            except ValueError:
+                continue
+            if value:
+                leaders[key] = position, value
+        else:
+            kind = active_kind(definition, view.effective_unit_face(unit)) or ""
+            if kind.endswith("Corps HQ"):
+                corps_sites.add(position)
+            elif kind.endswith("Army HQ"):
+                army_sites.add(position)
+    bonuses = {}
+    if (commander := leaders.get("Siilasvuo")) and commander[0] in corps_sites & nearby:
+        bonuses["Siilasvuo"] = commander[1]
+    if (marshal := leaders.get("Mannerheim")) and marshal[0] in army_sites | corps_sites:
+        trace = view.trace_registered_supply(recipient["unit_id"])
+        if trace.found and marshal[0] in trace.loc_path:
+            bonuses["Mannerheim"] = marshal[1]
+    return bonuses
 
 
 def _date(view):

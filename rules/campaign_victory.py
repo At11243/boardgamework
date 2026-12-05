@@ -6,6 +6,7 @@ from rules.foundations import to_fraction
 
 
 VICTORY_EVENT = "barbarossa_victory"
+SUPPLY_TERMINAL_CAPTURE = "supply_terminal_capture"
 VICTORY_FIRST = (1941, 6, 2)
 VICTORY_LAST = (1943, 6, 2)
 AGREED_WINNERS = {"axis": "Agreed Axis victory", "allied": "Agreed Allied victory", "draw": "Agreed draw"}

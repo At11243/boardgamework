@@ -225,6 +225,20 @@ class TerminalSupplyTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Offensive Supply Corps HQ limit"):
             overseas.assign(window, "st", army="army", corps="three", army_limit=1, offensive=True, offensive_corps_limit=2)
 
+        continental = DistributionLedger()
+        for index in range(4):
+            continental.assign(window, "st", army="army", corps=f"corps{index}")
+        with self.assertRaisesRegex(ValueError, "at most four Corps HQs"):
+            continental.assign(window, "st", army="army", corps="fifth")
+
+        recipients = DistributionLedger()
+        for index in range(4):
+            recipients.assign(window, "st", army="army", corps="corps", offensive=True,
+                              recipient=("Map 5", "HP-A", 10, index))
+        with self.assertRaisesRegex(ValueError, "at most four hexes"):
+            recipients.assign(window, "st", army="army", corps="corps", offensive=True,
+                              recipient=("Map 5", "HP-A", 10, 4))
+
         group = {"kind": "supply_logistics", "payload": {
             "army_group_id": "front", "army_group_role": "front", "terminal_id": "st", "player_turn": [4, 0]}}
         loss = {"kind": "combat_losses", "payload": {
@@ -376,9 +390,22 @@ class DirectSupplyTests(unittest.TestCase):
         self.assertEqual(msr_step_cost(["Clear"], "G", "C", river, []), (4, ""))
         self.assertIsNone(msr_step_cost(["Clear"], "G", "C", river, ["Tarmac Road"])[0])
         self.assertEqual(msr_step_cost(["Clear"], "G", "C", river, ["Tarmac Road"], bridged=True), (1, ""))
+        self.assertEqual(msr_step_cost(["Swamp"], "P", "C", river, [], flooding=True, flooded_river=True),
+                         (Fraction(11), ""))
+        self.assertEqual(msr_step_cost(["Swamp"], "P", "C", river, ["Tarmac Road"], bridged=True,
+                                       flooding=True, flooded_river=True), (1, ""))
+        self.assertEqual(msr_step_cost(["Swamp"], "P", "C", river, ["Metalled Road"], bridged=True,
+                                       flooding=True, flooded_river=True, passing_zoi="Reduced"),
+                         (Fraction(9, 2), ""))
         wadi = {**OPEN, "waterway": "Wadi"}
         self.assertEqual(msr_step_cost(["Desert"], "G", "C", wadi, []), (Fraction(7, 2), ""))
         self.assertEqual(msr_step_cost(["Woods", "Hills"], "G", "C", OPEN, []), (2, ""))
+        self.assertEqual(msr_step_cost(["Woods"], "G", "C", OPEN, [], arctic=True), (4, ""))
+        self.assertEqual(msr_step_cost(["Woods"], "G", "C", OPEN, ["Track"], arctic=True), (1, ""))
+        self.assertEqual(msr_step_cost(["Woods"], "P", "C", OPEN, ["Track"], arctic=True), (6, ""))
+        self.assertEqual(msr_step_cost(["Clear"], "G", "F", OPEN, [], arctic=True), (1, ""))
+        self.assertEqual(msr_step_cost(["Steppe"], "G", "F", OPEN, [], arctic=True), (Fraction(3, 2), ""))
+        self.assertEqual(msr_step_cost(["Woods"], "G", "C", river, [], arctic=True), (7, ""))
         self.assertEqual(msr_step_cost(["Lakes"], "G", "F", OPEN, [], frozen_tier=2), (1, ""))
 
     def test_rsr_freezing_budget_and_own_zoi_gate(self):

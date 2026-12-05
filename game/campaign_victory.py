@@ -2,11 +2,12 @@
 
 from fractions import Fraction
 
-from game.action_history import append_event, ownership_changes
+from game.action_history import append_event, counter_changes, ownership_changes, terminal_capture_available
 from game.soviet_recovery import MOSCOW_HEXES
 from game.victory_awards import automatic_awards
 from maps.mapping_fields import details_component_verified, terrain_component_verified
-from rules.barbarossa_victory import (AGREED_WINNERS, REVIEWED_CAPTURE_BONUSES, VICTORY_EVENT, VICTORY_LAST, VP_BONUSES,
+from rules.campaign_victory import (AGREED_WINNERS, REVIEWED_CAPTURE_BONUSES, SUPPLY_TERMINAL_CAPTURE, VICTORY_EVENT,
+                                     VICTORY_LAST, VP_BONUSES,
                                      victory_award, victory_date, victory_level)
 from rules.national_surrender import NATIONAL_SURRENDER
 from rules.foundations import to_fraction
@@ -107,6 +108,8 @@ def capture_bonus_rows(view, entries, campaign, owner_at_end):
             owners = set(state.values())
             for change in changes:
                 state[tuple(change["key"])] = change["before"]
+            if entry["kind"] == "hex_ownership":
+                continue
             if len(owners) == 1:
                 side = owners.pop()
                 opponent = {"axis": "allied", "allied": "axis"}.get(side)
@@ -116,6 +119,35 @@ def capture_bonus_rows(view, entries, campaign, owner_at_end):
 
 def date_for(view):
     return [view.turn_state[key] for key in ("year", "month", "half")]
+
+
+def capturable_terminals(view):
+    from rules.port_capture import port_capture
+    from rules.terminal_supply import TERMINAL_QM_CARRIAGE, terminal_faces
+
+    site = view.selected_hex_key
+    entries = active_entries(view)
+    capture = port_capture(entries, site)
+    if not capture or view.hexes.get(site, {}).get("owner_side") != capture[1]:
+        return {}
+    definitions = view.load_unit_definitions_lookup()
+    source = next(entry for entry in entries if entry["action_id"] == capture[0])
+    removed = {change["unit_id"]: change["before"] for change in counter_changes(source)
+               if change["before"] and change["before"].get("hex_key") in (site, list(site))
+               and change["after"] is None}
+    eligible = {}
+    for uid, unit in {**removed, **view.units}.items():
+        if (unit["hex_key"] not in (site, list(site)) or unit.get("entrained") or unit.get("terminal_transit")
+                or unit.get(TERMINAL_QM_CARRIAGE)):
+            continue
+        definition = definitions.get(unit["type_id"], {})
+        faces = terminal_faces(definition)
+        opponent = "allied" if capture[1] == "axis" else "axis"
+        if (view.effective_unit_face(unit) in faces.values()
+                and view.campaign_unit_side(definition, unit) == opponent
+                and terminal_capture_available(entries, uid, capture[0])):
+            eligible[uid] = unit, capture
+    return eligible
 
 
 def current_score(view):
@@ -142,10 +174,12 @@ def current_score(view):
 
     totals = {"axis": Fraction(0), "allied": Fraction(0)}
     open_items, score_lines = [], []
-    by_site = {}
-    for entry in campaign:
-        for change in ownership_changes(entry):
-            by_site.setdefault(tuple(change["key"]), []).append((entry["action_id"], change["before"], change["after"]))
+    liberated_sites = {
+        tuple(change["key"])
+        for entry in campaign if entry["kind"] != "hex_ownership"
+        for change in ownership_changes(entry)
+        if change["before"] == "axis" and change["after"] == "allied"
+    }
     for name, sites, kind in objective_rows(view).values():
         owners = {owner_at_end(site) for site in sites}
         if None in owners:
@@ -159,7 +193,7 @@ def current_score(view):
         worth = 0
         if side == "axis":
             worth = 60 if kind == "named" and (name.casefold() != "stalingrad" or year >= 1942) else 30 if kind != "named" else 0
-        elif any(any(old == "axis" and new == "allied" for _, old, new in by_site.get(site, ())) for site in sites):
+        elif liberated_sites.intersection(sites):
             worth = 35
         totals[side] += worth
         score_lines.append((name, side.title(), worth))
@@ -197,7 +231,8 @@ def current_score(view):
 
 
 def record_victory(view, operation, *, ruling, confirmed, name="", sites=(), kind="", category="", side="", quantity=None,
-                   reference="", award_date=None, agreed_winner=None, terms="", axis_accept=False, allied_accept=False):
+                   reference="", award_date=None, agreed_winner=None, terms="", axis_accept=False, allied_accept=False,
+                   supply_source=None, supply_nation="soviet union", terminal_id=None):
     if not view.board_records or view.history_blocked() or not confirmed or not ruling.strip():
         raise ValueError("Confirm the standalone campaign scoring evidence.")
     entries = active_entries(view)
@@ -205,6 +240,21 @@ def record_victory(view, operation, *, ruling, confirmed, name="", sites=(), kin
         raise ValueError("Undo the recorded final score before revising the victory ledger.")
     date = date_for(view)
     row = {"operation": operation, "window": view.movement_window(), "date": date, "ruling": ruling.strip()}
+    if operation == "capture_terminal":
+        target = capturable_terminals(view).get(terminal_id)
+        if not target:
+            raise ValueError("Choose an opposing stationary Supply Terminal in a hex captured in play.")
+        unit, (capture_id, owner, _) = target
+        changes = [{"unit_id": terminal_id, "before": unit, "after": None}] if terminal_id in view.units else []
+        row.update(side=owner, site=list(unit["hex_key"]), capture_id=capture_id,
+                   points=str(victory_award("capture_st_qm", owner, date, 1)),
+                   terminal=unit, counter_changes=changes)
+        append_event(view.action_history, SUPPLY_TERMINAL_CAPTURE, row,
+                     f"Captured Supply Terminal · {unit['name']} · {row['points']} VP")
+        view.apply_combat_counter_snapshots(row["counter_changes"], "after", {})
+        view.stack_changed.emit()
+        view.history_changed.emit()
+        return row
     if operation == "objective":
         name = name.strip()
         prior = objective_rows(view)
@@ -227,6 +277,33 @@ def record_victory(view, operation, *, ruling, confirmed, name="", sites=(), kin
         if not row["objectives"]:
             raise ValueError("There are no new verified major cities or qualifying ports with recorded ownership.")
         title = f"Reviewed scoring objectives · {len(row['objectives'])} cities or ports"
+    elif operation in ("review_volga", "cut_volga"):
+        from game.volga_victory import record_volga_review
+
+        title = record_volga_review(view, entries, row, side, sites)
+    elif operation in ("isolate_city", "reopen_city"):
+        from game.great_city_supply import city_has_known_los, city_supply_loc, great_city_footprint, pending_city_isolation
+        from rules.sides import nationality_key
+
+        site = view.selected_hex_key
+        city, footprint = great_city_footprint(view, site)
+        pending = pending_city_isolation(entries, city, footprint)
+        row.update(side="allied", name=city, site=list(site), sites=[list(key) for key in footprint])
+        if operation == "isolate_city":
+            if pending:
+                raise ValueError("This Great City already has an active isolation finding.")
+            if city_has_known_los(view, footprint):
+                raise ValueError("A verified Line of Supply still reaches this Great City.")
+            title = f"Reviewed isolation · {city}"
+        else:
+            if not pending:
+                raise ValueError("Record the city's isolation before crediting a reopened supply line.")
+            if supply_source is None or not supply_nation:
+                raise ValueError("Choose the Allied National Supply Source that now serves the Great City.")
+            supply = city_supply_loc(view, site, nationality_key(supply_nation), view.canonical_hex_key(supply_source))
+            row.update(isolation_id=pending["action_id"], supply=supply,
+                       points=str(victory_award("reopen_great_city", "allied", date, 1)))
+            title = f"Reopened Great City supply · {city} · {row['points']} VP"
     elif operation == "award":
         reference = reference.strip()
         if award_date:

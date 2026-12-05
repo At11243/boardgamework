@@ -7,10 +7,11 @@ from heapq import heappop, heappush
 from math import ceil
 
 from rules.foundations import to_fraction
-from rules.engineering import BRIDGE_OPERATIONS, BRIDGE_SABOTAGE, ENGINEERING_EVENT, IMMEDIATE_BRIDGE_OPERATIONS
+from rules.engineering import (BRIDGE_OPERATIONS, BRIDGE_SABOTAGE, ENGINEERING_EVENT, IMMEDIATE_BRIDGE_OPERATIONS,
+                               bridge_bombing_record)
 from rules.infrastructure_strike import is_yard_strike
 from rules.naval_gunfire import recorded_bombardments
-from rules.rail_capacity import CAPACITY_EVENT, SOVIET_FACTORY_EVACUATION, SOVIET_RAIL_CAPTURE, SOVIET_RAIL_TRANSFER
+from rules.rail_capacity import CAPACITY_EVENT, INVADED_RAIL_NETWORK, INVADED_RAIL_YARD, SOVIET_FACTORY_EVACUATION, SOVIET_RAIL_CAPTURE, SOVIET_RAIL_TRANSFER
 
 
 RAIL_TYPES = {
@@ -18,7 +19,7 @@ RAIL_TYPES = {
     "Broad Gauge High Cap RR": (0, "broad"), "Broad Gauge Low Cap RR": (1, "broad"),
 }
 GAUGES = ("standard", "broad", "narrow", "meter", "cape")
-RAIL_EVENTS = ("rail_work", "rail_move", CAPACITY_EVENT, SOVIET_RAIL_CAPTURE, SOVIET_RAIL_TRANSFER, SOVIET_FACTORY_EVACUATION)
+RAIL_EVENTS = ("rail_work", "rail_move", CAPACITY_EVENT, INVADED_RAIL_NETWORK, INVADED_RAIL_YARD, SOVIET_RAIL_CAPTURE, SOVIET_RAIL_TRANSFER, SOVIET_FACTORY_EVACUATION)
 BRIDGE_RULINGS = {
     "intact": "Roadbed and rail crossing confirmed operational",
     "partial": "Major bridge partly damaged (rail movement uses low-capacity cost)",
@@ -119,12 +120,15 @@ class RailState:
                 self.yard_breaks.add(tuple(payload["site"]))
             if kind == "yard_repair" and tuple(payload["window"][:2]) == player_window(turn):
                 self.yard_breaks.discard(tuple(payload["site"]))
+            bridge = bridge_bombing_record(kind, payload)
             if (kind == ENGINEERING_EVENT and payload["operation"] in BRIDGE_OPERATIONS
                     and (payload["operation"] != BRIDGE_SABOTAGE or payload["success"])):
-                edge = frozenset((tuple(payload["site"]), tuple(payload["end"])))
-                self.bridge_works[edge] = payload
-                for line in payload["rail_lines"]:
-                    self.bridges[rail_segment(tuple(payload["site"]), tuple(payload["end"]), line)] = payload
+                bridge = payload
+            if bridge:
+                site, end = tuple(bridge["site"]), tuple(bridge["end"])
+                self.bridge_works[frozenset((site, end))] = bridge
+                for line in bridge["rail_lines"]:
+                    self.bridges[rail_segment(site, end, line)] = bridge
             if kind != "rail_work":
                 continue
             operation = payload["operation"]

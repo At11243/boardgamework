@@ -12,11 +12,36 @@ AIRBASE_SUPPLY_REDUCTIONS = {"in_supply": 0, "continental_overextended": 0,
 AIRPORT_CAPACITY = {"Great City": 6, "Major City": 6, "Small City": 3, "Large Town": 1}
 
 
+def unbracketed_code_t(code):
+    """R16a 5.B.4.q. A bracketed (T) is eligible for BAI."""
+    return "T" in (code or "").upper().replace(" ", "").replace("(T)", "")
+
+
 def basing_facilities(state):
     strip = int(bool(state.get("strip")))
     fields = state.get("field_capacity", 0)
     return {name for name, capacity in (("airstrip", strip), ("airfield", fields),
                                         ("permanent", state["capacity"] - strip - fields)) if capacity > 0}
+
+
+# R16a 3.A.8.d.iii.3, printed p15 / PDF p17. Use a site review for unclassified areas.
+MUD_DEVELOPED = frozenset(("germany", "austria", "czechoslovakia", "bohemia and moravia", "denmark", "norway",
+                           "sweden", "netherlands", "belgium", "france", "luxembourg", "united kingdom",
+                           "switzerland", "ireland"))
+MUD_OUTSIDE = frozenset(("finland", "soviet union", "ussr", "poland", "hungary", "romania", "bulgaria",
+                         "croatia", "yugoslavia", "serbia", "greece", "albania", "turkey", "iran", "iraq", "syria",
+                         "estonia", "latvia", "lithuania", "spain", "portugal"))
+
+
+def muddy_runway_capacity(capacity, city, fields, strip):
+    """Capacity lost by facility category on a site subject to mud closure."""
+    airport = capacity - sum(fields) - int(strip)
+    closed = {}
+    if airport and city not in ("Major City", "Great City"):
+        closed["permanent"] = airport
+    if small_fields := sum(size for size in fields if size < 6):
+        closed["airfield"] = small_fields
+    return closed
 
 
 def airbase_loss_disposition(row, uid):
@@ -36,6 +61,7 @@ def remove_airbase_capacity(state, *, field_capacity=0, strip=False):
     else:
         after.pop("field_capacity", None)
         after.pop("constructed_fields", None)
+        after.pop("mud_field_sizes", None)
         after.pop("restricted_capacity", None)
     if not capacity:
         after["removed"] = True

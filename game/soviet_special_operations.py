@@ -4,10 +4,13 @@ from counters.counter_faces import face_pixmap
 from game.action_history import append_event
 from game.combat_retreat import CombatRetreatPlan
 from game.ground_special_effects import active_kind
+from maps.mapping_fields import details_component_verified, verified_arrival_land
 from rules.movement import classify_campaign_movement, ground_unit_is_commando
 from rules.partisans import is_soviet_partisan
 from rules.ground_reconnaissance import GROUND_RECCE
-from rules.soviet_special_units import SOVIET_SPECIAL_ACTION, is_dovator, is_omsbon, verified_soviet_ground
+from rules.sides import nationality_key
+from rules.soviet_special_units import (SAPPER_ARMIES, SPECIAL_FORCES_STRANDED, SOVIET_NAMES, SOVIET_SPECIAL_ACTION,
+                                       is_dovator, is_omsbon, verified_soviet_ground)
 from rules.turn_sequence import pending_ground_attacks, phasing_side
 from rules.foundations import effective_option
 from rules.airborne import ground_airborne_markings, landing_disrupted
@@ -19,6 +22,84 @@ def soviet_partisan(view, unit, definition):
 
 def special_forces(view, unit, definition):
     return ground_unit_is_commando(*ground_airborne_markings(definition, view.effective_unit_face(unit)))
+
+
+def require_sapper_city_proximity(view, phase):
+    """The February II Sapper Armies must end movement by a Soviet city (Soviet OB p47)."""
+    if phase not in ("movement_ground_and_air", "reaction_movement", "pursuit_movement"):
+        return
+    window = view.movement_window()
+    sapper_moves = [unit for unit in view.units.values() if unit["type_id"] in SAPPER_ARMIES and unit["hex_key"] is not None
+                   and unit.get("ground_movement", {}).get("window") == window]
+    if not sapper_moves:
+        return
+    definitions = view.load_unit_definitions_lookup()
+
+    def soviet_city(site):
+        props = view.map_definitions.get(site, {})
+        return (details_component_verified(props) and verified_arrival_land(props)
+                and (props.get("settlement") or {}).get("type") in ("Great City", "Major City")
+                and nationality_key(props.get("starting_nation") or "") in SOVIET_NAMES)
+
+    for unit in sapper_moves:
+        if verified_soviet_ground(definitions.get(unit["type_id"], {})) and not any(
+                soviet_city(site) for site in view.hex_distances((unit["hex_key"],), 3)):
+            raise ValueError(f"{unit['name']} must end movement within three hexes of a Soviet Great or Major City "
+                             "(Soviet OB v1.7 p47).")
+
+
+def finish_stranded_special_forces(view, phase):
+    """Special Forces cannot end Movement or Pursuit with enemies, R16a 14.C.2.e."""
+    from game.turn_handoff import airborne_before_return
+
+    if phase not in ("movement_ground_and_air", "pursuit_movement"):
+        return
+    side = phasing_side(view.turn_state)
+    enemy = "allied" if side == "axis" else "axis"
+    definitions = view.load_unit_definitions_lookup()
+    actors = []
+    opponents = {}
+    for uid, unit in view.units.items():
+        site = unit["hex_key"]
+        definition = definitions.get(unit["type_id"], {})
+        if site is None or definition.get("review_status") != "Verified":
+            continue
+        allegiance = view.campaign_unit_side(definition, unit)
+        category = definition.get("counter_category")
+        if (allegiance == side and category == "Ground unit" and special_forces(view, unit, definition)
+                and not unit.get("mission")):
+            actors.append(unit)
+        elif allegiance == enemy and category in ("Ground unit", "Air unit", "Naval unit"):
+            opponents.setdefault(site, []).append(uid)
+    if not any(unit["hex_key"] in opponents for unit in actors):
+        return
+    airborne = airborne_before_return(view)
+    opposing = {site: sorted(set(ids) - airborne) for site, ids in opponents.items() if set(ids) - airborne}
+    changes, contacts = [], {}
+    for unit in actors:
+        uid, site = unit["unit_id"], unit["hex_key"]
+        if site not in opposing:
+            continue
+        if not unit.get("entrained") and not view.overrun_movement_ended(unit):
+            if phase == "pursuit_movement" and view.pursuit_allowance_for_unit(unit)["status"] == "insufficient_information":
+                raise ValueError(f"Review the Pursuit allowance for {unit['name']} before advancing.")
+            unknown = {}
+            exits = view.calculate_movement_routes(unit, unknown=unknown)
+            if exits.keys() - opposing.keys() - {site}:
+                raise ValueError(f"Move {unit['name']} to a hex free of enemy units before advancing.")
+            if unknown.keys() - opposing.keys() - {site}:
+                raise ValueError(f"Review possible exits for {unit['name']} before advancing.")
+        if unit.get("entrained"):
+            raise ValueError(f"Resolve rail withdrawal for {unit['name']} before advancing.")
+        contacts[uid] = opposing[site]
+        changes.append({"unit_id": uid, "before": unit, "after": None})
+    if changes:
+        append_event(view.action_history, SPECIAL_FORCES_STRANDED, {
+            "window": view.movement_window(), "side": side, "contacts": contacts, "counter_changes": changes,
+            "ruling": "R16a 14.C.2.e, printed p102 / PDF p104. No legal exit from enemy-occupied hex.",
+        }, f"Eliminated {len(changes)} Special Forces counter(s) stranded with enemy units")
+        view.apply_combat_counter_snapshots(changes, "after", {})
+        view.stack_changed.emit()
 
 
 def omsbon_support(view, site, definitions, units):

@@ -9,7 +9,9 @@ from rules.naval_task_groups import TASK_GROUP_WINDOWS, with_ship_fuel, ship_fue
 CARRIER_AIR = "carrier_air_operation"
 FLIGHT_DECKS = {"CV", "CVL", "CVE", "CVLS", "CVES"}
 FLOAT_DECKS = {"CVF", "CVS", "CAV", "BBV"}
-DECK_TYPES = FLIGHT_DECKS | FLOAT_DECKS
+SHIP_LAUNCH_DECKS = {"BBV", "CAV", "CLV", "CVF"}
+DECK_TYPES = FLIGHT_DECKS | FLOAT_DECKS | SHIP_LAUNCH_DECKS
+SHIP_LAUNCH_FACILITIES = {"Naval base", "Naval dockyard"}
 
 
 def deck_capacity(printed):
@@ -38,9 +40,15 @@ def eligible_deck_aircraft(deck_type, aircraft_type, codes, *, transport=False):
         return False
     if transport:
         return deck_type in {"CV", "CVL", "CVE", "CVLS"} and aircraft_type == "F" and "C" not in codes
+    if ship_launch_only(deck_type, codes):
+        return True
     if deck_type in FLOAT_DECKS:
         return "F" in codes and aircraft_type == "F"
-    return "C" in codes
+    return deck_type in FLIGHT_DECKS and "C" in codes
+
+
+def ship_launch_only(deck_type, codes):
+    return deck_type in SHIP_LAUNCH_DECKS and "Y" in codes
 
 
 def deck_mission_type(aircraft_type, mission):
@@ -134,6 +142,7 @@ def carrier_air_outcome(row, old):
     stationed = old.get("naval_air_home") == ship and not old.get("air_base")
     state = dict(old)
     cost = 0
+    ship_launched = ship_launch_only(row.get("deck_type"), row.get("codes") or "")
     if operation in ("board", "fly_off"):
         if old.get("mission") or old.get("last_air_mission", {}).get("player_turn") == window[:2]:
             raise ValueError("An aircraft that has already flown cannot change its carrier basing this Player Turn.")
@@ -144,6 +153,9 @@ def carrier_air_outcome(row, old):
                 raise ValueError("Embark a shore-based aircraft from the reviewed airbase.")
             if not row["before_group"]["port"] and window[2] not in TASK_GROUP_WINDOWS:
                 raise ValueError("Rejoin a carrier at sea during a naval movement segment.")
+            if ship_launched and (not row["before_group"]["port"] or old["hex_key"] != tuple(row["site"])
+                                  or row.get("ship_launch_facility") not in SHIP_LAUNCH_FACILITIES):
+                raise ValueError("Load Code Y aircraft from the same friendly Naval Base or Dockyard (15.X and 5.B.4.s).")
             capacity = operating_deck_capacity(row["capacity"], row["before_group"], ship, row.get("support_deck"))
             deck_load(capacity, row["occupants"], old["unit_id"], row["wings"], transport=row["transport"])
             if row["transport"] and not row["before_group"]["port"]:
@@ -155,11 +167,16 @@ def carrier_air_outcome(row, old):
                 state["deck_ready"] = {"player_turn": window[:2], "wings": row["wings"], "ship": ship}
             cost = int(not row["before_group"]["port"])
         else:
-            if not stationed or not row["before_group"]["port"]:
+            at_sea = not row["before_group"]["port"]
+            if not stationed or at_sea and (not ship_launched or window[2] not in TASK_GROUP_WINDOWS):
                 raise ValueError("Fly ashore from a carrier in a friendly port.")
             state.update(hex_key=tuple(row["shore"]["hex_key"]), air_base=row["shore"], stack_order=row["stack_order"])
             for field in ("naval_air_home", "deck_partner", "deck_transport", "deck_ready"):
                 state.pop(field, None)
+            if ship_launched and at_sea:
+                require_ready_deck(row, old, window, row["wings"])
+                cost = 1
+                state["last_air_mission"] = {"kind": "transfer", "player_turn": window[:2]}
     elif operation == "review":
         if not stationed or window[2] != "initial_air_and_naval_coop" or old.get("deck_transport"):
             raise ValueError("Review an embarked operating aircraft during Initial Air Pool Balancing.")

@@ -1,8 +1,8 @@
 """Opening dispositions for Extended Search forces, R16a 13.F.1.a."""
 
-from rules.foundations import to_fraction
 from rules.naval_combat import naval_success
 from rules.naval_service import MAGAZINE_CHARGES, ordnance_ships
+from rules.naval_task_groups import surface_tactical_speed
 
 
 NAVAL_DISPERSAL = "naval_dispersal"
@@ -22,14 +22,10 @@ def choose_excluded(members, count, roll):
     return selected, rolls
 
 
-def speed(group, ratings, members):
-    return min(to_fraction(ratings[uid]["speed"]) for uid in members) / (4 if group["fuel"] == 0 else 1)
-
-
 def reserve_evasion(group, opposing, ratings, opponent_ratings, reserve, opponent, order, modifiers, roll):
     if type(order) is not int:
         raise ValueError("Review the reserve division's whole-number evasion modifier.")
-    difference = speed(group, ratings, reserve) - speed(opposing, opponent_ratings, opponent)
+    difference = surface_tactical_speed(group, ratings, reserve) - surface_tactical_speed(opposing, opponent_ratings, opponent)
     die = roll()
     value = die["value"]
     result = "S" if modifiers["winter"] and value == 10 else naval_success(

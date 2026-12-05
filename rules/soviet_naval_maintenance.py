@@ -3,7 +3,10 @@
 from rules.naval_service import CAPITAL_SHIPS, MAJOR_COMBATANTS
 from rules.naval_divisions import DIVISION_ROUND
 from rules.foundations import to_fraction
+from rules.port_capture import port_capture
+from rules.rail_capacity import SOVIET_FACTORY_CAPTURE
 from rules.resources import RESOURCE_EVENT, interrupted_port_turns
+from rules.river_qm_interdiction import RIVER_QM_INTERDICTION, river_qm_fire_assignments
 
 
 SOVIET_NAVAL_MAINTENANCE = "soviet_naval_maintenance"
@@ -12,7 +15,7 @@ REFIT_PORTS = {
     "northern": {"archangelsk": 6, "arkhangelsk": 6, "archangel": 6, "molotovsk": 6},
     "black_sea": {"odessa": 6, "odesa": 6, "sevastopol": 6, "sochi": 9, "poti": 9},
 }
-MAINTENANCE_ACTIVITY = ("naval_gunfire", "naval_transit", DIVISION_ROUND, "convoy_engagement")
+MAINTENANCE_ACTIVITY = ("naval_gunfire", "naval_transit", DIVISION_ROUND, "convoy_engagement", RIVER_QM_INTERDICTION)
 
 
 def naval_wear_limit(code):
@@ -29,6 +32,8 @@ def naval_refit_duration(fleet, code, port):
 
 
 def activity_ships(kind, row):
+    if kind == RIVER_QM_INTERDICTION and row["shots"]:
+        return {entry["profile"]["source"] for entry in river_qm_fire_assignments(row)}, True
     if kind == "naval_gunfire":
         firing_group = set(row["before_group"]["members"])
         return {change["unit_id"] for change in row["counter_changes"] if change["unit_id"] in firing_group}, True
@@ -52,8 +57,12 @@ class SovietNavalMaintenanceLedger:
         self.routes = {fleet: [] for fleet in FLEET_ROUTES}
         self.ships = {}
         self.port_supply = {}
+        self.arsenal = None
+        self.arsenal_ready = 0
         for entry in entries:
             kind = entry["kind"]
+            if self.arsenal:
+                self.observe_arsenal(entry)
             if kind == SOVIET_NAVAL_MAINTENANCE:
                 self.review(entry["payload"])
             elif kind == RESOURCE_EVENT and (row := entry["payload"])["operation"] == "naval_supply_review" and row["side"] == "allied":
@@ -67,6 +76,26 @@ class SovietNavalMaintenanceLedger:
                 if row.get("zones") and row.get("before_group"):
                     self.check_sailing(row["before_group"]["members"], row["before_group"]["port"],
                                        row["after_group"]["port"])
+
+    def observe_arsenal(self, entry):
+        kind, row = entry["kind"], entry.get("payload")
+        if kind == SOVIET_FACTORY_CAPTURE:
+            change = row["counter_changes"][0]
+            if change["unit_id"] == self.arsenal["unit_id"]:
+                if row["side"] == "allied" and change["after"]:
+                    self.arsenal_ready = change["after"]["soviet_factory_capture"]["ready"]
+                else:
+                    self.cut_arsenal_access(row["window"][0])
+            return
+        capture = port_capture((entry,), tuple(self.arsenal["site"]))
+        if capture and capture[1] == "axis":
+            self.cut_arsenal_access(capture[2][0])
+
+    def cut_arsenal_access(self, turn):
+        self.arsenal_ready = None
+        for fleet, history in self.routes.items():
+            if self.linked(fleet, turn) is True:
+                history.append((turn, False))
 
     def linked(self, fleet, turn):
         return next((linked for stamp, linked in reversed(self.routes[fleet]) if stamp <= turn), None)
@@ -107,8 +136,16 @@ class SovietNavalMaintenanceLedger:
         operation, fleet, turn = row["operation"], row["fleet"], row["window"][0]
         if operation == "access":
             route = self.routes[fleet]
-            if route and (route[-1][0] > turn or route[-1][1] == row["linked"]):
+            arsenal = row.get("arsenal")
+            if arsenal and self.arsenal and arsenal != self.arsenal:
+                raise ValueError("Keep the reviewed Leningrad naval-gun arsenal assignment.")
+            if row["linked"] and self.arsenal and (self.arsenal_ready is None or turn < self.arsenal_ready):
+                raise ValueError("Restore Soviet ownership and complete the naval-gun arsenal's capture recovery before reopening access.")
+            newly_assigned = arsenal and not self.arsenal
+            if route and (route[-1][0] > turn or route[-1][1] == row["linked"] and not newly_assigned):
                 raise ValueError("Only a new access ruling can change the fleet's Leningrad route.")
+            if newly_assigned:
+                self.arsenal = arsenal
             route.append((turn, row["linked"]))
             return
         uid, code = row["unit_id"], row["code"]

@@ -85,8 +85,15 @@ def stage_stock_capture(view, changes, occupiers, *, combat=False, overrun=False
         change["stock_capture"] = {"nation": nation, "ready_turn": ready, "roll": roll}
 
 
-def qm_freight_issue(view, unit, mode):
-    if not unit or mode in ("Tactical", "Pursuit"):
+def qm_freight_issue(view, unit, mode, *, shared_terminal=False):
+    if not unit:
+        return ""
+    if not shared_terminal:
+        from game.terminal_qm_transport import shared_terminal_movement_issue
+
+        if issue := shared_terminal_movement_issue(view, unit):
+            return issue
+    if mode in ("Tactical", "Pursuit"):
         return ""
     definition = view.load_unit_definitions_lookup().get(unit["type_id"], {})
     if (definition.get("unit_type") in ("Quarter Master", "Motorised Quarter Master")
@@ -132,27 +139,35 @@ class ResourceLogistics:
         _, network = supply_terms(self.view, profile, "rsr_st", trace.path, "General", {}, 0)
         return {"rail_path": [list(key) for key in trace.path], "rail_network": network}
 
-    def naval_qm_route(self, profile, site):
+    def overseas_qm_route(self, profile, site, *, receiving_bank=False):
         from game.supply_graph import SupplyGraph
         from game.supply_profiles import port_class
 
         view = self.view
         policy = profile["payload"]
         source, nation = tuple(policy["site"]), policy["nation"]
+        regional = policy["system"] == "exception"
         motor_port = port_class(view, source) in ("Large Port", "Great Port")
         graph = SupplyGraph(view, None, site_nation=nation)
-        motor_qms = {}
+        motor_qms, river_qms, air_qms = {}, {}, {}
         for uid in view.units:
             qm = graph.element(uid)
             if not qm or not graph.operational(qm):
                 continue
-            if qm[0] == "rqm" and qm[1] == source:
-                try:
-                    river = graph.river_supply_link(source, site, qm, policy, "", navigation_review=False)
-                except ValueError:
-                    continue
-                return {"rvsr_edges": [[list(a), list(b)] for a, b in river], "qm_id": uid}
-            if qm[0] != "qm" or not motor_port:
+            if qm[0] == "aqm":
+                air_qms.setdefault(qm[1], []).append((uid, qm))
+                continue
+            if qm[0] == "rqm":
+                river_qms.setdefault(qm[1], []).append((uid, qm))
+                if qm[1] == source and not regional:
+                    try:
+                        river = graph.river_supply_link(source, site, qm, policy, "", navigation_review=False,
+                                                        receiving_bank=receiving_bank)
+                    except ValueError:
+                        continue
+                    return {"rvsr_edges": [[list(a), list(b)] for a, b in river], "qm_id": uid}
+                continue
+            if qm[0] != "qm":
                 continue
             try:
                 allowance = graph.printed_movement(qm[3])
@@ -160,9 +175,13 @@ class ResourceLogistics:
                 continue
             if qm[1] not in motor_qms or allowance > motor_qms[qm[1]][1]:
                 motor_qms[qm[1]] = uid, allowance
-        if source not in motor_qms:
-            return {}
-        pending = deque([(source, (source,), (motor_qms[source][0],))])
+        if regional:
+            from game.regional_service_supply import RegionalServiceRail
+
+            rail = RegionalServiceRail(view, profile, "air" if receiving_bank else "general")
+            return self.mixed_overseas_qm_route(graph, policy, source, site, (motor_qms, river_qms, air_qms),
+                                                receiving_bank=receiving_bank, motor_port=motor_port, regional_rail=rail)
+        pending = deque([(source, (source,), (motor_qms[source][0],))] if motor_port and source in motor_qms else ())
         unvisited = motor_qms.keys() - {source, site}
         while pending:
             start, path, chain = pending.popleft()
@@ -178,7 +197,204 @@ class ResourceLogistics:
                     return {"qmsr_path": [list(key) for key in connected], "qm_id": chain[0], "qm_chain": list(chain)}
                 unvisited.remove(destination)
                 pending.append((destination, connected, (*chain, motor_qms[destination][0])))
+        air = AirMission(view)
+        airbases = air.airbases() if air_qms else {}
+        for uid, qm in air_qms.get(source, ()) if receiving_bank else ():
+            if leg := self.air_qm_service_link(graph, air, airbases, uid, qm, site):
+                return {"qm_id": uid, "asr_path": [list(source), list(site)], **leg}
+        return self.mixed_overseas_qm_route(graph, policy, source, site, (motor_qms, river_qms, air_qms),
+                                            receiving_bank=receiving_bank, motor_port=motor_port)
+
+    def air_qm_service_link(self, graph, air, airbases, uid, qm, end, *, feeder=None, source=None, upstream=(), crossing=None,
+                            rail_gauge=None, rail_to=None, purpose="air"):
+        start = qm[1]
+        if (start not in airbases or end not in airbases or not air.friendly_owned(end, graph.side)
+                or graph.air_qm_base_issue(start)):
+            return None
+        try:
+            reach = graph.printed_movement(qm[3])
+            capacity = graph.qm_limit(qm, "")
+            if "assigned_lift" in qm[2]:
+                from game.air_qm_supply import AirQuartermasterSupply
+
+                supply = AirQuartermasterSupply(graph)
+                if feeder:
+                    supply.live_priority(uid, start, feeder, source, upstream=upstream, crossing=crossing or {},
+                                         rail_gauge=rail_gauge, rail_to=rail_to, purpose=purpose)
+                elif not supply.nearby_connection(start):
+                    return None
+        except ValueError:
+            return None
+        distance = 0 if start == end else air.flight_distances(start, [end], reach, (self.view.units[uid],)).get(end)
+        if distance is None or capacity is not None and capacity <= 0:
+            return None
+        return {"range": str(reach), "distance": distance}
+
+    def mixed_overseas_qm_route(self, graph, policy, source, site, qms, *, receiving_bank, motor_port, regional_rail=None):
+        """Find a funded mixed Quartermaster chain ending at a co-located HQ (15.M.1–2)."""
+        from rules.supply_profiles import mixed_service_carriers
+
+        view = self.view
+        motor_qms, river_qms, air_qms = qms
+        hq = next((uid for uid in view.units if (element := graph.element(uid))
+                   and element[0] in ("army", "corps") and element[1] == site), None)
+        modes = sum(map(bool, (river_qms, motor_qms, air_qms)))
+        if not hq or (regional_rail is None and modes < 2) or (regional_rail and (not modes or not regional_rail.gauges)):
+            return {}
+        air = AirMission(view)
+        airbases = air.airbases() if air_qms else {}
+        purpose = "air" if receiving_bank else "general"
+        pending = deque([(source, (), frozenset(), None, None)])
+        pending.extend(self.priority_air_qm_service_starts(graph, policy, source, air_qms, motor_port,
+                                                           regional=regional_rail is not None, purpose=purpose))
+        visited = set()
+        transfers = river_qms.keys() | motor_qms.keys() | air_qms.keys()
+        while pending:
+            start, legs, types, priority_marker, rail_to = pending.popleft()
+            pools = tuple(tuple(leg["carrier_pool"]) for leg in legs if "carrier_pool" in leg)
+            crossing = {leg["carrier"]: tuple(map(tuple, leg["water_link"])) for leg in legs if "water_link" in leg}
+            priority_links = pools, tuple(crossing.items()), priority_marker
+            if (start, types, priority_links) in visited:
+                continue
+            visited.add((start, types, priority_links))
+            awaiting_priority = priority_marker is not None
+            feeders = tuple(carrier for leg in legs if leg["kind"] != "asr" for carrier in mixed_service_carriers(leg))
+            rail_legs = [leg for leg in legs if leg["kind"] == "rsr"]
+            feeder = feeders[-1] if feeders and legs[-1]["kind"] != "asr" else None
+            for end in (site, *sorted(transfers - {start, source, site})):
+                if start == end:
+                    continue
+                options = []
+                if not awaiting_priority and start in motor_qms and (start != source or motor_port):
+                    uid, allowance = motor_qms[start]
+                    trace = view.trace_counter_supply(None, start, site_nation=policy["nation"], target_override=end,
+                                                      route_kind="qmsr", allowance=allowance, profile_leg=True)
+                    if trace.found:
+                        options.append({"kind": "qmsr", "carrier": uid, "path": [list(key) for key in trace.path]})
+                for uid, qm in (() if awaiting_priority else river_qms.get(start, ())):
+                    try:
+                        river = graph.river_supply_link(start, end, qm, policy, "", navigation_review=False,
+                                                        receiving_bank=receiving_bank and end == site)
+                    except ValueError:
+                        continue
+                    options.append({"kind": "rvsr", "carrier": uid, "edges": [[list(a), list(b)] for a, b in river]})
+                    break
+                # 15.D.1.e supplies the port on its ground or river leg. An ASR can feed that leg.
+                for uid, qm in air_qms.get(start, ()) if receiving_bank or end != site else ():
+                    if awaiting_priority and uid != priority_marker:
+                        continue
+                    if (not awaiting_priority and feeder and "assigned_lift" in qm[2] and rail_legs
+                            and (len(rail_legs) != 1 or legs[0] != rail_legs[0])):
+                        continue
+                    if leg := self.air_qm_service_link(graph, air, airbases, uid, qm, end, feeder=feeder, source=source,
+                                                       upstream=feeders[:-1], crossing=crossing,
+                                                       rail_gauge=rail_legs[0]["gauge"] if rail_legs else None,
+                                                       rail_to=rail_to, purpose=purpose):
+                        options.append({"kind": "asr", "carrier": uid, **leg})
+                if regional_rail and not awaiting_priority and (leg := regional_rail.leg(start, end)):
+                    options.append(leg)
+                for option in options:
+                    combination = types | {option["kind"]}
+                    capacity = None
+                    if carrier := option["carrier"]:
+                        if any(carrier in mixed_service_carriers(leg) for leg in legs):
+                            continue
+                        try:
+                            capacity = graph.qm_limit(graph.element(carrier), "")
+                            if option["kind"] == "asr" and "assigned_lift" in graph.element(carrier)[2] and feeder:
+                                from game.air_qm_supply import AirQuartermasterSupply
+
+                                reserved = to_fraction(AirQuartermasterSupply(graph).reservation(carrier)["sp"])
+                                capacity = min(capacity, reserved)
+                        except ValueError:
+                            continue
+                    if capacity is not None and capacity <= 0:
+                        continue
+                    limits = [to_fraction(sp) for leg in legs if (sp := leg.get("handoff", leg)["sp"]) is not None]
+                    if option["kind"] == "asr" and limits and (capacity is None or capacity > min(limits)):
+                        continue
+                    linked = (*legs, {**option, "source": list(start), "site": list(end),
+                                      "sp": str(capacity) if capacity is not None else None})
+                    if end == site:
+                        if len(combination) >= 2 and (not regional_rail or "rsr" in combination):
+                            return {"qm_id": next(group[-1] for leg in linked if (group := mixed_service_carriers(leg))),
+                                    "mixed_qm_legs": list(linked), "qm_hq": hq}
+                    elif (end, combination, priority_links) not in visited:
+                        pending.append((end, linked, combination, None, None))
         return {}
+
+    def priority_air_qm_service_starts(self, graph, policy, source, air_qms, motor_port, *, regional=False, purpose="air"):
+        from game.air_qm_supply import AirQuartermasterSupply
+        from game.supply_profiles import entries
+        from rules.distribution import ProfiledQuartermasterLift
+        from rules.supply_profiles import SupplyProfileLedger
+
+        if not air_qms:
+            return
+        supply = AirQuartermasterSupply(graph)
+        ledger = SupplyProfileLedger(entries(self.view)).lift
+        stamp = self.view.movement_window()[:2]
+        for start, markers in air_qms.items():
+            for marker, _ in markers:
+                row = ledger.reservation(stamp, marker)
+                if not row or row["nation"] != graph.nation or tuple(row["site"]) != source or tuple(row["base"]) != start:
+                    continue
+                routes = ProfiledQuartermasterLift.feeder_links(row)
+                rail = row.get("rail_approach")
+                transfers = [link["rail_transfer"] for link in routes if "rail_transfer" in link]
+                if regional != bool(rail or transfers):
+                    continue
+                if not (rail or transfers or any("members" in link or "water_link" in link for link in routes)):
+                    continue
+                if (not rail and routes[0]["connection"] == "road" and not motor_port
+                        or any(link["connection"] == "local" for link in routes)):
+                    continue
+                legs, feeders = [], []
+                if rail:
+                    legs.append({**rail, "kind": "rsr", "carrier": None, "sp": None,
+                                 "source": rail["path"][0], "site": rail["path"][-1]})
+                try:
+                    for link in routes:
+                        origin, end = tuple(link["path"][0]), tuple(link["path"][-1])
+                        members = ProfiledQuartermasterLift.feeder_members(link, row["sp"])
+                        group = [member["feeder"] for member in members]
+                        feeders.extend(group)
+                        capacity = 0
+                        for member in members:
+                            qm = graph.element(member["feeder"])
+                            if not qm or not graph.operational(qm):
+                                raise ValueError("Use operating feeders in the original priority reservation.")
+                            live = graph.qm_limit(qm, "")
+                            share = to_fraction(member["sp"])
+                            capacity += share if live is None else min(live, share)
+                        if capacity <= 0:
+                            raise ValueError("The feeder has no remaining operating lift.")
+                        leg = {"carrier": link["feeder"], "source": list(origin), "site": list(end), "sp": str(capacity)}
+                        if transfer := link.get("rail_transfer"):
+                            leg.update(kind="rsr", carrier=None, sp=None, path=link["path"], gauge=transfer["gauge"],
+                                       network=transfer["network"], handoff={"feeders": group, "sp": str(capacity)})
+                        elif link["connection"] == "road":
+                            leg.update(kind="qmsr", path=link["path"])
+                            if len(group) > 1:
+                                leg["carrier_pool"] = group
+                        else:
+                            water = tuple(map(tuple, link.get("water_link", ())))
+                            river, split = graph.river_supply_link(origin, end, graph.element(link["feeder"]), policy,
+                                                                   row["ruling"], water_link=water, with_split=True,
+                                                                   navigation_review=False)
+                            leg.update(kind="rvsr", edges=[[list(a), list(b)] for a, b in river])
+                            if water:
+                                leg.update(water_link=list(map(list, water)), river_split=split)
+                        legs.append(leg)
+                    receivers = {transfer["receiver"] for transfer in transfers}
+                    if rail:
+                        receivers.add(feeders[0])
+                    approach = rail or (transfers[0] if transfers else None)
+                    supply.live_priority(marker, start, feeders[-1], source, upstream=feeders[:-1],
+                                         rail_gauge=approach["gauge"] if approach else None, rail_to=receivers, purpose=purpose)
+                except ValueError:
+                    continue
+                yield start, tuple(legs), frozenset(leg["kind"] for leg in legs), marker, receivers
 
     def check_naval_route_supply(self, site, review):
         from game.supply_profiles import active_profile, profile_at, require_profile_funding
@@ -187,12 +403,13 @@ class ResourceLogistics:
             return
         source, nation = tuple(review["source"]), review["nation"]
         if source == site:
+            require_profile_funding(self.view, nation, source, "general")
             return
         profile = profile_at(self.view, nation, source)
         system = profile["payload"]["system"] if profile else None
-        if review.get("qmsr_path") or review.get("rvsr_edges"):
+        if review.get("qmsr_path") or review.get("rvsr_edges") or review.get("mixed_qm_legs"):
             require_profile_funding(self.view, nation, source, "general")
-            if system != "qm" or not self.naval_qm_route(profile, site):
+            if system not in ("qm", "exception") or not self.overseas_qm_route(profile, site):
                 raise ValueError("The port needs a live Quartermaster supply route from its supplying terminal.")
             return
         uses_rail = system == "no_qm"
@@ -220,8 +437,14 @@ class ResourceLogistics:
             require_profile_funding(self.view, nation, source, "general")
             if profile["payload"]["system"] == "no_qm" and source != site:
                 row.update(self.naval_rail_route(profile, site))
-            elif profile["payload"]["system"] == "qm" and source != site:
-                row.update(self.naval_qm_route(profile, site))
+            elif profile["payload"]["system"] in ("qm", "exception") and source != site:
+                route = self.overseas_qm_route(profile, site)
+                if not route:
+                    air_route = self.overseas_qm_route(profile, site, receiving_bank=True)
+                    legs = air_route.get("mixed_qm_legs")
+                    if air_route.get("asr_path") or legs and legs[-1]["kind"] == "asr":
+                        raise ValueError("An Air Quartermaster route to this airbase needs a land or river relay to supply naval facilities (15.D.1.e).")
+                row.update(route)
             row["source"] = list(source)
         return self.record(row, f"Reviewed naval supply at {self.view.mapped_hex_reference(site)}")
 
@@ -472,10 +695,13 @@ class ResourceLogistics:
         return self.record(row, f"Delivered {format_fraction(Fraction(lp, 3))} LP and {format_fraction(gsp)} GSP by rail")
 
     def qm_candidates(self, nation, site):
+        from game.terminal_qm_transport import carried_terminal_for
+
         view = self.view
         yield from (uid for uid, role in view.supply_logistics_targets(nation).items()
                     if role in ("Quarter Master", "Motorised Quarter Master")
-                    and view.units[uid]["hex_key"] == site and not view.units[uid].get("entrained"))
+                    and view.units[uid]["hex_key"] == site and not view.units[uid].get("entrained")
+                    and not carried_terminal_for(view, uid))
 
     def river_qm_candidates(self, nation, site):
         view = self.view

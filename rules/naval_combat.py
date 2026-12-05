@@ -4,7 +4,7 @@ from fractions import Fraction
 from math import floor
 
 from rules.foundations import to_fraction
-from rules.naval_task_groups import ship_fuel, with_ship_fuel
+from rules.naval_task_groups import ship_fuel, surface_tactical_speed, with_ship_fuel
 from rules.soviet_recovery import FoodEffects
 
 GUNNERY_ROWS = (
@@ -183,6 +183,12 @@ def gunnery_columns(effective, protection):
     return [11] * full_rolls + ([floor(remainder - protection)] if remainder else [])
 
 
+def gunnery_interference_drm(codes):
+    """R16a 13.J.4.b caps the interference penalty for escort groups."""
+    escorts = sum(code in SURFACE_ESCORTS for code in codes)
+    return 1 - (len(codes) - escorts + min(escorts, 2))
+
+
 def planned_group_salvos(plan, ordnance, armed, combat_range, *, full_secondary=False, sea=None):
     """Allocate each ship's gunnery once, then pool and modify each target's attack under 13.J."""
     if not isinstance(plan, list) or len(plan) != 2 or ordnance is None:
@@ -224,15 +230,14 @@ def planned_group_salvos(plan, ordnance, armed, combat_range, *, full_secondary=
                 raise ValueError("Use the same reviewed gunnery and critical DRM for ships pooling against one target.")
             sources = [entry["source"] for entry, _ in contributions]
             counts = [len(active_targets[uid]) for uid in sources]
-            escorts = sum(ordnance[index][uid]["code"] in SURFACE_ESCORTS for uid in sources)
             split = max(counts) if max(counts) > 1 else 0
-            interference = len(sources) - escorts + min(escorts, 2) - 1
+            interference = gunnery_interference_drm([ordnance[index][uid]["code"] for uid in sources])
             effective = sea_gunnery_factors(sum(to_fraction(calc["effective"]) for _, calc in contributions), sea)
             if not effective:
                 continue
             shots.append({"target": target, "sources": sources, "modifier": profile["modifier"],
                           "critical_drm": profile["critical_drm"], "split_drm": -split,
-                          "interference_drm": -interference, "effective": str(effective)})
+                          "interference_drm": interference, "effective": str(effective)})
             if "environment" in profile:
                 shots[-1]["environment"] = profile["environment"]
         if shots:
@@ -285,8 +290,7 @@ def change_range(bands, orders, groups, ordnance, damage, roll, *, efficiencies=
         return list(bands), checks
     if all(orders) and orders[0]["direction"] == orders[1]["direction"]:
         return next_bands, checks
-    speeds = [min(max(0, to_fraction(manifest[uid]["speed"]) - damage.get(uid, 0))
-                  for uid in group["members"]) / (4 if group["fuel"] == 0 else 1)
+    speeds = [surface_tactical_speed(group, manifest, damage=damage)
               for group, manifest in zip(groups, ordnance)]
     for index, order in enumerate(orders):
         if order is None:

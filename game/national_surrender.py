@@ -9,7 +9,7 @@ from game.naval_task_groups import NavalTaskGroups
 from maps.mapping_fields import terrain_component_verified
 from rules.combat_odds import printed_ground_strength
 from rules.national_surrender import (COUNTRY_TERMS, FINNISH_TERRITORIAL_DECISIONS, GOVERNMENT_SETTLEMENTS, NATIONAL_SURRENDER, SURRENDER_RESULTS,
-                                      finnish_armistice_evidence,
+                                      finnish_armistice_evidence, finnish_internment,
                                       national_terms, naval_disposition, validate_government_history)
 from rules.sides import nationality_key
 from rules.turn_sequence import phasing_side
@@ -59,6 +59,13 @@ def hostile_capture(view, origin, side):
 
 def unit_nation(definition):
     return nationality_key(definition.get("nationality") or "")
+
+
+def interned_naval_replacements(view):
+    definitions = view.load_unit_definitions_lookup()
+    return {unit["unit_id"]: unit for entry in entries(view) if finnish_internment(entry)
+            for item in entry["payload"]["counter_changes"] if (unit := item["before"])
+            and unit["unit_id"] not in view.units and definitions.get(unit["type_id"], {}).get("counter_category") == "Naval unit"}
 
 
 def german_armistice_forces(view, sites):
@@ -302,8 +309,8 @@ def record_national_decision(view, nation_id, operation, *, destination=None, su
         for uid, unit in nationals.items():
             if definitions[unit["type_id"]].get("counter_category") not in ("Ground unit", "Air unit", "Naval unit"):
                 continue
-            if unit.get("naval_cargo"):
-                raise ValueError("Unload this nation's embarked forces before applying the national withdrawal.")
+            if unit.get("naval_cargo") or unit.get("landing_barge_cargo"):
+                raise ValueError("Review and unload this nation's embarked forces and landing barges before applying the national withdrawal.")
             changes.append({"unit_id": uid, "before": unit, "after": None})
             if group := unit.get("naval_task_group"):
                 if group not in all_groups or all_groups[group].get("cargo"):
@@ -391,6 +398,8 @@ def record_national_decision(view, nation_id, operation, *, destination=None, su
             if operation == "unconditional":
                 fleet = [uid for uid, unit in nationals.items()
                          if definitions.get(unit["type_id"], {}).get("counter_category") == "Naval unit"]
+                if any(nationals[uid].get("landing_barge_cargo") for uid in fleet):
+                    raise ValueError("Review the cargo carried by the nation's landing barges before resolving surrender.")
                 if naval_faces is not None and len(naval_faces) != len(fleet):
                     raise ValueError("Enter one naval surrender die digit per national naval counter.")
                 for index, uid in enumerate(sorted(fleet)):

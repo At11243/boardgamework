@@ -3,6 +3,8 @@ from fractions import Fraction
 from rules.foundations import ceil_whole, floor_whole, to_fraction
 
 CAS_PHASE = "combat_cas_and_carpet_bombing"
+# Ground-attack configuration applies Code T to BAI only. Axis OB v1.7, printed pp58, 63 / PDF pp59, 64.
+JU88C6_CONFIGURABLE_T = "vassal:133:235557"
 
 
 def cas_ceiling(printed, distance, reach, extended, code_t):
@@ -18,7 +20,11 @@ def cas_ceiling(printed, distance, reach, extended, code_t):
 
 
 def cas_total(loads, *, weather_scale=1):
-    return weather_scale * sum((to_fraction(row["delivered"]) / (1 if row["code_t"] else 4) for row in loads), Fraction())
+    return weather_scale * sum(
+        (to_fraction(row["delivered"]) * (Fraction(3, 2) if row.get("dive") else 1) / (1 if row["code_t"] else 4)
+         for row in loads),
+        Fraction(),
+    )
 
 
 def cas_factors(loads, die=None, *, weather_scale=1):

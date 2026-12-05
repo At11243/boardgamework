@@ -19,6 +19,7 @@ class SovietNavalMaintenanceDialog(QDialog):
         self.fleet.addItem("Northern Fleet · White Sea Canal", "northern")
         self.fleet.addItem("Black Sea Fleet · High-capacity rail", "black_sea")
         self.linked = QCheckBox("The fleet's route to Leningrad is open")
+        self.arsenal = QComboBox()
         self.used = QSpinBox()
         self.evidence = QLineEdit()
         self.evidence.setPlaceholderText("Reviewed route, basing or port evidence")
@@ -28,6 +29,7 @@ class SovietNavalMaintenanceDialog(QDialog):
         form.addRow("Fleet", self.fleet)
         form.addRow("Ship", self.ship)
         form.addRow(self.linked)
+        form.addRow("Reviewed naval-gun (N) arsenal", self.arsenal)
         form.addRow("Prior restricted combat actions", self.used)
         form.addRow("Evidence", self.evidence)
         form.addRow(self.status)
@@ -37,7 +39,11 @@ class SovietNavalMaintenanceDialog(QDialog):
         self.operation.currentIndexChanged.connect(self.refresh)
         self.fleet.currentIndexChanged.connect(self.refresh)
         self.ship.currentIndexChanged.connect(self.ship_changed)
+        self.linked.toggled.connect(self.show_arsenal)
         self.refresh()
+
+    def show_arsenal(self, *_):
+        self.layout().setRowVisible(self.arsenal, self.operation.currentData() == "access" and self.linked.isChecked())
 
     def refresh(self, *_):
         self.maintenance = SovietNavalMaintenance(self.view)
@@ -49,6 +55,14 @@ class SovietNavalMaintenanceDialog(QDialog):
         self.layout().setRowVisible(self.used, operation == "assign")
         self.layout().setRowVisible(self.linked, operation == "access")
         self.linked.setChecked(linked is True)
+        self.arsenal.clear()
+        self.arsenal.addItem("Review access for the Leningrad core", None)
+        for uid, unit in self.maintenance.arsenals().items():
+            self.arsenal.addItem(f"{unit['name']} · {self.view.mapped_hex_reference(unit['hex_key'])}", uid)
+        if ledger.arsenal:
+            self.arsenal.setCurrentIndex(max(0, self.arsenal.findData(ledger.arsenal["unit_id"])))
+        self.arsenal.setEnabled(ledger.arsenal is None)
+        self.show_arsenal()
         self.status.setText(f"{FLEET_ROUTES[fleet]} · {'awaiting review' if linked is None else 'open' if linked else 'cut'}")
         self.ship.clear()
         for uid, unit, code in self.maintenance.ships():
@@ -72,7 +86,8 @@ class SovietNavalMaintenanceDialog(QDialog):
         try:
             self.maintenance.record(self.operation.currentData(), self.fleet.currentData(),
                                     uid=selection[0] if selection else None, used=self.used.value(),
-                                    linked=self.linked.isChecked(), ruling=self.evidence.text())
+                                    linked=self.linked.isChecked(), ruling=self.evidence.text(),
+                                    arsenal_id=self.arsenal.currentData())
         except ValueError as error:
             self.status.setText(str(error))
             return

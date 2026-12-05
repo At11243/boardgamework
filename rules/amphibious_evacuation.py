@@ -6,6 +6,7 @@ from rules.foundations import to_fraction
 from rules.naval_cargo import convoy_load
 from rules.naval_task_groups import cruising_allowance, naval_segment
 from rules.replacements import BRANCHES, amounts as replacement_amounts
+from rules.weather import BEACH_CARGO_SCALE
 
 
 EVACUATION = "amphibious_evacuation"
@@ -37,12 +38,24 @@ def evacuation_equipment(basis, ground_sp, landing_craft):
     return saved, {branch: cost[branch] - saved[branch] for branch in BRANCHES}
 
 
-def evacuation_freight(saved, nation, service, reference):
+def evacuation_lift_factor(sea, storm_throughput=None):
+    """Beach cargo throughput under R16a 3.A.5.d.iv.2–3, printed p14 / PDF p16."""
+    if sea == "Stormy":
+        if storm_throughput not in ("half", "full"):
+            raise ValueError("Record the Stormy embarkation ruling and choose half or full beach throughput.")
+        return BEACH_CARGO_SCALE[sea] if storm_throughput == "half" else Fraction(1)
+    if storm_throughput is not None or sea not in (None, "Calm", "Rough"):
+        raise ValueError("Use the Stormy throughput ruling only with a recorded Stormy sea condition.")
+    return BEACH_CARGO_SCALE.get(sea, Fraction(1))
+
+
+def evacuation_freight(saved, nation, service, reference, *, beach_lift=None):
     total = sum(saved.values())
     if not total:
         return None
     return {"kind": "srp", "nation": nation, "service": service, "sp": str(total), "multiplier": 1,
             "heavy": bool(saved["armour"] or saved["artillery"]), "evacuation": reference,
+            **({"evacuation_beach_lift": beach_lift} if beach_lift is not None else {}),
             "shares": {branch: str(saved[branch] / total) for branch in BRANCHES}}
 
 
@@ -73,6 +86,19 @@ def evacuation_booking(before, window, operation, reference, freight, capacity):
         smp = 1
     if sum(convoy_load(item)[0] for item in manifest.values()) > capacity:
         raise ValueError("The convoy lacks shipping lift for the evacuation cargo.")
+    if operation == "embark" and freight and "evacuation_beach_lift" in freight:
+        beach_load = Fraction()
+        for item in manifest.values():
+            load, _ = convoy_load(item)
+            handling = item.get("evacuation_beach_lift", {})
+            if not isinstance(handling, dict) or handling and (type(handling.get("segment")) is not int
+                    or handling["segment"] < 0 or handling.get("factor") not in ("1", "9/10", "1/2")):
+                raise ValueError("Invalid evacuation beach handling record.")
+            if handling.get("segment") == segment:
+                load /= to_fraction(handling["factor"])
+            beach_load += load
+        if beach_load > capacity:
+            raise ValueError("The convoy lacks weather-adjusted beach lift for the evacuation cargo.")
     spent = (before["spent"] if before["segment"] == segment else 0) + smp
     if spent > cruising_allowance(before):
         raise ValueError("The convoy lacks remaining SMPs in this naval segment.")

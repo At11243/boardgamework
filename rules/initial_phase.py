@@ -1,6 +1,9 @@
 """Initial Phase review and naval-air commitments (R16a 6.3.a, 8.K)."""
 
 from copy import deepcopy
+from fractions import Fraction
+
+from rules.foundations import to_fraction
 
 
 INITIAL_SUPPLY = "initial_supply_and_events"
@@ -27,7 +30,7 @@ INITIAL_TASKS = {
         ("allied_assignments", "Allied aircraft availability and Naval Cooperation"),
     ),
 }
-NAVAL_AIR_ROLES = ("cooperation", "area_spotting", "cap", "gunnery_spotting", "ordinary")
+NAVAL_AIR_ROLES = ("cooperation", "area_spotting", "cap", "gunnery_spotting", "convoy_protection", "ordinary")
 SPOTTING_BANDS = ("Normal", "Extended", "Long")
 INITIAL_OFFENSIVE_PURPOSES = ("airborne", "amphibious")
 
@@ -66,12 +69,26 @@ def validate_naval_air_assignment(row):
     elif row.get("range_band") is not None:
         raise ValueError("Only Naval Area Spotting records a range band.")
     ship, zone = row.get("carrier"), row.get("zone")
-    if role in ("cap", "gunnery_spotting"):
+    if role == "convoy_protection":
+        protection = row.get("protection")
+        if (not isinstance(ship, str) or not ship or zone is not None and (not isinstance(zone, str) or not zone)
+                or not isinstance(protection, dict) or convoy_protection_points(protection) <= 0):
+            raise ValueError("Convoy protection needs a reviewed escort carrier and an eligible A or B air unit.")
+    elif role in ("cap", "gunnery_spotting"):
         if any(not isinstance(value, str) or not value.strip() for value in (ship, zone)):
             raise ValueError("Ship-borne assignments require a ship and its reviewed sea zone.")
     elif ship is not None or zone is not None:
         raise ValueError("A shore assignment cannot specify a ship or sea zone.")
     return deepcopy(row)
+
+
+def convoy_protection_points(profile):
+    wings = to_fraction(profile.get("wings"))
+    codes = profile.get("codes")
+    if (profile.get("type") not in ("A", "B") or not isinstance(codes, str)
+            or codes in ("", "Unknown", "UNKNOWN") or wings not in (Fraction(1, 2), Fraction(1))):
+        raise ValueError("Review the assigned A or B aircraft, codes and squadron strength (R16a 9.H.4).")
+    return int(wings * (48 if codes != "N/A" and "A" in codes else 24))
 
 
 def naval_air_codes(ratings):

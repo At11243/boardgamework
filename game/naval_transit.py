@@ -14,8 +14,9 @@ from rules.naval_combat import (
     transit_weather_effects, torpedo_ship_orders, fall_of_shot_orders, fall_of_shot_drm, fall_of_shot_fuel,
 )
 from rules.naval_service import emergency_capability, transit_counter_result
-from rules.naval_dispersal import NAVAL_DISPERSAL, choose_excluded, combat_manifests, dispersed_arms, reserve_evasion, speed
+from rules.naval_dispersal import NAVAL_DISPERSAL, choose_excluded, combat_manifests, dispersed_arms, reserve_evasion
 from rules.naval_night import contingent_day_torpedoes, night_effects, night_opening, night_trained, polar_night_check
+from rules.naval_task_groups import surface_ship_depleted, surface_tactical_speed
 from rules.sides import nationality_key
 
 
@@ -134,6 +135,7 @@ class NavalTransit:
                 torpedo = None
             result[uid] = {"protection": int(protection), "code": ratings["ship_type"].upper(),
                            "speed": str(max(0, speed * emergency_capability(unit) - unit.get("naval_hits", 0))),
+                           "fuel_speed_by_ship": True,
                            "ammo": unit.get("naval_ammo_spent", 0), "hull_hits": unit.get("naval_hits", 0),
                            "torpedo": int(torpedo) if torpedo is not None and torpedo.denominator == 1 and torpedo >= 0 else None,
                            "torpedo_spent": unit.get("naval_torpedo_spent", 0),
@@ -272,7 +274,7 @@ class NavalTransit:
         escaped = [list(ids) for ids in previous_dispersal["escaped"]] if previous_dispersal else [[], []]
         unavailable = [set(left) | set(right) for left, right in zip(excluded, escaped)]
         fighting, ratings = combat_manifests(before, full_ratings, unavailable)
-        speeds = [speed(group, manifest, group["members"]) for group, manifest in zip(fighting, ratings)]
+        speeds = [surface_tactical_speed(group, manifest) for group, manifest in zip(fighting, ratings)]
         armed = dispersed_arms(ratings, prior)
         fire_plan = None if fire_sources is None else self.calculated_fire(fire_sources, volleys)
         group_plan = None if gunnery_orders is None else self.group_fire_plan(gunnery_orders)
@@ -387,7 +389,8 @@ class NavalTransit:
             floatplane_drm = fall_of_shot_drm(sources, spotting)
             if floatplane_drm:
                 spotted_firing.update(sources)
-            modifier = drm + (4 if before[1 - index]["fuel"] == 0 else 0) + floatplane_drm
+            fuel_drm = 4 * surface_ship_depleted(before[1 - index], target, ratings[1 - index][target])
+            modifier = drm + fuel_drm + floatplane_drm
             modifier += night_by_side[index]["gunnery"]
             if attack:
                 modifier += attack["split_drm"] + attack["interference_drm"]
@@ -409,7 +412,7 @@ class NavalTransit:
                     hits += critical_hits(critical_roll["value"], critical_drm, protection)
                 shots.append({"group": index, "target": target, "net": column, "modifier": drm, "roll": shot, "result": result,
                               "range": shot_range, "protection": protection,
-                              "hits": hits, "critical": critical_roll, "critical_drm": critical_drm})
+                              "hits": hits, "critical": critical_roll, "critical_drm": critical_drm, "fuel_drm": fuel_drm})
                 if source_uid is not None:
                     shots[-1].update(source=source_uid, calculation=calculation)
                 if attack:
@@ -466,7 +469,7 @@ class NavalTransit:
         launched = spotted_firing - set(prior_spotters)
         for index, group in enumerate(before):
             members = set(group["members"])
-            if members & (launched | set(prior_spotters)):
+            if entitled or after[index]["members"] != group["members"] or members & (launched | set(prior_spotters)):
                 after[index] = fall_of_shot_fuel(group, after[index], int(bool(entitled)), members & launched)
         participating_after, _ = combat_manifests(after, full_ratings, escaped)
         status = transit_round_status(number, retreat, shots, participating_after)

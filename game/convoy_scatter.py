@@ -5,7 +5,7 @@ from game.naval_cargo import NavalCargo, reduced_embarked_unit
 from game.naval_transit import NavalTransit
 from game.naval_routes import naval_weather
 from game.soviet_naval_maintenance import SovietNavalMaintenance
-from rules.convoy_scatter import escort_evasion, scatter_gunnery, scatter_losses, scatter_manifest, scattering_light
+from rules.convoy_scatter import escort_evasion, scatter_gunnery, scatter_losses, scatter_manifest, scattered_group_fuel, scattering_light
 from rules.foundations import to_fraction
 from rules.naval_cargo import embarked_points
 from rules.naval_divisions import convoy_screens
@@ -77,7 +77,8 @@ class ConvoyScatter(NavalTransit):
             speeds = [{uid: ship["speed"] for uid, ship in ratings.items()} for ratings in (shots, escort_ratings)]
             sea = naval_weather(view, tuple(target["site"]), zone=target.get("zone")).get("sea_condition")
             roll = view.dice_service.roll("1D10", purpose="Convoy escort evasion")
-            result = escort_evasion(speeds, source, target, lift, sea, escort_evasion_modifier, roll["value"])
+            result = escort_evasion(speeds, source, target, lift, sea, escort_evasion_modifier, roll["value"],
+                                    individual_fuel=True)
             evasion = {"roll": roll, "modifier": escort_evasion_modifier, "sea": sea, "speeds": speeds, **result}
             evaded = result["result"] == "S"
         from game.naval_ice import naval_ice_state
@@ -121,11 +122,9 @@ class ConvoyScatter(NavalTransit):
             if lost:
                 unit = view.units[uid]
                 change(uid, {**unit, "nsp_losses": unit.get("nsp_losses", 0) + lost} if points else None)
-        after_source = {**source, "fuel": source["fuel"] - (0 if screen else rounds)}
-        after_target = {**target, "cargo": cargo,
-                        "members": [uid for uid in target["members"] if remaining.get(uid, 1)]}
+        after = scattered_group_fuel(source, target, remaining, cargo, 0 if screen else rounds, individual_fuel=True)
         row = {"window": window, "groups": [attacker, defender], "before_groups": [source, target],
-               "after_groups": [after_source, after_target], "gunnery": str(gunnery), "rounds": rounds,
+               "after_groups": after, "individual_fuel": True, "gunnery": str(gunnery), "rounds": rounds,
                "evaded": evaded, "night": night, "radar": radar, "losses": sum(lift.values()) - sum(remaining.values()),
                "lift": lift, "armed": armed, "rolls": rolls, "ground_losses": ground,
                "counter_changes": list(changes.values()), "ruling": ruling.strip(), "contact_rules": 1}

@@ -43,7 +43,7 @@ def german_division_reductions(view, definitions):
 def special_combat_effects(view, attack, definitions, edges, props, terrain, weather, fort, retreated, *,
                            supply_status=None, settlement=None, work_levels=(), port_fort=False,
                            frozen=False, heavy_aa=(), ade_ready=(), defending_ids=None, at_terrain_scale=None,
-                           works_review=False):
+                           works_review=False, mud=False):
     target = tuple(attack["target_hex"])
     state = view.turn_state
     half = 2 if state.get("half") in ("II", 2) else 1
@@ -116,7 +116,11 @@ def special_combat_effects(view, attack, definitions, edges, props, terrain, wea
             armour += ap
             if ap and crossing is None:
                 armour_review = True
-            points = ap * attack_supply_scale(status) * (crossing or 0) * (target_scale or 0)
+            ase_scale = (crossing or 0) * (target_scale or 0)
+            if mud:
+                # R16a 3.A.8.d.iii.2.b (printed p15 / PDF p17) drops one ASE level.
+                ase_scale = max(0, ase_scale - Fraction(1, 2))
+            points = ap * attack_supply_scale(status) * ase_scale
             modified_armour += points
             if status in ("E1", "U1"):
                 attack_penalty |= bool(points)
@@ -152,6 +156,8 @@ def special_combat_effects(view, attack, definitions, edges, props, terrain, wea
                    if sides.get(str(side), {}).get("waterway") in ("Minor River", "Major River")}
     mods = engineer_drm(engineering, [river.get(side, 0) for side in river_sides] if not frozen else ())
     notes = [f"{name}: deployed as anti-tank (R16a 10.L.1.a.vii.2)." for _, name in deployed]
+    if armour and mud:
+        notes.append("Eastern Front mud reduces Armour Shock Effects by one level (R16a 3.A.8.d.iii.2.b).")
     if armour and (armour_review or target_scale is None):
         notes.append("Review the armour points affected by unresolved terrain, crossing or supply evidence.")
     elif shock := max(armour_shock(unrestricted_armour), armour_shock(modified_armour) - attack_penalty):

@@ -6,12 +6,12 @@ from game.naval_spotting import NavalSpotting
 from game.naval_routes import naval_weather
 from game.naval_task_groups import NavalTaskGroups
 from rules.coastal_defence import (
-    coastal_fire_result, coastal_gunnery_drms, coastal_range_exception, coastal_rounds, coastal_torpedo_result,
+    coastal_fire_result, coastal_range_exception, coastal_rounds, coastal_target_drms, coastal_torpedo_result,
     validate_coastal_torpedo_orders,
 )
 from rules.foundations import to_fraction
 from rules.fortification_state import FortificationLedger
-from rules.naval_combat import HIT_POINTS
+from rules.naval_combat import HIT_POINTS, fall_of_shot_fuel
 from rules.naval_gunfire import gunfire_targets, recorded_bombardments
 from rules.rail import RailState
 
@@ -110,13 +110,13 @@ class CoastalDefence:
             raise ValueError("Review the printed whole-number coastal battery ratings.")
         level, long = int(level), int(long)
         exception = coastal_range_exception(battery["type_id"], view.effective_unit_face(battery))
-        fire_context, chart_drm = None, None
+        fire_context = None
         conditions = self.conditions(group)
         sea = conditions.get("sea_condition") or sea
         if waters is not None:
             weather = conditions.get("weather") or weather
             fire_context = {"sea": sea, "waters": waters}
-            chart_drm = coastal_gunnery_drms(fire_context, before["fuel"])
+        target_drms = coastal_target_drms(fire_context, before)
         coastal_rounds(level, long, weather, transit=transit, range_exception=exception)
         payload = mission["payload"]
         simultaneous = not transit and (battery["hex_key"] in gunfire_targets(payload) or payload.get("pre_spotted", False))
@@ -146,7 +146,7 @@ class CoastalDefence:
             return view.dice_service.roll("1D10", purpose=purpose, manual_faces=[next(faces, None)] if faces is not None else None)
 
         shots, surviving = coastal_fire_result(level, long, weather, drm, critical_drm, manifest, counters, roll,
-                                                transit=transit, chart_drm=chart_drm, supply=supply, range_exception=exception,
+                                                transit=transit, target_drms=target_drms, supply=supply, range_exception=exception,
                                                 stormy=sea == "Stormy")
         torpedo_shots = []
         if torpedo_orders:
@@ -156,12 +156,14 @@ class CoastalDefence:
         changes = [{"unit_id": uid, "before": unit, "after": surviving[uid]}
                    for uid, unit in counters.items() if surviving[uid] != unit]
         after = {**before, "members": [uid for uid in before["members"] if surviving[uid] is not None]}
+        if after["members"] != before["members"]:
+            after = fall_of_shot_fuel(before, after, 0, ())
         row = {"window": window, "group_id": group, "side": payload["side"], "mission_id": mission["action_id"],
                "battery_id": battery_id, "site": list(battery["hex_key"]), "simultaneous": simultaneous,
                "before_group": before, "after_group": after, "level": level, "long_range": long,
                "weather": weather, "drm": drm, "critical_drm": critical_drm, "manifest": manifest,
                "targets": counters, "shots": shots, "ruling": ruling.strip(), "counter_changes": changes,
-               "transit": transit, "supply": {"status": supply, "isolated": isolated}}
+               "transit": transit, "individual_fuel": True, "supply": {"status": supply, "isolated": isolated}}
         if exception is not None:
             row["ob_battery"] = battery["type_id"]
         if fire_context is not None:

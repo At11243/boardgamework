@@ -2,6 +2,8 @@
 from PySide6.QtWidgets import QComboBox, QDialog, QFormLayout, QLabel, QLineEdit, QPushButton, QSpinBox, QWidget
 
 from game.airbases import AirbaseOperations, based_aircraft_losses, tender_capacity, verified_floatplane_port
+from game.engineer_support import EngineerSupport, support_entries
+from rules.engineer_support import CONSTRUCTION, MUD_AIRBASE_SUPPORT, active_engineer_support
 from game.engineering_dialog import EngineeringDialog
 from rules.air_operations import basing_facilities
 
@@ -16,6 +18,35 @@ class AirbaseOperationsDialog(QDialog):
         self.operation = QComboBox()
         self.facility = QComboBox()
         self.assignments = {}
+        self.commando, self.sabotage_target = QComboBox(), QComboBox()
+        self.commando.addItem("Choose a commando", None)
+        self.sabotage_target.addItem("Choose a grounded aircraft", None)
+        self.sabotage_drm = QSpinBox()
+        self.sabotage_drm.setRange(-99, 99)
+        sabotage_panel = QWidget()
+        sabotage_form = QFormLayout(sabotage_panel)
+        sabotage_form.addRow("Special Forces", self.commando)
+        sabotage_form.addRow("Sabotage target", self.sabotage_target)
+        sabotage_form.addRow("Reviewed Success Table modifier", self.sabotage_drm)
+        mud_panel = QWidget()
+        mud_form = QFormLayout(mud_panel)
+        self.mud_geography = QComboBox()
+        self.mud_geography.addItem("Choose reviewed geography", None)
+        self.mud_geography.addItem("Developed world", "developed")
+        self.mud_geography.addItem("Outside developed world", "outside")
+        self.mud_field_sizes = QLineEdit()
+        self.mud_field_sizes.setPlaceholderText("Optional individual field capacities, separated with spaces")
+        mud_form.addRow("Site geography", self.mud_geography)
+        mud_form.addRow("Airfield capacities", self.mud_field_sizes)
+        self.mud_engineer = QComboBox()
+        self.mud_engineer.addItem("Choose a construction-capable engineer", None)
+        for uid, member in EngineerSupport(view).engineers({self.model.site}):
+            if member["kind"] in CONSTRUCTION:
+                self.mud_engineer.addItem(view.units[uid]["name"], uid)
+        current_orders = active_engineer_support(support_entries(view), {}, game_turn=view.turn_state["game_turn"])
+        self.mud_assignment = next(
+            (key for key, (_, row) in current_orders.items() if row["operation"] == MUD_AIRBASE_SUPPORT
+             and tuple(row["site"]) == self.model.site and state and row["side"] == state["side"]), None)
         assignment_panel = QWidget()
         assignment_form = QFormLayout(assignment_panel)
         for text, value in (("Reviewed aggregate", None), ("Airfield", "airfield"), ("Airstrip", "airstrip")):
@@ -30,7 +61,21 @@ class AirbaseOperationsDialog(QDialog):
         else:
             if not state.get("water_only"):
                 self.operation.addItem("Record resolved damage", "damage")
+                self.operation.addItem("Review muddy airbase geography and capacities", "review_mud")
+                if self.mud_assignment:
+                    self.operation.addItem("Release muddy-airbase engineer", "release_mud")
+                elif self.mud_engineer.count() > 1:
+                    self.operation.addItem("Assign engineer to keep airbase open in mud", "assign_mud")
             self.operation.addItem("Review capture", "capture")
+            if self.model.commando_entry(state):
+                self.operation.addItem("Seize unoccupied airbase with Special Forces", "commando_capture")
+            agents, targets = self.model.sabotage_options()
+            if agents and targets:
+                self.operation.addItem("Sabotage grounded aircraft with Special Forces", "commando_sabotage")
+                for uid in sorted(agents):
+                    self.commando.addItem(view.units[uid]["name"], uid)
+                for uid in sorted(targets):
+                    self.sabotage_target.addItem(view.units[uid]["name"], uid)
             if state.get("field_capacity"):
                 self.operation.addItem("Remove empty airfields", "remove_airfields")
             facilities = basing_facilities(state)
@@ -71,11 +116,23 @@ class AirbaseOperationsDialog(QDialog):
                 form.addRow(repair)
         form.addRow(self.status)
         form.addRow(assignment_panel)
+        form.addRow(sabotage_panel)
+        form.addRow(mud_panel)
+        form.addRow("Muddy-airbase engineer", self.mud_engineer)
+        self.operation.currentIndexChanged.connect(
+            lambda: mud_panel.setVisible(self.operation.currentData() == "review_mud"))
+        self.operation.currentIndexChanged.connect(
+            lambda: form.setRowVisible(self.mud_engineer, self.operation.currentData() == "assign_mud"))
+        mud_panel.hide()
+        form.setRowVisible(self.mud_engineer, False)
         self.operation.currentIndexChanged.connect(
             lambda: assignment_panel.setVisible(self.operation.currentData() == "review_basing"))
+        self.operation.currentIndexChanged.connect(
+            lambda: sabotage_panel.setVisible(self.operation.currentData() == "commando_sabotage"))
         if state is None:
             self.facility.currentIndexChanged.connect(self.refresh_capacity)
         assignment_panel.hide()
+        sabotage_panel.hide()
         apply = QPushButton("Record Airbase Operation")
         apply.clicked.connect(self.apply)
         form.addRow(apply)
@@ -96,9 +153,23 @@ class AirbaseOperationsDialog(QDialog):
                 from game.air_supply import AirSupply
 
                 escape = AirSupply(self.model.view).resolve_drop_reference(self.escape.text())
-            self.model.record(self.operation.currentData(), capacity=self.capacity.value(), amount=self.hits.value(),
-                              ruling=self.ruling.text(), facility=self.facility.currentData(), escape_destination=escape,
-                              assignments={uid: choice.currentData() for uid, choice in self.assignments.items()})
+            operation = self.operation.currentData()
+            if operation == "assign_mud":
+                EngineerSupport(self.model.view).assign(MUD_AIRBASE_SUPPORT, self.model.site,
+                                                        [self.mud_engineer.currentData()], ruling=self.ruling.text())
+            elif operation == "release_mud":
+                EngineerSupport(self.model.view).release(self.mud_assignment, ruling=self.ruling.text())
+            elif operation == "commando_sabotage":
+                self.model.sabotage_aircraft(self.commando.currentData(), self.sabotage_target.currentData(),
+                                             self.ruling.text(), drm=self.sabotage_drm.value())
+            else:
+                sizes = None
+                if operation == "review_mud" and self.mud_field_sizes.text().strip():
+                    sizes = [int(size) for size in self.mud_field_sizes.text().split()]
+                self.model.record(operation, capacity=self.capacity.value(), amount=self.hits.value(),
+                                  ruling=self.ruling.text(), facility=self.facility.currentData(), escape_destination=escape,
+                                  assignments={uid: choice.currentData() for uid, choice in self.assignments.items()},
+                                  mud_geography=self.mud_geography.currentData(), mud_field_sizes=sizes)
         except ValueError as error:
             self.status.setText(str(error))
             return

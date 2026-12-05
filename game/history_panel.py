@@ -8,33 +8,38 @@ from PySide6.QtWidgets import (
     QVBoxLayout, QWidget,
 )
 
-from game.action_history import field_fortifications, history_action_index, ownership_changes
+from game.action_history import counter_changes, field_fortifications, history_action_index, ownership_changes
 from rules.campaign_identity import IDENTITY_REVIEW
 from rules.coastal_defence import coastal_range_exception
 from rules.naval_combat import GUNNERY_SEA_SCALE
 from rules.naval_gunfire import recorded_bombardments
 from rules.antiaircraft import organic_ground_strength
+from rules.positional_aa import POSITIONAL_AA_TRANSFER
 from rules.interdiction import BAI_KINDS
 from rules.field_fortifications import FIELD_EVENT
 from rules.fortification_state import CD_BOMBING, FORT_STATUS
-from rules.port_capture import PORT_SHIPPING
-from rules.air_replacements import SOVIET_AIR_PRODUCTION
-from rules.rail_capacity import CAPACITY_EVENT, SOVIET_FACTORY_CAPTURE, network_label
+from rules.port_capture import PORT_RESTORATION, PORT_SHIPPING
+from rules.air_replacements import AIR_DEAD_TRANSFER, ARP_INFANTRY_CONVERSION, SOVIET_AIR_PRODUCTION
+from rules.naval_service import NRP_EVENT
+from rules.rail_capacity import (CAPACITY_EVENT, INVADED_RAIL_NETWORK, INVADED_RAIL_YARD, SOVIET_FACTORY_CAPTURE,
+                                 invaded_yard_capacity, network_label)
 from rules.national_politics import SWEDISH_RAIL_CONCESSION
 from rules.soviet_campaign import SOVIET_CAMPAIGN_REVIEW
 from rules.ground_reconnaissance import GROUND_RECCE
 from rules.grand_campaign_arrivals import OB_NAVAL_READINESS, POLYARNY_LABEL, URITSKIY_ORDER
 from rules.opening_setup import NAVAL_READINESS_LABELS
-from rules.soviet_guards import GUARDS_CONVERSION, GUARDS_FORMATION, GUARDS_FORMATIONS, GUARDS_JANUARY
+from rules.soviet_guards import GUARDS_CONVERSION, GUARDS_FIXED_RIFLE_SCHEDULE, GUARDS_FORMATION, SOVIET_FORMATIONS
 from rules.partisans import PARTISAN_ACTION, PARTISAN_ALLOCATION
 from rules.national_surrender import NATIONAL_SURRENDER
 from rules.strategic_strike import STRATEGIC_STRIKE
 from rules.romanian_defection import ROMANIAN_DEFECTION
 from rules.national_defection import FINNISH_DECISION, FINNISH_RETREAT
 from rules.ground_intelligence import GROUND_NIM, GROUND_NIM_CONTACT
-from rules.barbarossa_victory import VICTORY_EVENT
+from rules.campaign_victory import VICTORY_EVENT
 from rules.stack_reveals import STACK_REVEAL
-from rules.soviet_special_units import SOVIET_SKI_CONVERSION, SOVIET_SPECIAL_ACTION
+from rules.soviet_special_units import SPECIAL_FORCES_STRANDED, SOVIET_SKI_CONVERSION, SOVIET_SPECIAL_ACTION
+from rules.terminal_supply import QM_EMPLACEMENT, QM_REPLACEMENT, QM_WEATHER_LOSSES, TERMINAL_REPLACEMENT
+from rules.air_quartermaster import AIR_QM_ASSIGNMENT, AIR_QM_COMBAT, AIR_QM_FIGHTERS, AIR_QM_INTERDICTION
 from rules.soviet_recovery import SOVIET_MANPOWER, SOVIET_RECOVERY, WEATHER_STAGES
 from rules.soviet_fuel import BAKU_AIR_REVIEW, BAKU_LOSS
 from rules.soviet_politics import OPENING_AIR_REVIEW, SOVIET_POCKET_SURRENDER
@@ -43,14 +48,15 @@ from rules.soviet_naval_maintenance import SOVIET_NAVAL_MAINTENANCE
 from rules.water_transport import WATER_SERVICE, WATER_DAMAGE, WATER_MOVE, WATER_CARGO, WATER_KINDS
 from rules.foreign_aid import FOREIGN_AID, aid_quantity
 from rules.strategic_map import STRATEGIC_RAIL_MOVE, STRATEGIC_REVIEW, STRATEGIC_SWITCH
-from rules.replacements import (BRANCHES, CARRIED_REDUCED, DEAD_PILE_TRANSFER, FACTORY_SRP_PRODUCTION, OB_CAVALRY_DISBAND,
+from rules.replacements import (BRANCHES, CARRIED_REDUCED, DEAD_PILE_TRANSFER, FACTORY_SRP_PRODUCTION, FINNISH_EQUIPMENT_CAPTURE,
+                                OB_CAVALRY_DISBAND,
                                 OB_ENGINEER_CONVERSION, OB_MECH_CONVERSION, OB_NOVEMBER_WITHDRAWAL,
                                 REPLACEMENT_GROUP, SCHEDULED_SRP_RECEIPT, SRP_SHIPMENT, combat_credit, donation_amounts, rebuild_cost)
 from rules.foundations import OPTIONAL_RULES_CHANGE, OPTIONAL_RULES_REGISTRY, to_fraction
 from rules.initial_phase import INITIAL_TASKS, NAVAL_AIR_ASSIGNMENT
 from rules.turn_progress import TURN_REMINDER
 from rules.national_supply import SOURCE_ROSTER
-from rules.supply_profiles import SUPPLY_FUND, SUPPLY_PROFILE, SUPPLY_RAIL, SUPPLY_USE
+from rules.supply_profiles import SUPPLY_AQM, SUPPLY_FUND, SUPPLY_PROFILE, SUPPLY_RAIL, SUPPLY_USE
 from rules.turn_sequence import current_substep, turn_label
 
 
@@ -61,11 +67,17 @@ ACTION_LABELS = {
     SUPPLY_FUND: "Supply system funding",
     SUPPLY_RAIL: "Supply rail commitment",
     SUPPLY_USE: "Profiled supply recipient",
+    SUPPLY_AQM: "Air Quartermaster priority",
+    TERMINAL_REPLACEMENT: "Supply Terminal replacement",
+    QM_REPLACEMENT: "Motorised Quartermaster replacement",
     "movement_order": "Movement order",
     "combat_order": "Combat order",
     "combat_carpet_bombing": "Carpet bombing",
     "naval_air_spotting": "Naval air spotting",
     "air_recovery": "Air Return",
+    AIR_QM_ASSIGNMENT: "Air Quartermaster assignment",
+    AIR_QM_INTERDICTION: "Air Quartermaster interdiction",
+    AIR_QM_FIGHTERS: "Air Quartermaster fighter interception",
     "turn_handoff_opened": "Turn handoff opened",
     "turn_end_review": "End Player Turn review",
     "naval_air_strike": "Naval air strike",
@@ -82,7 +94,7 @@ ACTION_LABELS = {
     "oranienbaum_supply": "Oranienbaum barge supply", "road_of_life_review": "Road of Life",
     "soviet_rail_transfer": "Soviet strategic rail", "soviet_factory_evacuation": "Soviet factory evacuation",
     "soviet_factory_commission": "Soviet factory commissioning",
-    FACTORY_SRP_PRODUCTION: "Soviet factory production",
+    FACTORY_SRP_PRODUCTION: "Ground factory production",
     SOVIET_FACTORY_CAPTURE: "Soviet factory capture",
     "order_227": "Soviet Order No. 227", "stavka_withdrawal": "STAVKA withdrawal",
     "order_270": "Soviet Order No. 270",
@@ -93,7 +105,7 @@ ACTION_LABELS = {
     SOVIET_POCKET_SURRENDER: "Soviet pocket surrender",
     SOVIET_CAMPAIGN_REVIEW: "Soviet campaign review",
     GUARDS_CONVERSION: "Soviet Guards conversion",
-    GUARDS_FORMATION: "Soviet Guards formation",
+    GUARDS_FORMATION: "Soviet formation",
     PARTISAN_ACTION: "Soviet partisan operation",
     PARTISAN_ALLOCATION: "Partisan raid loss allocation",
     NATIONAL_SURRENDER: "Government and national surrender",
@@ -101,11 +113,17 @@ ACTION_LABELS = {
     ROMANIAN_DEFECTION: "Romanian instability and defection",
     FINNISH_DECISION: "Finnish armistice decision",
     FINNISH_RETREAT: "Finnish defection ground retreat",
+    "defection_warship_prize": "Defection warship prize",
+    "defection_port_escape": "Defection port escape",
+    "defection_transport_release": "Defection transport prize",
     GROUND_NIM: "Ground NIM search",
     GROUND_NIM_CONTACT: "Ground NIM contact",
     VICTORY_EVENT: "Barbarossa victory review",
     STACK_REVEAL: "Ground stacking marker",
     SOVIET_SPECIAL_ACTION: "Soviet special action",
+    SPECIAL_FORCES_STRANDED: "Stranded Special Forces",
+    QM_WEATHER_LOSSES: "German Quartermaster weather checks",
+    QM_EMPLACEMENT: "Quartermaster emplacement and packing",
     SOVIET_SKI_CONVERSION: "Soviet ski and light infantry conversion",
     GROUND_RECCE: "Ground reconnaissance combat",
     SOVIET_RECOVERY: "Soviet recovery review",
@@ -126,14 +144,18 @@ ACTION_LABELS = {
     "air_transport": "Airlift",
     "air_supply": "Air supplies",
     "airbase_operation": "Airbase operation",
+    POSITIONAL_AA_TRANSFER: "Positional AA redistribution",
     "naval_task_group": "Naval task group",
     "sea_route_review": "Sea-zone route",
     "naval_spotting": "Naval spotting",
+    "river_qm_interdiction": "River Quartermaster interdiction",
+    "terminal_qm_carriage": "Supply Terminal transport",
     "naval_transit": "Naval transit combat",
     "carrier_air_operation": "Carrier air operations",
     "naval_division_round": "Divisional transit combat",
     "naval_division_split": "Damaged division split",
     "naval_port_service": "Naval port work",
+    NRP_EVENT: "Naval repair points",
     OB_NAVAL_READINESS: "Scheduled naval readiness",
     "naval_refuel": "Port refueling",
     "naval_reorganize": "Naval task-group reorganization",
@@ -161,6 +183,8 @@ ACTION_LABELS = {
     "air_arp_post": "Aircraft loss credit",
     "air_arp_receipt": "Air replacement receipt",
     "air_arp_transfer": "Air replacement transfer",
+    AIR_DEAD_TRANSFER: "Aircraft dead-pool transfer",
+    ARP_INFANTRY_CONVERSION: "Air-to-infantry replacement conversion",
     FOREIGN_AID: "Foreign aid",
     STRATEGIC_REVIEW: "Strategic map review",
     STRATEGIC_SWITCH: "Strategic map switch",
@@ -183,6 +207,7 @@ ACTION_LABELS = {
     "replacement_rebuild": "Ground rebuild",
     "replacement_donation": "Ground SRP donation",
     SCHEDULED_SRP_RECEIPT: "Scheduled ground SRP receipt",
+    FINNISH_EQUIPMENT_CAPTURE: "Finnish captured equipment",
     OB_CAVALRY_DISBAND: "Soviet cavalry disbanding",
     OB_NOVEMBER_WITHDRAWAL: "Soviet November withdrawal",
     OB_MECH_CONVERSION: "Soviet mechanised conversion",
@@ -196,8 +221,11 @@ ACTION_LABELS = {
     "rail_move": "Rail movement",
     FIELD_EVENT: "Field fortification",
     FORT_STATUS: "Coastal or port fortification",
+    PORT_RESTORATION: "Captured port restoration",
     PORT_SHIPPING: "Captured shipping",
     CAPACITY_EVENT: "Rail capacity ruling",
+    INVADED_RAIL_YARD: "Invaded rail yard",
+    INVADED_RAIL_NETWORK: "Invaded railway network",
     WATER_SERVICE: "Ferry service ruling",
     WATER_DAMAGE: "Ferry damage or repair",
     WATER_MOVE: "Ferry movement",
@@ -213,6 +241,21 @@ def escort_history_lines(payload):
     return [f"{names[uid]} with {names[escort['leader']]} · {result['roll']['value']} on 1D10 · {result['effect']}"
             for escort in escorts for uid, result in escort["members"].items()] + [
                 "R16a 10.L.11.d, printed p78 / PDF p80, and C16 p11"]
+
+
+def storm_cargo_details(entry):
+    removed = {item["unit_id"]: item["before"] for item in counter_changes(entry) if item["after"] is None}
+    result = []
+    for barge in removed.values():
+        cargo = barge.get("landing_barge_cargo", {}).get("cargo", {})
+        if cargo.get("kind") == "unit":
+            passenger = removed[cargo["unit_id"]]
+            result.append(f"{barge['name']} lost {passenger['name']} without combat replacements.")
+        elif cargo.get("kind") == "stock":
+            result.append(f"{barge['name']} lost {cargo['lp_thirds']} LP thirds and {cargo['gsp']} GSP.")
+    if result:
+        result.append("R16a 3.A.5.d.iv.3.e, printed p14 / PDF p16.")
+    return result
 
 
 class HistoryPanel(QWidget):
@@ -381,6 +424,8 @@ class HistoryPanel(QWidget):
             if fort := chart.get("field_fortification"):
                 lines.append(f"Field works Level {fort['level']} · {fort['applied']} effective field levels + "
                              f"{fort['other_equivalent']} other levels · {fort['ruling']}")
+            if batteries := chart.get("coastal_ammunition"):
+                lines.append(f"{len(batteries)} isolated coastal batteries expended their ammunition in ground combat.")
         owners = ownership_changes(entry)
         works = field_fortifications(history["entries"][:row]).works if owners else {}
         shown_owners = owners[:30] if entry["kind"] == "ownership_ruling" else owners
@@ -416,6 +461,20 @@ class HistoryPanel(QWidget):
             return view.mapped_hex_reference(tuple(key)) if view is not None else " ".join(map(str, key))
 
         payload = entry["payload"]
+        if entry["kind"] == "terminal_qm_carriage":
+            origin, destination = (hex_reference(payload[key]) for key in ("site", "destination"))
+            movement = f"{origin} → {destination}" if origin != destination else origin
+            mode = "River Quartermasters" if payload.get("river") else "Motorised Quartermasters"
+            return f"{entry['description']}\n{mode} · {movement}\n{payload['ruling']}"
+        if entry["kind"] == "river_qm_interdiction":
+            parts = [entry["description"], f"{payload['zone']} · {hex_reference(payload['exposed'])}",
+                     f"Convoy spotting {payload['adjusted']} · {payload['result']}"]
+            if payload["spotted"]:
+                parts.append(f"{payload['range']} range · Protection 1 · {payload['damage_sp']} SP damage")
+                if "fire_assignments" in payload:
+                    count = len(payload["fire_assignments"])
+                    parts.append(f"Firing ships {count} · Interference DRM {payload['interference_drm']:+d}")
+            return "\n".join([*parts, payload["ruling"]])
         sea = payload.get("gunnery_sea") if isinstance(payload, dict) else None
         sea_gunnery = f"{sea} seas · gunnery −{100 * (1 - GUNNERY_SEA_SCALE[sea])}%" if sea in GUNNERY_SEA_SCALE else None
         if entry["kind"] == TURN_REMINDER:
@@ -430,6 +489,8 @@ class HistoryPanel(QWidget):
                 base = payload["base"]
                 source = base["map_source"]
                 evidence = f"{base['zone']} · {base['printed_reference']} · {source['edition']} · FBSZ{source['segment']}"
+            elif payload["operation"] == "approach":
+                evidence = f"{payload['base_id']} · R16a 18.F.5, printed p171 / PDF p173"
             else:
                 evidence = (f"{payload['high_hexes']} high-capacity and {payload['low_hexes']} low-capacity strategic hexes "
                             f"· {payload['gauge']} gauge · {payload['network']}")
@@ -442,6 +503,12 @@ class HistoryPanel(QWidget):
             return "\n".join((entry["description"], " → ".join(payload["path"]),
                               f"{payload['points']} rail points at {payload['rate']} per MP · {payload['capacity_sp']} SP · {networks}",
                               payload["ruling"], "R16a 18.F.1.b, printed p170 / PDF p172"))
+        if entry["kind"] == SUPPLY_AQM:
+            route = []
+            for leg in (*payload.get("upstream", ()), payload):
+                route.extend(leg["path"] if not route or route[-1] != leg["path"][0] else leg["path"][1:])
+            return "\n".join((entry["description"], " → ".join(hex_reference(site) for site in route),
+                              payload["ruling"], "R16a 15.L.4.a.iii, printed p123 / PDF p125"))
         if entry["kind"] in (SUPPLY_PROFILE, SUPPLY_FUND, SUPPLY_RAIL, SUPPLY_USE):
             return "\n".join(filter(None, (entry["description"], payload["ruling"], payload.get("route"))))
         if entry["kind"] in ("air_recovery", "turn_end_review"):
@@ -598,14 +665,20 @@ class HistoryPanel(QWidget):
         if entry["kind"] == GUARDS_CONVERSION:
             source = ("Soviet OB v1.7 · printed p34 / PDF p35" if payload["kind"] == "ground" else
                       "Soviet OB v1.7 · printed pp5, 41 / PDF pp6, 42")
-            if payload["target"] in GUARDS_JANUARY:
-                source = "Soviet OB v1.7 · printed p44 / PDF p45"
+            if payload["target"] in GUARDS_FIXED_RIFLE_SCHEDULE:
+                _, page = GUARDS_FIXED_RIFLE_SCHEDULE[payload["target"]]
+                source = f"Soviet OB v1.7 · printed p{page} / PDF p{page + 1}"
             elif payload["target"] in ("LaGG-3/4", "IL-2"):
                 source = "Soviet OB v1.7 · printed pp5, 42 / PDF pp6, 43"
             return "\n".join((entry["description"], payload["ruling"], source))
         if entry["kind"] == GUARDS_FORMATION:
-            page = GUARDS_FORMATIONS[payload["recipe"]]["page"]
-            return "\n".join((entry["description"], payload["ruling"], f"Soviet OB v1.7 · printed p{page} / PDF p{page + 1}"))
+            spec = SOVIET_FORMATIONS[payload["recipe"]]
+            page = spec["page"]
+            lines = [entry["description"], payload["ruling"], f"Soviet OB v1.7 · printed p{page} / PDF p{page + 1}"]
+            for branch in ("artillery", "infantry"):
+                if spec.get(branch, "0") != "0":
+                    lines.append(f"{spec[branch]} {branch.title()} SRP · {payload['theatre']}")
+            return "\n".join(lines)
         if entry["kind"] == PARTISAN_ACTION:
             lines = [entry["description"], payload["ruling"]]
             if payload["operation"] == "raid":
@@ -665,7 +738,11 @@ class HistoryPanel(QWidget):
                 lines.insert(1, f"D10 {payload['roll']['value']} · DRM {payload['modifier']:+d}")
             return "\n".join(lines)
         if entry["kind"] == SOVIET_NAVAL_MAINTENANCE:
-            return "\n".join((entry["description"], payload["ruling"], "R16a 17.C.10.l.iii · printed p162 / PDF p164"))
+            lines = [entry["description"]]
+            if arsenal := payload.get("arsenal"):
+                lines.append(f"Reviewed naval-gun (N) arsenal · {hex_reference(arsenal['site'])}")
+            return "\n".join((*lines, payload["ruling"],
+                              "R16a 4.F.2.b and 17.C.10.l.iii · printed pp23, 162 / PDF pp25, 164"))
         if entry["kind"] == "combat_stavka":
             lines = [entry["description"]]
             for stage in payload["stages"]:
@@ -683,8 +760,18 @@ class HistoryPanel(QWidget):
         if entry["kind"] == FACTORY_RECONSTRUCTION:
             return "\n".join((entry["description"], payload["ruling"], "R16a 17.C.10.g.vii · printed p159 / PDF p161"))
         if entry["kind"] == FACTORY_SRP_PRODUCTION:
+            if payload.get("capture_id"):
+                if since := payload.get("isolated_since"):
+                    destination = f"Local factory stock · isolated since Game Turn {since}"
+                else:
+                    start = tuple(payload["rail_path"][0])
+                    source = view.mapped_hex_reference(start) if view else start
+                    destination = f"German national pool · high-capacity railway from {source}"
+                return "\n".join((entry["description"], destination, payload["ruling"],
+                                  "R16a 4.F.2–3 and 17.C.10.g.vi, printed pp23, 159 / PDF pp25, 161"))
             return "\n".join((entry["description"], f"Reviewed capacity {payload['basis']} SRP · posted {payload['credit']} SRP",
-                              payload["ruling"], "R16a 17.C.10.g.i–iii, i.i.1 and k.ii.1.c · printed pp158, 160–161"))
+                              payload["ruling"],
+                              "R16a 4.F.2–3 and 17.C.10.g.i–iii, i.i.1 and k.ii.1.c · printed pp23, 158, 160–161 / PDF pp25, 160, 162–163"))
         if entry["kind"] == SOVIET_FACTORY_CAPTURE:
             return "\n".join((entry["description"], payload["ruling"], "R16a 17.C.10.g.vi · printed p159 / PDF p161"))
         if entry["kind"] == "soviet_factory_evacuation":
@@ -723,8 +810,10 @@ class HistoryPanel(QWidget):
                 lines.append(f"D10 result {roll['value']}")
             return "\n".join((*lines, source))
         if entry["kind"] == "sea_route_review":
-            return "\n".join((payload["zone"] if payload["operation"] == "anchor" else " ↔ ".join(payload["zones"]),
-                              payload["ruling"]))
+            label = payload["zone"] if payload["operation"] == "anchor" else " ↔ ".join(payload["zones"])
+            if water := payload.get("water"):
+                label += f" · {water}"
+            return "\n".join((label, payload["ruling"]))
         if entry["kind"] == "nim_contact" and payload["operation"] == "submarine":
             return "\n".join((entry["description"], f"Submarine contact | {payload['zone']}", payload["ruling"],
                               "R16a 9.I.11.b, printed p66 / PDF p68 | C16 p20"))
@@ -803,19 +892,35 @@ class HistoryPanel(QWidget):
             transfer = f"\nScheduled transfer to {POLYARNY_LABEL} via Naval Task Groups" if (
                 payload["opening_id"] == URITSKIY_ORDER.opening_id) else ""
             return f"{entry['description']}\n{readiness} → Operational{transfer}\n{payload['ruling']}"
+        if entry["kind"] == NRP_EVENT:
+            if payload["operation"] == "receipt":
+                detail = f"{payload['nation']} · {payload['points']} NRP · {payload['reference']}"
+            elif payload["operation"] == "restore_barge":
+                return "\n".join((entry["description"], f"{payload['nation']} · {payload['points']} NRP",
+                                  payload["ruling"], "R16a 9.K.5.b · printed p71 / PDF p73"))
+            else:
+                year, month = payload["month"]
+                detail = f"{payload['nation']} · {payload['facility']} · {year:04d}-{month:02d} · ½ NRP"
+            return "\n".join((entry["description"], detail, payload["ruling"],
+                              "R16a 16.C.1 and 16.C.2.c · printed p135 / PDF p137"))
         if entry["kind"] == "naval_port_service":
             change = payload["counter_changes"][0]
             work = change["after"].get("naval_port_work")
             lines = [entry["description"], f"{payload['port_type']} · {payload['facility']}", payload["ruling"]]
             if work:
                 if work["kind"] == "dockyard":
-                    lines.append(f"2D10 sum {payload['roll']['value']} · ready game turn {work['ready']}")
+                    schedule = (f"{work['ready'] - work['start'][0]} paid repair turns" if work.get("paid_calendar")
+                                else f"ready game turn {work['ready']}")
+                    lines.append(f"2D10 sum {payload['roll']['value']} · {schedule}")
                 elif work["kind"] == "emergency_dockyard":
                     lines.append(f"1 FP from {payload['major_owner']} · capacity committed · ready Game Turn {work['ready']}")
                 elif work["kind"] == "fuel_damage":
                     lines.append(f"Ready Game Turn {work['ready']}")
                 else:
                     lines.append("Completes after one full naval segment")
+            if "nrp_paid_turns" in payload:
+                required = change["before"]["naval_port_work"]
+                lines.append(f"{required['ready'] - required['start'][0]} paid repair turns completed")
             if repair := change["after"].get("naval_emergency_repair"):
                 lines.append(f"90% capability · return by Game Turn {repair['return_by']}")
             return "\n".join((*lines, "R16a 13.M–N, 15.X.6–7 and 16.C.2.c · PDF pp93–94, 131–132, 137–138"))
@@ -824,6 +929,8 @@ class HistoryPanel(QWidget):
             work = after.get("refueling") or before["refueling"]
             lines = [entry["description"], f"{payload['port_type']} · {payload['facility']}",
                      f"{work['points']} FP · {before['fuel']} to {work['full_fuel']} SMA"]
+            if payload.get("small_nsp"):
+                lines.append("Small Port allowance · one NSP in a full naval segment")
             if grace := (work.get("fuel_restriction") or {}).get("grace_port"):
                 lines.append(f"Continental grace period · {grace} capacity")
             if nation := work.get("fuel_nation"):
@@ -857,10 +964,17 @@ class HistoryPanel(QWidget):
                       for group in payload["after_groups"].values()]
             return "\n".join((entry["description"], *groups, payload["ruling"], "R16a 9.A.2, printed p61 / PDF p63"))
         if entry["kind"] == "naval_ras":
+            lines = [entry["description"]]
+            if payload["operation"] == "capital_transfer":
+                lines.append(f"{payload['delivered']} SMA delivered · {payload['source_debit']} SMA spent by the supplying ship")
+                return "\n".join((*lines, payload["ruling"], "R16a 15.X.7.c–d, printed p130 / PDF p132"))
             stock = payload["counter_changes"][0]["after"]["naval_oiler"]["fuel"]
-            lines = [entry["description"], f"Oiler stock remaining · {stock} FP"]
+            lines.append(f"Oiler stock remaining · {stock} FP")
             if payload["operation"] == "transfer":
                 lines.append(f"{payload['points']} FP transferred · {payload['smp']} SMP · {payload['sea']}")
+                for uid, balance in payload.get("ship_fuel_after", {}).items():
+                    ship = view.units.get(uid, {}) if view else {}
+                    lines.append(f"{ship.get('name', 'Receiving ship')} · {balance} SMA after transfer")
             return "\n".join((*lines, payload["ruling"], "R16a 15.X.7.b, printed p130 / PDF p132 · C16 pp14, 19"))
         if entry["kind"] == "airbase_strike":
             return "\n".join((entry["description"], f"{payload['points']} bombing factors · {len(payload['ground_changes'])} based-aircraft steps lost",
@@ -875,6 +989,32 @@ class HistoryPanel(QWidget):
             if payload["yard_break"]:
                 lines.append("Rail break for the Player Turn of the strike")
             return "\n".join((*lines, payload["ruling"], "R16a 8.G.2.b · PDF p52"))
+        if entry["kind"] == "infrastructure_strike":
+            if strike := payload.get("bridge_strike"):
+                target = view.mapped_hex_reference(tuple(strike["end"])) if view else tuple(strike["end"])
+                detail = f"Other bank {target} · {strike['prior_hits']} → {strike['hits']} bridge hits"
+                rule = "R16a 8.G.2.e, printed p51 / PDF p53"
+            elif strike := payload.get("river_strike"):
+                detail = f"{strike['water']} · {payload['points']} adjusted bombing factors"
+                rule = "R16a 8.G.2.f and 14.H.13, printed pp51, 107 / PDF pp53, 109"
+            elif strike := payload.get("facility_strike"):
+                detail = f"{strike['facility']} · {strike['applied_hits']} applied hits · {2 * strike['applied_hits']} SP capacity penalty"
+                checks = strike.get("ship_checks", {})
+                for change in payload["counter_changes"]:
+                    if check := checks.get(change["unit_id"]):
+                        before, after = change["before"], change["after"]
+                        rolls = ", ".join(str(die["value"]) for die in check["rolls"])
+                        outcome = ("destroyed" if after is None else
+                                   f"{after.get('naval_hits', 0) - before.get('naval_hits', 0)} extra hull hits")
+                        detail += f"\n{before['name']} · {rolls} · {outcome}"
+                rule = "R16a 8.G.2.k, printed p52 / PDF p54"
+            elif payload.get("battery_strike"):
+                detail = f"{payload['points']} delivered bombing factors · one level suppressed for each pair of hits"
+                rule = "R16a 8.G.2.m, printed p52 / PDF p54"
+            else:
+                detail, rule = "", ""
+            if detail:
+                return "\n".join((entry["description"], detail, payload["ruling"], rule))
         if entry["kind"] == "port_repair":
             return "\n".join((entry["description"],
                               f"{payload['engineer']} · {payload['mp']} MP contributed · {payload['rate']} MP per hit",
@@ -937,21 +1077,48 @@ class HistoryPanel(QWidget):
             return "\n".join((entry["description"], detail, f"{payload['port_load']} port SP · {payload['smp']} SMP",
                               payload["ruling"], "R16a 9.J, printed pp66–68 / PDF pp68–70 · C16 pp10, 13, 19"))
         if entry["kind"] == SOVIET_AIR_PRODUCTION:
-            return "\n".join((entry["description"], f"Active engine factories · {payload['engines']}",
-                              payload["ruling"], "Soviet OB v1.7, §8 · printed p7 / PDF p8 · R16a 17.C.10.g/i"))
+            lines = [entry["description"], f"Active engine factories \u00b7 {payload['engines']}"]
+            if river := payload.get("river_engines"):
+                lines.append(f"Connected by reviewed navigable waterways \u00b7 {len(river)}")
+            if mixed := payload.get("mixed_engine_links"):
+                lines.extend(f"Rail and river engine link · transfer at {hex_reference(link['transfer'])}"
+                             for link in mixed.values())
+            if omsk := payload.get("omsk_engine_link"):
+                lines.append(f"Reviewed {omsk['gauge']}-gauge high-capacity rail to Omsk · {' → '.join(omsk['bases'])}")
+            return "\n".join((*lines, payload["ruling"],
+                              "Soviet OB v1.7, §8 \u00b7 printed p7 / PDF p8 \u00b7 R16a 4.F.1 and 17.C.10.g/i"))
+        if entry["kind"] == ARP_INFANTRY_CONVERSION:
+            payment = payload["payment"]
+            models = ", ".join(f"{model} {amount}" for model, amount in payment["models"].items())
+            pool = "specialist" if payment["specialist"] else "ordinary"
+            return "\n".join((entry["description"], f"{payment['origin']} · {pool} ARP · {models}",
+                              f"{payload['ground_service']} · {payload['theatre']} · {payload['infantry_srp']} Infantry SRP",
+                              f"Due in the owning Initial Phase of Game Turn {payload['player_turn'][0] + 2}",
+                              payload["ruling"], "R16a 17.B.10.b.vi · printed p139 / PDF p141"))
         if entry["kind"] in ("air_arp_post", "air_arp_receipt", "air_arp_schedule", "air_arp_transfer",
-                             "air_wing_allowance", "air_rebuild"):
+                             AIR_DEAD_TRANSFER, "air_wing_allowance", "air_rebuild"):
             detail = payload.get("model") or f"{payload['limit_steps'] / 2:g} wings"
             lines = [entry["description"], f"{payload['theatre']} · {payload['service']} · {detail}"]
             if "amount" in payload:
                 pool = "specialist" if payload.get("specialist") else "ordinary"
                 lines.append(f"{payload['amount']} {pool} ARP")
+            if purchase := payload.get("purchase"):
+                pool = "specialist" if purchase["specialist"] else "ordinary"
+                payment = ", ".join(f"{model} {points}" for model, points in purchase["models"].items())
+                lines.extend((f"{purchase['origin']} · {pool} ARP · {payment}",
+                              "R16a 16.B.7 and 17.B.10.c.i · printed pp134, 139 / PDF pp136, 141"))
+            if transfer := payload.get("transfer"):
+                lines.append(f"{transfer['origin']} → {payload['theatre']} · {transfer['steps'] / 2:g} wings transferred")
+                lines.append(f"{transfer['active_steps'] / 2:g} active wings at origin · {transfer['reference']}")
             if "due" in payload:
                 game_turn, side_index = payload["due"]
                 side = view.turn_state["side_order"][side_index].title() if view is not None else f"Player Turn {side_index + 1}"
                 lines.append(f"Due game turn {game_turn} · {side} · {payload['source_ref']}")
             if entry["kind"] == "air_arp_transfer":
                 lines.extend((f"{payload['from_theatre']} → {payload['theatre']}", payload["reference"]))
+            if entry["kind"] == AIR_DEAD_TRANSFER:
+                lines.extend((f"{payload['from_theatre']} → {payload['theatre']}",
+                              "R16a 16.B.6.c · printed p134 / PDF p136"))
             if payload.get("specialist_used") not in (None, "0"):
                 lines.append(f"{payload['specialist_used']} specialist ARP spent")
             return "\n".join((*lines, payload["ruling"], "R16a 16.B.3, 7–8, printed pp134–135 / PDF pp136–137"))
@@ -987,10 +1154,23 @@ class HistoryPanel(QWidget):
                     lines.append(f"Stopped for contact review in {state['zone']} | Remaining route {remaining}")
             if search := payload.get("search"):
                 lines.append(f"Search Mode · {search['fuel']} SMA · +{search['modifier']} spotting · R16a 9.I.2")
+            if approach := payload.get("strategic_approach"):
+                lines.append("Strategic port approach · R16a 18.F.5, printed p171 / PDF p173")
+                for change in payload["counter_changes"]:
+                    before, after = change["before"], change["after"]
+                    check = approach["checks"][change["unit_id"]]
+                    dice = str(check["approach"]["value"])
+                    if effect := check.get("effect"):
+                        dice += f" / D10 {effect['value']}"
+                    outcome = ("sunk" if after is None else
+                               f"{after.get('naval_hits', 0) - before.get('naval_hits', 0)} hits")
+                    lines.append(f"{before['name']} · {dice} · {outcome}")
+            elif payload.get("unreviewed_strategic_approach"):
+                lines.append("Review this manifest's navigation damage under R16a 18.F.5, printed p171 / PDF p173.")
             if dkm := payload.get("dkm"):
                 limit = dkm["orders"] or f"Discretionary departure · {dkm['interval']}-Game-Turn interval"
                 lines.append(f"{limit} · R16a 17.C.4.e.xiii · printed p146 / PDF p148")
-            return "\n".join(lines)
+            return "\n".join((*lines, *storm_cargo_details(entry)))
         if entry["kind"] == "infantry_air_stock":
             return "\n".join((entry["description"], f"{payload['amount']} Infantry SRPs · {payload['theatre']} · {payload['service']}",
                               payload["ruling"], "R16a 8.M and 16.A, printed pp59, 131 / PDF pp61, 133"))
@@ -1047,11 +1227,66 @@ class HistoryPanel(QWidget):
             maximum = to_fraction(payload["printed_range"]) * (to_fraction("3/2") if payload.get("tow") else 6)
             return "\n".join((entry["description"], f"{start} → {end} · {payload['distance']} of {maximum} hexes",
                               payload["ruling"], "R16a 8.A and 8.D, printed pp47–48 / PDF pp49–50"))
+        if entry["kind"] == AIR_QM_ASSIGNMENT:
+            site = hex_reference(payload["site"])
+            lines = [entry["description"], site]
+            if payload["operation"] == "form":
+                start = payload["window"][0] + 1
+                lines.append(f"Available from Game Turn {start}.")
+            for change in payload["counter_changes"][1:]:
+                uid = change["unit_id"]
+                name = change["before"]["name"]
+                if uid in payload["lift"]:
+                    lines.append(f"{name} · {payload['lift'][uid]} SP")
+                else:
+                    review = payload["displaced"][uid]
+                    if review.get("site"):
+                        lines.append(f"{name} transferred to {hex_reference(review['site'])} · {review['distance']} hexes")
+                    else:
+                        lines.append(f"{name} entered EFT without combat credit.")
+            return "\n".join((*lines, payload["ruling"], "R16a 15.L.4, printed p123 / PDF p125"))
+        if entry["kind"] in AIR_QM_COMBAT:
+            lines = [entry["description"], hex_reference(payload["site"])]
+            if entry["kind"] == AIR_QM_FIGHTERS:
+                lines.append(f"Fighter contact · {hex_reference(payload['contact'])}")
+                if roll := payload["strike_roll"]:
+                    lines.append(f"Interdiction roll · {roll['value']}")
+                else:
+                    lines.append("No interceptor reached the Air Quartermaster after escort combat.")
+            else:
+                rolls = ", ".join(str(roll["value"]) for roll in payload["rolls"])
+                lines.append(f"Area AA rolls · {rolls}")
+            for change in payload["counter_changes"]:
+                uid = change["unit_id"]
+                name = change["before"]["name"]
+                if uid in payload["recipients"]:
+                    recipient = payload["recipients"][uid]
+                    lines.append(f"{name} · {recipient['before']} → {recipient['after']} ({recipient['sp']} SP)")
+                elif uid in payload["losses"]:
+                    loss = payload["losses"][uid]
+                    lines.append(f"{name} · {loss['steps']} air steps lost · {loss['lift']} SP lift remaining")
+                elif loss := payload.get("fighter_losses", {}).get(uid):
+                    lines.append(f"{name} · {loss['steps']} fighter steps lost · {loss['disposition']}")
+            rule = "15.L.4.e" if entry["kind"] == AIR_QM_FIGHTERS else "15.L.4.f"
+            return "\n".join((*lines, payload["ruling"], f"R16a {rule}, printed p124 / PDF p126"))
         if entry["kind"] == "air_readiness":
             available = max(0, payload["capacity"] - payload["hits"])
             used = sum(to_fraction(aircraft["wings"]) for aircraft in payload["aircraft"])
-            return "\n".join((entry["description"], f"Available aircraft occupy {used} of {available} wing launch capacity.",
-                              payload["ruling"], "R16a 4.B.3, 4.B.5.a and 6.3.a.iii, printed pp21, 34 / PDF pp23, 36"))
+            lines = [entry["description"], f"Available aircraft occupy {used} of {available} wing launch capacity."]
+            if route := payload.get("qm_supply"):
+                if route.get("mixed_qm_legs"):
+                    mode = "Mixed Quartermaster chain"
+                elif route.get("asr_path"):
+                    mode = "Air Quartermaster"
+                else:
+                    mode = "River Quartermaster" if route.get("rvsr_edges") else "Motorised Quartermaster"
+                terminal = hex_reference(route["source"])
+                lines.append(f"{mode} from {terminal} · R16a 15.D.1.d, printed p116 / PDF p118")
+                limits = [to_fraction(leg["sp"]) for leg in route.get("mixed_qm_legs", ()) if leg["sp"] is not None]
+                if limits:
+                    lines.append(f"Lowest reviewed leg capacity {min(limits)} SP")
+            return "\n".join((*lines, payload["ruling"],
+                              "R16a 4.B.3, 4.B.5.a and 6.3.a.iii, printed pp21, 34 / PDF pp23, 36"))
         if entry["kind"] == "sea_ice_review":
             return "\n".join((entry["description"], f"Game Turn {payload['game_turn']}", payload["ruling"],
                               "R16a 3.B.5.b.v, printed p17 / PDF p19"))
@@ -1073,6 +1308,15 @@ class HistoryPanel(QWidget):
             else:
                 lines = [f"Level {payload['level']} · {payload['operation']}"]
             return "\n".join([*lines, payload["ruling"], "R16a 4.A.1 and 14.B.3.b, printed pp19, 99 / PDF pp21, 101"])
+        if entry["kind"] == PORT_RESTORATION and payload["operation"] == "supply":
+            method = {"high_capacity_rail": "High-capacity rail", "delivered_gsp": "Delivered GSPs",
+                      "delivered_fp": "Delivered Fuel Points", None: "Supply unavailable"}
+            lines = [entry["description"], method[payload["method"]]]
+            if path := payload.get("rail_path"):
+                lines.append(" → ".join(hex_reference(key) for key in path))
+            if delivery := payload.get("delivery_id"):
+                lines.append(f"Delivery action {delivery}")
+            return "\n".join((*lines, payload["ruling"], "R16a 4.C.7.a · printed p22 / PDF p24"))
         if entry["kind"] == PORT_SHIPPING:
             lines = [entry["description"], payload["ruling"], "R16a 4.C.7.c–e, printed p22 / PDF p24"]
             if payload["operation"] == "release":
@@ -1082,7 +1326,12 @@ class HistoryPanel(QWidget):
                     unit = ship["unit"]
                     result = payload["results"][unit["unit_id"]]
                     detail = f" · {result['captured']} transport captured" if result.get("captured") else ""
-                    lines.append(f"{unit['name']} · {result['outcome']}{detail}")
+                    outcome = "lost in storm" if result["outcome"] == "storm_lost" else result["outcome"]
+                    lines.append(f"{unit['name']} · {outcome}{detail}")
+                for gid in payload.get("interrupted_refueling", ()):
+                    lines.append(f"{payload['before_groups'][gid]['name']} · unfinished refueling interrupted")
+                if sea := payload.get("barge_sea"):
+                    lines.append(f"{sea} escape anchorage · R16a 3.A.5.d.iv.3.e, printed p14 / PDF p16")
             return "\n".join(lines)
         if entry["kind"] == FORT_STATUS:
             lines = [entry["description"], payload["ruling"], "R16a 4.A.3–4, printed pp19–20 / PDF pp21–22"]
@@ -1180,6 +1429,15 @@ class HistoryPanel(QWidget):
                               f"{payload['gauge'].title()} gauge · {sum(payload['points'])} rail points · {spending}",
                               capacity, payload["ruling"],
                               "R16a 7.F.2, printed pp40–41 / PDF pp42–43 · C16 printed/PDF p9"))
+        if entry["kind"] == INVADED_RAIL_NETWORK:
+            cities = ", ".join(hex_reference(key) for key in payload["cities"])
+            return "\n".join((entry["description"], cities, payload["ruling"],
+                              "R16a 7.F.2.f.iv.6 · printed p41 / PDF p43"))
+        if entry["kind"] == INVADED_RAIL_YARD:
+            amount = invaded_yard_capacity(payload["city"], payload["defender"])
+            path = " → ".join(hex_reference(key) for key in payload["path"])
+            return "\n".join((entry["description"], f"{network_label(payload['defender'])} loses {amount} SP",
+                              path, payload["ruling"], "R16a 7.F.2.f.iv · printed p41 / PDF p43"))
         if entry["kind"] == CAPACITY_EVENT:
             lines = [entry["description"], f"Game Turn {payload['window'][0]} · {payload['gauge'].title()} gauge"]
             if payload.get("limit") is not None:
@@ -1253,6 +1511,11 @@ class HistoryPanel(QWidget):
         if entry["kind"] == OB_ENGINEER_CONVERSION:
             return "\n".join((entry["description"], f"Red Army theatre pool · {payload['theatre']}",
                               payload["reference"], payload["ruling"], "R16a 16.A.5, printed p132 / PDF p134"))
+        if entry["kind"] == FINNISH_EQUIPMENT_CAPTURE:
+            quantities = " · ".join(f"{branch.title()} {amount} SRP" for branch, amount in payload["basis"].items()
+                                    if to_fraction(amount))
+            return "\n".join((entry["description"], f"Finnish Army · {payload['theatre']}", quantities,
+                              payload["ruling"], "R16a 17.C.3.xi, printed pp144–145 / PDF pp146–147"))
         if entry["kind"] in (SCHEDULED_SRP_RECEIPT, SRP_SHIPMENT):
             quantities = " · ".join(f"{branch.replace('_', ' ').title()} {amount}"
                                     for branch, amount in payload["basis"].items() if to_fraction(amount))
@@ -1366,6 +1629,10 @@ class HistoryPanel(QWidget):
                 lines.append(f"{finding['reference']} · Player confirmed stacking. {finding['explanation']}")
             for change in payload.get("norway_ssf_returns", ()):
                 lines.append(f"{change['after']['name']} · returned at full strength to the Norway Holding Box")
+            for loss in payload.get("lost_reinforcements", ()):
+                lines.append(f"{loss['name']} · arrival lost at its enemy-owned destination · {loss['reference']}")
+            if payload.get("lost_reinforcements"):
+                lines.append("R16a 16.A.1.a · printed p131 / PDF p133")
             return "\n".join(lines)
         if entry["kind"] == "weather_roll":
             roll = payload["roll"]
@@ -1380,7 +1647,7 @@ class HistoryPanel(QWidget):
             if losses := payload.get("lake_thaw_losses"):
                 names = ", ".join(change["before"]["name"] for change in losses)
                 details += f"\nLake thaw eliminated {names} without SRPs (R16a 3.A.8.b.iii.4.d)."
-            return details
+            return "\n".join((details, *storm_cargo_details(entry)))
         if entry["kind"] != "attack_result":
             return entry["description"]
         return (f"Attack: {payload['attack_id']}\nAttackers: {', '.join(payload['attacker_ids'])}\n"

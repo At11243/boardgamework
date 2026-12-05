@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from rules.dice import validate_roll
 from rules.foundations import floor_whole, to_fraction
 from rules.movement_sequence import SIDES, opposite
+from rules.strategic_strike import WEATHER_FACTOR
 from rules.turn_sequence import current_substep, pending_ground_attacks, phasing_side
 
 DECLARE = "combat_declare_all_attacks"
@@ -234,8 +235,17 @@ def mission_reservations(order):
             **dict.fromkeys(interceptors, opposite(side))}
 
 
-def carpet_factors(loads, value=None):
-    strength = sum(to_fraction(load["delivered"]) for load in loads) / 4
+def carpet_strength(loads, weather):
+    """R16a 3.A.5.b.i and 8.H.1.a, 8.H.7.e.ii. Only the target's weather applies."""
+    if weather is not None and (not isinstance(weather, str) or weather not in WEATHER_FACTOR):
+        raise ValueError("Record Good, Poor, or Severe weather at the carpet bombing target.")
+    scale = WEATHER_FACTOR[weather] if weather is not None else 1
+    delivered = sum(to_fraction(load["delivered"]) for load in loads)
+    return to_fraction(delivered) * scale / 4
+
+
+def carpet_factors(loads, value=None, *, weather=None):
+    strength = carpet_strength(loads, weather)
     whole = floor_whole(strength)
     if strength == whole:
         if value is not None:
@@ -283,6 +293,17 @@ def validate_combat_history(entries):
         if state is not None and "replacement_isolation" in row:
             if row["replacement_isolation"] != isolation_findings(state, row.get("attack_id")):
                 raise ValueError("The casualty's replacement isolation must match its earlier Combat review.")
+        chart = row.get("chart")
+        if isinstance(chart, dict) and (ammunition := chart.get("coastal_ammunition")):
+            remaining = {attack["attack_id"] for attack in pending_ground_attacks(row["after_turn"])}
+            completed = [attack["attack_id"] for attack in pending_ground_attacks(row["before_turn"])
+                         if attack["attack_id"] not in remaining]
+            if state is None or len(completed) != 1:
+                raise ValueError("Ground combat expenditure needs one resolved attack with a guided isolation review.")
+            defending = opposite(state.phasing)
+            findings = state.isolation.get((completed[0], defending), {}).get("findings", {})
+            if any(findings.get(f"unit:{uid}") != "Isolated" for uid in ammunition):
+                raise ValueError("Ground combat expenditure requires recorded isolation of each defending battery.")
 
 
 def combat_orders(entries, turn):

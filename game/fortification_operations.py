@@ -94,9 +94,9 @@ def port_fort_supply(view, unit):
 
 
 class FortificationOperations:
-    def __init__(self, view):
+    def __init__(self, view, site=None):
         self.view = view
-        self.site = view.selected_hex_key
+        self.site = view.selected_hex_key if site is None else site
 
     def batteries(self):
         view = self.view

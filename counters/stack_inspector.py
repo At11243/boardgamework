@@ -440,7 +440,8 @@ class StackInspector(QWidget):
             self.results.clear()
             for uid in reversed(ids):
                 unit = view.units[uid]
-                item = QListWidgetItem(unit["name"])
+                points = unit.get("positional_aa_points")
+                item = QListWidgetItem(f"{unit['name']} · {points} AA" if points is not None else unit["name"])
                 item.setData(Qt.ItemDataRole.UserRole, uid)
                 item.setToolTip(f"Instance: {uid}\nType: {unit['type_id']}")
                 self.results.addItem(item)

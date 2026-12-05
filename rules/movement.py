@@ -28,6 +28,7 @@ TEC_3_SOURCE = source_locator("C16", "Terrain Effects Chart Part 3", printed_pag
 
 MOVEMENT_MODE_MULTIPLIERS = {"Tactical": Fraction(1), "Operational": Fraction(3, 2), "Administrative": Fraction(2)}
 MOVEMENT_MODES = tuple(MOVEMENT_MODE_MULTIPLIERS)
+GROUND_TRANSPORT_TYPES = frozenset(("Transport", "Heavy Transport"))
 
 MOTORISED_UNIT_TYPES = frozenset({
     "Armour",
@@ -38,7 +39,9 @@ MOTORISED_UNIT_TYPES = frozenset({
     "Tank Destroyer",
     "Engineer Tanks",
     "Motorcycle",
-})
+    "Quarter Master",
+    "Motorised Quarter Master",
+}) | GROUND_TRANSPORT_TYPES
 
 # R16a 5.A.3.b.i: Semi-motorised armour/lt arm/mech must always move as motorised.
 SEMI_MOT_ALWAYS_MOTORISED_TYPES = frozenset({"Armour", "Light Armour", "Mechanised"})
@@ -501,6 +504,7 @@ def ground_unit_is_support(unit_type):
     if not isinstance(unit_type, str):
         return False
     return (any(token in unit_type for token in ("HQ", "Artillery", "Mortar", "Railway"))
+            or unit_type in GROUND_TRANSPORT_TYPES
             or unit_type in ("Engineer", "Construction Engineer", "Airbase Engineer", "Port Engineer", "Coastal Defense",
                              "Quarter Master", "Air Quarter Master", "River Quarter Master", "Supply Terminal",
                              "Positional AA", "Static AA"))

@@ -12,17 +12,21 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QApplication, QComboBox, QDialog, QInputDialog, QLabel, QLineEdit, QMainWindow, QMessageBox
 
-from game.grand_campaign_arrivals import (ARRIVALS, AUGUST_I_ARRIVALS, AUGUST_I_CITY_ARRIVALS, AUGUST_II_ARRIVALS,
+from game.grand_campaign_arrivals import (APRIL_I_ARRIVALS, APRIL_II_ARRIVALS, ARRIVALS, AUGUST_I_ARRIVALS,
+                                          AUGUST_I_CITY_ARRIVALS, AUGUST_II_ARRIVALS,
                                           JULY_I_ARRIVALS, JULY_II_ARRIVALS, JULY_II_CITY_ARRIVALS,
                                           SEPTEMBER_I_ARRIVALS, SEPTEMBER_I_LIGHT_ARMOUR_CHOICES,
                                           SEPTEMBER_II_ARRIVALS, SEPTEMBER_II_LIGHT_ARMOUR_CHOICES,
-                                          OCTOBER_I_ARRIVALS, OCTOBER_II_ARRIVALS, NOVEMBER_I_ARRIVALS,
+                                          OCTOBER_I_ARRIVALS, OCTOBER_II_ARRIVALS, NOVEMBER_I_ARRIVALS, NOVEMBER_II_ARRIVALS,
+                                          DECEMBER_I_ARRIVALS, DECEMBER_II_ARRIVALS, JANUARY_I_ARRIVALS, JANUARY_II_ARRIVALS,
+                                          FEBRUARY_I_ARRIVALS, FEBRUARY_II_ARRIVALS, MARCH_I_ARRIVALS, MARCH_II_ARRIVALS,
+                                          MAY_I_ARRIVALS, MAY_II_ARRIVALS, eligible_arrival_sites,
                                           RIGA, RIGA_NKVD_FALLBACK,
                                           URITSKIY_STATUS_LABEL, apply_november_withdrawal, apply_readiness_order,
-                                          choose_grand_campaign_arrival, commission_strashny, convert_engineer, convert_mech,
+                                          choose_grand_campaign_arrival, commission_naval_arrival, convert_engineer, convert_mech,
                                           disband_cavalry, pending_arrivals, pending_engineer_conversions,
                                           pending_absent_cavalry, pending_cavalry_disbands, retire_absent_cavalry,
-                                          pending_november_withdrawals, pending_readiness, pending_strashny, place_arrival)
+                                          pending_naval_commission, pending_november_withdrawals, pending_readiness, place_arrival)
 from game.action_history import append_event, replacement_history, validate_ob_naval_readiness, validate_reinforcement_arrival
 from game.airborne import Airborne, crash_cargo_eligible, reviewed_parachute_unit
 from game.naval_routes import NavalRoutes
@@ -30,12 +34,14 @@ from game.naval_task_groups import NavalTaskGroups
 from maps.campaign_layout import barbarossa_boards
 from maps.map_view import MapView
 from rules.grand_campaign_arrivals import (
-    ARCHANGELSK, BODRY_LAA_ORDERS, JULY_II_CAVALRY_DISBAND, JULY_II_MECH_SOURCES, JULY_II_MECH_TARGETS,
+    ARCHANGELSK, BODRY_LAA_ORDERS, GROMKIY_ORDERS, GROMKIY_WINTER_ORDERS, JULY_II_CAVALRY_DISBAND,
+    JULY_II_MECH_SOURCES, JULY_II_MECH_TARGETS,
     LENINGRAD_PORT, LENIN_DESTROYER, LENIN_LINK, LENIN_OPENING, LENIN_SITE,
-    MOLOTOVSK, MOLOTOVSK_ORDERS, OB_NAVAL_READINESS, POLYARNY,
+    MOLOTOVSK, MOLOTOVSK_ORDERS, NORTHERN_WINTER_REFITS, OB_NAVAL_READINESS, POLYARNY,
     NOVEMBER_I_ENGINEERS, NOVEMBER_I_POLICE, NOVEMBER_I_SOR, NOVEMBER_I_WITHDRAWALS, REVERSIBLE_ENGINEERS,
     november_withdrawal_source,
-    READINESS_ORDERS, SEPARATE_PARA_RIFLE_BRIGADES, SEVASTOPOL, SEVASTOPOL_ORDERS, STRASHNY_COMMISSION, STRASHNY_LABEL, STRASHNY_TYPE,
+    READINESS_ORDERS, SEPARATE_PARA_RIFLE_BRIGADES, SEVASTOPOL, SEVASTOPOL_ORDERS, STATNY_COMMISSION, STATNY_TYPE,
+    STRASHNY_COMMISSION, STRASHNY_LABEL, STRASHNY_TYPE,
     URITSKIY_ORDER, uritskiy_transfer_status,
 )
 from rules.turn_sequence import PLAYER_TURN_SUBSTEPS, advance_turn_state, phasing_side
@@ -61,7 +67,10 @@ class GrandCampaignArrivalsTests(unittest.TestCase):
         arrivals = (*ARRIVALS, *JULY_I_ARRIVALS, *JULY_II_ARRIVALS, *JULY_II_CITY_ARRIVALS,
                     *AUGUST_I_ARRIVALS, *AUGUST_I_CITY_ARRIVALS, *AUGUST_II_ARRIVALS,
                     *SEPTEMBER_I_ARRIVALS, *SEPTEMBER_II_ARRIVALS, *OCTOBER_I_ARRIVALS, *OCTOBER_II_ARRIVALS,
-                    *NOVEMBER_I_ARRIVALS)
+                    *NOVEMBER_I_ARRIVALS, *NOVEMBER_II_ARRIVALS, *DECEMBER_I_ARRIVALS, *DECEMBER_II_ARRIVALS,
+                    *JANUARY_I_ARRIVALS, *JANUARY_II_ARRIVALS, *FEBRUARY_I_ARRIVALS, *FEBRUARY_II_ARRIVALS,
+                    *MARCH_I_ARRIVALS, *MARCH_II_ARRIVALS, *APRIL_I_ARRIVALS, *APRIL_II_ARRIVALS,
+                    *MAY_I_ARRIVALS, *MAY_II_ARRIVALS)
         for arrival in arrivals:
             if arrival.city_scope:
                 continue
@@ -141,7 +150,8 @@ class GrandCampaignArrivalsTests(unittest.TestCase):
             definitions[order.type_id] = definitions[LENIN_DESTROYER]
         definitions[STRASHNY_TYPE] = {**definitions[LENIN_DESTROYER],
                                      "naval": {"front": {"ship_type": "DD", "tactical_speed": "9", "capacity_code": "M"}}}
-        for site, port_type in ((SEVASTOPOL, "Great Port"), (MOLOTOVSK, "General Port")):
+        definitions[STATNY_TYPE] = {**definitions[STRASHNY_TYPE], "designation": "Statny"}
+        for site, port_type in ((SEVASTOPOL, "Great Port"), (MOLOTOVSK, "General Port"), (POLYARNY, "Small Port")):
             self.view.hexes[site] = {**self.view.movement_hex_record(site), "owner_side": "allied"}
             self.view.map_definitions.setdefault(site, {}).update(
                 port={"type": port_type}, port_component_verification_source="Test port review",
@@ -331,6 +341,78 @@ class GrandCampaignArrivalsTests(unittest.TestCase):
         self.assertEqual(view.units[uid], ready)
         self.assertNotIn(finish, pending_readiness(view))
 
+    def test_gromkiy_refit_uses_polyarny_and_printed_november_turns(self):
+        view = self.view
+        start, finish = GROMKIY_ORDERS
+        view.selected_hex_key = POLYARNY
+        uid = view.place_counter({"type_id": start.type_id, "name": "DD Gromkiy", "image_path": "lenin-dd.png",
+                                  "category": "Naval unit", "active_face": "front"}, opening_entry_id=start.opening_id)
+        view.units[uid].update(naval_hits=1, naval_aa_spent=1)
+        view.action_history["entries"][-1]["after"].update(naval_hits=1, naval_aa_spent=1)
+        ready = deepcopy(view.units[uid])
+        view.turn_state.update(month=11, half="I", game_turn=10)
+        with self.assertRaisesRegex(ValueError, "scheduled Soviet Initial Phase"):
+            apply_readiness_order(view, finish)
+        with patch.object(QInputDialog, "getItem", return_value=(start.label, True)):
+            choose_grand_campaign_arrival(view, self.window)
+        self.assertEqual(view.units[uid]["naval_readiness"], "refit")
+        self.assertNotIn(uid, {ship for ship, *_ in NavalTaskGroups(view).candidates(POLYARNY)})
+        view.turn_state.update(half="II", game_turn=11)
+        apply_readiness_order(view, finish)
+        self.assertEqual(view.units[uid], ready)
+        self.assertNotIn(finish, pending_readiness(view))
+        self.assertTrue(view.undo_counter_action())
+        path = self.root / "gromkiy-refit.json"
+        view.save_campaign(path)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(path, self.root)
+        self.assertEqual(view.units[uid]["naval_readiness"], "refit")
+        self.assertIn(finish, pending_readiness(view))
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[uid], ready)
+        self.assertIn(uid, {ship for ship, *_ in NavalTaskGroups(view).candidates(POLYARNY)})
+        winter_start, winter_finish = GROMKIY_WINTER_ORDERS
+        view.turn_state.update(year=1942, month=1, half="I", game_turn=14)
+        apply_readiness_order(view, winter_start)
+        self.assertEqual(view.units[uid]["naval_readiness"], "refit")
+        view.turn_state.update(half="II", game_turn=15)
+        with self.assertRaisesRegex(ValueError, "scheduled Soviet Initial Phase"):
+            apply_readiness_order(view, winter_finish)
+        view.turn_state.update(month=2, half="I", game_turn=16)
+        apply_readiness_order(view, winter_finish)
+        self.assertEqual(view.units[uid], ready)
+        self.assertTrue(view.undo_counter_action())
+        view.save_campaign(path)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(path, self.root)
+        self.assertEqual(view.units[uid]["naval_readiness"], "refit")
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[uid], ready)
+
+    def test_northern_winter_refits_use_each_ships_printed_dates_and_restore_the_last_order(self):
+        view = self.view
+        ids = {}
+        for order in NORTHERN_WINTER_REFITS[::2]:
+            view.selected_hex_key = POLYARNY
+            ids[order.opening_id] = view.place_counter({"type_id": order.type_id, "name": order.instruction,
+                                                        "image_path": "lenin-dd.png", "category": "Naval unit", "active_face": "front"},
+                                                       opening_entry_id=order.opening_id)
+        days = {(1, "II"): 15, (2, "I"): 16, (2, "II"): 17, (3, "I"): 18}
+        for order in NORTHERN_WINTER_REFITS:
+            year, month, half = order.due
+            view.turn_state.update(year=year, month=month, half=half, game_turn=days[month, half])
+            apply_readiness_order(view, order)
+            self.assertEqual(view.units[ids[order.opening_id]].get("naval_readiness"), order.resulting_readiness)
+            self.assertNotIn(order, pending_readiness(view))
+        self.assertTrue(view.undo_counter_action())
+        path = self.root / "northern-winter-refits.json"
+        view.save_campaign(path)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(path, self.root)
+        self.assertIn(NORTHERN_WINTER_REFITS[-1], pending_readiness(view))
+        self.assertTrue(view.redo_counter_action())
+        self.assertIsNone(view.units[ids[NORTHERN_WINTER_REFITS[-1].opening_id]].get("naval_readiness"))
+
     def test_october_orders_wait_for_the_printed_turn(self):
         view = self.view
         october_orders = SEVASTOPOL_ORDERS[2:]
@@ -378,21 +460,24 @@ class GrandCampaignArrivalsTests(unittest.TestCase):
         self.assertEqual(pending_readiness(view), ())
         self.assertFalse(any(entry["kind"] == OB_NAVAL_READINESS for entry in view.action_history["entries"]))
 
-    def test_strashny_commission_uses_leningrad_capacity_and_survives_reload(self):
+    def test_leningrad_commissions_use_individual_dates_capacity_and_history(self):
         view = self.view
         view.hexes[LENINGRAD_PORT] = {**view.movement_hex_record(LENINGRAD_PORT), "owner_side": "allied"}
         view.map_definitions[LENINGRAD_PORT] = {"surface": "Mixed land/water", "port": {"type": "Great Port"},
                                                  "port_component_verification_source": "Test port"}
-        self.assertTrue(pending_strashny(view))
+        self.assertTrue(pending_naval_commission(view, STRASHNY_TYPE))
+        self.assertFalse(pending_naval_commission(view, STATNY_TYPE))
+        with self.assertRaisesRegex(ValueError, "published Soviet Initial Phase"):
+            commission_naval_arrival(view, STATNY_TYPE, self.window)
         with patch("game.grand_campaign_arrivals.review_arrival", return_value=None):
-            self.assertIsNone(commission_strashny(view, self.window))
+            self.assertIsNone(commission_naval_arrival(view, STRASHNY_TYPE, self.window))
         self.assertEqual(view.units, {})
         supply = {"status": "General", "ruling": "Fixture supply trace to Leningrad"}
         with (patch("game.grand_campaign_arrivals.review_arrival", return_value=supply),
               patch("rules.infrastructure_strike.port_damage_history") as damage):
             damage.return_value.military_capacity.return_value = 0
             with self.assertRaisesRegex(ValueError, "Basing after placement"):
-                commission_strashny(view, self.window)
+                commission_naval_arrival(view, STRASHNY_TYPE, self.window)
         with (patch.object(QInputDialog, "getItem", return_value=(STRASHNY_LABEL, True)),
               patch("game.grand_campaign_arrivals.review_arrival", return_value=supply)):
             choose_grand_campaign_arrival(view, self.window)
@@ -408,11 +493,28 @@ class GrandCampaignArrivalsTests(unittest.TestCase):
         with patch.object(view, "load_campaign", self.load_maps):
             view.load_campaign_save(save, self.root)
         self.assertEqual(view.units[uid], ship)
-        self.assertFalse(pending_strashny(view))
+        self.assertFalse(pending_naval_commission(view, STRASHNY_TYPE))
         self.assertTrue(view.undo_counter_action())
-        self.assertTrue(pending_strashny(view))
+        self.assertTrue(pending_naval_commission(view, STRASHNY_TYPE))
         self.assertTrue(view.redo_counter_action())
-        self.assertFalse(pending_strashny(view))
+        self.assertFalse(pending_naval_commission(view, STRASHNY_TYPE))
+
+        view.turn_state.update(month=7, half="I", game_turn=2)
+        self.assertTrue(pending_naval_commission(view, STATNY_TYPE))
+        with (patch.object(QInputDialog, "getItem", return_value=("Commission DD Statny · Leningrad", True)),
+              patch("game.grand_campaign_arrivals.review_arrival", return_value=supply)):
+            choose_grand_campaign_arrival(view, self.window)
+        statny = next(unit for unit in view.units.values() if unit["type_id"] == STATNY_TYPE)
+        self.assertNotEqual(statny["unit_id"], uid)
+        self.assertEqual(view.action_history["entries"][-1]["payload"]["naval_commission"], STATNY_COMMISSION)
+        self.assertFalse(pending_naval_commission(view, STATNY_TYPE))
+        self.assertTrue(view.undo_counter_action())
+        self.assertTrue(pending_naval_commission(view, STATNY_TYPE))
+        view.save_campaign(save)
+        with patch.object(view, "load_campaign", self.load_maps):
+            view.load_campaign_save(save, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[statny["unit_id"]], statny)
 
     def test_uritskiy_refit_then_naval_transfer_survives_save_open(self):
         view = self.view
@@ -1092,6 +1194,39 @@ class GrandCampaignArrivalsTests(unittest.TestCase):
                 self.assertFalse(crash_cargo_eligible(view, unit, definition))
         self.assertEqual(pending_arrivals(view), SEPTEMBER_II_LIGHT_ARMOUR_CHOICES)
 
+    def test_fixed_ground_arrival_loss_keeps_conditional_fallback_and_replays(self):
+        from rules.initial_phase import INITIAL_AIR, INITIAL_TASKS
+
+        view = self.view
+        view.turn_state.update(month=9, half="I", game_turn=6, weather_determined=True)
+        while view.movement_window()[2] != INITIAL_AIR:
+            view.turn_state = advance_turn_state(view.turn_state)
+        blocked = next(arrival for arrival in SEPTEMBER_I_ARRIVALS if arrival.site and arrival.site != RIGA)
+        unknown = next(arrival for arrival in SEPTEMBER_I_ARRIVALS
+                       if arrival.site and arrival.site not in (blocked.site, RIGA))
+        view.hexes[blocked.site]["owner_side"] = "axis"
+        view.hexes[RIGA]["owner_side"] = "axis"
+        view.hexes[unknown.site].pop("owner_side", None)
+        review = [{"task": key, "finding": "completed", "evidence": "Reviewed deterministic fixture."}
+                  for key, _ in INITIAL_TASKS[INITIAL_AIR]]
+        view.advance_turn_phase(initial_review=review)
+        row = view.action_history["entries"][view.action_history["cursor"] - 1]["payload"]
+        self.assertIn(blocked.type_id, {loss["type_id"] for loss in row["lost_reinforcements"]})
+        self.assertNotIn(unknown.type_id, {loss["type_id"] for loss in row["lost_reinforcements"]})
+        self.assertNotIn(RIGA_NKVD_FALLBACK.type_id, {loss["type_id"] for loss in row["lost_reinforcements"]})
+        self.assertEqual(replacement_history(view.action_history["entries"])[0], {})
+        self.assertTrue(view.undo_counter_action())
+        self.assertIn(blocked, pending_arrivals(view))
+        path = self.root / "blocked-reinforcement.json"
+        view.save_campaign(path)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(path, self.root)
+        self.assertTrue(view.redo_counter_action())
+        transition = view.action_history["entries"][view.action_history["cursor"] - 1]["payload"]
+        self.assertEqual(transition["lost_reinforcements"], row["lost_reinforcements"])
+        view.turn_state.update(half="II", game_turn=7, substep_index=1)
+        self.assertIn(RIGA_NKVD_FALLBACK, pending_arrivals(view))
+
     def test_riga_fallback_uses_prior_soviet_initial_phase_control_and_pg_city(self):
         view = self.view
         view.turn_state.update(month=9, half="II", game_turn=7)
@@ -1225,12 +1360,130 @@ class GrandCampaignArrivalsTests(unittest.TestCase):
         self.assertEqual(deployed["vassal:133:241741"], "FB-PG:2125")
         self.assertEqual(deployed["vassal:133:241740"], "FB-SG:3030")
 
+    def test_november_ii_arrivals_use_reviewed_destinations_and_replay(self):
+        self.assertEqual(len(NOVEMBER_II_ARRIVALS), 21)
+        self.exercise_dated_arrivals(NOVEMBER_II_ARRIVALS, (1941, 11, "I"), 11)
+
+    def test_december_i_arrivals_use_reviewed_destinations_and_replay(self):
+        self.assertEqual(len(DECEMBER_I_ARRIVALS), 14)
+        self.exercise_dated_arrivals(DECEMBER_I_ARRIVALS, (1941, 11, "II"), 12)
+
+    def test_december_ii_arrivals_use_reviewed_destinations_and_replay(self):
+        self.assertEqual(len(DECEMBER_II_ARRIVALS), 12)
+        self.exercise_dated_arrivals(DECEMBER_II_ARRIVALS, (1941, 12, "I"), 13)
+
+    def test_january_i_arrivals_use_1942_date_and_reviewed_destinations(self):
+        self.assertEqual(len(JANUARY_I_ARRIVALS), 19)
+        self.exercise_dated_arrivals(JANUARY_I_ARRIVALS, (1941, 12, "II"), 14)
+
+    def test_january_ii_arrivals_use_reviewed_destinations_and_replay(self):
+        self.assertEqual(len(JANUARY_II_ARRIVALS), 3)
+        self.exercise_dated_arrivals(JANUARY_II_ARRIVALS, (1942, 1, "I"), 15)
+
+    def test_february_i_mortar_arrivals_reserve_named_city_across_hexes_and_history(self):
+        view = self.view
+        view.turn_state.update(year=1942, month=2, half="I", game_turn=16)
+        self.assertEqual(len(pending_arrivals(view)), 23)
+        adjacent = ("Map 5", "FB-PG", 47, 74)
+        gorky = FEBRUARY_I_ARRIVALS[0].site
+        voronezh = FEBRUARY_I_ARRIVALS[1].site
+        for site, name in ((LENINGRAD_PORT, "Leningrad"), (adjacent, "Leningrad East"),
+                           (gorky, "Gorky"), (voronezh, "Voronezh")):
+            view.hexes[site] = {**view.movement_hex_record(site), "owner_side": "allied"}
+            view.map_definitions[site] = {"surface": "Land", "review_status": "Verified", "terrain": ["Clear"],
+                                          "settlement": {"type": "Major City", "name": name}}
+        limited = [order for order in FEBRUARY_I_ARRIVALS if order.distinct_city]
+        regional = next(order for order in FEBRUARY_I_ARRIVALS if order.city_scope == "pg_ph")
+        self.assertNotIn(gorky, eligible_arrival_sites(view, regional))
+        self.assertIn(LENINGRAD_PORT, eligible_arrival_sites(view, regional))
+        for order, site in zip(limited[:2], (LENINGRAD_PORT, gorky)):
+            with patch("game.grand_campaign_arrivals.review_arrival", return_value={
+                    "status": "General", "ruling": "Reviewed mortar arrival supply.", "ground_schedule": order.schedule()}):
+                place_arrival(view, order, site=site)
+        with self.assertRaisesRegex(ValueError, "verified friendly land"):
+            place_arrival(view, limited[-1], site=adjacent)
+        fixture_cities = {LENINGRAD_PORT, adjacent, gorky, voronezh}
+        self.assertEqual(fixture_cities.intersection(eligible_arrival_sites(view, limited[-1])), {voronezh})
+        self.assertTrue(view.undo_counter_action())
+        self.assertEqual(fixture_cities.intersection(eligible_arrival_sites(view, limited[-1])), {gorky, voronezh})
+        path = self.root / "mortar-city-arrivals.json"
+        view.save_campaign(path)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(path, self.root)
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(fixture_cities.intersection(eligible_arrival_sites(view, limited[-1])), {voronezh})
+        for arrivals, count, half, month, turn in ((FEBRUARY_II_ARRIVALS, 15, "II", 2, 17),
+                                                   (MARCH_I_ARRIVALS, 16, "I", 3, 18),
+                                                   (MARCH_II_ARRIVALS, 23, "II", 3, 19),
+                                                   (APRIL_I_ARRIVALS, 27, "I", 4, 20),
+                                                   (APRIL_II_ARRIVALS, 20, "II", 4, 21)):
+            view.turn_state.update(half=half, month=month, game_turn=turn)
+            self.assertEqual(pending_arrivals(view), arrivals)
+            self.assertEqual(len(arrivals), count)
+            next_mortar = next(order for order in arrivals if order.distinct_city)
+            self.assertEqual(fixture_cities.intersection(eligible_arrival_sites(view, next_mortar)), fixture_cities)
+            for order in arrivals:
+                site = order.site or eligible_arrival_sites(view, order)[0]
+                with patch("game.grand_campaign_arrivals.review_arrival", return_value={
+                        "status": "General", "ruling": "Reviewed arrival supply.", "ground_schedule": order.schedule()}):
+                    uid = place_arrival(view, order, site=site)
+                self.assertEqual(view.units[uid]["hex_key"], site)
+            self.assertEqual(pending_arrivals(view), ())
+        self.assertTrue(view.undo_counter_action())
+        view.save_campaign(path)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(path, self.root)
+        self.assertEqual(pending_arrivals(view), (APRIL_II_ARRIVALS[-1],))
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(pending_arrivals(view), ())
+
+    def test_may_i_arrivals_use_reviewed_destinations_and_replay(self):
+        self.assertEqual(len(MAY_I_ARRIVALS), 23)
+        self.exercise_dated_arrivals(MAY_I_ARRIVALS, (1942, 4, "II"), 22)
+
+    def test_may_ii_arrivals_use_reviewed_destinations_and_replay(self):
+        self.assertEqual(len(MAY_II_ARRIVALS), 11)
+        self.exercise_dated_arrivals(MAY_II_ARRIVALS, (1942, 5, "I"), 23)
+
+    def exercise_dated_arrivals(self, arrivals, previous_date, game_turn):
+        view = self.view
+        year, month, half = previous_date
+        view.turn_state.update(year=year, month=month, half=half, game_turn=game_turn - 1)
+        self.assertFalse(set(arrivals).intersection(pending_arrivals(view)))
+        year, month, half = arrivals[0].due
+        view.turn_state.update(year=year, month=month, half=half, game_turn=game_turn)
+        self.assertEqual(pending_arrivals(view), arrivals)
+        verification_city = next(arrival.site for arrival in arrivals if arrival.site)
+        path = self.root / "scheduled-arrivals.json"
+        for arrival in arrivals:
+            site = arrival.site or verification_city
+            if arrival.site:
+                self.assertEqual(view.mapped_hex_reference(site), "FB-" + arrival.destination.rsplit(" ", 1)[1])
+            with patch("game.grand_campaign_arrivals.review_arrival",
+                       return_value={"status": "General", "ruling": "Reviewed fixture supply.",
+                                     "ground_schedule": arrival.schedule()}):
+                uid = place_arrival(view, arrival, site=site)
+            self.assertEqual((view.units[uid]["active_face"], view.units[uid]["hex_key"]), (arrival.face, site))
+            row = view.action_history["entries"][-1]["payload"]["ground_schedule"]
+            self.assertEqual(row["due"], list(arrival.due))
+            self.assertIn(f"printed p. {arrival.printed_page} / PDF p. {arrival.printed_page + 1}", row["reference"])
+        self.assertEqual(pending_arrivals(view), ())
+        self.assertTrue(view.undo_counter_action())
+        self.assertNotIn(uid, view.units)
+        view.save_campaign(path)
+        with patch.object(view, "load_campaign", side_effect=self.load_maps):
+            view.load_campaign_save(path, self.root)
+        self.assertEqual(pending_arrivals(view), (arrivals[-1],))
+        self.assertTrue(view.redo_counter_action())
+        self.assertEqual(view.units[uid]["hex_key"], site)
+        self.assertEqual(pending_arrivals(view), ())
+
     def test_wrong_date_side_scenario_and_destination(self):
         view = self.view
         view.campaign_metadata["scenario_title"] = "Another scenario"
         self.assertEqual(pending_arrivals(view), ())
         del view.campaign_metadata["scenario_title"]
-        view.turn_state.update(month=11)
+        view.turn_state.update(month=5)
         self.assertEqual(pending_arrivals(view), ())
         view.turn_state.update(month=6, player_turn_index=0)
         self.assertEqual(pending_arrivals(view), ())

@@ -12,12 +12,13 @@ from maps.mapping_fields import terrain_component_verified
 from rules.air_replacements import SOVIET_AIR_PRODUCTION, SOVIET_ENGINE_FACTORIES, soviet_air_factory_credit
 from rules.engineering import production_hits
 from rules.foundations import to_fraction
-from rules.factory_supply import factory_supply_scale
+from rules.factory_supply import captured_factory_last_connection, factory_supply_scale
 from rules.movement import MOVEMENT_MODE_MULTIPLIERS, classify_campaign_movement
 from rules.opening_setup import opening_movement_restriction
 from rules.rail import rail_paths, rail_points_per_mp, rail_segment
 from rules.rail_capacity import SOVIET_FACTORY_CAPTURE, SOVIET_FACTORY_EVACUATION, SOVIET_RAIL_TRANSFER, CapacityLedger, capacity_load
-from rules.replacements import FACTORY_SRP_PRODUCTION, SOVIET_SRP_FACTORIES, soviet_factory_credit
+from rules.replacements import (FACTORY_SRP_PRODUCTION, NATIONAL_SRP_POOL, SOVIET_SRP_FACTORIES,
+                                ground_factory_credits, soviet_factory_credit)
 from rules.sides import nationality_key
 from rules.soviet_rail import (
     FACTORY_COMMISSION_PHASE, FACTORY_RAIL_BUDGET, SOVIET_FACTORY_COMMISSION, SOVIET_FACTORY_TYPES, SOVIET_RAIL_MOVEMENT,
@@ -25,7 +26,12 @@ from rules.soviet_rail import (
     factory_capture_result, factory_work_result, interior_factory_location, interrupt_commission_result,
     transfer_counter_result, transfer_rail_quote,
 )
+from rules.strategic_map import at_base, omsk_base, strategic_rail_quote
 from rules.turn_sequence import phasing_side
+
+
+def factory_rail_usable(use, gauge):
+    return not (use.stage or use.movement or use.supply) and use.movement_cost == 1 and use.gauge == gauge
 
 
 class SovietRailOperations:
@@ -58,8 +64,94 @@ class SovietRailOperations:
             and (definition.get("designation") or "").strip().casefold() != "engine"
         }
 
+    def recorded_factory_mark(self, uid):
+        history = self.view.action_history
+        return next((row["factory_mark"] for entry in reversed(history["entries"][:history["cursor"]])
+                     if entry["kind"] == FACTORY_SRP_PRODUCTION and (row := entry["payload"])["unit_id"] == uid
+                     and row.get("factory_mark")), None)
+
     def ground_producers(self):
+        if phasing_side(self.view.turn_state) == "axis":
+            return self.captured_ground_producers()
         return self.operating_factories(SOVIET_SRP_FACTORIES)
+
+    def captured_ground_producers(self):
+        return {uid: (unit, definition) for uid, unit, definition in self.soviet_counters("Marker")
+                if definition.get("unit_type") in SOVIET_SRP_FACTORIES and unit["hex_key"] is not None
+                and (capture := unit.get("soviet_factory_capture", {})).get("owner") == "axis"
+                and self.view.hexes.get(unit["hex_key"], {}).get("owner_side") == "axis"
+                and self.view.turn_state["game_turn"] >= capture["ready"]}
+
+    def factory_rail_link(self, site, *, side="axis", source=None):
+        """Trace the high-capacity LOC from a reviewed National Supply Source under R16a 4.F.3."""
+        view = self.view
+        source = source or view.national_supply_origin
+        if source is None or view.hexes.get(source, {}).get("owner_side") != side:
+            raise ValueError("Mark the reviewed National Supply Source for the producing side.")
+        if source == site and side == "allied":
+            return [list(site)]
+        if source == site:
+            raise ValueError("Mark the reviewed German National Supply Source outside the captured factory.")
+        rail = RailNetwork(view)
+        definitions = view.load_unit_definitions_lookup()
+        occupants = {}
+        for unit in view.units.values():
+            occupants.setdefault(unit["hex_key"], []).append(unit)
+
+        gauge = "standard" if side == "axis" else "broad"
+
+        def edges(origin):
+            for end, kind in rail.links.get(origin, ()):
+                if (kind in ("High Capacity Railway", "Broad Gauge High Cap RR")
+                        and view.hexes.get(end, {}).get("owner_side") == side
+                        and not rail_influence_issue(view, end, side, definitions, occupants)
+                        and rail.reviewed(origin, end)):
+                    use = rail.use(origin, end, kind, support_side=side)
+                    if factory_rail_usable(use, gauge):
+                        yield end, kind, 1
+
+        routes = rail_paths(source, edges, len(rail.links), destination=site)
+        if site not in routes:
+            raise ValueError(f"Trace a working high-capacity {gauge}-gauge rail route to the factory.")
+        return [list(key) for key in routes[site][0]]
+
+    def captured_factory_cut(self, site, linked, *, side):
+        """Require an observed break in the prior route and rule out a live route from the reviewed sources."""
+        view = self.view
+        route = tuple(map(tuple, linked["payload"]["rail_path"]))
+        rail = RailNetwork(view)
+        gauge = "standard" if side == "axis" else "broad"
+        for source in {route[0], view.national_supply_origin} - {None}:
+            try:
+                self.factory_rail_link(site, side=side, source=source)
+            except ValueError:
+                continue
+            raise ValueError("The recovered factory still has a working railway to a reviewed supply source.")
+        if any(view.hexes.get(key, {}).get("owner_side") in {"axis", "allied", "neutral"} - {side} for key in route):
+            return
+        for a, b in pairwise(route):
+            uses = [rail.use(a, b, kind, support_side=side) for end, kind in rail.links.get(a, ())
+                    if end == b and rail.reviewed(a, b)]
+            if uses and all(not use.pending and not factory_rail_usable(use, gauge) for use in uses):
+                return
+        raise ValueError("Confirm a known break or change of ownership on the prior captured-factory route.")
+
+    def record_recovered_factory_supply(self, row, entries, site, isolated_since):
+        uid, side = row["unit_id"], row["side"]
+        capture = next((entry for entry in reversed(entries) if entry["kind"] == SOVIET_FACTORY_CAPTURE
+                        and entry["payload"]["counter_changes"][0]["unit_id"] == uid), None)
+        if not capture or capture["payload"]["side"] != side:
+            raise ValueError("Record the factory capture before posting its recovered output.")
+        capture_id = capture["action_id"]
+        row.update(capture_id=capture_id, site=list(site))
+        if isolated_since is None:
+            row["rail_path"] = self.factory_rail_link(site, side=side)
+        else:
+            linked = captured_factory_last_connection(entries, uid, capture_id, site)
+            if not linked:
+                raise ValueError("Confirm an earlier connected production posting for this capture before using local output.")
+            self.captured_factory_cut(site, linked, side=side)
+            row.update(isolated_since=isolated_since, isolated_link_id=linked["action_id"])
 
     def operating_factories(self, kinds):
         return {
@@ -106,17 +198,25 @@ class SovietRailOperations:
         view.history_changed.emit()
         return row
 
-    def production(self, uid, *, basis, service, theatre, confirmed, ruling, isolated_since=None):
+    def production(self, uid, *, basis, service, theatre, confirmed, ruling, isolated_since=None, factory_mark=None, heavy_basis=None):
         view = self.view
         window = view.movement_window()
         if (not view.board_records or view.history_blocked() or view.turn_state["at_game_turn_start"]
-                or phasing_side(view.turn_state) != "allied" or window[2] != FACTORY_COMMISSION_PHASE):
-            raise ValueError("Post Soviet factory production during the Soviet Initial Administration substep.")
+                or window[2] != FACTORY_COMMISSION_PHASE):
+            raise ValueError("Post factory production during the owning Initial Administration substep.")
+        if factory_mark is None:
+            factory_mark = self.recorded_factory_mark(uid)
+        if phasing_side(view.turn_state) == "axis":
+            return self.captured_ground_production(uid, basis=basis, confirmed=confirmed, ruling=ruling,
+                                                   isolated_since=isolated_since, factory_mark=factory_mark, heavy_basis=heavy_basis)
         factory = self.ground_producers().get(uid)
         service, theatre = nationality_key(service), nationality_key(theatre)
-        if not factory or confirmed is not True or not ruling.strip() or not service or not theatre:
+        recovered = factory and factory[0]["hex_key"] is not None and factory[0].get("soviet_factory_capture")
+        if not factory or confirmed is not True or not ruling.strip() or not service or not (theatre or factory_mark or recovered):
             raise ValueError("Confirm the operating factory, its printed output and rail access, and enter the receiving pool.")
         unit, definition = factory
+        if factory_mark or recovered:
+            theatre = NATIONAL_SRP_POOL
         gross = to_fraction(basis)
         reduced = (unit.get("soviet_factory_evacuation") or {}).get("reduced_armour_srp")
         if reduced is not None and gross != to_fraction(reduced):
@@ -124,6 +224,8 @@ class SovietRailOperations:
         rebuilt = unit.get("factory_reconstructed_capacity")
         if rebuilt is not None and reduced is None and gross != to_fraction(rebuilt):
             raise ValueError(f"Use this factory's reconstructed output of {rebuilt} SRP.")
+        heavy = to_fraction(heavy_basis) if heavy_basis is not None else Fraction()
+        gross += heavy
         date = [view.turn_state[key] for key in ("year", "month", "half")]
         _, capture, _ = fuel_state(view)
         review = factory_review(view, unit, date)
@@ -134,12 +236,64 @@ class SovietRailOperations:
         row = {"side": "allied", "nation": "soviet union", "service": service, "theatre": theatre, "unit_id": uid,
                "player_turn": window[:2], "date": date, "factory_type": definition["unit_type"], "basis": str(gross),
                "ruling": ruling.strip(), **review}
-        if isolated_since is not None:
+        if heavy_basis is not None:
+            row["heavy_basis"] = str(heavy)
+        if factory_mark:
+            row["factory_mark"] = factory_mark
+        if recovered:
+            self.record_recovered_factory_supply(row, history["entries"][:history["cursor"]], unit["hex_key"], isolated_since)
+        elif isolated_since is not None:
             row["isolated_since"] = isolated_since
+        elif factory_mark:
+            if unit["hex_key"] is None:
+                raise ValueError("Review off-map Heavy Armour production separately until its national rail link is supported.")
+            row["rail_path"] = self.factory_rail_link(unit["hex_key"], side="allied")
         credit *= factory_supply_scale(row)
         row["credit"] = str(credit)
         destination = "its local factory stock" if isolated_since is not None else theatre
-        append_event(view.action_history, FACTORY_SRP_PRODUCTION, row, f"{unit['name']} produced {credit} SRP for {destination} · {service}")
+        output = self.ground_output_text(row)
+        append_event(view.action_history, FACTORY_SRP_PRODUCTION, row, f"{unit['name']} produced {output} for {destination} · {service}")
+        view.history_changed.emit()
+        return row
+
+    @staticmethod
+    def ground_output_text(row):
+        return " and ".join(f"{amount} {branch.replace('_', ' ').title()} SRP"
+                            for branch, amount in ground_factory_credits(row).items())
+
+    def captured_ground_production(self, uid, *, basis, confirmed, ruling, isolated_since=None,
+                                   factory_mark=None, heavy_basis=None):
+        view = self.view
+        factory = self.captured_ground_producers().get(uid)
+        if not factory or confirmed is not True or not ruling.strip():
+            raise ValueError("Confirm the operating captured factory and its German General Supply railway.")
+        unit, definition = factory
+        site = unit["hex_key"]
+        gross = to_fraction(basis)
+        fixed = (unit.get("soviet_factory_evacuation") or {}).get("reduced_armour_srp")
+        if fixed is None:
+            fixed = unit.get("factory_reconstructed_capacity")
+        if fixed is not None and gross != to_fraction(fixed):
+            raise ValueError(f"Use this factory's recorded output of {fixed} SRP.")
+        history = view.action_history
+        entries = history["entries"][:history["cursor"]]
+        heavy = to_fraction(heavy_basis) if heavy_basis is not None else Fraction()
+        gross += heavy
+        row = {"side": "axis", "nation": "germany", "service": "german army", "theatre": NATIONAL_SRP_POOL,
+               "unit_id": uid, "player_turn": view.movement_window()[:2],
+               "date": [view.turn_state[field] for field in ("year", "month", "half")],
+               "factory_type": definition["unit_type"], "basis": str(gross),
+               "ruling": ruling.strip()}
+        if heavy_basis is not None:
+            row["heavy_basis"] = str(heavy)
+        if factory_mark:
+            row["factory_mark"] = factory_mark
+        self.record_recovered_factory_supply(row, entries, site, isolated_since)
+        credit = max(0, gross - Fraction(production_hits(entries, uid), 3)) * factory_supply_scale(row)
+        row["credit"] = str(credit)
+        destination = "local stock" if isolated_since is not None else "the German national pool"
+        output = self.ground_output_text(row)
+        append_event(history, FACTORY_SRP_PRODUCTION, row, f"{unit['name']} produced {output} for {destination}")
         view.history_changed.emit()
         return row
 
@@ -147,23 +301,32 @@ class SovietRailOperations:
         return {uid: (unit, definition) for uid, (unit, definition) in self.operating_factories(("Aircraft Factory",)).items()
                 if nationality_key(definition.get("designation") or "") not in SOVIET_ENGINE_FACTORIES}
 
-    def connected_engine_factories(self, producer):
+    def engine_factory_connections(self, producer):
+        return self.engine_factory_network(producer)[0]
+
+    def engine_factory_network(self, producer):
+        """R16a 4.F.1, printed p23 / PDF p25."""
+        from game.factory_intermodal import mixed_factory_paths
+        from game.river_movement import inland_river_waterway
+        from game.water_transport import WaterRoutes
+
         factory = self.air_producers().get(producer)
         if factory is None:
-            return set()
+            return {}, {}
         view = self.view
         origin = factory[0]["hex_key"]
         if origin is None:
-            return set()  # Use a reviewed strategic link for off-map factories.
+            return {}, {}  # Use a reviewed strategic link for off-map factories.
         engines = {uid: unit["hex_key"] for uid, (unit, definition) in self.operating_factories(("Aircraft Factory",)).items()
                    if unit["hex_key"] is not None
                    and nationality_key(definition.get("designation") or "") in SOVIET_ENGINE_FACTORIES
                    and view.ground_supply_status(unit) in (None, "General", "Offensive")}
         if not engines:
-            return set()
+            return {}, {}
         targets = set(engines.values())
         seen, queued = {origin}, [origin]
-        rail = RailNetwork(view)
+        routes = WaterRoutes(view)
+        rail = routes.rail
         while queued and not targets <= seen:
             site = queued.pop()
             for end, kind in rail.links.get(site, ()):
@@ -171,7 +334,71 @@ class SovietRailOperations:
                         and rail.reviewed(site, end) and not rail.use(site, end, kind).supply):
                     queued.append(end)
                     seen.add(end)
-        return {uid for uid, site in engines.items() if site in seen}
+        connected = {uid: "rail" if site != origin else "same hex" for uid, site in engines.items() if site in seen}
+        if len(connected) == len(engines):
+            return connected, {}
+
+        water_sites = set()
+        checked_edges = set()
+        edges = list(routes.river_sides(origin, False))
+        remaining_sites = {site for uid, site in engines.items() if uid not in connected}
+        enemies = view.enemy_ground_hexes("allied", view.load_unit_definitions_lookup())
+        while edges and not remaining_sites <= water_sites:
+            edge = edges.pop()
+            if edge in checked_edges:
+                continue
+            checked_edges.add(edge)
+            if any(site in enemies or view.hexes.get(site, {}).get("owner_side") != "allied" for site in edge):
+                continue
+            try:
+                inland_river_waterway(view, routes, edge, False, shoreline=True)
+            except ValueError:
+                continue
+            water_sites.update(edge)
+            edges.extend(routes.linked_sides(edge, False))
+        connected.update({uid: "river" for uid, site in engines.items() if uid not in connected and site in water_sites})
+        remaining = {site for uid, site in engines.items() if uid not in connected}
+        paths = mixed_factory_paths(view, routes, origin, remaining, enemies) if remaining else {}
+        mixed = {uid: paths[site] for uid, site in engines.items() if uid not in connected and site in paths}
+        connected.update(dict.fromkeys(mixed, "mixed"))
+        return connected, mixed
+
+    def connected_engine_factories(self, producer):
+        local = set(self.engine_factory_connections(producer))
+        omsk = self.omsk_engine_route(producer)
+        return local | {omsk["engine"]} if omsk else local
+
+    def omsk_engine_route(self, producer):
+        from game.strategic_map import StrategicMap
+
+        factory = self.air_producers().get(producer)
+        if not factory:
+            return None
+        strategic = StrategicMap(self.view)
+        bases, corridors = strategic.reviewed()
+        available = {key: base for key, base in bases.items()
+                     if "ground" in base["services"] and strategic.usable_base(base, "allied")}
+        origin = next((key for key, base in available.items() if at_base(factory[0], base)), None)
+        destination = next((key for key, base in available.items() if omsk_base(base)), None)
+        if origin is None or destination is None or origin == destination:
+            return None
+        engine = next((uid for uid, (unit, definition) in self.operating_factories(("Aircraft Factory",)).items()
+                       if at_base(unit, available[destination])
+                       and nationality_key(definition.get("designation") or "") in SOVIET_ENGINE_FACTORIES
+                       and self.view.ground_supply_status(unit) in (None, "General", "Offensive")), None)
+        if not engine:
+            return None
+        high_rail = {key: row for key, row in corridors.items() if not row["low_hexes"]}
+        limit = sum(row["high_hexes"] for row in high_rail.values())
+        for gauge in ("broad", "standard"):
+            try:
+                path, _, _ = strategic_rail_quote(high_rail, origin, destination, gauge, limit,
+                                                  allowed=available.__contains__)
+            except ValueError:
+                continue
+            return {"engine": engine, "location": available[destination]["location"]["id"],
+                    "bases": list(path), "gauge": gauge}
+        return None
 
     def air_production(self, uid, *, model, service, theatre, engines, confirmed, ruling, isolated_since=None):
         view = self.view
@@ -181,12 +408,20 @@ class SovietRailOperations:
             raise ValueError("Post Soviet aircraft factory production during Soviet Initial Air Pool Balancing.")
         factory = self.air_producers().get(uid)
         service, theatre, model = (nationality_key(value) for value in (service, theatre, model))
-        if not factory or confirmed is not True or not ruling.strip() or not all((service, theatre, model)):
+        recovered = factory and factory[0]["hex_key"] is not None and factory[0].get("soviet_factory_capture")
+        if not factory or confirmed is not True or not ruling.strip() or not all((service, theatre or recovered, model)):
             raise ValueError("Confirm an active factory, an eligible aircraft variant, and the receiving air pool.")
-        connected = sorted(self.connected_engine_factories(uid))
-        if type(engines) is not int or engines < len(connected):
-            raise ValueError("Include the qualifying engine factories connected by reviewed rail.")
         unit, definition = factory
+        if model.replace("-", "").replace(" ", "") == "mbr2":
+            self.review_mbr2_producer(unit, definition)
+            model = "mbr-2"
+        connections, mixed = self.engine_factory_network(uid)
+        omsk = self.omsk_engine_route(uid)
+        if omsk:
+            connections[omsk["engine"]] = "omsk"
+            mixed.pop(omsk["engine"], None)
+        if type(engines) is not int or engines < len(connections):
+            raise ValueError("Include the qualifying engine factories connected by reviewed rail or navigable waterways.")
         face = identified_face(unit, unit.get("face_assignment") or definition, view.counter_project_dir)
         capacity = (definition.get("factory", {}).get(face, {}).get("capacity_status") or "").casefold()
         if capacity not in ("full capacity", "half capacity"):
@@ -201,14 +436,35 @@ class SovietRailOperations:
         amount = max(0, amount - Fraction(hits, 2))
         row = {"side": "allied", "nation": "soviet union", "service": service, "theatre": theatre, "unit_id": uid,
                "player_turn": window[:2], "date": date, "engines": engines, "half_capacity": half, "model": model,
-               "production_hits": hits, "connected_engines": connected, "ruling": ruling.strip(), **review}
-        if isolated_since is not None:
+               "production_hits": hits, "connected_engines": sorted(connections), "ruling": ruling.strip(), **review}
+        if river_engines := sorted(uid for uid, route in connections.items() if route == "river"):
+            row["river_engines"] = river_engines
+        if mixed:
+            row["mixed_engine_links"] = mixed
+        if omsk:
+            row["omsk_engine_link"] = omsk
+        if recovered:
+            row["theatre"] = "national pool"
+            self.record_recovered_factory_supply(row, history["entries"][:history["cursor"]], unit["hex_key"], isolated_since)
+        elif isolated_since is not None:
             row["isolated_since"] = isolated_since
         amount *= factory_supply_scale(row)
         row["amount"] = str(amount)
         append_event(view.action_history, SOVIET_AIR_PRODUCTION, row, f"{unit['name']} posted {amount} ARP for {model}")
         view.history_changed.emit()
         return row
+
+    def review_mbr2_producer(self, unit, definition):
+        """R16a 4.F.2.c, printed p23, and SU-OB v1.7, printed p9."""
+        site = unit["hex_key"]
+        if (site is None or nationality_key(definition.get("designation") or "") != "lavochkin"
+                or self.view.mapped_hex_reference(site).upper() not in {"QF:1908", "FB-QF:1908"}):
+            raise ValueError("Only the Lavochkin factory at Taganrog (QF:1908) produces MBR-2 ARPs.")
+        if not any(row.get("counter_category") == "Air unit" and row.get("review_status") == "Verified"
+                   and nationality_key(row.get("designation") or "") == "mbr-2"
+                   and nationality_key(row.get("nationality") or "") == "soviet union"
+                   for row in self.view.load_unit_definitions_lookup().values()):
+            raise ValueError("The MBR-2 requires a verified Soviet aircraft counter in the catalogue.")
 
     def next_order(self, site):
         return max((unit["stack_order"] for unit in self.view.units.values() if unit["hex_key"] == site), default=-1) + 1
@@ -448,12 +704,16 @@ class SovietRailOperations:
         }
 
     def commissioning_engineers(self, site):
+        from game.engineer_support import live_engineer_support
+
         view = self.view
+        committed = {member["unit_id"] for order in live_engineer_support(view).values() for member in order["engineers"]}
         choices = {}
         for uid, unit, definition in self.soviet_counters("Ground unit"):
             face = view.effective_unit_face(unit)
             kind = (definition.get("ground", {}).get(face, {}).get("unit_type_override") or definition.get("unit_type"))
-            if unit["hex_key"] != site or unit.get("entrained") or kind not in ("Construction Engineer", "Combat Engineer"):
+            if (unit["hex_key"] != site or unit.get("entrained") or uid in committed
+                    or kind not in ("Construction Engineer", "Combat Engineer")):
                 continue
             try:
                 choices[uid] = view.combat_stacking_points(definition, face, unit["name"])

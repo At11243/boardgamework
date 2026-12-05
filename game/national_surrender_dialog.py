@@ -7,7 +7,8 @@ from PySide6.QtWidgets import (QAbstractItemView, QCheckBox, QComboBox, QDialog,
                                QListWidget, QListWidgetItem, QPushButton, QTextEdit)
 
 from game.air_supply import AirSupply
-from game.national_surrender import entries, record_national_decision, seat_status
+from game.defection_escape import pending_defection_escapes
+from game.national_surrender import entries, interned_naval_replacements, record_national_decision, seat_status
 from game.romanian_defection import record_finnish_rejection, record_finnish_retreat
 from rules.national_defection import FINNISH_RETREAT, validate_finnish_decision_history
 from rules.national_surrender import COUNTRY_TERMS, FINNISH_TERRITORIAL_DECISIONS, NATIONAL_SURRENDER
@@ -193,9 +194,10 @@ class NationalSurrenderDialog(QDialog):
                     lines.append(f"{len(decision['pending_sites'])} homeland hexes require ownership review.")
                 closed = {entry["payload"]["counter_changes"][0]["unit_id"] for entry in entries(self.view)
                           if entry["kind"] == FINNISH_RETREAT}
+                naval_escapes = pending_defection_escapes(entries(self.view))
                 for uid, order in decision["pending_separation"].items():
                     if unit := self.view.units.get(uid):
-                        status = "resolved" if uid in closed else "pending"
+                        status = "resolved" if uid in closed or order == "naval_escape" and uid not in naval_escapes else "pending"
                         lines.append(f"{unit['name']} · {order.replace('_', ' ')} · {status}")
                         if order == "retreat" and uid not in closed:
                             self.retreat_unit.addItem(unit["name"], uid)
@@ -212,6 +214,9 @@ class NationalSurrenderDialog(QDialog):
                 lines.append(f"Exile sponsor · {sponsor['name']} · {len(sponsor['units'])} loyal counters")
             if row["destination"]:
                 lines.append("Exile destination · " + self.view.mapped_hex_reference(tuple(row["destination"])))
+            if row.get("terms", {}).get("policy") == "finnish_armistice":
+                for unit in interned_naval_replacements(self.view).values():
+                    lines.append(f"{unit['name']} · interned in naval replacement pool · rebuild terms pending review")
             for entry in entries(self.view):
                 if entry["kind"] != NATIONAL_SURRENDER:
                     continue

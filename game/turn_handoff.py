@@ -2,8 +2,9 @@
 from game.action_history import append_event, counter_changes
 from game.air_transfer import AirMission
 from rules.foundations import effective_option, to_fraction
+from rules.air_quartermaster import AIR_QM_FIGHTERS
 from rules.interdiction import BAI_KINDS
-from rules.carrier_air import CARRIER_AIR
+from rules.carrier_air import CARRIER_AIR, ship_launch_only
 from rules.naval_air_strike import naval_flights
 from rules.movement_sequence import opposite
 from rules.terminal_supply import terminal_rail_path
@@ -48,19 +49,27 @@ def roster(view):
     source_entries = entries(view)
     declared = {}
 
-    def path_data(unit, *, kind, source, base=None, position=None, reach=None, distance=None, carrier=None):
+    def path_data(unit, *, kind, source, base=None, position=None, reach=None, distance=None, carrier=None, deck_type=None):
         definition = definitions.get(unit["type_id"], {})
         side = view.campaign_unit_side(definition)
+        ratings = definition.get("aircraft", {}).get(view.effective_unit_face(unit), {})
+        ship = view.units.get(carrier)
+        if not deck_type and ship:
+            ship_definition = definitions.get(ship["type_id"], {})
+            deck = ship_definition.get("naval", {}).get(view.effective_unit_face(ship), {})
+            deck_type = deck.get("ship_type")
+        shore_only = ship_launch_only(deck_type, ratings.get("capacity_code") or "")
         if reach is None:
             try:
-                reach = printed_air_range(definition.get("aircraft", {}).get(view.effective_unit_face(unit), {}))
+                reach = printed_air_range(ratings)
             except ValueError:
                 pass
         if reach is not None and reach <= 0:
             reach = None
         return {"kind": kind, "source": source, "side": side if side in ("axis", "allied") else None,
-                "base": list(base) if base else None, "position": list(position) if position else None,
-                "range": str(reach) if reach is not None else None, "distance": distance, "carrier": carrier}
+                "base": list(base) if base and not shore_only else None, "position": list(position) if position else None,
+                "range": str(reach) if reach is not None else None, "distance": distance, "carrier": carrier,
+                **({"shore_only": True} if shore_only else {})}
 
     for uid, assignment in assignments.items():
         unit = view.units.get(uid)
@@ -91,7 +100,7 @@ def roster(view):
                 position = ship.get("hex_key") or row["target"] if row["mission"] == "cap" else row["target"]
                 pending[uid] = path_data(unit, kind="carrier", source=entry["action_id"], carrier=row["ship"],
                                          position=position, base=row["site"], reach=to_fraction(row["range"]),
-                                         distance=row["distance"])
+                                         distance=row["distance"], deck_type=row["deck_type"])
         elif kind == CARRIER_AIR and row["operation"] == "turnaround":
             pending.pop(row["aircraft"], None)
         elif kind == "movement_order" and row.get("operation") == "declare":
@@ -103,6 +112,15 @@ def roster(view):
                     base = (unit.get("air_base") or {}).get("hex_key") or unit.get("hex_key")
                     pending[uid] = path_data(unit, kind="review", source=entry["action_id"], base=base,
                                              position=mission.get("target"))
+        elif kind == AIR_QM_FIGHTERS:
+            outcomes = (row["formation"] or {}).get("result", {}).get("outcomes", {})
+            for uid, flight in row["flights"].items():
+                if outcomes.get(uid, {}).get("return"):
+                    pending.pop(uid, None)
+                elif unit := view.units.get(uid):
+                    pending[uid] = path_data(unit, kind="sortie", source=entry["action_id"], base=flight["origin"],
+                                             position=row["contact"], reach=to_fraction(flight["range"]),
+                                             distance=flight["distance"])
         elif kind in RETURN_FLIGHTS:
             defense = row.get("defense") or {}
             returned = {shot["target"] for shot in defense.get("shots", ())
@@ -144,7 +162,7 @@ def roster(view):
                     continue
                 origin = (old.get("air_base") or {}).get("hex_key") or old.get("hex_key")
                 position = row.get("site")
-                carrier_ship = None
+                carrier_ship, deck_type = None, None
                 if uid in naval:
                     # At sea the group's marker does not identify the printed sea-zone centre.
                     position = ((naval[uid].get("shore_sortie") or {}).get("station")
@@ -152,6 +170,7 @@ def roster(view):
                     reach = to_fraction(load["range"]) * {"normal": 1, "extended": to_fraction("3/2"), "long": 2}[load["band"]]
                     if carrier := naval[uid].get("carrier"):
                         origin, position, carrier_ship = carrier["origin"], carrier["target_site"], carrier["ship"]
+                        deck_type = carrier.get("deck_type")
                 elif kind == "air_asw":
                     if deck := row.get("carrier"):
                         origin, position, carrier_ship = deck["launch"], deck["station"], deck["ship"]
@@ -162,7 +181,7 @@ def roster(view):
                     reach = return_reach(load)
                 pending[uid] = path_data(unit, kind="carrier" if carrier_ship else "sortie", source=entry["action_id"],
                                          base=origin, position=position, reach=reach, distance=load.get("distance"),
-                                         carrier=carrier_ship)
+                                         carrier=carrier_ship, deck_type=deck_type)
         elif kind in ("air_transfer", "air_transport", "airborne_drop", "air_supply", AIR_RECOVERY):
             # These flows already complete landing/return, or have an explicit recovery record.
             for change in counter_changes(entry):
@@ -221,6 +240,8 @@ class AirRecovery:
     def carrier_site(self, flight, *, uid):
         from game.naval_task_groups import NavalTaskGroups
 
+        if flight.get("shore_only"):
+            return None
         ship_id = flight.get("carrier")
         unit = self.view.units.get(uid, {})
         if uid and unit.get("naval_air_home") and unit["hex_key"] is None:
@@ -253,16 +274,16 @@ class AirRecovery:
         base = tuple(flight["base"] or ())
         start = tuple(flight["position"] or ())
         limit = to_fraction(flight["range"])
-        from game.airbases import floatplane_base
+        from game.airbases import commando_landing_allowed
         from game.air_transfer import winter_air_issue
 
         definition = view.load_unit_definitions_lookup().get(unit["type_id"], {})
         face = view.effective_unit_face(unit)
         ratings = definition.get("aircraft", {}).get(face, {})
         known = {key: val for key, val in self.air.airbases().items()
-                 if key in view.hexes and self.air.can_land(key, side) and not winter_air_issue(view, key, definition, face)
-                 and not floatplane_base(view, key, ratings, incoming=unit)[0]}
-        if effective_option(view.turn_state["rules_profile"]["options"], "tactical_rebasing"):
+                 if key in view.hexes and (self.air.friendly_owned(key, side) or commando_landing_allowed(view, key, side))
+                 and not winter_air_issue(view, key, definition, face) and not self.air.landing_issue(key, side, ratings, unit)}
+        if not flight.get("shore_only") and effective_option(view.turn_state["rules_profile"]["options"], "tactical_rebasing"):
             known = {key: val for key, val in known.items() if key == base}
         if start:
             distances = self.air.flight_distances(start, [key for key in known if key != start], limit, (unit,))
@@ -351,9 +372,13 @@ class AirRecovery:
             evidence["rail_loc"] = [list(key) for key in self.rail_loc(definition, side, source, site)]
         elif profile_at(view, nation, source):
             trace = view.trace_counter_supply(None, source, site_nation=nation, target_override=site,
-                                              route_kind="msr", profile_leg=True)
+                                              route_kind="msr", profile_leg=True, air_return_ferry=True)
             if trace.found:
                 evidence["overseas_msr"] = [list(key) for key in trace.path]
+                if trace.ferry_service:
+                    evidence["overseas_ferry"] = trace.ferry_service
+            else:
+                raise ValueError("The alternate needs a verified MSR from the recorded air-funded Overseas terminal.")
         if verified and supply == "overseas" and "overseas_msr" not in evidence:
             raise ValueError("The alternate needs a verified MSR from an air-funded overseas terminal.")
         return evidence
@@ -432,6 +457,8 @@ class AirRecovery:
         if mode == "lost":
             if loss_reason == "no_landing":
                 reachable = self.bases(uid)
+                if flight.get("shore_only") and reachable:
+                    raise ValueError("An in-range friendly airbase is available for this Code Y aircraft.")
                 if tuple(flight["base"] or ()) in reachable or self.carrier_site(flight, uid=uid):
                     raise ValueError("A legal home landing is still available for this aircraft.")
                 if diversion := next(self.verified_diversions(uid, reachable=reachable), None):
@@ -458,24 +485,28 @@ class AirRecovery:
             else:
                 site = view.canonical_hex_key(site) if site is not None else None
                 known = self.air.airbases()
-                if site not in known or not self.air.can_land(site, side):
+                from game.airbases import commando_landing_allowed
+
+                if site not in known or not (self.air.friendly_owned(site, side) or commando_landing_allowed(view, site, side)):
                     raise ValueError("Choose a known airbase in friendly owned and accessible territory.")
-                from game.airbases import floatplane_base
                 from game.air_transfer import winter_air_issue
 
                 face = view.effective_unit_face(after)
                 ratings = definition.get("aircraft", {}).get(face, {})
                 if issue := winter_air_issue(view, site, definition, face):
                     raise ValueError(issue)
-                if issue := floatplane_base(view, site, ratings, incoming=after)[0]:
+                if issue := self.air.landing_issue(site, side, ratings, after):
                     raise ValueError(issue)
                 home = site == tuple(flight["base"] or ())
-                if not home and effective_option(options, "tactical_rebasing"):
-                    raise ValueError("Tactical Rebasing requires mission aircraft to return to their departure airbase (R16a 8.E).")
-                if home and supply != "home" or not home and supply not in ("continental", "overseas"):
-                    raise ValueError("Confirm a rail LOC to the national source or the required supplied overseas MSR for the alternate base.")
-                if not home:
-                    payload.update(self.alternate_supply_proof(definition, side, source_site, site, supply))
+                if flight.get("shore_only"):
+                    supply = "ship_launch"
+                else:
+                    if not home and effective_option(options, "tactical_rebasing"):
+                        raise ValueError("Tactical Rebasing requires mission aircraft to return to their departure airbase (R16a 8.E).")
+                    if home and supply != "home" or not home and supply not in ("continental", "overseas"):
+                        raise ValueError("Confirm a rail LOC to the national source or the required supplied overseas MSR for the alternate base.")
+                    if not home:
+                        payload.update(self.alternate_supply_proof(definition, side, source_site, site, supply))
                 limit = to_fraction(flight["range"]) if flight.get("range") is not None else None
                 matched = self.bases(uid).get(site)
                 if matched and position is None and manual_distance is None:
@@ -513,7 +544,8 @@ class AirRecovery:
             payload["return_aa"] = route
             if survivor is None:
                 payload.update(mode="lost", reason="overflight_aa", disposition=loss_area)
-                for field in ("site", "reduced", "supply", "distance", "range", "supply_source", "rail_loc", "overseas_msr"):
+                for field in ("site", "reduced", "supply", "distance", "range", "supply_source", "rail_loc",
+                              "overseas_msr", "overseas_ferry"):
                     payload.pop(field, None)
                 after = None
             else:

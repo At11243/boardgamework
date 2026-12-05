@@ -1,6 +1,6 @@
 """Romanian peace and Axis-minor defection under R16a 17.C.7.d.v–vi and 17.B.4."""
 
-from rules.barbarossa_victory import victory_date
+from rules.campaign_victory import victory_date
 from rules.dice import validate_roll
 from rules.foundations import to_fraction
 

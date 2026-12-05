@@ -13,6 +13,7 @@ from rules.foundations import to_fraction
 from rules.interdiction import active_zones, ferry_interdiction_cost
 from rules.movement import MOVEMENT_MODE_MULTIPLIERS, classify_ground_unit_movement
 from rules.opening_setup import opening_movement_restriction
+from rules.positional_aa import is_positional_aa, positional_aa_points
 from rules.soviet_rail import factory_engineer_assignment_issue
 from rules.rail import GAUGES
 from rules.rail_capacity import CapacityLedger, capacity_load, extend_journey
@@ -96,6 +97,14 @@ class WaterRoutes:
                 if (other_direction - direction) % 6 in (1, 5):
                     yield neighbor
 
+    def river_path(self, origin, end, *, navigation_review=False):
+        for permitted in (False, True) if navigation_review else (False,):
+            seeds = tuple(sorted(self.river_sides(origin, permitted)))
+            path = shortest_route(seeds, lambda edge: end in edge, lambda edge: self.linked_sides(edge, permitted))
+            if path:
+                return path
+        raise ValueError("No reviewed navigable stretch connects these sites. Review missing navigation evidence and breaks.")
+
     def route(self, origin, end, kind, *, navigation_review=False):
         if origin == end or not all(self.port(site) for site in (origin, end)):
             raise ValueError("Choose two different ports with verified terrain and printed port types.")
@@ -114,12 +123,7 @@ class WaterRoutes:
                 raise ValueError("River rail ferry ports must face each other across a verified river.")
             return origin, end
         if kind == "river_general":
-            for permitted in (False, navigation_review):
-                seeds = tuple(sorted(self.river_sides(origin, permitted)))
-                path = shortest_route(seeds, lambda edge: end in edge, lambda edge: self.linked_sides(edge, permitted))
-                if path:
-                    return path
-            raise ValueError("No reviewed navigable stretch connects these ports. Review missing navigation evidence and breaks.")
+            return self.river_path(origin, end, navigation_review=navigation_review)
         raise ValueError("Choose an applicable ferry service type.")
 
     def shore_lines(self, site, other, gauge, *, supply=True):
@@ -347,14 +351,23 @@ class WaterTransport:
                 raise ValueError("Rail ferries require an entrained unit. General ferries require ground units off the train.")
             face = view.effective_unit_face(unit)
             movement = classify_ground_unit_movement(definition, active_face=face)
-            stacking = unit_stacking_points(definition, active_face=face)
+            rated_battery = is_positional_aa(definition, face)
+            stacking = unit_stacking_points(definition, active_face=face, for_transport=rated_battery, unit=unit)
             printed = definition.get("ground", {}).get(face, {}).get("movement")
-            positional_aa = (kind not in RAIL_FERRIES and definition.get("unit_type") == "Light Antiaircraft"
-                             and str(printed).upper() in ("0", "N/A"))
+            legacy_battery = definition.get("unit_type") == "Light Antiaircraft" and str(printed).upper() in ("0", "N/A")
+            positional_aa = kind not in RAIL_FERRIES and (rated_battery or legacy_battery)
             if not positional_aa and (movement["status"] != "allowed" or stacking["status"] != "allowed"):
                 raise ValueError("Review printed MA and SP load for this ferry.")
             info, value = movement.get("value") or {}, stacking.get("value")
-            points = Fraction(1, 4) if positional_aa else to_fraction(value["sp"] if isinstance(value, dict) else value)
+            if positional_aa:
+                rating = positional_aa_points(definition, face, unit) if rated_battery else 1
+                if not rating or window[2] == "pursuit_movement":
+                    raise ValueError("Review the positional AA rating and move it during the Movement Phase.")
+                points = Fraction(rating, 4)
+                if rated_battery:
+                    row["positional_aa_rating"] = rating
+            else:
+                points = to_fraction(value["sp"] if isinstance(value, dict) else value)
             if points <= 0:
                 raise ValueError("Review the transport SP size for this counter before ferrying it.")
             load = (capacity_load(points, cavalry=info.get("is_cavalry"), semi_motorised=info.get("is_semi_motorised"),
@@ -389,7 +402,7 @@ class WaterTransport:
                         if issue := view.administrative_site_issue(site, side, context):
                             raise ValueError(issue)
             if kind == "river_general":
-                if info.get("is_rail_only"):
+                if info.get("is_rail_only") and not positional_aa:
                     raise ValueError("Rail-only units may not travel on general ferries.")
                 river_sides = len(service["path"])
                 if positional_aa and river_sides > 120:

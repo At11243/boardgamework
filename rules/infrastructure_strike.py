@@ -6,10 +6,16 @@ from rules.foundations import to_fraction
 from rules.engineering import ENGINEERING_EVENT
 from rules.naval_gunfire import recorded_bombardments
 
-INFRASTRUCTURE_TARGETS = {"port": 4, "rail": 10, "yard": 4}
+INFRASTRUCTURE_TARGETS = {"port": 4, "rail": 10, "yard": 4, "bridge": 4, "river_craft": 12, "coastal_battery": 8,
+                          "naval_facility": 4}
+RIVER_BOMBING_WATERS = {"Inland river": 4, "Coastal sea zone": 1, "Full Lake": 1}
 PORT_CARGO_CAPACITY = {"Great Port": 300, "Large Port": 100, "General Port": 50, "Small Port": 25}
 INFRASTRUCTURE_PHASES = {"port": ("movement_ground_and_air", "movement_naval_segments", "pursuit_movement"),
                          "rail": ("movement_ground_and_air",), "yard": ("movement_ground_and_air",),
+                         "bridge": ("movement_ground_and_air",),
+                         "river_craft": ("movement_ground_and_air",),
+                         "coastal_battery": ("movement_ground_and_air",),
+                         "naval_facility": ("movement_ground_and_air", "movement_naval_segments", "pursuit_movement"),
                          "bai": ("movement_ground_and_air",),
                          "sea_bai": ("movement_naval_segments", "pursuit_movement")}
 

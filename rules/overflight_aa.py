@@ -6,7 +6,7 @@ from rules.foundations import to_fraction
 
 
 RETURN_AA_MISSIONS = {"airbase_strike": "operational", "infrastructure_strike": "operational",
-                      "strategic_strike": "strategic"}
+                      "strategic_strike": "strategic", "naval_air_strike": "operational"}
 
 
 def engaging_aa(points, die):

@@ -14,10 +14,11 @@ from game.sea_ice import sea_ice_conditions
 from maps.mapping_fields import terrain_component_verified
 from rules.airborne import glider_airstrip_face
 from rules.air_replacements import SOVIET_AIR_PRODUCTION
-from rules.engineering import (BRIDGE_OPERATIONS, BRIDGE_SABOTAGE, ENGINEERING_EVENT, FACILITY_WORK, GROUND_WORK,
-                               IMMEDIATE_BRIDGE_OPERATIONS, INDUSTRIAL_WORK,
+from rules.engineering import (BRIDGE_EVENTS, BRIDGE_OPERATIONS, BRIDGE_SABOTAGE, ENGINEERING_EVENT, FACILITY_WORK, GROUND_WORK,
+                               IMMEDIATE_BRIDGE_OPERATIONS, INDUSTRIAL_WORK, MP_CONSTRUCTION_OPERATIONS,
                                NAVAL_ENGINEERING_FACILITIES, PRINTED_ROADS, ROAD_STAGES, engineering_records,
-                               engineering_bai_cost, factory_damage, road_stage_cost, road_stages, work_rate)
+                               engineering_bai_cost, factory_damage, facility_pending_repairs, naval_facility_works,
+                               road_stage_cost, road_stages, work_rate)
 from rules.foundations import to_fraction
 from rules.movement import classify_ground_unit_movement
 from rules.opening_setup import on_map_location_id, opening_movement_restriction
@@ -101,7 +102,7 @@ class EngineeringWork:
     def bridge(self, end):
         edge = {self.site, end}
         return next((row for row in reversed(list(engineering_records(self.entries)))
-                     if row["operation"] in BRIDGE_OPERATIONS
+                     if row["operation"] in BRIDGE_EVENTS
                      and (row["operation"] != BRIDGE_SABOTAGE or row["success"])
                      and {tuple(row["site"]), tuple(row["end"])} == edge), None)
 
@@ -147,11 +148,13 @@ class EngineeringWork:
         return payload
 
     def perform(self, operation, contributions, *, ruling, end=None, stage=None, bridge_class=None, hits=0,
-                connected=True, road_factors=None, reviewed_weather=None, optional_frozen=False,
+                connected=True, road_factors=None, reviewed_weather=None,
                 axis_restricted=None, long_soviet_rebuild=False, manual_faces=None, bai_level=0, repair_hits=1,
-                facility=None, capacity=None, factory_ids=(), labour=None, glider_strip=False):
+                facility=None, capacity=None, factory_ids=(), labour=None, glider_strip=False, damage_type=None,
+                river_qm=None):
         view, site = self.view, self.site
         from game.interdiction import local_level
+        from rules.terminal_supply import river_qm_damage
 
         bai_level = local_level(view, site, bai_level)
         if operation == "demolish_bridge" and self.window[2] == "reaction_movement":
@@ -178,8 +181,6 @@ class EngineeringWork:
         mud = effects.get("mud")
         if type(mud) is not bool:
             mud = (reviewed_weather or {}).get("mud")
-        if optional_frozen and (effects.get("temperature") != "F" or (effects.get("frozen_tier") or 0) < 1):
-            raise ValueError("Optional frozen construction needs the second consecutive Freezing turn or later.")
         payload = {"operation": operation, "site": list(site), "side": self.side, "window": self.window,
                    "ruling": ruling.strip()}
         engineering_bai_cost(bai_level)
@@ -193,6 +194,7 @@ class EngineeringWork:
             payload["end"] = list(end)
         eligible, base, mud_exempt, flood = CONSTRUCTION_KINDS, 0, False, False
         changes = None
+        ship_repair = None
         if operation in ("register_road", "upgrade_road"):
             printed = max((ROAD_STAGES.index("Tarmac Road" if kind == "Metalled Road" else kind)
                            for kind in set(links) & set(PRINTED_ROADS)), default=-1)
@@ -310,6 +312,13 @@ class EngineeringWork:
             if not NavalTaskGroups(view).verified_port(site, self.side):
                 raise ValueError("Choose the verified port that took the resolved bombardment hits.")
             payload["port_hits"] = hits
+        elif operation == "repair_river_qm":
+            target = self.damaged_river_quartermasters().get(river_qm)
+            if target is None or labour:
+                raise ValueError("Choose a damaged friendly River Quartermaster and construction-capable engineers at its hex.")
+            before, printed = target
+            ship_repair = {"unit_id": river_qm, "before": before, "after": river_qm_damage(before, printed, -1)}
+            payload["rqm_capacity"] = str(printed)
         elif operation in FACILITY_WORK:
             if (facility not in NAVAL_ENGINEERING_FACILITIES or not NavalTaskGroups(view).verified_port(site, self.side)
                     or (props.get("port") or {}).get("facilities") != "Present"):
@@ -322,6 +331,13 @@ class EngineeringWork:
             elif operation == "demolish_naval_facility":
                 eligible, base, mud_exempt = ("Construction Engineer",), 4, True
             else:
+                state = naval_facility_works(self.entries).get((site, facility))
+                outstanding = [kind for kind, amount in facility_pending_repairs(state).items() if amount] if state else []
+                if damage_type is None and len(outstanding) == 1:
+                    damage_type = outstanding[0]
+                if damage_type not in outstanding:
+                    raise ValueError("Choose an outstanding bombing or ordinary facility hit to repair.")
+                payload["damage_type"] = damage_type
                 base = 8 if facility in ("Shipyard", "Shipbuilding centre") else 6
                 mud_exempt = True
         elif operation in INDUSTRIAL_WORK:
@@ -338,15 +354,20 @@ class EngineeringWork:
         if review:
             changes = []
         elif changes is None:
-            construction = operation in ("build_airfield", "build_airstrip", "upgrade_road")
+            construction = operation in MP_CONSTRUCTION_OPERATIONS
+            freezing_turns = effects.get("consecutive_freezing") if construction else None
+            if freezing_turns is not None:
+                payload["construction_freezing_turns"] = freezing_turns
             changes = self.fund(contributions, sites, eligible, base, weather, mud, construction=construction,
-                                mud_exempt=mud_exempt, flood=flood, freezing=optional_frozen and construction,
-                                fixed_rate=operation == "reconnect_bridge", bai_level=bai_level,
+                                mud_exempt=mud_exempt, flood=flood, freezing=(freezing_turns or 0) >= 3,
+                                fixed_rate={"reconnect_bridge": 1, "repair_river_qm": 6}.get(operation), bai_level=bai_level,
                                 projects=payload.get("repair_hits", 1), labour=labour,
                                 glider_engineers=assigned if "glider_landing" in payload else ())
             payload["bai_level"] = bai_level
             if labour:
                 payload["labour"] = labour
+        if ship_repair:
+            changes.append(ship_repair)
         payload["counter_changes"] = changes
         pixmaps = {row["unit_id"]: face_pixmap(row["after"], view.counter_project_dir) for row in changes}
         append_event(view.action_history, ENGINEERING_EVENT, payload,
@@ -354,6 +375,23 @@ class EngineeringWork:
         view.apply_combat_counter_snapshots(changes, "after", pixmaps)
         view.stack_changed.emit()
         view.history_changed.emit()
+
+    def damaged_river_quartermasters(self):
+        from rules.terminal_supply import river_qm_faces, river_qm_hull_capacity
+
+        view = self.view
+        definitions = view.load_unit_definitions_lookup()
+        candidates = {}
+        for uid, unit in view.units.items():
+            if unit["hex_key"] != self.site or not unit.get("river_qm_hits") or unit.get("entrained"):
+                continue
+            definition = definitions.get(unit["type_id"], {})
+            if not river_qm_faces(definition) or view.campaign_unit_side(definition) != self.side:
+                continue
+            capacity = river_qm_hull_capacity(definition["ground"])
+            if capacity:
+                candidates[uid] = unit, capacity
+        return candidates
 
     def local_factories(self):
         view = self.view
@@ -536,6 +574,8 @@ class EngineeringWork:
         else:
             payload["after_base"].update(field_capacity=(active or {}).get("field_capacity", 0) + 3,
                                          constructed_fields=count + 1)
+            if "mud_field_sizes" in (active or {}):
+                payload["after_base"]["mud_field_sizes"] = [*active["mud_field_sizes"], 3]
             if (active or {}).get("strip"):
                 payload["after_base"]["capacity"] -= 1
                 payload["after_base"].pop("strip")
@@ -595,8 +635,8 @@ class EngineeringWork:
                 raise ValueError(f"{unit['name']} cannot contribute {amount} Tactical MPs to this job.")
             if construction and self.view.ground_supply_status(unit) not in ("General", "Offensive", "E1"):
                 raise ValueError(f"Review {unit['name']}'s supply before assigning new construction.")
-            rate = Fraction(1) if fixed_rate else work_rate(base, size, weather, mud, mud_exempt=mud_exempt,
-                                                            flood=flood, freezing=freezing)
+            rate = (to_fraction(fixed_rate) if fixed_rate is not None else
+                    work_rate(base, size, weather, mud, mud_exempt=mud_exempt, flood=flood, freezing=freezing))
             rate, small_city = self.labour_rate(unit, kind, size, rate, labour, construction)
             if small_city is not None:
                 total = small_city_use.get(small_city, 0) + size

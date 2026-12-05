@@ -1,4 +1,4 @@
-"""Public entry points for independent TSWW rule systems.
+"""Public entry points for independent campaign rule systems.
 
 Dice follows v1.6a Rule 2.C.1 (printed p8 / PDF p10).
 Keep UI and campaign persistence outside this package.

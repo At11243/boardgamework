@@ -154,7 +154,7 @@ class FieldWorks:
             candidates[uid] = (available, mode, base, reason)
         return candidates
 
-    def rate(self, site, base, *, reviewed=None, optional_frozen=False, bai_level=0):
+    def rate(self, site, base, *, reviewed=None, bai_level=0):
         from game.interdiction import local_level
 
         bai_level = local_level(self.view, site, bai_level)
@@ -169,12 +169,11 @@ class FieldWorks:
             raise ValueError("Record a cost ruling for the engineer size outside the chart's battalion, regiment and brigade rows.")
         if weather not in ("G", "P", "S") or type(mud) is not bool:
             raise ValueError("Verify site weather and mud or enter the reviewed cost per level.")
-        if optional_frozen and (effect.get("temperature") != "F" or (effect.get("frozen_tier") or 0) < 1):
-            raise ValueError("The optional freezing multiplier needs the second consecutive Freezing turn or later.")
-        return construction_rate(base, severe=weather == "S", mud=mud, optional_frozen=optional_frozen) + engineering_bai_cost(bai_level)
+        freezing = effect.get("consecutive_freezing", 0) >= 3
+        return construction_rate(base, severe=weather == "S", mud=mud, freezing=freezing) + engineering_bai_cost(bai_level)
 
-    def funded_rate(self, site, uid, base, *, reviewed=None, optional_frozen=False, bai_level=0, labour=None):
-        rate = self.rate(site, base, reviewed=reviewed, optional_frozen=optional_frozen)
+    def funded_rate(self, site, uid, base, *, reviewed=None, bai_level=0, labour=None):
+        rate = self.rate(site, base, reviewed=reviewed)
         small_city = None
         size = None
         if labour:
@@ -192,7 +191,7 @@ class FieldWorks:
             rate, small_city = EngineeringWork(view).labour_rate(unit, kind, size, rate, labour, True)
         return rate + engineering_bai_cost(bai_level), small_city, size
 
-    def build(self, site, levels, contributions, *, reviewed_rate=None, optional_frozen=False,
+    def build(self, site, levels, contributions, *, reviewed_rate=None,
               unresolved_supply=None, ruling, bai_level=0, labour=None):
         view = self.view
         self.require_site(site, "movement_ground_and_air")
@@ -217,7 +216,7 @@ class FieldWorks:
                 raise ValueError(reason or f"{view.units[uid]['name']} can contribute at most {available} MP, with a minimum of 1 MP.")
             before = deepcopy(view.units[uid])
             spent = view.movement_points_spent(before)
-            rate, city, size = self.funded_rate(site, uid, base, reviewed=reviewed_rate, optional_frozen=optional_frozen,
+            rate, city, size = self.funded_rate(site, uid, base, reviewed=reviewed_rate,
                                                 bai_level=bai_level, labour=labour)
             if city:
                 labour_by_city[city] += size
@@ -231,8 +230,10 @@ class FieldWorks:
             raise ValueError("Enter at least one MP from a contributing engineer.")
         if progress != levels:
             raise ValueError(f"Contributions complete {progress} levels. Fund exactly {levels} complete levels.")
+        freezing_turns = (view.evaluate_hex_weather(site).get("value") or {}).get("consecutive_freezing")
+        evidence = {"construction_freezing_turns": freezing_turns} if freezing_turns is not None else {}
         self.record(site, "build", ruling, from_level=start, levels=levels, counter_changes=changes,
-                    reviewed_rate=reviewed_rate is not None, optional_frozen=optional_frozen,
+                    reviewed_rate=reviewed_rate is not None, **evidence,
                     unresolved_supply=unresolved_supply, bai_level=bai_level, labour=labour)
 
     def require_site(self, site, phase):

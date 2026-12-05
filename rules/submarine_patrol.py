@@ -48,6 +48,13 @@ def refit_release(window, mode):
     return [window[0] + 3, 0]
 
 
+def recovered_escape_patrol(before, window, destination, zone):
+    if before is None:
+        return None
+    release = refit_release(window, before["mode"]) if before["active"] else before["refit_release"]
+    return {**before, "active": False, "site": list(destination), "zone": zone, "refit_release": release}
+
+
 def coverage(patrol, edges):
     radius = min(8, patrol["range"] // 4) if patrol["mode"] == "forward" else int(not patrol["reduced"])
     return zone_distances(patrol["zone"], edges, radius).keys()
@@ -105,7 +112,7 @@ def patrol_group_leg(entries, group_id, patrol, edges):
             continue
         transit = entry["action_id"]
         prior = row["before_group"]
-        if not prior or prior["port"] or prior["zone"] not in zones or any(zone.upper() not in zones for zone in row["zones"]):
+        if not prior or prior["port"] or prior["zone"].upper() not in zones or any(zone.upper() not in zones for zone in row["zones"]):
             break
     return transit
 
@@ -125,7 +132,7 @@ def survivor_patrol(row):
     if not row.get("partner") or not row.get("group_id") or not row.get("loss_uid"):
         return None
     survivor = row["partner"]["after"] if row["loss_uid"] == row["uid"] else row["after_patrol"]
-    return survivor if survivor and survivor["zone"] == row["zone"] else None
+    return survivor if survivor and survivor["zone"].upper() == row["zone"].upper() else None
 
 
 def torpedo_factors(printed, mode):
@@ -240,6 +247,8 @@ def validate_submarine_cargo_loss(row, changes, hits, validate_srp_split):
 
 
 def validate_encounter_result(row, changes, validate_srp_split):
+    from rules.initial_phase import convoy_protection_points
+
     operation = row["operation"]
     before, after = row["before_patrol"], row["after_patrol"]
     group, updated = row["before_group"], row["after_group"]
@@ -250,12 +259,24 @@ def validate_encounter_result(row, changes, validate_srp_split):
                 or operation == "detect" and row["drms"].get("winter_line") is not winter
                 or operation == "spot" and "winter_line" in row["drms"]):
             raise ValueError("The W-line spotting penalty applies to detection of the SSF.")
+    protection = row.get("convoy_air_asw")
+    if protection is not None and (operation not in ("detect", "asw") or not isinstance(protection, dict)
+                                   or not protection or "Convoy" not in group["kind"] or group["port"]):
+        raise ValueError("Escort aircraft contribute ASW only to a convoy operating at sea.")
     if operation in ("detect", "asw"):
         review = row.get("escort_asw_points")
-        if group.get("escort_groups"):
+        if group.get("escort_groups") or protection:
             if (not isinstance(review, dict) or review.keys() - set(remaining)
                     or any(to_fraction(value) <= 0 for value in review.values())):
                 raise ValueError("Record the active ship contributions for Escort/Support Group ASW.")
+            air = {}
+            for uid, profile in (protection or {}).items():
+                if (not isinstance(uid, str) or not uid or not isinstance(profile, dict) or profile.get("ship") not in review):
+                    raise ValueError("Record each assigned convoy aircraft and its carrier's ASW contribution.")
+                ship = profile["ship"]
+                air[ship] = air.get(ship, 0) + convoy_protection_points(profile)
+            if any(points != to_fraction(review[ship]) for ship, points in air.items()):
+                raise ValueError("Use the convoy aircraft strength to calculate the escort carrier contribution.")
             totals = escort_asw(group, {uid: to_fraction(value) for uid, value in review.items()})
             if (to_fraction(row["drms"]["asw"]) != to_fraction(totals["points"])
                     or row["drms"].get("escort_group", 0) != (totals["bonus"] if operation == "asw" else 0)):

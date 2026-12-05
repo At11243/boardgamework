@@ -1,5 +1,8 @@
 """HQ assignments and stack limits for R16a 15.K, 15.M and 15.N–P."""
 
+from rules.air_transport import AIR_QM_RANGE_BANDS
+from rules.foundations import floor_whole, to_fraction
+
 EXTENDED_CONTINENTAL_NATIONS = frozenset(("finland", "germany", "hungary", "italy", "romania", "slovakia"))
 COMBAT_LOSS_EVENTS = ("combat_losses", "combat_retreat", "combat_decisive", "combat_stavka", "ground_overrun")
 
@@ -37,6 +40,109 @@ def front_command_effect(route, active, lost):
         if terminal in active and route.get("army_group_id") != active[terminal]:
             return "15.N.2.a", "bypassing the terminal's front Army Group HQ"
     return None
+
+
+def profiled_quartermaster_allocations(limits, pools, current, amount, air_legs, standard_used):
+    """Charge longer ASRs in normal lift equivalents under R16a 15.L.4.d, printed p124 / PDF p126."""
+    short = {uid for uid, leg in air_legs.items() if 2 * leg["distance"] < to_fraction(leg["range"])}
+    effective = {uid: to_fraction(limit) * (2 if uid in short and uid not in standard_used else 1) if limit is not None else None
+                 for uid, limit in limits.items()}
+    remaining = {}
+    factors = {}
+    for uid, limit in effective.items():
+        _, factor = AIR_QM_RANGE_BANDS[air_legs.get(uid, {}).get("band", "Normal")]
+        factors[uid] = factor
+        if limit is None:
+            remaining[uid] = None
+            continue
+        unused = max(to_fraction(0), limit - current.get(uid, 0)) / factor
+        usable = min(unused, floor_whole(limit / factor)) if factor > 1 else unused
+        remaining[uid] = max(0, usable - to_fraction(air_legs.get(uid, {}).get("interdiction", 0)))
+    delivered = quartermaster_allocations(remaining, pools, {}, amount)
+    charged = {uid: used * factors[uid] for uid, used in delivered.items()}
+    return charged, short, effective
+
+
+class ProfiledQuartermasterLift:
+    """Keep upstream Air QM reservations apart from ordinary lift already used."""
+
+    def __init__(self, loads=None):
+        self.loads = loads if loads is not None else {}
+        self.reservations, self.reserved_used, self.outside_short = {}, {}, set()
+
+    def reservation(self, stamp, marker):
+        return self.reservations.get((tuple(stamp), marker))
+
+    @staticmethod
+    def feeder_links(row):
+        return (*row.get("upstream", ()), row)
+
+    @staticmethod
+    def feeder_members(link, amount):
+        return link.get("members", ({"feeder": link["feeder"], "feeder_limit": link["feeder_limit"], "sp": amount},))
+
+    def ordinary_limit(self, stamp, feeder, limit):
+        if limit is None:
+            return None
+        reserved = sum(to_fraction(member["sp"]) for (turn, _), row in self.reservations.items() if turn == tuple(stamp)
+                       for link in self.feeder_links(row) for member in self.feeder_members(link, row["sp"])
+                       if member["feeder"] == feeder)
+        return max(0, to_fraction(limit) - reserved)
+
+    def reservation_capacity(self, stamp, feeder, limit):
+        ordinary = self.ordinary_limit(stamp, feeder, limit)
+        used = max(self.loads.get((tuple(stamp), feeder, offensive), 0) for offensive in (False, True))
+        return None if ordinary is None else max(0, ordinary - used)
+
+    def reserve(self, row):
+        stamp = tuple(row["window"][:2])
+        marker = row["marker"]
+        if self.reservation(stamp, marker):
+            raise ValueError("This Air Quartermaster already has priority lift for the Player Turn.")
+        for link in self.feeder_links(row):
+            for member in self.feeder_members(link, row["sp"]):
+                free = self.reservation_capacity(stamp, member["feeder"], member["feeder_limit"])
+                if free is not None and to_fraction(member["sp"]) > free:
+                    raise ValueError("Reserve Air Quartermaster lift before other allocations use the upstream capacity.")
+        self.reservations[stamp, marker] = row
+
+    def plan(self, stamp, attacking, limits, pools, amount, air_legs):
+        stamp = tuple(stamp)
+        dedicated = {}
+        shares = {}
+        route_pools = {frozenset(pool) for pool in pools}
+        for marker, leg in air_legs.items():
+            if feeder := leg.get("feeder"):
+                reservation = self.reservation(stamp, marker)
+                if not reservation or feeder != reservation["feeder"]:
+                    raise ValueError("Use the Air Quartermaster's current dedicated upstream lift.")
+                for link in self.feeder_links(reservation):
+                    members = self.feeder_members(link, reservation["sp"])
+                    group = frozenset(member["feeder"] for member in members)
+                    if (not group <= limits.keys() or group & dedicated.keys()
+                            or len(group) > 1 and group not in route_pools
+                            or any(group & pool and group != pool for pool in route_pools)):
+                        raise ValueError("Use the Air Quartermaster's current dedicated upstream lift.")
+                    dedicated.update(dict.fromkeys(group, marker))
+                    shares.update({member["feeder"]: to_fraction(member["sp"]) for member in members})
+        effective = {uid: self.ordinary_limit(stamp, uid, limit) for uid, limit in limits.items()}
+        current = {uid: self.loads.get((stamp, uid, attacking), 0) for uid in limits}
+        for uid, marker in dedicated.items():
+            reserved = shares[uid]
+            limit = limits[uid]
+            effective[uid] = min(reserved, limit) if limit is not None else reserved
+            current[uid] = self.reserved_used.get((stamp, marker, uid, attacking), 0)
+        standard_used = {uid for uid in limits if (stamp, uid, attacking) in self.outside_short}
+        allocations, short, ceilings = profiled_quartermaster_allocations(effective, pools, current, amount, air_legs, standard_used)
+        return allocations, short, ceilings, dedicated
+
+    def note_use(self, stamp, attacking, uid, used, short, dedicated):
+        stamp = tuple(stamp)
+        if uid in dedicated:
+            key = stamp, dedicated[uid], uid, attacking
+            self.reserved_used[key] = self.reserved_used.get(key, 0) + used
+        if used and uid not in short:
+            self.outside_short.add((stamp, uid, attacking))
 
 
 def quartermaster_allocations(limits, pools, current, amount):

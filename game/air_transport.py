@@ -3,7 +3,8 @@ from copy import deepcopy
 
 from counters.counter_faces import face_pixmap, flipped_instance
 from game.action_history import append_event
-from game.airbases import AirbaseOperations, available_engineered_air_capacity, floatplane_base, recorded_airbase
+from game.airbases import (AirbaseOperations, available_engineered_air_capacity, floatplane_base,
+                           muddy_runway_issue, recorded_airbase)
 from game.airlift_interception import AirliftInterception
 from game.cas_defense import CASDefense
 from game.movement_sequence import sortie
@@ -65,7 +66,7 @@ class AirTransport(AirMission):
                              and not available_engineered_air_capacity(view, key, state))
         if (not air_landing_face(definition, view.effective_unit_face(cargo))
                 or key in view.enemy_ground_hexes(side, definitions)
-                or (state and state["side"] != side) or engineered_closed):
+                or (state and state["side"] != side) or engineered_closed or muddy_runway_issue(view, key, state)):
             return False
         return bool(temporary or self.friendly_owned(key, side))
 
@@ -100,7 +101,12 @@ class AirTransport(AirMission):
             raise ValueError(reason)
         if view.overrun_movement_ended(cargo) or view.ground_supply_status(cargo) in ("U2", "U3"):
             raise ValueError("The ground counter's movement or supply status prevents basic airlift.")
-        points = ground_airlift_load(ground, view.effective_unit_face(cargo),
+        from rules.terminal_supply import quartermaster_movement_issue
+
+        face = view.effective_unit_face(cargo)
+        if reason := quartermaster_movement_issue(cargo, ground, face):
+            raise ValueError(reason)
+        points = ground_airlift_load(ground, face,
                                      additional_types=("Glider", "Air Landing") if crash else (),
                                      airborne_assault=airborne_assault)
         return aircraft, cargo, side, points, loads

@@ -7,8 +7,9 @@ from game.air_transfer import AirMission, winter_air_issue
 from game.naval_task_groups import NavalTaskGroups
 from rules.air_operations import aircraft_wing_size, printed_air_range
 from rules.carrier_air import (
-    CARRIER_AIR, DECK_TYPES, FLIGHT_DECKS, cap_orders, carrier_air_outcome, deck_capacity, deck_fuel, deck_load, deck_mission_type, eligible_deck_aircraft,
-    operating_deck_capacity, require_ready_deck,
+    CARRIER_AIR, DECK_TYPES, FLIGHT_DECKS, SHIP_LAUNCH_FACILITIES, cap_orders, carrier_air_outcome, deck_capacity,
+    deck_fuel, deck_load, deck_mission_type, eligible_deck_aircraft, operating_deck_capacity, require_ready_deck,
+    ship_launch_only,
 )
 from rules.foundations import to_fraction
 from rules.naval_task_groups import TASK_GROUP_WINDOWS
@@ -95,10 +96,12 @@ class CarrierAir:
                             "type": kind, "gci": patrol_gci(view, definition, carrier_face)}
         return patrols
 
-    def assigned_cap(self, uid):
+    def exclusive_assignment(self, uid):
         from game.initial_phase import naval_air_assignments
 
-        return naval_air_assignments(self.view).get(uid, {}).get("role") == "cap"
+        role = naval_air_assignments(self.view).get(uid, {}).get("role")
+        return {"cap": "The aircraft has a CAP assignment for this Player Turn.",
+                "convoy_protection": "This aircraft is committed to convoy protection for the Game Turn."}.get(role)
 
     def occupants(self, ship, partner=None):
         view = self.view
@@ -164,8 +167,8 @@ class CarrierAir:
         unit = view.units.get(uid)
         if not record or not unit or not ruling.strip() or view.history_blocked():
             raise ValueError("Select a verified carrier, aircraft and reviewed operating evidence.")
-        if operation != "review" and self.assigned_cap(uid):
-            raise ValueError("The aircraft has a CAP assignment for this Player Turn.")
+        if operation != "review" and (restriction := self.exclusive_assignment(uid)):
+            raise ValueError(restriction)
         carrier, gid, group, profile = record
         side = self.groups.group_side(gid)
         definition = view.load_unit_definitions_lookup().get(unit["type_id"], {})
@@ -182,6 +185,7 @@ class CarrierAir:
         if not eligible_deck_aircraft(profile["ship_type"], kind, codes, transport=transport):
             raise ValueError("The aircraft's active codes are unsuitable for this ship and operation.")
         site = tuple(group["site"])
+        ship_launched = ship_launch_only(profile["ship_type"], codes)
         partner = partner if operation == "board" else unit.get("deck_partner")
         support = self.support(ship, partner) if operation != "fly_off" else None
         if group["port"] and not self.groups.verified_port(site, side):
@@ -205,6 +209,16 @@ class CarrierAir:
                 raise ValueError(issue)
             if operation == "board" and (unit.get("air_base") or {}).get("hex_key") != list(ashore):
                 raise ValueError("The aircraft needs an active shore-base assignment at the departure site.")
+            if ship_launched:
+                if operation == "board":
+                    from rules.engineering import naval_facility_works
+
+                    history = view.action_history
+                    works = naval_facility_works(history["entries"][:history["cursor"]])
+                    facility = next((name for name in sorted(SHIP_LAUNCH_FACILITIES) if (site, name) in works), "")
+                    row["ship_launch_facility"] = facility
+                elif (issue := winter_air_issue(view, site, definition, face)) or (issue := winter_air_issue(view, ashore, definition, face)):
+                    raise ValueError(issue)
             row["shore"] = known[ashore]
             row["distance"] = self.distance(site, ashore, reach, unit)
             if operation == "board":
@@ -254,8 +268,8 @@ class CarrierAir:
         return distance
 
     def strike_deck(self, unit, side, definition, face, *, cost=1, continuing_asw=False):
-        if self.assigned_cap(unit["unit_id"]):
-            raise ValueError("The aircraft has a CAP assignment for this Player Turn.")
+        if restriction := self.exclusive_assignment(unit["unit_id"]):
+            raise ValueError(restriction)
         ship = unit.get("naval_air_home")
         record = dict(self.ships()).get(ship)
         if not record:
@@ -342,6 +356,9 @@ class CarrierAir:
         unit = unit or self.view.units[uid]
         definition = self.view.load_unit_definitions_lookup().get(unit["type_id"], {})
         active = self.view.effective_unit_face(unit)
+        codes = definition.get("aircraft", {}).get(active, {}).get("capacity_code") or ""
+        if ship_launch_only(face.get("ship_type"), codes):
+            raise ValueError("Code Y aircraft land at a friendly airbase (R16a 5.B.4.s).")
         if issue := winter_air_issue(self.view, site, definition, active):
             raise ValueError(issue)
         wings = aircraft_wing_size(definition, active)

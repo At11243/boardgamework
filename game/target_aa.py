@@ -1,11 +1,14 @@
 """Collect reviewed map and counter evidence for Rule 12 target AA."""
+from uuid import uuid4
+
+from counters.counter_faces import face_pixmap
 from game.ground_special_effects import active_kind
 from maps.mapping_fields import details_component_verified
 from rules.antiaircraft import HEAVY_AA_MODE, ORGANIC_AA, ORGANIC_AA_DESTROYED, aa_nation, organic_aa
 from rules.armour_engineers import HEAVY_AA
 from rules.combat_modifiers import printed_hex_fortification
 from rules.foundations import to_fraction
-from rules.positional_aa import is_positional_aa
+from rules.positional_aa import POSITIONAL_AA_TRANSFER, is_positional_aa, positional_aa_points, positional_aa_transfer_compatible
 from rules.sides import nationality_key
 from rules.supply import supplied_ground_aa
 from rules.turn_sequence import phasing_side
@@ -14,6 +17,69 @@ from rules.turn_sequence import phasing_side
 def aa_history(view):
     history = view.action_history
     return history["entries"][:history["cursor"]]
+
+
+def positional_aa_candidates(view, site):
+    side = phasing_side(view.turn_state)
+    if site not in view.hexes or view.turn_state["at_game_turn_start"] or view.history_blocked() or side not in ("axis", "allied"):
+        return {}
+    definitions = view.load_unit_definitions_lookup()
+    candidates = {}
+    for uid, unit in view.units.items():
+        if (unit["hex_key"] != site or unit.get("entrained") or unit.get("mission") or unit.get("naval_cargo")
+                or unit.get("river_cargo") or view.counter_housed(unit)):
+            continue
+        definition = definitions.get(unit["type_id"], {})
+        face = view.effective_unit_face(unit)
+        if (definition.get("review_status") == "Verified" and definition.get("counter_category") == "Ground unit"
+                and view.campaign_unit_side(definition, unit) == side and is_positional_aa(definition, face)
+                and (printed := positional_aa_points(definition, face))):
+            candidates[uid] = unit, printed, positional_aa_points(definition, face, unit)
+    return candidates
+
+
+def transfer_positional_aa(view, site, source_id, recipient_id, points, ruling):
+    """R16a 5.A.3.g and 12.A.1.b.v, printed pp25, 85 / PDF pp27, 87."""
+    from game.action_history import append_event
+
+    candidates = positional_aa_candidates(view, site)
+    if (source_id not in candidates or source_id == recipient_id or not ruling.strip()
+            or type(points) is not int or points < 1):
+        raise ValueError("Select an available friendly positional battery and whole points to transfer.")
+    source, printed, available = candidates[source_id]
+    if points > available or recipient_id is None and points == available:
+        raise ValueError("Split off fewer points than the battery holds, or combine them with a compatible battery.")
+    side = phasing_side(view.turn_state)
+    waiting = positional_aa_waiting(view, side)
+    if recipient_id is None:
+        recipient, prior = None, 0
+        recipient_id = uuid4().hex
+        allocated = {key: value for key, value in source.items() if key != "opening_entry_id"}
+        allocated.update(unit_id=recipient_id, stack_order=1 + max(unit["stack_order"] for unit in view.units.values()
+                                                                  if unit["hex_key"] == site))
+    else:
+        if recipient_id not in candidates:
+            raise ValueError("Choose an available positional battery in the same hex.")
+        recipient, _, prior = candidates[recipient_id]
+        if (not positional_aa_transfer_compatible(source, recipient)
+                or (recipient_id in waiting) != (source_id in waiting)):
+            raise ValueError("Combine matching batteries with the same face, supply, movement and activation conditions.")
+        allocated = {**recipient}
+    allocated["positional_aa_points"] = prior + points
+    changes = [
+        {"unit_id": source_id, "before": source, "after": {**source, "positional_aa_points": available - points}
+         if available > points else None},
+        {"unit_id": recipient_id, "before": recipient, "after": allocated},
+    ]
+    pixmaps = {change["unit_id"]: face_pixmap(change["after"], view.counter_project_dir)
+               for change in changes if change["after"] is not None}
+    append_event(view.action_history, POSITIONAL_AA_TRANSFER, {
+        "window": view.movement_window(), "site": list(site), "side": side, "amount": points,
+        "printed_points": printed, "ruling": ruling.strip(), "counter_changes": changes,
+    }, f"Redistributed {points} positional AA points · {view.mapped_hex_reference(site)}")
+    view.apply_combat_counter_snapshots(changes, "after", pixmaps)
+    view.stack_changed.emit()
+    view.history_changed.emit()
 
 
 def modes_in_entry(entry):
@@ -116,6 +182,10 @@ def last_position_changes(entries):
             row = {}
         if entry["kind"] == "turn_advance":
             turn = player_window(row["after_turn"])
+        if entry["kind"] == POSITIONAL_AA_TRANSFER:
+            source, recipient = row["counter_changes"]
+            if recipient["before"] is None and source["unit_id"] in changed:
+                changed[recipient["unit_id"]] = changed[source["unit_id"]]
         for change in counter_changes(entry):
             before, after = change.get("before"), change.get("after")
             if before and after and before["hex_key"] != after["hex_key"]:
@@ -282,19 +352,19 @@ def bai_area(view, site):
 
 
 def bai_fire(view, site, side, *, night=False, extra_drm=0):
-    return area_bai_fire(view, site, side, bai_area(view, site), 7, "bai", night=night, extra_drm=extra_drm)
+    return multi_hex_fire(view, site, side, bai_area(view, site), 7, "bai", night=night, extra_drm=extra_drm)
 
 
-def area_bai_fire(view, site, side, area, divisor, mission, *, night=False, extra_drm=0):
-    zone = land_fire(view, site, side, "Operational bombing", night=night, extra_drm=extra_drm)
+def multi_hex_fire(view, site, side, area, divisor, mission, *, night=False, determined=False, extra_drm=0):
+    zone = land_fire(view, site, side, "Operational bombing", night=night, determined=determined, extra_drm=extra_drm)
     zone.update(mission=mission, divisor=divisor, sources=[], unconfirmed_organic=[])
     for index, key in enumerate(area):
         surface = view.map_definitions.get(key, {}).get("surface")
         if surface == "Water":
             continue
         if surface not in ("Land", "Mixed land/water"):
-            raise ValueError("Review land or sea classification throughout the projected BAI zone before calculating AA.")
-        local = land_fire(view, key, side, "Operational bombing", night=night)
+            raise ValueError("Review land or sea classification at the firing sites before calculating AA.")
+        local = land_fire(view, key, side, "Operational bombing", night=night, reviewed_static=mission == "bridge")
         for source in local["sources"]:
             identity = f"{index}:{source['id']}" if source["class"] == "organic" else source["id"]
             zone["sources"].append({**source, "id": identity, "static": local["static"],
@@ -303,7 +373,7 @@ def area_bai_fire(view, site, side, area, divisor, mission, *, night=False, extr
     return zone
 
 
-def land_fire(view, site, side, label, *, attack=None, night=False, determined=False, extra_drm=0):
+def land_fire(view, site, side, label, *, attack=None, night=False, determined=False, extra_drm=0, reviewed_static=False):
     if label == "BAI":
         if determined:
             raise ValueError("Use the ordinary area-AA procedure for land interdiction.")
@@ -326,7 +396,7 @@ def land_fire(view, site, side, label, *, attack=None, night=False, determined=F
     kinds = {active_kind(definition, view.effective_unit_face(view.units[uid])) or "" for uid, definition in local_units.items()
              if definition.get("review_status") == "Verified" and view.campaign_unit_side(definition, view.units[uid]) == enemy}
     assets = organic_assets(props, kinds)
-    eligible_position = not head_on and positional_aa_site(view, site, enemy, kinds=kinds)
+    eligible_position = not head_on and (reviewed_static or positional_aa_site(view, site, enemy, kinds=kinds))
     static = not head_on and bool(eligible_position or assets or label in ("Airbase attack", "Daylight oil bombing")
                                  or "Depot" in kinds)
     nation = view.starting_nationality(site)
@@ -350,8 +420,9 @@ def land_fire(view, site, side, label, *, attack=None, night=False, determined=F
         if (definition.get("review_status") != "Verified" or definition.get("counter_category") not in ("Ground unit", "Marker")
                 or view.campaign_unit_side(definition, unit) != enemy):
             continue
-        ground, positional, heavy = aa_unit_type(definition, view.effective_unit_face(unit))
-        rating = ground.get("antiaircraft")
+        face = view.effective_unit_face(unit)
+        ground, positional, heavy = aa_unit_type(definition, face)
+        rating = positional_aa_points(definition, face, unit) if positional else ground.get("antiaircraft")
         if (rating in (None, "", "N/A", "Unknown") or heavy and not positional and modes.get(uid) == "AT"
                 or positional and (not eligible_position or uid in waiting)):
             continue

@@ -6,9 +6,9 @@ from counters.counter_faces import face_pixmap
 from game.action_history import append_event
 from game.airbase_strike import AirbaseStrike
 from game.combat_sequence import attack_for, authorize_air_result, orders, record_order
-from game.strategic_strike import WESTERN_HEAVIES
+from game.strategic_strike import WESTERN_HEAVIES, recorded_flying_weather
 from rules.air_operations import aircraft_wing_size
-from rules.combat_sequence import CARPET, CARPET_REVIEW, SUPPORT, carpet_factors, carpet_incidents, validate_carpet_review
+from rules.combat_sequence import CARPET, CARPET_REVIEW, SUPPORT, carpet_factors, carpet_incidents, carpet_strength, validate_carpet_review
 from rules.foundations import floor_whole, to_fraction
 from rules.sides import nationality_key
 from rules.turn_sequence import phasing_side
@@ -90,6 +90,9 @@ class CarpetBombing(AirbaseStrike):
             raise ValueError("Carpet bombing supports a Western Allied ground attack.")
         if mission_id not in state.short_bombing:
             raise ValueError("Record the short bombing check before resolving the mission.")
+        weather = recorded_flying_weather(view, target)
+        if weather is None:
+            raise ValueError("Determine the target weather before resolving carpet bombing (R16a 8.H.1.a).")
         wings = self.require_wings([self.rating(uid, target)[0] for uid in committed])
         short = state.short_bombing[mission_id]
         ground, pictures = [], {}
@@ -103,14 +106,14 @@ class CarpetBombing(AirbaseStrike):
             raise ValueError("The short bombing check caused no friendly losses.")
         loads, defended, changes, _ = self.resolve_flight(target, side, committed, plan, defense_faces,
                                                           mission_kind="strategic_bombing", defense_label="Carpet bombing")
-        total = sum((to_fraction(load["delivered"]) for load in loads), Fraction(0)) / 4
+        total = carpet_strength(loads, weather)
         roll = (view.dice_service.roll("1D10", purpose="Carpet bombing fractional strength", manual_faces=rounding_faces)
                 if total != floor_whole(total) else None)
-        factors = carpet_factors(loads, roll["value"] if roll else None)
+        factors = carpet_factors(loads, roll["value"] if roll else None, weather=weather)
         air = list(changes.values())
         pictures.update({item["unit_id"]: face_pixmap(item["after"], view.counter_project_dir) for item in air if item["after"]})
         row = {"window": view.movement_window(), "attack_id": attack_id, "site": list(target), "side": side,
-               "loads": loads, "defense": defended, "wings": str(wings), "roll": roll, "factors": factors,
+               "loads": loads, "defense": defended, "wings": str(wings), "roll": roll, "factors": factors, "weather": weather,
                "short": short, "axis_cev": str(cev), "friendly_losses": ground, "counter_changes": air + ground,
                "ruling": order["ruling"], **timing}
         append_event(view.action_history, CARPET, row, f"Carpet bombing · {factors} combat factors")

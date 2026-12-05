@@ -12,6 +12,7 @@ from game.soviet_rail import SovietRailOperations
 from game.soviet_factory_reconstruction import SovietFactoryReconstruction
 from rules.rail_capacity import CapacityLedger
 from rules.soviet_factory_reconstruction import factory_duration
+from rules.turn_sequence import phasing_side
 
 
 class SovietRailDialog(QDialog):
@@ -165,21 +166,35 @@ class SovietRailDialog(QDialog):
 
     def add_production(self, tab):
         form = QFormLayout(tab)
+        captured = phasing_side(self.view.turn_state) == "axis"
         self.producer = QComboBox()
-        for uid, (unit, definition) in self.rail.ground_producers().items():
+        producers = self.rail.ground_producers()
+        for uid, (unit, definition) in producers.items():
             place = ((unit.get("off_map_location") or {}).get("name") if unit["hex_key"] is None
                      else self.view.mapped_hex_reference(unit["hex_key"]))
             self.producer.addItem(f"{unit['name']} · {definition['unit_type']} · {place}", uid)
         self.production_basis, self.production_evidence = QLineEdit(), QLineEdit()
-        self.production_basis.setPlaceholderText("Enter ordinary Armour or Artillery SRPs before turn modifiers")
-        self.production_service, self.production_theatre = QLineEdit("Red Army"), QLineEdit()
+        self.production_basis.setPlaceholderText("Enter printed SRPs before turn modifiers")
+        self.production_heavy = QComboBox()
+        self.production_heavy.addItem("Ordinary production", None)
+        self.production_heavy.addItem("Heavy Armour only (H)", "H")
+        self.production_heavy.addItem("Armour and Heavy Armour (M/H)", "M/H")
+        self.production_heavy_basis = QLineEdit()
+        self.production_service = QLineEdit("German Army" if captured else "Red Army")
+        self.production_theatre = QLineEdit("National pool" if captured else "")
+        self.production_service.setReadOnly(captured)
+        self.production_theatre.setReadOnly(captured)
         self.production_confirmed = QCheckBox("Confirm the active capacity and reviewed rail supply status")
+        if captured:
+            self.production_confirmed.setText("Confirm the live German supply link or the cut to the last connected route")
         self.production_isolated = QSpinBox()
         self.production_isolated.setRange(0, self.view.turn_state["game_turn"])
         self.production_isolated.setSpecialValueText("Connected to National Supply Source")
         self.production_status = self.status_label()
         form.addRow("Operating factory", self.producer)
         form.addRow("Reviewed SRP capacity", self.production_basis)
+        form.addRow("Reviewed armour factory marks", self.production_heavy)
+        form.addRow("Separate printed Heavy Armour SRPs", self.production_heavy_basis)
         form.addRow("Receiving service", self.production_service)
         form.addRow("Receiving theatre", self.production_theatre)
         form.addRow("Isolated since Game Turn", self.production_isolated)
@@ -191,36 +206,67 @@ class SovietRailDialog(QDialog):
         button.clicked.connect(self.production)
         form.addRow(button)
 
+        def refresh_mark():
+            uid = self.producer.currentData()
+            saved = self.rail.recorded_factory_mark(uid)
+            armour = uid in producers and producers[uid][1]["unit_type"] == "Armour Factory"
+            unit = producers[uid][0] if uid in producers else {}
+            liberated = not captured and unit.get("hex_key") is not None and bool(unit.get("soviet_factory_capture"))
+            if not captured:
+                if liberated:
+                    self.production_theatre.setText("National pool")
+                elif self.production_theatre.isReadOnly():
+                    self.production_theatre.clear()
+                self.production_theatre.setReadOnly(liberated)
+                self.production_confirmed.setText("Confirm the live Soviet supply link or the cut to the last connected route"
+                                                  if liberated else "Confirm the active capacity and reviewed rail supply status")
+            form.setRowVisible(self.production_heavy, armour)
+            self.production_heavy.setCurrentIndex(max(0, self.production_heavy.findData(saved)))
+            self.production_heavy.setEnabled(bool(armour and not saved))
+            self.production_heavy_basis.clear()
+            show_heavy_basis()
+
+        def show_heavy_basis():
+            form.setRowVisible(self.production_heavy_basis, self.production_heavy.currentData() == "M/H")
+
+        self.production_heavy.currentIndexChanged.connect(show_heavy_basis)
+        self.producer.currentIndexChanged.connect(refresh_mark)
+        refresh_mark()
+
     def production(self):
+        mark = self.production_heavy.currentData()
         try:
             row = self.rail.production(
                 self.producer.currentData(), basis=self.production_basis.text(), service=self.production_service.text(),
                 theatre=self.production_theatre.text(), confirmed=self.production_confirmed.isChecked(),
                 ruling=self.production_evidence.text(), isolated_since=self.production_isolated.value() or None,
+                factory_mark=mark, heavy_basis=self.production_heavy_basis.text() if mark == "M/H" else None,
             )
         except ValueError as error:
             self.production_status.setText(str(error))
             return
         don = " Don Basin Lend-Lease shortfall halved Armour output." if (
-            row["don_shortfall"] and row["factory_type"] == "Armour Factory"
+            row.get("don_shortfall") and row["factory_type"] == "Armour Factory"
         ) else ""
-        destination = "local factory stock" if row.get("isolated_since") else "replacement pool"
-        self.production_status.setText(f"Recorded {row['credit']} SRP for {destination}.{don}")
+        destination = ("local factory stock" if row.get("isolated_since") else
+                       "national pool" if row["theatre"] == "national pool" else "replacement pool")
+        self.production_status.setText(f"Recorded {self.rail.ground_output_text(row)} for {destination}.{don}")
+        if mark:
+            self.production_heavy.setEnabled(False)
         self.production_confirmed.setChecked(False)
 
     def add_air_production(self, tab):
         form = QFormLayout(tab)
         self.air_producer = QComboBox()
-        for uid, (unit, _) in self.rail.air_producers().items():
+        producers = self.rail.air_producers()
+        for uid, (unit, _) in producers.items():
             place = ((unit.get("off_map_location") or {}).get("name") if unit["hex_key"] is None
                      else self.view.mapped_hex_reference(unit["hex_key"]))
             self.air_producer.addItem(f"{unit['name']} · {place}", uid)
         minimum = len(self.rail.connected_engine_factories(self.air_producer.currentData()))
         self.active_engines = QSpinBox()
         self.active_engines.setRange(minimum, max(20, minimum))
-        self.active_engines.setToolTip("Confirm connected engines in General Supply. Count Omsk only with a high-capacity rail connection.")
-        self.air_producer.currentIndexChanged.connect(lambda *_: self.active_engines.setMinimum(
-            len(self.rail.connected_engine_factories(self.air_producer.currentData()))))
+        self.active_engines.setToolTip("Confirm engines connected by rail or navigable waterways and in General Supply. Count Omsk only with a high-capacity rail connection.")
         self.air_model, self.air_service, self.air_theatre, self.air_evidence = QLineEdit(), QLineEdit(), QLineEdit(), QLineEdit()
         self.air_confirmed = QCheckBox("Confirm factory operation, engine availability and the variant in the OB or OA")
         self.air_isolated = QSpinBox()
@@ -241,6 +287,20 @@ class SovietRailDialog(QDialog):
         button.clicked.connect(self.air_production)
         form.addRow(button)
 
+        def refresh_air_producer():
+            uid = self.air_producer.currentData()
+            self.active_engines.setMinimum(len(self.rail.connected_engine_factories(uid)))
+            unit = producers[uid][0] if uid in producers else {}
+            recovered = unit.get("hex_key") is not None and bool(unit.get("soviet_factory_capture"))
+            if recovered:
+                self.air_theatre.setText("National pool")
+            elif self.air_theatre.isReadOnly():
+                self.air_theatre.clear()
+            self.air_theatre.setReadOnly(recovered)
+
+        self.air_producer.currentIndexChanged.connect(refresh_air_producer)
+        refresh_air_producer()
+
     def air_production(self):
         try:
             row = self.rail.air_production(
@@ -252,7 +312,7 @@ class SovietRailDialog(QDialog):
             self.air_status.setText(str(error))
             return
         don = " Don Basin Lend-Lease shortfall halved aircraft output." if row["don_shortfall"] else ""
-        destination = "local factory stock" if row.get("isolated_since") else "replacement pool"
+        destination = "local factory stock" if row.get("isolated_since") else row["theatre"]
         self.air_status.setText(f"Recorded {row['amount']} ARP for {destination}.{don}")
         self.air_confirmed.setChecked(False)
 

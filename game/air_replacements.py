@@ -5,10 +5,15 @@ from counters.counter_faces import face_pixmap, flipped_instance, validate_assig
 from game.action_history import append_event, air_replacement_history, counter_changes
 from game.air_transfer import AirMission
 from rules.air_operations import airbase_loss_disposition
+from rules.air_quartermaster import AIR_QM_ASSIGNMENT, AIR_QM_COMBAT
 from rules.air_engagement import formation_loss_disposition
 from rules.airlift_aa import airlift_loss_disposition
 from rules.airlift_interception import airlift_atac_disposition
-from rules.air_replacements import air_steps, arp_spend, rebuild_step_cost
+from rules.air_replacements import (
+    AIR_DEAD_TRANSFER, ARP_INFANTRY_CONVERSION, air_steps, arp_spend, rebuild_step_cost,
+    transfer_wing_steps, wing_steps,
+)
+from rules.initial_phase import INITIAL_TASKS
 from game.factory_replacements import stage_factory_draws
 from rules.foundations import format_fraction, to_fraction
 from rules.sides import nationality_key
@@ -30,6 +35,10 @@ class AirReplacements:
 
     def available(self):
         return (self.view.movement_window()[2] == "initial_air_and_naval_coop" and not self.view.history_blocked()
+                and bool(self.view.board_records))
+
+    def conversion_available(self):
+        return (self.view.movement_window()[2] in INITIAL_TASKS and not self.view.history_blocked()
                 and bool(self.view.board_records))
 
     def ledger(self):
@@ -67,6 +76,9 @@ class AirReplacements:
                                 "model": definition.get("designation") or before["name"],
                                 "window": row["window"][:2],
                                 "disposition": ("interned" if finnish_internment(entry) else
+                                                "EFT" if entry["kind"] == AIR_QM_ASSIGNMENT else
+                                                row.get("fighter_losses", {}).get(change["unit_id"], {}).get("disposition", "EHT")
+                                                if entry["kind"] in AIR_QM_COMBAT else
                                                 "EHT" if entry["kind"] == "airborne_drop" and row.get("crash_capture") else
                                                 airbase_loss_disposition(row, change["unit_id"]) if entry["kind"] == "airbase_operation" else
                                                 carrier_strike_loss_disposition(row) if entry["kind"] == NAVAL_AIR_STRIKE else
@@ -88,12 +100,13 @@ class AirReplacements:
         }, f"Posted {loss['before']['name']} aircraft loss")
         self.view.history_changed.emit()
 
-    def administration_scope(self, side, nation, service, theatre, ruling):
+    def administration_scope(self, side, nation, service, theatre, ruling, *, conversion=False):
         nation = nationality_key(nation)
-        if not self.available() or not any(self.view.campaign_unit_side({"nationality": row["name"]}) == side
-                                           and nationality_key(row["name"]) == nation
-                                           for row in self.view.player_setup["nations"]):
-            raise ValueError("Choose a campaign nation during Air Pool Balancing.")
+        available = self.conversion_available() if conversion else self.available()
+        if not available or not any(self.view.campaign_unit_side({"nationality": row["name"]}) == side
+                                    and nationality_key(row["name"]) == nation for row in self.view.player_setup["nations"]):
+            raise ValueError("Choose a campaign nation during the Initial Phase." if conversion
+                             else "Choose a campaign nation during Air Pool Balancing.")
         return {
             "side": side, "nation": nation, "service": nationality_key(service), "theatre": nationality_key(theatre),
             "player_turn": self.view.movement_window()[:2], "ruling": ruling.strip(),
@@ -117,15 +130,104 @@ class AirReplacements:
         append_event(self.view.action_history, "air_arp_transfer", row, f"Transferred ARPs for {model.strip()}")
         self.view.history_changed.emit()
 
-    def record_allowance(self, side, nation, service, theatre, wings, ruling):
+    def dead_pool_candidates(self, side):
+        _, posted, restored, _, _ = self.ledger()
+        return {key: (loss["before"]["name"], posted[key]) for key, loss in self.casualties(side)
+                if key in posted and not restored.get(key) and loss["after"] is None and key[1] not in self.view.units}
+
+    def transfer_dead_aircraft(self, side, key, theatre, ruling):
+        if not self.available() or side != phasing_side(self.view.turn_state):
+            raise ValueError("Move an eliminated aircraft between dead pools during the owning Air Pool Balancing.")
+        candidate = self.dead_pool_candidates(side).get(key)
+        if not candidate:
+            raise ValueError("Choose a posted eliminated aircraft for the dead-pool transfer.")
+        name, posted = candidate
+        row = self.administration_scope(side, posted["nation"], posted["service"], theatre, ruling)
+        row.update(source_id=key[0], unit_id=key[1], model=posted["model"], from_theatre=posted["theatre"])
+        append_event(self.view.action_history, AIR_DEAD_TRANSFER, row, f"Transferred {name} to theatre dead pool")
+        self.view.history_changed.emit()
+
+    def off_map_allowances(self):
+        return {tuple(row[field] for field in ("side", "nation", "service", "theatre"))
+                for entry in self.entries() if entry["kind"] == "air_wing_allowance"
+                and (row := entry["payload"]).get("off_map")}
+
+    def record_allowance(self, side, nation, service, theatre, wings, ruling, *, off_map=False):
         row = self.administration_scope(side, nation, service, theatre, ruling)
         scope = tuple(row[field] for field in ("side", "nation", "service", "theatre"))
-        if any(key[:3] == scope[:3] and key != scope for key in self.ledger()[4]):
+        allowances = self.ledger()[4]
+        external = self.off_map_allowances()
+        if off_map:
+            if side != phasing_side(self.view.turn_state) or scope in allowances:
+                raise ValueError("Record a new off-map allowance during the owning Air Pool Balancing substep.")
+            row["off_map"] = True
+        elif scope in external or any(key[:3] == scope[:3] and key != scope and key not in external
+                                      for key in allowances):
             raise ValueError("Record one on-map theatre allowance per service in this campaign.")
-        steps = to_fraction(wings) * 2
-        if steps.denominator != 1:
-            raise ValueError("Enter the Wing Allowance in whole or half wings.")
-        append_event(self.view.action_history, "air_wing_allowance", {**row, "limit_steps": int(steps)}, "Recorded Wing Allowance")
+        append_event(self.view.action_history, "air_wing_allowance", {**row, "limit_steps": wing_steps(wings)},
+                     "Recorded off-map Wing Allowance" if off_map else "Recorded Wing Allowance")
+        self.view.history_changed.emit()
+
+    def transfer_allowance(self, side, nation, service, origin, theatre, wings, ruling, *, reference, active_origin=None):
+        if side != phasing_side(self.view.turn_state):
+            raise ValueError("Transfer Wing Allowance during the owning Air Pool Balancing substep.")
+        row = self.administration_scope(side, nation, service, theatre, ruling)
+        destination = tuple(row[field] for field in ("side", "nation", "service", "theatre"))
+        origin = (*destination[:3], nationality_key(origin))
+        allowances = self.ledger()[4]
+        external = self.off_map_allowances()
+        if (origin not in allowances or destination not in allowances
+                or (origin in external) == (destination in external)):
+            raise ValueError("Choose a recorded on-map and a recorded off-map theatre for the same service.")
+        if origin in external:
+            if active_origin in (None, ""):
+                raise ValueError("Review the active off-map wings remaining in the originating theatre.")
+            active = wing_steps(active_origin)
+        else:
+            active = self.active_steps(origin)
+        steps = wing_steps(wings)
+        if not steps:
+            raise ValueError("Transfer a positive Wing Allowance.")
+        _, limit = transfer_wing_steps(allowances[origin], allowances[destination], steps, active)
+        row.update(limit_steps=limit, transfer={"origin": origin[-1], "steps": steps, "active_steps": active,
+                                                "reference": reference.strip()})
+        append_event(self.view.action_history, "air_wing_allowance", row, "Transferred Wing Allowance")
+        self.view.history_changed.emit()
+
+    def purchase_allowance(self, side, nation, service, theatre, wings, ruling, *, origin, payment, specialist=False):
+        if side != phasing_side(self.view.turn_state):
+            raise ValueError("Buy Wing Allowance during the owning Air Pool Balancing substep.")
+        row = self.administration_scope(side, nation, service, theatre, ruling)
+        scope = tuple(row[field] for field in ("side", "nation", "service", "theatre"))
+        prior = self.ledger()[4].get(scope)
+        if prior is None or scope in self.off_map_allowances():
+            raise ValueError("Record this air service's on-map Wing Allowance before adding to it.")
+        wings = to_fraction(wings)
+        if wings.denominator != 1 or wings <= 0:
+            raise ValueError("Buy a positive whole number of Wing Allowance points.")
+        payment = self.arp_payment(origin, payment, specialist)
+        row.update(limit_steps=prior + 2 * int(wings), purchase={**payment, "wings": int(wings)})
+        append_event(self.view.action_history, "air_wing_allowance", row, "Purchased Wing Allowance")
+        self.view.history_changed.emit()
+
+    @staticmethod
+    def arp_payment(origin, payment, specialist):
+        models = {nationality_key(model): str(to_fraction(amount)) for model, amount in payment.items()}
+        if len(models) != len(payment):
+            raise ValueError("List each aircraft model only once in the payment.")
+        return {"origin": nationality_key(origin), "models": models, "specialist": specialist}
+
+    def convert_to_infantry(self, side, nation, service, theatre, ground_service, srp, ruling, *, origin,
+                            payment, specialist=False):
+        if side != phasing_side(self.view.turn_state):
+            raise ValueError("Convert ARPs during the owning Initial Phase.")
+        row = self.administration_scope(side, nation, service, theatre, ruling, conversion=True)
+        srp = to_fraction(srp)
+        if srp.denominator != 1 or srp <= 0:
+            raise ValueError("Convert ARPs to a positive whole number of Infantry SRPs.")
+        row.update(initial_phase=self.view.movement_window()[2], infantry_srp=int(srp),
+                   ground_service=nationality_key(ground_service), payment=self.arp_payment(origin, payment, specialist))
+        append_event(self.view.action_history, ARP_INFANTRY_CONVERSION, row, "Converted ARPs to Infantry SRPs")
         self.view.history_changed.emit()
 
     def active_steps(self, scope):
@@ -210,7 +312,8 @@ class AirReplacements:
         if before is None:
             after["stack_order"] = max((unit["stack_order"] for unit in view.units.values()
                                        if unit["hex_key"] == site), default=-1) + 1
-            after.pop("last_air_mission", None)
+            for field in ("last_air_mission", "naval_air_home", "deck_partner", "deck_transport", "deck_ready"):
+                after.pop(field, None)
         rate = rebuild_step_cost(definition, face, standard_t)
         scope = tuple(posted[field] for field in ("side", "nation", "service", "theatre", "model"))
         specialist_used, ordinary = arp_spend(new - old, rate, specialist.get(scope, 0))
@@ -222,6 +325,8 @@ class AirReplacements:
                 view, self.entries(), review, {"arp": ordinary}, air=True)
             ordinary = remaining["arp"]
         allowance = {}
+        if scope[:4] in self.off_map_allowances():
+            raise ValueError("Transfer the aircraft and replacement points to their on-map theatre before rebuilding.")
         if scope[:4] in allowances:
             allowance["wing_steps_before"] = self.active_steps(scope[:4])
             if allowance["wing_steps_before"] + new - old > allowances[scope[:4]]:

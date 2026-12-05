@@ -11,6 +11,8 @@ from rules.foundations import format_fraction, to_fraction
 from rules.logistics import italian_ob_lp_thirds
 from rules.initial_phase import INITIAL_ADMIN
 from rules.sides import nationality_key
+from rules.terminal_supply import (MOTORISED_QM_TYPES, RIVER_QM_TYPE, motorised_qm_rating,
+                                   motorised_qm_replacement_cost)
 from rules.rail import GAUGES
 from rules.turn_sequence import current_substep, phasing_side
 from game.window_style import rule_dialog_layout
@@ -32,6 +34,7 @@ class LogisticsDialog(QDialog):
         panels.addWidget(inputs, 1)
         self.operation, self.nation, self.hex, self.target = (QComboBox() for _ in range(4))
         self.army, self.corps = QComboBox(), QComboBox()
+        self.terminal_pool = QComboBox()
         self.army_group, self.army_group_role = QComboBox(), QComboBox()
         self.army_group_role.addItem("Front · extends the supply chain", "front")
         self.army_group_role.addItem("German rear · co-located with terminal", "rear_bonus")
@@ -39,6 +42,7 @@ class LogisticsDialog(QDialog):
         self.qm, self.qm_evidence = QComboBox(), QLineEdit()
         self.qm_evidence.setPlaceholderText("If unlimited, cite the rule or counter evidence")
         self.national_source = QComboBox()
+        self.rsr_source = QComboBox()
         self.rail_gauge = QComboBox()
         self.rail_gauge.addItem("Use the reviewed national gauge", None)
         for gauge in GAUGES:
@@ -77,6 +81,11 @@ class LogisticsDialog(QDialog):
                 self.operation.addItem("Begin terminal emplacement", "st_start")
                 self.operation.addItem("Complete terminal emplacement", "st_complete")
                 self.operation.addItem("Pack terminal for transport", "st_pack")
+                self.operation.addItem("Replace lost Supply Terminal", "st_replace")
+                self.operation.addItem("Replace lost motorised Quartermaster", "qm_replace")
+                self.operation.addItem("Begin Quartermaster emplacement", "qm_emplace")
+                self.operation.addItem("Begin packing Quartermaster", "qm_pack")
+                self.operation.addItem("Complete Quartermaster work", "qm_complete")
         for row in view.campaign_identity().nations_on(side):
             self.nation.addItem(row["name"], nationality_key(row["name"]))
         selected = 0
@@ -95,7 +104,8 @@ class LogisticsDialog(QDialog):
         self.national_source.setCurrentIndex(source_index)
         for label, field in (("Operation", self.operation), ("Nation", self.nation),
                              ("Stockpile hex", self.hex), ("Recipient", self.target),
-                             ("National supply source", self.national_source),
+                             ("Armour replacement pool", self.terminal_pool),
+                             ("National supply source", self.national_source), ("RSR source terminal", self.rsr_source),
                              ("National rail gauge ruling", self.rail_gauge),
                              ("Army Group HQ", self.army_group), ("Army Group role", self.army_group_role),
                              ("Motorised QM", self.qm), ("QM capacity evidence", self.qm_evidence),
@@ -143,6 +153,7 @@ class LogisticsDialog(QDialog):
         self.army_group.currentIndexChanged.connect(self.source_changed)
         self.army_group_role.currentIndexChanged.connect(self.source_changed)
         self.qm.currentIndexChanged.connect(self.source_changed)
+        self.target.currentIndexChanged.connect(self.refresh_terminal_pools)
         self.refresh()
 
     def source_changed(self):
@@ -156,7 +167,21 @@ class LogisticsDialog(QDialog):
         previous = self.target.currentData()
         self.target.clear()
         headquarters = operation == "army_lp"
-        emplacement = operation.startswith("st_")
+        site_work = operation in ("st_start", "st_complete", "st_replace")
+        overseas_site_route = False
+        overseas_qm_route = False
+        if site_work and key is not None:
+            from game.supply_graph import SupplyGraph
+            from game.supply_profiles import port_class, profile_at
+
+            profile = profile_at(self.view, nation, key)
+            overseas_site_route = (profile is not None and profile["payload"]["system"] != "continental"
+                                   and port_class(self.view, key) not in ("Large Port", "Great Port"))
+            overseas_qm_route = overseas_site_route and profile["payload"]["system"] != "no_qm"
+        replacing = operation in ("st_replace", "qm_replace")
+        terminal_work = operation.startswith("st_") and not replacing
+        qm_work = operation.startswith("qm_") and not replacing
+        emplacement = terminal_work or qm_work or replacing
         gsp_hq = operation in ("hq_gsp_general", "hq_gsp_offensive")
         distribution = operation == "hq_offensive" or gsp_hq
         direct = operation in ("gsp_general", "gsp_offensive") or distribution
@@ -166,6 +191,24 @@ class LogisticsDialog(QDialog):
         self.army_group.addItem("Direct from Supply Terminal", None)
         self.qm.clear()
         self.qm.addItem("Choose the motorised QM", None)
+        self.rsr_source.clear()
+        self.rsr_source.addItem("Use recorded route or select an RSR source", None)
+        if overseas_site_route:
+            if overseas_qm_route:
+                self.qm.setItemText(0, "Use the recorded feeder or review other route evidence")
+            graph = SupplyGraph(self.view, None, site_nation=nation)
+            for uid in self.view.units:
+                relay = graph.element(uid)
+                if not relay:
+                    continue
+                if overseas_qm_route and relay[0] in ("qm", "rqm") and graph.operational(relay):
+                    ref = self.view.mapped_hex_reference(relay[1])
+                    self.qm.addItem(f"{self.view.units[uid]['name']} ({ref})", uid)
+                if relay[0] == "terminal" and relay[1] != key and graph.terminal(relay[1]) == uid:
+                    source_profile = profile_at(self.view, nation, relay[1])
+                    if source_profile and source_profile["payload"]["system"] in ("no_qm", "exception"):
+                        ref = self.view.mapped_hex_reference(relay[1])
+                        self.rsr_source.addItem(f"{self.view.units[uid]['name']} ({ref})", relay[1])
         self.corps.addItem("Direct from Army HQ (same hex)", None)
         self.army.setEnabled(distribution)
         self.corps.setEnabled(distribution)
@@ -177,7 +220,9 @@ class LogisticsDialog(QDialog):
             ref = self.view.mapped_hex_reference(unit["hex_key"])
             label = f"{unit['name']} ({ref})"
             army_candidate = role.endswith(("Army HQ", "Army Group HQ"))
-            if direct or headquarters and army_candidate or emplacement and role == "Supply Terminal" and unit["hex_key"] == key:
+            local_work = unit["hex_key"] == key and (terminal_work and role == "Supply Terminal"
+                                                      or qm_work and role in MOTORISED_QM_TYPES | {RIVER_QM_TYPE})
+            if direct or headquarters and army_candidate or local_work:
                 self.target.addItem(label, uid)
             if distribution and army_candidate:
                 self.army.addItem(label, uid)
@@ -189,20 +234,33 @@ class LogisticsDialog(QDialog):
                 self.qm.addItem(label, uid)
         if previous is not None and self.target.findData(previous) >= 0:
             self.target.setCurrentIndex(self.target.findData(previous))
+        if replacing:
+            from game.supply_distribution import lost_logistics_counters
+
+            quartermaster = operation == "qm_replace"
+            for uid, (_, unit, definition) in lost_logistics_counters(self.view, nation, quartermaster=quartermaster).items():
+                cost = (motorised_qm_replacement_cost(motorised_qm_rating(definition["ground"]))
+                        if quartermaster else 1)
+                self.target.addItem(f"{unit['name']} · {format_fraction(cost)} Armour SRP", uid)
+                if uid == previous:
+                    self.target.setCurrentIndex(self.target.count() - 1)
+        self.refresh_terminal_pools()
         terminal_operation = headquarters or operation == "hq_offensive"
-        site_work = operation in ("st_start", "st_complete")
         preparing = self.initial and operation in ("gsp_offensive", "hq_offensive", "hq_gsp_offensive")
         for field, visible in (
             (self.target, headquarters or direct or emplacement), (self.national_source, terminal_operation or site_work),
+            (self.rsr_source, overseas_site_route),
+            (self.terminal_pool, replacing),
             (self.rail_gauge, terminal_operation or gsp_hq or site_work),
             (self.army_group, headquarters), (self.army_group_role, headquarters),
-            (self.qm, headquarters), (self.qm_evidence, headquarters),
+            (self.qm, headquarters or overseas_qm_route), (self.qm_evidence, headquarters),
             (self.army, distribution), (self.corps, distribution),
             (self.lp, operation in ("receipt", "convert")), (self.gsp, operation == "receipt"),
             (self.air_qualification, operation == "receipt"), (self.air_evidence, operation == "receipt"),
             (self.preparation, preparing), (self.preparation_evidence, preparing or site_work),
         ):
             self.form.setRowVisible(field, visible)
+        self.form.labelForField(self.qm).setText("Supporting Quartermaster" if overseas_qm_route else "Motorised QM")
         self.preview.setVisible(terminal_operation)
         self.verify_terminal.setVisible(terminal_operation)
         self.preview.setEnabled(terminal_operation and key is not None)
@@ -211,7 +269,8 @@ class LogisticsDialog(QDialog):
         self.rail_gauge.setEnabled(terminal_operation or gsp_hq or site_work)
         self.terminal.setVisible(terminal_operation)
         self.terminal.setChecked(False)
-        self.record.setEnabled(key is not None and nation is not None)
+        self.record.setEnabled(key is not None and nation is not None
+                               and (not replacing or self.target.currentData() is not None and self.terminal_pool.count() > 0))
         italian_receipt = operation == "receipt" and nation == "italy"
         amount = italian_ob_lp_thirds(self.view.turn_state) if italian_receipt else None
         self.form.setRowVisible(self.italian_allowance, italian_receipt and bool(amount))
@@ -227,6 +286,11 @@ class LogisticsDialog(QDialog):
             "st_start": "Begin at a qualifying hex on the ST transport face. Continental sites need a national rail connection.",
             "st_complete": "Recheck the site during Initial Administration after a full Game Turn has elapsed.",
             "st_pack": "Switch the terminal to the ST transport face or cancel work in progress.",
+            "st_replace": "Spend one Armour SRP and one LP at a qualifying city. Then begin emplacement of the packed terminal.",
+            "qm_replace": "Choose the replacement hex, lost motorised Quartermaster and paying theatre.",
+            "qm_emplace": "Begin on the movement face. The Quartermaster must stay in this hex for one full Game Turn.",
+            "qm_pack": "Begin on the OP face. The Quartermaster can distribute supply until packing is complete.",
+            "qm_complete": "After one full Game Turn, complete the work and flip the Quartermaster during Initial Administration.",
         }
         note = notes[operation]
         if preparing:
@@ -287,16 +351,63 @@ class LogisticsDialog(QDialog):
         )
         self.report.setPlainText(report.report)
 
+    def refresh_terminal_pools(self):
+        operation = self.operation.currentData()
+        if operation not in ("st_replace", "qm_replace"):
+            return
+        from game.supply_distribution import lost_logistics_counters, terminal_replacement_pools
+
+        nation, uid = self.nation.currentData(), self.target.currentData()
+        selected = self.terminal_pool.currentData()
+        self.terminal_pool.clear()
+        quartermaster = operation == "qm_replace"
+        if uid and (loss := lost_logistics_counters(self.view, nation, quartermaster=quartermaster).get(uid)):
+            cost = (motorised_qm_replacement_cost(motorised_qm_rating(loss[2]["ground"]))
+                    if quartermaster else 1)
+            for scope, armour in sorted(terminal_replacement_pools(self.view, nation, loss[2], cost=cost).items()):
+                self.terminal_pool.addItem(f"{scope[2].title()} · {scope[3].title()} · {format_fraction(armour)} Armour SRP", scope)
+                if scope == selected:
+                    self.terminal_pool.setCurrentIndex(self.terminal_pool.count() - 1)
+        self.record.setEnabled(self.hex.currentData() is not None and self.terminal_pool.count() > 0)
+
     def record_operation(self):
         operation = self.operation.currentData()
         try:
+            if operation == "qm_replace":
+                from game.supply_distribution import replace_motorised_quartermaster
+
+                message = replace_motorised_quartermaster(self.view, self.nation.currentData(), self.hex.currentData(),
+                                                          self.target.currentData(), self.terminal_pool.currentData())
+                self.refresh()
+                self.report.setPlainText(message)
+                return
+            if operation == "st_replace":
+                from game.supply_distribution import replace_supply_terminal
+
+                message = replace_supply_terminal(self.view, self.nation.currentData(), self.hex.currentData(),
+                                                  self.target.currentData(), self.terminal_pool.currentData(),
+                                                  national_source=self.national_source.currentData(),
+                                                  gauge=self.rail_gauge.currentData(), evidence=self.preparation_evidence.text(),
+                                                  qm_feeder=self.qm.currentData(), rsr_source=self.rsr_source.currentData())
+                self.refresh()
+                self.report.setPlainText(message)
+                return
+            if operation.startswith("qm_"):
+                from game.supply_distribution import manage_quartermaster
+
+                message = manage_quartermaster(self.view, self.nation.currentData(), self.hex.currentData(),
+                                               self.target.currentData(), operation.removeprefix("qm_"))
+                self.refresh()
+                self.report.setPlainText(message)
+                return
             if operation.startswith("st_"):
                 from game.supply_distribution import manage_terminal
 
                 message = manage_terminal(self.view, self.nation.currentData(), self.hex.currentData(),
                                           self.target.currentData(), operation.removeprefix("st_"),
                                           national_source=self.national_source.currentData(), gauge=self.rail_gauge.currentData(),
-                                          evidence=self.preparation_evidence.text())
+                                          evidence=self.preparation_evidence.text(), qm_feeder=self.qm.currentData(),
+                                          rsr_source=self.rsr_source.currentData())
                 self.refresh()
                 self.report.setPlainText(message)
                 return

@@ -125,6 +125,37 @@ def validate_oil_allocation(entries, row):
             raise ValueError(f"The {facility} has only {max(0, available - prior)} available Oil Points after damage and prior allocations.")
 
 
+def engineering_workers(row):
+    people = {change["unit_id"] for change in row.get("counter_changes", ())}
+    if row.get("counter_change"):
+        people.add(row["counter_change"]["unit_id"])
+    people.update(row[key] for key in ("engineer_id", "unit_id") if isinstance(row.get(key), str))
+    return people
+
+
+def oil_repair_commitments(entries, game_turn):
+    from rules.engineer_support import SUPPORT_OPERATIONS
+
+    committed = set()
+    for entry in entries:
+        kind = entry["kind"]
+        if kind != STRATEGIC_STRIKE and kind not in OTHER_ENGINEERING_EVENTS:
+            continue
+        row = entry["payload"]
+        if not row.get("window") or row["window"][0] != game_turn:
+            continue
+        if kind == STRATEGIC_STRIKE and row["operation"] == "repair":
+            committed.update(row["engineers"])
+        elif kind in OTHER_ENGINEERING_EVENTS:
+            committed.update(engineering_workers(row))
+            if kind == "engineering_work":
+                if row["operation"] in SUPPORT_OPERATIONS[:-1]:
+                    committed.update(member["unit_id"] for member in row["engineers"])
+                elif row["operation"] == "rebuild_bridge" and row["hits"]:
+                    committed.update(row["engineers"])
+    return committed
+
+
 def validate_strategic_history(entries):
     from rules.engineer_support import SUPPORT_OPERATIONS, active_engineer_support
 
@@ -135,13 +166,7 @@ def validate_strategic_history(entries):
             row = entry["payload"]
             window = row.get("window")
             if window:
-                people = {change["unit_id"] for change in row.get("counter_changes", ())}
-                if row.get("counter_change"):
-                    people.add(row["counter_change"]["unit_id"])
-                for key in ("engineer_id", "unit_id"):
-                    if isinstance(row.get(key), str):
-                        people.add(row[key])
-                stamp = {(window[0], uid) for uid in people}
+                stamp = {(window[0], uid) for uid in engineering_workers(row)}
                 support = active_engineer_support(prefix, {row.get("side"): window[:2]})
                 supporting = {(window[0], member["unit_id"]) for _, assignment in support.values()
                               for member in assignment["engineers"]}

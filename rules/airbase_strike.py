@@ -6,7 +6,7 @@ AIRBASE_ATTACK_PHASE = "movement_pre_airbase_attacks"
 
 
 def strike_factors(loads, *, weather_scale=1):
-    return weather_scale * sum((to_fraction(row["delivered"]) * (Fraction(3, 2) if row["dive"] else 1)
+    return weather_scale * sum((to_fraction(row["delivered"]) * (Fraction(3, 2) if row["dive"] or row.get("target_code_t") else 1)
                                 for row in loads), Fraction())
 
 

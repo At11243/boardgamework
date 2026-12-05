@@ -171,6 +171,8 @@ class SupplyReviewDialog(QDialog):
         self.record = QPushButton("Record Status")
         self.record.setProperty("primary", True)
         self.collapse = QPushButton("Resolve Collapse")
+        self.air_qm_aa = QPushButton("Interdict Air QM Supply with AA…")
+        self.air_qm_aa.hide()
         confirmation.addWidget(self.status)
         self.route_confirmed = QCheckBox("I confirm the source and route conditions")
         self.route_confirmed.setToolTip(
@@ -181,6 +183,7 @@ class SupplyReviewDialog(QDialog):
         controls.addWidget(self.record)
         controls.addWidget(self.collapse)
         confirmation.addLayout(controls)
+        confirmation.addWidget(self.air_qm_aa)
         self.marker_note = QLabel()
         self.marker_note.setWordWrap(True)
         self.marker_note.setTextFormat(Qt.TextFormat.PlainText)
@@ -200,6 +203,8 @@ class SupplyReviewDialog(QDialog):
         self.unit_sides = {}
         for uid, unit in view.units.items():
             definition = definitions.get(unit["type_id"], {})
+            if view.quartermaster_supply_exempt(unit, definition):
+                continue
             if definition.get("counter_category") == "Ground unit" or (
                     definition.get("counter_category") == "Air unit" and unit["hex_key"] is not None):
                 side = view.campaign_unit_side(definition)
@@ -236,6 +241,7 @@ class SupplyReviewDialog(QDialog):
         self.trace_side.clicked.connect(self.trace_selected_side)
         self.record.clicked.connect(self.record_selected)
         self.collapse.clicked.connect(self.resolve_collapse)
+        self.air_qm_aa.clicked.connect(self.open_air_qm_aa)
         self.status.currentIndexChanged.connect(self.refresh_marker)
         self.route_confirmed.toggled.connect(self.refresh_confirmation)
         if self.units.count():
@@ -266,6 +272,7 @@ class SupplyReviewDialog(QDialog):
     def unit_changed(self, item, previous):
         uid = self.selected_uid()
         unit = self.view.units.get(uid)
+        self.refresh_air_qm_aa(unit)
         side = self.unit_sides.get(uid)
         self.active_side = side
         self.finding = None
@@ -570,11 +577,30 @@ class SupplyReviewDialog(QDialog):
         if dialog.exec() and (result := dialog.finding) is not None:
             self.finding = result
             self.update_row(uid)
+            self.refresh_air_qm_aa(self.view.units[uid])
             self.route_confirmed.setChecked(False)
             self.report.setPlainText(result.report)
             if self.view.ground_supply_status(self.view.units[uid]) != "Offensive":
                 self.status.setCurrentIndex(self.status.findData("General" if result.found else None))
             self.refresh_confirmation()
+
+    def refresh_air_qm_aa(self, unit):
+        from game.air_qm_interdiction import AirQMInterdiction
+
+        site = (unit or {}).get("hex_key")
+        self.air_qm_aa.setVisible(self.recording and site is not None
+                                  and any(AirQMInterdiction(self.view, site).recipients()))
+
+    def open_air_qm_aa(self):
+        from game.air_qm_interdiction_dialog import AirQMInterdictionDialog
+
+        unit = self.view.units.get(self.selected_uid(), {})
+        if unit.get("hex_key") and AirQMInterdictionDialog(self.view, unit["hex_key"], self).exec():
+            for uid in self.rows:
+                if uid in self.view.units:
+                    self.update_row(uid)
+            self.refresh_air_qm_aa(unit)
+            self.refresh_marker()
 
     def open_profiles(self):
         unit = self.view.units.get(self.selected_uid(), {})
