@@ -3,7 +3,8 @@ from secrets import choice
 from uuid import uuid4
 
 from game.action_history import append_event
-from rules.movement_sequence import AIR, NAVAL, ORDER, PURSUIT, RAIDS, SPOTTING, SIDES, movement_orders, opposite, validate_order
+from rules.movement_sequence import (AIR, NAVAL, ORDER, PURSUIT, RAIDS, SPOTTING, SIDES, ground_bombing_order,
+                                     movement_orders, opposite, validate_order)
 
 
 def orders(view):
@@ -38,6 +39,15 @@ def record_order(view, operation, side, **fields):
         fields["naval_station_reviewed"] = True
     if operation == "declare":
         fields.setdefault("mission", uuid4().hex)
+        if state.phase == RAIDS:
+            from game.airbase_strike import AirbaseStrike
+
+            raid = AirbaseStrike(view)
+            target = view.canonical_hex_key(tuple(fields["target"]))
+            if issue := raid.winter_order_issue(target, fields.get("night_region")):
+                raise ValueError(issue)
+            for uid in fields["aircraft"]:
+                raid.ready_aircraft(uid, target=target)
         if state.phase == AIR:
             from game.air_transfer import AirMission, AirTransfer
 
@@ -51,8 +61,14 @@ def record_order(view, operation, side, **fields):
                 if gliders:
                     transfer.tow(tugs[0], gliders[0])
             else:
+                model = AirMission(view)
+                target = None
+                if ground_bombing_order(fields["kind"]):
+                    target = view.canonical_hex_key(tuple(fields["target"]))
+                    if issue := model.winter_order_issue(target, fields.get("night_region")):
+                        raise ValueError(issue)
                 for uid in fields["aircraft"]:
-                    if AirMission(view).ready_aircraft(uid, towed=towed_glider(view, uid, fields["kind"]))[1] != side:
+                    if model.ready_aircraft(uid, towed=towed_glider(view, uid, fields["kind"]), target=target)[1] != side:
                         raise ValueError("Declare only your own ready aircraft.")
     if operation == "naval_raid":
         fields.setdefault("mission", uuid4().hex)
@@ -67,6 +83,8 @@ def record_order(view, operation, side, **fields):
         if fields.get("flew"):
             if state.air:
                 mission = state.require_resolution(fields.get("mission"))
+                if (state.phase == RAIDS or ground_bombing_order(mission["kind"])) and grounded_aircraft(view, state, mission):
+                    raise ValueError("Resolve the eligible aircraft or record the grounded sortie in Movement Orders.")
                 sortie(view, side, mission["kind"], mission["aircraft"], mission["target"])
                 fields["launched"] = mission["aircraft"]
             elif state.naval:
@@ -105,12 +123,13 @@ def towed_glider(view, uid, kind):
 
 
 def grounded_aircraft(view, state, mission):
-    from game.air_transfer import AirMission
+    from game.air_transfer import AirMission, AirTransfer
     from game.airbase_strike import AirbaseStrike
 
-    from game.air_transfer import AirTransfer
     model = (AirbaseStrike(view) if state.phase == RAIDS else AirTransfer(view) if mission["kind"] == "air_transfer"
              else AirMission(view))
+    target = tuple(mission["target"]) if state.phase == RAIDS or ground_bombing_order(mission["kind"]) else None
+    winter_order_issue = model.winter_order_issue(target, mission.get("night_region")) if target is not None else ""
     reasons = {}
     for uid in mission["aircraft"]:
         unit = view.units.get(uid)
@@ -120,10 +139,9 @@ def grounded_aircraft(view, state, mission):
             reasons[uid] = "Departure airbase under attack"
         else:
             try:
-                if towed_glider(view, uid, mission["kind"]):
-                    model.ready_aircraft(uid, towed=True)
-                else:
-                    model.ready_aircraft(uid)
+                model.ready_aircraft(uid, towed=towed_glider(view, uid, mission["kind"]), target=target)
+                if winter_order_issue:
+                    reasons[uid] = winter_order_issue
             except ValueError as error:
                 reasons[uid] = str(error)
     return reasons

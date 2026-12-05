@@ -100,6 +100,8 @@ class AirbaseOperationsDialog(QDialog):
         self.ruling, self.status = QLineEdit(), QLabel()
         self.escape = QLineEdit()
         self.escape.setPlaceholderText("Optional printed reference for eligible national escape attempts")
+        self.escape.setToolTip("Each wing must be able to fly from the captured base to the selected refuge. "
+                               "Only night-capable wings can attempt the flight if either base is in polar darkness.")
         self.status.setWordWrap(True)
         form.addRow("Operation", self.operation)
         form.addRow("Undamaged capacity", self.capacity)

@@ -2,8 +2,9 @@
 from fractions import Fraction
 from math import ceil, lcm
 
+from rules.dice import validate_roll
 from rules.foundations import to_fraction
-from rules.naval_cargo import convoy_load
+from rules.naval_cargo import convoy_load, embarked_points
 from rules.naval_combat import damage_adjusted_gunnery, fall_of_shot_fuel, naval_success, transit_weather_effects
 from rules.naval_night import night_check
 from rules.naval_task_groups import surface_tactical_speed
@@ -141,3 +142,49 @@ def lose_cargo(cargo, key, ground_loss):
         del cargo[key]
     else:
         cargo[key] = result
+
+
+def validate_convoy_lift_losses(group_id, cargo_manifest, capacity, lost, cargo_rolls, ground_losses,
+                                changes, recorded_cargo, validate_srp_split):
+    """Replay randomized cargo losses under R16a 13.M.5."""
+    remaining = dict(cargo_manifest)
+    rolls, losses = iter(cargo_rolls), iter(ground_losses)
+    recorded = {change["unit_id"]: change for change in changes}
+    expected = {}
+
+    def digit():
+        die = validate_roll(next(rolls, None))
+        if die["roll_type"] != "1D10":
+            raise ValueError("Use D10 rolls for convoy cargo losses.")
+        return die["faces"][0]
+
+    def ground_loss(item):
+        uid = item["unit_id"]
+        loss, change = next(losses, None), recorded.get(uid)
+        if not loss or not change or loss.get("unit_id") != uid:
+            raise ValueError("Allocate the rolled cargo loss to the embarked unit.")
+        prior = expected.get(uid, change["before"])
+        after, cargo = loss["counter"], loss["cargo"]
+        split = bool(cargo and cargo["kind"] == "srp")
+        companion = cargo.get("companion_srp") if cargo else None
+        if (not prior or prior.get("naval_cargo") != group_id or prior["hex_key"] is not None
+                or (after is None) != (cargo is None or split) or lost == capacity and cargo is not None
+                or to_fraction(loss["sp"]) != to_fraction(item["sp"]) - embarked_points(cargo)):
+            raise ValueError("The cargo damage must match the embarked load and surviving transport.")
+        if after and ({**item, "sp": cargo.get("sp")} != {key: value for key, value in cargo.items() if key != "companion_srp"}
+                      or not 0 < to_fraction(cargo["sp"]) < to_fraction(item["sp"])
+                      or after.get("active_face") == prior.get("active_face")
+                      or any(prior.get(key) != after.get(key) for key in prior.keys() | after.keys()
+                             if key not in ("active_face", "face_assignment", "image_path"))):
+            raise ValueError("A surviving embarked unit must keep its identity on a reduced face.")
+        if split or companion:
+            validate_srp_split(item, cargo if split else companion, cargo["sp"] if companion else 0)
+        expected[uid] = after
+        return cargo
+
+    for step in range(lost):
+        lose_lift_step(remaining, capacity - step, digit, ground_loss)
+    if (next(rolls, None) is not None or next(losses, None) is not None or remaining != recorded_cargo
+            or expected != {uid: change["after"] for uid, change in recorded.items()}):
+        raise ValueError("The cargo and casualty ledger must match the recorded transport losses.")
+    return remaining

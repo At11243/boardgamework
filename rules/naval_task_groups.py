@@ -28,6 +28,11 @@ def active_escort_groups(group):
             for key, entry in group.get("escort_groups", {}).items() if members & entry["ships"].keys()}
 
 
+def escort_firing_rosters(group):
+    return {key: escorts for key, entry in active_escort_groups(group).items()
+            if (escorts := sorted(uid for uid, ship in entry["ships"].items() if ship["code"] != "CVE"))}
+
+
 def escort_group_ratings(entry):
     ships = entry["ships"]
     escorts = [ship for ship in ships.values() if ship["code"] != "CVE"]

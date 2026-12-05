@@ -85,13 +85,20 @@ def naval_aa_points(printed, spent, port):
     return floor_whole(points / 5)
 
 
+def escort_aa_weights(record):
+    """Apply the average times half the current escort count, rounded down (R16a 9.A.4.d)."""
+    return {uid: Fraction(len(escorts) // 2, len(escorts))
+            for escorts in record.get("escort_groups", {}).values() for uid in escorts}
+
+
 def naval_aa_expenditure(record):
     if not record or record.get("port") or not any(plane["strength"] for plane in record["aircraft"].values()):
         return set()
     use_heavy = all(plane["type"].endswith("B") for plane in record["aircraft"].values()) and record["mission"] == "naval_bombing"
     field = "heavy" if use_heavy else "points"
+    weights = escort_aa_weights(record)
     return {source["id"] for source in record["sources"] if source["class"] == "ship"
-            and source["spent"] < AA_CHARGES and to_fraction(source[field]) > 0}
+            and source["spent"] < AA_CHARGES and to_fraction(source[field]) * weights.get(source["id"], 1) > 0}
 
 
 def expend_naval_aa(unit):
@@ -123,11 +130,12 @@ def target_aa(record, plane):
     category = ("HF" if "HF" in kind and kind in FIGHTER_CODES else "F" if kind in FIGHTER_CODES
                 else next((candidate for candidate in ("HB", "A", "D", "B") if kind.endswith(candidate)), "other"))
     mission, year = record["mission"], record["year"]
+    weights = escort_aa_weights(record)
     included = []
     for source in sources:
         naval = source["class"] == "ship"
         heavy_only = mission == "strategic" or naval and mission != "naval_torpedo" and category in ("B", "HB")
-        points = to_fraction(source["heavy" if heavy_only else "points"])
+        points = to_fraction(source["heavy" if heavy_only else "points"]) * weights.get(source["id"], 1)
         if points:
             included.append((source, points))
     average = sum(points for _, points in included) / record["divisor"]
@@ -193,6 +201,17 @@ def validate_aa_fire(record, mission_ids, *, fired=True):
             if (points != to_fraction(source["points"])
                     or points * naval_heavy_aa(source["code"], source["flotilla"]) != to_fraction(source["heavy"])):
                 raise ValueError("Use the ship's current AA ammunition and the Naval Gunnery Split Chart.")
+    if "escort_groups" in record:
+        groups = record["escort_groups"]
+        eligible = {source["id"] for source in record["sources"]
+                    if source["class"] == "ship" and source["code"] != "CVE"}
+        if (not record["mission"].startswith("naval_") or not isinstance(groups, dict) or not groups
+                or any(not isinstance(key, str) or not key or not isinstance(members, list) or not members
+                       or any(not isinstance(uid, str) or uid not in eligible for uid in members) for key, members in groups.items())):
+            raise ValueError("Record the contributing Escort/Support Group's individual escorts.")
+        all_escorts = [uid for members in groups.values() for uid in members]
+        if len(all_escorts) != len(set(all_escorts)):
+            raise ValueError("Each escort can contribute to only one Escort/Support Group.")
     for plane in record["aircraft"].values():
         if (not isinstance(plane, dict) or not isinstance(plane.get("type"), str) or not isinstance(plane.get("codes"), str)
                 or type(plane.get("steps")) is not int or plane["steps"] not in (1, 2)

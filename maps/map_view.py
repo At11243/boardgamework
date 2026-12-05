@@ -2118,6 +2118,7 @@ class MapView(QGraphicsView):
             return (definition.get("review_status") == "Verified" and definition.get("counter_category") == "Ground unit"
                     and identity.side(nation) == side and not identity.control_issue(nation)
                     and self.territorial_access(nation, target, "ground", identity=identity) != "blocked"
+                    and not self.arctic_cavalry_attack_issue(unit, target, definition)
                     and (dropped or not self.overrun_movement_ended(unit)))
 
         if window == "combat_resolution":
@@ -2996,6 +2997,21 @@ class MapView(QGraphicsView):
                 and self.ground_attack_eligibility({**unit, "hex_key": site}, target, definitions,
                                                    support=False, ice_conditions=conditions)[0] == "allowed"}
 
+    def arctic_cavalry_attack_issue(self, unit, target, definition, *, face=None):
+        """Apply R16a 3.B to the attacking face and both ends of its approach."""
+        sites = (self.map_definitions.get(key, {}) for key in (unit["hex_key"], target))
+        if not any(parse_climate_zone_parts(site.get("weather_zone") or "")[0] in ("A", "SA") for site in sites):
+            return ""
+        if face is None:
+            try:
+                face = identified_face(unit, unit.get("face_assignment") or definition, self.counter_project_dir)
+            except ValueError as error:
+                return str(error)
+        classification = classify_ground_unit_movement(definition, active_face=face, stationary_combat=True)
+        if (classification.get("value") or {}).get("is_cavalry"):
+            return "Horse cavalry cannot attack from or into an Arctic or Sub-Arctic hex (R16a 3.B)."
+        return ""
+
     def ground_attack_eligibility(self, unit, target, definitions, *, support=True, ice_conditions=None):
         """R16a 10.A, printed p73 / PDF p75. Check terrain without movement-window costs."""
         from game.engineer_support import engineer_support_issue
@@ -3017,12 +3033,14 @@ class MapView(QGraphicsView):
         nation = self.campaign_identity().nation_id(definition.get("nationality"))
         if self.territorial_access(nation, target, "ground") == "blocked":
             return "blocked", "Neutral territory requires reviewed permission before entry (R16a 2.F.3)."
-        if occupied_assault_site(unit, self.movement_window()) == origin == target:
-            return "allowed", "Required assault against defenders in the landing hex."
         try:
             face = identified_face(unit, unit.get("face_assignment") or definition, self.counter_project_dir)
         except ValueError as error:
             return "pending", str(error)
+        if issue := self.arctic_cavalry_attack_issue(unit, target, definition, face=face):
+            return "blocked", issue
+        if occupied_assault_site(unit, self.movement_window()) == origin == target:
+            return "allowed", "Required assault against defenders in the landing hex."
         unit_type = definition.get("ground", {}).get(face, {}).get("unit_type_override") or definition.get("unit_type", "")
         if unit_type in ARTILLERY_HQ_TYPES:
             return "blocked", "Artillery HQs have no intrinsic strength. Their CEV bonus applies from their qualifying stack."

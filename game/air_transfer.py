@@ -10,15 +10,21 @@ from game.airbases import (airbase_access_issue, airbase_launch_capacity, airbas
 from game.soviet_fuel import check_fuel_launches
 from game.soviet_opening_air import SovietOpeningAir
 from maps.hex_model import projected_hex_distance
-from rules.air_operations import AIR_TRANSFER_PHASE, air_supply_allows_mission, aircraft_wing_size, basic_transfer_range
+from rules.air_operations import (
+    AIR_TRANSFER_PHASE, air_supply_allows_mission, aircraft_wing_size, basic_transfer_range, dedicated_interceptor,
+)
 from rules.arctic_sorties import summer_interceptions
 from rules.foundations import effective_option, format_fraction, to_fraction
 from rules.weather import arctic_air_season, parse_climate_zone_parts
 
 
-def winter_air_issue(view, site, definition, face):
+def polar_night(view, site):
     zone = view.map_definitions.get(site, {}).get("weather_zone", "")
-    if arctic_air_season(zone, view.turn_state["month"]) != "night_only":
+    return arctic_air_season(zone, view.turn_state["month"]) == "night_only"
+
+
+def winter_air_issue(view, site, definition, face):
+    if not polar_night(view, site):
         return ""
     labels = definition.get("faces", {}).get(face, {}).get("descriptors") or ()
     aircraft = definition.get("aircraft", {}).get(face, {})
@@ -33,6 +39,11 @@ class AirMission:
 
     def __init__(self, view):
         self.view = view
+
+    def winter_order_issue(self, target, night_region):
+        if polar_night(self.view, target) and night_region != "Arctic and Sub-Arctic":
+            return "Select the C16 Arctic and Sub-Arctic night region for this mission (R16a 3.B.2.b, C16 p27)."
+        return ""
 
     def available(self):
         view = self.view
@@ -57,7 +68,7 @@ class AirMission:
         return bases
 
     def ready_aircraft(self, uid, *, naval=False, repeat_naval_bombing=False, continuing_asw=False, towed=False, crash=False,
-                       mission_role=None):
+                       mission_role=None, target=None):
         from game.movement_sequence import reviewed_launches
 
         view = self.view
@@ -99,10 +110,10 @@ class AirMission:
         issue, water = floatplane_base(view, origin, ratings)
         if issue:
             raise ValueError(issue)
-        codes = ratings.get("capacity_code") or ""
-        if codes not in ("N/A", "UNKNOWN") and "I" in codes and mission_role not in ("interception", "transfer"):
+        if dedicated_interceptor(ratings) and mission_role not in ("interception", "transfer"):
             raise ValueError("Code I aircraft may fly only Interception and Transfer (R16a 5.B.4.h).")
-        if issue := winter_air_issue(view, origin, definition, face):
+        if issue := (winter_air_issue(view, origin, definition, face)
+                     or (target is not None and winter_air_issue(view, target, definition, face))):
             raise ValueError(issue)
         side = view.campaign_unit_side(definition)
         if side not in ("axis", "allied") or not self.friendly_owned(origin, side):

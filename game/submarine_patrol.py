@@ -619,9 +619,7 @@ class SubmarinePatrols:
 
     def attack(self, unit, definition, face, patrol, group, target, date, sea, winter, modifier, critical_drm, attacks, roll,
                *, torpedo_multiplier=1, partner=None):
-        from game.naval_cargo import NavalCargo, reduced_embarked_unit
-        from rules.convoy_scatter import lose_lift_step
-        from rules.naval_cargo import embarked_points
+        from game.naval_cargo import NavalCargo, roll_convoy_lift_losses
         from rules.naval_combat import HIT_POINTS, SURFACE_SHIPS
 
         view = self.view
@@ -685,32 +683,12 @@ class SubmarinePatrols:
         if torpedo_multiplier != 1:
             detail["air_asw_multiplier"] = str(torpedo_multiplier)
         if code == "NSP" and hits and group.get("cargo"):
-            capacity = sum(lift.values())
-            lost = min(victim["lift"], hits)
-            remaining = dict(group["cargo"])
-            affected, cargo_rolls, ground = {}, [], []
-
-            def digit():
-                die = roll("Submarine cargo loss allocation")
-                cargo_rolls.append(die)
-                return die["faces"][0]
-
-            def ground_loss(item):
-                uid = item["unit_id"]
-                before = view.units[uid]
-                current = affected.get(uid, {}).get("after", before)
-                if current.get("naval_cargo") != before.get("naval_cargo") or current["hex_key"] is not None:
-                    raise ValueError("The embarked counter must match the naval convoy manifest.")
-                new, cargo = (None, None) if lost == capacity else reduced_embarked_unit(view, current, item)
-                affected[uid] = {"unit_id": uid, "before": before, "after": new}
-                ground.append({"unit_id": uid, "cargo": cargo, "counter": new,
-                               "sp": str(to_fraction(item["sp"]) - embarked_points(cargo))})
-                return cargo
-
-            for step in range(lost):
-                lose_lift_step(remaining, capacity - step, digit, ground_loss)
+            remaining, cargo_rolls, ground, affected = roll_convoy_lift_losses(
+                view, other["naval_task_group"], group["cargo"], sum(lift.values()), min(victim["lift"], hits),
+                lambda: roll("Submarine cargo loss allocation"),
+            )
             detail.update(cargo_loss={"lift": lift, "remaining": remaining, "rolls": cargo_rolls}, ground_losses=ground)
-            changes.extend(affected.values())
+            changes.extend(affected)
         return detail, changes
 
     def commit(self, uid, operation, before, after, ruling, *, changes=(), **fields):

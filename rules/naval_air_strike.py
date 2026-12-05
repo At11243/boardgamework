@@ -8,6 +8,7 @@ from rules.movement_sequence import NAVAL_ORDER_WINDOWS, SIDES
 from rules.naval_air_spotting import BANDS
 from rules.naval_combat import HIT_POINTS, SEA_EFFECTS_DRM, critical_hits, naval_success, torpedo_damage
 from rules.naval_service import transit_counter_result
+from rules.naval_task_groups import escort_firing_rosters
 from rules.supply import supply_marker_status
 
 NAVAL_AIR_STRIKE = "naval_air_strike"
@@ -227,6 +228,8 @@ def validate_attack(row, changes):
                 or fire and (fire["port"] != row["target_port"] or set(source_ships) != set(before["members"])
                              or not row["target_port"] and len(source_ships) != len(fire["sources"]))):
             raise ValueError("Apply hits to the recorded manifest of the located group.")
+        if fire and "escort_groups" in fire and fire["escort_groups"] != escort_firing_rosters(before):
+            raise ValueError("Group AA must use the escorts in the contacted task group's saved roster.")
         sunk = set()
         for change in ships:
             ship = change["unit_id"]

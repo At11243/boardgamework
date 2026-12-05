@@ -7,7 +7,7 @@ from game.initial_phase import naval_air_assignments
 from game.movement_sequence import orders, record_order, reviewed_launches
 from game.naval_routes import naval_route_state
 from game.naval_task_groups import NavalTaskGroups
-from rules.air_operations import aircraft_wing_size, printed_air_range
+from rules.air_operations import aircraft_wing_size, dedicated_interceptor, printed_air_range
 from rules.foundations import to_fraction
 from rules.movement_sequence import NAVAL_ORDER_WINDOWS, ORDER, SPOTTING
 from rules.naval_air_spotting import AIR_SPOTTING, require_attempt, validate_air_spotting
@@ -56,6 +56,8 @@ def spotting_orders(view, uid):
     definition = view.load_unit_definitions_lookup().get(unit["type_id"], {})
     face = view.effective_unit_face(unit)
     ratings = definition.get("aircraft", {}).get(face, {})
+    if dedicated_interceptor(ratings):
+        raise ValueError("Code I aircraft may fly only Interception and Transfer (R16a 5.B.4.h).")
     size = aircraft_wing_size(definition, face)
     band = assignment["range_band"].lower()
     readiness = AirReadiness(view, origin).saved(side) if origin is not None else None

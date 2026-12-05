@@ -6,11 +6,12 @@ from counters.counter_state import stack_ids
 from game.action_history import append_event
 from game.naval_task_groups import NavalTaskGroups
 from game.pursuit import active_entries, present_at_segment_start, reserve_for
+from rules.convoy_scatter import lose_lift_step
 from rules.foundations import to_fraction
 from rules.coastal_artillery import emplacement_movement_reason
 from rules.movement import MOVEMENT_MODE_MULTIPLIERS, classify_ground_unit_movement
-from rules.naval_cargo import (barge_beach_booking, barge_load, barge_shipment, barge_transhipment, convoy_booking,
-                              lc_beach_booking, surviving_srp)
+from rules.naval_cargo import (barge_beach_booking, barge_load, barge_shipment, barge_transhipment, convoy_booking, embarked_points,
+                              lc_beach_booking, nsp_capacity, surviving_srp)
 from rules.movement_sequence import PURSUIT
 from rules.replacements import BRANCHES, chart_cost
 from rules.sides import nationality_key
@@ -52,6 +53,32 @@ def reduced_embarked_unit(view, unit, item):
     shares = {branch: str(cost[branch] / sum(cost.values())) for branch in BRANCHES}
     survivor = surviving_srp(item, nation, service, shares, retained)
     return (new_unit, {**reduced, "companion_srp": survivor}) if reduced else (None, survivor)
+
+
+def roll_convoy_lift_losses(view, group_id, cargo, capacity, lost, roll):
+    remaining = dict(cargo)
+    changes, rolls, ground = {}, [], []
+
+    def digit():
+        die = roll()
+        rolls.append(die)
+        return die["faces"][0]
+
+    def ground_loss(item):
+        uid = item["unit_id"]
+        before = view.units[uid]
+        current = changes.get(uid, {}).get("after", before)
+        if current.get("naval_cargo") != group_id or current["hex_key"] is not None:
+            raise ValueError("The embarked counter must match the naval convoy manifest.")
+        after, surviving = (None, None) if lost == capacity else reduced_embarked_unit(view, current, item)
+        changes[uid] = {"unit_id": uid, "before": before, "after": after}
+        ground.append({"unit_id": uid, "cargo": surviving, "counter": after,
+                       "sp": str(to_fraction(item["sp"]) - embarked_points(surviving))})
+        return surviving
+
+    for step in range(lost):
+        lose_lift_step(remaining, capacity - step, digit, ground_loss)
+    return remaining, rolls, ground, list(changes.values())
 
 
 class NavalCargo:
@@ -159,10 +186,9 @@ class NavalCargo:
             ratings = definition.get("naval", {}).get(view.effective_unit_face(unit), {})
             if ratings.get("ship_type") != "NSP":
                 continue
-            capacity = to_fraction((ratings.get("capacity_code") or "").removesuffix("D"))
-            if definition.get("review_status") != "Verified" or capacity.denominator != 1 or capacity <= 0:
+            if definition.get("review_status") != "Verified":
                 raise ValueError("Review the NSP's printed shipping capacity.")
-            remaining = int(capacity) - unit.get("nsp_losses", 0)
+            remaining = nsp_capacity(ratings) - unit.get("nsp_losses", 0)
             if remaining <= 0:
                 raise ValueError("Remove exhausted NSP counters from the convoy manifest.")
             lift[uid] = remaining

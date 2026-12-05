@@ -80,7 +80,7 @@ class AirbaseStrike(AirMission):
 
     def rating(self, uid, target):
         base = recorded_airbase(self.view, target)
-        unit, side, definition, face = self.ready_aircraft(uid)
+        unit, side, definition, face = self.ready_aircraft(uid, target=target)
         if not base or base.get("water_only") or base["side"] == side:
             raise ValueError("Choose an opposing registered airbase.")
         return unit, side, self.bombing_load(unit, target, definition, face)
@@ -127,6 +127,9 @@ class AirbaseStrike(AirMission):
         if not self.available() or target not in self.target_bases() or not base or base["side"] == side or not committed or not ruling.strip():
             raise ValueError("Select an enemy registered airbase and a ready mission during the airbase attack substep.")
         order, committed, defense = raid_resolution(view, target, side, committed, defense)
+        formation = (defense or {}).get("formation") or {}
+        if issue := self.winter_order_issue(target, formation.get("night_region") if formation.get("night") else None):
+            raise ValueError(issue)
         loads, defense_result, air_changes, _ = self.resolve_flight(
             target, side, committed, defense, defense_faces, mission_kind="airbase_attack",
         )

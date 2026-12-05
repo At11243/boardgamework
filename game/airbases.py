@@ -482,6 +482,7 @@ class AirbaseOperations:
                         face = view.effective_unit_face(unit)
                         ratings = definition.get("aircraft", {}).get(face, {})
                         if (modifier is not None and not winter_air_issue(view, site, definition, face)
+                                and not winter_air_issue(view, escape_destination, definition, face)
                                 and not floatplane_base(view, site, ratings)[0]):
                             escaped, escapes[uid] = self.escape(unit, definition, allegiance,
                                                                escape_destination, modifier, (escape_faces or {}).get(uid))

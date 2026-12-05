@@ -166,7 +166,8 @@ from rules.coastal_artillery import COASTAL_EMPLACEMENT_PHASE, emplacement_trans
 from rules.naval_cargo import (barge_beach_booking, barge_load, barge_shipment, barge_transhipment, convoy_booking, convoy_load,
                                lc_beach_booking,
                                embarked_points, lost_barge_passengers, surviving_srp)
-from rules.convoy_scatter import escort_evasion, scatter_gunnery, scatter_losses, scatter_manifest, scattered_group_fuel, scattering_light
+from rules.convoy_scatter import (escort_evasion, scatter_gunnery, scatter_losses, scatter_manifest, scattered_group_fuel,
+                                  scattering_light, validate_convoy_lift_losses)
 from rules.naval_spotting import (CoastalWatchContacts, coastal_watcher_result, floatplane_coverage, floatplane_drm,
                                  floatplane_leg, spotting_chart_modifiers, surface_spotting)
 from rules.naval_intelligence import NIM_KINDS, NIM_PHASE, NavalIntelligenceContacts, nim_kind, nim_result, nim_submarine_allowance
@@ -198,7 +199,8 @@ from rules.opening_setup import PORT_BASING_CAPACITY, on_map_location_id, valida
 from rules.overrun import OVERRUN_WINDOWS, july_shock_review, opening_shock_odds, opening_shock_usage, overrun_loss, overrun_odds
 from rules.rail import BRIDGE_RULINGS, GAUGES, RAIL_EVENTS, RAIL_POINTS, RAIL_TYPES, rail_trip_cost
 from rules.strategic_map import (BASE_TYPES, STRATEGIC_EVENTS, STRATEGIC_RAIL_MOVE, STRATEGIC_REVIEW, STRATEGIC_SWITCH,
-                                 port_anchor, port_approach_result, rail_spending, rail_transfer_result, strategic_rate,
+                                 docked_switch_survivors, port_anchor, port_approach_result, port_approach_shipping_losses, rail_spending,
+                                 rail_transfer_result, strategic_rate,
                                  validate_omsk_engine_link,
                                  validate_history as validate_strategic_map_history)
 from rules.river_movement import (FERRY_COSTS, RIVER_ALLOWANCE, RIVER_FERRY, RIVER_MOVE, RIVER_MOVEMENT_PHASE,
@@ -3873,7 +3875,24 @@ def validate_naval_task_group(row, canonical_key=tuple, hexes=None):
         baseline = validate_naval_task_group(baseline, canonical_key, hexes)
         arrival = baseline["after_group"]
         arrivals = baseline["counter_changes"]
-        after, expected = port_approach_result(arrival, arrivals, approach.get("checks"))
+        after, expected = port_approach_result(arrival, arrivals, approach.get("checks"),
+                                               unreviewed=approach.get("unreviewed"))
+        capacity, lost = port_approach_shipping_losses(approach["checks"], expected)
+        cargo = arrival.get("cargo", {})
+        if ("cargo_loss" in approach) != bool(cargo and lost):
+            raise ValueError("Record cargo loss whenever a navigation hazard removes loaded shipping capacity.")
+        if cargo and lost:
+            loss = approach["cargo_loss"]
+            if (not isinstance(loss, dict) or not isinstance(loss.get("rolls"), list)
+                    or not isinstance(loss.get("ground_losses"), list)):
+                raise ValueError("Review the cargo loss allocation after navigation damage.")
+            embarked = validate_facility_snapshots(loss.get("counter_changes"), canonical_key, hexes)
+            if {change["unit_id"] for change in embarked} & set(arrival["members"]):
+                raise ValueError("Navigation cargo losses must identify distinct embarked counters.")
+            remaining = validate_convoy_lift_losses(row["group_id"], cargo, capacity, lost, loss["rolls"],
+                                                    loss["ground_losses"], embarked, loss.get("remaining"), validate_srp_split)
+            after = {**after, "cargo": remaining}
+            approach = {**approach, "cargo_loss": {**loss, "counter_changes": embarked}}
         if after != row["after_group"] or expected != changes:
             raise ValueError("Strategic port damage must match the sailing leg's recorded dice.")
         return {**baseline, "after_group": after, "counter_changes": changes,
@@ -8529,6 +8548,7 @@ def counter_changes(entry):
     if entry["kind"] == "naval_task_group":
         payload = entry["payload"]
         return [*payload["counter_changes"], *payload.get("storm_barges", {}).get("cargo_losses", ()),
+                *payload.get("strategic_approach", {}).get("cargo_loss", {}).get("counter_changes", ()),
                 *(change for storm in payload.get("offshore_storms", {}).values()
                   for change in (*storm["counter_changes"], *storm.get("cargo_losses", ())))]
     if entry["kind"] in (STRATEGIC_STRIKE, CARPET):
@@ -9115,11 +9135,19 @@ def validate_strategic_map_action(kind, row, canonical_key=tuple, hexes=None):
     before, after = changes[0]["before"], changes[0]["after"]
     if kind == STRATEGIC_SWITCH:
         base = row.get("base_id")
+        needs_group_loss = not row.get("notified") and bool(before.get("naval_task_group"))
         if (not isinstance(base, str) or not base or type(row.get("notified")) is not bool
                 or type(row.get("to_strategic")) is not bool
-                or not row["notified"] and before.get("naval_task_group")
+                or needs_group_loss != ("naval_group_loss" in row)
                 or row["to_strategic"] == (before.get("strategic_display") == base)):
             raise ValueError("Record the other map and whether the transfer was notified.")
+        if needs_group_loss:
+            loss = row["naval_group_loss"]
+            if (not isinstance(loss, dict) or loss.get("group_id") != before["naval_task_group"]
+                    or before["hex_key"] is None or before.get("naval_port_work")
+                    or loss.get("after") != docked_switch_survivors(loss.get("before"), changes[0]["unit_id"],
+                                                                   before["hex_key"])):
+                raise ValueError("Remove only the switching ship and keep the surviving group records.")
         expected = None
         if row["notified"]:
             expected = dict(before)
@@ -9480,7 +9508,8 @@ def replacement_loss_window(entry):
 def replacement_disposition(entry, uid):
     if finnish_internment(entry):
         return "interned"
-    if entry["kind"] not in (*LOSS_ACTIONS, PARTISAN_ALLOCATION, "convoy_engagement", "amphibious_evacuation", SUBMARINE_PATROL):
+    if entry["kind"] not in (*LOSS_ACTIONS, PARTISAN_ALLOCATION, "convoy_engagement", "amphibious_evacuation", SUBMARINE_PATROL,
+                             "naval_task_group"):
         return "annihilated"
     return loss_disposition(entry, uid)
 
@@ -9871,7 +9900,7 @@ def replacement_history(entries):
                       ) if source else None
         casualty = change.get("arko_host", row["unit_id"]) if change else row["unit_id"]
         if (not change or not change["before"]
-                or (source["kind"] in (PARTISAN_ALLOCATION, "convoy_engagement", SUBMARINE_PATROL)
+                or (source["kind"] in (PARTISAN_ALLOCATION, "convoy_engagement", SUBMARINE_PATROL, "naval_task_group")
                     and casualty not in cargo_replacement_losses(source))
                 or (source["kind"] == CARPET and casualty not in {item["unit_id"] for item in source["payload"]["friendly_losses"]})
                 or (change["after"] is not None
@@ -11132,7 +11161,8 @@ def append_event(history, kind, payload, description):
     if kind == "ground_overrun" and entry["payload"].get("organic_defence"):
         validate_facility_history([*history["entries"][:history["cursor"]], entry])
     if kind in (*FACILITY_COUNTER_EVENTS, SUPPLY_AQM, ENGINEERING_EVENT, NAVAL_ICE_REVIEW, NAVAL_DISPERSAL, NAVAL_AIR_ASSIGNMENT,
-                "naval_spotting", "coastal_watch", "naval_nim", "nim_contact"):
+                "naval_spotting", "coastal_watch", "naval_nim", "nim_contact") or (
+            kind == STRATEGIC_SWITCH and "naval_group_loss" in entry["payload"]):
         validate_facility_history([*history["entries"][:history["cursor"]], entry])
     from game.target_aa import modes_in_entry, validate_mode_history
 
@@ -12067,6 +12097,11 @@ def validate_facility_history(entries):
                 if site is None:
                     raise ValueError("Register the tactical naval port before reviewing its approach.")
                 strategic_approaches[site] = base_id
+        elif kind == STRATEGIC_SWITCH and (loss := entry["payload"].get("naval_group_loss")):
+            group, side = loss["group_id"], entry["payload"]["side"]
+            if group in engagements or groups.get(group) != (side, loss["before"]):
+                raise ValueError("The unnotified switch must match the recorded docked task group.")
+            groups[group] = side, loss["after"]
         elif kind == "naval_task_group":
             row = entry["payload"]
             approach = row.get("strategic_approach", {}).get("base_id", row.get("unreviewed_strategic_approach"))

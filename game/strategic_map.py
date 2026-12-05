@@ -9,12 +9,13 @@ from game.supply_profiles import port_class
 from game.turn_handoff import airborne_before_return
 from rules.foundations import to_fraction
 from rules.movement import MOVEMENT_MODE_MULTIPLIERS, classify_campaign_movement
+from rules.naval_combat import SURFACE_SHIPS
 from rules.opening_setup import opening_movement_restriction
 from rules.rail_capacity import CapacityLedger, capacity_load, charged_networks, compact_networks
 from rules.soviet_rail import factory_engineer_assignment_issue
 from rules.supply import ground_supply_effects
 from rules.strategic_map import (STRATEGIC_RAIL_MOVE, STRATEGIC_REVIEW, STRATEGIC_SOURCE, STRATEGIC_SWITCH,
-                                 at_base, rail_spending, rail_transfer_result, state, strategic_rail_quote,
+                                 at_base, docked_switch_survivors, rail_spending, rail_transfer_result, state, strategic_rail_quote,
                                  strategic_rate)
 from rules.turn_sequence import phasing_side, unit_stacking_points
 
@@ -103,18 +104,29 @@ class StrategicMap:
         base = self.base_for(before, self.reviewed()[0])
         service = {"Air unit": "air", "Naval unit": "naval"}.get(definition.get("counter_category"))
         group = before.get("naval_task_group")
+        groups = NavalTaskGroups(view)
+        docked = groups.states().get(group) if group else None
         if (not base or base["location"]["hex_key"] is None or side not in ("axis", "allied")
                 or service not in base["services"] or not self.usable_base(base, side)
                 or before.get("mission") or before.get("naval_cargo")
-                or group and not NavalTaskGroups(view).states().get(group, {}).get("port")
+                or group and not (docked or {}).get("port")
                 or service == "air" and (uid in airborne_before_return(view)
                                          or tuple((before.get("air_base") or {}).get("hex_key") or ()) != before["hex_key"])):
             raise ValueError("Switch a based aircraft or in-port ship with a reviewed tactical counterpart and no active mission.")
         showing = before.get("strategic_display") == base["id"]
         if showing == to_strategic or type(notified) is not bool:
             raise ValueError("Select the other map and confirm the opponent notification.")
+        group_loss = {}
         if not notified and group:
-            raise ValueError("Resolve group membership in Naval Task Groups before removing this ship for an unnotified switch.")
+            rating = definition.get("naval", {}).get(view.effective_unit_face(before), {})
+            if (service != "naval" or rating.get("ship_type") not in SURFACE_SHIPS
+                    or "flotilla" in (definition.get("unit_type") or "").casefold()
+                    or groups.group_side(group) != side or group in groups.engagements()
+                    or before.get("naval_port_work")
+                    or any(uid in (unit.get("naval_air_home"), unit.get("deck_partner")) for unit in view.units.values())):
+                raise ValueError("Resolve vessel work, embarked aircraft, or specialist group membership before recording the loss.")
+            group_loss["naval_group_loss"] = {"group_id": group, "before": docked,
+                                             "after": docked_switch_survivors(docked, uid, before["hex_key"])}
         after = dict(before) if notified else None
         if after is not None:
             if to_strategic:
@@ -122,7 +134,7 @@ class StrategicMap:
             else:
                 del after["strategic_display"]
         self.commit(STRATEGIC_SWITCH, {**context, "side": side, "base_id": base["id"], "notified": notified,
-                                      "to_strategic": to_strategic,
+                                      "to_strategic": to_strategic, **group_loss,
                                       "counter_changes": [{"unit_id": uid, "before": before, "after": after}]},
                     f"{before['name']} · {'switched display' if notified else 'unnotified transfer loss'}")
 

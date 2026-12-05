@@ -3,7 +3,7 @@ from collections import Counter
 
 from counters.counter_faces import face_pixmap, flipped_instance
 from game.action_history import append_event
-from game.air_transfer import AirMission
+from game.air_transfer import AirMission, polar_night, winter_air_issue
 from game.carrier_air import CarrierAir, naval_atac_efficiency
 from game.cas_defense import CASDefense
 from game.movement_sequence import orders, record_order, require_naval_side
@@ -14,8 +14,8 @@ from game.naval_task_groups import NavalTaskGroups
 from game.pursuit import active_entries
 from game.sea_ice import sea_ice_conditions
 from rules.air_operations import air_supply_allows_mission, aircraft_wing_size, printed_air_range
-from rules.air_engagement import validate_formation
-from rules.antiaircraft import expend_naval_aa, naval_aa_expenditure, naval_aa_points, naval_heavy_aa, aa_nation
+from rules.air_engagement import NIGHT_RANGES, validate_formation
+from rules.antiaircraft import aa_nation, escort_aa_weights, expend_naval_aa, naval_aa_expenditure, naval_aa_points, naval_heavy_aa
 from rules.carrier_air import deck_fuel, deck_mission_type
 from rules.air_transport import extended_airlift_available
 from rules.movement_sequence import NAVAL_ORDER_WINDOWS
@@ -24,7 +24,7 @@ from rules.naval_air_strike import (NAVAL_AIR_STRIKE, aerial_torpedo_points, loc
                                    require_automatic_naval_weapon, require_torpedo_band,
                                    rolled_aerial_torpedoes, rolled_naval_bombing, validate_supply_bombing)
 from rules.naval_air_spotting import BANDS
-from rules.naval_task_groups import ship_fuel
+from rules.naval_task_groups import escort_firing_rosters, ship_fuel
 from rules.naval_ice import air_strike_ice_modifiers
 from rules.naval_combat import HIT_POINTS, SURFACE_SHIPS, surface_gunnery_drms
 from rules.naval_service import CAPITAL_SHIPS, MAJOR_COMBATANTS, transit_counter_result
@@ -72,6 +72,9 @@ class NavalAirStrike(AirMission):
         spotted = NavalSpotting(self.view).spotted_groups(side)
         return {gid: group for gid, group in groups.states().items() if gid in spotted and group["members"]
                 and groups.group_side(gid) not in (None, side) and gid not in groups.engagements()}
+
+    def polar_port(self, target):
+        return bool(target and target["port"] and polar_night(self.view, tuple(target["site"])))
 
     def ice_modifiers(self, target):
         return air_strike_ice_modifiers(target, naval_ice_state(self.view)[0], sea_ice_conditions(self.view))
@@ -204,6 +207,10 @@ class NavalAirStrike(AirMission):
             raise ValueError("Choose a legal naval range band.")
         limit = reach * to_fraction(BANDS[band][0]) - (0 if target["port"] else 2)
         origin = tuple(carrier["origin"]) if carrier else unit["hex_key"]
+        if self.polar_port(target):
+            if issue := winter_air_issue(self.view, station, definition, face):
+                raise ValueError(issue)
+            limit = min(limit, NIGHT_RANGES["Arctic and Sub-Arctic"][self.view.turn_state["month"] - 1])
         if limit < 0:
             raise ValueError("Allow two additional hexes of range for naval attacks at sea.")
         distance = deck.distance(origin, station, limit, unit)
@@ -277,8 +284,14 @@ class NavalAirStrike(AirMission):
         reach = printed_air_range(ratings)
         code = (ratings.get("capacity_code") or "").strip().upper()
         in_port = target["port"]
+        polar_port = self.polar_port(target)
+        if polar_port:
+            if issue := winter_air_issue(view, tuple(target["site"]), definition, face):
+                raise ValueError(issue)
+            if bombing is not None:
+                raise ValueError("Use reviewed resolution for a polar-night attack on ships in port (R16a 3.B.2.b).")
         carrier, station = None, None
-        if embarked or bombing is not None:
+        if embarked or bombing is not None or polar_port:
             station, distance, kind, carrier = self.strike_route(uid, target, band, method, centre, deck_cost=deck_cost)
         if method == "Torpedo bombing":
             require_torpedo_band(kind, code, band)
@@ -394,7 +407,8 @@ class NavalAirStrike(AirMission):
             payload["ice_drms"] = ice
         state.apply_naval_strike(payload)
         result = "friendly contact at half strength" if actual and actual == friendly else "target located" if actual else "no contact"
-        append_event(view.action_history, NAVAL_AIR_STRIKE, payload, f"{unit['name']} · Naval bombing · {result}")
+        label = "Polar-night naval bombing" if polar_port else "Naval bombing"
+        append_event(view.action_history, NAVAL_AIR_STRIKE, payload, f"{unit['name']} · {label} · {result}")
         view.apply_combat_counter_snapshots(changes, "after", pictures)
         view.stack_changed.emit()
         view.history_changed.emit()
@@ -404,7 +418,10 @@ class NavalAirStrike(AirMission):
         view = self.view
         state = view.turn_state
         definitions = view.load_unit_definitions_lookup()
-        sources, nations = [], set()
+        sources = []
+        roster = escort_firing_rosters(located)
+        grouping = {"escort_groups": roster} if roster else {}
+        weights = escort_aa_weights(grouping)
         for uid in located["members"]:
             ship = view.units[uid]
             definition = definitions.get(ship["type_id"], {})
@@ -418,11 +435,11 @@ class NavalAirStrike(AirMission):
             spent = ship.get("naval_aa_spent", 0)
             points = naval_aa_points(printed, spent, located["port"])
             nation = aa_nation(definition.get("nationality"))
-            if points:
-                nations.add(nation)
             sources.append({"id": uid, "class": "ship", "nation": nation, "points": str(points),
                             "heavy": str(points * naval_heavy_aa(code, flotilla)), "printed": str(printed),
                             "code": code, "flotilla": flotilla, "spent": spent})
+        points = {source["id"]: to_fraction(source["points"]) * weights.get(source["id"], 1) for source in sources}
+        nations = {source["nation"] for source in sources if points[source["id"]]}
         naval_nations = {"germany": "Germany", "soviet": "USSR", "italy": "Italy", "minor_axis": "Minor Nations",
                          "free_allied": "Free French"}
         from game.naval_ice import iced_port_aa
@@ -445,7 +462,7 @@ class NavalAirStrike(AirMission):
             navy = naval_nations.get(nation)
             if nation == "western":
                 western = {nationality_key(definitions[view.units[source["id"]]["type_id"]].get("nationality") or "")
-                           for source in sources if to_fraction(source["points"])}
+                           for source in sources if points[source["id"]]}
                 if len(western) != 1:
                     raise ValueError("Review the naval efficiency modifier for the mixed Western Allied force.")
                 country = next(iter(western))
@@ -455,16 +472,16 @@ class NavalAirStrike(AirMission):
                 raise ValueError("Review the task group's NEM before firing ship AA.")
             nem = surface_gunnery_drms(state["year"], "Calm", {"navy": navy, "radar": False},
                                        soviet_famine=soviet_food_effects(view).famine)["efficiency"]
-        radar_points = sum(to_fraction(source["points"]) for source in sources if source["nation"] == "western" and (
+        radar_points = sum(points[source["id"]] for source in sources if source["nation"] == "western" and (
             source["code"] == "CLA" or to_fraction(source["printed"]) >= 6 and "R" in definitions[view.units[source["id"]]["type_id"]]
             ["naval"][view.effective_unit_face(view.units[source["id"]])].get("capacity_code", "")))
-        total = sum(to_fraction(source["points"]) for source in sources)
+        total = sum(points.values())
         radar = (state["year"], state["month"]) >= (1943, 11) and bool(total and radar_points * 3 >= total)
         return {"mission": "naval_torpedo" if torpedo else "naval_bombing", "side": "allied" if side == "axis" else "axis",
                 "year": state["year"], "month": state["month"], "night": False, "static": located["port"], "german_radar_area": False,
                 "divisor": 1, "extra_drm": options.get("aa_drm", 0) + (ice["naval_aa"] if ice else 0),
                 "determined": options.get("determined", False), "sources": sources, "unconfirmed_organic": [], "firing_heavy": [],
-                "port": located["port"], "nem": nem, "naval_radar": radar,
+                "port": located["port"], "nem": nem, "naval_radar": radar, **grouping,
                 **({"icebreaker_access": ice_access} if ice_access is not None else {})}
 
     def resolve_bombing(self, flights, wingmen, side, station, target, located, friendly,

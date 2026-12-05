@@ -261,7 +261,7 @@ class GroundReplacements:
                 actor_index = window[1] if casualty in attackers else 1 - window[1]
                 if turn:
                     historic_side = turn["side_order"][actor_index]
-                elif evacuated or entry["kind"] == CARPET:
+                elif evacuated or entry["kind"] in (CARPET, "naval_task_group"):
                     historic_side = payload["side"]
                 elif entry["kind"] == "convoy_engagement":
                     historic_side = next((form["payload"]["side"] for form in self.entries()

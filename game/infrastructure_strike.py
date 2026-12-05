@@ -184,7 +184,7 @@ class InfrastructureStrike(AirbaseStrike):
         naval_window = self.view.movement_window()[2] in NAVAL_ORDER_WINDOWS
         naval_target = self.kind in ("port", "naval_facility")
         unit, side, definition, face = self.ready_aircraft(
-            uid, naval=naval_window and (naval_target or self.kind == "sea_bai"))
+            uid, naval=naval_window and (naval_target or self.kind == "sea_bai"), target=None if naval_window else target)
         if self.kind != "sea_bai":
             self.target_type(target, side)
         ratings = definition["aircraft"][face]
@@ -243,6 +243,16 @@ class InfrastructureStrike(AirbaseStrike):
             raise ValueError("Select ready aircraft and record the operating conditions during the bombing window.")
         require_naval_side(view, side, cooperation=True)
         order = sortie(view, side, f"infrastructure_strike:{self.kind}", committed, target)
+        if view.movement_window()[2] not in NAVAL_ORDER_WINDOWS:
+            from game.movement_sequence import orders
+
+            plan = (defense or {}).get("formation") or {}
+            region = plan.get("night_region") if plan.get("night") else None
+            mission = orders(view).missions[order["movement_mission"]] if order else {}
+            if issue := self.winter_order_issue(target, mission.get("night_region") if order else region):
+                raise ValueError(issue)
+            if mission.get("night_region") and region != mission["night_region"]:
+                raise ValueError("Resolve bombing using the night region in the sealed order.")
         target_type = self.target_type(target, side)
         bridge = None
         if self.kind == "bridge":

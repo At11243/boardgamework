@@ -92,15 +92,28 @@ def record_order(view, operation, side, **fields):
 
         miss = state.require_resolution(fields.get("mission"), side)
         model = CarpetBombing(view) if miss["mission_kind"] == "carpet" else CloseAirSupport(view)
-        for uid in miss["loads"]:
-            try:
-                model.ready_aircraft(uid)
-            except ValueError:
-                continue
-            raise ValueError("The declared mission cannot be set aside while any of its aircraft can still fly.")
+        target = tuple(attack_for(view, miss["attack_id"])["target_hex"]) if miss["mission_kind"] == "cas" else None
+        if target is None or not model.winter_cas_issue(target, miss["defense"]):
+            for uid in miss["loads"]:
+                try:
+                    model.ready_aircraft(uid, target=target)
+                except ValueError:
+                    continue
+                raise ValueError("The declared mission cannot be set aside while any of its aircraft can still fly.")
     elif operation == "coin":
         fields.setdefault("face", choice(("heads", "tails")))
     row = validate_combat_order({"operation": operation, "side": side, "window": view.movement_window(), **fields})
+    if operation == "declare" and row["mission_kind"] == "cas":
+        from game.air_transfer import polar_night
+        from game.close_air_support import CloseAirSupport
+
+        target = tuple(attack["target_hex"])
+        if polar_night(view, target):
+            model = CloseAirSupport(view)
+            if issue := model.winter_cas_issue(target, row["defense"]):
+                raise ValueError(issue)
+            for uid in row["loads"]:
+                model.ready_aircraft(uid, target=target)
     for key, route in row.get("los_paths", {}).items():
         counter = view.units.get(key[5:], {})
         if tuple(route[-1]) != counter.get("hex_key"):

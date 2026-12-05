@@ -12,6 +12,12 @@ AIRBASE_SUPPLY_REDUCTIONS = {"in_supply": 0, "continental_overextended": 0,
 AIRPORT_CAPACITY = {"Great City": 6, "Major City": 6, "Small City": 3, "Large Town": 1}
 
 
+def dedicated_interceptor(ratings):
+    """Code I restricts missions to Interception and Transfer under R16a 5.B.4.h."""
+    code = (ratings.get("capacity_code") or "").strip().upper()
+    return code not in ("N/A", "UNKNOWN") and "I" in code
+
+
 def unbracketed_code_t(code):
     """R16a 5.B.4.q. A bracketed (T) is eligible for BAI."""
     return "T" in (code or "").upper().replace(" ", "").replace("(T)", "")

@@ -4,7 +4,7 @@ from game.action_history import append_event
 from game.airbases import airbase_access_issue
 from game.air_readiness import AirReadiness
 from game.naval_task_groups import NavalTaskGroups
-from rules.air_operations import aircraft_wing_size
+from rules.air_operations import aircraft_wing_size, dedicated_interceptor
 from rules.carrier_air import cap_orders
 from rules.foundations import to_fraction
 from rules.initial_phase import (INITIAL_AIR, INITIAL_SUPPLY, NAVAL_AIR_ASSIGNMENT,
@@ -93,9 +93,11 @@ def naval_air_status(view):
 
 def naval_air_role(view, unit, definition, face, *, assignments=None):
     rows = naval_air_assignments(view) if assignments is None else assignments
+    ratings = definition.get("aircraft", {}).get(face, {})
+    if dedicated_interceptor(ratings):
+        return "cap" if rows.get(unit["unit_id"], {}).get("role") == "cap" else "ordinary"
     if assignment := rows.get(unit["unit_id"]):
         return assignment["role"]
-    ratings = definition.get("aircraft", {}).get(face, {})
     base = unit.get("air_base") or {}
     if (base.get("kind") == "airbase" and tuple(base.get("hex_key") or ()) == unit["hex_key"] and naval_air_codes(ratings)
             and view.movement_window()[2] != "end_player_turn"):
@@ -148,6 +150,9 @@ class NavalAirAssignments:
         kind = (ratings.get("aircraft_type_code") or "").strip().upper()
         if not kind or kind in ("N/A", "UNKNOWN", "G") or not size:
             raise ValueError("Review the aircraft’s type and active wing strength before assigning it.")
+        interceptor = dedicated_interceptor(ratings)
+        if interceptor and role not in ("ordinary", "cap"):
+            raise ValueError("Code I aircraft may fly only Interception and Transfer (R16a 5.B.4.h).")
         prior = naval_air_assignments(view).get(uid, {})
         if prior.get("role") == "convoy_protection":
             raise ValueError("The aircraft is committed to convoy protection until the next Game Turn.")
@@ -195,7 +200,7 @@ class NavalAirAssignments:
             ashore = base.get("kind") == "airbase" and tuple(base.get("hex_key") or ()) == site
             if not ashore and not (role == "ordinary" and prior.get("carrier")):
                 raise ValueError("Select aircraft at their ordinary on-map airbase for a shore assignment.")
-            if role == "ordinary" and ashore and naval_air_codes(ratings):
+            if role == "ordinary" and ashore and not interceptor and naval_air_codes(ratings):
                 raise ValueError("Shore-based Codes A, M, O, S and V are automatically assigned to Naval Cooperation (R16a 8.K.2).")
             readiness = AirReadiness(view, site).saved(side) or {}
             if role != "ordinary" and not any(item["unit_id"] == uid and to_fraction(item["wings"]) == size

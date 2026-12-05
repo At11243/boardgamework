@@ -16,8 +16,9 @@ from game.movement_sequence import orders, record_order, towed_glider
 from game.naval_air_spotting import establish_patrol, record_spotting
 from game.naval_air_strike import NavalAirStrike
 from game.naval_task_groups import NavalTaskGroups
+from rules.air_engagement import NIGHT_RANGES
 from rules.foundations import format_fraction
-from rules.movement_sequence import AIR, NAVAL, NAVAL_ORDER_WINDOWS, PURSUIT, RAIDS, SPOTTING
+from rules.movement_sequence import AIR, NAVAL, NAVAL_ORDER_WINDOWS, PURSUIT, RAIDS, SPOTTING, ground_bombing_order
 from rules.naval_air_strike import naval_attack_factors
 
 
@@ -50,6 +51,10 @@ class MovementOrdersDialog(QDialog):
         self.status = QLabel()
         self.status.setWordWrap(True)
         self.side, self.mission, self.kind = QComboBox(), QComboBox(), QComboBox()
+        self.night_region = QComboBox()
+        self.night_region.addItem("Daylight", None)
+        for region in NIGHT_RANGES:
+            self.night_region.addItem(f"Night • {region}", region)
         self.aircraft = QListWidget()
         self.aircraft.setSelectionMode(QAbstractItemView.SelectionMode.MultiSelection)
         self.ruling = QLineEdit()
@@ -58,6 +63,7 @@ class MovementOrdersDialog(QDialog):
         self.form.addRow("Side", self.side)
         self.form.addRow("Declared sortie", self.mission)
         self.form.addRow("Mission", self.kind)
+        self.form.addRow("Flight conditions", self.night_region)
         self.form.addRow("Aircraft", self.aircraft)
         self.form.addRow("Evidence", self.ruling)
         self.feedback = QLabel()
@@ -123,7 +129,8 @@ class MovementOrdersDialog(QDialog):
             title = KINDS.get(row["kind"], "Airbase attack")
             target = self.view.mapped_hex_reference(tuple(row["target"]))
             defended = " · defense recorded" if row["mission"] in state.defenses else ""
-            self.mission.addItem(f"{row['side'].title()} · {title} · {target}{defended}", row["mission"])
+            night = f" · Night • {region}" if (region := row.get("night_region")) else ""
+            self.mission.addItem(f"{row['side'].title()} · {title} · {target}{night}{defended}", row["mission"])
         if pick:
             index = self.mission.findData(pick)
             if index >= 0:
@@ -192,6 +199,8 @@ class MovementOrdersDialog(QDialog):
         declaring = air and side not in state.sealed and (state.random or side == state.current)
         additional = (state.phase == AIR and side not in state.finished and bool(state.additional_aircraft(side))
                       and (state.random or side == state.current))
+        self.form.setRowVisible(self.night_region, state.phase == AIR and (declaring or additional)
+                                and ground_bombing_order(self.kind.currentData() or ""))
         defense = raid and side not in state.ready and any(other != side and other in state.sealed
                   and (state.random or state.current == other) for other in state.sides)
         due = air and row.get("side") == side == state.next_sortie and side in state.sealed
@@ -241,8 +250,10 @@ class MovementOrdersDialog(QDialog):
         target = self.view.selected_hex_key
         if target is None:
             raise ValueError("Select the destination or target on the map before opening Movement Orders.")
-        self.order("declare", kind=self.kind.currentData(), aircraft=self.selected_aircraft(),
-                   target=list(target), ruling=self.ruling.text())
+        kind = self.kind.currentData()
+        region = self.night_region.currentData() if ground_bombing_order(kind or "") else None
+        self.order("declare", kind=kind, aircraft=self.selected_aircraft(), target=list(target),
+                   ruling=self.ruling.text(), **({"night_region": region} if region is not None else {}))
 
     def defend(self):
         row = self.state.missions[self.mission.currentData()]
@@ -465,6 +476,8 @@ class NavalAirStrikeDialog(QDialog):
         self.ruling, self.status = QLineEdit(), QLabel()
         self.status.setWordWrap(True)
         self.ice_drms = QLabel()
+        self.night_review = QLabel("Polar-night attack. Use night-capable aircraft and enter the reviewed chart result.")
+        self.night_review.setWordWrap(True)
         self.attack_factors, self.attempts, self.successes, self.supply_total = QLineEdit(), QSpinBox(), QSpinBox(), QLabel()
         self.attempts.setRange(0, 999)
         self.successes.setRange(0, 999)
@@ -507,6 +520,7 @@ class NavalAirStrikeDialog(QDialog):
         self.damage.setMaximumHeight(135)
         form.addRow("Adjudicated hits", self.damage)
         form.addRow(self.calculated)
+        form.addRow(self.night_review)
         for label, control in (("Ship receiving the bombing", self.bomb_target), ("Eligible defending fighter", self.intercept),
                                ("Carrier patrols in the target sea zone", self.cap),
                                ("Reviewed naval AA", self.aa), ("AA DRM", self.aa_drm),
@@ -576,7 +590,7 @@ class NavalAirStrikeDialog(QDialog):
     def uses_calculation(self):
         unit = self.view.units.get(self.plane.currentData(), {})
         target = self.ready_groups.get(self.target.currentData(), {})
-        return bool(unit and target) and self.calculated.isChecked()
+        return bool(unit and target) and not self.model.polar_port(target) and self.calculated.isChecked()
 
     def refresh_damage(self, *_):
         self.damage.clear()
@@ -594,9 +608,11 @@ class NavalAirStrikeDialog(QDialog):
         deck = bool(self.view.units.get(self.plane.currentData(), {}).get("naval_air_home")
                     and not self.view.units.get(self.plane.currentData(), {}).get("air_base"))
         calculated = self.uses_calculation()
-        self.layout().setRowVisible(self.distance, not (deck or calculated))
+        polar_port = self.model.polar_port(target)
+        self.layout().setRowVisible(self.distance, not (deck or calculated or polar_port))
         self.layout().setRowVisible(self.centre, (deck or calculated) and at_sea)
-        self.layout().setRowVisible(self.calculated, bool(target))
+        self.layout().setRowVisible(self.calculated, bool(target) and not polar_port)
+        self.layout().setRowVisible(self.night_review, polar_port)
         prior_cap = {item.data(Qt.ItemDataRole.UserRole): item.checkState() for item in self.cap.selectedItems()}
         self.cap.blockSignals(True)
         self.cap.clear()

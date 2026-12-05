@@ -19,6 +19,13 @@ def opposite(side):
     return SIDES[1 - SIDES.index(side)]
 
 
+def ground_bombing_order(kind):
+    from rules.infrastructure_strike import INFRASTRUCTURE_PHASES
+
+    prefix = "infrastructure_strike:"
+    return kind.startswith(prefix) and AIR in INFRASTRUCTURE_PHASES.get(kind.removeprefix(prefix), ())
+
+
 def validate_order(row, canonical_key=tuple, hexes=None):
     if not isinstance(row, dict):
         raise ValueError("Invalid Movement order.")
@@ -50,16 +57,17 @@ def validate_order(row, canonical_key=tuple, hexes=None):
             raise ValueError("The declared target is outside the campaign map.")
         result["target"] = list(site)
         if window[2] == RAIDS:
-            from rules.air_engagement import NIGHT_RANGES
             from rules.foundations import to_fraction
             loads = row.get("loads")
             if (row["kind"] != "airbase_strike" or not isinstance(loads, dict) or set(loads) != set(ids)
                     or any(to_fraction(value) <= 0 for value in loads.values())):
                 raise ValueError("Declare the factors for each aircraft committed to the raid.")
-            if "night_region" in row and (not isinstance(row["night_region"], str) or row["night_region"] not in NIGHT_RANGES):
-                raise ValueError("Declare the C16 night operation region with the raid.")
-        elif "night_region" in row:
-            raise ValueError("Declare raid flight conditions during pre-movement airbase attacks.")
+        if "night_region" in row:
+            from rules.air_engagement import NIGHT_RANGES
+
+            if (window[2] != RAIDS and not (window[2] == AIR and ground_bombing_order(row["kind"]))
+                    or not isinstance(row["night_region"], str) or row["night_region"] not in NIGHT_RANGES):
+                raise ValueError("Declare a C16 night region for an airbase attack or ground-phase operational bombing sortie.")
     if op == "defend":
         defense = row.get("defense")
         validate_interception_plan(defense)
@@ -484,6 +492,10 @@ def apply_order_event(state, window, entry):
             if (shots != {uid: fighter for uid, fighter in expected.items() if fighter not in missed}
                     or row["defense"].get("formation", {}).get("plan") != formation):
                 raise ValueError("Resolved raid defenses differ from the sealed assignments.")
+        if entry["kind"] == "infrastructure_strike" and mission.get("night_region"):
+            plan = ((row.get("defense") or {}).get("formation") or {}).get("plan") or {}
+            if not plan.get("night") or plan.get("night_region") != mission["night_region"]:
+                raise ValueError("Resolved bombing must use the night region in the sealed order.")
         state.resolve(mission["mission"])
 
 

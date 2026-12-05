@@ -27,7 +27,7 @@ class CloseAirSupport(AirMission):
         return bool(self.view.board_records) and not self.view.history_blocked() and self.view.movement_window()[2] == CAS_PHASE
 
     def rating(self, uid, target):
-        unit, side, definition, face = self.ready_aircraft(uid)
+        unit, side, definition, face = self.ready_aircraft(uid, target=target)
         ratings = definition.get("aircraft", {}).get(face, {})
         kind = (ratings.get("aircraft_type_code") or "").strip().upper()
         if not kind or kind in ("HB", "NHB", "G", "N/A", "UNKNOWN"):
@@ -46,11 +46,18 @@ class CloseAirSupport(AirMission):
         return unit, side, {"unit_id": uid, "printed": str(printed), "range": str(reach), "distance": distance,
                             "extended": extended, "code_t": code_t, "dive": kind == "D", "ceiling": str(ceiling)}
 
+    def winter_cas_issue(self, target, defense):
+        formation = (defense or {}).get("formation") or {}
+        return self.winter_order_issue(target, formation.get("night_region") if night_formation(defense) else None)
+
     def record(self, attack_id, side, delivered, *, terrain_multiplier, ruling, manual_faces=None, defense=None, defense_faces=None, mission_id=None):
         view = self.view
         attack = next((row for row in pending_ground_attacks(view.turn_state) if row["attack_id"] == attack_id), None)
         if not self.available() or not attack or not delivered or not ruling.strip():
             raise ValueError("Choose a declared attack and review the aircraft's delivered factors during the CAS substep.")
+        target = tuple(attack["target_hex"])
+        if issue := self.winter_cas_issue(target, defense):
+            raise ValueError(issue)
         prior = recorded_cas(view, attack_id)
         phasing = phasing_side(view.turn_state)
         night = night_formation(defense)
@@ -61,7 +68,6 @@ class CloseAirSupport(AirMission):
         if terrain < 0:
             raise ValueError("The reviewed terrain multiplier cannot be negative.")
         timing = authorize_air_result(view, mission_id, attack_id, side, delivered, defense, terrain)
-        target = tuple(attack["target_hex"])
         before, loads, bases = [], [], {}
         for uid, amount in delivered.items():
             unit, allegiance, ratings = self.rating(uid, target)

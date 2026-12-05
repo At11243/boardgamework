@@ -23,6 +23,13 @@ def convoy_load(cargo):
     return load, load
 
 
+def nsp_capacity(ratings):
+    capacity = to_fraction((ratings.get("capacity_code") or "").removesuffix("D"))
+    if capacity.denominator != 1 or capacity <= 0:
+        raise ValueError("Review the NSP's printed shipping capacity.")
+    return int(capacity)
+
+
 def barge_load(cargo, carrier):
     """R16a 9.J.3.b and C16 p13. Use the specific barge's printed lift."""
     if (not isinstance(cargo, dict) or cargo.get("kind") not in ("stock", "unit")

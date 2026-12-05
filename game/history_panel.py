@@ -497,6 +497,8 @@ class HistoryPanel(QWidget):
             return "\n".join((entry["description"], evidence, payload["ruling"]))
         if entry["kind"] == STRATEGIC_SWITCH:
             detail = "Location, basing and movement unchanged" if payload["notified"] else "Counter removed"
+            if loss := payload.get("naval_group_loss"):
+                detail += f" · {len(loss['after']['members'])} remaining in {loss['after']['name']}"
             return "\n".join((entry["description"], detail, payload["ruling"], "R16a 18.A.5, printed p169 / PDF p171"))
         if entry["kind"] == STRATEGIC_RAIL_MOVE:
             networks = ", ".join(payload["capacity_charges"])
@@ -1158,13 +1160,18 @@ class HistoryPanel(QWidget):
                 lines.append("Strategic port approach · R16a 18.F.5, printed p171 / PDF p173")
                 for change in payload["counter_changes"]:
                     before, after = change["before"], change["after"]
+                    if change["unit_id"] in approach.get("unreviewed", ()):
+                        lines.append(f"{before['name']} · navigation damage requires review")
+                        continue
                     check = approach["checks"][change["unit_id"]]
                     dice = str(check["approach"]["value"])
                     if effect := check.get("effect"):
                         dice += f" / D10 {effect['value']}"
-                    outcome = ("sunk" if after is None else
-                               f"{after.get('naval_hits', 0) - before.get('naval_hits', 0)} hits")
+                    field, measure = ("nsp_losses", "NSP lost") if check["code"] == "NSP" else ("naval_hits", "hits")
+                    outcome = ("sunk" if after is None else f"{after.get(field, 0) - before.get(field, 0)} {measure}")
                     lines.append(f"{before['name']} · {dice} · {outcome}")
+                if loss := approach.get("cargo_loss"):
+                    lines.append(f"Convoy cargo remaining · {len(loss['remaining'])} consignments")
             elif payload.get("unreviewed_strategic_approach"):
                 lines.append("Review this manifest's navigation damage under R16a 18.F.5, printed p171 / PDF p173.")
             if dkm := payload.get("dkm"):

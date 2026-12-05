@@ -117,9 +117,12 @@ def retired_ob_types(entries):
 
 
 def cargo_replacement_losses(entry):
-    if entry["kind"] in ("convoy_engagement", SUBMARINE_PATROL):
+    if entry["kind"] in ("convoy_engagement", SUBMARINE_PATROL, "naval_task_group"):
+        evidence = entry["payload"]
+        if entry["kind"] == "naval_task_group":
+            evidence = evidence.get("strategic_approach", {}).get("cargo_loss", {})
         losses = defaultdict(Fraction)
-        for loss in entry["payload"].get("ground_losses", ()):
+        for loss in evidence.get("ground_losses", ()):
             if "sp" in loss:
                 losses[loss["unit_id"]] += to_fraction(loss["sp"])
         return losses

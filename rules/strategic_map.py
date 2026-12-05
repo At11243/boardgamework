@@ -4,7 +4,7 @@ from fractions import Fraction
 from rules.dice import validate_roll
 from rules.foundations import to_fraction
 from rules.naval_combat import HIT_POINTS, SURFACE_SHIPS, critical_hits
-from rules.naval_service import transit_counter_result
+from rules.naval_service import CAPITAL_SHIPS, MAJOR_COMBATANTS, transit_counter_result
 from rules.naval_task_groups import sailing_loss_survivors
 from rules.rail import rail_paths, rail_points_per_mp, rail_trip_cost
 from rules.rail_capacity import STRATEGIC_RAIL_MOVE, charged_networks
@@ -19,6 +19,7 @@ STRATEGIC_SOURCE = {
 }
 STRATEGIC_WINDOWS = ("movement_ground_and_air",)
 BASE_TYPES = ("ground", "air", "naval")
+APPROACH_HULLS = SURFACE_SHIPS | CAPITAL_SHIPS | MAJOR_COMBATANTS
 
 
 def state(entries):
@@ -127,20 +128,40 @@ def port_anchor(row):
     return None
 
 
-def port_approach_result(group, arrivals, checks):
+def docked_switch_survivors(group, ship, site):
+    """Remove a single unnotified switch loss from its docked group under 18.A.5."""
+    if (not isinstance(group, dict) or group.get("port") is not True
+            or group.get("site") != list(site) or not isinstance(group.get("members"), list)
+            or ship not in group["members"] or group.get("refueling")):
+        raise ValueError("An unnotified switch needs a docked task group clear of refueling.")
+    return sailing_loss_survivors(group, {ship})
+
+
+def port_approach_result(group, arrivals, checks, *, unreviewed=None):
     """Resolve recorded strategic port-entry dice under R16a 18.F.5, printed p171 / PDF p173."""
-    if not isinstance(checks, dict) or set(checks) != set(group["members"]):
-        raise ValueError("Roll for every reviewed ship entering the strategic port approach.")
+    manual = [] if unreviewed is None else unreviewed
+    if (not isinstance(checks, dict) or not checks or not isinstance(manual, list)
+            or any(not isinstance(uid, str) for uid in manual)
+            or len(set(manual)) != len(manual) or set(manual) & checks.keys()
+            or set(manual) | checks.keys() != set(group["members"])):
+        raise ValueError("Roll for each supported ship and record any remaining ships for approach review.")
     if not group["port"] or group["members"] != [change["unit_id"] for change in arrivals]:
         raise ValueError("Navigation checks must match the group arriving in port.")
     damaged, losses = [], set()
     for change in arrivals:
         uid = change["unit_id"]
+        if uid in manual:
+            damaged.append(change)
+            continue
         check = checks[uid]
-        if not isinstance(check, dict) or check.get("code") not in SURFACE_SHIPS:
+        if not isinstance(check, dict) or check.get("code") not in APPROACH_HULLS | {"NSP"}:
             raise ValueError("Review the entering surface warship's printed type and protection.")
-        protection = check.get("protection")
-        if type(protection) is not int or not 1 <= protection <= len(HIT_POINTS):
+        shipping = check["code"] == "NSP"
+        capacity = check.get("capacity")
+        protection = 1 if shipping else check.get("protection")
+        if shipping and (type(capacity) is not int or capacity <= change["after"].get("nsp_losses", 0)):
+            raise ValueError("Record the printed capacity of each NSP entering the strategic port approach.")
+        if not shipping and (type(protection) is not int or not 1 <= protection <= len(HIT_POINTS)):
             raise ValueError("Review the entering surface warship's printed protection.")
         roll = validate_roll(check.get("approach"))
         effect = check.get("effect")
@@ -152,11 +173,34 @@ def port_approach_result(group, arrivals, checks):
             if effect["roll_type"] != "1D10":
                 raise ValueError("Use one D10 for strategic port navigation damage.")
             hits = critical_hits(effect["value"], 0, protection) if roll["value"] == 100 else effect["value"] // 5
-        ship = transit_counter_result(change["after"], check, hits)
+        ship = change["after"]
+        if shipping:
+            prior = ship.get("nsp_losses", 0)
+            sunk = effect is not None and roll["value"] == 100 and effect["value"] == 10
+            if sunk or prior + hits >= capacity:
+                ship = None
+            elif hits:
+                ship = {**ship, "nsp_losses": prior + hits}
+        else:
+            ship = transit_counter_result(ship, check, hits)
         damaged.append({**change, "after": ship})
         if ship is None:
             losses.add(uid)
     return (sailing_loss_survivors(group, losses) if losses else group), damaged
+
+
+def port_approach_shipping_losses(checks, changes):
+    capacity, lost = 0, 0
+    for change in changes:
+        check = checks.get(change["unit_id"], {})
+        if check.get("code") != "NSP":
+            continue
+        prior = change["before"].get("nsp_losses", 0)
+        after = change["after"]
+        remaining = check["capacity"] - prior
+        capacity += remaining
+        lost += remaining if after is None else after.get("nsp_losses", 0) - prior
+    return capacity, lost
 
 
 def validate_history(entries):
@@ -177,6 +221,8 @@ def validate_history(entries):
         if entry["kind"] == STRATEGIC_SWITCH:
             if row["base_id"] not in reviewed or not at_base(before, bases[row["base_id"]]):
                 raise ValueError("Map switching needs the counter's previously reviewed corresponding base.")
+            if "naval_group_loss" in row and "naval" not in bases[row["base_id"]]["services"]:
+                raise ValueError("A docked switch loss requires a reviewed strategic naval base.")
             continue
         path = row["path"]
         if not all(key in reviewed for key in path) or not at_base(before, bases[path[0]]):

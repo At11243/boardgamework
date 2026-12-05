@@ -11,7 +11,7 @@ from rules.foundations import effective_option, to_fraction
 from rules.infrastructure_strike import port_damage_history
 from rules.air_asw import AIR_ASW
 from rules.naval_air_strike import naval_deck_launches
-from rules.naval_cargo import lost_barge_passengers
+from rules.naval_cargo import convoy_load, lost_barge_passengers, nsp_capacity
 from rules.national_surrender import NATIONAL_SURRENDER, pending_naval_orders
 from rules.national_defection import DEFECTION_NAMES
 from rules.national_operations import check_dkm_departure, dkm_operation_interval, record_dkm_departure
@@ -32,7 +32,8 @@ from rules.opening_setup import PORT_BASING_CAPACITY, on_map_location_id, openin
 from rules.port_capture import PORT_SHIPPING, port_capture
 from rules.river_operations import RIVER_OPERATION
 from rules.sides import nationality_key
-from rules.strategic_map import port_approach_result, state as strategic_map_state
+from rules.strategic_map import (APPROACH_HULLS, STRATEGIC_SWITCH, port_approach_result, port_approach_shipping_losses,
+                                 state as strategic_map_state)
 from rules.submarine_patrol import SUBMARINE_PATROL
 from rules.turn_sequence import phasing_side
 
@@ -78,6 +79,8 @@ class NavalTaskGroups:
                 states.update({uid: storm["after_group"] for uid, storm in row.get("offshore_storms", {}).items()})
             elif entry["kind"] == "weather_roll":
                 states.update({uid: storm["after_group"] for uid, storm in row.get("storm_barges", {}).items()})
+            elif entry["kind"] == STRATEGIC_SWITCH and (loss := row.get("naval_group_loss")):
+                states[loss["group_id"]] = loss["after"]
             elif entry["kind"] == "infrastructure_strike":
                 states.update(row.get("facility_strike", {}).get("after_groups", {}))
             elif entry["kind"] in ("naval_transit", "convoy_engagement"):
@@ -1030,7 +1033,7 @@ class NavalTaskGroups:
         after = row["after_group"]
         if not row["before_group"] or not after["port"] or not row["zones"]:
             return
-        from game.naval_transit import NavalTransit
+        from game.naval_cargo import roll_convoy_lift_losses
         from game.pursuit import active_entries
 
         view = self.view
@@ -1040,25 +1043,69 @@ class NavalTaskGroups:
                      and tuple(base["location"]["hex_key"]) == site), None)
         if base is None:
             return
-        before = row["before_group"]
-        members = set(before["members"])
-        try:
-            ratings = NavalTransit(view).ship_ratings(before)
-        except ValueError:
+        if "storm_barges" in row:
             row["unreviewed_strategic_approach"] = base["id"]
             return
-        if any(unit.get("naval_air_home") in members or unit.get("deck_partner") in members for unit in view.units.values()):
+        arrivals = row["counter_changes"]
+        occupied_decks = {ship for unit in view.units.values()
+                          for ship in (unit.get("naval_air_home"), unit.get("deck_partner")) if ship}
+        definitions = view.load_unit_definitions_lookup()
+        ratings, shipping, unresolved_shipping = {}, {}, False
+        for change in arrivals:
+            uid, unit = change["unit_id"], change["before"]
+            definition = definitions.get(unit["type_id"], {})
+            face = definition.get("naval", {}).get(view.effective_unit_face(unit), {})
+            code = (face.get("ship_type") or "").strip().upper()
+            if code == "NSP":
+                try:
+                    capacity = nsp_capacity(face)
+                except (ValueError, ZeroDivisionError):
+                    capacity = 0
+                lift = capacity - unit.get("nsp_losses", 0)
+                if definition.get("review_status") == "Verified" and lift > 0:
+                    shipping[uid] = lift
+                    ratings[uid] = {"code": code, "capacity": capacity}
+                else:
+                    unresolved_shipping = True
+                continue
+            if (definition.get("review_status") != "Verified" or code not in APPROACH_HULLS
+                    or "flotilla" in (definition.get("unit_type") or "").casefold() or uid in occupied_decks):
+                continue
+            try:
+                protection = to_fraction(face.get("protection"))
+            except (ValueError, ZeroDivisionError):
+                protection = 0
+            if not 1 <= protection <= len(HIT_POINTS) or protection != int(protection):
+                continue
+            ratings[uid] = {"code": code, "protection": int(protection)}
+        cargo = after.get("cargo", {})
+        if cargo and (unresolved_shipping or any(item.get("terminal") for item in cargo.values())
+                      or sum(convoy_load(item)[0] for item in cargo.values()) > sum(shipping.values())):
+            for uid in shipping:
+                ratings.pop(uid)
+        if not ratings:
             row["unreviewed_strategic_approach"] = base["id"]
             return
         checks = {}
         for uid, rating in ratings.items():
             die = view.dice_service.roll("percentile", purpose="Strategic port approach")
-            checks[uid] = {"approach": die, "code": rating["code"], "protection": rating["protection"]}
+            checks[uid] = {"approach": die, **rating}
             if die["value"] >= 98:
                 checks[uid]["effect"] = view.dice_service.roll("1D10", purpose="Strategic port approach damage")
-        arrivals = row["counter_changes"]
-        row["after_group"], row["counter_changes"] = port_approach_result(after, arrivals, checks)
+        unreviewed = [uid for uid in after["members"] if uid not in checks]
+        row["after_group"], row["counter_changes"] = port_approach_result(after, arrivals, checks, unreviewed=unreviewed)
         row["strategic_approach"] = {"base_id": base["id"], "before_damage": after, "arrivals": arrivals, "checks": checks}
+        if unreviewed:
+            row["strategic_approach"]["unreviewed"] = unreviewed
+        capacity, lost = port_approach_shipping_losses(checks, row["counter_changes"])
+        if cargo and lost:
+            remaining, rolls, ground, changes = roll_convoy_lift_losses(
+                view, row["group_id"], cargo, capacity, lost,
+                lambda: view.dice_service.roll("1D10", purpose="Navigation cargo loss allocation"),
+            )
+            row["after_group"] = {**row["after_group"], "cargo": remaining}
+            row["strategic_approach"]["cargo_loss"] = {"remaining": remaining, "rolls": rolls, "ground_losses": ground,
+                                                      "counter_changes": changes}
 
     def commit_movement(self, rows):
         view = self.view
@@ -1087,9 +1134,12 @@ class NavalTaskGroups:
             if approach := row.get("strategic_approach"):
                 sunk = len(approach["arrivals"]) - len(after["members"])
                 damaged = sum(change["after"] is not None
-                              and change["after"].get("naval_hits", 0) > change["before"].get("naval_hits", 0)
+                              and any(change["after"].get(field, 0) > change["before"].get(field, 0)
+                                      for field in ("naval_hits", "nsp_losses"))
                               for change in row["counter_changes"])
                 description += f" \u00b7 strategic approach: {damaged} damaged, {sunk} sunk"
+                if count := len(approach.get("unreviewed", ())):
+                    description += f" \u00b7 {count} require approach review"
             if "unreviewed_strategic_approach" in row:
                 description += " \u00b7 strategic approach damage requires review"
             append_event(staged, "naval_task_group", row, description)
